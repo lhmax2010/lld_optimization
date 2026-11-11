@@ -1,0 +1,54 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Dev/tizen-base-dev_20261110.100848/builddata/buildlogs/standard/armv7l/failed/tiff.buildlog.txt
+Raw file: raw/logs/armv7l/tiff.log
+First actual error: original line 304
+Original line range: 264-310; total original lines: 310
+Context: up to 40 lines before/after; EOF limits the following context.
+Line numbers below refer to the original full log; text after the tab is verbatim.
+
+264	[   33s] build-compare-2023.06.18-1.1          ########################################
+265	[   33s] hal-rootstrap-checker-1.0.0-4.1       ########################################
+266	[   38s] qemu-linux-user-x86_64-cross-9.2.3.1-3########################################
+267	[   40s] gcc-14.2.0-1.23                       ########################################
+268	[   49s] qemu-accel-x86_64-armv7l-0.4-1.1      ########################################
+269	[   50s] util-linux-su-2.41.2-1.4              ########################################
+270	[   50s] rpm-build-4.14.1.1-1.4                ########################################
+271	[   50s] cmake-3.31.2-1.5                      ########################################
+272	[   50s] grep-2.5.2-1.4                        ########################################
+273	[   50s] tar-1.17-1.1                          ########################################
+274	[   50s] elfutils-0.189-1.5                    ########################################
+275	[   50s] less-685-1.1                          ########################################
+276	[   51s] tzdata-2026d-1.1                      ########################################
+277	[   51s] glibc-locale-2.40-3.8                 ########################################
+278	[   51s] which-2.17-11.1                       ########################################
+279	[   51s] smack-1.3.1-1.4                       ########################################
+280	[   51s] file-5.46-1.3                         ########################################
+281	[   51s] cpp-14.2.0-1.23                       ########################################
+282	[   52s] gcc-c++-14.2.0-1.23                   ########################################
+283	[   52s] dash-0.5.13.4-1.1                     ########################################
+284	[   52s] gawk-3.1.5-1.1                        ########################################
+285	[   52s] cpio-2.8-1.1                          ########################################
+286	[   52s] diffutils-3.10-1.1                    ########################################
+287	[   52s] hostname-3.23-1.1                     ########################################
+288	[   52s] net-tools-2.0_20121208git-1.3         ########################################
+289	[   52s] pkg-config-0.29.2-1.4                 ########################################
+290	[   52s] update-alternatives-1.22.21-1.1       ########################################
+291	[   52s] now finalizing build dir...
+292	[   53s] -----------------------------------------------------------------
+293	[   53s] I have the following modifications for tiff.spec:
+294	[   53s] 7c7
+295	[   53s] < Release:        0
+296	[   53s] ---
+297	[   53s] > Release:        1.1
+298	[   53s] build target is armv7l-tizen-linux
+299	[   53s] -----------------------------------------------------------------
+300	[   53s] ----- building tiff.spec (user abuild)
+301	[   53s] -----------------------------------------------------------------
+302	[   53s] -----------------------------------------------------------------
+303	[   53s] + exec rpmbuild -ba --define '_srcdefattr (-,root,root)' --nosignature --target=armv7l-tizen-linux --define '_build_create_debug 1' --define 'disturl obs://127.0.0.1/Tizen-Base-Dev/standard/0ddec884ea4ac69bd55aa0483a2018df-tiff' /home/abuild/rpmbuild/SOURCES/tiff.spec
+304	[   53s] error: parse error in expression
+305	[   53s] error: /home/abuild/rpmbuild/SOURCES/tiff.spec:3: bad %if condition
+306	[   53s] Building target platforms: armv7l-tizen-linux
+307	[   53s] Building for target armv7l-tizen-linux
+308	[   53s] 
+309	[   53s] 63f74ff73d0e failed "build tiff.spec" at Tue Nov 10 20:35:19 UTC 2026.
+310	[   53s] 

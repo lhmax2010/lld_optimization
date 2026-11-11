@@ -1,0 +1,54 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Dev/tizen-base-dev_20261110.100848/builddata/buildlogs/standard/armv7l/failed/pam.buildlog.txt
+Raw file: raw/logs/armv7l/pam.log
+First actual error: original line 308
+Original line range: 268-314; total original lines: 314
+Context: up to 40 lines before/after; EOF limits the following context.
+Line numbers below refer to the original full log; text after the tab is verbatim.
+
+268	[   37s] qemu-accel-x86_64-armv7l-0.4-1.1      ########################################
+269	[   37s] util-linux-su-2.41.2-1.4              ########################################
+270	[   37s] rpm-build-4.14.1.1-1.4                ########################################
+271	[   37s] grep-2.5.2-1.4                        ########################################
+272	[   37s] tar-1.17-1.1                          ########################################
+273	[   38s] gettext-tools-0.21.1-2.5              ########################################
+274	[   38s] elfutils-0.189-1.5                    ########################################
+275	[   38s] less-685-1.1                          ########################################
+276	[   38s] tzdata-2026d-1.1                      ########################################
+277	[   38s] glibc-locale-2.40-3.8                 ########################################
+278	[   38s] which-2.17-11.1                       ########################################
+279	[   38s] smack-1.3.1-1.4                       ########################################
+280	[   38s] flex-2.6.4-1.5                        ########################################
+281	[   38s] bison-3.0.5-1.5                       ########################################
+282	[   38s] file-5.46-1.3                         ########################################
+283	[   38s] cpp-14.2.0-1.23                       ########################################
+284	[   39s] gcc-c++-14.2.0-1.23                   ########################################
+285	[   39s] dash-0.5.13.4-1.1                     ########################################
+286	[   39s] gawk-3.1.5-1.1                        ########################################
+287	[   39s] cpio-2.8-1.1                          ########################################
+288	[   39s] diffutils-3.10-1.1                    ########################################
+289	[   39s] hostname-3.23-1.1                     ########################################
+290	[   39s] net-tools-2.0_20121208git-1.3         ########################################
+291	[   39s] pkg-config-0.29.2-1.4                 ########################################
+292	[   39s] update-alternatives-1.22.21-1.1       ########################################
+293	[   39s] now finalizing build dir...
+294	[   40s] -----------------------------------------------------------------
+295	[   40s] I have the following modifications for pam.spec:
+296	[   40s] 15c15
+297	[   40s] < Release:        0
+298	[   40s] ---
+299	[   40s] > Release:        1.1
+300	[   40s] 254a255
+301	[   40s] > %changelog
+302	[   40s] build target is armv7l-tizen-linux
+303	[   40s] -----------------------------------------------------------------
+304	[   40s] ----- building pam.spec (user abuild)
+305	[   40s] -----------------------------------------------------------------
+306	[   40s] -----------------------------------------------------------------
+307	[   40s] + exec rpmbuild -ba --define '_srcdefattr (-,root,root)' --nosignature --target=armv7l-tizen-linux --define '_build_create_debug 1' --define 'disturl obs://127.0.0.1/Tizen-Base-Dev/standard/9a548b76fc2d4a8018cecc5d5068a7a9-pam' /home/abuild/rpmbuild/SOURCES/pam.spec
+308	[   40s] error: parse error in expression
+309	[   40s] error: /home/abuild/rpmbuild/SOURCES/pam.spec:117: bad %if condition
+310	[   40s] Building target platforms: armv7l-tizen-linux
+311	[   40s] Building for target armv7l-tizen-linux
+312	[   40s] 
+313	[   40s] 63f74ff73d0e failed "build pam.spec" at Tue Nov 10 20:32:05 UTC 2026.
+314	[   40s] 

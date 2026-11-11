@@ -1,0 +1,65 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Dev/tizen-base-dev_20261110.100848/builddata/buildlogs/standard/x86_64/failed/glibc.buildlog.txt
+Raw file: raw/logs/x86_64/glibc.log
+First actual error: original line 401
+Original line range: 361-418; total original lines: 418
+Context: up to 40 lines before/after; EOF limits the following context.
+Line numbers below refer to the original full log; text after the tab is verbatim.
+
+361	[   26s] patching file nss/nss_optfiles/optfiles-initgroups.c
+362	[   26s] patching file nss/nss_optfiles/optfiles-pwd.c
+363	[   26s] patching file nss/nss_optfiles/optfiles-sgrp.c
+364	[   26s] patching file nss/nss_optfiles/optfiles-spwd.c
+365	[   26s] patching file nss/tst-nss-action-parse.c (renamed from elf/tst-dlopen-pie.c)
+366	[   26s] patching file nss/tst-nss-action-parse.root/etc/group
+367	[   26s] patching file nss/tst-nss-action-parse.root/etc/nsswitch.conf
+368	[   26s] patching file posix/Makefile
+369	[   26s] patching file posix/regcomp.c
+370	[   26s] patching file posix/tst-regcomp-bracket-free.c
+371	[   26s] patching file posix/tst-wordexp-append.c
+372	[   26s] patching file posix/tst-wordexp-reuse.c
+373	[   26s] patching file posix/tst-wordexp-tilde.c
+374	[   26s] patching file posix/tst-wordexp-tilde.root/etc/group
+375	[   26s] patching file posix/tst-wordexp-tilde.root/etc/nsswitch.conf
+376	[   26s] patching file posix/tst-wordexp-tilde.root/etc/passwd
+377	[   26s] patching file posix/wordexp.c
+378	[   26s] patching file resolv/nss_dns/dns-network.c
+379	[   26s] patching file resolv/tst-resolv-network.c
+380	[   26s] patching file shlib-versions
+381	[   26s] patching file stdlib/stdint.h
+382	[   26s] patching file sunrpc/Makefile
+383	[   26s] patching file sysdeps/aarch64/configure
+384	[   26s] patching file sysdeps/generic/ldsodefs.h
+385	[   26s] patching file sysdeps/generic/libnss_optfiles.abilist
+386	[   26s] patching file sysdeps/microblaze/configure
+387	[   26s] patching file sysdeps/posix/libc_fatal.c
+388	[   26s] patching file sysdeps/riscv/start.S
+389	[   26s] patching file sysdeps/unix/make-syscalls.sh
+390	[   26s] patching file sysdeps/unix/sysv/linux/aarch64/configure
+391	[   26s] patching file sysdeps/unix/sysv/linux/aarch64/configure.ac
+392	[   26s] patching file sysdeps/unix/sysv/linux/arm/kernel-features.h
+393	[   26s] patching file sysdeps/unix/sysv/linux/riscv/configure
+394	[   26s] patching file sysdeps/x86_64/configure
+395	[   26s] + echo 'Patch #1 (0002-dlconf-Make-preloaded-objects-visible-from-every-sec.patch):'
+396	[   26s] Patch #1 (0002-dlconf-Make-preloaded-objects-visible-from-every-sec.patch):
+397	[   26s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+398	[   26s] patching file elf/dl-deps.c
+399	[   26s] + cp /home/abuild/rpmbuild/SOURCES/glibc.manifest .
+400	[   26s] + exit 0
+401	[   26s] error: Too many levels of recursion in macro expansion. It is likely caused by recursive macro declaration.
+402	[   26s] Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.d8ClwL
+403	[   26s] + umask 022
+404	[   26s] + cd /home/abuild/rpmbuild/BUILD
+405	[   26s] + CFLAGS='-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -fmessage-length=0 -frecord-gcc-switches -Wl,-z,relro,--as-needed -feliminate-unused-debug-types --param=ssp-buffer-size=4 -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer -g'
+406	[   26s] + export CFLAGS
+407	[   26s] + CXXFLAGS='-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -fmessage-length=0 -frecord-gcc-switches -Wl,-z,relro,--as-needed -feliminate-unused-debug-types --param=ssp-buffer-size=4 -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer -g'
+408	[   26s] + export CXXFLAGS
+409	[   26s] /var/tmp/rpm-tmp.d8ClwL: line 128: unexpected EOF while looking for matching `''
+410	[   26s] error: Bad exit status from /var/tmp/rpm-tmp.d8ClwL (%build)
+411	[   26s] 
+412	[   26s] 
+413	[   26s] RPM build errors:
+414	[   26s]     Too many levels of recursion in macro expansion. It is likely caused by recursive macro declaration.
+415	[   26s]     Bad exit status from /var/tmp/rpm-tmp.d8ClwL (%build)
+416	[   26s] 
+417	[   26s] 63f74ff73d0e failed "build glibc.spec" at Tue Nov 10 20:31:54 UTC 2026.
+418	[   26s] 

@@ -1,0 +1,54 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Dev/tizen-base-dev_20261110.100848/builddata/buildlogs/standard/aarch64/failed/tiff.buildlog.txt
+Raw file: raw/logs/aarch64/tiff.log
+First actual error: original line 306
+Original line range: 266-312; total original lines: 312
+Context: up to 40 lines before/after; EOF limits the following context.
+Line numbers below refer to the original full log; text after the tab is verbatim.
+
+266	[   41s] libjpeg-devel-8.2.2-1.1               ########################################
+267	[   51s] qemu-accel-x86_64-aarch64-0.4-1.1     ########################################
+268	[   51s] tar-1.17-1.1                          ########################################
+269	[   51s] elfutils-0.189-1.5                    ########################################
+270	[   51s] libncurses-6.6-1.7                    ########################################
+271	[   51s] less-685-1.1                          ########################################
+272	[   51s] zlib-devel-1.3.1-1.7                  ########################################
+273	[   51s] tzdata-2026d-1.1                      ########################################
+274	[   51s] which-2.17-11.1                       ########################################
+275	[   51s] glibc-locale-2.40-3.8                 ########################################
+276	[   51s] smack-1.3.1-1.4                       ########################################
+277	[   51s] xz-devel-5.8.1-1.5                    ########################################
+278	[   53s] libstdc++-devel-14.2.0-1.23           ########################################
+279	[   53s] cpp-14.2.0-1.23                       ########################################
+280	[   54s] gcc-c++-14.2.0-1.23                   ########################################
+281	[   54s] app-rootstrap-checker-1.0.0-1.1       ########################################
+282	[   54s] build-compare-2023.06.18-1.1          ########################################
+283	[   54s] hal-rootstrap-checker-1.0.0-4.1       ########################################
+284	[   55s] qemu-linux-user-x86_64-cross-9.2.3.1-3########################################
+285	[   55s] dash-0.5.13.4-1.1                     ########################################
+286	[   55s] gawk-3.1.5-1.1                        ########################################
+287	[   56s] cpio-2.8-1.1                          ########################################
+288	[   56s] diffutils-3.10-1.1                    ########################################
+289	[   56s] hostname-3.23-1.1                     ########################################
+290	[   56s] net-tools-2.0_20121208git-1.5         ########################################
+291	[   56s] pkg-config-0.29.2-1.6                 ########################################
+292	[   56s] update-alternatives-1.22.21-1.1       ########################################
+293	[   56s] now finalizing build dir...
+294	[   56s] -----------------------------------------------------------------
+295	[   56s] I have the following modifications for tiff.spec:
+296	[   56s] 7c7
+297	[   56s] < Release:        0
+298	[   56s] ---
+299	[   56s] > Release:        1.1
+300	[   57s] build target is aarch64-tizen-linux
+301	[   57s] -----------------------------------------------------------------
+302	[   57s] ----- building tiff.spec (user abuild)
+303	[   57s] -----------------------------------------------------------------
+304	[   57s] -----------------------------------------------------------------
+305	[   57s] + exec rpmbuild -ba --define '_srcdefattr (-,root,root)' --nosignature --target=aarch64-tizen-linux --define '_build_create_debug 1' --define 'disturl obs://127.0.0.1/Tizen-Base-Dev/standard/0ddec884ea4ac69bd55aa0483a2018df-tiff' /home/abuild/rpmbuild/SOURCES/tiff.spec
+306	[   57s] error: parse error in expression
+307	[   57s] error: /home/abuild/rpmbuild/SOURCES/tiff.spec:3: bad %if condition
+308	[   57s] Building target platforms: aarch64-tizen-linux
+309	[   57s] Building for target aarch64-tizen-linux
+310	[   57s] 
+311	[   57s] 63f74ff73d0e failed "build tiff.spec" at Tue Nov 10 20:35:24 UTC 2026.
+312	[   57s] 

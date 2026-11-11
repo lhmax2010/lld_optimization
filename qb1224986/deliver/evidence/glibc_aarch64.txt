@@ -1,0 +1,65 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Dev/tizen-base-dev_20261110.100848/builddata/buildlogs/standard/aarch64/failed/glibc.buildlog.txt
+Raw file: raw/logs/aarch64/glibc.log
+First actual error: original line 418
+Original line range: 378-435; total original lines: 435
+Context: up to 40 lines before/after; EOF limits the following context.
+Line numbers below refer to the original full log; text after the tab is verbatim.
+
+378	[   48s] patching file nss/nss_optfiles/optfiles-initgroups.c
+379	[   48s] patching file nss/nss_optfiles/optfiles-pwd.c
+380	[   48s] patching file nss/nss_optfiles/optfiles-sgrp.c
+381	[   48s] patching file nss/nss_optfiles/optfiles-spwd.c
+382	[   48s] patching file nss/tst-nss-action-parse.c (renamed from elf/tst-dlopen-pie.c)
+383	[   48s] patching file nss/tst-nss-action-parse.root/etc/group
+384	[   48s] patching file nss/tst-nss-action-parse.root/etc/nsswitch.conf
+385	[   48s] patching file posix/Makefile
+386	[   48s] patching file posix/regcomp.c
+387	[   48s] patching file posix/tst-regcomp-bracket-free.c
+388	[   48s] patching file posix/tst-wordexp-append.c
+389	[   48s] patching file posix/tst-wordexp-reuse.c
+390	[   48s] patching file posix/tst-wordexp-tilde.c
+391	[   48s] patching file posix/tst-wordexp-tilde.root/etc/group
+392	[   48s] patching file posix/tst-wordexp-tilde.root/etc/nsswitch.conf
+393	[   48s] patching file posix/tst-wordexp-tilde.root/etc/passwd
+394	[   48s] patching file posix/wordexp.c
+395	[   48s] patching file resolv/nss_dns/dns-network.c
+396	[   48s] patching file resolv/tst-resolv-network.c
+397	[   48s] patching file shlib-versions
+398	[   48s] patching file stdlib/stdint.h
+399	[   48s] patching file sunrpc/Makefile
+400	[   48s] patching file sysdeps/aarch64/configure
+401	[   48s] patching file sysdeps/generic/ldsodefs.h
+402	[   48s] patching file sysdeps/generic/libnss_optfiles.abilist
+403	[   48s] patching file sysdeps/microblaze/configure
+404	[   48s] patching file sysdeps/posix/libc_fatal.c
+405	[   48s] patching file sysdeps/riscv/start.S
+406	[   48s] patching file sysdeps/unix/make-syscalls.sh
+407	[   48s] patching file sysdeps/unix/sysv/linux/aarch64/configure
+408	[   48s] patching file sysdeps/unix/sysv/linux/aarch64/configure.ac
+409	[   48s] patching file sysdeps/unix/sysv/linux/arm/kernel-features.h
+410	[   48s] patching file sysdeps/unix/sysv/linux/riscv/configure
+411	[   48s] patching file sysdeps/x86_64/configure
+412	[   48s] + echo 'Patch #1 (0002-dlconf-Make-preloaded-objects-visible-from-every-sec.patch):'
+413	[   48s] Patch #1 (0002-dlconf-Make-preloaded-objects-visible-from-every-sec.patch):
+414	[   48s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+415	[   48s] patching file elf/dl-deps.c
+416	[   48s] + cp /home/abuild/rpmbuild/SOURCES/glibc.manifest .
+417	[   48s] + exit 0
+418	[   48s] error: Too many levels of recursion in macro expansion. It is likely caused by recursive macro declaration.
+419	[   48s] Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.tzFpG0
+420	[   48s] + umask 022
+421	[   48s] + cd /home/abuild/rpmbuild/BUILD
+422	[   48s] + CFLAGS='-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -fmessage-length=0 -frecord-gcc-switches -Wl,-z,relro,--as-needed -feliminate-unused-debug-types -Wformat -march=armv8-a+fp+simd+crc+crypto -mtune=cortex-a57.cortex-a53 -g'
+423	[   48s] + export CFLAGS
+424	[   48s] + CXXFLAGS='-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -fmessage-length=0 -frecord-gcc-switches -Wl,-z,relro,--as-needed -feliminate-unused-debug-types -Wformat -march=armv8-a+fp+simd+crc+crypto -mtune=cortex-a57.cortex-a53 -g'
+425	[   48s] + export CXXFLAGS
+426	[   48s] /var/tmp/rpm-tmp.tzFpG0: line 122: unexpected EOF while looking for matching `"'
+427	[   48s] error: Bad exit status from /var/tmp/rpm-tmp.tzFpG0 (%build)
+428	[   48s] 
+429	[   48s] 
+430	[   48s] RPM build errors:
+431	[   48s]     Too many levels of recursion in macro expansion. It is likely caused by recursive macro declaration.
+432	[   48s]     Bad exit status from /var/tmp/rpm-tmp.tzFpG0 (%build)
+433	[   48s] 
+434	[   48s] 63f74ff73d0e failed "build glibc.spec" at Tue Nov 10 20:32:14 UTC 2026.
+435	[   48s] 

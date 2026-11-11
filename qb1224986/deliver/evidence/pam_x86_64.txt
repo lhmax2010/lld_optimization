@@ -1,0 +1,52 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Dev/tizen-base-dev_20261110.100848/builddata/buildlogs/standard/x86_64/failed/pam.buildlog.txt
+Raw file: raw/logs/x86_64/pam.log
+First actual error: original line 295
+Original line range: 255-299; total original lines: 299
+Context: up to 40 lines before/after; EOF limits the following context.
+Line numbers below refer to the original full log; text after the tab is verbatim.
+
+255	[   20s] gettext-tools-0.21.1-2.5              ########################################
+256	[   20s] db4-devel-4.8.30.NC-1.5               ########################################
+257	[   20s] elfutils-0.189-1.5                    ########################################
+258	[   20s] libncurses-6.6-1.6                    ########################################
+259	[   20s] less-685-1.1                          ########################################
+260	[   20s] zlib-devel-1.3.1-1.4                  ########################################
+261	[   20s] tzdata-2026d-1.1                      ########################################
+262	[   20s] which-2.17-11.1                       ########################################
+263	[   20s] glibc-locale-2.40-3.8                 ########################################
+264	[   20s] smack-1.3.1-1.3                       ########################################
+265	[   20s] flex-2.6.4-1.5                        ########################################
+266	[   20s] bison-3.0.5-1.5                       ########################################
+267	[   22s] libstdc++-devel-14.2.0-1.23           ########################################
+268	[   22s] cpp-14.2.0-1.23                       ########################################
+269	[   23s] gcc-c++-14.2.0-1.23                   ########################################
+270	[   23s] app-rootstrap-checker-1.0.0-1.1       ########################################
+271	[   23s] build-compare-2023.06.18-1.1          ########################################
+272	[   23s] hal-rootstrap-checker-1.0.0-4.1       ########################################
+273	[   23s] dash-0.5.13.4-1.1                     ########################################
+274	[   23s] gawk-3.1.5-1.1                        ########################################
+275	[   23s] cpio-2.8-1.1                          ########################################
+276	[   23s] diffutils-3.10-1.1                    ########################################
+277	[   23s] hostname-3.23-1.1                     ########################################
+278	[   23s] net-tools-2.0_20121208git-1.4         ########################################
+279	[   23s] pkg-config-0.29.2-1.4                 ########################################
+280	[   23s] update-alternatives-1.22.21-1.1       ########################################
+281	[   24s] now finalizing build dir...
+282	[   24s] -----------------------------------------------------------------
+283	[   24s] I have the following modifications for pam.spec:
+284	[   24s] 15c15
+285	[   24s] < Release:        0
+286	[   24s] ---
+287	[   24s] > Release:        1.1
+288	[   24s] 254a255
+289	[   24s] > %changelog
+290	[   24s] -----------------------------------------------------------------
+291	[   24s] ----- building pam.spec (user abuild)
+292	[   24s] -----------------------------------------------------------------
+293	[   24s] -----------------------------------------------------------------
+294	[   24s] + exec rpmbuild -ba --define '_srcdefattr (-,root,root)' --nosignature --define '_build_create_debug 1' --define 'disturl obs://127.0.0.1/Tizen-Base-Dev/standard/9a548b76fc2d4a8018cecc5d5068a7a9-pam' /home/abuild/rpmbuild/SOURCES/pam.spec
+295	[   24s] error: parse error in expression
+296	[   24s] error: /home/abuild/rpmbuild/SOURCES/pam.spec:117: bad %if condition
+297	[   24s] 
+298	[   24s] 63f74ff73d0e failed "build pam.spec" at Tue Nov 10 20:31:52 UTC 2026.
+299	[   24s] 
