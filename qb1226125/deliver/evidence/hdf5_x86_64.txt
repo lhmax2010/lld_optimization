@@ -1,0 +1,67 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Dev/tizen-unified-dev_20261111.052449/builddata/buildlogs/standard/x86_64/failed/hdf5.buildlog.txt
+Raw file: raw/logs/x86_64/hdf5.log
+First actual error: original line 157
+Original line range: 117-176; total original lines: 176
+Context: 40 lines before/after where available; EOF limits the following context.
+Original text follows each tab; prefixed numbers are original line numbers.
+
+117	[   17s] [90/110] keeping tzdata-2026d-1.1
+118	[   17s] [91/110] keeping gcc-14.2.0-1.23
+119	[   17s] [92/110] keeping rpm-4.14.1.1-2.3
+120	[   17s] [93/110] keeping libncurses6-6.6-2.5
+121	[   17s] [94/110] keeping libtool-2.5.4-2.4
+122	[   17s] [95/110] keeping build-20120927-1.1
+123	[   17s] [96/110] keeping elfutils-0.189-1.23
+124	[   17s] [97/110] keeping libncurses-6.6-2.5
+125	[   17s] [98/110] keeping less-685-1.1
+126	[   17s] [99/110] keeping libreadline-5.2-1.20
+127	[   17s] [100/110] keeping util-linux-2.41.2-1.13
+128	[   17s] [101/110] keeping util-linux-su-2.41.2-1.13
+129	[   17s] [102/110] keeping libxcrypt-devel-4.4.36-1.20
+130	[   17s] [103/110] keeping nss-3.109-1.5
+131	[   17s] [104/110] keeping glibc-devel-2.40-3.8
+132	[   17s] [105/110] keeping libsoftokn3-3.109-1.5
+133	[   17s] [106/110] cumulate zlib-devel-1.3.1-1.22
+134	[   17s] [107/110] cumulate keyutils-devel-1.6.3-1.5
+135	[   17s] [108/110] cumulate libcom_err-devel-1.46.0-1.15
+136	[   17s] [109/110] keeping rpm-build-4.14.1.1-2.3
+137	[   17s] [110/110] cumulate krb5-devel-1.22.1-1.1
+138	[   17s] now installing cumulated packages
+139	[   18s] Preparing...                          ########################################
+140	[   18s] Updating / installing...
+141	[   18s] libkeyutils-1.6.3-1.5                 ########################################
+142	[   18s] libcom_err-1.46.0-1.15                ########################################
+143	[   19s] krb5-1.22.1-1.1                       ########################################
+144	[   19s] chown: bad user 'owner'
+145	[   19s] libcom_err-devel-1.46.0-1.15          ########################################
+146	[   19s] keyutils-devel-1.6.3-1.5              ########################################
+147	[   19s] krb5-devel-1.22.1-1.1                 ########################################
+148	[   19s] zlib-devel-1.3.1-1.22                 ########################################
+149	[   22s] gcc-fortran-14.2.0-1.23               ########################################
+150	[   22s] removing nis flags from /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.x86_64.12/etc/nsswitch.conf...
+151	[   22s] now finalizing build dir...
+152	[   24s] -----------------------------------------------------------------
+153	[   24s] ----- building hdf5.spec (user abuild)
+154	[   24s] -----------------------------------------------------------------
+155	[   24s] -----------------------------------------------------------------
+156	[   25s] + exec rpmbuild --define 'jobs 8' --define '_smp_mflags -j8' --define '_costomized_smp_mflags -j20' --define '_srcdefattr (-,root,root)' --nosignature --target=x86_64 --define '_build_create_debug 1' -ba /home/abuild/rpmbuild/SOURCES/hdf5.spec
+157	[   25s] error: Too many levels of recursion in macro expansion. It is likely caused by recursive macro declaration.
+158	[   25s] error: line 417: %configure \
+159	[   25s]   --docdir=%{_docdir}/%{name} \
+160	[   25s]   --disable-dependency-tracking \
+161	[   25s]   --enable-fortran \
+162	[   25s]   --enable-fortran2003 \
+163	[   25s]   --enable-unsupported \
+164	[   25s]   --enable-hl \
+165	[   25s]   --enable-shared \
+166	[   25s]   --enable-cxx \
+167	[   25s]   --enable-threadsafe \
+168	[   25s]   --enable-build-mode=production \
+169	[   25s]   --with-szlib \
+170	[   25s]   --with-pthread
+171	[   25s] 
+172	[   25s] Building target platforms: x86_64
+173	[   25s] Building for target x86_64
+174	[   25s] 
+175	[   25s] ip-192-168-56-183 failed "build hdf5.spec" at Wed Nov 11 05:47:56 UTC 2026.
+176	[   25s] 

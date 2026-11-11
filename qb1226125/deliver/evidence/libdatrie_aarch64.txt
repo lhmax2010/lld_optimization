@@ -1,0 +1,54 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Dev/tizen-unified-dev_20261111.052449/builddata/buildlogs/standard/aarch64/failed/libdatrie.buildlog.txt
+Raw file: raw/logs/aarch64/libdatrie.log
+First actual error: original line 151
+Original line range: 111-157; total original lines: 157
+Context: 40 lines before/after where available; EOF limits the following context.
+Original text follows each tab; prefixed numbers are original line numbers.
+
+111	[   15s] [70/102] keeping tar-1.17-3.1
+112	[   15s] [71/102] keeping which-2.17-11.1
+113	[   15s] [72/102] keeping autoconf-2.71-1.23
+114	[   15s] [73/102] keeping glibc-locale-2.40-3.8
+115	[   15s] [74/102] keeping gzip-1.3.12-1.19
+116	[   15s] [75/102] keeping libcc1-14.2.0-1.23
+117	[   15s] [76/102] keeping binutils-2.43-1.22
+118	[   15s] [77/102] keeping pam-1.7.2-1.7
+119	[   15s] [78/102] keeping libdw-0.189-1.23
+120	[   15s] [79/102] keeping libarchive-3.8.1-2.9
+121	[   15s] [80/102] keeping linux-glibc-devel-6.6-1.22
+122	[   15s] [81/102] keeping libarchive-tools-3.8.1-2.9
+123	[   15s] [82/102] keeping terminfo-base-full-6.6-2.5
+124	[   15s] [83/102] keeping automake-1.16.5-1.21
+125	[   15s] [84/102] keeping libasm-0.189-1.23
+126	[   15s] [85/102] keeping tzdata-2026d-1.1
+127	[   15s] [86/102] keeping gcc-14.2.0-1.23
+128	[   15s] [87/102] keeping rpm-4.14.1.1-2.3
+129	[   16s] [88/102] keeping qemu-accel-x86_64-aarch64-0.4-3.3
+130	[   16s] [89/102] keeping libncurses6-6.6-2.5
+131	[   16s] [90/102] keeping libtool-2.5.4-2.4
+132	[   16s] [91/102] keeping build-20120927-1.1
+133	[   16s] [92/102] keeping elfutils-0.189-1.23
+134	[   16s] [93/102] keeping libncurses-6.6-2.5
+135	[   16s] [94/102] keeping less-685-1.1
+136	[   16s] [95/102] keeping libreadline-5.2-1.20
+137	[   16s] [96/102] keeping util-linux-2.41.2-1.12
+138	[   16s] [97/102] keeping util-linux-su-2.41.2-1.12
+139	[   16s] [98/102] keeping libxcrypt-devel-4.4.36-1.19
+140	[   16s] [99/102] keeping nss-3.109-1.5
+141	[   16s] [100/102] keeping glibc-devel-2.40-3.8
+142	[   16s] [101/102] keeping libsoftokn3-3.109-1.5
+143	[   16s] [102/102] keeping rpm-build-4.14.1.1-2.3
+144	[   16s] removing nis flags from /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.aarch64.15/etc/nsswitch.conf...
+145	[   16s] now finalizing build dir...
+146	[   18s] -----------------------------------------------------------------
+147	[   18s] ----- building libdatrie.spec (user abuild)
+148	[   18s] -----------------------------------------------------------------
+149	[   18s] -----------------------------------------------------------------
+150	[   19s] + exec rpmbuild --define 'jobs 8' --define '_smp_mflags -j8' --define '_costomized_smp_mflags -j20' --define '_srcdefattr (-,root,root)' --nosignature --target=aarch64-tizen-linux --define '_build_create_debug 1' -ba /home/abuild/rpmbuild/SOURCES/libdatrie.spec
+151	[   19s] error: parse error in expression
+152	[   19s] error: /home/abuild/rpmbuild/SOURCES/libdatrie.spec:3: bad %if condition
+153	[   19s] Building target platforms: aarch64-tizen-linux
+154	[   19s] Building for target aarch64-tizen-linux
+155	[   19s] 
+156	[   19s] ip-192-168-56-145 failed "build libdatrie.spec" at Wed Nov 11 05:50:48 UTC 2026.
+157	[   19s] 

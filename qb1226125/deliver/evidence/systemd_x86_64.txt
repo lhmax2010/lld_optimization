@@ -1,0 +1,54 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Dev/tizen-unified-dev_20261111.052449/builddata/buildlogs/standard/x86_64/failed/systemd.buildlog.txt
+Raw file: raw/logs/x86_64/systemd.log
+First actual error: original line 286
+Original line range: 246-292; total original lines: 292
+Context: 40 lines before/after where available; EOF limits the following context.
+Original text follows each tab; prefixed numbers are original line numbers.
+
+246	[   27s] capi-base-common-devel-0.4.90-1       ########################################
+247	[   27s] python3-six-1.17.0-1.10               ########################################
+248	[   27s] python3-pyparsing-3.3.1-1.15          ########################################
+249	[   27s] python3-packaging-25.0-1.19           ########################################
+250	[   27s] linux-tizen-modules-headers-11.0.0-0  ########################################
+251	[   27s] dlog-config-persistent-logs-11.0.0-1  ########################################
+252	[   27s] dlog-11.0.0-1                         ########################################
+253	[   28s] dlog-logger-11.0.0-1                  ########################################
+254	[   28s] libdlog-11.0.0-1                      ########################################
+255	[   28s] libdbuspolicy-serializer-1.2.0-0      ########################################
+256	[   28s] default-ac-domains-0.2-1.1            ########################################
+257	[   29s] libcynara-commons-0.27.0-1            ########################################
+258	[   29s] libcynara-client-helpers-0.27.0-1     ########################################
+259	[   30s] capi-system-resource-isu-1.0.0-0      ########################################
+260	[   30s] capi-system-resource-1.0.0-0          ########################################
+261	[   30s] libcynara-client-0.27.0-1             ########################################
+262	[   30s] libdbuspolicy-1.2.0-0                 ########################################
+263	[   31s] libdbuspolicy-devel-1.2.0-0           ########################################
+264	[   31s] libdlog-devel-11.0.0-1                ########################################
+265	[   32s] glib2-devel-2.80.5-0                  ########################################
+266	[   32s] intltool-0.51.0-1.21                  ########################################
+267	[   32s] libkmod-devel-34.2-2.1                ########################################
+268	[   32s] libacl-devel-2.3.2-1.18               ########################################
+269	[   32s] libgcrypt-devel-1.11.0-1.1            ########################################
+270	[   34s] meson-1.9.1-1.13                      ########################################
+271	[   34s] libcap-devel-2.73-1.21                ########################################
+272	[   34s] pam-devel-1.7.2-1.7                   ########################################
+273	[   34s] rsync-3.4.1-1                         ########################################
+274	[   34s] gperf-3.0.4-1                         ########################################
+275	[   34s] acl-2.3.2-1.18                        ########################################
+276	[   34s] shadow-utils-4.20.2-1.1               ########################################
+277	[   34s] xz-devel-5.8.1-1.21                   ########################################
+278	[   34s] Running libcynara-client-helpers %posttrans script
+279	[   35s] removing nis flags from /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.x86_64.2/etc/nsswitch.conf...
+280	[   35s] now finalizing build dir...
+281	[   43s] -----------------------------------------------------------------
+282	[   43s] ----- building systemd.spec (user abuild)
+283	[   43s] -----------------------------------------------------------------
+284	[   43s] -----------------------------------------------------------------
+285	[   43s] + exec rpmbuild --define 'jobs 8' --define '_smp_mflags -j8' --define '_costomized_smp_mflags -j20' --define '_srcdefattr (-,root,root)' --nosignature --target=x86_64 --define '_build_create_debug 1' -ba /home/abuild/rpmbuild/SOURCES/systemd.spec
+286	[   43s] error: parse error in expression
+287	[   43s] error: /home/abuild/rpmbuild/SOURCES/systemd.spec:323: bad %if condition
+288	[   43s] Building target platforms: x86_64
+289	[   43s] Building for target x86_64
+290	[   43s] 
+291	[   43s] ip-192-168-56-183 failed "build systemd.spec" at Wed Nov 11 05:51:55 UTC 2026.
+292	[   43s] 

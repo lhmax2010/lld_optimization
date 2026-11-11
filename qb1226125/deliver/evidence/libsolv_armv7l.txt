@@ -1,0 +1,54 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Dev/tizen-unified-dev_20261111.052449/builddata/buildlogs/standard/armv7l/failed/libsolv.buildlog.txt
+Raw file: raw/logs/armv7l/libsolv.log
+First actual error: original line 173
+Original line range: 133-179; total original lines: 179
+Context: 40 lines before/after where available; EOF limits the following context.
+Original text follows each tab; prefixed numbers are original line numbers.
+
+133	[   14s] [105/117] cumulate python-2.7.18-1.20
+134	[   14s] [106/117] keeping util-linux-2.41.2-1.14
+135	[   14s] [107/117] keeping util-linux-su-2.41.2-1.14
+136	[   14s] [108/117] keeping libxcrypt-devel-4.4.36-1.20
+137	[   14s] [109/117] keeping nss-3.109-1.5
+138	[   14s] [110/117] keeping glibc-devel-2.40-3.8
+139	[   14s] [111/117] keeping libsoftokn3-3.109-1.5
+140	[   14s] [112/117] cumulate db4-devel-4.8.30.NC-2.6
+141	[   14s] [113/117] cumulate libzstd-devel-1.5.7-1.20
+142	[   14s] [114/117] cumulate zlib-devel-1.3.1-1.22
+143	[   14s] [115/117] cumulate python-devel-2.7.18-1.20
+144	[   14s] [116/117] keeping rpm-build-4.14.1.1-2.3
+145	[   14s] [117/117] cumulate rpm-devel-4.14.1.1-2.3
+146	[   14s] now installing cumulated packages
+147	[   14s] Preparing...                          ########################################
+148	[   14s] Updating / installing...
+149	[   14s] db4-4.8.30.NC-2.6                     ########################################
+150	[   15s] libpython-2.7.18-1.20                 ########################################
+151	[   15s] libexpat-2.7.3-1.20                   ########################################
+152	[   16s] libzstd-devel-1.5.7-1.20              ########################################
+153	[   16s] popt-devel-1.16-1.18                  ########################################
+154	[   16s] libopenssl11-1.1.1w-1.21              ########################################
+155	[   16s] libexpat-devel-2.7.3-1.20             ########################################
+156	[   16s] db4-devel-4.8.30.NC-2.6               ########################################
+157	[   16s] zlib-devel-1.3.1-1.22                 ########################################
+158	[   17s] python-2.7.18-1.20                    ########################################
+159	[   18s] python-devel-2.7.18-1.20              ########################################
+160	[   18s] rpm-devel-4.14.1.1-2.3                ########################################
+161	[   20s] cmake-3.31.2-1.15                     ########################################
+162	[   20s] swig-4.0.2-0                          ########################################
+163	[   20s] fdupes-2.4.0-1.22                     ########################################
+164	[   20s] removing nis flags from /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.9/etc/nsswitch.conf...
+165	[   20s] now finalizing build dir...
+166	[   21s] Warning: spec file parser line 109: can't expand %(...)
+167	[   21s] Warning: spec file parser line 164: can't expand %(...)
+168	[   22s] -----------------------------------------------------------------
+169	[   22s] ----- building libsolv.spec (user abuild)
+170	[   22s] -----------------------------------------------------------------
+171	[   22s] -----------------------------------------------------------------
+172	[   22s] + exec rpmbuild --define 'jobs 8' --define '_smp_mflags -j8' --define '_costomized_smp_mflags -j20' --define '_srcdefattr (-,root,root)' --nosignature --target=armv7l-tizen-linux --define '_build_create_debug 1' -ba /home/abuild/rpmbuild/SOURCES/libsolv.spec
+173	[   22s] error: parse error in expression
+174	[   22s] error: /home/abuild/rpmbuild/SOURCES/libsolv.spec:3: bad %if condition
+175	[   22s] Building target platforms: armv7l-tizen-linux
+176	[   22s] Building for target armv7l-tizen-linux
+177	[   22s] 
+178	[   22s] ip-192-168-56-60 failed "build libsolv.spec" at Wed Nov 11 05:58:38 UTC 2026.
+179	[   22s] 

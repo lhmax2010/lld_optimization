@@ -1,0 +1,66 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Dev/tizen-unified-dev_20261111.052449/builddata/buildlogs/standard/aarch64/failed/onnxruntime.buildlog.txt
+Raw file: raw/logs/aarch64/onnxruntime.log
+First actual error: original line 9278
+Original line range: 9238-9296; total original lines: 9296
+Context: 40 lines before/after where available; EOF limits the following context.
+Original text follows each tab; prefixed numbers are original line numbers.
+
+9238	[   30s] + echo 'Patch #0 (0001-Fixed-the-build-error-for-arm-series-for-gcc-9.patch):'
+9239	[   30s] Patch #0 (0001-Fixed-the-build-error-for-arm-series-for-gcc-9.patch):
+9240	[   30s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+9241	[   30s] patching file cmake/CMakeLists.txt
+9242	[   30s] + cp /home/abuild/rpmbuild/SOURCES/onnxruntime.manifest .
+9243	[   30s] + patch -p1
+9244	[   30s] patching file cmake/external/abseil-cpp.cmake
+9245	[   30s] patching file cmake/external/eigen.cmake
+9246	[   30s] patching file cmake/external/onnxruntime_external_deps.cmake
+9247	[   30s] + patch -p1
+9248	[   30s] patching file cmake/CMakeLists.txt
+9249	[   30s] Hunk #2 succeeded at 1702 (offset 4 lines).
+9250	[   30s] + patch -p1
+9251	[   30s] patching file cmake/CMakeLists.txt
+9252	[   30s] Hunk #1 succeeded at 508 (offset 4 lines).
+9253	[   30s] + mkdir -p cmake/external
+9254	[   30s] + cd cmake/external
+9255	[   30s] + cp /home/abuild/rpmbuild/SOURCES/abseil-cpp.tar.gz .
+9256	[   30s] + cp /home/abuild/rpmbuild/SOURCES/date.tar.gz .
+9257	[   30s] + cp /home/abuild/rpmbuild/SOURCES/eigen-3.4.1.tar.gz .
+9258	[   30s] + cp /home/abuild/rpmbuild/SOURCES/flatbuffers-1.12.0-Wno-implicit-fallthrough.tar.gz .
+9259	[   30s] + cp /home/abuild/rpmbuild/SOURCES/google_nsync.tar.gz .
+9260	[   30s] + cp /home/abuild/rpmbuild/SOURCES/microsoft_gsl.tar.gz .
+9261	[   30s] + cp /home/abuild/rpmbuild/SOURCES/mimalloc.tar.gz .
+9262	[   31s] + cp /home/abuild/rpmbuild/SOURCES/mp11.tar.gz .
+9263	[   31s] + cp /home/abuild/rpmbuild/SOURCES/nlohmann_json.tar.gz .
+9264	[   31s] + cp /home/abuild/rpmbuild/SOURCES/onnx.tar.gz .
+9265	[   31s] + cp /home/abuild/rpmbuild/SOURCES/protobuf.tar.gz .
+9266	[   31s] + cp /home/abuild/rpmbuild/SOURCES/pytorch_cpuinfo.tar.gz .
+9267	[   31s] + cp /home/abuild/rpmbuild/SOURCES/re2.tar.gz .
+9268	[   31s] + cp /home/abuild/rpmbuild/SOURCES/safeint.tar.gz .
+9269	[   31s] + cd -
+9270	[   31s] /home/abuild/rpmbuild/BUILD/onnxruntime-1.16.3
+9271	[   31s] + cd cmake
+9272	[   31s] + cp /home/abuild/rpmbuild/SOURCES/libonnxruntime.pc.in .
+9273	[   31s] + sed -i 's:@libdir@:/usr/lib64:g
+9274	[   31s]     s:@includedir@:/usr/include/onnxruntime/:g' ./libonnxruntime.pc.in
+9275	[   31s] + cd -
+9276	[   31s] /home/abuild/rpmbuild/BUILD/onnxruntime-1.16.3
+9277	[   31s] + exit 0
+9278	[   31s] error: Too many levels of recursion in macro expansion. It is likely caused by recursive macro declaration.
+9279	[   31s] Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.jnilp3
+9280	[   31s] + umask 022
+9281	[   31s] + cd /home/abuild/rpmbuild/BUILD
+9282	[   31s] + CFLAGS='-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -fmessage-length=0 -frecord-gcc-switches -Wl,-z,relro,--as-needed -feliminate-unused-debug-types -Wformat -march=armv8-a+fp+simd+crc+crypto -mtune=cortex-a57.cortex-a53 -g'
+9283	[   31s] + export CFLAGS
+9284	[   31s] + CXXFLAGS='-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -fmessage-length=0 -frecord-gcc-switches -Wl,-z,relro,--as-needed -feliminate-unused-debug-types -Wformat -march=armv8-a+fp+simd+crc+crypto -mtune=cortex-a57.cortex-a53 -g'
+9285	[   31s] + export CXXFLAGS
+9286	[   31s] /var/tmp/rpm-tmp.jnilp3: line 31: unexpected EOF while looking for matching `}'
+9287	[   31s] error: Bad exit status from /var/tmp/rpm-tmp.jnilp3 (%build)
+9288	[   31s] 
+9289	[   31s] 
+9290	[   31s] RPM build errors:
+9291	[   31s]     bogus date in %changelog: Thu Jan 08 2024 Suyeon Kim <suyeon5.kim@samsung.com>
+9292	[   31s]     Too many levels of recursion in macro expansion. It is likely caused by recursive macro declaration.
+9293	[   31s]     Bad exit status from /var/tmp/rpm-tmp.jnilp3 (%build)
+9294	[   31s] 
+9295	[   31s] ip-192-168-56-145 failed "build onnxruntime.spec" at Wed Nov 11 05:37:02 UTC 2026.
+9296	[   31s] 

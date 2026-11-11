@@ -1,0 +1,54 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Dev/tizen-unified-dev_20261111.052449/builddata/buildlogs/standard/aarch64/failed/libtbb.buildlog.txt
+Raw file: raw/logs/aarch64/libtbb.log
+First actual error: original line 144
+Original line range: 104-150; total original lines: 150
+Context: 40 lines before/after where available; EOF limits the following context.
+Original text follows each tab; prefixed numbers are original line numbers.
+
+104	[   11s] [70/102] keeping tar-1.17-3.1
+105	[   11s] [71/102] keeping which-2.17-11.1
+106	[   11s] [72/102] keeping autoconf-2.71-1.23
+107	[   11s] [73/102] keeping glibc-locale-2.40-3.8
+108	[   11s] [74/102] keeping gzip-1.3.12-1.19
+109	[   11s] [75/102] keeping libcc1-14.2.0-1.23
+110	[   11s] [76/102] keeping binutils-2.43-1.22
+111	[   11s] [77/102] keeping pam-1.7.2-1.7
+112	[   11s] [78/102] keeping libdw-0.189-1.23
+113	[   11s] [79/102] keeping libarchive-3.8.1-2.9
+114	[   11s] [80/102] keeping linux-glibc-devel-6.6-1.22
+115	[   11s] [81/102] keeping libarchive-tools-3.8.1-2.9
+116	[   11s] [82/102] keeping terminfo-base-full-6.6-2.5
+117	[   11s] [83/102] keeping automake-1.16.5-1.21
+118	[   11s] [84/102] keeping libasm-0.189-1.23
+119	[   11s] [85/102] keeping tzdata-2026d-1.1
+120	[   11s] [86/102] keeping gcc-14.2.0-1.23
+121	[   11s] [87/102] keeping rpm-4.14.1.1-2.3
+122	[   11s] [88/102] keeping qemu-accel-x86_64-aarch64-0.4-3.3
+123	[   11s] [89/102] keeping libncurses6-6.6-2.5
+124	[   11s] [90/102] keeping libtool-2.5.4-2.4
+125	[   11s] [91/102] keeping build-20120927-1.1
+126	[   11s] [92/102] keeping elfutils-0.189-1.23
+127	[   11s] [93/102] keeping libncurses-6.6-2.5
+128	[   11s] [94/102] keeping less-685-1.1
+129	[   11s] [95/102] keeping libreadline-5.2-1.20
+130	[   11s] [96/102] keeping util-linux-2.41.2-1.12
+131	[   11s] [97/102] keeping util-linux-su-2.41.2-1.12
+132	[   11s] [98/102] keeping libxcrypt-devel-4.4.36-1.19
+133	[   11s] [99/102] keeping nss-3.109-1.5
+134	[   11s] [100/102] keeping glibc-devel-2.40-3.8
+135	[   11s] [101/102] keeping libsoftokn3-3.109-1.5
+136	[   11s] [102/102] keeping rpm-build-4.14.1.1-2.3
+137	[   11s] removing nis flags from /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.aarch64.20/etc/nsswitch.conf...
+138	[   11s] now finalizing build dir...
+139	[   13s] -----------------------------------------------------------------
+140	[   13s] ----- building libtbb.spec (user abuild)
+141	[   13s] -----------------------------------------------------------------
+142	[   13s] -----------------------------------------------------------------
+143	[   13s] + exec rpmbuild --define 'jobs 8' --define '_smp_mflags -j8' --define '_costomized_smp_mflags -j20' --define '_srcdefattr (-,root,root)' --nosignature --target=aarch64-tizen-linux --define '_build_create_debug 1' -ba /home/abuild/rpmbuild/SOURCES/libtbb.spec
+144	[   13s] error: parse error in expression
+145	[   13s] error: /home/abuild/rpmbuild/SOURCES/libtbb.spec:34: bad %if condition
+146	[   13s] Building target platforms: aarch64-tizen-linux
+147	[   13s] Building for target aarch64-tizen-linux
+148	[   13s] 
+149	[   13s] ip-192-168-56-145 failed "build libtbb.spec" at Wed Nov 11 05:34:19 UTC 2026.
+150	[   13s] 

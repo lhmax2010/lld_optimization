@@ -1,0 +1,65 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Dev/tizen-unified-dev_20261111.052449/builddata/buildlogs/standard/aarch64/failed/lapack.buildlog.txt
+Raw file: raw/logs/aarch64/lapack.log
+First actual error: original line 160
+Original line range: 120-177; total original lines: 177
+Context: 40 lines before/after where available; EOF limits the following context.
+Original text follows each tab; prefixed numbers are original line numbers.
+
+120	[    9s] [94/105] keeping elfutils-0.189-1.23
+121	[    9s] [95/105] keeping libncurses-6.6-2.5
+122	[    9s] [96/105] keeping less-685-1.1
+123	[    9s] [97/105] keeping libreadline-5.2-1.20
+124	[    9s] [98/105] keeping cmake-3.31.2-1.14
+125	[    9s] [99/105] keeping util-linux-2.41.2-1.12
+126	[    9s] [100/105] keeping util-linux-su-2.41.2-1.12
+127	[    9s] [101/105] keeping libxcrypt-devel-4.4.36-1.19
+128	[    9s] [102/105] keeping nss-3.109-1.5
+129	[    9s] [103/105] keeping glibc-devel-2.40-3.8
+130	[    9s] [104/105] keeping libsoftokn3-3.109-1.5
+131	[    9s] [105/105] keeping rpm-build-4.14.1.1-2.3
+132	[    9s] now installing cumulated packages
+133	[    9s] Preparing...                          ########################################
+134	[    9s] Updating / installing...
+135	[   10s] gcc-fortran-14.2.0-1.23               ########################################
+136	[   10s] removing nis flags from /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.aarch64.10/etc/nsswitch.conf...
+137	[   10s] now finalizing build dir...
+138	[   11s] -----------------------------------------------------------------
+139	[   11s] ----- building lapack.spec (user abuild)
+140	[   11s] -----------------------------------------------------------------
+141	[   11s] -----------------------------------------------------------------
+142	[   12s] + exec rpmbuild --define 'jobs 8' --define '_smp_mflags -j8' --define '_costomized_smp_mflags -j20' --define '_srcdefattr (-,root,root)' --nosignature --target=aarch64-tizen-linux --define '_build_create_debug 1' -ba /home/abuild/rpmbuild/SOURCES/lapack.spec
+143	[   12s] Building target platforms: aarch64-tizen-linux
+144	[   12s] Building for target aarch64-tizen-linux
+145	[   12s] Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.ZrK5IJ
+146	[   12s] + umask 022
+147	[   12s] + cd /home/abuild/rpmbuild/BUILD
+148	[   12s] + cd /home/abuild/rpmbuild/BUILD
+149	[   12s] + rm -rf lapack-3.7.1
+150	[   12s] + /bin/bzip2 -dc /home/abuild/rpmbuild/SOURCES/lapack-3.7.1.tar.bz2
+151	[   12s] + /bin/tar -xof -
+152	[   14s] + STATUS=0
+153	[   14s] + '[' 0 -ne 0 ']'
+154	[   14s] + cd lapack-3.7.1
+155	[   14s] + /bin/chmod -Rf a+rX,u+w,g-w,o-w .
+156	[   14s] + cp /home/abuild/rpmbuild/SOURCES/1001-TIZEN-LAPACK-GCC13.patch .
+157	[   14s] + patch -p1
+158	[   14s] patching file CMAKE/CheckLAPACKCompilerFlags.cmake
+159	[   14s] + exit 0
+160	[   14s] error: Too many levels of recursion in macro expansion. It is likely caused by recursive macro declaration.
+161	[   14s] Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.D6WXcG
+162	[   14s] + umask 022
+163	[   14s] + cd /home/abuild/rpmbuild/BUILD
+164	[   14s] + CFLAGS='-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -fmessage-length=0 -frecord-gcc-switches -Wl,-z,relro,--as-needed -feliminate-unused-debug-types -Wformat -march=armv8-a+fp+simd+crc+crypto -mtune=cortex-a57.cortex-a53 -g'
+165	[   14s] + export CFLAGS
+166	[   14s] + CXXFLAGS='-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -fmessage-length=0 -frecord-gcc-switches -Wl,-z,relro,--as-needed -feliminate-unused-debug-types -Wformat -march=armv8-a+fp+simd+crc+crypto -mtune=cortex-a57.cortex-a53 -g'
+167	[   14s] + export CXXFLAGS
+168	[   14s] /var/tmp/rpm-tmp.D6WXcG: line 31: unexpected EOF while looking for matching `}'
+169	[   14s] error: Bad exit status from /var/tmp/rpm-tmp.D6WXcG (%build)
+170	[   14s] 
+171	[   14s] 
+172	[   14s] RPM build errors:
+173	[   14s]     Too many levels of recursion in macro expansion. It is likely caused by recursive macro declaration.
+174	[   14s]     Bad exit status from /var/tmp/rpm-tmp.D6WXcG (%build)
+175	[   14s] 
+176	[   14s] ip-192-168-56-145 failed "build lapack.spec" at Wed Nov 11 05:33:46 UTC 2026.
+177	[   14s] 

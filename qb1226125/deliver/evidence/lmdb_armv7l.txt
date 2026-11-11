@@ -1,0 +1,65 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Dev/tizen-unified-dev_20261111.052449/builddata/buildlogs/standard/armv7l/failed/lmdb.buildlog.txt
+Raw file: raw/logs/armv7l/lmdb.log
+First actual error: original line 186
+Original line range: 146-203; total original lines: 203
+Context: 40 lines before/after where available; EOF limits the following context.
+Original text follows each tab; prefixed numbers are original line numbers.
+
+146	[   13s] + /bin/gzip -dc /home/abuild/rpmbuild/SOURCES/lmdb-0.9.17.tar.gz
+147	[   13s] + /bin/tar -xvvof -
+148	[   13s] x drwxrwxr-x  0 root   root        0 Oct 15 06:04 lmdb-0.9.17/
+149	[   13s] x drwxrwxr-x  0 root   root        0 Oct 15 06:04 lmdb-0.9.17/libraries/
+150	[   13s] x drwxrwxr-x  0 root   root        0 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/
+151	[   13s] x -rw-rw-r--  0 root   root      165 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/.gitignore
+152	[   13s] x -rw-rw-r--  0 root   root      715 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/COPYRIGHT
+153	[   13s] x -rw-rw-r--  0 root   root    67991 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/Doxyfile
+154	[   13s] x -rw-rw-r--  0 root   root     2214 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/LICENSE
+155	[   13s] x -rw-rw-r--  0 root   root     3489 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/Makefile
+156	[   13s] x -rw-rw-r--  0 root   root     8503 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/intro.doc
+157	[   13s] x -rw-rw-r--  0 root   root    75553 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/lmdb.h
+158	[   13s] x -rw-rw-r--  0 root   root   315993 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/mdb.c
+159	[   13s] x -rw-rw-r--  0 root   root     1533 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/mdb_copy.1
+160	[   13s] x -rw-rw-r--  0 root   root     1954 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/mdb_copy.c
+161	[   13s] x -rw-rw-r--  0 root   root     2197 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/mdb_dump.1
+162	[   13s] x -rw-rw-r--  0 root   root     6327 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/mdb_dump.c
+163	[   13s] x -rw-rw-r--  0 root   root     2307 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/mdb_load.1
+164	[   13s] x -rw-rw-r--  0 root   root    10582 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/mdb_load.c
+165	[   13s] x -rw-rw-r--  0 root   root     1780 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/mdb_stat.1
+166	[   13s] x -rw-rw-r--  0 root   root     6414 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/mdb_stat.c
+167	[   13s] x -rw-rw-r--  0 root   root     7577 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/midl.c
+168	[   13s] x -rw-rw-r--  0 root   root     6162 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/midl.h
+169	[   13s] x -rw-rw-r--  0 root   root     5552 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/mtest.c
+170	[   13s] x -rw-rw-r--  0 root   root     3486 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/mtest2.c
+171	[   13s] x -rw-rw-r--  0 root   root     3704 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/mtest3.c
+172	[   13s] x -rw-rw-r--  0 root   root     4791 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/mtest4.c
+173	[   13s] x -rw-rw-r--  0 root   root     3793 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/mtest5.c
+174	[   13s] x -rw-rw-r--  0 root   root     3953 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/mtest6.c
+175	[   13s] x -rw-rw-r--  0 root   root     2020 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/sample-bdb.txt
+176	[   13s] x -rw-rw-r--  0 root   root     1668 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/sample-mdb.txt
+177	[   13s] x -rw-rw-r--  0 root   root      623 Oct 15 06:04 lmdb-0.9.17/libraries/liblmdb/tooltag
+178	[   13s] x drwxrwxr-x  0 root   root        0 Oct 15 06:04 lmdb-0.9.17/packaging/
+179	[   13s] x -rw-rw-r--  0 root   root       71 Oct 15 06:04 lmdb-0.9.17/packaging/lmdb.manifest
+180	[   13s] x -rw-rw-r--  0 root   root     2910 Oct 15 06:04 lmdb-0.9.17/packaging/lmdb.spec
+181	[   13s] + STATUS=0
+182	[   13s] + '[' 0 -ne 0 ']'
+183	[   13s] + cd lmdb-0.9.17
+184	[   13s] + /bin/chmod -Rf a+rX,u+w,g-w,o-w .
+185	[   13s] + exit 0
+186	[   13s] error: Too many levels of recursion in macro expansion. It is likely caused by recursive macro declaration.
+187	[   13s] Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.VekMrc
+188	[   13s] + umask 022
+189	[   13s] + cd /home/abuild/rpmbuild/BUILD
+190	[   13s] + CFLAGS='-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -fmessage-length=0 -frecord-gcc-switches -Wl,-z,relro,--as-needed --param=ssp-buffer-size=4 -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -D_FILE_OFFSET_BITS=64 -g'
+191	[   13s] + export CFLAGS
+192	[   13s] + CXXFLAGS='-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -fmessage-length=0 -frecord-gcc-switches -Wl,-z,relro,--as-needed --param=ssp-buffer-size=4 -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -D_FILE_OFFSET_BITS=64 -g'
+193	[   13s] + export CXXFLAGS
+194	[   13s] /var/tmp/rpm-tmp.VekMrc: line 31: unexpected EOF while looking for matching `}'
+195	[   13s] error: Bad exit status from /var/tmp/rpm-tmp.VekMrc (%build)
+196	[   13s] 
+197	[   13s] 
+198	[   13s] RPM build errors:
+199	[   13s]     Too many levels of recursion in macro expansion. It is likely caused by recursive macro declaration.
+200	[   13s]     Bad exit status from /var/tmp/rpm-tmp.VekMrc (%build)
+201	[   13s] 
+202	[   13s] ip-192-168-56-60 failed "build lmdb.spec" at Wed Nov 11 05:59:08 UTC 2026.
+203	[   13s] 

@@ -1,0 +1,54 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Dev/tizen-unified-dev_20261111.052449/builddata/buildlogs/standard/x86_64/failed/libtbb.buildlog.txt
+Raw file: raw/logs/x86_64/libtbb.log
+First actual error: original line 134
+Original line range: 94-140; total original lines: 140
+Context: 40 lines before/after where available; EOF limits the following context.
+Original text follows each tab; prefixed numbers are original line numbers.
+
+94	[   14s] [69/101] keeping findutils-4.3.8-11.6
+95	[   14s] [70/101] keeping tar-1.17-3.1
+96	[   14s] [71/101] keeping which-2.17-11.1
+97	[   14s] [72/101] keeping autoconf-2.71-1.23
+98	[   14s] [73/101] keeping glibc-locale-2.40-3.8
+99	[   14s] [74/101] keeping gzip-1.3.12-1.21
+100	[   14s] [75/101] keeping libcc1-14.2.0-1.23
+101	[   14s] [76/101] keeping binutils-2.43-1.21
+102	[   14s] [77/101] keeping pam-1.7.2-1.7
+103	[   14s] [78/101] keeping libdw-0.189-1.23
+104	[   14s] [79/101] keeping libarchive-3.8.1-2.9
+105	[   14s] [80/101] keeping linux-glibc-devel-6.6-1.23
+106	[   14s] [81/101] keeping libarchive-tools-3.8.1-2.9
+107	[   14s] [82/101] keeping terminfo-base-full-6.6-2.5
+108	[   14s] [83/101] keeping automake-1.16.5-1.21
+109	[   14s] [84/101] keeping libasm-0.189-1.23
+110	[   14s] [85/101] keeping tzdata-2026d-1.1
+111	[   14s] [86/101] keeping gcc-14.2.0-1.23
+112	[   14s] [87/101] keeping rpm-4.14.1.1-2.3
+113	[   14s] [88/101] keeping libncurses6-6.6-2.5
+114	[   14s] [89/101] keeping libtool-2.5.4-2.4
+115	[   14s] [90/101] keeping build-20120927-1.1
+116	[   14s] [91/101] keeping elfutils-0.189-1.23
+117	[   14s] [92/101] keeping libncurses-6.6-2.5
+118	[   14s] [93/101] keeping less-685-1.1
+119	[   14s] [94/101] keeping libreadline-5.2-1.20
+120	[   14s] [95/101] keeping util-linux-2.41.2-1.13
+121	[   14s] [96/101] keeping util-linux-su-2.41.2-1.13
+122	[   14s] [97/101] keeping libxcrypt-devel-4.4.36-1.20
+123	[   14s] [98/101] keeping nss-3.109-1.5
+124	[   14s] [99/101] keeping glibc-devel-2.40-3.8
+125	[   14s] [100/101] keeping libsoftokn3-3.109-1.5
+126	[   14s] [101/101] keeping rpm-build-4.14.1.1-2.3
+127	[   14s] removing nis flags from /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.x86_64.3/etc/nsswitch.conf...
+128	[   14s] now finalizing build dir...
+129	[   15s] -----------------------------------------------------------------
+130	[   15s] ----- building libtbb.spec (user abuild)
+131	[   15s] -----------------------------------------------------------------
+132	[   15s] -----------------------------------------------------------------
+133	[   15s] + exec rpmbuild --define 'jobs 8' --define '_smp_mflags -j8' --define '_costomized_smp_mflags -j20' --define '_srcdefattr (-,root,root)' --nosignature --target=x86_64 --define '_build_create_debug 1' -ba /home/abuild/rpmbuild/SOURCES/libtbb.spec
+134	[   15s] error: parse error in expression
+135	[   15s] error: /home/abuild/rpmbuild/SOURCES/libtbb.spec:34: bad %if condition
+136	[   15s] Building target platforms: x86_64
+137	[   15s] Building for target x86_64
+138	[   15s] 
+139	[   15s] ip-192-168-56-183 failed "build libtbb.spec" at Wed Nov 11 05:32:01 UTC 2026.
+140	[   15s] 

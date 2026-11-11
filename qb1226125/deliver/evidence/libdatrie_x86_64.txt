@@ -1,0 +1,54 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Dev/tizen-unified-dev_20261111.052449/builddata/buildlogs/standard/x86_64/failed/libdatrie.buildlog.txt
+Raw file: raw/logs/x86_64/libdatrie.log
+First actual error: original line 132
+Original line range: 92-138; total original lines: 138
+Context: 40 lines before/after where available; EOF limits the following context.
+Original text follows each tab; prefixed numbers are original line numbers.
+
+92	[    4s] [69/101] keeping findutils-4.3.8-11.6
+93	[    4s] [70/101] keeping tar-1.17-3.1
+94	[    4s] [71/101] keeping which-2.17-11.1
+95	[    4s] [72/101] keeping autoconf-2.71-1.23
+96	[    4s] [73/101] keeping glibc-locale-2.40-3.8
+97	[    4s] [74/101] keeping gzip-1.3.12-1.21
+98	[    4s] [75/101] keeping libcc1-14.2.0-1.23
+99	[    4s] [76/101] keeping binutils-2.43-1.21
+100	[    4s] [77/101] keeping pam-1.7.2-1.7
+101	[    4s] [78/101] keeping libdw-0.189-1.23
+102	[    4s] [79/101] keeping libarchive-3.8.1-2.9
+103	[    4s] [80/101] keeping linux-glibc-devel-6.6-1.23
+104	[    4s] [81/101] keeping libarchive-tools-3.8.1-2.9
+105	[    4s] [82/101] keeping terminfo-base-full-6.6-2.5
+106	[    4s] [83/101] keeping automake-1.16.5-1.21
+107	[    4s] [84/101] keeping libasm-0.189-1.23
+108	[    4s] [85/101] keeping tzdata-2026d-1.1
+109	[    4s] [86/101] keeping gcc-14.2.0-1.23
+110	[    4s] [87/101] keeping rpm-4.14.1.1-2.3
+111	[    4s] [88/101] keeping libncurses6-6.6-2.5
+112	[    4s] [89/101] keeping libtool-2.5.4-2.4
+113	[    4s] [90/101] keeping build-20120927-1.1
+114	[    4s] [91/101] keeping elfutils-0.189-1.23
+115	[    4s] [92/101] keeping libncurses-6.6-2.5
+116	[    4s] [93/101] keeping less-685-1.1
+117	[    4s] [94/101] keeping libreadline-5.2-1.20
+118	[    4s] [95/101] keeping util-linux-2.41.2-1.13
+119	[    4s] [96/101] keeping util-linux-su-2.41.2-1.13
+120	[    4s] [97/101] keeping libxcrypt-devel-4.4.36-1.20
+121	[    4s] [98/101] keeping nss-3.109-1.5
+122	[    4s] [99/101] keeping glibc-devel-2.40-3.8
+123	[    4s] [100/101] keeping libsoftokn3-3.109-1.5
+124	[    4s] [101/101] keeping rpm-build-4.14.1.1-2.3
+125	[    4s] removing nis flags from /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.x86_64.7/etc/nsswitch.conf...
+126	[    4s] now finalizing build dir...
+127	[    5s] -----------------------------------------------------------------
+128	[    5s] ----- building libdatrie.spec (user abuild)
+129	[    5s] -----------------------------------------------------------------
+130	[    5s] -----------------------------------------------------------------
+131	[    5s] + exec rpmbuild --define 'jobs 8' --define '_smp_mflags -j8' --define '_costomized_smp_mflags -j20' --define '_srcdefattr (-,root,root)' --nosignature --target=x86_64 --define '_build_create_debug 1' -ba /home/abuild/rpmbuild/SOURCES/libdatrie.spec
+132	[    5s] error: parse error in expression
+133	[    5s] error: /home/abuild/rpmbuild/SOURCES/libdatrie.spec:3: bad %if condition
+134	[    5s] Building target platforms: x86_64
+135	[    5s] Building for target x86_64
+136	[    5s] 
+137	[    5s] ip-192-168-56-183 failed "build libdatrie.spec" at Wed Nov 11 05:40:36 UTC 2026.
+138	[    5s] 

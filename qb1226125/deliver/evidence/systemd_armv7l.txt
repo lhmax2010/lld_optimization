@@ -1,0 +1,54 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Dev/tizen-unified-dev_20261111.052449/builddata/buildlogs/standard/armv7l/failed/systemd.buildlog.txt
+Raw file: raw/logs/armv7l/systemd.log
+First actual error: original line 260
+Original line range: 220-266; total original lines: 266
+Context: 40 lines before/after where available; EOF limits the following context.
+Original text follows each tab; prefixed numbers are original line numbers.
+
+220	[   14s] dlog-logger-11.0.0-1                  ########################################
+221	[   14s] libdlog-11.0.0-1                      ########################################
+222	[   14s] capi-system-resource-1.0.0-0          ########################################
+223	[   14s] libdbuspolicy-serializer-1.2.0-0      ########################################
+224	[   14s] libgcrypt-1.11.0-1.1                  ########################################
+225	[   14s] libgpg-error-devel-1.51-1.1           ########################################
+226	[   14s] cynara-db-migration-0.27.0-1          ########################################
+227	[   15s] libcynara-commons-0.27.0-1            ########################################
+228	[   15s] libcynara-client-helpers-0.27.0-1     ########################################
+229	[   15s] libcynara-client-0.27.0-1             ########################################
+230	[   16s] libdbuspolicy-1.2.0-0                 ########################################
+231	[   16s] libkmod-34.2-2.1                      ########################################
+232	[   16s] ninja-1.13.1-1.19                     ########################################
+233	[   16s] db4-4.8.30.NC-2.6                     ########################################
+234	[   16s] libpython-2.7.18-1.20                 ########################################
+235	[   17s] libopenssl11-1.1.1w-1.21              ########################################
+236	[   17s] capi-base-common-0.4.90-1             ########################################
+237	[   17s] capi-base-common-devel-0.4.90-1       ########################################
+238	[   17s] libdlog-devel-11.0.0-1                ########################################
+239	[   18s] meson-1.9.1-1.13                      ########################################
+240	[   18s] libkmod-devel-34.2-2.1                ########################################
+241	[   18s] libdbuspolicy-devel-1.2.0-0           ########################################
+242	[   18s] libacl-devel-2.3.2-1.20               ########################################
+243	[   18s] libcap-devel-2.73-1.20                ########################################
+244	[   18s] pam-devel-1.7.2-1.7                   ########################################
+245	[   20s] python-2.7.18-1.20                    ########################################
+246	[   20s] libgcrypt-devel-1.11.0-1.1            ########################################
+247	[   20s] shared-mime-info-1.7-0                ########################################
+248	[   32s] rsync-3.4.1-1                         ########################################
+249	[   32s] acl-2.3.2-1.20                        ########################################
+250	[   32s] shadow-utils-4.20.2-1.1               ########################################
+251	[   32s] gperf-3.0.4-1                         ########################################
+252	[   32s] Running libcynara-client-helpers %posttrans script
+253	[   33s] removing nis flags from /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.1/etc/nsswitch.conf...
+254	[   33s] now finalizing build dir...
+255	[   34s] -----------------------------------------------------------------
+256	[   34s] ----- building systemd.spec (user abuild)
+257	[   34s] -----------------------------------------------------------------
+258	[   34s] -----------------------------------------------------------------
+259	[   34s] + exec rpmbuild --define 'jobs 8' --define '_smp_mflags -j8' --define '_costomized_smp_mflags -j20' --define '_srcdefattr (-,root,root)' --nosignature --target=armv7l-tizen-linux --define '_build_create_debug 1' -ba /home/abuild/rpmbuild/SOURCES/systemd.spec
+260	[   34s] error: parse error in expression
+261	[   34s] error: /home/abuild/rpmbuild/SOURCES/systemd.spec:323: bad %if condition
+262	[   34s] Building target platforms: armv7l-tizen-linux
+263	[   34s] Building for target armv7l-tizen-linux
+264	[   34s] 
+265	[   34s] ip-192-168-56-60 failed "build systemd.spec" at Wed Nov 11 06:17:27 UTC 2026.
+266	[   34s] 

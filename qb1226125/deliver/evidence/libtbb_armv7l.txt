@@ -1,0 +1,54 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Dev/tizen-unified-dev_20261111.052449/builddata/buildlogs/standard/armv7l/failed/libtbb.buildlog.txt
+Raw file: raw/logs/armv7l/libtbb.log
+First actual error: original line 134
+Original line range: 94-140; total original lines: 140
+Context: 40 lines before/after where available; EOF limits the following context.
+Original text follows each tab; prefixed numbers are original line numbers.
+
+94	[    9s] [70/102] keeping file-5.46-1.20
+95	[    9s] [71/102] keeping findutils-4.3.8-11.6
+96	[    9s] [72/102] keeping glibc-locale-2.40-3.8
+97	[    9s] [73/102] keeping tar-1.17-3.1
+98	[    9s] [74/102] keeping which-2.17-11.1
+99	[    9s] [75/102] keeping binutils-2.43-1.22
+100	[    9s] [76/102] keeping gzip-1.3.12-1.20
+101	[    9s] [77/102] keeping pam-1.7.2-1.7
+102	[    9s] [78/102] keeping libdw-0.189-1.23
+103	[    9s] [79/102] keeping gcc-14.2.0-1.23
+104	[    9s] [80/102] keeping libarchive-3.8.1-2.9
+105	[    9s] [81/102] keeping linux-glibc-devel-6.6-1.23
+106	[    9s] [82/102] keeping qemu-accel-x86_64-armv7l-0.4-3.3
+107	[    9s] [83/102] keeping terminfo-base-full-6.6-2.5
+108	[    9s] [84/102] keeping automake-1.16.5-1.21
+109	[    9s] [85/102] keeping libarchive-tools-3.8.1-2.9
+110	[    9s] [86/102] keeping libasm-0.189-1.23
+111	[    9s] [87/102] keeping tzdata-2026d-1.1
+112	[    9s] [88/102] keeping rpm-4.14.1.1-2.3
+113	[    9s] [89/102] keeping libncurses6-6.6-2.5
+114	[    9s] [90/102] keeping libtool-2.5.4-2.4
+115	[    9s] [91/102] keeping build-20120927-1.1
+116	[    9s] [92/102] keeping elfutils-0.189-1.23
+117	[    9s] [93/102] keeping libncurses-6.6-2.5
+118	[    9s] [94/102] keeping less-685-1.1
+119	[    9s] [95/102] keeping libreadline-5.2-1.21
+120	[    9s] [96/102] keeping util-linux-2.41.2-1.14
+121	[    9s] [97/102] keeping util-linux-su-2.41.2-1.14
+122	[    9s] [98/102] keeping libxcrypt-devel-4.4.36-1.20
+123	[    9s] [99/102] keeping nss-3.109-1.5
+124	[    9s] [100/102] keeping glibc-devel-2.40-3.8
+125	[    9s] [101/102] keeping libsoftokn3-3.109-1.5
+126	[    9s] [102/102] keeping rpm-build-4.14.1.1-2.3
+127	[    9s] removing nis flags from /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.4/etc/nsswitch.conf...
+128	[    9s] now finalizing build dir...
+129	[   11s] -----------------------------------------------------------------
+130	[   11s] ----- building libtbb.spec (user abuild)
+131	[   11s] -----------------------------------------------------------------
+132	[   11s] -----------------------------------------------------------------
+133	[   11s] + exec rpmbuild --define 'jobs 8' --define '_smp_mflags -j8' --define '_costomized_smp_mflags -j20' --define '_srcdefattr (-,root,root)' --nosignature --target=armv7l-tizen-linux --define '_build_create_debug 1' -ba /home/abuild/rpmbuild/SOURCES/libtbb.spec
+134	[   11s] error: parse error in expression
+135	[   11s] error: /home/abuild/rpmbuild/SOURCES/libtbb.spec:34: bad %if condition
+136	[   11s] Building target platforms: armv7l-tizen-linux
+137	[   11s] Building for target armv7l-tizen-linux
+138	[   11s] 
+139	[   11s] ip-192-168-56-60 failed "build libtbb.spec" at Wed Nov 11 05:33:53 UTC 2026.
+140	[   11s] 

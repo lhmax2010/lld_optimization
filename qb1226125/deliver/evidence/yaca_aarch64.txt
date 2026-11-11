@@ -1,0 +1,65 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Dev/tizen-unified-dev_20261111.052449/builddata/buildlogs/standard/aarch64/failed/yaca.buildlog.txt
+Raw file: raw/logs/aarch64/yaca.log
+First actual error: original line 260
+Original line range: 220-277; total original lines: 277
+Context: 40 lines before/after where available; EOF limits the following context.
+Original text follows each tab; prefixed numbers are original line numbers.
+
+220	[   28s] boost-timer-1.83.0-1.2                ########################################
+221	[   28s] boost-url-1.83.0-1.2                  ########################################
+222	[   29s] boost_stacktrace-1.83.0-1.2           ########################################
+223	[   29s] boost-iostreams-1.83.0-1.2            ########################################
+224	[   30s] zlib-devel-1.3.1-1.22                 ########################################
+225	[   32s] libicu-78.1-1.6                       ########################################
+226	[   32s] boost-locale-1.83.0-1.2               ########################################
+227	[   32s] boost-nowide-1.83.0-1.2               ########################################
+228	[   32s] boost-json-1.83.0-1.2                 ########################################
+229	[   33s] libpython3_141_0-3.14.2-1.18          ########################################
+230	[   33s] libffi-3.4.7-1.20                     ########################################
+231	[   35s] python3-base-3.14.2-1.18              ########################################
+232	[   35s] python3-3.14.2-1.21                   ########################################
+233	[   35s] capi-base-common-0.4.90-1             ########################################
+234	[   35s] capi-base-common-devel-0.4.90-1       ########################################
+235	[   36s] python3-setuptools-80.9.0-1.13        ########################################
+236	[   39s] boost-devel-1.83.0-1.2                ########################################
+237	[   40s] libopenssl3-devel-3.5.9-1.5           ########################################
+238	[   42s] cmake-3.31.2-1.14                     ########################################
+239	[   43s] removing nis flags from /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.aarch64.17/etc/nsswitch.conf...
+240	[   43s] now finalizing build dir...
+241	[   45s] -----------------------------------------------------------------
+242	[   45s] ----- building yaca.spec (user abuild)
+243	[   45s] -----------------------------------------------------------------
+244	[   45s] -----------------------------------------------------------------
+245	[   45s] + exec rpmbuild --define 'jobs 8' --define '_smp_mflags -j8' --define '_costomized_smp_mflags -j20' --define '_srcdefattr (-,root,root)' --nosignature --target=aarch64-tizen-linux --define '_build_create_debug 1' -ba /home/abuild/rpmbuild/SOURCES/yaca.spec
+246	[   46s] Building target platforms: aarch64-tizen-linux
+247	[   46s] Building for target aarch64-tizen-linux
+248	[   46s] Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.nKFBfH
+249	[   46s] + umask 022
+250	[   46s] + cd /home/abuild/rpmbuild/BUILD
+251	[   46s] + cd /home/abuild/rpmbuild/BUILD
+252	[   46s] + rm -rf yaca-0.0.6
+253	[   46s] + /bin/tar -xof -
+254	[   46s] + /bin/gzip -dc /home/abuild/rpmbuild/SOURCES/yaca-0.0.6.tar.gz
+255	[   46s] + STATUS=0
+256	[   46s] + '[' 0 -ne 0 ']'
+257	[   46s] + cd yaca-0.0.6
+258	[   46s] + /bin/chmod -Rf a+rX,u+w,g-w,o-w .
+259	[   46s] + exit 0
+260	[   46s] error: Too many levels of recursion in macro expansion. It is likely caused by recursive macro declaration.
+261	[   46s] Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.cXfhOv
+262	[   46s] + umask 022
+263	[   46s] + cd /home/abuild/rpmbuild/BUILD
+264	[   46s] + CFLAGS='-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -fmessage-length=0 -frecord-gcc-switches -Wl,-z,relro,--as-needed -feliminate-unused-debug-types -Wformat -march=armv8-a+fp+simd+crc+crypto -mtune=cortex-a57.cortex-a53 -g'
+265	[   46s] + export CFLAGS
+266	[   46s] + CXXFLAGS='-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -fmessage-length=0 -frecord-gcc-switches -Wl,-z,relro,--as-needed -feliminate-unused-debug-types -Wformat -march=armv8-a+fp+simd+crc+crypto -mtune=cortex-a57.cortex-a53 -g'
+267	[   46s] + export CXXFLAGS
+268	[   46s] /var/tmp/rpm-tmp.cXfhOv: line 31: unexpected EOF while looking for matching `}'
+269	[   46s] error: Bad exit status from /var/tmp/rpm-tmp.cXfhOv (%build)
+270	[   46s] 
+271	[   46s] 
+272	[   46s] RPM build errors:
+273	[   46s]     Too many levels of recursion in macro expansion. It is likely caused by recursive macro declaration.
+274	[   46s]     Bad exit status from /var/tmp/rpm-tmp.cXfhOv (%build)
+275	[   46s] 
+276	[   46s] ip-192-168-56-145 failed "build yaca.spec" at Wed Nov 11 05:45:45 UTC 2026.
+277	[   46s] 

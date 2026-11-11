@@ -1,0 +1,54 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Dev/tizen-unified-dev_20261111.052449/builddata/buildlogs/standard/armv7l/failed/libdatrie.buildlog.txt
+Raw file: raw/logs/armv7l/libdatrie.log
+First actual error: original line 165
+Original line range: 125-171; total original lines: 171
+Context: 40 lines before/after where available; EOF limits the following context.
+Original text follows each tab; prefixed numbers are original line numbers.
+
+125	[   16s] [70/102] keeping file-5.46-1.20
+126	[   16s] [71/102] keeping findutils-4.3.8-11.6
+127	[   16s] [72/102] keeping glibc-locale-2.40-3.8
+128	[   16s] [73/102] keeping tar-1.17-3.1
+129	[   16s] [74/102] keeping which-2.17-11.1
+130	[   16s] [75/102] keeping binutils-2.43-1.22
+131	[   16s] [76/102] keeping gzip-1.3.12-1.20
+132	[   16s] [77/102] keeping pam-1.7.2-1.7
+133	[   16s] [78/102] keeping libdw-0.189-1.23
+134	[   16s] [79/102] keeping gcc-14.2.0-1.23
+135	[   16s] [80/102] keeping libarchive-3.8.1-2.9
+136	[   16s] [81/102] keeping linux-glibc-devel-6.6-1.23
+137	[   16s] [82/102] keeping qemu-accel-x86_64-armv7l-0.4-3.3
+138	[   16s] [83/102] keeping terminfo-base-full-6.6-2.5
+139	[   16s] [84/102] keeping automake-1.16.5-1.21
+140	[   16s] [85/102] keeping libarchive-tools-3.8.1-2.9
+141	[   16s] [86/102] keeping libasm-0.189-1.23
+142	[   16s] [87/102] keeping tzdata-2026d-1.1
+143	[   16s] [88/102] keeping rpm-4.14.1.1-2.3
+144	[   16s] [89/102] keeping libncurses6-6.6-2.5
+145	[   16s] [90/102] keeping libtool-2.5.4-2.4
+146	[   16s] [91/102] keeping build-20120927-1.1
+147	[   16s] [92/102] keeping elfutils-0.189-1.23
+148	[   16s] [93/102] keeping libncurses-6.6-2.5
+149	[   16s] [94/102] keeping less-685-1.1
+150	[   16s] [95/102] keeping libreadline-5.2-1.21
+151	[   16s] [96/102] keeping util-linux-2.41.2-1.14
+152	[   16s] [97/102] keeping util-linux-su-2.41.2-1.14
+153	[   16s] [98/102] keeping libxcrypt-devel-4.4.36-1.20
+154	[   16s] [99/102] keeping nss-3.109-1.5
+155	[   16s] [100/102] keeping glibc-devel-2.40-3.8
+156	[   16s] [101/102] keeping libsoftokn3-3.109-1.5
+157	[   16s] [102/102] keeping rpm-build-4.14.1.1-2.3
+158	[   16s] removing nis flags from /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.9/etc/nsswitch.conf...
+159	[   16s] now finalizing build dir...
+160	[   18s] -----------------------------------------------------------------
+161	[   18s] ----- building libdatrie.spec (user abuild)
+162	[   18s] -----------------------------------------------------------------
+163	[   18s] -----------------------------------------------------------------
+164	[   18s] + exec rpmbuild --define 'jobs 8' --define '_smp_mflags -j8' --define '_costomized_smp_mflags -j20' --define '_srcdefattr (-,root,root)' --nosignature --target=armv7l-tizen-linux --define '_build_create_debug 1' -ba /home/abuild/rpmbuild/SOURCES/libdatrie.spec
+165	[   18s] error: parse error in expression
+166	[   18s] error: /home/abuild/rpmbuild/SOURCES/libdatrie.spec:3: bad %if condition
+167	[   18s] Building target platforms: armv7l-tizen-linux
+168	[   18s] Building for target armv7l-tizen-linux
+169	[   18s] 
+170	[   18s] ip-192-168-56-60 failed "build libdatrie.spec" at Wed Nov 11 05:49:29 UTC 2026.
+171	[   18s] 

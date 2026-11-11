@@ -1,0 +1,69 @@
+Source URL: https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Dev/tizen-unified-dev_20261111.052449/builddata/buildlogs/standard/aarch64/failed/openblas.buildlog.txt
+Raw file: raw/logs/aarch64/openblas.log
+First actual error: original line 176
+Original line range: 136-197; total original lines: 197
+Context: 40 lines before/after where available; EOF limits the following context.
+Original text follows each tab; prefixed numbers are original line numbers.
+
+136	[    8s] now installing cumulated packages
+137	[    8s] Preparing...                          ########################################
+138	[    8s] Updating / installing...
+139	[    9s] gcc-fortran-14.2.0-1.23               ########################################
+140	[    9s] removing nis flags from /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.aarch64.28/etc/nsswitch.conf...
+141	[    9s] now finalizing build dir...
+142	[   10s] -----------------------------------------------------------------
+143	[   10s] ----- building openblas.spec (user abuild)
+144	[   10s] -----------------------------------------------------------------
+145	[   10s] -----------------------------------------------------------------
+146	[   10s] + exec rpmbuild --define 'jobs 8' --define '_smp_mflags -j8' --define '_costomized_smp_mflags -j20' --define '_srcdefattr (-,root,root)' --nosignature --target=aarch64-tizen-linux --define '_build_create_debug 1' -ba /home/abuild/rpmbuild/SOURCES/openblas.spec
+147	[   10s] warning: line 49: It's not recommended to have unversioned Obsoletes: Obsoletes:      libopenblas0
+148	[   10s] warning: line 50: It's not recommended to have unversioned Obsoletes: Obsoletes:      libopenblaso0
+149	[   10s] warning: line 73: It's not recommended to have unversioned Obsoletes: Obsoletes:      libopenblas0
+150	[   10s] warning: line 74: It's not recommended to have unversioned Obsoletes: Obsoletes:      libopenblasp0
+151	[   10s] Building target platforms: aarch64-tizen-linux
+152	[   10s] Building for target aarch64-tizen-linux
+153	[   10s] Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.kY3rLc
+154	[   10s] + umask 022
+155	[   10s] + cd /home/abuild/rpmbuild/BUILD
+156	[   10s] + cd /home/abuild/rpmbuild/BUILD
+157	[   10s] + rm -rf openblas-0.3.21
+158	[   10s] + /bin/gzip -dc /home/abuild/rpmbuild/SOURCES/openblas-0.3.21.tar.gz
+159	[   10s] + /bin/tar -xof -
+160	[   12s] + STATUS=0
+161	[   12s] + '[' 0 -ne 0 ']'
+162	[   12s] + cd openblas-0.3.21
+163	[   12s] + /bin/chmod -Rf a+rX,u+w,g-w,o-w .
+164	[   12s] + echo 'Patch #0 (0001-Update-Makefile.system.patch):'
+165	[   12s] Patch #0 (0001-Update-Makefile.system.patch):
+166	[   12s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+167	[   12s] patching file Makefile.system
+168	[   12s] + cp /home/abuild/rpmbuild/SOURCES/openblas.manifest .
+169	[   12s] + sed -i 's|ctest utest|ctest|' Makefile
+170	[   12s] + sed -i 's|tests shared|shared|' Makefile
+171	[   12s] + cd ..
+172	[   12s] + cp -ar openblas-0.3.21 openmp
+173	[   13s] + cp -ar openblas-0.3.21 pthreads
+174	[   14s] + cp -ar openblas-0.3.21 serial
+175	[   15s] + exit 0
+176	[   15s] error: Too many levels of recursion in macro expansion. It is likely caused by recursive macro declaration.
+177	[   15s] Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.e8qKG5
+178	[   15s] + umask 022
+179	[   15s] + cd /home/abuild/rpmbuild/BUILD
+180	[   15s] + CFLAGS='-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -fmessage-length=0 -frecord-gcc-switches -Wl,-z,relro,--as-needed -feliminate-unused-debug-types -Wformat -march=armv8-a+fp+simd+crc+crypto -mtune=cortex-a57.cortex-a53 -g'
+181	[   15s] + export CFLAGS
+182	[   15s] + CXXFLAGS='-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -fmessage-length=0 -frecord-gcc-switches -Wl,-z,relro,--as-needed -feliminate-unused-debug-types -Wformat -march=armv8-a+fp+simd+crc+crypto -mtune=cortex-a57.cortex-a53 -g'
+183	[   15s] + export CXXFLAGS
+184	[   15s] /var/tmp/rpm-tmp.e8qKG5: line 31: unexpected EOF while looking for matching `}'
+185	[   15s] error: Bad exit status from /var/tmp/rpm-tmp.e8qKG5 (%build)
+186	[   15s] 
+187	[   15s] 
+188	[   15s] RPM build errors:
+189	[   15s]     line 49: It's not recommended to have unversioned Obsoletes: Obsoletes:      libopenblas0
+190	[   15s]     line 50: It's not recommended to have unversioned Obsoletes: Obsoletes:      libopenblaso0
+191	[   15s]     line 73: It's not recommended to have unversioned Obsoletes: Obsoletes:      libopenblas0
+192	[   15s]     line 74: It's not recommended to have unversioned Obsoletes: Obsoletes:      libopenblasp0
+193	[   15s]     Too many levels of recursion in macro expansion. It is likely caused by recursive macro declaration.
+194	[   15s]     Bad exit status from /var/tmp/rpm-tmp.e8qKG5 (%build)
+195	[   15s] 
+196	[   15s] ip-192-168-56-145 failed "build openblas.spec" at Wed Nov 11 05:34:01 UTC 2026.
+197	[   15s] 
