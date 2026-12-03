@@ -1,0 +1,34 @@
+[
+  {
+    "package": "libphonenumber",
+    "path": "/usr/lib/libgeocoding.so.7.0",
+    "soname_equal": true,
+    "needed_equal": true,
+    "exports_equal": true,
+    "version_needs_removed": [
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.32",
+        0
+      ]
+    ],
+    "version_needs_added": [],
+    "hardening_equal": true
+  },
+  {
+    "package": "libphonenumber",
+    "path": "/usr/lib/libphonenumber.so.7.0",
+    "soname_equal": true,
+    "needed_equal": true,
+    "exports_equal": true,
+    "version_needs_removed": [
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.32",
+        0
+      ]
+    ],
+    "version_needs_added": [],
+    "hardening_equal": true
+  }
+]

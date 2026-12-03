@@ -1,0 +1,693 @@
+[    0s] on X86_64, no limit mem size
+[    0s] Using BUILD_ROOT=/data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.14
+[    0s] Using BUILD_ARCH=armv7l:armv7el:armv6l:armv5tejl:armv5tel:armv5l:armv4tl:armv4l:armv3l:noarch
+[    0s] 
+[    0s] 
+[    0s] ip-192-168-56-76 started "build libphonenumber.spec" at Wed Dec  2 10:13:51 UTC 2026.
+[    0s] 
+[    0s] 
+[    0s] processing recipe /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/sources/tizen_unified_toolchain_standard/libphonenumber-7.0.6-1/libphonenumber.spec ...
+[    0s] init_buildsystem --configdir /usr/lib/build/configs --cachedir /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/cache --define jobs 8 --define _smp_mflags -j8 --define _costomized_smp_mflags -j20 --repository /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/repos/tizen_unified_toolchain_standard/armv7l/RPMS --repository http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261202.015542/repos/standard/packages/ --repository http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261202.015542/repos/standard/debug/ /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/sources/tizen_unified_toolchain_standard/libphonenumber-7.0.6-1/libphonenumber.spec build ...
+[    0s] initializing /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.14/.srcfiles.cache ...
+[    1s] /usr/lib/build/createdirdeps --oldfile /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.14/.srcfiles.cache /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/repos/tizen_unified_toolchain_standard/armv7l/RPMS
+[    1s] /usr/lib/build/createrepomddeps --cachedir=/data/workspace/gbsbuild-ROOT/GBS-ROOT/local/cache http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261202.015542/repos/standard/packages/
+[    3s] /usr/lib/build/createrepomddeps --cachedir=/data/workspace/gbsbuild-ROOT/GBS-ROOT/local/cache http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261202.015542/repos/standard/debug/
+[    4s] expanding package dependencies...
+[    5s] copying qemu
+[    5s] 
+[    5s] registering binfmt handlers for cross build
+[    5s] calculating packages to download...
+[   13s] reordering...cycle: glibc-devel -> libxcrypt-devel
+[   13s]   breaking dependency libxcrypt-devel -> glibc-devel
+[   13s] cycle: clang -> llvm
+[   13s]   breaking dependency llvm -> clang
+[   13s] cycle: clang -> llvm -> lldb
+[   13s]   breaking dependency llvm -> lldb
+[   13s] cycle: libsoftokn3 -> nss
+[   13s]   breaking dependency nss -> libsoftokn3
+[   13s] reordering done
+[   15s] [1/163] cumulate boost-license-1.83.0-1.1
+[   15s] [2/163] keeping libmagic-data-5.46-2.8
+[   15s] [3/163] keeping linux-glibc-devel-6.6-1.19
+[   15s] [4/163] keeping setup-0.9-1.20
+[   15s] [5/163] keeping filesystem-3.1-1.1
+[   15s] [6/163] keeping glibc-2.40-1.15
+[   15s] [7/163] keeping libatomic-14.2.0-1.13
+[   15s] [8/163] keeping libgcc-14.2.0-1.13
+[   15s] [9/163] cumulate boost-date-time-1.83.0-1.1
+[   15s] [10/163] cumulate boost-system-1.83.0-1.1
+[   15s] [11/163] keeping bash-3.2.57-2.9
+[   15s] [12/163] keeping cpio-2.8-1.1
+[   15s] [13/163] keeping ctags-6.2.20251026.0-1.1
+[   15s] [14/163] keeping diffutils-3.10-1.1
+[   15s] [15/163] keeping gdbm-1.8.3-1.20
+[   15s] [16/163] keeping hostname-3.23-1.1
+[   15s] [17/163] keeping libattr-2.5.1-1.17
+[   15s] [18/163] keeping libblkid-2.41.2-1.12
+[   15s] [19/163] keeping libbz2-1.0.8-1.18
+[   15s] [20/163] keeping libcap-2.78-1.16
+[   15s] [21/163] cumulate libexpat-2.7.3-1.20
+[   15s] [22/163] keeping libfreebl3-3.132-1.1
+[   15s] [23/163] keeping libgfortran-14.2.0-1.13
+[   15s] [24/163] keeping libgomp-14.2.0-1.13
+[   15s] [25/163] keeping libitm-14.2.0-1.13
+[   15s] [26/163] keeping libltdl-2.5.4-1.14
+[   15s] [27/163] keeping liblua-5.1.5-1.15
+[   15s] [28/163] keeping liblzma-5.8.1-1.13
+[   15s] [29/163] keeping libopenssl3-3.5.9-1.17
+[   15s] [30/163] keeping libpcre-8.45-1.17
+[   15s] [31/163] keeping libpopt-1.16-1.15
+[   15s] [32/163] keeping libsmack-1.3.1-1.15
+[   15s] [33/163] keeping libsmartcols-2.41.2-1.12
+[   15s] [34/163] keeping libsqlite-3.51.0-1.17
+[   15s] [35/163] keeping libstdc++-14.2.0-1.13
+[   15s] [36/163] keeping libuuid-2.41.2-1.12
+[   15s] [37/163] keeping libxcrypt-4.5.2-1.18
+[   15s] [38/163] keeping libxml2-2.15.1-1.15
+[   15s] [39/163] keeping libzstd1-1.5.7-1.15
+[   15s] [40/163] keeping m4-1.4.20-1.1
+[   15s] [41/163] keeping net-tools-2.0_20121208git-1.1
+[   15s] [42/163] keeping nspr-4.36-1.1
+[   15s] [43/163] keeping patch-2.8-1.15
+[   15s] [44/163] keeping pkg-config-0.29.2-1.18
+[   15s] [45/163] keeping update-alternatives-1.22.21-1.1
+[   15s] [46/163] keeping zlib-1.3.1-2.6
+[   15s] [47/163] keeping build-compare-2023.06.18-1.5
+[   15s] [48/163] keeping clang-accel-x86_64-armv7l-0.4-2.3
+[   15s] [49/163] keeping libstdc++-devel-14.2.0-1.13
+[   15s] [50/163] keeping qemu-linux-user-x86_64-cross-9.2.3.1-3.4
+[   15s] [51/163] keeping cpp-14.2.0-1.13
+[   15s] [52/163] keeping gcc-c++-14.2.0-1.13
+[   15s] [53/163] keeping unzip-610c25-1.16
+[   15s] [54/163] cumulate abseil-cpp-20250814.1-1.1
+[   15s] [55/163] keeping binutils-libs-2.43-1.19
+[   15s] [56/163] cumulate boost-context-1.83.0-1.1
+[   15s] [57/163] cumulate boost-json-1.83.0-1.1
+[   15s] [58/163] cumulate boost-nowide-1.83.0-1.1
+[   15s] [59/163] keeping dash-0.5.13.4-1.1
+[   15s] [60/163] cumulate gtest-1.15.2-0
+[   15s] [61/163] keeping libacl-2.3.2-1.15
+[   15s] [62/163] keeping libcc1-14.2.0-1.13
+[   15s] [63/163] keeping libelf-0.189-2.4
+[   15s] [64/163] cumulate libicu-78.1-1.1
+[   15s] [65/163] keeping liblastlog2-2.41.2-1.12
+[   15s] [66/163] keeping libmount-2.41.2-1.12
+[   15s] [67/163] keeping make-4.4.1-1.14
+[   15s] [68/163] keeping nss-certs-3.132-1.1
+[   15s] [69/163] keeping smack-1.3.1-1.15
+[   15s] [70/163] cumulate boost-atomic-1.83.0-1.1
+[   15s] [71/163] cumulate boost-chrono-1.83.0-1.1
+[   15s] [72/163] cumulate boost-container-1.83.0-1.1
+[   15s] [73/163] cumulate boost-contract-1.83.0-1.1
+[   15s] [74/163] cumulate boost-filesystem-1.83.0-1.1
+[   15s] [75/163] cumulate boost-graph-1.83.0-1.1
+[   15s] [76/163] cumulate boost-math-1.83.0-1.1
+[   16s] [77/163] cumulate boost-program-options-1.83.0-1.1
+[   16s] [78/163] cumulate boost-python3-1.83.0-1.1
+[   16s] [79/163] cumulate boost-random-1.83.0-1.1
+[   16s] [80/163] cumulate boost-regex-1.83.0-1.1
+[   16s] [81/163] cumulate boost-serialization-1.83.0-1.1
+[   16s] [82/163] cumulate boost-test-1.83.0-1.1
+[   16s] [83/163] cumulate boost-thread-1.83.0-1.1
+[   16s] [84/163] cumulate boost-timer-1.83.0-1.1
+[   16s] [85/163] cumulate boost-url-1.83.0-1.1
+[   16s] [86/163] cumulate boost_stacktrace-1.83.0-1.1
+[   16s] [87/163] keeping bzip2-1.0.8-1.18
+[   16s] [88/163] keeping libfdisk-2.41.2-1.12
+[   16s] [89/163] keeping libmagic-5.46-2.8
+[   16s] [90/163] keeping xz-5.8.1-1.13
+[   16s] [91/163] keeping libllvm-22.1.8-3.1
+[   16s] [92/163] keeping perl-5.42.0-1.18
+[   16s] [93/163] keeping toybox-0.8.14-9.4
+[   16s] [94/163] cumulate boost-iostreams-1.83.0-1.1
+[   16s] [95/163] keeping build-mkbaselibs-20120927-1.1
+[   16s] [96/163] keeping abi-compliance-checker-2.3-2.1
+[   16s] [97/163] cumulate abseil-cpp-devel-20250814.1-1.1
+[   16s] [98/163] cumulate gtest-devel-1.15.2-0
+[   16s] [99/163] cumulate libicu-data-78.1-1.1
+[   16s] [100/163] keeping terminfo-base-full-6.6-3.7
+[   16s] [101/163] keeping autoconf-2.71-1.18
+[   16s] [102/163] keeping coreutils-6.9-17.1
+[   16s] [103/163] keeping findutils-4.3.8-12.1
+[   16s] [104/163] keeping glibc-locale-2.40-1.15
+[   16s] [105/163] keeping sed-4.1c-6.6
+[   16s] [106/163] keeping tar-1.17-1.1
+[   16s] [107/163] keeping which-2.17-12.1
+[   16s] [108/163] keeping binutils-2.43-1.19
+[   16s] [109/163] keeping file-5.46-2.8
+[   16s] [110/163] keeping gawk-3.1.5-4.1
+[   16s] [111/163] keeping grep-2.5.2-5.7
+[   16s] [112/163] keeping gzip-1.3.12-3.11
+[   16s] [113/163] cumulate libre2-20250812-1
+[   16s] [114/163] keeping vtable-dumper-1.2-1.1
+[   16s] [115/163] cumulate boost-coroutine-1.83.0-1.1
+[   16s] [116/163] cumulate boost-fiber-1.83.0-1.1
+[   16s] [117/163] cumulate boost-wave-1.83.0-1.1
+[   16s] [118/163] cumulate boost_type_erasure-1.83.0-1.1
+[   16s] [119/163] cumulate icu-78.1-1.1
+[   16s] [120/163] keeping pam-1.7.2-1.12
+[   16s] [121/163] cumulate protobuf-33.1-1
+[   16s] [122/163] keeping tzdata-2026d-2.1
+[   16s] [123/163] cumulate boost-locale-1.83.0-1.1
+[   16s] [124/163] cumulate boost-log-1.83.0-1.1
+[   16s] [125/163] keeping libdw-0.189-2.4
+[   16s] [126/163] keeping gcc-14.2.0-1.13
+[   16s] [127/163] keeping libarchive-3.8.1-1.16
+[   16s] [128/163] keeping qemu-accel-x86_64-armv7l-0.4-2.3
+[   16s] [129/163] keeping automake-1.16.5-1.18
+[   16s] [130/163] keeping libarchive-tools-3.8.1-1.16
+[   16s] [131/163] cumulate re2-devel-20250812-1
+[   16s] [132/163] keeping rfcdiff-1.49-1.1
+[   16s] [133/163] keeping libasm-0.189-2.4
+[   17s] [134/163] cumulate libicu-devel-78.1-1.1
+[   17s] [135/163] keeping libncurses6-6.6-3.7
+[   17s] [136/163] cumulate protobuf-compiler-33.1-1
+[   17s] [137/163] cumulate protobuf-lite-33.1-1
+[   17s] [138/163] keeping rpm-4.14.1.1-1.14
+[   17s] [139/163] cumulate boost-devel-1.83.0-1.1
+[   17s] [140/163] keeping libncurses-6.6-3.7
+[   17s] [141/163] keeping less-685-1.1
+[   17s] [142/163] keeping libreadline-5.2-1.18
+[   17s] [143/163] keeping libtool-2.5.4-1.14
+[   17s] [144/163] cumulate protobuf-devel-33.1-1
+[   17s] [145/163] keeping build-20120927-1.1
+[   17s] [146/163] keeping elfutils-0.189-2.4
+[   17s] [147/163] cumulate cmake-3.31.2-1.14
+[   17s] [148/163] keeping abi-dumper-1.4-1.1
+[   17s] [149/163] cumulate protobuf-lite-devel-33.1-1
+[   17s] [150/163] keeping util-linux-2.41.2-1.12
+[   17s] [151/163] keeping util-linux-su-2.41.2-1.12
+[   17s] [152/163] keeping abi-tracker-1.11-2.1
+[   17s] [153/163] keeping hal-rootstrap-checker-1.0.0-5.1
+[   17s] [154/163] keeping app-rootstrap-checker-1.0.0-1.1
+[   17s] [155/163] keeping libxcrypt-devel-4.5.2-1.18
+[   17s] [156/163] keeping nss-3.132-1.1
+[   17s] [157/163] keeping llvm-22.1.8-3.1
+[   17s] [158/163] keeping glibc-devel-2.40-1.15
+[   17s] [159/163] keeping clang-22.1.8-3.1
+[   17s] [160/163] keeping libsoftokn3-3.132-1.1
+[   17s] [161/163] keeping llvm-devel-22.1.8-3.1
+[   17s] [162/163] keeping lldb-22.1.8-3.1
+[   17s] [163/163] keeping rpm-build-4.14.1.1-1.14
+[   17s] now installing cumulated packages
+[   18s] Preparing...                          ########################################
+[   18s] Updating / installing...
+[   18s] boost-license-1.83.0-1.1              ########################################
+[   18s] boost-thread-1.83.0-1.1               ########################################
+[   18s] abseil-cpp-20250814.1-1.1             ########################################
+[   19s] libicu-78.1-1.1                       ########################################
+[   19s] abseil-cpp-devel-20250814.1-1.1       ########################################
+[   20s] protobuf-33.1-1                       ########################################
+[   20s] boost-context-1.83.0-1.1              ########################################
+[   21s] boost-filesystem-1.83.0-1.1           ########################################
+[   22s] libicu-data-78.1-1.1                  ########################################
+[   22s] boost-log-1.83.0-1.1                  ########################################
+[   23s] boost-coroutine-1.83.0-1.1            ########################################
+[   23s] boost-fiber-1.83.0-1.1                ########################################
+[   24s] protobuf-compiler-33.1-1              ########################################
+[   24s] protobuf-devel-33.1-1                 ########################################
+[   25s] protobuf-lite-33.1-1                  ########################################
+[   25s] icu-78.1-1.1                          ########################################
+[   25s] boost-locale-1.83.0-1.1               ########################################
+[   25s] libre2-20250812-1                     ########################################
+[   26s] boost-wave-1.83.0-1.1                 ########################################
+[   26s] boost_type_erasure-1.83.0-1.1         ########################################
+[   27s] boost-date-time-1.83.0-1.1            ########################################
+[   27s] boost-system-1.83.0-1.1               ########################################
+[   28s] boost-atomic-1.83.0-1.1               ########################################
+[   29s] boost-chrono-1.83.0-1.1               ########################################
+[   29s] boost-container-1.83.0-1.1            ########################################
+[   30s] boost-contract-1.83.0-1.1             ########################################
+[   30s] boost-graph-1.83.0-1.1                ########################################
+[   31s] boost-math-1.83.0-1.1                 ########################################
+[   31s] boost-program-options-1.83.0-1.1      ########################################
+[   31s] boost-python3-1.83.0-1.1              ########################################
+[   32s] boost-random-1.83.0-1.1               ########################################
+[   32s] boost-regex-1.83.0-1.1                ########################################
+[   33s] boost-serialization-1.83.0-1.1        ########################################
+[   33s] boost-test-1.83.0-1.1                 ########################################
+[   33s] boost-timer-1.83.0-1.1                ########################################
+[   34s] boost-url-1.83.0-1.1                  ########################################
+[   34s] boost_stacktrace-1.83.0-1.1           ########################################
+[   35s] boost-iostreams-1.83.0-1.1            ########################################
+[   35s] gtest-1.15.2-0                        ########################################
+[   36s] boost-nowide-1.83.0-1.1               ########################################
+[   36s] boost-json-1.83.0-1.1                 ########################################
+[   36s] libexpat-2.7.3-1.20                   ########################################
+[   42s] boost-devel-1.83.0-1.1                ########################################
+[   43s] gtest-devel-1.15.2-0                  ########################################
+[   43s] re2-devel-20250812-1                  ########################################
+[   43s] libicu-devel-78.1-1.1                 ########################################
+[   43s] protobuf-lite-devel-33.1-1            ########################################
+[   45s] cmake-3.31.2-1.14                     ########################################
+[   45s] removing nis flags from /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.14/etc/nsswitch.conf...
+[   45s] now finalizing build dir...
+[   47s] -----------------------------------------------------------------
+[   47s] ----- building libphonenumber.spec (user abuild)
+[   47s] -----------------------------------------------------------------
+[   47s] -----------------------------------------------------------------
+[   47s] + exec rpmbuild --define 'jobs 8' --define '_smp_mflags -j8' --define '_costomized_smp_mflags -j20' --define '_srcdefattr (-,root,root)' --nosignature --target=armv7l-tizen-linux --define '_build_create_debug 1' -ba /home/abuild/rpmbuild/SOURCES/libphonenumber.spec
+[   47s] Building target platforms: armv7l-tizen-linux
+[   47s] Building for target armv7l-tizen-linux
+[   47s] Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.yhrr63
+[   47s] + umask 022
+[   47s] + cd /home/abuild/rpmbuild/BUILD
+[   47s] + cd /home/abuild/rpmbuild/BUILD
+[   47s] + rm -rf libphonenumber
+[   47s] + /bin/gzip -dc /home/abuild/rpmbuild/SOURCES/libphonenumber-7.0.6.tgz
+[   47s] + /bin/tar -xof -
+[   48s] + STATUS=0
+[   48s] + '[' 0 -ne 0 ']'
+[   48s] + cd libphonenumber
+[   48s] + /bin/chmod -Rf a+rX,u+w,g-w,o-w .
+[   48s] + echo 'Patch #0 (d823902-to-cdd0911.diff):'
+[   48s] Patch #0 (d823902-to-cdd0911.diff):
+[   48s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+[   48s] patching file cpp/CMakeLists.txt
+[   48s] + echo 'Patch #1 (0002-replace-libprotobuf9-with-libprotobuf-lite9.patch):'
+[   48s] Patch #1 (0002-replace-libprotobuf9-with-libprotobuf-lite9.patch):
+[   48s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+[   48s] patching file cpp/CMakeLists.txt
+[   48s] + echo 'Patch #2 (0003-temporary-fix-GCC-6-cannot-convert-x-to-y.patch):'
+[   48s] Patch #2 (0003-temporary-fix-GCC-6-cannot-convert-x-to-y.patch):
+[   48s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+[   48s] patching file tools/cpp/src/cpp-build/generate_geocoding_data.cc
+[   48s] + echo 'Patch #3 (0004-replace-deprecated-readdir_r-to-readdir.patch):'
+[   48s] Patch #3 (0004-replace-deprecated-readdir_r-to-readdir.patch):
+[   48s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+[   48s] patching file tools/cpp/src/cpp-build/generate_geocoding_data.cc
+[   48s] + echo 'Patch #4 (0005-updated-upload-common.patch):'
+[   48s] Patch #4 (0005-updated-upload-common.patch):
+[   48s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+[   48s] patching file java/demo/pom.xml
+[   48s] + echo 'Patch #5 (0006-Tizen-6.0-Enable-build-with-GCC-9.2.patch):'
+[   48s] Patch #5 (0006-Tizen-6.0-Enable-build-with-GCC-9.2.patch):
+[   48s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+[   48s] patching file tools/cpp/src/cpp-build/generate_geocoding_data.cc
+[   48s] + echo 'Patch #6 (0007-Fixed-AVAS-vulnerabilites.patch):'
+[   48s] Patch #6 (0007-Fixed-AVAS-vulnerabilites.patch):
+[   48s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+[   48s] patching file tools/java/cpp-build/pom.xml
+[   48s] patching file tools/java/data/pom.xml
+[   48s] + echo 'Patch #7 (0008-Fixed-AVAS-vulnerabilites.patch):'
+[   48s] Patch #7 (0008-Fixed-AVAS-vulnerabilites.patch):
+[   48s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+[   48s] patching file java/pom.xml
+[   48s] patching file tools/java/common/pom.xml
+[   48s] patching file tools/java/java-build/pom.xml
+[   48s] + echo 'Patch #8 (0009-resolved-CVE-2021-29425.patch):'
+[   48s] Patch #8 (0009-resolved-CVE-2021-29425.patch):
+[   48s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+[   48s] patching file java/demo/pom.xml
+[   48s] + echo 'Patch #9 (0010-Fix-unnecessary-Boost-library-linking-in-Clang.patch):'
+[   48s] Patch #9 (0010-Fix-unnecessary-Boost-library-linking-in-Clang.patch):
+[   48s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+[   48s] patching file cpp/CMakeLists.txt
+[   48s] + echo 'Patch #10 (0011-libphonenumber-resolve-protobuf-dependencies-with-Cl.patch):'
+[   48s] Patch #10 (0011-libphonenumber-resolve-protobuf-dependencies-with-Cl.patch):
+[   48s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+[   48s] patching file cpp/CMakeLists.txt
+[   48s] + exit 0
+[   48s] Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.Fmikml
+[   48s] + umask 022
+[   48s] + cd /home/abuild/rpmbuild/BUILD
+[   48s] + CFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g'
+[   48s] + export CFLAGS
+[   48s] + CXXFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g'
+[   48s] + export CXXFLAGS
+[   48s] + LDFLAGS='-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections'
+[   48s] + export LDFLAGS
+[   48s] + cd libphonenumber
+[   48s] + ref=/usr/lib/rpm
+[   48s] + mints=0
+[   48s] + case $(uname -m) in
+[   48s] ++ uname -m
+[   48s] + for s in guess sub
+[   48s] ++ find -maxdepth 8 -name config.guess
+[   48s] + for s in guess sub
+[   48s] ++ find -maxdepth 8 -name config.sub
+[   48s] + export AR=llvm-ar RANLIB=llvm-ranlib
+[   48s] + AR=llvm-ar
+[   48s] + RANLIB=llvm-ranlib
+[   48s] + export CC=armv7l-tizen-linux-gnueabi-clang CXX=armv7l-tizen-linux-gnueabi-clang++
+[   48s] + CC=armv7l-tizen-linux-gnueabi-clang
+[   48s] + CXX=armv7l-tizen-linux-gnueabi-clang++
+[   48s] + export 'MAKEFLAGS+= -k'
+[   48s] + MAKEFLAGS+=' -k'
+[   48s] + export LDFLAGS=-Wl,--as-needed
+[   48s] + LDFLAGS=-Wl,--as-needed
+[   48s] + cmake -DCMAKE_SKIP_RPATH=ON -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=/usr/lib cpp
+[   48s] CMake Deprecation Warning at CMakeLists.txt:17 (cmake_minimum_required):
+[   48s]   Compatibility with CMake < 3.10 will be removed from a future version of
+[   48s]   CMake.
+[   48s] 
+[   48s]   Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[   48s]   to tell CMake that the project requires at least <min> but has been updated
+[   48s]   to work with policies introduced by <max> or earlier.
+[   48s] 
+[   48s] 
+[   49s] -- The C compiler identification is Clang 22.1.8
+[   49s] -- The CXX compiler identification is Clang 22.1.8
+[   49s] -- Detecting C compiler ABI info
+[   49s] -- Detecting C compiler ABI info - done
+[   49s] -- Check for working C compiler: /bin/armv7l-tizen-linux-gnueabi-clang - skipped
+[   49s] -- Detecting C compile features
+[   49s] -- Detecting C compile features - done
+[   49s] -- Detecting CXX compiler ABI info
+[   50s] -- Detecting CXX compiler ABI info - done
+[   50s] -- Check for working CXX compiler: /bin/armv7l-tizen-linux-gnueabi-clang++ - skipped
+[   50s] -- Detecting CXX compile features
+[   50s] -- Detecting CXX compile features - done
+[   50s] -- Found PkgConfig: /bin/pkg-config (found version "0.29.2")
+[   50s] CMake Warning (dev) at CMakeLists.txt:92 (find_package):
+[   50s]   Policy CMP0167 is not set: The FindBoost module is removed.  Run "cmake
+[   50s]   --help-policy CMP0167" for policy details.  Use the cmake_policy command to
+[   50s]   set the policy and suppress this warning.
+[   50s] 
+[   50s] This warning is for project developers.  Use -Wno-dev to suppress it.
+[   50s] 
+[   50s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[   50s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[   50s] -- Found Threads: TRUE
+[   50s] -- Found Boost: /usr/include (found suitable version "1.83.0", minimum required is "1.40.0") found components: date_time system thread chrono atomic
+[   50s] -- Checking for module 'protobuf-lite>=2.4'
+[   51s] --   Found protobuf-lite, version 33.1.0
+[   55s] -- Checking for module 'icu-uc>=4.4'
+[   56s] --   Found icu-uc, version 78.1
+[   57s] -- Checking for module 'icu-i18n>=4.4'
+[   58s] --   Found icu-i18n, version 78.1
+[   59s] -- Looking for C++ include tr1/unordered_map
+[   60s] -- Looking for C++ include tr1/unordered_map - found
+[   60s] CMake Deprecation Warning at /home/abuild/rpmbuild/BUILD/libphonenumber/tools/cpp/CMakeLists.txt:17 (cmake_minimum_required):
+[   60s]   Compatibility with CMake < 3.10 will be removed from a future version of
+[   60s]   CMake.
+[   60s] 
+[   60s]   Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[   60s]   to tell CMake that the project requires at least <min> but has been updated
+[   60s]   to work with policies introduced by <max> or earlier.
+[   60s] 
+[   60s] 
+[   60s] -- Checking for module 'protobuf-lite'
+[   61s] --   Found protobuf-lite, version 33.1.0
+[   67s] -- Configuring done (19.2s)
+[   68s] -- Generating done (0.1s)
+[   68s] -- Build files have been written to: /home/abuild/rpmbuild/BUILD/libphonenumber
+[   68s] + /bin/make
+[   68s] [  0%] Generating Metadata code
+[   68s] [  1%] Built target generate-alt-format-metadata
+[   68s] [  2%] Generating /home/abuild/rpmbuild/BUILD/libphonenumber/cpp/src/phonenumbers/phonemetadata.pb.cc, /home/abuild/rpmbuild/BUILD/libphonenumber/cpp/src/phonenumbers/phonemetadata.pb.h, /home/abuild/rpmbuild/BUILD/libphonenumber/cpp/src/phonenumbers/phonenumber.pb.cc, /home/abuild/rpmbuild/BUILD/libphonenumber/cpp/src/phonenumbers/phonenumber.pb.h
+[   69s] [  2%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/asyoutypeformatter.cc.o
+[   75s] [  3%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/base/strings/string_piece.cc.o
+[   76s] [  4%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/default_logger.cc.o
+[   76s] [  5%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/logger.cc.o
+[   76s] [  5%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/phonemetadata.pb.cc.o
+[   80s] [  6%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/phonenumber.cc.o
+[   82s] [  7%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/phonenumber.pb.cc.o
+[   85s] [  7%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/phonenumberutil.cc.o
+[   91s] [  8%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/regex_based_matcher.cc.o
+[   94s] [  9%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/regexp_cache.cc.o
+[   96s] [  9%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/shortnumberinfo.cc.o
+[  100s] [ 10%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/string_byte_sink.cc.o
+[  100s] [ 11%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/stringutil.cc.o
+[  102s] [ 12%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/unicodestring.cc.o
+[  103s] [ 12%] Building C object CMakeFiles/phonenumber.dir/src/phonenumbers/utf/rune.c.o
+[  103s] [ 13%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/utf/unicodetext.cc.o
+[  103s] [ 14%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/utf/unilib.cc.o
+[  104s] [ 14%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/regexp_adapter_icu.cc.o
+[  105s] [ 15%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/phonenumbermatch.cc.o
+[  109s] [ 16%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/phonenumbermatcher.cc.o
+[  114s] [ 16%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/alternate_format.cc.o
+[  114s] [ 17%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/metadata.cc.o
+[  114s] [ 18%] Building CXX object CMakeFiles/phonenumber.dir/src/phonenumbers/short_metadata.cc.o
+[  114s] [ 18%] Linking CXX static library libphonenumber.a
+[  114s] [ 21%] Built target phonenumber
+[  114s] [ 21%] Building CXX object tools/CMakeFiles/generate_geocoding_data.dir/src/cpp-build/generate_geocoding_data.cc.o
+[  118s] [ 22%] Building CXX object tools/CMakeFiles/generate_geocoding_data.dir/src/cpp-build/generate_geocoding_data_main.cc.o
+[  118s] [ 23%] Linking CXX executable generate_geocoding_data
+[  119s] [ 23%] Built target generate_geocoding_data
+[  119s] [ 23%] Generating geocoding data code
+[  143s] [ 24%] Building CXX object CMakeFiles/geocoding.dir/src/phonenumbers/geocoding/area_code_map.cc.o
+[  149s] [ 24%] Building CXX object CMakeFiles/geocoding.dir/src/phonenumbers/geocoding/default_map_storage.cc.o
+[  149s] [ 25%] Building CXX object CMakeFiles/geocoding.dir/src/phonenumbers/geocoding/geocoding_data.cc.o
+[  156s] [ 26%] Building CXX object CMakeFiles/geocoding.dir/src/phonenumbers/geocoding/mapping_file_provider.cc.o
+[  158s] [ 26%] Building CXX object CMakeFiles/geocoding.dir/src/phonenumbers/geocoding/phonenumber_offline_geocoder.cc.o
+[  167s] [ 27%] Linking CXX static library libgeocoding.a
+[  167s] [ 28%] Built target geocoding
+[  167s] [ 28%] Building CXX object CMakeFiles/geocoding-shared.dir/src/phonenumbers/geocoding/area_code_map.cc.o
+[  177s] [ 29%] Building CXX object CMakeFiles/geocoding-shared.dir/src/phonenumbers/geocoding/default_map_storage.cc.o
+[  177s] [ 30%] Building CXX object CMakeFiles/geocoding-shared.dir/src/phonenumbers/geocoding/geocoding_data.cc.o
+[  181s] [ 30%] Building CXX object CMakeFiles/geocoding-shared.dir/src/phonenumbers/geocoding/mapping_file_provider.cc.o
+[  182s] [ 31%] Building CXX object CMakeFiles/geocoding-shared.dir/src/phonenumbers/geocoding/phonenumber_offline_geocoder.cc.o
+[  189s] [ 32%] Linking CXX shared library libgeocoding.so
+[  189s] [ 34%] Built target geocoding-shared
+[  189s] [ 35%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/asyoutypeformatter.cc.o
+[  195s] [ 36%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/base/strings/string_piece.cc.o
+[  196s] [ 36%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/default_logger.cc.o
+[  197s] [ 37%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/logger.cc.o
+[  198s] [ 38%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/phonemetadata.pb.cc.o
+[  204s] [ 38%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/phonenumber.cc.o
+[  208s] [ 40%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/phonenumber.pb.cc.o
+[  217s] [ 41%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/phonenumberutil.cc.o
+[  232s] [ 41%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/regex_based_matcher.cc.o
+[  238s] [ 42%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/regexp_cache.cc.o
+[  240s] [ 43%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/shortnumberinfo.cc.o
+[  245s] [ 44%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/string_byte_sink.cc.o
+[  245s] [ 44%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/stringutil.cc.o
+[  247s] [ 45%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/unicodestring.cc.o
+[  247s] [ 46%] Building C object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/utf/rune.c.o
+[  247s] [ 46%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/utf/unicodetext.cc.o
+[  248s] [ 47%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/utf/unilib.cc.o
+[  249s] [ 48%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/regexp_adapter_icu.cc.o
+[  250s] [ 48%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/phonenumbermatch.cc.o
+[  254s] [ 49%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/phonenumbermatcher.cc.o
+[  260s] [ 50%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/alternate_format.cc.o
+[  260s] [ 51%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/metadata.cc.o
+[  261s] [ 51%] Building CXX object CMakeFiles/phonenumber-shared.dir/src/phonenumbers/short_metadata.cc.o
+[  261s] [ 52%] Linking CXX shared library libphonenumber.so
+[  261s] [ 55%] Built target phonenumber-shared
+[  261s] [ 56%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/asyoutypeformatter.cc.o
+[  268s] [ 57%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/base/strings/string_piece.cc.o
+[  270s] [ 57%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/default_logger.cc.o
+[  271s] [ 58%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/logger.cc.o
+[  272s] [ 60%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/phonemetadata.pb.cc.o
+[  280s] [ 61%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/phonenumber.cc.o
+[  285s] [ 61%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/phonenumber.pb.cc.o
+[  290s] [ 62%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/phonenumberutil.cc.o
+[  302s] [ 63%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/regex_based_matcher.cc.o
+[  307s] [ 63%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/regexp_cache.cc.o
+[  309s] [ 64%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/shortnumberinfo.cc.o
+[  314s] [ 65%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/string_byte_sink.cc.o
+[  315s] [ 65%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/stringutil.cc.o
+[  317s] [ 66%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/unicodestring.cc.o
+[  318s] [ 67%] Building C object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/utf/rune.c.o
+[  318s] [ 67%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/utf/unicodetext.cc.o
+[  319s] [ 68%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/utf/unilib.cc.o
+[  320s] [ 69%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/regexp_adapter_icu.cc.o
+[  321s] [ 70%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/phonenumbermatch.cc.o
+[  326s] [ 70%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/phonenumbermatcher.cc.o
+[  334s] [ 71%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/alternate_format.cc.o
+[  334s] [ 72%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/geocoding/area_code_map.cc.o
+[  337s] [ 72%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/geocoding/default_map_storage.cc.o
+[  337s] [ 73%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/geocoding/geocoding_data.cc.o
+[  340s] [ 74%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/geocoding/mapping_file_provider.cc.o
+[  341s] [ 74%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/geocoding/phonenumber_offline_geocoder.cc.o
+[  345s] [ 75%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/test_metadata.cc.o
+[  345s] [ 76%] Building CXX object CMakeFiles/phonenumber_testing.dir/src/phonenumbers/short_metadata.cc.o
+[  345s] [ 77%] Linking CXX static library libphonenumber_testing.a
+[  345s] [ 81%] Built target phonenumber_testing
+[  345s] [ 82%] Generating geocoding test data code
+[  345s] [ 83%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/asyoutypeformatter_test.cc.o
+[  358s] [ 83%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/logger_test.cc.o
+[  360s] [ 84%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/phonenumberutil_test.cc.o
+[  379s] [ 85%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/regexp_adapter_test.cc.o
+[  382s] [ 85%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/regexp_cache_test.cc.o
+[  388s] [ 86%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/run_tests.cc.o
+[  390s] [ 87%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/shortnumberinfo_test.cc.o
+[  397s] [ 87%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/stringutil_test.cc.o
+[  401s] [ 88%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/test_util.cc.o
+[  404s] [ 89%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/unicodestring_test.cc.o
+[  407s] [ 89%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/utf/unicodetext_test.cc.o
+[  408s] [ 90%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/geocoding/area_code_map_test.cc.o
+[  412s] [ 91%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/geocoding/geocoding_data_test.cc.o
+[  416s] [ 92%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/geocoding/geocoding_test_data.cc.o
+[  416s] [ 92%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/geocoding/mapping_file_provider_test.cc.o
+[  418s] [ 93%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/geocoding/phonenumber_offline_geocoder_test.cc.o
+[  424s] [ 94%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/phonenumbermatch_test.cc.o
+[  431s] [ 94%] Building CXX object CMakeFiles/libphonenumber_test.dir/test/phonenumbers/phonenumbermatcher_test.cc.o
+[  440s] [ 95%] Linking CXX executable libphonenumber_test
+[  441s] [ 95%] Built target libphonenumber_test
+[  441s] [ 95%] Building CXX object CMakeFiles/geocoding_test_program.dir/test/phonenumbers/geocoding/geocoding_test_program.cc.o
+[  444s] [ 96%] Linking CXX executable geocoding_test_program
+[  444s] [ 96%] Built target geocoding_test_program
+[  445s] [ 97%] Building CXX object tools/CMakeFiles/generate_geocoding_data_test.dir/src/cpp-build/generate_geocoding_data.cc.o
+[  446s] [ 97%] Building CXX object tools/CMakeFiles/generate_geocoding_data_test.dir/test/cpp-build/generate_geocoding_data_test.cc.o
+[  449s] [ 98%] Building CXX object tools/CMakeFiles/generate_geocoding_data_test.dir/test/cpp-build/run_tests.cc.o
+[  451s] [100%] Linking CXX executable generate_geocoding_data_test
+[  451s] [100%] Built target generate_geocoding_data_test
+[  451s] + exit 0
+[  451s] Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.20mae5
+[  451s] + umask 022
+[  451s] + cd /home/abuild/rpmbuild/BUILD
+[  451s] + /bin/rm -rf /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm
+[  451s] + /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm
+[  451s] + cd libphonenumber
+[  451s] + export AR=llvm-ar RANLIB=llvm-ranlib
+[  451s] + AR=llvm-ar
+[  451s] + RANLIB=llvm-ranlib
+[  451s] + export CC=armv7l-tizen-linux-gnueabi-clang CXX=armv7l-tizen-linux-gnueabi-clang++
+[  451s] + CC=armv7l-tizen-linux-gnueabi-clang
+[  451s] + CXX=armv7l-tizen-linux-gnueabi-clang++
+[  451s] + /bin/make DESTDIR=/home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm install
+[  451s] [  0%] Generating Metadata code
+[  451s] [  1%] Built target generate-alt-format-metadata
+[  451s] [ 21%] Built target phonenumber
+[  451s] [ 23%] Built target generate_geocoding_data
+[  451s] [ 28%] Built target geocoding
+[  451s] [ 34%] Built target geocoding-shared
+[  451s] [ 55%] Built target phonenumber-shared
+[  452s] [ 81%] Built target phonenumber_testing
+[  452s] [ 95%] Built target libphonenumber_test
+[  452s] [ 96%] Built target geocoding_test_program
+[  452s] [100%] Built target generate_geocoding_data_test
+[  452s] Install the project...
+[  452s] -- Install configuration: ""
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/asyoutypeformatter.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/callback.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/logger.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/matcher_api.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/phonenumber.pb.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/phonemetadata.pb.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/phonenumberutil.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/regexp_adapter.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/regexp_cache.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/shortnumberinfo.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/unicodestring.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/utf/unicodetext.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/phonenumbermatch.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/phonenumbermatcher.h
+[  452s] -- Up-to-date: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/regexp_adapter.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/geocoding/phonenumber_offline_geocoder.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/base/basictypes.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/base/template_util.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/base/logging.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/base/thread_checker.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/base/memory/scoped_ptr.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/base/memory/singleton.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/base/memory/singleton_posix.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/include/phonenumbers/base/synchronization/lock.h
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/lib/libphonenumber.a
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/lib/libphonenumber.so.7.0
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/lib/libphonenumber.so.7
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/lib/libphonenumber.so
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/lib/libgeocoding.a
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/lib/libgeocoding.so.7.0
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/lib/libgeocoding.so.7
+[  452s] -- Installing: /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/lib/libgeocoding.so
+[  452s] + rm /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm//usr/lib/libgeocoding.a /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm//usr/lib/libphonenumber.a
+[  452s] + cp cpp/src/phonenumbers/base/synchronization/lock_posix.h /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm//usr/include/phonenumbers/base/synchronization/
+[  452s] + /usr/lib/rpm/find-debuginfo.sh -j8 --build-id-seed 7.0.6-1 --unique-debug-src-base libphonenumber-7.0.6-1.arm -S debugsourcefiles.list /home/abuild/rpmbuild/BUILD/libphonenumber
+[  452s] 1+0 records in
+[  452s] 1+0 records out
+[  453s] 1+0 records in
+[  453s] 1+0 records out
+[  453s] extracting debug info from /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/lib/libgeocoding.so.7.0
+[  453s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/lib/libgeocoding.so.7.0
+[  453s] extracting debug info from /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/lib/libphonenumber.so.7.0
+[  453s] 0+0 records in
+[  453s] 0+0 records out
+[  453s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/lib/libphonenumber.so.7.0
+[  453s] 0+0 records in
+[  453s] 0+0 records out
+[  454s] 59114 blocks
+[  454s] + cp /usr/lib/rpm/debug.manifest /home/abuild/rpmbuild/BUILD/libphonenumber/libphonenumber-debuginfo.manifest
+[  454s] + cp /usr/lib/rpm/debug.manifest /home/abuild/rpmbuild/BUILD/libphonenumber/libphonenumber-debugsource.manifest
+[  454s] + /usr/lib/rpm/check-buildroot
+[  456s] + /usr/lib/rpm//brp-compress
+[  456s] + /usr/lib/rpm/brp-strip-static-archive /bin/strip
+[  456s] + /usr/lib/rpm/brp-python-hardlink
+[  456s] + /usr/lib/rpm/tizen/find-docs.sh /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm
+[  457s] + /usr/lib/rpm/tizen/find-isufiles.sh /home/abuild/rpmbuild/BUILD/libphonenumber/isu.list
+[  457s] ~/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm ~/rpmbuild/BUILD/libphonenumber
+[  457s] ~/rpmbuild/BUILD/libphonenumber
+[  457s] + ABI_PROXY=
+[  457s] + /etc/hal/rootstrap/hal-rootstrap-checker.sh /home/abuild/rpmbuild/SOURCES /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm arm
+[  457s] Package: libphonenumber, Group: Social & Content/Libraries
+[  457s] ##########################################################################################
+[  457s] # SUCCESS: hal-rootstrap-checker done                                                    #
+[  457s] ##########################################################################################
+[  457s] + ABI_PROXY=
+[  457s] + /etc/app-rootstrap/app-rootstrap-checker.sh /home/abuild/rpmbuild/SOURCES /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm arm
+[  457s] Package: libphonenumber, Group: Social & Content/Libraries
+[  458s] # NOTICE: Config app-rootstrap-checker.yaml skipped                                      #
+[  458s] # NOTICE: Config web-plugin-rootstrap-checker.yaml skipped                               #
+[  458s] ##########################################################################################
+[  458s] # SUCCESS: app-rootstrap-checker done                                                    #
+[  458s] ##########################################################################################
+[  458s] Processing files: libphonenumber-7.0.6-1.armv7l
+[  458s] Executing(%doc): /bin/sh -e /var/tmp/rpm-tmp.f5cD5I
+[  458s] + umask 022
+[  458s] + cd /home/abuild/rpmbuild/BUILD
+[  458s] + cd libphonenumber
+[  458s] + DOCDIR=/home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/share/doc/packages/libphonenumber
+[  458s] + export LC_ALL=C
+[  458s] + LC_ALL=C
+[  458s] + export DOCDIR
+[  458s] + /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/share/doc/packages/libphonenumber
+[  458s] + cp -pr AUTHORS /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/share/doc/packages/libphonenumber
+[  458s] + exit 0
+[  458s] Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.R7oZZR
+[  458s] + umask 022
+[  458s] + cd /home/abuild/rpmbuild/BUILD
+[  458s] + cd libphonenumber
+[  458s] + LICENSEDIR=/home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/share/licenses/libphonenumber
+[  458s] + export LC_ALL=C
+[  458s] + LC_ALL=C
+[  458s] + export LICENSEDIR
+[  458s] + /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/share/licenses/libphonenumber
+[  458s] + cp -pr LICENSE /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/share/licenses/libphonenumber
+[  458s] + exit 0
+[  458s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/lib/libphonenumber.so.7.0
+[  458s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/lib/libgeocoding.so.7.0
+[  458s] Provides: libgeocoding.so.7 libphonenumber = 7.0.6-1 libphonenumber(armv7l-32) = 7.0.6-1 libphonenumber.so.7
+[  458s] Requires(interp): /sbin/ldconfig /sbin/ldconfig
+[  458s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[  458s] Requires(post): /sbin/ldconfig
+[  458s] Requires(postun): /sbin/ldconfig
+[  458s] Requires: ld-linux.so.3 ld-linux.so.3(GLIBC_2.4) libabsl_log_internal_check_op.so.2508.0.0 libabsl_log_internal_message.so.2508.0.0 libboost_thread.so.1.83.0 libc.so.6 libc.so.6(GLIBC_2.4) libgcc_s.so.1 libgcc_s.so.1(GCC_3.5) libicui18n.so.78 libicuuc.so.78 libm.so.6 libm.so.6(GLIBC_2.4) libprotobuf-lite.so.33.1.0 libstdc++.so.6 libstdc++.so.6(CXXABI_1.3) libstdc++.so.6(CXXABI_1.3.9) libstdc++.so.6(GLIBCXX_3.4) libstdc++.so.6(GLIBCXX_3.4.10) libstdc++.so.6(GLIBCXX_3.4.15) libstdc++.so.6(GLIBCXX_3.4.20) libstdc++.so.6(GLIBCXX_3.4.21) libstdc++.so.6(GLIBCXX_3.4.26) libstdc++.so.6(GLIBCXX_3.4.29) libstdc++.so.6(GLIBCXX_3.4.9) rtld(GNU_HASH)
+[  458s] Processing files: libphonenumber-debugsource-7.0.6-1.armv7l
+[  458s] Aptk: PG1hbmlmZXN0PgogPHJlcXVlc3Q+CiAgICA8ZG9tYWluIG5hbWU9Il8iLz4KIDwv
+[  458s] cmVxdWVzdD4KPC9tYW5pZmVzdD4K
+[  458s] 
+[  458s] Provides: libphonenumber-debugsource = 7.0.6-1 libphonenumber-debugsource(armv7l-32) = 7.0.6-1
+[  458s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[  458s] Processing files: libphonenumber-devel-7.0.6-1.armv7l
+[  458s] Provides: libphonenumber-devel = 7.0.6-1 libphonenumber-devel(armv7l-32) = 7.0.6-1
+[  458s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[  458s] Requires: libgeocoding.so.7 libphonenumber.so.7
+[  458s] Processing files: libphonenumber-debuginfo-7.0.6-1.armv7l
+[  458s] Aptk: PG1hbmlmZXN0PgogPHJlcXVlc3Q+CiAgICA8ZG9tYWluIG5hbWU9Il8iLz4KIDwv
+[  458s] cmVxdWVzdD4KPC9tYW5pZmVzdD4K
+[  458s] 
+[  458s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/lib/debug/usr/lib/libgeocoding.so.7.0.debug
+[  458s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm/usr/lib/debug/usr/lib/libphonenumber.so.7.0.debug
+[  458s] Provides: libphonenumber-debuginfo = 7.0.6-1 libphonenumber-debuginfo(armv7l-32) = 7.0.6-1
+[  458s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[  458s] Recommends: libphonenumber-debugsource(armv7l-32) = 7.0.6-1
+[  458s] Checking for unpackaged file(s): /usr/lib/rpm/check-files /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm
+[  459s] Wrote: /home/abuild/rpmbuild/SRPMS/libphonenumber-7.0.6-1.src.rpm
+[  462s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libphonenumber-7.0.6-1.armv7l.rpm
+[  467s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libphonenumber-debugsource-7.0.6-1.armv7l.rpm
+[  468s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libphonenumber-devel-7.0.6-1.armv7l.rpm
+[  470s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libphonenumber-debuginfo-7.0.6-1.armv7l.rpm
+[  470s] Executing(%clean): /bin/sh -e /var/tmp/rpm-tmp.iVADKd
+[  470s] + umask 022
+[  470s] + cd /home/abuild/rpmbuild/BUILD
+[  470s] + /bin/rm -rf /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm
+[  470s] + cd libphonenumber
+[  470s] + /bin/rm -rf /home/abuild/rpmbuild/BUILDROOT/libphonenumber-7.0.6-1.arm
+[  470s] + exit 0
+[  470s] ... checking for files with abuild user/group
+[  470s] ... creating baselibs
+[  471s] 
+[  471s] ip-192-168-56-76 finished "build libphonenumber.spec" at Wed Dec  2 10:21:42 UTC 2026.
+[  471s] 

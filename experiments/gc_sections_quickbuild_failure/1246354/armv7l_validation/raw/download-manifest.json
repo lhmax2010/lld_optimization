@@ -1,0 +1,40 @@
+[
+  {
+    "file": "build.xml",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093300/build.xml",
+    "bytes": 635,
+    "sha256": "cfa59728e47e80ba0b204e914f28de4e3b3b431387937482d2a9c04388bcc8e0"
+  },
+  {
+    "file": "source-manifest.xml",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093300/builddata/manifest/tizen-unified-toolchain_20261202.093300_standard.xml",
+    "bytes": 148805,
+    "sha256": "7f232b127ca414369cc2b2f584c0468631144dc31a1a38d811036aca28f894a7"
+  },
+  {
+    "file": "images.xml",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093300/builddata/images/standard/images.xml",
+    "bytes": 9360,
+    "sha256": "fca11f2e8f6518bf534f0806b812f3f20de0e2df6bd01d163a54f1be20a0535e"
+  },
+  {
+    "file": "headed-armv7l.ks",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093300/builddata/images/standard/image-configurations/tizen-headed-armv7l.ks",
+    "bytes": 11853,
+    "sha256": "0c4f05f4742d61e7cf815cec94dfe2b1ec5b03486b4e013959d486eaed830aca"
+  },
+  {
+    "file": "repomd.xml",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093300/repos/standard/packages/repodata/repomd.xml",
+    "bytes": 4476,
+    "sha256": "70e0e9b6553dd9ffdfb223362e98bca8650e6fb8bc226377a9cf7f1ea003fbb6"
+  },
+  {
+    "file": "primary.xml.gz",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093300/repos/standard/packages/repodata/61f0263f189662473f88501982cc20d0339bf3ebbd19912af290212552e54953-primary.xml.gz",
+    "bytes": 1589361,
+    "sha256": "61f0263f189662473f88501982cc20d0339bf3ebbd19912af290212552e54953",
+    "repomd_sha256": "61f0263f189662473f88501982cc20d0339bf3ebbd19912af290212552e54953",
+    "checksum_pass": true
+  }
+]

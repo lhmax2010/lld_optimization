@@ -1,0 +1,19 @@
+{
+  "gc_unified_snapshot": "20261202.093300",
+  "reference_unified_snapshot": "20261202.093440",
+  "gc_base_snapshot": "20261202.015542",
+  "reference_base_snapshot": "20261127.122133",
+  "unified_source_project_count": 1028,
+  "unified_source_project_revisions_equal": true,
+  "unified_source_differences": {},
+  "gc_base_llvm_revision": "83fc3e2a800afcbf298ecf13e870a3a74dc546e9",
+  "reference_base_llvm_revision": "de305f2c4de2721c7aeb5a677cd0ee32c3be505c",
+  "unified_armv7l_noarch_rpm_counts": [
+    3243,
+    3243
+  ],
+  "rpm_common_name_arch_count": 3243,
+  "rpm_nevr_difference_count": 0,
+  "rpm_archive_checksum_difference_count": 2758,
+  "strict_single_variable_baseline": false
+}

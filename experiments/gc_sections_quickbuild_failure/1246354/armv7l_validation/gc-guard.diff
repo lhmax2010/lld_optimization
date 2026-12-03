@@ -1,0 +1,46 @@
+commit 83fc3e2a800afcbf298ecf13e870a3a74dc546e9
+Author:     liushanshan <ss0217.liu@samsung.com>
+AuthorDate: Tue Nov 24 23:34:02 2026 -0800
+Commit:     liushanshan <ss0217.liu@samsung.com>
+CommitDate: Tue Nov 24 23:34:02 2026 -0800
+
+    [LLD Optimization] Enable GC Sections by default for eligible ARM ELF links
+    
+    Choose the default after LLD resolves the machine and reads input scripts.
+    Enable section GC for ordinary little-endian ARM ELF final links. Keep
+    relocatable, custom-layout, and special output modes opt-in. Preserve the
+    last explicit GC option and keep start/stop registration sections live
+    under the new default unless the caller sets -z start-stop-gc.
+    
+    Exercise static links, constructor and registration roots, KEEP, option
+    precedence, partial links, and the big-endian ARM default.
+    
+    Change-Id: Ifb55a3c47faf03033d980f6021c9be134d624bd2
+
+diff --git a/lld/ELF/Driver.cpp b/lld/ELF/Driver.cpp
+index ee5a10171..bdb5c38d9 100644
+--- a/lld/ELF/Driver.cpp
++++ b/lld/ELF/Driver.cpp
+@@ -1990,6 +1990,22 @@ static void setConfigs(Ctx &ctx, opt::InputArgList &args) {
+   ELFKind k = ctx.arg.ekind;
+   uint16_t m = ctx.arg.emachine;
+ 
++  // Only default this on for ordinary little-endian ARM ELF final links.
++  // Leave links with a custom layout and special output modes opt-in.
++  if (m == EM_ARM && k == ELF32LEKind && !ctx.arg.relocatable &&
++      !ctx.arg.oFormatBinary && !ctx.arg.emitRelocs && !ctx.arg.cmseImplib &&
++      !ctx.arg.nmagic && !ctx.arg.omagic &&
++      !args.hasArg(OPT_script, OPT_default_script) &&
++      !ctx.script->hasSectionsCommand && ctx.script->sectionCommands.empty() &&
++      !ctx.script->hasPhdrsCommands() && ctx.script->memoryRegions.empty() &&
++      !args.hasArg(OPT_gc_sections, OPT_no_gc_sections)) {
++    ctx.arg.gcSections = true;
++    // Preserve registration sections reachable via __start_/__stop_ even
++    // when ld.lld is invoked directly, unless the caller opts into their GC.
++    ctx.arg.zStartStopGC =
++        getZFlag(args, "start-stop-gc", "nostart-stop-gc", false);
++  }
++
+   ctx.arg.copyRelocs = (ctx.arg.relocatable || ctx.arg.emitRelocs);
+   ctx.arg.is64 = (k == ELF64LEKind || k == ELF64BEKind);
+   ctx.arg.isLE = (k == ELF32LEKind || k == ELF64LEKind);

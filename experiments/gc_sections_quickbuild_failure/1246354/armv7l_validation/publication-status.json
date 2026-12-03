@@ -1,0 +1,34 @@
+{
+  "parent_build_id": 1246354,
+  "parent_status": "Failed",
+  "armv7l_child_build_id": 1246358,
+  "armv7l_child_status": "Successful",
+  "aarch64_child_status": "Failed",
+  "armv7l_gbs_report_url": "https://quickbuild.tizen.org/download/1246354/html/GBS%20Reports@%5E@standard-armv7l/index.html",
+  "armv7l_gbs_report_sha256": "f183a6b7ff434aa73cf9aaf138db2f298ab35f064bf6a0bcb113bbf568c021ba",
+  "armv7l_gbs_build": {
+    "total": 1006,
+    "succeeded": 1006,
+    "expansion_error": 0,
+    "build_error": 0
+  },
+  "rbs_snapshot": "20261202.093300",
+  "image_status_quickbuild": "Not Finished",
+  "rbs_root_images_directory_status": 404,
+  "snapshot_root_status": 404,
+  "builddata_images_standard_entries": [
+    "image-configurations/",
+    "images.xml"
+  ],
+  "headed_image_download_url": null,
+  "headed_image_checksum": null,
+  "repo_primary_checksum_pass": true,
+  "repo_entries_by_arch": {
+    "aarch64": 3162,
+    "armv7l": 3114,
+    "x86_64": 3027,
+    "noarch": 129,
+    "riscv64": 1
+  },
+  "mic_available": false
+}

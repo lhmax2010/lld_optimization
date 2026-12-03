@@ -1,0 +1,36 @@
+{
+  "base_snapshot": "tizen-base-toolchain_20261202.015542",
+  "source_manifest_llvm_vcs": "83fc3e2a800afcbf298ecf13e870a3a74dc546e9",
+  "rpm_name": "llvm",
+  "rpm_version": "22.1.8-3.1",
+  "rpm_arch": "armv7l",
+  "rpm_vcs": "platform/upstream/llvm#83fc3e2a800afcbf298ecf13e870a3a74dc546e9",
+  "rpm_sha256": "86d10951150e4a7bf024d0a5056cf9f042baf51f20029752935a56622d57cf97",
+  "packaged_lld_sha256": "7c40eb9f81b66126e5e396ecc4bee9f2fbc836b345d827617fa9921076f50869",
+  "executed_linker_hash": "UNKNOWN",
+  "files": [
+    {
+      "file": "base-source-manifest.xml",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261202.015542/builddata/manifest/tizen-base-toolchain_20261202.015542_standard.xml",
+      "sha256": "67020d70b8bbab5cdefc369b60aebb5c3ec58a87318531fe38d00e455b8c32b1"
+    },
+    {
+      "file": "base-repomd.xml",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261202.015542/repos/standard/packages/repodata/repomd.xml",
+      "sha256": "e2d1c2aa01024cafa1955c99d595417b028be4d70fa69f183cbe8fc93d515828"
+    },
+    {
+      "file": "base-primary.xml.gz",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261202.015542/repos/standard/packages/repodata/6b4ea41bfef0cfb65c829136fb72ee10a3c99a339a43dba3abf89b5f9a5e1ce2-primary.xml.gz",
+      "sha256": "6b4ea41bfef0cfb65c829136fb72ee10a3c99a339a43dba3abf89b5f9a5e1ce2",
+      "official_checksum_pass": true
+    },
+    {
+      "file": "gc-llvm.armv7l.rpm",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261202.015542/repos/standard/packages/armv7l/llvm-22.1.8-3.1.armv7l.rpm",
+      "sha256": "86d10951150e4a7bf024d0a5056cf9f042baf51f20029752935a56622d57cf97",
+      "official_checksum_pass": true,
+      "bytes": 6523781
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "libphonenumber": {
+    "log": "raw/logs/libphonenumber.buildlog.txt",
+    "log_sha256": "fff4c3d6f39d2446ad885fdc51db209010aca5a1b1a97796371ee602a39ab9ef",
+    "evidence": [
+      {
+        "line": 318,
+        "kind": "ldflags",
+        "sha256": "134e0498a66bc31b2ddff68194ca354eed5e912b39e680566fdbf7a97630c770",
+        "contains_gc": true,
+        "text": "[   48s] + LDFLAGS='-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections'"
+      },
+      {
+        "line": 337,
+        "kind": "ldflags",
+        "sha256": "1637e483f9c601bd2b4fb7e19162368356960f5965a24a08193d6e3c6307fb8d",
+        "contains_gc": false,
+        "text": "[   48s] + export LDFLAGS=-Wl,--as-needed"
+      },
+      {
+        "line": 338,
+        "kind": "ldflags",
+        "sha256": "a210d5d165559016bad255c5b932419be36d9f4c50e386cd34f1ea1830f666eb",
+        "contains_gc": false,
+        "text": "[   48s] + LDFLAGS=-Wl,--as-needed"
+      },
+      {
+        "line": 441,
+        "kind": "link_summary",
+        "sha256": "a2aaeb38c8ae0d1726ad253fc374f5e42a88262943dc2b5e956f97966eae53cb",
+        "text": "[  189s] [ 32%] Linking CXX shared library libgeocoding.so"
+      },
+      {
+        "line": 466,
+        "kind": "link_summary",
+        "sha256": "232956e14fe4f1b193eb8fd543b07d7852c89849243c9f143f65d06767f88a98",
+        "text": "[  261s] [ 52%] Linking CXX shared library libphonenumber.so"
+      }
+    ]
+  },
+  "nsjail": {
+    "log": "raw/logs/nsjail.buildlog.txt",
+    "log_sha256": "13e844f336909562c869a1fc635c245d7b14bf23a51a67702e874abefde0cdf3",
+    "evidence": [
+      {
+        "line": 354,
+        "kind": "ldflags",
+        "sha256": "e2f215f9361d4d8f147b55f6b607a537b91343dc15163166ad36b815778a6edf",
+        "contains_gc": true,
+        "text": "[   16s] + LDFLAGS='-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections'"
+      },
+      {
+        "line": 377,
+        "kind": "ldflags",
+        "sha256": "7de2a92ebcf602b3726f1c221e4afc3f20335199a9f3bcf5aaba056f7f14befd",
+        "contains_gc": true,
+        "text": "[   16s] + export 'LDFLAGS=-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections -mthumb'"
+      },
+      {
+        "line": 378,
+        "kind": "ldflags",
+        "sha256": "688260a45e54a377f495d43162f6b51de419c53e4c1a6a37314ad3b206b53cdd",
+        "contains_gc": true,
+        "text": "[   16s] + LDFLAGS='-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections -mthumb'"
+      },
+      {
+        "line": 451,
+        "kind": "final_driver_argv",
+        "sha256": "04645b252bfcda16816b17f606b722357aea7d7d61a3b9344c17063fe40fa5a7",
+        "contains_gc": true,
+        "argv_bytes": 2169,
+        "text": "[   92s] armv7l-tizen-linux-gnueabi-clang++ -o cgroup_remount cgroup_remount.o -Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections -mthumb -Wl,--as-needed -pie -Wl,-z,noexecstack -lpthread -lprotobuf -labsl_log_inter [truncated] 8_range -labsl_strings -labsl_strings_internal -labsl_string_view -labsl_int128 -labsl_base -lrt -labsl_spinlock_wait -labsl_throw_delegate -labsl_raw_logging_internal -labsl_log_severity -Wl,-z,relro -lnl-route-3 -lnl-3"
+      },
+      {
+        "line": 454,
+        "kind": "final_driver_argv",
+        "sha256": "446edba7442970ce2017f712f5320e22f60ffccaa32dbb4f6a2835ca83875709",
+        "contains_gc": true,
+        "argv_bytes": 2308,
+        "text": "[  117s] armv7l-tizen-linux-gnueabi-clang++ -o nsjail caps.o cgroup.o cgroup2.o cmdline.o config.o contain.o cpu.o logs.o mnt.o net.o nsjail.o pid.o sandbox.o subproc.o uts.o user.o util.o config.pb.o kafel/libkafel.a -Wl,-z,relro,--as-needed,-O1,--h [truncated] 8_range -labsl_strings -labsl_strings_internal -labsl_string_view -labsl_int128 -labsl_base -lrt -labsl_spinlock_wait -labsl_throw_delegate -labsl_raw_logging_internal -labsl_log_severity -Wl,-z,relro -lnl-route-3 -lnl-3"
+      }
+    ]
+  },
+  "enlightenment": {
+    "log": "raw/logs/enlightenment.buildlog.txt",
+    "log_sha256": "f333463364bd6dbf6d196a13f34591efabc3c1b27da721a0c507e55a589d19f3",
+    "evidence": [
+      {
+        "line": 458,
+        "kind": "ldflags",
+        "sha256": "bf8b08e9f453f92c4a2676e4c4215057ae367435acae0f83c01d1d0ef85f6405",
+        "contains_gc": true,
+        "text": "[   17s] + LDFLAGS='-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections'"
+      },
+      {
+        "line": 486,
+        "kind": "ldflags",
+        "sha256": "9289c26f61f73102844f2599c9af3b3a614f65d48219263c67c1b16cfa80f2c1",
+        "contains_gc": true,
+        "text": "[   17s] + LDFLAGS='-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections '"
+      }
+    ]
+  },
+  "lightweight-web-engine": {
+    "log": "raw/logs/lightweight-web-engine.buildlog.txt",
+    "log_sha256": "ce8b1af4cb23289be6961d6b79d73238d90b1228332479947f284b95ac030376",
+    "evidence": [
+      {
+        "line": 986,
+        "kind": "ldflags",
+        "sha256": "889c4835f28194db5c27fc3c6ce189d7a7cc15018dcfb57b9b0e9c51cc0c576d",
+        "contains_gc": true,
+        "text": "[   32s] + LDFLAGS='-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections'"
+      }
+    ]
+  },
+  "grpc": {
+    "log": "raw/logs/grpc.buildlog.txt",
+    "log_sha256": "771b5e33c22d3eec76bb26c688d13a486e026259d84a86d02b2da49fe244b7fb",
+    "evidence": [
+      {
+        "line": 297,
+        "kind": "ldflags",
+        "sha256": "dafdd5e2132ab1b4a325b663d3c79e14cfcfb0f353e23b5a931d170f5e313d5c",
+        "contains_gc": true,
+        "text": "[   63s] + LDFLAGS='-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections'"
+      }
+    ]
+  }
+}

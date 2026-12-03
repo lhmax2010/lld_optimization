@@ -1,0 +1,112 @@
+[
+  {
+    "label": "gc",
+    "package": "libphonenumber",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093300/repos/standard/packages/armv7l/libphonenumber-7.0.6-1.armv7l.rpm",
+    "version": "7.0.6-1",
+    "location": "armv7l/libphonenumber-7.0.6-1.armv7l.rpm",
+    "sha256": "3be846f365f1a189598ef00c493db2f722353c3fd698fe5ffd6402f5e39b6463",
+    "checksum_type": "sha256",
+    "source_rpm": "libphonenumber-7.0.6-1.src.rpm",
+    "rpm_bytes": 784280
+  },
+  {
+    "label": "gc",
+    "package": "nsjail",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093300/repos/standard/packages/armv7l/nsjail-3.0.20210707-0.armv7l.rpm",
+    "version": "3.0.20210707-0",
+    "location": "armv7l/nsjail-3.0.20210707-0.armv7l.rpm",
+    "sha256": "86e60fc35c4dd78b71bb4984cafcb209b0dfbe1d8f5504938cb716f6ed68c33f",
+    "checksum_type": "sha256",
+    "source_rpm": "nsjail-3.0.20210707-0.src.rpm",
+    "rpm_bytes": 118772
+  },
+  {
+    "label": "gc",
+    "package": "lightweight-web-engine-profile_common",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093300/repos/standard/packages/armv7l/lightweight-web-engine-profile_common-1.6.0-1.armv7l.rpm",
+    "version": "1.6.0-1",
+    "location": "armv7l/lightweight-web-engine-profile_common-1.6.0-1.armv7l.rpm",
+    "sha256": "f95cb51ee4a21230ac924d8d52fadeaf14c0184db88c737b87f9fdb03da8105c",
+    "checksum_type": "sha256",
+    "source_rpm": "lightweight-web-engine-1.6.0-1.src.rpm",
+    "rpm_bytes": 3550404
+  },
+  {
+    "label": "gc",
+    "package": "enlightenment",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093300/repos/standard/packages/armv7l/enlightenment-0.20.0-tz11_5.1.1.armv7l.rpm",
+    "version": "0.20.0-tz11_5.1.1",
+    "location": "armv7l/enlightenment-0.20.0-tz11_5.1.1.armv7l.rpm",
+    "sha256": "bea87efeb423c4c7cc3d0de6c6bfdf571747b09b07ea69a247189d472effbbb8",
+    "checksum_type": "sha256",
+    "source_rpm": "enlightenment-0.20.0-tz11_5.1.1.src.rpm",
+    "rpm_bytes": 862992
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093300/repos/standard/packages/armv7l/libgrpc-1.76.0-0.armv7l.rpm",
+    "version": "1.76.0-0",
+    "location": "armv7l/libgrpc-1.76.0-0.armv7l.rpm",
+    "sha256": "9846184d02df921432ede75b6248bdd0f53998f12cd1289f523109b710571c2b",
+    "checksum_type": "sha256",
+    "source_rpm": "grpc-1.76.0-0.src.rpm",
+    "rpm_bytes": 5162168
+  },
+  {
+    "label": "reference",
+    "package": "libphonenumber",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093440/repos/standard/packages/armv7l/libphonenumber-7.0.6-1.armv7l.rpm",
+    "version": "7.0.6-1",
+    "location": "armv7l/libphonenumber-7.0.6-1.armv7l.rpm",
+    "sha256": "375a92bf27b6d2a06867a0bfedc3146554d3df5ed23e81ed92b9d6b2758b45c6",
+    "checksum_type": "sha256",
+    "source_rpm": "libphonenumber-7.0.6-1.src.rpm",
+    "rpm_bytes": 784784
+  },
+  {
+    "label": "reference",
+    "package": "nsjail",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093440/repos/standard/packages/armv7l/nsjail-3.0.20210707-0.armv7l.rpm",
+    "version": "3.0.20210707-0",
+    "location": "armv7l/nsjail-3.0.20210707-0.armv7l.rpm",
+    "sha256": "530b536840b0d86d9d4145f512944ba3643c60561565f547f8c2f0cac96f6b2b",
+    "checksum_type": "sha256",
+    "source_rpm": "nsjail-3.0.20210707-0.src.rpm",
+    "rpm_bytes": 118832
+  },
+  {
+    "label": "reference",
+    "package": "lightweight-web-engine-profile_common",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093440/repos/standard/packages/armv7l/lightweight-web-engine-profile_common-1.6.0-1.armv7l.rpm",
+    "version": "1.6.0-1",
+    "location": "armv7l/lightweight-web-engine-profile_common-1.6.0-1.armv7l.rpm",
+    "sha256": "b16b3e1fc5733311627e1069f0cbe8e8f624324f6716087b266a9ff90f32b6d3",
+    "checksum_type": "sha256",
+    "source_rpm": "lightweight-web-engine-1.6.0-1.src.rpm",
+    "rpm_bytes": 3548916
+  },
+  {
+    "label": "reference",
+    "package": "enlightenment",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093440/repos/standard/packages/armv7l/enlightenment-0.20.0-tz11_5.1.1.armv7l.rpm",
+    "version": "0.20.0-tz11_5.1.1",
+    "location": "armv7l/enlightenment-0.20.0-tz11_5.1.1.armv7l.rpm",
+    "sha256": "5f4bf95e61be7cf2ea3a8db41b2a5b24782a8c5f7346297de62a38678b7899c2",
+    "checksum_type": "sha256",
+    "source_rpm": "enlightenment-0.20.0-tz11_5.1.1.src.rpm",
+    "rpm_bytes": 862772
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093440/repos/standard/packages/armv7l/libgrpc-1.76.0-0.armv7l.rpm",
+    "version": "1.76.0-0",
+    "location": "armv7l/libgrpc-1.76.0-0.armv7l.rpm",
+    "sha256": "2b856867b578c02958dec7d2b422c3e296d870fd8214cf2668074be66e2c9088",
+    "checksum_type": "sha256",
+    "source_rpm": "grpc-1.76.0-0.src.rpm",
+    "rpm_bytes": 5158548
+  }
+]

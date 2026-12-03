@@ -1,0 +1,7330 @@
+[
+  {
+    "label": "gc",
+    "package": "libphonenumber",
+    "rpm_version": "7.0.6-1",
+    "path": "/usr/lib/libgeocoding.so.7.0",
+    "sha256": "33b3106b1918b925c0105690f2f621555bdffc69689c8d4984b5a6abd8b3e4fd",
+    "bytes": 6734020,
+    "text_sha256": "f0893bfb57d7ca1bd8bc5195e665a2182714f19e1e404151f81b1704b1e382de",
+    "pt_load_content_sha256": "9c20cc375e09c5800483f4a6808972c62db91c2af6277d29870606a5d8a33ed0",
+    "machine": 40,
+    "class": 32,
+    "text": 5460,
+    "rodata": 2059787,
+    "dynsym": 2224,
+    "dynstr": 9955,
+    "init_array": 4,
+    "version_need_bytes": 208,
+    "rel_dyn": 3098544,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 6732556,
+    "soname": "libgeocoding.so.7",
+    "needed": [
+      "libicuuc.so.78",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.26",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "2037fc2b4b6751b40c9da0ac553182efb2f6341b2f620a45ef343a81271ceb6c",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libphonenumber",
+    "rpm_version": "7.0.6-1",
+    "path": "/usr/lib/libphonenumber.so.7.0",
+    "sha256": "6108578ad4a1e99510e1d551d944e55315f1aeaaddaec373bf18b4bd6ae9a5dd",
+    "bytes": 493688,
+    "text_sha256": "7508f350d1c2271454bdedae15a6be68cf4e1216c8602816fa3744e74f2dd090",
+    "pt_load_content_sha256": "6d906e07cafb4349021a667a504d78c58ec399786a0db60fb9ba1edfbf62ecca",
+    "machine": 40,
+    "class": 32,
+    "text": 107908,
+    "rodata": 227817,
+    "dynsym": 16800,
+    "dynstr": 86374,
+    "init_array": 16,
+    "version_need_bytes": 304,
+    "rel_dyn": 3696,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 492220,
+    "soname": "libphonenumber.so.7",
+    "needed": [
+      "libprotobuf-lite.so.33.1.0",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libboost_thread.so.1.83.0",
+      "libicuuc.so.78",
+      "libicui18n.so.78",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.10",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.20",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.26",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "80ffeb6d185d1c8ffa388581e56ff3744243cece8634a6f55d57831a5749f127",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "nsjail",
+    "rpm_version": "3.0.20210707-0",
+    "path": "/usr/bin/cgroup_remount",
+    "sha256": "2534aff8412fa1527bcd3787b12ff492f2083b5eaa05af977a413c9a8f31c952",
+    "bytes": 4200,
+    "text_sha256": "15c33a14c23fb12a67ae52aa33043de98075c00e45213a24023041134c7a4aee",
+    "pt_load_content_sha256": "cbde3ffcfa467acaec57715bc028a4824372ba31b6a341a479b6882bb180d04d",
+    "machine": 40,
+    "class": 32,
+    "text": 680,
+    "rodata": 192,
+    "dynsym": 240,
+    "dynstr": 259,
+    "init_array": 4,
+    "version_need_bytes": 96,
+    "rel_dyn": 72,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 2740,
+    "soname": null,
+    "needed": [
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ]
+    ],
+    "export_signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "nsjail",
+    "rpm_version": "3.0.20210707-0",
+    "path": "/usr/bin/nsjail",
+    "sha256": "c6dbd544343088f9a578432fc0e54e779ecfdeb87b8a2aa36f30a8777178da25",
+    "bytes": 411780,
+    "text_sha256": "b3d7b77616efb8e5e5b64a07b7fb3a90c8e299d4710a8df2d4858fcf54ab4f0e",
+    "pt_load_content_sha256": "c12c3876751b839b3c1d3e84bd677b6825dbf1a11519d7b88324a96ad29c560e",
+    "machine": 40,
+    "class": 32,
+    "text": 138744,
+    "rodata": 46456,
+    "dynsym": 4016,
+    "dynstr": 9328,
+    "init_array": 12,
+    "version_need_bytes": 384,
+    "rel_dyn": 70056,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 410176,
+    "soname": null,
+    "needed": [
+      "libprotobuf.so.33.1.0",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libnl-route-3.so.200",
+      "libnl-3.so.200",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.10",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.11",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.28",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.5",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.6",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.8",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.9",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.26",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "4708584194bfe81eae0eee7575e0ecdcbc101251867a135a03bb1d81c062e9b6",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "lightweight-web-engine-profile_common",
+    "rpm_version": "1.6.0-1",
+    "path": "/usr/lib/lwe/common/libclipper.so",
+    "sha256": "29db6c22b0502215e33dab9b30154f7e1d01fa415c3bff32299e2832bcf1c3a5",
+    "bytes": 56712,
+    "text_sha256": "3c98dfb2955396dd82cdce47e87636330c5d0c7b78c0969d1574b0c2f4e2d5c2",
+    "pt_load_content_sha256": "0106c584fc7017da4463c097c25d371dc38f6fdee93b123dacef8d1c9d370a94",
+    "machine": 40,
+    "class": 32,
+    "text": 44884,
+    "rodata": 71,
+    "dynsym": 1296,
+    "dynstr": 3839,
+    "init_array": 4,
+    "version_need_bytes": 160,
+    "rel_dyn": 112,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 55252,
+    "soname": "libclipper.so",
+    "needed": [
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "version_needs": [
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ]
+    ],
+    "export_signature": "db07246386868e6763fbc12c4eb1589b7f6d9e66add466e39b03f0d9af2687bf",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "lightweight-web-engine-profile_common",
+    "rpm_version": "1.6.0-1",
+    "path": "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so",
+    "sha256": "f90f2502caed859b8c1384dd1233a9bdda1668ea7f391bd208fc4fa674aeed49",
+    "bytes": 10282224,
+    "text_sha256": "f3ac8099917898c2a47c95b607c01d99f9a79e03ba1b999f9b1e8bf6dc6fb810",
+    "pt_load_content_sha256": "5ccf25b238535c109c82d479a224a158a0a0a862eee14e7ceef330fd6fcebe28",
+    "machine": 40,
+    "class": 32,
+    "text": 6566516,
+    "rodata": 578464,
+    "dynsym": 41536,
+    "dynstr": 167219,
+    "init_array": 4212,
+    "version_need_bytes": 736,
+    "rel_dyn": 1271408,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 10280644,
+    "soname": null,
+    "needed": [
+      "libskia_matrix.so",
+      "libclipper.so",
+      "libmp4parse.so",
+      "libwebm.so",
+      "libcurl.so.4",
+      "libcrypto.so.3",
+      "libjpeg.so.8",
+      "libgif.so.7",
+      "libwebp.so.7",
+      "libwebsockets_lwe.so",
+      "libfontconfig.so.1",
+      "libfreetype.so.6",
+      "libharfbuzz.so.0",
+      "libpng16.so.16",
+      "libcairo.so.2",
+      "libtbm.so.1",
+      "libGLESv2.so.2",
+      "libEGL.so.1",
+      "libtizen-core-wl.so.0",
+      "libm.so.6",
+      "libdlog.so.0",
+      "libtizen-core-imf.so.1",
+      "libtizen-core.so.0",
+      "libglib-2.0.so.0",
+      "libcapi-appfw-app-common.so.0",
+      "libcapi-media-player.so.0",
+      "libcapi-media-tool.so.0",
+      "libtts.so",
+      "libvconf.so.0",
+      "libesplusplayer.so",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.11",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.17",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libcrypto.so.3",
+        "OPENSSL_3.0.0",
+        0
+      ],
+      [
+        "libcurl.so.4",
+        "CURL_OPENSSL_4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libjpeg.so.8",
+        "LIBJPEG_8.0",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.29",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.35",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libpng16.so.16",
+        "PNG16_0",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.11",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.13",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.11",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.18",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.19",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.20",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.22",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.26",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.30",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ],
+      [
+        "libvconf.so.0",
+        "VCONF_BUXTON_1.0",
+        0
+      ]
+    ],
+    "export_signature": "6925acf623920e6bcac01792041293cce044075e8429646f9428af694ad3dd1b",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "lightweight-web-engine-profile_common",
+    "rpm_version": "1.6.0-1",
+    "path": "/usr/lib/lwe/common/liblightweight-web-engine.common.so",
+    "sha256": "64d646161448f809582ea831835f0521654fe8aa538b244884064fca10814f01",
+    "bytes": 81116,
+    "text_sha256": "c00905342d043cdf8511b0bd7ba55c0729ee3835a843c30a70176618cae1603a",
+    "pt_load_content_sha256": "a4d937a15287ab23ac345249256638b8a4b6a9152678a668beb9e5bf58da6b07",
+    "machine": 40,
+    "class": 32,
+    "text": 29292,
+    "rodata": 8526,
+    "dynsym": 5024,
+    "dynstr": 17866,
+    "init_array": 4,
+    "version_need_bytes": 208,
+    "rel_dyn": 1176,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 79636,
+    "soname": "liblightweight-web-engine.so.1",
+    "needed": [
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "b6737a8c19b5cb21eb4f21f22dd24e21ad87cf884e8c768324a7ae5ec63eb55d",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "lightweight-web-engine-profile_common",
+    "rpm_version": "1.6.0-1",
+    "path": "/usr/lib/lwe/common/libmp4parse.so",
+    "sha256": "63aa1baeb5725b64ed6c552d30061931c36fba8c4824f778278d41b057c0f457",
+    "bytes": 60516,
+    "text_sha256": "139890034f6856ad18646692c7396b26c418e3dddb09046e7f151fa881b1b3c1",
+    "pt_load_content_sha256": "ccf3b4b284822ffdabb00b12d823c1d621345c73c611c5421f4f06fe8c1035f1",
+    "machine": 40,
+    "class": 32,
+    "text": 14316,
+    "rodata": 976,
+    "dynsym": 9552,
+    "dynstr": 14429,
+    "init_array": 4,
+    "version_need_bytes": 272,
+    "rel_dyn": 5032,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 59044,
+    "soname": "libmp4parse.so",
+    "needed": [
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.29",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.11",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.5",
+        0
+      ]
+    ],
+    "export_signature": "81b875264ee641226babf85d5b19508eb50b276cee9955f0b4c086681551eeaf",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "lightweight-web-engine-profile_common",
+    "rpm_version": "1.6.0-1",
+    "path": "/usr/lib/lwe/common/libskia_matrix.so",
+    "sha256": "1530d58d32b69ff4bf994c1d7e162b6a288dbd11a1c3ca530e26f01d7d05486b",
+    "bytes": 59832,
+    "text_sha256": "3b0e8e94c3aa4448f96aac75a478b570e980b99f4e886450f6147f56aa05d3dc",
+    "pt_load_content_sha256": "5599c6299e7b2951430e93dfed249e759e23f45fa5c074910831457f1d250c83",
+    "machine": 40,
+    "class": 32,
+    "text": 38336,
+    "rodata": 444,
+    "dynsym": 4400,
+    "dynstr": 7551,
+    "init_array": 4,
+    "version_need_bytes": 176,
+    "rel_dyn": 504,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 58364,
+    "soname": "libskia_matrix.so",
+    "needed": [
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ]
+    ],
+    "export_signature": "c49abdb56ee02f63cc031f109cddd89e44b796b53a305d7dbacc8b3b629b2ae7",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "lightweight-web-engine-profile_common",
+    "rpm_version": "1.6.0-1",
+    "path": "/usr/lib/lwe/common/libtuv.so",
+    "sha256": "1481712893c87541e8efc18fc7f1ef3127b6de7af4e9f12e3b5b969357e8af46",
+    "bytes": 61284,
+    "text_sha256": "cade44b1aa8956ccae1f30861c5564b158a3d78cfc1d6f3217c7273a1e503258",
+    "pt_load_content_sha256": "defaa9444ba46830396a993b76f78b36a4be3c7f6ffc290170b32cb36fc785cc",
+    "machine": 40,
+    "class": 32,
+    "text": 34408,
+    "rodata": 2120,
+    "dynsym": 6032,
+    "dynstr": 5444,
+    "init_array": 4,
+    "version_need_bytes": 192,
+    "rel_dyn": 128,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 59880,
+    "soname": "libtuv.so",
+    "needed": [
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.17",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.28",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "bb98a300e0db18af5693bfce06099939f67542fe6716a2bd247a4151cee4d727",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "lightweight-web-engine-profile_common",
+    "rpm_version": "1.6.0-1",
+    "path": "/usr/lib/lwe/common/libwebm.so",
+    "sha256": "92a83b9417a1438d1fab4b1221dfe5202f6fda2986238c06921b956f7a01438b",
+    "bytes": 109352,
+    "text_sha256": "9c2197fba372b65968f68102245b69843c839ceaca30eb12d12703c0c0e8b3dd",
+    "pt_load_content_sha256": "0266a77b468adabe6800375cd8a15eea0529351a9224a38b9f438a814b424982",
+    "machine": 40,
+    "class": 32,
+    "text": 68696,
+    "rodata": 283,
+    "dynsym": 7168,
+    "dynstr": 17794,
+    "init_array": 4,
+    "version_need_bytes": 176,
+    "rel_dyn": 800,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 107892,
+    "soname": "libwebm.so",
+    "needed": [
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ]
+    ],
+    "export_signature": "9f4581f7286fb7bc03d5fd250058fd4ad25985a4ce7f0cc6727eb164caa5b3d2",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "lightweight-web-engine-profile_common",
+    "rpm_version": "1.6.0-1",
+    "path": "/usr/lib/lwe/common/libwebsockets_lwe.so",
+    "sha256": "c43618ce0430852f16a1e58e4cce66c79eef801eb27604089268006cef4c801b",
+    "bytes": 273356,
+    "text_sha256": "82d667a3b229390bfb964015f10446a1c1df5b32cbfb0f3c417c93faa5080067",
+    "pt_load_content_sha256": "461e0576781228ebb88f003f9753bb1ffd9232280b02f51b464ff40703ba87b7",
+    "machine": 40,
+    "class": 32,
+    "text": 158044,
+    "rodata": 62084,
+    "dynsym": 10480,
+    "dynstr": 12381,
+    "init_array": 4,
+    "version_need_bytes": 256,
+    "rel_dyn": 4200,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 271888,
+    "soname": "libwebsockets_lwe.so",
+    "needed": [
+      "libssl.so.3",
+      "libcrypto.so.3",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.16",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.17",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.28",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.9",
+        0
+      ],
+      [
+        "libcrypto.so.3",
+        "OPENSSL_3.0.0",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libssl.so.3",
+        "OPENSSL_3.0.0",
+        0
+      ]
+    ],
+    "export_signature": "6a5819941c2b96049d47cba04f7acfdab30454253ffd41dda7be3337693df9b3",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "enlightenment",
+    "rpm_version": "0.20.0-tz11_5.1.1",
+    "path": "/usr/bin/enlightenment",
+    "sha256": "e32dd94ea23778c83a62408dc297a8e17b8e457a0b02d521b383db3363057cb0",
+    "bytes": 1788020,
+    "text_sha256": "d374fed32b3bd734475d98dbd82eadc6d96f89e6162ca54ca746e4ac4e7d961f",
+    "pt_load_content_sha256": "11637147a2ce2bbfcde6d563afccb22e3b11de54c09b167aa3a871ec7ff9484d",
+    "machine": 40,
+    "class": 32,
+    "text": 1091368,
+    "rodata": 419804,
+    "dynsym": 47472,
+    "dynstr": 80666,
+    "init_array": 4,
+    "version_need_bytes": 688,
+    "rel_dyn": 14232,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 1786412,
+    "soname": null,
+    "needed": [
+      "libm.so.6",
+      "libtbm.so.1",
+      "libtdm.so.1",
+      "libglib-2.0.so.0",
+      "libgobject-2.0.so.0",
+      "libgio-2.0.so.0",
+      "libcapi-system-device.so.0",
+      "libcapi-system-resource.so.1",
+      "libtzsh_server.so.0",
+      "libpixman-1.so.0",
+      "libudev.so.1",
+      "libsystemd.so.0",
+      "libjson-glib-1.0.so.0",
+      "libinput.so.10",
+      "libwayland-server.so.0",
+      "libxkbcommon.so.0",
+      "libuuid.so.1",
+      "libxdg-shell-unstable-v5-server.so.0",
+      "libtizen-remote-surface-server.so.0",
+      "libwayland-tbm-server.so.0",
+      "libscreenshooter-server.so.0",
+      "libtizen-extension-server.so.0",
+      "libtizen-launch-server.so.0",
+      "libtizen-surface-server.so.0",
+      "libtizen-dpms-server.so.0",
+      "libpresentation-time-server.so.0",
+      "libwtz-foreign-server.so.0",
+      "libwtz-shell-server.so.0",
+      "librelative-pointer-unstable-v1-server.so.0",
+      "libpointer-constraints-unstable-v1-server.so.0",
+      "libwtz-video-shell-server.so.0",
+      "libgbm.so.1",
+      "libds.so.0",
+      "libds-tizen.so.0",
+      "libds-xdg-shell-v6.so.0",
+      "libpointer-warp-v1-server.so.0",
+      "libwtz-test-server.so.0",
+      "libcursor-shape-v1-server.so.0",
+      "libcynara-client.so.0",
+      "libcynara-client-helpers.so.0",
+      "libttrace.so.1",
+      "libdlog.so.0",
+      "libtizen-core.so.0",
+      "libgcc_s.so.1",
+      "libpthread.so.0",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.16",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.17",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.25",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.28",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.30",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.9",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.0",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.3.1",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libinput.so.10",
+        "LIBINPUT_0.12.0",
+        0
+      ],
+      [
+        "libinput.so.10",
+        "LIBINPUT_0.15.0",
+        0
+      ],
+      [
+        "libinput.so.10",
+        "LIBINPUT_0.21.0",
+        0
+      ],
+      [
+        "libinput.so.10",
+        "LIBINPUT_1.1",
+        0
+      ],
+      [
+        "libinput.so.10",
+        "LIBINPUT_1.11",
+        0
+      ],
+      [
+        "libinput.so.10",
+        "LIBINPUT_1.19",
+        0
+      ],
+      [
+        "libinput.so.10",
+        "LIBINPUT_1.2",
+        0
+      ],
+      [
+        "libinput.so.10",
+        "LIBINPUT_1.7",
+        0
+      ],
+      [
+        "libjson-glib-1.0.so.0",
+        "libjson-glib-1.0.so.0",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.29",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.35",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libsystemd.so.0",
+        "LIBSYSTEMD_209",
+        0
+      ],
+      [
+        "libudev.so.1",
+        "LIBUDEV_183",
+        0
+      ],
+      [
+        "libuuid.so.1",
+        "UUID_1.0",
+        0
+      ],
+      [
+        "libxkbcommon.so.0",
+        "V_0.5.0",
+        0
+      ],
+      [
+        "libxkbcommon.so.0",
+        "V_0.8.0",
+        0
+      ]
+    ],
+    "export_signature": "c3ad46fdc17c828f3ec9ab82a598917b9084e809c63900648337d0629d0e3556",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "enlightenment",
+    "rpm_version": "0.20.0-tz11_5.1.1",
+    "path": "/usr/bin/enlightenment_info",
+    "sha256": "d7d42634b25f52eacbf5b23cd134108b6a49f49497488799737ab476eed83bc6",
+    "bytes": 264544,
+    "text_sha256": "8951b6553c18ee98b703cd835260b72599d1606364716b6171e0ed0a4f894f97",
+    "pt_load_content_sha256": "3e853518039fdb03569349dac4c3572862511f513afa4b467015c3125247aad4",
+    "machine": 40,
+    "class": 32,
+    "text": 130988,
+    "rodata": 86808,
+    "dynsym": 2976,
+    "dynstr": 2863,
+    "init_array": 4,
+    "version_need_bytes": 224,
+    "rel_dyn": 5632,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 262932,
+    "soname": null,
+    "needed": [
+      "libglib-2.0.so.0",
+      "libgobject-2.0.so.0",
+      "libgio-2.0.so.0",
+      "libwayland-server.so.0",
+      "libxkbcommon.so.0",
+      "libds.so.0",
+      "libtizen-core.so.0",
+      "libgcc_s.so.1",
+      "libpthread.so.0",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.17",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.8",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libxkbcommon.so.0",
+        "V_0.5.0",
+        0
+      ]
+    ],
+    "export_signature": "fc78b5a35c67ee04230989c2f230d9a0ac9b3f59c3e06bbfd0e2a2ff5fc42499",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "enlightenment",
+    "rpm_version": "0.20.0-tz11_5.1.1",
+    "path": "/usr/lib/enlightenment/modules/bufferqueue/linux-gnueabi-armv7l-0.20.0/module.so",
+    "sha256": "df3713d5ade6ad8847e6e218dbd4365f0e9a85726bffb0955da9aaa3980eb7aa",
+    "bytes": 10284,
+    "text_sha256": "4e4f65cdbbe4489ea72325fa4606c487b9d690f86afd0261ae72ff376ebc5c79",
+    "pt_load_content_sha256": "a6ed6e547b538239b8dc58113b11f642dfa3a15dbf0ade56ea9f2e42f6546afe",
+    "machine": 40,
+    "class": 32,
+    "text": 2540,
+    "rodata": 510,
+    "dynsym": 864,
+    "dynstr": 1044,
+    "init_array": 4,
+    "version_need_bytes": 96,
+    "rel_dyn": 912,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 8832,
+    "soname": null,
+    "needed": [
+      "libglib-2.0.so.0",
+      "libwayland-server.so.0",
+      "libgcc_s.so.1",
+      "libpthread.so.0",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "4ef8486828d0378e36f967492b163430587abb2e72e671459deb41d11dc5fcd0",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "enlightenment",
+    "rpm_version": "0.20.0-tz11_5.1.1",
+    "path": "/usr/lib/enlightenment/modules/e-mod-tizen-test/linux-gnueabi-armv7l-0.20.0/module.so",
+    "sha256": "176f97b3418ab9c3ede54b3e58767c074e00eb980f0fa679594126115fc3bcfe",
+    "bytes": 31232,
+    "text_sha256": "7634d50d9e4c5ff376a3ee58915ac143f8b18ce80c78e3efb9cd8fa7a51f45bf",
+    "pt_load_content_sha256": "7a87a277ef3880635c72012825fd1364d83f265a35725b13d51c55efab9f0ffb",
+    "machine": 40,
+    "class": 32,
+    "text": 7236,
+    "rodata": 13608,
+    "dynsym": 1632,
+    "dynstr": 2184,
+    "init_array": 4,
+    "version_need_bytes": 128,
+    "rel_dyn": 464,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 29776,
+    "soname": null,
+    "needed": [
+      "libm.so.6",
+      "libtbm.so.1",
+      "libglib-2.0.so.0",
+      "libwayland-server.so.0",
+      "libwtz-test-server.so.0",
+      "libgcc_s.so.1",
+      "libpthread.so.0",
+      "libc.so.6"
+    ],
+    "version_needs": [
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ]
+    ],
+    "export_signature": "832b1d07a05a7c3eec5ff620d056a9dd13709f66acb61dd33fad6098200ebeee",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libaddress_sorting.so.51.0.0",
+    "sha256": "547500d21ae6fc7c0b6e43311a56b6e691997e99190063027fa136fc99df99f7",
+    "bytes": 5288,
+    "text_sha256": "cf33d44e1c2da52869e2ca2e3bf74d7bf5761ae1e4f78ab0cf7b2aa73141bb32",
+    "pt_load_content_sha256": "500799ffccd0c9e73ebca0b8726f8a63018d7536d2174a46b5b46f7845a5792c",
+    "machine": 40,
+    "class": 32,
+    "text": 1408,
+    "rodata": 0,
+    "dynsym": 416,
+    "dynstr": 577,
+    "init_array": 4,
+    "version_need_bytes": 96,
+    "rel_dyn": 80,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 3912,
+    "soname": "libaddress_sorting.so.51",
+    "needed": [
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "3e93f320f32c85e55c060d9fc7d515d5a0bc1145939212c0d1c7402d5706d92f",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgpr.so.51.0.0",
+    "sha256": "bf124176cce0a0fbe2dc0176c9c80323738827898285e6078d96a1b4d0826e4c",
+    "bytes": 86368,
+    "text_sha256": "2896df1873cf77f52c3bfcbbb0e5f6ba758a283134e9243172a57282ff9d69cf",
+    "pt_load_content_sha256": "9046b71e397cc4af184c2b5cedf513097c9905a32e04950ed87e4f94c4c68431",
+    "machine": 40,
+    "class": 32,
+    "text": 25136,
+    "rodata": 6580,
+    "dynsym": 7328,
+    "dynstr": 25285,
+    "init_array": 16,
+    "version_need_bytes": 304,
+    "rel_dyn": 2064,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 84800,
+    "soname": "libgpr.so.51",
+    "needed": [
+      "libabsl_status.so.2508.0.0",
+      "libabsl_flags_internal.so.2508.0.0",
+      "libabsl_flags_marshalling.so.2508.0.0",
+      "libabsl_flags_reflection.so.2508.0.0",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_conditions.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libabsl_log_globals.so.2508.0.0",
+      "libabsl_vlog_config_internal.so.2508.0.0",
+      "libabsl_synchronization.so.2508.0.0",
+      "libabsl_kernel_timeout_internal.so.2508.0.0",
+      "libabsl_time.so.2508.0.0",
+      "libabsl_time_zone.so.2508.0.0",
+      "libabsl_str_format_internal.so.2508.0.0",
+      "libabsl_strings.so.2508.0.0",
+      "libabsl_raw_logging_internal.so.2508.0.0",
+      "libabsl_spinlock_wait.so.2508.0.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.17",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.6",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.20",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "e667695f39bf32cca1ee173cadf001683257a990e461fe498934f15cca0aba56",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpc++.so.1.76.0",
+    "sha256": "8184912cc6639f7fdfaacd2aa932235068713c7c43344c6c08c3e20ec47a22ef",
+    "bytes": 454676,
+    "text_sha256": "690f4d840551c17131fc90c186c4afe09ec3c02cdee52606b4eac02cf039cd22",
+    "pt_load_content_sha256": "f99643c952963f7c840648709fb27a45073de14fdcdd23e0a328ea918b6516e2",
+    "machine": 40,
+    "class": 32,
+    "text": 122648,
+    "rodata": 27080,
+    "dynsym": 34224,
+    "dynstr": 173949,
+    "init_array": 60,
+    "version_need_bytes": 256,
+    "rel_dyn": 12752,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 453212,
+    "soname": "libgrpc++.so.1.76",
+    "needed": [
+      "libgrpc.so.51",
+      "libupb_wire_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libabsl_vlog_config_internal.so.2508.0.0",
+      "libabsl_str_format_internal.so.2508.0.0",
+      "libabsl_synchronization.so.2508.0.0",
+      "libabsl_strings.so.2508.0.0",
+      "libabsl_raw_logging_internal.so.2508.0.0",
+      "libgpr.so.51",
+      "libabsl_statusor.so.2508.0.0",
+      "libabsl_status.so.2508.0.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "1590411e47344c53d5096758368ef8389b28fdb8550c9d6d7b99282696c59c02",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpc++_alts.so.1.76.0",
+    "sha256": "684427a0ec266ff2b1e3a60c553aba2a0096959f94dd70806119d7e4e106be42",
+    "bytes": 19916,
+    "text_sha256": "8b06e75670c8f2c253a89cae83c58324044f77796e1f55b5c21e99a5c8462d1d",
+    "pt_load_content_sha256": "1884048d5d959e20cb68a767fa8d017ab2f99bbe516708f075c8b4420d03786d",
+    "machine": 40,
+    "class": 32,
+    "text": 5376,
+    "rodata": 1341,
+    "dynsym": 1328,
+    "dynstr": 6211,
+    "init_array": 4,
+    "version_need_bytes": 176,
+    "rel_dyn": 120,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 18500,
+    "soname": "libgrpc++_alts.so.1.76",
+    "needed": [
+      "libgrpc++.so.1.76",
+      "libgrpc.so.51",
+      "libupb_wire_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_hash_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ]
+    ],
+    "export_signature": "9f83802a084c3542ff43bdde7d3cf241a0d5e60223611ca92d135d6daa429835",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpc++_error_details.so.1.76.0",
+    "sha256": "ce7655875da798acf4f2c99a4b556f0e8fa01c09eac2657db482d4a6a60b4023",
+    "bytes": 2384,
+    "text_sha256": "0005b6fcb71502cbefafa774392f6720b18caef584e763244f097c97b5011508",
+    "pt_load_content_sha256": "f073bb477e636ede5b8e81c8a54c8c78d1d399d014cc1d5e27b4c844b1b46aa9",
+    "machine": 40,
+    "class": 32,
+    "text": 200,
+    "rodata": 0,
+    "dynsym": 80,
+    "dynstr": 170,
+    "init_array": 4,
+    "version_need_bytes": 0,
+    "rel_dyn": 56,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 1216,
+    "soname": "libgrpc++_error_details.so.1.76",
+    "needed": [],
+    "version_needs": [],
+    "export_signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpc++_reflection.so.1.76.0",
+    "sha256": "a64dc98a6b34fa22ac41263cb3a3f3778017dd02c29d182bfe06626f5d9022b8",
+    "bytes": 356976,
+    "text_sha256": "fb2bbe0313676698c6be840b7eb5c098019a26edc2b5dc5d0fd77805a44c86bd",
+    "pt_load_content_sha256": "7918bb93f68d76941c4441e91bb5c58634ec5b97df2f7b10f7d36a511fc9dcae",
+    "machine": 40,
+    "class": 32,
+    "text": 86856,
+    "rodata": 19522,
+    "dynsym": 23712,
+    "dynstr": 156288,
+    "init_array": 16,
+    "version_need_bytes": 272,
+    "rel_dyn": 10576,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 355396,
+    "soname": "libgrpc++_reflection.so.1.76",
+    "needed": [
+      "libgrpc++.so.1.76",
+      "libgrpc.so.51",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libabsl_cord.so.2508.0.0",
+      "libabsl_cordz_info.so.2508.0.0",
+      "libabsl_cordz_functions.so.2508.0.0",
+      "libabsl_synchronization.so.2508.0.0",
+      "libabsl_strings.so.2508.0.0",
+      "libgpr.so.51",
+      "libprotobuf.so.33.1.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.18",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "096a396ee9fedc870539f92ae1543111adf6511394edbe3672fb768c0c3c19d2",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpc++_unsecure.so.1.76.0",
+    "sha256": "b537ecff58f5118d96456350c2dd4e651eebfcd6ff459c8f77126ce69f8df907",
+    "bytes": 384480,
+    "text_sha256": "d0da9ac712dc3f95b27cd7e5ee4a1c673704286fdb41e7eb9286678c4800f6a8",
+    "pt_load_content_sha256": "bec6615912583ab2861a995d56427ad21dd7ade54a3f69876a1bd3f9fd96cb48",
+    "machine": 40,
+    "class": 32,
+    "text": 104192,
+    "rodata": 23240,
+    "dynsym": 28640,
+    "dynstr": 145651,
+    "init_array": 60,
+    "version_need_bytes": 256,
+    "rel_dyn": 11224,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 383008,
+    "soname": "libgrpc++_unsecure.so.1.76",
+    "needed": [
+      "libgrpc_unsecure.so.51",
+      "libupb_wire_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libgpr.so.51",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libabsl_vlog_config_internal.so.2508.0.0",
+      "libabsl_status.so.2508.0.0",
+      "libabsl_str_format_internal.so.2508.0.0",
+      "libabsl_synchronization.so.2508.0.0",
+      "libabsl_strings.so.2508.0.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "42b18e74319c84ffa7f136bec9923649757a2ba298d4a4e54d8635038540fffb",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpc.so.51.0.0",
+    "sha256": "6c7ab6b2e6d4b4244c7e8fac3928dbb68e8855785cd098f94997f87e1cf0fd60",
+    "bytes": 10946860,
+    "text_sha256": "4c79ff101b151c6d907f2ad05bcf61750e2dd9556a7558d3c92b11a2492713a0",
+    "pt_load_content_sha256": "cd6cebab80e2caa6d75815841bc69adf2ee6cfafd64aaf5a419b221c384fc7a0",
+    "machine": 40,
+    "class": 32,
+    "text": 3419268,
+    "rodata": 1978937,
+    "dynsym": 398224,
+    "dynstr": 3592789,
+    "init_array": 824,
+    "version_need_bytes": 624,
+    "rel_dyn": 194896,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 10945288,
+    "soname": "libgrpc.so.51",
+    "needed": [
+      "libm.so.6",
+      "libsystemd.so.0",
+      "libupb_json_lib.so.51",
+      "libupb_textformat_lib.so.51",
+      "libz.so.1",
+      "libabsl_statusor.so.2508.0.0",
+      "libcares.so.2",
+      "libgpr.so.51",
+      "libssl.so.3",
+      "libcrypto.so.3",
+      "libaddress_sorting.so.51",
+      "libupb_reflection_lib.so.51",
+      "libupb_wire_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_hash_lib.so.51",
+      "libupb_base_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libre2.so.11",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_conditions.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libabsl_log_globals.so.2508.0.0",
+      "libabsl_vlog_config_internal.so.2508.0.0",
+      "libabsl_raw_hash_set.so.2508.0.0",
+      "libabsl_cord.so.2508.0.0",
+      "libabsl_cordz_info.so.2508.0.0",
+      "libabsl_hash.so.2508.0.0",
+      "libabsl_str_format_internal.so.2508.0.0",
+      "libabsl_synchronization.so.2508.0.0",
+      "libabsl_kernel_timeout_internal.so.2508.0.0",
+      "libabsl_time.so.2508.0.0",
+      "libabsl_strings.so.2508.0.0",
+      "libabsl_throw_delegate.so.2508.0.0",
+      "libabsl_time_zone.so.2508.0.0",
+      "libabsl_raw_logging_internal.so.2508.0.0",
+      "libabsl_status.so.2508.0.0",
+      "libabsl_random_internal_entropy_pool.so.2508.0.0",
+      "libabsl_random_internal_randen.so.2508.0.0",
+      "libabsl_random_internal_randen_slow.so.2508.0.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.10",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.28",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.9",
+        0
+      ],
+      [
+        "libcrypto.so.3",
+        "OPENSSL_3.0.0",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.29",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libssl.so.3",
+        "OPENSSL_3.0.0",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.11",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.7",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.18",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.19",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.20",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.26",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ],
+      [
+        "libsystemd.so.0",
+        "LIBSYSTEMD_209",
+        0
+      ],
+      [
+        "libsystemd.so.0",
+        "LIBSYSTEMD_233",
+        0
+      ]
+    ],
+    "export_signature": "30c714e1f17210c9b1908245c2d9c2ba1fea1cad7d922bfc72561b2660436404",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpc_authorization_provider.so.1.76.0",
+    "sha256": "9b1545354a992e6cf56d2dd3a54a26344e8cc0e48d9a4de0c7dc1d0f8963bffc",
+    "bytes": 3181680,
+    "text_sha256": "2b8513d660b563fca9d10f39e11108dbf553d895c9a0dbe4ead663d4541c047f",
+    "pt_load_content_sha256": "bbd16c23a192b7793e569cc928bbceed03df15bd249d99b8525bd1c7755f44c5",
+    "machine": 40,
+    "class": 32,
+    "text": 1110596,
+    "rodata": 518299,
+    "dynsym": 126496,
+    "dynstr": 954000,
+    "init_array": 120,
+    "version_need_bytes": 496,
+    "rel_dyn": 40256,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 3180144,
+    "soname": "libgrpc_authorization_provider.so.1.76",
+    "needed": [
+      "libsystemd.so.0",
+      "libupb_textformat_lib.so.51",
+      "libz.so.1",
+      "libabsl_statusor.so.2508.0.0",
+      "libcares.so.2",
+      "libgpr.so.51",
+      "libaddress_sorting.so.51",
+      "libupb_reflection_lib.so.51",
+      "libupb_wire_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libre2.so.11",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_conditions.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libabsl_vlog_config_internal.so.2508.0.0",
+      "libabsl_raw_hash_set.so.2508.0.0",
+      "libabsl_cord.so.2508.0.0",
+      "libabsl_cordz_info.so.2508.0.0",
+      "libabsl_hash.so.2508.0.0",
+      "libabsl_str_format_internal.so.2508.0.0",
+      "libabsl_synchronization.so.2508.0.0",
+      "libabsl_kernel_timeout_internal.so.2508.0.0",
+      "libabsl_time.so.2508.0.0",
+      "libabsl_strings.so.2508.0.0",
+      "libabsl_raw_logging_internal.so.2508.0.0",
+      "libabsl_status.so.2508.0.0",
+      "libabsl_random_internal_entropy_pool.so.2508.0.0",
+      "libabsl_random_internal_randen.so.2508.0.0",
+      "libabsl_random_internal_randen_slow.so.2508.0.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.10",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.28",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.9",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.11",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.7",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.18",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.19",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.20",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.26",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ],
+      [
+        "libsystemd.so.0",
+        "LIBSYSTEMD_209",
+        0
+      ],
+      [
+        "libsystemd.so.0",
+        "LIBSYSTEMD_233",
+        0
+      ]
+    ],
+    "export_signature": "67fdf0b5814e582fe92d905dd1b4623baba5562d89cade962a9465fb5979fc1a",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpc_unsecure.so.51.0.0",
+    "sha256": "37240e1d995c0fe05dbcc4cdbfcf49ccf50d13af7f6ec7517b5e42232b1eb97d",
+    "bytes": 7944920,
+    "text_sha256": "5a838d3f81587bd21aef9e69edb984bd7c243566d3a4854853b5b2267dbde01c",
+    "pt_load_content_sha256": "26f96f8f31b8934993155ac683a65445aba9d5931446a943e340efe27125d924",
+    "machine": 40,
+    "class": 32,
+    "text": 2548480,
+    "rodata": 1319075,
+    "dynsym": 274272,
+    "dynstr": 2733297,
+    "init_array": 516,
+    "version_need_bytes": 560,
+    "rel_dyn": 112264,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 7943336,
+    "soname": "libgrpc_unsecure.so.51",
+    "needed": [
+      "libm.so.6",
+      "libsystemd.so.0",
+      "libupb_textformat_lib.so.51",
+      "libz.so.1",
+      "libabsl_statusor.so.2508.0.0",
+      "libcares.so.2",
+      "libgpr.so.51",
+      "libaddress_sorting.so.51",
+      "libupb_reflection_lib.so.51",
+      "libupb_wire_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_hash_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libabsl_status.so.2508.0.0",
+      "libabsl_raw_hash_set.so.2508.0.0",
+      "libabsl_cord.so.2508.0.0",
+      "libabsl_cordz_info.so.2508.0.0",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_conditions.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libabsl_str_format_internal.so.2508.0.0",
+      "libabsl_log_globals.so.2508.0.0",
+      "libabsl_hash.so.2508.0.0",
+      "libabsl_vlog_config_internal.so.2508.0.0",
+      "libabsl_random_internal_entropy_pool.so.2508.0.0",
+      "libabsl_random_internal_randen.so.2508.0.0",
+      "libabsl_random_internal_randen_slow.so.2508.0.0",
+      "libabsl_synchronization.so.2508.0.0",
+      "libabsl_kernel_timeout_internal.so.2508.0.0",
+      "libabsl_time.so.2508.0.0",
+      "libabsl_strings.so.2508.0.0",
+      "libabsl_raw_logging_internal.so.2508.0.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.10",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.28",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.9",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.29",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.11",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.7",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.18",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.19",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.20",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.26",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ],
+      [
+        "libsystemd.so.0",
+        "LIBSYSTEMD_209",
+        0
+      ],
+      [
+        "libsystemd.so.0",
+        "LIBSYSTEMD_233",
+        0
+      ]
+    ],
+    "export_signature": "9ac01848b067b3d393dca4301b0162dd337969d7495cbe330245be3682825797",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpcpp_channelz.so.1.76.0",
+    "sha256": "d9a640fe963d26f2d968582f648c2518e786d06870af296ec7ccd63ffa02f845",
+    "bytes": 581212,
+    "text_sha256": "8d601fe516cdba0a3c7dacc7fb99dc584abcc656676ed01020d0806e1d0d068d",
+    "pt_load_content_sha256": "d24f2aa0e75446499099d0dce08abf431293735bdee8c8bff2c941e81b92b562",
+    "machine": 40,
+    "class": 32,
+    "text": 152756,
+    "rodata": 33753,
+    "dynsym": 40800,
+    "dynstr": 221590,
+    "init_array": 16,
+    "version_need_bytes": 240,
+    "rel_dyn": 19168,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 579632,
+    "soname": "libgrpcpp_channelz.so.1.76",
+    "needed": [
+      "libgrpc++.so.1.76",
+      "libgrpc.so.51",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libabsl_vlog_config_internal.so.2508.0.0",
+      "libabsl_raw_hash_set.so.2508.0.0",
+      "libabsl_cord.so.2508.0.0",
+      "libabsl_cordz_info.so.2508.0.0",
+      "libabsl_cordz_functions.so.2508.0.0",
+      "libabsl_hash.so.2508.0.0",
+      "libabsl_synchronization.so.2508.0.0",
+      "libabsl_strings.so.2508.0.0",
+      "libabsl_raw_logging_internal.so.2508.0.0",
+      "libgpr.so.51",
+      "libprotobuf.so.33.1.0",
+      "libabsl_statusor.so.2508.0.0",
+      "libabsl_status.so.2508.0.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "f626d174a79cdffe2de48b2e4189d2e6d4bc326a8d3f38462373aed9f5f696a3",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_base_lib.so.51.0.0",
+    "sha256": "7df991b2ee50f4cef93e20025e5c8e95b5d4f79ad268799d12af43009691e50b",
+    "bytes": 3320,
+    "text_sha256": "2e09d203cb5fc57c886095013dfe5c6861e7ab015a75d7eeae1f74c80b8afd52",
+    "pt_load_content_sha256": "6b37c3ad57bca21c3b830d6181da7bfa58a4c3c0dd6be9a52f81b272f3fc5d10",
+    "machine": 40,
+    "class": 32,
+    "text": 414,
+    "rodata": 0,
+    "dynsym": 240,
+    "dynstr": 325,
+    "init_array": 4,
+    "version_need_bytes": 32,
+    "rel_dyn": 56,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 2004,
+    "soname": "libupb_base_lib.so.51",
+    "needed": [
+      "libc.so.6"
+    ],
+    "version_needs": [
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ]
+    ],
+    "export_signature": "accac91eaeec6cf4c4e16fafdf1e5c2fd7811fec4246846625fe1bd75668db1c",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_hash_lib.so.51.0.0",
+    "sha256": "f31380811d64b55e57b08761065fcbaeb1220d87afe44356e5f00bf4a8845fc7",
+    "bytes": 10960,
+    "text_sha256": "a55f65ad1883b424301e49055d7b7944000d656b9afb401ee625c19aeca196a9",
+    "pt_load_content_sha256": "b43ac454700fed4e236c36794fb543b8922dea8a0c1d3fcd78938415cdd93c3e",
+    "machine": 40,
+    "class": 32,
+    "text": 4900,
+    "rodata": 1284,
+    "dynsym": 704,
+    "dynstr": 1015,
+    "init_array": 4,
+    "version_need_bytes": 64,
+    "rel_dyn": 56,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 9592,
+    "soname": "libupb_hash_lib.so.51",
+    "needed": [
+      "libupb_mem_lib.so.51",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "version_needs": [
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "71f122e6d1c57814136cb48476fc463d7594cdb46a83502c1f02db76ce016d93",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_json_lib.so.51.0.0",
+    "sha256": "f7e57fb112e3893f883adc1cb05c179d56f452327658632bde72424ff7a16ea0",
+    "bytes": 27732,
+    "text_sha256": "0394d2a7d745f6d5ce9c9fc9b929dc6ef73b8092f03b7e9c7f3264c584982cbe",
+    "pt_load_content_sha256": "d85b88b6d2bf55a687f3229e2b764181ce264ceb55a624054dd5cc4f81b2bdcc",
+    "machine": 40,
+    "class": 32,
+    "text": 14532,
+    "rodata": 4860,
+    "dynsym": 1296,
+    "dynstr": 2002,
+    "init_array": 4,
+    "version_need_bytes": 112,
+    "rel_dyn": 72,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 26316,
+    "soname": "libupb_json_lib.so.51",
+    "needed": [
+      "libupb_lex_lib.so.51",
+      "libupb_reflection_lib.so.51",
+      "libupb_wire_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_base_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.11",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "2cfee82a7a6d4611c53d2071fec616a15fb29b68b30a97b2cd2be98eb2c11120",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_lex_lib.so.51.0.0",
+    "sha256": "063ee51a9e7e79fe3b4d3348ea17a30ba8617b7911c39d986da032085b22a856",
+    "bytes": 5376,
+    "text_sha256": "1269d15d0208ef0294700783483cf6d27519810897b1182d5fd4d071c41b76e0",
+    "pt_load_content_sha256": "998c7b982f90258bb48970f1f8f259369028c31ba81cc10e7a3079291546db7d",
+    "machine": 40,
+    "class": 32,
+    "text": 1530,
+    "rodata": 448,
+    "dynsym": 352,
+    "dynstr": 389,
+    "init_array": 4,
+    "version_need_bytes": 64,
+    "rel_dyn": 64,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 4012,
+    "soname": "libupb_lex_lib.so.51",
+    "needed": [
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ]
+    ],
+    "export_signature": "4586d8f6fcea0e5d0b614d43aa024b3e2bac9b2df1c3915e628ce89786aa8288",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_mem_lib.so.51.0.0",
+    "sha256": "9e2c6520fce58db4028c8d0f69a9f7d53b317327a043427b40a99269e3db20e6",
+    "bytes": 7632,
+    "text_sha256": "785c509175ee7e934165ff0486f5ea0eea0e354129276df7c53dc58a71745df7",
+    "pt_load_content_sha256": "47a0b1362c489dc6d9ed416842d005d54442621d2f96aa91b9b15c9260d0eb40",
+    "machine": 40,
+    "class": 32,
+    "text": 2312,
+    "rodata": 1597,
+    "dynsym": 416,
+    "dynstr": 660,
+    "init_array": 4,
+    "version_need_bytes": 64,
+    "rel_dyn": 64,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 6268,
+    "soname": "libupb_mem_lib.so.51",
+    "needed": [
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "version_needs": [
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "b3a1164275bc6e0eca0327aeeff08d541a0415cf7e94a3b0f33a1bdea11f2c04",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_message_lib.so.51.0.0",
+    "sha256": "628ed35663086ab4509da7a2b283267ea1f9a384e02c5687a284fbbe9c523166",
+    "bytes": 23812,
+    "text_sha256": "80ba86210834da72e8acffc19d62e83df09ac0b8b99f69f8a24dacd78abb6fd5",
+    "pt_load_content_sha256": "9057bc36839765a498e809d946c30176138ca787a9e3a3f79440039470f87287",
+    "machine": 40,
+    "class": 32,
+    "text": 8572,
+    "rodata": 6888,
+    "dynsym": 1392,
+    "dynstr": 2130,
+    "init_array": 4,
+    "version_need_bytes": 96,
+    "rel_dyn": 200,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 22340,
+    "soname": "libupb_message_lib.so.51",
+    "needed": [
+      "libupb_mini_table_lib.so.51",
+      "libupb_hash_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "af46221da492fa14e130473554a30a1ec03062ece4baa75b97da620e8e6fc65c",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_mini_descriptor_lib.so.51.0.0",
+    "sha256": "16692b761bf11f69525b22bf3ef0b2ef72f1fe77911bed759408bfb2a96d01d7",
+    "bytes": 16688,
+    "text_sha256": "e24016d571698e56a7ebefcd37ec98caf6b40059f751aafe6ec8ce13697690b2",
+    "pt_load_content_sha256": "5c4f33393d17ec223a285cb2a4e74d536140d37f319b7b1560c2b13e60bd5754",
+    "machine": 40,
+    "class": 32,
+    "text": 7560,
+    "rodata": 3948,
+    "dynsym": 672,
+    "dynstr": 1238,
+    "init_array": 4,
+    "version_need_bytes": 80,
+    "rel_dyn": 88,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 15260,
+    "soname": "libupb_mini_descriptor_lib.so.51",
+    "needed": [
+      "libupb_mini_table_lib.so.51",
+      "libupb_base_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "version_needs": [
+      [
+        "libc.so.6",
+        "GLIBC_2.11",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "df0b8191ee53d88e505899650eac0dbfd87c802f0c49fadff87c46ac753a93c0",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_mini_table_lib.so.51.0.0",
+    "sha256": "a82ce783b7267e8d21183957a97f61c46e77960e8568b5fb8b6ecd850ad816db",
+    "bytes": 5620,
+    "text_sha256": "b247da4f36d2ffd50e97bf3d93643737bf8397d35256ef3153e1cc963055f9b3",
+    "pt_load_content_sha256": "93b69a0c0d9ac9c9f69987582495a1cea828bb8e4fa55ac7a1f296b569ca8235",
+    "machine": 40,
+    "class": 32,
+    "text": 868,
+    "rodata": 504,
+    "dynsym": 432,
+    "dynstr": 941,
+    "init_array": 4,
+    "version_need_bytes": 96,
+    "rel_dyn": 80,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 4188,
+    "soname": "libupb_mini_table_lib.so.51",
+    "needed": [
+      "libupb_hash_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "383a89a8cd7b06fc9c29a57d9d3c2de8e118b934ca618e4b8092fac522b3b582",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_reflection_lib.so.51.0.0",
+    "sha256": "aeffb6449eca49089b3a3170f31ed8af23368c0128355eaf518504ea2a37b518",
+    "bytes": 92352,
+    "text_sha256": "a66858c0e0e5f8a8aecf26c983fa50b5370adcfa5f167c7160ce50cccf14d411",
+    "pt_load_content_sha256": "5160b78a120a480c7739fc422d63e58e9e319ba117404619ebb3f66e942c864d",
+    "machine": 40,
+    "class": 32,
+    "text": 34016,
+    "rodata": 18996,
+    "dynsym": 7440,
+    "dynstr": 14197,
+    "init_array": 4,
+    "version_need_bytes": 112,
+    "rel_dyn": 2168,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 90872,
+    "soname": "libupb_reflection_lib.so.51",
+    "needed": [
+      "libupb_mini_descriptor_lib.so.51",
+      "libupb_wire_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_mini_table_lib.so.51",
+      "libupb_hash_lib.so.51",
+      "libupb_base_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.11",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "0f81960bfd597a653f40903906e5d62efa5634ebfd08c86c573b65bc4e0462ce",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_textformat_lib.so.51.0.0",
+    "sha256": "e72773ba62daea984b6db20f19dcf7634e915d924aa5dd0f4ab86bf6d6687427",
+    "bytes": 10836,
+    "text_sha256": "a04c363db76ae9c181bd402ec0db5afd723576e88e193bba6c0571a6f3e05618",
+    "pt_load_content_sha256": "7ea8a982df221c39c43834f44987754b10d33e7a7e833706dc2fb56752e9fe7a",
+    "machine": 40,
+    "class": 32,
+    "text": 4616,
+    "rodata": 766,
+    "dynsym": 656,
+    "dynstr": 1258,
+    "init_array": 4,
+    "version_need_bytes": 96,
+    "rel_dyn": 72,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 9412,
+    "soname": "libupb_textformat_lib.so.51",
+    "needed": [
+      "libupb_lex_lib.so.51",
+      "libupb_reflection_lib.so.51",
+      "libupb_wire_lib.so.51",
+      "libutf8_range_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "a6e647e8cda04d339f97339e97cf41ef450feb9dee8230b0dcd6599cfcbc094f",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_wire_lib.so.51.0.0",
+    "sha256": "d9c6707313d726aef2b54ac1b67cd9d342bcb3008bac0531a3a998dfb2ed7529",
+    "bytes": 29412,
+    "text_sha256": "25a5596690645e0785e18e1fdf6cb0cd91388d6220d26fef2359ee11e4a59525",
+    "pt_load_content_sha256": "5c67aa974ff4938cf0143336969c75f50e194bf34b82979ce5161cf724cb1cc1",
+    "machine": 40,
+    "class": 32,
+    "text": 15064,
+    "rodata": 7196,
+    "dynsym": 928,
+    "dynstr": 1897,
+    "init_array": 4,
+    "version_need_bytes": 112,
+    "rel_dyn": 168,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 27944,
+    "soname": "libupb_wire_lib.so.51",
+    "needed": [
+      "libutf8_range_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_mini_table_lib.so.51",
+      "libupb_hash_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.11",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "c03d158bd142a145f5e9f880f62ce27923854fca5a79a8d32c20de333b90c185",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "gc",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libutf8_range_lib.so.51.0.0",
+    "sha256": "5809bf75dd6102f45ea042b8f851f077a62af32238d3ef40d74ebab2e66b2a6d",
+    "bytes": 3120,
+    "text_sha256": "a696976a234d68b5a6bce9f4b46ad2b05a2ad6a3b583d73d42bea358df187b40",
+    "pt_load_content_sha256": "b021cb41548cd7ef03f48ea213d50c2ed9257d9591826b3bf989ba80385d5b0b",
+    "machine": 40,
+    "class": 32,
+    "text": 620,
+    "rodata": 0,
+    "dynsym": 112,
+    "dynstr": 171,
+    "init_array": 4,
+    "version_need_bytes": 32,
+    "rel_dyn": 56,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 1800,
+    "soname": "libutf8_range_lib.so.51",
+    "needed": [
+      "libc.so.6"
+    ],
+    "version_needs": [
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ]
+    ],
+    "export_signature": "79516d329fd7ac1307857278dcba426b1ec246ba5f585aba2d24612fd1358c7e",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libphonenumber",
+    "rpm_version": "7.0.6-1",
+    "path": "/usr/lib/libgeocoding.so.7.0",
+    "sha256": "c905e693aff1fcdadd89f3657c5ddaa7bdbe46bb945b3a1d590aa60f4d88f0ef",
+    "bytes": 6734100,
+    "text_sha256": "c45e9187c8d795baf2d60c3b1980ef78d521e9f73197075dd288211a7ac8865e",
+    "pt_load_content_sha256": "e1cb736462d265c5cd886ac9a1aed6958941597d87f214366d72bb3fd543cce7",
+    "machine": 40,
+    "class": 32,
+    "text": 5460,
+    "rodata": 2059787,
+    "dynsym": 2240,
+    "dynstr": 9999,
+    "init_array": 4,
+    "version_need_bytes": 224,
+    "rel_dyn": 3098544,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 6732636,
+    "soname": "libgeocoding.so.7",
+    "needed": [
+      "libicuuc.so.78",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.26",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.32",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "2037fc2b4b6751b40c9da0ac553182efb2f6341b2f620a45ef343a81271ceb6c",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libphonenumber",
+    "rpm_version": "7.0.6-1",
+    "path": "/usr/lib/libphonenumber.so.7.0",
+    "sha256": "81ac6f3c3d2fb409e69e39511c42cb255c55b96acddd550a70bca09db313d24e",
+    "bytes": 493784,
+    "text_sha256": "2cc71a8388854a1c18f98562e972fa4ec92e07c06f7309632940163b719af38d",
+    "pt_load_content_sha256": "18ff1df370b760fdeb4c9e430a106b5d052e72cf5ac821bcf648c2d0ec6e927e",
+    "machine": 40,
+    "class": 32,
+    "text": 107924,
+    "rodata": 227825,
+    "dynsym": 16816,
+    "dynstr": 86418,
+    "init_array": 16,
+    "version_need_bytes": 320,
+    "rel_dyn": 3696,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 492312,
+    "soname": "libphonenumber.so.7",
+    "needed": [
+      "libprotobuf-lite.so.33.1.0",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libboost_thread.so.1.83.0",
+      "libicuuc.so.78",
+      "libicui18n.so.78",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.10",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.20",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.26",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.32",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "80ffeb6d185d1c8ffa388581e56ff3744243cece8634a6f55d57831a5749f127",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "nsjail",
+    "rpm_version": "3.0.20210707-0",
+    "path": "/usr/bin/cgroup_remount",
+    "sha256": "2534aff8412fa1527bcd3787b12ff492f2083b5eaa05af977a413c9a8f31c952",
+    "bytes": 4200,
+    "text_sha256": "15c33a14c23fb12a67ae52aa33043de98075c00e45213a24023041134c7a4aee",
+    "pt_load_content_sha256": "cbde3ffcfa467acaec57715bc028a4824372ba31b6a341a479b6882bb180d04d",
+    "machine": 40,
+    "class": 32,
+    "text": 680,
+    "rodata": 192,
+    "dynsym": 240,
+    "dynstr": 259,
+    "init_array": 4,
+    "version_need_bytes": 96,
+    "rel_dyn": 72,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 2740,
+    "soname": null,
+    "needed": [
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ]
+    ],
+    "export_signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "nsjail",
+    "rpm_version": "3.0.20210707-0",
+    "path": "/usr/bin/nsjail",
+    "sha256": "c6dbd544343088f9a578432fc0e54e779ecfdeb87b8a2aa36f30a8777178da25",
+    "bytes": 411780,
+    "text_sha256": "b3d7b77616efb8e5e5b64a07b7fb3a90c8e299d4710a8df2d4858fcf54ab4f0e",
+    "pt_load_content_sha256": "c12c3876751b839b3c1d3e84bd677b6825dbf1a11519d7b88324a96ad29c560e",
+    "machine": 40,
+    "class": 32,
+    "text": 138744,
+    "rodata": 46456,
+    "dynsym": 4016,
+    "dynstr": 9328,
+    "init_array": 12,
+    "version_need_bytes": 384,
+    "rel_dyn": 70056,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 410176,
+    "soname": null,
+    "needed": [
+      "libprotobuf.so.33.1.0",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libnl-route-3.so.200",
+      "libnl-3.so.200",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.10",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.11",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.28",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.5",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.6",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.8",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.9",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.26",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "4708584194bfe81eae0eee7575e0ecdcbc101251867a135a03bb1d81c062e9b6",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "lightweight-web-engine-profile_common",
+    "rpm_version": "1.6.0-1",
+    "path": "/usr/lib/lwe/common/libclipper.so",
+    "sha256": "0ab738da949678ea7c2098f5ecf46e854ce91fe5a2f4812dc90a5e08854b6723",
+    "bytes": 56712,
+    "text_sha256": "3c98dfb2955396dd82cdce47e87636330c5d0c7b78c0969d1574b0c2f4e2d5c2",
+    "pt_load_content_sha256": "0106c584fc7017da4463c097c25d371dc38f6fdee93b123dacef8d1c9d370a94",
+    "machine": 40,
+    "class": 32,
+    "text": 44884,
+    "rodata": 71,
+    "dynsym": 1296,
+    "dynstr": 3839,
+    "init_array": 4,
+    "version_need_bytes": 160,
+    "rel_dyn": 112,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 55252,
+    "soname": "libclipper.so",
+    "needed": [
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "version_needs": [
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ]
+    ],
+    "export_signature": "db07246386868e6763fbc12c4eb1589b7f6d9e66add466e39b03f0d9af2687bf",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "lightweight-web-engine-profile_common",
+    "rpm_version": "1.6.0-1",
+    "path": "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so",
+    "sha256": "6dad4ad6590d376bd54298fceb2648c4178a36849743ce86259af334dca1816f",
+    "bytes": 10282224,
+    "text_sha256": "5e8de4484d88216972b535678e7a45403d9354f912fe693766836700d6c39133",
+    "pt_load_content_sha256": "195e921618777bcbbda14b8fdd19705f0136787a6726db9d926bb2b7dd740c97",
+    "machine": 40,
+    "class": 32,
+    "text": 6566516,
+    "rodata": 578464,
+    "dynsym": 41536,
+    "dynstr": 167219,
+    "init_array": 4212,
+    "version_need_bytes": 736,
+    "rel_dyn": 1271408,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 10280644,
+    "soname": null,
+    "needed": [
+      "libskia_matrix.so",
+      "libclipper.so",
+      "libmp4parse.so",
+      "libwebm.so",
+      "libcurl.so.4",
+      "libcrypto.so.3",
+      "libjpeg.so.8",
+      "libgif.so.7",
+      "libwebp.so.7",
+      "libwebsockets_lwe.so",
+      "libfontconfig.so.1",
+      "libfreetype.so.6",
+      "libharfbuzz.so.0",
+      "libpng16.so.16",
+      "libcairo.so.2",
+      "libtbm.so.1",
+      "libGLESv2.so.2",
+      "libEGL.so.1",
+      "libtizen-core-wl.so.0",
+      "libm.so.6",
+      "libdlog.so.0",
+      "libtizen-core-imf.so.1",
+      "libtizen-core.so.0",
+      "libglib-2.0.so.0",
+      "libcapi-appfw-app-common.so.0",
+      "libcapi-media-player.so.0",
+      "libcapi-media-tool.so.0",
+      "libtts.so",
+      "libvconf.so.0",
+      "libesplusplayer.so",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.11",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.17",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libcrypto.so.3",
+        "OPENSSL_3.0.0",
+        0
+      ],
+      [
+        "libcurl.so.4",
+        "CURL_OPENSSL_4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libjpeg.so.8",
+        "LIBJPEG_8.0",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.29",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.35",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libpng16.so.16",
+        "PNG16_0",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.11",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.13",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.11",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.18",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.19",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.20",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.22",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.26",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.30",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ],
+      [
+        "libvconf.so.0",
+        "VCONF_BUXTON_1.0",
+        0
+      ]
+    ],
+    "export_signature": "6925acf623920e6bcac01792041293cce044075e8429646f9428af694ad3dd1b",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "lightweight-web-engine-profile_common",
+    "rpm_version": "1.6.0-1",
+    "path": "/usr/lib/lwe/common/liblightweight-web-engine.common.so",
+    "sha256": "b2636afd36b4344188b9592f80df82d2a22ab08ed3a7011b2cb2d447781b85c6",
+    "bytes": 81116,
+    "text_sha256": "c00905342d043cdf8511b0bd7ba55c0729ee3835a843c30a70176618cae1603a",
+    "pt_load_content_sha256": "a4d937a15287ab23ac345249256638b8a4b6a9152678a668beb9e5bf58da6b07",
+    "machine": 40,
+    "class": 32,
+    "text": 29292,
+    "rodata": 8526,
+    "dynsym": 5024,
+    "dynstr": 17866,
+    "init_array": 4,
+    "version_need_bytes": 208,
+    "rel_dyn": 1176,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 79636,
+    "soname": "liblightweight-web-engine.so.1",
+    "needed": [
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "b6737a8c19b5cb21eb4f21f22dd24e21ad87cf884e8c768324a7ae5ec63eb55d",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "lightweight-web-engine-profile_common",
+    "rpm_version": "1.6.0-1",
+    "path": "/usr/lib/lwe/common/libmp4parse.so",
+    "sha256": "8405a119dd6c0dc3641719273709b9097e03a17003edd479c34af71e5fd1ad03",
+    "bytes": 60516,
+    "text_sha256": "139890034f6856ad18646692c7396b26c418e3dddb09046e7f151fa881b1b3c1",
+    "pt_load_content_sha256": "ccf3b4b284822ffdabb00b12d823c1d621345c73c611c5421f4f06fe8c1035f1",
+    "machine": 40,
+    "class": 32,
+    "text": 14316,
+    "rodata": 976,
+    "dynsym": 9552,
+    "dynstr": 14429,
+    "init_array": 4,
+    "version_need_bytes": 272,
+    "rel_dyn": 5032,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 59044,
+    "soname": "libmp4parse.so",
+    "needed": [
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.29",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.11",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.5",
+        0
+      ]
+    ],
+    "export_signature": "81b875264ee641226babf85d5b19508eb50b276cee9955f0b4c086681551eeaf",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "lightweight-web-engine-profile_common",
+    "rpm_version": "1.6.0-1",
+    "path": "/usr/lib/lwe/common/libskia_matrix.so",
+    "sha256": "2df798a8881f6efcb2fc7b6125422e560d80d1e3362946ba623bb8b6c9879b7c",
+    "bytes": 59832,
+    "text_sha256": "3b0e8e94c3aa4448f96aac75a478b570e980b99f4e886450f6147f56aa05d3dc",
+    "pt_load_content_sha256": "5599c6299e7b2951430e93dfed249e759e23f45fa5c074910831457f1d250c83",
+    "machine": 40,
+    "class": 32,
+    "text": 38336,
+    "rodata": 444,
+    "dynsym": 4400,
+    "dynstr": 7551,
+    "init_array": 4,
+    "version_need_bytes": 176,
+    "rel_dyn": 504,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 58364,
+    "soname": "libskia_matrix.so",
+    "needed": [
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ]
+    ],
+    "export_signature": "c49abdb56ee02f63cc031f109cddd89e44b796b53a305d7dbacc8b3b629b2ae7",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "lightweight-web-engine-profile_common",
+    "rpm_version": "1.6.0-1",
+    "path": "/usr/lib/lwe/common/libtuv.so",
+    "sha256": "71924c9d9f2042927a9032de5545ed83c686491fa2ea7be70227148471076d80",
+    "bytes": 61284,
+    "text_sha256": "cade44b1aa8956ccae1f30861c5564b158a3d78cfc1d6f3217c7273a1e503258",
+    "pt_load_content_sha256": "defaa9444ba46830396a993b76f78b36a4be3c7f6ffc290170b32cb36fc785cc",
+    "machine": 40,
+    "class": 32,
+    "text": 34408,
+    "rodata": 2120,
+    "dynsym": 6032,
+    "dynstr": 5444,
+    "init_array": 4,
+    "version_need_bytes": 192,
+    "rel_dyn": 128,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 59880,
+    "soname": "libtuv.so",
+    "needed": [
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.17",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.28",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "bb98a300e0db18af5693bfce06099939f67542fe6716a2bd247a4151cee4d727",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "lightweight-web-engine-profile_common",
+    "rpm_version": "1.6.0-1",
+    "path": "/usr/lib/lwe/common/libwebm.so",
+    "sha256": "2191fc44b3a1333812660b66522f7d1230783e8ebc21fa8007c37b8bb4943135",
+    "bytes": 109352,
+    "text_sha256": "9c2197fba372b65968f68102245b69843c839ceaca30eb12d12703c0c0e8b3dd",
+    "pt_load_content_sha256": "0266a77b468adabe6800375cd8a15eea0529351a9224a38b9f438a814b424982",
+    "machine": 40,
+    "class": 32,
+    "text": 68696,
+    "rodata": 283,
+    "dynsym": 7168,
+    "dynstr": 17794,
+    "init_array": 4,
+    "version_need_bytes": 176,
+    "rel_dyn": 800,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 107892,
+    "soname": "libwebm.so",
+    "needed": [
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ]
+    ],
+    "export_signature": "9f4581f7286fb7bc03d5fd250058fd4ad25985a4ce7f0cc6727eb164caa5b3d2",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "lightweight-web-engine-profile_common",
+    "rpm_version": "1.6.0-1",
+    "path": "/usr/lib/lwe/common/libwebsockets_lwe.so",
+    "sha256": "93f4582e6dc15fd47e878d4d25a0537db6dfaa064466049b386828e3b13eb68b",
+    "bytes": 273356,
+    "text_sha256": "3fa4790fe6683d05105df4e5eb5dda4203cf79d078fb57dae0f93754a14a30a4",
+    "pt_load_content_sha256": "6fd9c128c4abb6b5c4d3e625412cde45102e90a1d57ab727c888a95e577644c6",
+    "machine": 40,
+    "class": 32,
+    "text": 158044,
+    "rodata": 62084,
+    "dynsym": 10480,
+    "dynstr": 12381,
+    "init_array": 4,
+    "version_need_bytes": 256,
+    "rel_dyn": 4200,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 271888,
+    "soname": "libwebsockets_lwe.so",
+    "needed": [
+      "libssl.so.3",
+      "libcrypto.so.3",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.16",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.17",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.28",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.9",
+        0
+      ],
+      [
+        "libcrypto.so.3",
+        "OPENSSL_3.0.0",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libssl.so.3",
+        "OPENSSL_3.0.0",
+        0
+      ]
+    ],
+    "export_signature": "6a5819941c2b96049d47cba04f7acfdab30454253ffd41dda7be3337693df9b3",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "enlightenment",
+    "rpm_version": "0.20.0-tz11_5.1.1",
+    "path": "/usr/bin/enlightenment",
+    "sha256": "e32dd94ea23778c83a62408dc297a8e17b8e457a0b02d521b383db3363057cb0",
+    "bytes": 1788020,
+    "text_sha256": "d374fed32b3bd734475d98dbd82eadc6d96f89e6162ca54ca746e4ac4e7d961f",
+    "pt_load_content_sha256": "11637147a2ce2bbfcde6d563afccb22e3b11de54c09b167aa3a871ec7ff9484d",
+    "machine": 40,
+    "class": 32,
+    "text": 1091368,
+    "rodata": 419804,
+    "dynsym": 47472,
+    "dynstr": 80666,
+    "init_array": 4,
+    "version_need_bytes": 688,
+    "rel_dyn": 14232,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 1786412,
+    "soname": null,
+    "needed": [
+      "libm.so.6",
+      "libtbm.so.1",
+      "libtdm.so.1",
+      "libglib-2.0.so.0",
+      "libgobject-2.0.so.0",
+      "libgio-2.0.so.0",
+      "libcapi-system-device.so.0",
+      "libcapi-system-resource.so.1",
+      "libtzsh_server.so.0",
+      "libpixman-1.so.0",
+      "libudev.so.1",
+      "libsystemd.so.0",
+      "libjson-glib-1.0.so.0",
+      "libinput.so.10",
+      "libwayland-server.so.0",
+      "libxkbcommon.so.0",
+      "libuuid.so.1",
+      "libxdg-shell-unstable-v5-server.so.0",
+      "libtizen-remote-surface-server.so.0",
+      "libwayland-tbm-server.so.0",
+      "libscreenshooter-server.so.0",
+      "libtizen-extension-server.so.0",
+      "libtizen-launch-server.so.0",
+      "libtizen-surface-server.so.0",
+      "libtizen-dpms-server.so.0",
+      "libpresentation-time-server.so.0",
+      "libwtz-foreign-server.so.0",
+      "libwtz-shell-server.so.0",
+      "librelative-pointer-unstable-v1-server.so.0",
+      "libpointer-constraints-unstable-v1-server.so.0",
+      "libwtz-video-shell-server.so.0",
+      "libgbm.so.1",
+      "libds.so.0",
+      "libds-tizen.so.0",
+      "libds-xdg-shell-v6.so.0",
+      "libpointer-warp-v1-server.so.0",
+      "libwtz-test-server.so.0",
+      "libcursor-shape-v1-server.so.0",
+      "libcynara-client.so.0",
+      "libcynara-client-helpers.so.0",
+      "libttrace.so.1",
+      "libdlog.so.0",
+      "libtizen-core.so.0",
+      "libgcc_s.so.1",
+      "libpthread.so.0",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.16",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.17",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.25",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.28",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.30",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.9",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.0",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.3.1",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libinput.so.10",
+        "LIBINPUT_0.12.0",
+        0
+      ],
+      [
+        "libinput.so.10",
+        "LIBINPUT_0.15.0",
+        0
+      ],
+      [
+        "libinput.so.10",
+        "LIBINPUT_0.21.0",
+        0
+      ],
+      [
+        "libinput.so.10",
+        "LIBINPUT_1.1",
+        0
+      ],
+      [
+        "libinput.so.10",
+        "LIBINPUT_1.11",
+        0
+      ],
+      [
+        "libinput.so.10",
+        "LIBINPUT_1.19",
+        0
+      ],
+      [
+        "libinput.so.10",
+        "LIBINPUT_1.2",
+        0
+      ],
+      [
+        "libinput.so.10",
+        "LIBINPUT_1.7",
+        0
+      ],
+      [
+        "libjson-glib-1.0.so.0",
+        "libjson-glib-1.0.so.0",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.29",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.35",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libsystemd.so.0",
+        "LIBSYSTEMD_209",
+        0
+      ],
+      [
+        "libudev.so.1",
+        "LIBUDEV_183",
+        0
+      ],
+      [
+        "libuuid.so.1",
+        "UUID_1.0",
+        0
+      ],
+      [
+        "libxkbcommon.so.0",
+        "V_0.5.0",
+        0
+      ],
+      [
+        "libxkbcommon.so.0",
+        "V_0.8.0",
+        0
+      ]
+    ],
+    "export_signature": "c3ad46fdc17c828f3ec9ab82a598917b9084e809c63900648337d0629d0e3556",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "enlightenment",
+    "rpm_version": "0.20.0-tz11_5.1.1",
+    "path": "/usr/bin/enlightenment_info",
+    "sha256": "d7d42634b25f52eacbf5b23cd134108b6a49f49497488799737ab476eed83bc6",
+    "bytes": 264544,
+    "text_sha256": "8951b6553c18ee98b703cd835260b72599d1606364716b6171e0ed0a4f894f97",
+    "pt_load_content_sha256": "3e853518039fdb03569349dac4c3572862511f513afa4b467015c3125247aad4",
+    "machine": 40,
+    "class": 32,
+    "text": 130988,
+    "rodata": 86808,
+    "dynsym": 2976,
+    "dynstr": 2863,
+    "init_array": 4,
+    "version_need_bytes": 224,
+    "rel_dyn": 5632,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 262932,
+    "soname": null,
+    "needed": [
+      "libglib-2.0.so.0",
+      "libgobject-2.0.so.0",
+      "libgio-2.0.so.0",
+      "libwayland-server.so.0",
+      "libxkbcommon.so.0",
+      "libds.so.0",
+      "libtizen-core.so.0",
+      "libgcc_s.so.1",
+      "libpthread.so.0",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.17",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.8",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libxkbcommon.so.0",
+        "V_0.5.0",
+        0
+      ]
+    ],
+    "export_signature": "fc78b5a35c67ee04230989c2f230d9a0ac9b3f59c3e06bbfd0e2a2ff5fc42499",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "enlightenment",
+    "rpm_version": "0.20.0-tz11_5.1.1",
+    "path": "/usr/lib/enlightenment/modules/bufferqueue/linux-gnueabi-armv7l-0.20.0/module.so",
+    "sha256": "df3713d5ade6ad8847e6e218dbd4365f0e9a85726bffb0955da9aaa3980eb7aa",
+    "bytes": 10284,
+    "text_sha256": "4e4f65cdbbe4489ea72325fa4606c487b9d690f86afd0261ae72ff376ebc5c79",
+    "pt_load_content_sha256": "a6ed6e547b538239b8dc58113b11f642dfa3a15dbf0ade56ea9f2e42f6546afe",
+    "machine": 40,
+    "class": 32,
+    "text": 2540,
+    "rodata": 510,
+    "dynsym": 864,
+    "dynstr": 1044,
+    "init_array": 4,
+    "version_need_bytes": 96,
+    "rel_dyn": 912,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 8832,
+    "soname": null,
+    "needed": [
+      "libglib-2.0.so.0",
+      "libwayland-server.so.0",
+      "libgcc_s.so.1",
+      "libpthread.so.0",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "4ef8486828d0378e36f967492b163430587abb2e72e671459deb41d11dc5fcd0",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "enlightenment",
+    "rpm_version": "0.20.0-tz11_5.1.1",
+    "path": "/usr/lib/enlightenment/modules/e-mod-tizen-test/linux-gnueabi-armv7l-0.20.0/module.so",
+    "sha256": "176f97b3418ab9c3ede54b3e58767c074e00eb980f0fa679594126115fc3bcfe",
+    "bytes": 31232,
+    "text_sha256": "7634d50d9e4c5ff376a3ee58915ac143f8b18ce80c78e3efb9cd8fa7a51f45bf",
+    "pt_load_content_sha256": "7a87a277ef3880635c72012825fd1364d83f265a35725b13d51c55efab9f0ffb",
+    "machine": 40,
+    "class": 32,
+    "text": 7236,
+    "rodata": 13608,
+    "dynsym": 1632,
+    "dynstr": 2184,
+    "init_array": 4,
+    "version_need_bytes": 128,
+    "rel_dyn": 464,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 29776,
+    "soname": null,
+    "needed": [
+      "libm.so.6",
+      "libtbm.so.1",
+      "libglib-2.0.so.0",
+      "libwayland-server.so.0",
+      "libwtz-test-server.so.0",
+      "libgcc_s.so.1",
+      "libpthread.so.0",
+      "libc.so.6"
+    ],
+    "version_needs": [
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ]
+    ],
+    "export_signature": "832b1d07a05a7c3eec5ff620d056a9dd13709f66acb61dd33fad6098200ebeee",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libaddress_sorting.so.51.0.0",
+    "sha256": "547500d21ae6fc7c0b6e43311a56b6e691997e99190063027fa136fc99df99f7",
+    "bytes": 5288,
+    "text_sha256": "cf33d44e1c2da52869e2ca2e3bf74d7bf5761ae1e4f78ab0cf7b2aa73141bb32",
+    "pt_load_content_sha256": "500799ffccd0c9e73ebca0b8726f8a63018d7536d2174a46b5b46f7845a5792c",
+    "machine": 40,
+    "class": 32,
+    "text": 1408,
+    "rodata": 0,
+    "dynsym": 416,
+    "dynstr": 577,
+    "init_array": 4,
+    "version_need_bytes": 96,
+    "rel_dyn": 80,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 3912,
+    "soname": "libaddress_sorting.so.51",
+    "needed": [
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "3e93f320f32c85e55c060d9fc7d515d5a0bc1145939212c0d1c7402d5706d92f",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgpr.so.51.0.0",
+    "sha256": "bf124176cce0a0fbe2dc0176c9c80323738827898285e6078d96a1b4d0826e4c",
+    "bytes": 86368,
+    "text_sha256": "2896df1873cf77f52c3bfcbbb0e5f6ba758a283134e9243172a57282ff9d69cf",
+    "pt_load_content_sha256": "9046b71e397cc4af184c2b5cedf513097c9905a32e04950ed87e4f94c4c68431",
+    "machine": 40,
+    "class": 32,
+    "text": 25136,
+    "rodata": 6580,
+    "dynsym": 7328,
+    "dynstr": 25285,
+    "init_array": 16,
+    "version_need_bytes": 304,
+    "rel_dyn": 2064,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 84800,
+    "soname": "libgpr.so.51",
+    "needed": [
+      "libabsl_status.so.2508.0.0",
+      "libabsl_flags_internal.so.2508.0.0",
+      "libabsl_flags_marshalling.so.2508.0.0",
+      "libabsl_flags_reflection.so.2508.0.0",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_conditions.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libabsl_log_globals.so.2508.0.0",
+      "libabsl_vlog_config_internal.so.2508.0.0",
+      "libabsl_synchronization.so.2508.0.0",
+      "libabsl_kernel_timeout_internal.so.2508.0.0",
+      "libabsl_time.so.2508.0.0",
+      "libabsl_time_zone.so.2508.0.0",
+      "libabsl_str_format_internal.so.2508.0.0",
+      "libabsl_strings.so.2508.0.0",
+      "libabsl_raw_logging_internal.so.2508.0.0",
+      "libabsl_spinlock_wait.so.2508.0.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.17",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.34",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.6",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.20",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "e667695f39bf32cca1ee173cadf001683257a990e461fe498934f15cca0aba56",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpc++.so.1.76.0",
+    "sha256": "8184912cc6639f7fdfaacd2aa932235068713c7c43344c6c08c3e20ec47a22ef",
+    "bytes": 454676,
+    "text_sha256": "690f4d840551c17131fc90c186c4afe09ec3c02cdee52606b4eac02cf039cd22",
+    "pt_load_content_sha256": "f99643c952963f7c840648709fb27a45073de14fdcdd23e0a328ea918b6516e2",
+    "machine": 40,
+    "class": 32,
+    "text": 122648,
+    "rodata": 27080,
+    "dynsym": 34224,
+    "dynstr": 173949,
+    "init_array": 60,
+    "version_need_bytes": 256,
+    "rel_dyn": 12752,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 453212,
+    "soname": "libgrpc++.so.1.76",
+    "needed": [
+      "libgrpc.so.51",
+      "libupb_wire_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libabsl_vlog_config_internal.so.2508.0.0",
+      "libabsl_str_format_internal.so.2508.0.0",
+      "libabsl_synchronization.so.2508.0.0",
+      "libabsl_strings.so.2508.0.0",
+      "libabsl_raw_logging_internal.so.2508.0.0",
+      "libgpr.so.51",
+      "libabsl_statusor.so.2508.0.0",
+      "libabsl_status.so.2508.0.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "1590411e47344c53d5096758368ef8389b28fdb8550c9d6d7b99282696c59c02",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpc++_alts.so.1.76.0",
+    "sha256": "684427a0ec266ff2b1e3a60c553aba2a0096959f94dd70806119d7e4e106be42",
+    "bytes": 19916,
+    "text_sha256": "8b06e75670c8f2c253a89cae83c58324044f77796e1f55b5c21e99a5c8462d1d",
+    "pt_load_content_sha256": "1884048d5d959e20cb68a767fa8d017ab2f99bbe516708f075c8b4420d03786d",
+    "machine": 40,
+    "class": 32,
+    "text": 5376,
+    "rodata": 1341,
+    "dynsym": 1328,
+    "dynstr": 6211,
+    "init_array": 4,
+    "version_need_bytes": 176,
+    "rel_dyn": 120,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 18500,
+    "soname": "libgrpc++_alts.so.1.76",
+    "needed": [
+      "libgrpc++.so.1.76",
+      "libgrpc.so.51",
+      "libupb_wire_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_hash_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ]
+    ],
+    "export_signature": "9f83802a084c3542ff43bdde7d3cf241a0d5e60223611ca92d135d6daa429835",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpc++_error_details.so.1.76.0",
+    "sha256": "ce7655875da798acf4f2c99a4b556f0e8fa01c09eac2657db482d4a6a60b4023",
+    "bytes": 2384,
+    "text_sha256": "0005b6fcb71502cbefafa774392f6720b18caef584e763244f097c97b5011508",
+    "pt_load_content_sha256": "f073bb477e636ede5b8e81c8a54c8c78d1d399d014cc1d5e27b4c844b1b46aa9",
+    "machine": 40,
+    "class": 32,
+    "text": 200,
+    "rodata": 0,
+    "dynsym": 80,
+    "dynstr": 170,
+    "init_array": 4,
+    "version_need_bytes": 0,
+    "rel_dyn": 56,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 1216,
+    "soname": "libgrpc++_error_details.so.1.76",
+    "needed": [],
+    "version_needs": [],
+    "export_signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpc++_reflection.so.1.76.0",
+    "sha256": "a64dc98a6b34fa22ac41263cb3a3f3778017dd02c29d182bfe06626f5d9022b8",
+    "bytes": 356976,
+    "text_sha256": "fb2bbe0313676698c6be840b7eb5c098019a26edc2b5dc5d0fd77805a44c86bd",
+    "pt_load_content_sha256": "7918bb93f68d76941c4441e91bb5c58634ec5b97df2f7b10f7d36a511fc9dcae",
+    "machine": 40,
+    "class": 32,
+    "text": 86856,
+    "rodata": 19522,
+    "dynsym": 23712,
+    "dynstr": 156288,
+    "init_array": 16,
+    "version_need_bytes": 272,
+    "rel_dyn": 10576,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 355396,
+    "soname": "libgrpc++_reflection.so.1.76",
+    "needed": [
+      "libgrpc++.so.1.76",
+      "libgrpc.so.51",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libabsl_cord.so.2508.0.0",
+      "libabsl_cordz_info.so.2508.0.0",
+      "libabsl_cordz_functions.so.2508.0.0",
+      "libabsl_synchronization.so.2508.0.0",
+      "libabsl_strings.so.2508.0.0",
+      "libgpr.so.51",
+      "libprotobuf.so.33.1.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.18",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "096a396ee9fedc870539f92ae1543111adf6511394edbe3672fb768c0c3c19d2",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpc++_unsecure.so.1.76.0",
+    "sha256": "b537ecff58f5118d96456350c2dd4e651eebfcd6ff459c8f77126ce69f8df907",
+    "bytes": 384480,
+    "text_sha256": "d0da9ac712dc3f95b27cd7e5ee4a1c673704286fdb41e7eb9286678c4800f6a8",
+    "pt_load_content_sha256": "bec6615912583ab2861a995d56427ad21dd7ade54a3f69876a1bd3f9fd96cb48",
+    "machine": 40,
+    "class": 32,
+    "text": 104192,
+    "rodata": 23240,
+    "dynsym": 28640,
+    "dynstr": 145651,
+    "init_array": 60,
+    "version_need_bytes": 256,
+    "rel_dyn": 11224,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 383008,
+    "soname": "libgrpc++_unsecure.so.1.76",
+    "needed": [
+      "libgrpc_unsecure.so.51",
+      "libupb_wire_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libgpr.so.51",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libabsl_vlog_config_internal.so.2508.0.0",
+      "libabsl_status.so.2508.0.0",
+      "libabsl_str_format_internal.so.2508.0.0",
+      "libabsl_synchronization.so.2508.0.0",
+      "libabsl_strings.so.2508.0.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "42b18e74319c84ffa7f136bec9923649757a2ba298d4a4e54d8635038540fffb",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpc.so.51.0.0",
+    "sha256": "6c7ab6b2e6d4b4244c7e8fac3928dbb68e8855785cd098f94997f87e1cf0fd60",
+    "bytes": 10946860,
+    "text_sha256": "4c79ff101b151c6d907f2ad05bcf61750e2dd9556a7558d3c92b11a2492713a0",
+    "pt_load_content_sha256": "cd6cebab80e2caa6d75815841bc69adf2ee6cfafd64aaf5a419b221c384fc7a0",
+    "machine": 40,
+    "class": 32,
+    "text": 3419268,
+    "rodata": 1978937,
+    "dynsym": 398224,
+    "dynstr": 3592789,
+    "init_array": 824,
+    "version_need_bytes": 624,
+    "rel_dyn": 194896,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 10945288,
+    "soname": "libgrpc.so.51",
+    "needed": [
+      "libm.so.6",
+      "libsystemd.so.0",
+      "libupb_json_lib.so.51",
+      "libupb_textformat_lib.so.51",
+      "libz.so.1",
+      "libabsl_statusor.so.2508.0.0",
+      "libcares.so.2",
+      "libgpr.so.51",
+      "libssl.so.3",
+      "libcrypto.so.3",
+      "libaddress_sorting.so.51",
+      "libupb_reflection_lib.so.51",
+      "libupb_wire_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_hash_lib.so.51",
+      "libupb_base_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libre2.so.11",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_conditions.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libabsl_log_globals.so.2508.0.0",
+      "libabsl_vlog_config_internal.so.2508.0.0",
+      "libabsl_raw_hash_set.so.2508.0.0",
+      "libabsl_cord.so.2508.0.0",
+      "libabsl_cordz_info.so.2508.0.0",
+      "libabsl_hash.so.2508.0.0",
+      "libabsl_str_format_internal.so.2508.0.0",
+      "libabsl_synchronization.so.2508.0.0",
+      "libabsl_kernel_timeout_internal.so.2508.0.0",
+      "libabsl_time.so.2508.0.0",
+      "libabsl_strings.so.2508.0.0",
+      "libabsl_throw_delegate.so.2508.0.0",
+      "libabsl_time_zone.so.2508.0.0",
+      "libabsl_raw_logging_internal.so.2508.0.0",
+      "libabsl_status.so.2508.0.0",
+      "libabsl_random_internal_entropy_pool.so.2508.0.0",
+      "libabsl_random_internal_randen.so.2508.0.0",
+      "libabsl_random_internal_randen_slow.so.2508.0.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.10",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.28",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.9",
+        0
+      ],
+      [
+        "libcrypto.so.3",
+        "OPENSSL_3.0.0",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.29",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libssl.so.3",
+        "OPENSSL_3.0.0",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.11",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.7",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.18",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.19",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.20",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.26",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ],
+      [
+        "libsystemd.so.0",
+        "LIBSYSTEMD_209",
+        0
+      ],
+      [
+        "libsystemd.so.0",
+        "LIBSYSTEMD_233",
+        0
+      ]
+    ],
+    "export_signature": "30c714e1f17210c9b1908245c2d9c2ba1fea1cad7d922bfc72561b2660436404",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpc_authorization_provider.so.1.76.0",
+    "sha256": "9b1545354a992e6cf56d2dd3a54a26344e8cc0e48d9a4de0c7dc1d0f8963bffc",
+    "bytes": 3181680,
+    "text_sha256": "2b8513d660b563fca9d10f39e11108dbf553d895c9a0dbe4ead663d4541c047f",
+    "pt_load_content_sha256": "bbd16c23a192b7793e569cc928bbceed03df15bd249d99b8525bd1c7755f44c5",
+    "machine": 40,
+    "class": 32,
+    "text": 1110596,
+    "rodata": 518299,
+    "dynsym": 126496,
+    "dynstr": 954000,
+    "init_array": 120,
+    "version_need_bytes": 496,
+    "rel_dyn": 40256,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 3180144,
+    "soname": "libgrpc_authorization_provider.so.1.76",
+    "needed": [
+      "libsystemd.so.0",
+      "libupb_textformat_lib.so.51",
+      "libz.so.1",
+      "libabsl_statusor.so.2508.0.0",
+      "libcares.so.2",
+      "libgpr.so.51",
+      "libaddress_sorting.so.51",
+      "libupb_reflection_lib.so.51",
+      "libupb_wire_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libre2.so.11",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_conditions.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libabsl_vlog_config_internal.so.2508.0.0",
+      "libabsl_raw_hash_set.so.2508.0.0",
+      "libabsl_cord.so.2508.0.0",
+      "libabsl_cordz_info.so.2508.0.0",
+      "libabsl_hash.so.2508.0.0",
+      "libabsl_str_format_internal.so.2508.0.0",
+      "libabsl_synchronization.so.2508.0.0",
+      "libabsl_kernel_timeout_internal.so.2508.0.0",
+      "libabsl_time.so.2508.0.0",
+      "libabsl_strings.so.2508.0.0",
+      "libabsl_raw_logging_internal.so.2508.0.0",
+      "libabsl_status.so.2508.0.0",
+      "libabsl_random_internal_entropy_pool.so.2508.0.0",
+      "libabsl_random_internal_randen.so.2508.0.0",
+      "libabsl_random_internal_randen_slow.so.2508.0.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.10",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.28",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.9",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.11",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.7",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.18",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.19",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.20",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.26",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ],
+      [
+        "libsystemd.so.0",
+        "LIBSYSTEMD_209",
+        0
+      ],
+      [
+        "libsystemd.so.0",
+        "LIBSYSTEMD_233",
+        0
+      ]
+    ],
+    "export_signature": "67fdf0b5814e582fe92d905dd1b4623baba5562d89cade962a9465fb5979fc1a",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpc_unsecure.so.51.0.0",
+    "sha256": "37240e1d995c0fe05dbcc4cdbfcf49ccf50d13af7f6ec7517b5e42232b1eb97d",
+    "bytes": 7944920,
+    "text_sha256": "5a838d3f81587bd21aef9e69edb984bd7c243566d3a4854853b5b2267dbde01c",
+    "pt_load_content_sha256": "26f96f8f31b8934993155ac683a65445aba9d5931446a943e340efe27125d924",
+    "machine": 40,
+    "class": 32,
+    "text": 2548480,
+    "rodata": 1319075,
+    "dynsym": 274272,
+    "dynstr": 2733297,
+    "init_array": 516,
+    "version_need_bytes": 560,
+    "rel_dyn": 112264,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 7943336,
+    "soname": "libgrpc_unsecure.so.51",
+    "needed": [
+      "libm.so.6",
+      "libsystemd.so.0",
+      "libupb_textformat_lib.so.51",
+      "libz.so.1",
+      "libabsl_statusor.so.2508.0.0",
+      "libcares.so.2",
+      "libgpr.so.51",
+      "libaddress_sorting.so.51",
+      "libupb_reflection_lib.so.51",
+      "libupb_wire_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_hash_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libabsl_status.so.2508.0.0",
+      "libabsl_raw_hash_set.so.2508.0.0",
+      "libabsl_cord.so.2508.0.0",
+      "libabsl_cordz_info.so.2508.0.0",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_conditions.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libabsl_str_format_internal.so.2508.0.0",
+      "libabsl_log_globals.so.2508.0.0",
+      "libabsl_hash.so.2508.0.0",
+      "libabsl_vlog_config_internal.so.2508.0.0",
+      "libabsl_random_internal_entropy_pool.so.2508.0.0",
+      "libabsl_random_internal_randen.so.2508.0.0",
+      "libabsl_random_internal_randen_slow.so.2508.0.0",
+      "libabsl_synchronization.so.2508.0.0",
+      "libabsl_kernel_timeout_internal.so.2508.0.0",
+      "libabsl_time.so.2508.0.0",
+      "libabsl_strings.so.2508.0.0",
+      "libabsl_raw_logging_internal.so.2508.0.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.10",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.28",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.33",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.38",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.7",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.9",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.29",
+        0
+      ],
+      [
+        "libm.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.11",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.7",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.15",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.18",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.19",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.20",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.26",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ],
+      [
+        "libsystemd.so.0",
+        "LIBSYSTEMD_209",
+        0
+      ],
+      [
+        "libsystemd.so.0",
+        "LIBSYSTEMD_233",
+        0
+      ]
+    ],
+    "export_signature": "9ac01848b067b3d393dca4301b0162dd337969d7495cbe330245be3682825797",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libgrpcpp_channelz.so.1.76.0",
+    "sha256": "d9a640fe963d26f2d968582f648c2518e786d06870af296ec7ccd63ffa02f845",
+    "bytes": 581212,
+    "text_sha256": "8d601fe516cdba0a3c7dacc7fb99dc584abcc656676ed01020d0806e1d0d068d",
+    "pt_load_content_sha256": "d24f2aa0e75446499099d0dce08abf431293735bdee8c8bff2c941e81b92b562",
+    "machine": 40,
+    "class": 32,
+    "text": 152756,
+    "rodata": 33753,
+    "dynsym": 40800,
+    "dynstr": 221590,
+    "init_array": 16,
+    "version_need_bytes": 240,
+    "rel_dyn": 19168,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 579632,
+    "soname": "libgrpcpp_channelz.so.1.76",
+    "needed": [
+      "libgrpc++.so.1.76",
+      "libgrpc.so.51",
+      "libabsl_log_internal_check_op.so.2508.0.0",
+      "libabsl_log_internal_message.so.2508.0.0",
+      "libabsl_log_internal_nullguard.so.2508.0.0",
+      "libabsl_vlog_config_internal.so.2508.0.0",
+      "libabsl_raw_hash_set.so.2508.0.0",
+      "libabsl_cord.so.2508.0.0",
+      "libabsl_cordz_info.so.2508.0.0",
+      "libabsl_cordz_functions.so.2508.0.0",
+      "libabsl_hash.so.2508.0.0",
+      "libabsl_synchronization.so.2508.0.0",
+      "libabsl_strings.so.2508.0.0",
+      "libabsl_raw_logging_internal.so.2508.0.0",
+      "libgpr.so.51",
+      "libprotobuf.so.33.1.0",
+      "libabsl_statusor.so.2508.0.0",
+      "libabsl_status.so.2508.0.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.32",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "CXXABI_1.3.9",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.14",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.21",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.29",
+        0
+      ],
+      [
+        "libstdc++.so.6",
+        "GLIBCXX_3.4.9",
+        0
+      ]
+    ],
+    "export_signature": "f626d174a79cdffe2de48b2e4189d2e6d4bc326a8d3f38462373aed9f5f696a3",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_base_lib.so.51.0.0",
+    "sha256": "7df991b2ee50f4cef93e20025e5c8e95b5d4f79ad268799d12af43009691e50b",
+    "bytes": 3320,
+    "text_sha256": "2e09d203cb5fc57c886095013dfe5c6861e7ab015a75d7eeae1f74c80b8afd52",
+    "pt_load_content_sha256": "6b37c3ad57bca21c3b830d6181da7bfa58a4c3c0dd6be9a52f81b272f3fc5d10",
+    "machine": 40,
+    "class": 32,
+    "text": 414,
+    "rodata": 0,
+    "dynsym": 240,
+    "dynstr": 325,
+    "init_array": 4,
+    "version_need_bytes": 32,
+    "rel_dyn": 56,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 2004,
+    "soname": "libupb_base_lib.so.51",
+    "needed": [
+      "libc.so.6"
+    ],
+    "version_needs": [
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ]
+    ],
+    "export_signature": "accac91eaeec6cf4c4e16fafdf1e5c2fd7811fec4246846625fe1bd75668db1c",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_hash_lib.so.51.0.0",
+    "sha256": "f31380811d64b55e57b08761065fcbaeb1220d87afe44356e5f00bf4a8845fc7",
+    "bytes": 10960,
+    "text_sha256": "a55f65ad1883b424301e49055d7b7944000d656b9afb401ee625c19aeca196a9",
+    "pt_load_content_sha256": "b43ac454700fed4e236c36794fb543b8922dea8a0c1d3fcd78938415cdd93c3e",
+    "machine": 40,
+    "class": 32,
+    "text": 4900,
+    "rodata": 1284,
+    "dynsym": 704,
+    "dynstr": 1015,
+    "init_array": 4,
+    "version_need_bytes": 64,
+    "rel_dyn": 56,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 9592,
+    "soname": "libupb_hash_lib.so.51",
+    "needed": [
+      "libupb_mem_lib.so.51",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "version_needs": [
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "71f122e6d1c57814136cb48476fc463d7594cdb46a83502c1f02db76ce016d93",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_json_lib.so.51.0.0",
+    "sha256": "f7e57fb112e3893f883adc1cb05c179d56f452327658632bde72424ff7a16ea0",
+    "bytes": 27732,
+    "text_sha256": "0394d2a7d745f6d5ce9c9fc9b929dc6ef73b8092f03b7e9c7f3264c584982cbe",
+    "pt_load_content_sha256": "d85b88b6d2bf55a687f3229e2b764181ce264ceb55a624054dd5cc4f81b2bdcc",
+    "machine": 40,
+    "class": 32,
+    "text": 14532,
+    "rodata": 4860,
+    "dynsym": 1296,
+    "dynstr": 2002,
+    "init_array": 4,
+    "version_need_bytes": 112,
+    "rel_dyn": 72,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 26316,
+    "soname": "libupb_json_lib.so.51",
+    "needed": [
+      "libupb_lex_lib.so.51",
+      "libupb_reflection_lib.so.51",
+      "libupb_wire_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_base_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.11",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "2cfee82a7a6d4611c53d2071fec616a15fb29b68b30a97b2cd2be98eb2c11120",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_lex_lib.so.51.0.0",
+    "sha256": "063ee51a9e7e79fe3b4d3348ea17a30ba8617b7911c39d986da032085b22a856",
+    "bytes": 5376,
+    "text_sha256": "1269d15d0208ef0294700783483cf6d27519810897b1182d5fd4d071c41b76e0",
+    "pt_load_content_sha256": "998c7b982f90258bb48970f1f8f259369028c31ba81cc10e7a3079291546db7d",
+    "machine": 40,
+    "class": 32,
+    "text": 1530,
+    "rodata": 448,
+    "dynsym": 352,
+    "dynstr": 389,
+    "init_array": 4,
+    "version_need_bytes": 64,
+    "rel_dyn": 64,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 4012,
+    "soname": "libupb_lex_lib.so.51",
+    "needed": [
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ]
+    ],
+    "export_signature": "4586d8f6fcea0e5d0b614d43aa024b3e2bac9b2df1c3915e628ce89786aa8288",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_mem_lib.so.51.0.0",
+    "sha256": "9e2c6520fce58db4028c8d0f69a9f7d53b317327a043427b40a99269e3db20e6",
+    "bytes": 7632,
+    "text_sha256": "785c509175ee7e934165ff0486f5ea0eea0e354129276df7c53dc58a71745df7",
+    "pt_load_content_sha256": "47a0b1362c489dc6d9ed416842d005d54442621d2f96aa91b9b15c9260d0eb40",
+    "machine": 40,
+    "class": 32,
+    "text": 2312,
+    "rodata": 1597,
+    "dynsym": 416,
+    "dynstr": 660,
+    "init_array": 4,
+    "version_need_bytes": 64,
+    "rel_dyn": 64,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 6268,
+    "soname": "libupb_mem_lib.so.51",
+    "needed": [
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "version_needs": [
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "b3a1164275bc6e0eca0327aeeff08d541a0415cf7e94a3b0f33a1bdea11f2c04",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_message_lib.so.51.0.0",
+    "sha256": "628ed35663086ab4509da7a2b283267ea1f9a384e02c5687a284fbbe9c523166",
+    "bytes": 23812,
+    "text_sha256": "80ba86210834da72e8acffc19d62e83df09ac0b8b99f69f8a24dacd78abb6fd5",
+    "pt_load_content_sha256": "9057bc36839765a498e809d946c30176138ca787a9e3a3f79440039470f87287",
+    "machine": 40,
+    "class": 32,
+    "text": 8572,
+    "rodata": 6888,
+    "dynsym": 1392,
+    "dynstr": 2130,
+    "init_array": 4,
+    "version_need_bytes": 96,
+    "rel_dyn": 200,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 22340,
+    "soname": "libupb_message_lib.so.51",
+    "needed": [
+      "libupb_mini_table_lib.so.51",
+      "libupb_hash_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "af46221da492fa14e130473554a30a1ec03062ece4baa75b97da620e8e6fc65c",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_mini_descriptor_lib.so.51.0.0",
+    "sha256": "16692b761bf11f69525b22bf3ef0b2ef72f1fe77911bed759408bfb2a96d01d7",
+    "bytes": 16688,
+    "text_sha256": "e24016d571698e56a7ebefcd37ec98caf6b40059f751aafe6ec8ce13697690b2",
+    "pt_load_content_sha256": "5c4f33393d17ec223a285cb2a4e74d536140d37f319b7b1560c2b13e60bd5754",
+    "machine": 40,
+    "class": 32,
+    "text": 7560,
+    "rodata": 3948,
+    "dynsym": 672,
+    "dynstr": 1238,
+    "init_array": 4,
+    "version_need_bytes": 80,
+    "rel_dyn": 88,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 15260,
+    "soname": "libupb_mini_descriptor_lib.so.51",
+    "needed": [
+      "libupb_mini_table_lib.so.51",
+      "libupb_base_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "version_needs": [
+      [
+        "libc.so.6",
+        "GLIBC_2.11",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "df0b8191ee53d88e505899650eac0dbfd87c802f0c49fadff87c46ac753a93c0",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_mini_table_lib.so.51.0.0",
+    "sha256": "a82ce783b7267e8d21183957a97f61c46e77960e8568b5fb8b6ecd850ad816db",
+    "bytes": 5620,
+    "text_sha256": "b247da4f36d2ffd50e97bf3d93643737bf8397d35256ef3153e1cc963055f9b3",
+    "pt_load_content_sha256": "93b69a0c0d9ac9c9f69987582495a1cea828bb8e4fa55ac7a1f296b569ca8235",
+    "machine": 40,
+    "class": 32,
+    "text": 868,
+    "rodata": 504,
+    "dynsym": 432,
+    "dynstr": 941,
+    "init_array": 4,
+    "version_need_bytes": 96,
+    "rel_dyn": 80,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 4188,
+    "soname": "libupb_mini_table_lib.so.51",
+    "needed": [
+      "libupb_hash_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "383a89a8cd7b06fc9c29a57d9d3c2de8e118b934ca618e4b8092fac522b3b582",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_reflection_lib.so.51.0.0",
+    "sha256": "aeffb6449eca49089b3a3170f31ed8af23368c0128355eaf518504ea2a37b518",
+    "bytes": 92352,
+    "text_sha256": "a66858c0e0e5f8a8aecf26c983fa50b5370adcfa5f167c7160ce50cccf14d411",
+    "pt_load_content_sha256": "5160b78a120a480c7739fc422d63e58e9e319ba117404619ebb3f66e942c864d",
+    "machine": 40,
+    "class": 32,
+    "text": 34016,
+    "rodata": 18996,
+    "dynsym": 7440,
+    "dynstr": 14197,
+    "init_array": 4,
+    "version_need_bytes": 112,
+    "rel_dyn": 2168,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 90872,
+    "soname": "libupb_reflection_lib.so.51",
+    "needed": [
+      "libupb_mini_descriptor_lib.so.51",
+      "libupb_wire_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_mini_table_lib.so.51",
+      "libupb_hash_lib.so.51",
+      "libupb_base_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.11",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "0f81960bfd597a653f40903906e5d62efa5634ebfd08c86c573b65bc4e0462ce",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_textformat_lib.so.51.0.0",
+    "sha256": "e72773ba62daea984b6db20f19dcf7634e915d924aa5dd0f4ab86bf6d6687427",
+    "bytes": 10836,
+    "text_sha256": "a04c363db76ae9c181bd402ec0db5afd723576e88e193bba6c0571a6f3e05618",
+    "pt_load_content_sha256": "7ea8a982df221c39c43834f44987754b10d33e7a7e833706dc2fb56752e9fe7a",
+    "machine": 40,
+    "class": 32,
+    "text": 4616,
+    "rodata": 766,
+    "dynsym": 656,
+    "dynstr": 1258,
+    "init_array": 4,
+    "version_need_bytes": 96,
+    "rel_dyn": 72,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 9412,
+    "soname": "libupb_textformat_lib.so.51",
+    "needed": [
+      "libupb_lex_lib.so.51",
+      "libupb_reflection_lib.so.51",
+      "libupb_wire_lib.so.51",
+      "libutf8_range_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "a6e647e8cda04d339f97339e97cf41ef450feb9dee8230b0dcd6599cfcbc094f",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libupb_wire_lib.so.51.0.0",
+    "sha256": "d9c6707313d726aef2b54ac1b67cd9d342bcb3008bac0531a3a998dfb2ed7529",
+    "bytes": 29412,
+    "text_sha256": "25a5596690645e0785e18e1fdf6cb0cd91388d6220d26fef2359ee11e4a59525",
+    "pt_load_content_sha256": "5c67aa974ff4938cf0143336969c75f50e194bf34b82979ce5161cf724cb1cc1",
+    "machine": 40,
+    "class": 32,
+    "text": 15064,
+    "rodata": 7196,
+    "dynsym": 928,
+    "dynstr": 1897,
+    "init_array": 4,
+    "version_need_bytes": 112,
+    "rel_dyn": 168,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 27944,
+    "soname": "libupb_wire_lib.so.51",
+    "needed": [
+      "libutf8_range_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_mini_table_lib.so.51",
+      "libupb_hash_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_needs": [
+      [
+        "ld-linux.so.3",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.11",
+        0
+      ],
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ],
+      [
+        "libgcc_s.so.1",
+        "GCC_3.5",
+        0
+      ]
+    ],
+    "export_signature": "c03d158bd142a145f5e9f880f62ce27923854fca5a79a8d32c20de333b90c185",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  },
+  {
+    "label": "reference",
+    "package": "libgrpc",
+    "rpm_version": "1.76.0-0",
+    "path": "/usr/lib/libutf8_range_lib.so.51.0.0",
+    "sha256": "5809bf75dd6102f45ea042b8f851f077a62af32238d3ef40d74ebab2e66b2a6d",
+    "bytes": 3120,
+    "text_sha256": "a696976a234d68b5a6bce9f4b46ad2b05a2ad6a3b583d73d42bea358df187b40",
+    "pt_load_content_sha256": "b021cb41548cd7ef03f48ea213d50c2ed9257d9591826b3bf989ba80385d5b0b",
+    "machine": 40,
+    "class": 32,
+    "text": 620,
+    "rodata": 0,
+    "dynsym": 112,
+    "dynstr": 171,
+    "init_array": 4,
+    "version_need_bytes": 32,
+    "rel_dyn": 56,
+    "relr_dyn": 0,
+    "pt_load_file_bytes": 1800,
+    "soname": "libutf8_range_lib.so.51",
+    "needed": [
+      "libc.so.6"
+    ],
+    "version_needs": [
+      [
+        "libc.so.6",
+        "GLIBC_2.4",
+        0
+      ]
+    ],
+    "export_signature": "79516d329fd7ac1307857278dcba426b1ec246ba5f585aba2d24612fd1358c7e",
+    "gnu_stack_flags": [
+      6
+    ],
+    "wx": false,
+    "textrel": false,
+    "relro_count": 1
+  }
+]

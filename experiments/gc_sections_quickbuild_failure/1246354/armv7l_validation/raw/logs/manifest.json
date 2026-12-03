@@ -1,0 +1,32 @@
+[
+  {
+    "package": "libphonenumber",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093300/builddata/buildlogs/standard/armv7l/succeeded/libphonenumber.buildlog.txt",
+    "bytes": 51397,
+    "sha256": "fff4c3d6f39d2446ad885fdc51db209010aca5a1b1a97796371ee602a39ab9ef"
+  },
+  {
+    "package": "nsjail",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093300/builddata/buildlogs/standard/armv7l/succeeded/nsjail.buildlog.txt",
+    "bytes": 573598,
+    "sha256": "13e844f336909562c869a1fc635c245d7b14bf23a51a67702e874abefde0cdf3"
+  },
+  {
+    "package": "enlightenment",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093300/builddata/buildlogs/standard/armv7l/succeeded/enlightenment.buildlog.txt",
+    "bytes": 635102,
+    "sha256": "f333463364bd6dbf6d196a13f34591efabc3c1b27da721a0c507e55a589d19f3"
+  },
+  {
+    "package": "lightweight-web-engine",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093300/builddata/buildlogs/standard/armv7l/succeeded/lightweight-web-engine.buildlog.txt",
+    "bytes": 720993,
+    "sha256": "ce8b1af4cb23289be6961d6b79d73238d90b1228332479947f284b95ac030376"
+  },
+  {
+    "package": "grpc",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093300/builddata/buildlogs/standard/armv7l/succeeded/grpc.buildlog.txt",
+    "bytes": 406475,
+    "sha256": "771b5e33c22d3eec76bb26c688d13a486e026259d84a86d02b2da49fe244b7fb"
+  }
+]
