@@ -1,0 +1,38 @@
+[
+  {
+    "label": "baseline",
+    "image": "ramdisk-recovery.img",
+    "compressed_bytes": 13233560,
+    "sha256": "dcc561f6fc558d798a391321f79faa95808dc516755ff9819983755f29fa4463",
+    "uncompressed_cpio_bytes": 25927680,
+    "status": "PASS",
+    "elf_count": 104
+  },
+  {
+    "label": "baseline",
+    "image": "ramdisk.img",
+    "compressed_bytes": 7743728,
+    "sha256": "b845b051bac3f928d69f119e0d83730aca0137acc13f66123b9c9b4c1f51b7c0",
+    "uncompressed_cpio_bytes": 14761984,
+    "status": "PASS",
+    "elf_count": 55
+  },
+  {
+    "label": "icf",
+    "image": "ramdisk-recovery.img",
+    "compressed_bytes": 13278336,
+    "sha256": "dc70e8946e04d1d5090fcf3981d29dc3a7c5dcece08a1580dcad31510c7efc48",
+    "uncompressed_cpio_bytes": 25737216,
+    "status": "PASS",
+    "elf_count": 104
+  },
+  {
+    "label": "icf",
+    "image": "ramdisk.img",
+    "compressed_bytes": 7782342,
+    "sha256": "ad09c5f88579d897e7d8659734d3ac44e0fca5b3879a60ca3a603b71c90682b2",
+    "uncompressed_cpio_bytes": 14621696,
+    "status": "PASS",
+    "elf_count": 55
+  }
+]

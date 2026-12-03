@@ -1,0 +1,2553 @@
+{
+  "baseline": {
+    "elf_count": 2838,
+    "elf_bytes": 637749724,
+    "dynamic_relocation_bytes": 24601400,
+    "ordinary_relative": 2303748,
+    "decoded_relr_targets": 0,
+    "relr_elf_count": 0,
+    "pt_load_filesz_sum": 627491870,
+    "sections": {
+      ".text": 370537090,
+      ".rodata": 101003761,
+      ".data": 4743146,
+      ".bss": 55772949,
+      ".dynsym": 13675104,
+      ".dynstr": 50462937,
+      ".rel.dyn": 20897352,
+      ".rela.dyn": 0,
+      ".relr.dyn": 0,
+      ".rel.plt": 3704048
+    },
+    "relr_format_issues": [],
+    "partitions": {
+      "system-data.img": 70000640,
+      "user.img": 524288000,
+      "rootfs.img": 1334157312,
+      "ramdisk-recovery.img": 13233560,
+      "ramdisk.img": 7743728
+    },
+    "download": {
+      "label": "baseline",
+      "file": "/home/linhao/lss/LLD_Optimization/experiments/quickbuild_image_validation/p0/downloads/tizen-unified-toolchain_20261202.093440_tizen-headed-armv7l.tar.gz",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093440/images/standard/tizen-headed-armv7l/tizen-unified-toolchain_20261202.093440_tizen-headed-armv7l.tar.gz",
+      "sha256": "1d01cdb731128da04f12a6b175dbe87db63fa8a275bc82dc340d160da3ef4807",
+      "official_sha256": "1d01cdb731128da04f12a6b175dbe87db63fa8a275bc82dc340d160da3ef4807",
+      "bytes": 575303609,
+      "seconds": 133.04,
+      "reused": false
+    },
+    "rpm_count": 1250,
+    "rpm_total_bytes": 426255079
+  },
+  "icf": {
+    "elf_count": 2838,
+    "elf_bytes": 630762876,
+    "dynamic_relocation_bytes": 24559288,
+    "ordinary_relative": 2298928,
+    "decoded_relr_targets": 0,
+    "relr_elf_count": 0,
+    "pt_load_filesz_sum": 621011670,
+    "sections": {
+      ".text": 367862374,
+      ".rodata": 100967114,
+      ".data": 4743146,
+      ".bss": 55772513,
+      ".dynsym": 13662208,
+      ".dynstr": 50476937,
+      ".rel.dyn": 20854400,
+      ".rela.dyn": 0,
+      ".relr.dyn": 0,
+      ".rel.plt": 3704888
+    },
+    "relr_format_issues": [],
+    "partitions": {
+      "system-data.img": 69939200,
+      "user.img": 524288000,
+      "rootfs.img": 1327030272,
+      "ramdisk-recovery.img": 13278336,
+      "ramdisk.img": 7782342
+    },
+    "download": {
+      "label": "icf",
+      "file": "/home/linhao/lss/LLD_Optimization/experiments/quickbuild_image_validation/p0/downloads/tizen-unified-toolchain_20261202.093331_tizen-headed-armv7l.tar.gz",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093331/images/standard/tizen-headed-armv7l/tizen-unified-toolchain_20261202.093331_tizen-headed-armv7l.tar.gz",
+      "sha256": "643362c7a9939a2c9a32516f1223e22bf802b2feb638ea52c6871d682ddb8223",
+      "official_sha256": "643362c7a9939a2c9a32516f1223e22bf802b2feb638ea52c6871d682ddb8223",
+      "bytes": 577336146,
+      "seconds": 130.63,
+      "reused": false
+    },
+    "rpm_count": 1250,
+    "rpm_total_bytes": 425781504,
+    "comparison_to_baseline": {
+      "pair_status": {
+        "SAME_PACKAGE_SOURCE_VERSION_BASE_ENV_DIFFERS": 2264,
+        "RPM_VERSION_CHANGED": 574
+      },
+      "same_elf_hash": 1410,
+      "changed_rpm_version": 66,
+      "changed_rpm_hash": 897,
+      "abi_issue_count": 149,
+      "abi_issues": [
+        {
+          "path": "/usr/bin/bash",
+          "package": "bash.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/bin/bits",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/cal",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/chmem",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/choom",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/chrt",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/col",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/colcrt",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/colrm",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/column",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/coresched",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/dmesg",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/eject",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/fallocate",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/fincore",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/findmnt",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/flock",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/getopt",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/hardlink",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/hexdump",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/ionice",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/ipcmk",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/ipcrm",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/ipcs",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/irqtop",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/isosize",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/last",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/line",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/logger",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/look",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lsblk",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lsclocks",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lscpu",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lsfd",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lsipc",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lsirq",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lslocks",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lslogins",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lsmem",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lsns",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/mcookie",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/mesg",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/more",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/mount",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/mountpoint",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/namei",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/nsenter",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/pipesz",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/prlimit",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/rename",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/renice",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/rev",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/script",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/scriptlive",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/scriptreplay",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/setarch",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/setpgid",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/setsid",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/setterm",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/taskset",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/ul",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/umount",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/unshare",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/utmpdump",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/uuidgen",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/uuidparse",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/wall",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/wdctl",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/whereis",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/write",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libacl.so.1.1.2302",
+          "package": "libacl.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libattr.so.1.1.2501",
+          "package": "libattr.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libblkid.so.1.1.0",
+          "package": "libblkid.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libcrypt.so.1.1.0",
+          "package": "libxcrypt.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libcrypto.so.1.1",
+          "package": "libopenssl11.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libcrypto.so.3",
+          "package": "libopenssl3.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libdw-0.189.so",
+          "package": "libdw.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS",
+            "VERSION_DEFS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libelf-0.189.so",
+          "package": "libelf.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libext2fs.so.2.4",
+          "package": "libext2fs.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libfdisk.so.1.1.0",
+          "package": "libfdisk.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libffi.so.8.1.4",
+          "package": "libffi.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libform.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libformw.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/liblastlog2.so.2.0.0",
+          "package": "liblastlog2.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/liblzma.so.5.8.1",
+          "package": "liblzma.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libmenu.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libmenuw.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libmount.so.1.1.0",
+          "package": "libmount.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libncurses++.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libncurses++w.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libncurses.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libncursesw.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libpam.so.0.85.1",
+          "package": "pam.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libpam_misc.so.0.82.1",
+          "package": "pam.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libpamc.so.0.82.1",
+          "package": "pam.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libpanel.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libpanelw.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libpopt.so.0.0.0",
+          "package": "libpopt.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/librpm.so.3.1.0",
+          "package": "rpm.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libsmack.so.1.3.1",
+          "package": "libsmack.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libsmartcols.so.1.1.0",
+          "package": "libsmartcols.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libssl.so.1.1",
+          "package": "libopenssl11.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libssl.so.3",
+          "package": "libopenssl3.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libtic.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libticw.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libtinfo.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libtinfow.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libuuid.so.1.3.0",
+          "package": "libuuid.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED",
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libz.so.1.3.1",
+          "package": "zlib.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/sbin/blkdiscard",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/blkid",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/blkpr",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/blkzone",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/blockdev",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/cfdisk",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/chcpu",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/ctrlaltdel",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/e2fsck",
+          "package": "e2fsprogs.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/sbin/fdformat",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/fdisk",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/findfs",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/fsck",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/fsck.cramfs",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/fsck.minix",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/fsfreeze",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/fstrim",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/hwclock",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/ldattach",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/losetup_ori",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/mkfs",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/mkfs.bfs",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/mkfs.cramfs",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/mkfs.minix",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/mkswap",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/partx",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/pivot_root",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/readprofile",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/resizepart",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/rfkill",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/rtcwake",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/runuser",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/sfdisk",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/sulogin",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/swaplabel",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/swapoff",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/swapon",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/switch_root",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/wipefs",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/zramctl",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        }
+      ],
+      "security_regression_count": 0,
+      "security_regressions": [],
+      "relative_target_count_conserved": false,
+      "per_elf_relative_targets_conserved": 2816,
+      "same_path_count": 2838,
+      "new_relr_paths": 0,
+      "rpm_total_bytes_baseline": 426255079,
+      "rpm_total_bytes_candidate": 425781504
+    }
+  },
+  "relr": {
+    "elf_count": 2838,
+    "elf_bytes": 629548824,
+    "dynamic_relocation_bytes": 17683784,
+    "ordinary_relative": 1415395,
+    "decoded_relr_targets": 888353,
+    "relr_elf_count": 1329,
+    "pt_load_filesz_sum": 619729554,
+    "sections": {
+      ".text": 370476258,
+      ".rodata": 101037770,
+      ".data": 4743146,
+      ".bss": 55772513,
+      ".dynsym": 13662208,
+      ".dynstr": 50500859,
+      ".rel.dyn": 13790528,
+      ".rela.dyn": 0,
+      ".relr.dyn": 188368,
+      ".rel.plt": 3704888
+    },
+    "relr_format_issues": [],
+    "partitions": {
+      "system-data.img": 70090752,
+      "user.img": 524288000,
+      "rootfs.img": 1325830144,
+      "ramdisk-recovery.img": 13277415,
+      "ramdisk.img": 7782897
+    },
+    "download": {
+      "label": "candidate",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261201.090353/images/standard/tizen-headed-armv7l/tizen-unified-toolchain_20261201.090353_tizen-headed-armv7l.tar.gz",
+      "file": "experiments/guarded_relr_image_validation/1245047/downloads/tizen-unified-toolchain_20261201.090353_tizen-headed-armv7l.tar.gz",
+      "bytes": 576994220,
+      "sha256": "834bfeea2ba42f26e15bd573282b0861dce05a77c804dd91f6c0397f3bb968a6",
+      "official_sha256": "834bfeea2ba42f26e15bd573282b0861dce05a77c804dd91f6c0397f3bb968a6",
+      "verified": true,
+      "seconds": 140.25813150405884
+    },
+    "rpm_count": 1250,
+    "rpm_total_bytes": 426113623,
+    "comparison_to_baseline": {
+      "pair_status": {
+        "SAME_PACKAGE_SOURCE_VERSION_BASE_ENV_DIFFERS": 2264,
+        "RPM_VERSION_CHANGED": 574
+      },
+      "same_elf_hash": 923,
+      "changed_rpm_version": 66,
+      "changed_rpm_hash": 897,
+      "abi_issue_count": 149,
+      "abi_issues": [
+        {
+          "path": "/usr/bin/bash",
+          "package": "bash.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/bin/bits",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/cal",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/chmem",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/choom",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/chrt",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/col",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/colcrt",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/colrm",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/column",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/coresched",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/dmesg",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/eject",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/fallocate",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/fincore",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/findmnt",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/flock",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/getopt",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/hardlink",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/hexdump",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/ionice",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/ipcmk",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/ipcrm",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/ipcs",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/irqtop",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/isosize",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/last",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/line",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/logger",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/look",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lsblk",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lsclocks",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lscpu",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lsfd",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lsipc",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lsirq",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lslocks",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lslogins",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lsmem",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/lsns",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/mcookie",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/mesg",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/more",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/mount",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/mountpoint",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/namei",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/nsenter",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/pipesz",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/prlimit",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/rename",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/renice",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/rev",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/script",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/scriptlive",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/scriptreplay",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/setarch",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/setpgid",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/setsid",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/setterm",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/taskset",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/ul",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/umount",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/unshare",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/utmpdump",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/uuidgen",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/uuidparse",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/wall",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/wdctl",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/whereis",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/bin/write",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libacl.so.1.1.2302",
+          "package": "libacl.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libattr.so.1.1.2501",
+          "package": "libattr.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libblkid.so.1.1.0",
+          "package": "libblkid.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libcrypt.so.1.1.0",
+          "package": "libxcrypt.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libcrypto.so.1.1",
+          "package": "libopenssl11.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libcrypto.so.3",
+          "package": "libopenssl3.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libdw-0.189.so",
+          "package": "libdw.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS",
+            "VERSION_DEFS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libelf-0.189.so",
+          "package": "libelf.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libext2fs.so.2.4",
+          "package": "libext2fs.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libfdisk.so.1.1.0",
+          "package": "libfdisk.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libffi.so.8.1.4",
+          "package": "libffi.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libform.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libformw.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/liblastlog2.so.2.0.0",
+          "package": "liblastlog2.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/liblzma.so.5.8.1",
+          "package": "liblzma.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libmenu.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libmenuw.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libmount.so.1.1.0",
+          "package": "libmount.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libncurses++.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libncurses++w.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libncurses.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libncursesw.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libpam.so.0.85.1",
+          "package": "pam.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libpam_misc.so.0.82.1",
+          "package": "pam.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libpamc.so.0.82.1",
+          "package": "pam.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libpanel.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libpanelw.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libpopt.so.0.0.0",
+          "package": "libpopt.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/librpm.so.3.1.0",
+          "package": "rpm.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libsmack.so.1.3.1",
+          "package": "libsmack.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libsmartcols.so.1.1.0",
+          "package": "libsmartcols.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libssl.so.1.1",
+          "package": "libopenssl11.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libssl.so.3",
+          "package": "libopenssl3.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libtic.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libticw.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libtinfo.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libtinfow.so.6.6",
+          "package": "libncurses6.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/lib/libuuid.so.1.3.0",
+          "package": "libuuid.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED",
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/lib/libz.so.1.3.1",
+          "package": "zlib.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/sbin/blkdiscard",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/blkid",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/blkpr",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/blkzone",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/blockdev",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/cfdisk",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/chcpu",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/ctrlaltdel",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/e2fsck",
+          "package": "e2fsprogs.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "EXPORTS"
+          ]
+        },
+        {
+          "path": "/usr/sbin/fdformat",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/fdisk",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/findfs",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/fsck",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/fsck.cramfs",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/fsck.minix",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/fsfreeze",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/fstrim",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/hwclock",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/ldattach",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/losetup_ori",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/mkfs",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/mkfs.bfs",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/mkfs.cramfs",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/mkfs.minix",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/mkswap",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/partx",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/pivot_root",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/readprofile",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/resizepart",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/rfkill",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/rtcwake",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/runuser",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/sfdisk",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/sulogin",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/swaplabel",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/swapoff",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/swapon",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/switch_root",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/wipefs",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        },
+        {
+          "path": "/usr/sbin/zramctl",
+          "package": "util-linux.armv7l",
+          "pair_status": "RPM_VERSION_CHANGED",
+          "issues": [
+            "DT_NEEDED"
+          ]
+        }
+      ],
+      "security_regression_count": 0,
+      "security_regressions": [],
+      "relative_target_count_conserved": true,
+      "per_elf_relative_targets_conserved": 2838,
+      "same_path_count": 2838,
+      "new_relr_paths": 1329,
+      "rpm_total_bytes_baseline": 426255079,
+      "rpm_total_bytes_candidate": 426113623
+    }
+  }
+}

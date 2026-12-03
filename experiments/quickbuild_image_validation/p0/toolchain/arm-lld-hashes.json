@@ -1,0 +1,14 @@
+{
+  "baseline": {
+    "rpm_sha256": "c4ad97f274d5cfb49a0252b0ae65c6fa8a6d07dfbd3a439e3e53ed938f5fa238",
+    "packaged_arm_lld_sha256": "5e06e104f1442f219368821cdd2bc4833553a697e3edd9114d48058d05dfd967",
+    "bytes": 2980724,
+    "symlink": "lld"
+  },
+  "icf": {
+    "rpm_sha256": "7b77fa1b7a27a10438755025265983836d41e9357b761039256f25e6ed8e3389",
+    "packaged_arm_lld_sha256": "83e82a0cc36f2d978c1d1275305717223bbb9642b01e544ed43861eac17976b3",
+    "bytes": 2980776,
+    "symlink": "lld"
+  }
+}

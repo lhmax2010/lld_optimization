@@ -1,0 +1,62 @@
+[
+  {
+    "package": "libphonenumber-7.0.6-1",
+    "case": "baseline",
+    "rpm_sha256": "f7dcaf4ad17657633cbdd6e208382e53e37a7241a6afae69bc4da996161bf28f",
+    "cpio_payload_sha256": "07ea4e070295f7b517873bc6a08ea7efe6b21775ad9a2346bdea5ba8adb86dd2"
+  },
+  {
+    "package": "libphonenumber-7.0.6-1",
+    "case": "icf",
+    "rpm_sha256": "f7dcaf4ad17657633cbdd6e208382e53e37a7241a6afae69bc4da996161bf28f",
+    "cpio_payload_sha256": "07ea4e070295f7b517873bc6a08ea7efe6b21775ad9a2346bdea5ba8adb86dd2"
+  },
+  {
+    "package": "libphonenumber-7.0.6-1",
+    "case": "relr",
+    "rpm_sha256": "f7dcaf4ad17657633cbdd6e208382e53e37a7241a6afae69bc4da996161bf28f",
+    "cpio_payload_sha256": "07ea4e070295f7b517873bc6a08ea7efe6b21775ad9a2346bdea5ba8adb86dd2"
+  },
+  {
+    "package": "lightweight-web-engine-1.6.0-1",
+    "case": "baseline",
+    "rpm_sha256": "63b3e271c4dfedc72c15a1c42c119115fe9ecdae5e4fe0a6da1c47edea4eb4c9",
+    "cpio_payload_sha256": "0086f4a6254bec72a381daa6c3e0f94d1ff5fdb37296bb56c29eec38524b2d9b"
+  },
+  {
+    "package": "lightweight-web-engine-1.6.0-1",
+    "case": "icf",
+    "rpm_sha256": "63b3e271c4dfedc72c15a1c42c119115fe9ecdae5e4fe0a6da1c47edea4eb4c9",
+    "cpio_payload_sha256": "0086f4a6254bec72a381daa6c3e0f94d1ff5fdb37296bb56c29eec38524b2d9b"
+  },
+  {
+    "package": "lightweight-web-engine-1.6.0-1",
+    "case": "relr",
+    "rpm_sha256": "63b3e271c4dfedc72c15a1c42c119115fe9ecdae5e4fe0a6da1c47edea4eb4c9",
+    "cpio_payload_sha256": "0086f4a6254bec72a381daa6c3e0f94d1ff5fdb37296bb56c29eec38524b2d9b"
+  },
+  {
+    "package": "dali3-adaptor-3.0.0-1",
+    "case": "baseline",
+    "rpm_sha256": "f7ec475712be2c3eaf5f84178881245660932b00e47425841bed288a210ad9ec",
+    "cpio_payload_sha256": "540faa3eade7d53bcabdced5c33eedd698011e018a83b3cba15cec7d97c09576",
+    "dali-adaptor.spec_sha256": "0e90dc833e28318f9fb65e142c4df23208d894c7bd7c0e87816f57a6821a30c3",
+    "dali3-adaptor-3.0.0.tar.gz_sha256": "e86e150d20c69bdf0a261ef66b8c9eda7f6028189cfca269c90deceb1ce0dec1"
+  },
+  {
+    "package": "dali3-adaptor-3.0.0-1",
+    "case": "icf",
+    "rpm_sha256": "57be1031ae899bd60c3ccfa3603c62dcac4943444fa64c4367df6ebf22645a08",
+    "cpio_payload_sha256": "03b0be43c52932d0a6333c7a165c7e5e6e9d3d9b24a1ada98d7b27023e6d7ef5",
+    "dali-adaptor.spec_sha256": "0e90dc833e28318f9fb65e142c4df23208d894c7bd7c0e87816f57a6821a30c3",
+    "dali3-adaptor-3.0.0.tar.gz_sha256": "e86e150d20c69bdf0a261ef66b8c9eda7f6028189cfca269c90deceb1ce0dec1"
+  },
+  {
+    "package": "dali3-adaptor-3.0.0-1",
+    "case": "relr",
+    "rpm_sha256": "0f40e65c716085a9d572c2c8a5c887543770737f280b172cb68d636b55485b53",
+    "cpio_payload_sha256": "6b837c137a95dbf37502a41d8e2e48c00c51287692706da0acfe6832952ea891",
+    "dali-adaptor.spec_sha256": "0e90dc833e28318f9fb65e142c4df23208d894c7bd7c0e87816f57a6821a30c3",
+    "dali3-adaptor-3.0.0.tar.gz_sha256": "e86e150d20c69bdf0a261ef66b8c9eda7f6028189cfca269c90deceb1ce0dec1"
+  }
+]

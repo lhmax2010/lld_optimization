@@ -1,0 +1,10 @@
+{
+  "label": "candidate",
+  "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261201.090353/images/standard/tizen-headed-armv7l/tizen-unified-toolchain_20261201.090353_tizen-headed-armv7l.tar.gz",
+  "file": "experiments/guarded_relr_image_validation/1245047/downloads/tizen-unified-toolchain_20261201.090353_tizen-headed-armv7l.tar.gz",
+  "bytes": 576994220,
+  "sha256": "834bfeea2ba42f26e15bd573282b0861dce05a77c804dd91f6c0397f3bb968a6",
+  "official_sha256": "834bfeea2ba42f26e15bd573282b0861dce05a77c804dd91f6c0397f3bb968a6",
+  "verified": true,
+  "seconds": 140.25813150405884
+}

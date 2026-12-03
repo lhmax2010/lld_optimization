@@ -1,0 +1,19 @@
+{
+    "version": "2.1.3",
+    "created": "2026-12-02 15:55:46",
+    "format": "loop",
+    "log_file": "/data/workspace/gbsbuild-ROOT/IMG_WORKSPACE/8812/WORKSPACE/mic/out/tizen-unified-toolchain_20261202.093331_tizen-headed-armv7l.log",
+    "loop": {
+        "partitions": {
+            "/": "rootfs",
+            "/mnt/initrd": "ramdisk",
+            "/mnt/initrd-recovery": "ramdisk-recovery",
+            "/opt": "system-data",
+            "/opt/usr": "user"
+        },
+        "image_files": [
+            "tizen-unified-toolchain_20261202.093331_tizen-headed-armv7l.tar.gz"
+        ],
+        "pack": ".093331_tizen-headed-armv7l.tar.gz"
+    }
+}

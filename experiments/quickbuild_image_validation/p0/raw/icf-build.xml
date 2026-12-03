@@ -1,0 +1,18 @@
+<?xml version="1.0" ?>
+<build version="1.0">
+  <id>tizen-unified-toolchain_20261202.093331</id>
+  <base_id url="http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/">tizen-base-toolchain_20261202.015614</base_id>
+  <buildtargets>
+    <buildtarget name="standard">
+      <archs>
+        <arch>aarch64</arch>
+        <arch>x86_64</arch>
+        <arch>armv7l</arch>
+        <arch>riscv64</arch>
+      </archs>
+      <repo type="binary">repos/standard/packages</repo>
+      <repo type="debug">repos/standard/debug</repo>
+      <repo type="source">repos/standard/source</repo>
+    </buildtarget>
+  </buildtargets>
+</build>

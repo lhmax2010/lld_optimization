@@ -1,0 +1,1370 @@
+{
+  "project_counts": {
+    "unified": 1028,
+    "base": 251
+  },
+  "cases": {
+    "baseline": {
+      "base_source_differences": {},
+      "unified_source_differences": {},
+      "rpm_manifest_entries": 1250,
+      "rpm_manifest_differences": {},
+      "rpm_manifest_version_difference_count": 0,
+      "rpm_manifest_vcs_difference_count": 0,
+      "ks_normalized_equal_to_baseline": true,
+      "xml_normalized_equal_to_baseline": true
+    },
+    "icf": {
+      "base_source_differences": {
+        "platform/upstream/llvm": {
+          "baseline": "de305f2c4de2721c7aeb5a677cd0ee32c3be505c",
+          "candidate": "96bcbbe63379f1cb45e1c08f3ff7aa98abcb6a90"
+        }
+      },
+      "unified_source_differences": {},
+      "rpm_manifest_entries": 1250,
+      "rpm_manifest_differences": {
+        "acl.armv7l": {
+          "baseline": [
+            "2.3.2-1.14",
+            "platform/upstream/acl#67dd6e32146fce62b09124fb9ef88c157e6b1d0c"
+          ],
+          "candidate": [
+            "2.3.2-1.15",
+            "platform/upstream/acl#67dd6e32146fce62b09124fb9ef88c157e6b1d0c"
+          ]
+        },
+        "bash.armv7l": {
+          "baseline": [
+            "3.2.57-2.8",
+            "product/upstream/bash#61696fc52cb6640490582b366a7afe324fc11ccf"
+          ],
+          "candidate": [
+            "3.2.57-2.9",
+            "product/upstream/bash#61696fc52cb6640490582b366a7afe324fc11ccf"
+          ]
+        },
+        "e2fsprogs.armv7l": {
+          "baseline": [
+            "1.46.0-1.16",
+            "platform/upstream/e2fsprogs#4d13a389c5fafe3a1f63edd8f9d14f93cbb2696c"
+          ],
+          "candidate": [
+            "1.46.0-1.17",
+            "platform/upstream/e2fsprogs#4d13a389c5fafe3a1f63edd8f9d14f93cbb2696c"
+          ]
+        },
+        "glibc-locale.armv7l": {
+          "baseline": [
+            "2.40-1.14",
+            "platform/upstream/glibc#d319f41bce39dbfc2e2c874c55216344dd337b2d"
+          ],
+          "candidate": [
+            "2.40-1.15",
+            "platform/upstream/glibc#d319f41bce39dbfc2e2c874c55216344dd337b2d"
+          ]
+        },
+        "glibc.armv7l": {
+          "baseline": [
+            "2.40-1.14",
+            "platform/upstream/glibc#d319f41bce39dbfc2e2c874c55216344dd337b2d"
+          ],
+          "candidate": [
+            "2.40-1.15",
+            "platform/upstream/glibc#d319f41bce39dbfc2e2c874c55216344dd337b2d"
+          ]
+        },
+        "grep.armv7l": {
+          "baseline": [
+            "2.5.2-5.6",
+            "product/upstream/grep#46badb48df5426139688a223107376f89955ef9f"
+          ],
+          "candidate": [
+            "2.5.2-5.7",
+            "product/upstream/grep#46badb48df5426139688a223107376f89955ef9f"
+          ]
+        },
+        "gzip.armv7l": {
+          "baseline": [
+            "1.3.12-3.10",
+            "product/upstream/gzip#8f32d07aef72d2e623498e50667612549d080f56"
+          ],
+          "candidate": [
+            "1.3.12-3.11",
+            "product/upstream/gzip#8f32d07aef72d2e623498e50667612549d080f56"
+          ]
+        },
+        "jsoncpp.armv7l": {
+          "baseline": [
+            "1.9.6-1.15",
+            "platform/upstream/jsoncpp#96bf0c36eed62a6d7bfc9bdb30f0e41d877aa6f0"
+          ],
+          "candidate": [
+            "1.9.6-1.16",
+            "platform/upstream/jsoncpp#96bf0c36eed62a6d7bfc9bdb30f0e41d877aa6f0"
+          ]
+        },
+        "libacl.armv7l": {
+          "baseline": [
+            "2.3.2-1.14",
+            "platform/upstream/acl#67dd6e32146fce62b09124fb9ef88c157e6b1d0c"
+          ],
+          "candidate": [
+            "2.3.2-1.15",
+            "platform/upstream/acl#67dd6e32146fce62b09124fb9ef88c157e6b1d0c"
+          ]
+        },
+        "libarchive-tools.armv7l": {
+          "baseline": [
+            "3.8.1-1.15",
+            "platform/upstream/libarchive#04aeba83d3da60ffb632a552742bebf1e7d919ff"
+          ],
+          "candidate": [
+            "3.8.1-1.16",
+            "platform/upstream/libarchive#04aeba83d3da60ffb632a552742bebf1e7d919ff"
+          ]
+        },
+        "libarchive.armv7l": {
+          "baseline": [
+            "3.8.1-1.15",
+            "platform/upstream/libarchive#04aeba83d3da60ffb632a552742bebf1e7d919ff"
+          ],
+          "candidate": [
+            "3.8.1-1.16",
+            "platform/upstream/libarchive#04aeba83d3da60ffb632a552742bebf1e7d919ff"
+          ]
+        },
+        "libatomic.armv7l": {
+          "baseline": [
+            "14.2.0-1.12",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ],
+          "candidate": [
+            "14.2.0-1.13",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ]
+        },
+        "libattr.armv7l": {
+          "baseline": [
+            "2.5.1-1.16",
+            "platform/upstream/attr#3cccb9e2a2b96d7a45d20e84a2835a1c0d9a5f72"
+          ],
+          "candidate": [
+            "2.5.1-1.17",
+            "platform/upstream/attr#3cccb9e2a2b96d7a45d20e84a2835a1c0d9a5f72"
+          ]
+        },
+        "libblkid.armv7l": {
+          "baseline": [
+            "2.41.2-1.11",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ],
+          "candidate": [
+            "2.41.2-1.12",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ]
+        },
+        "libbz2.armv7l": {
+          "baseline": [
+            "1.0.8-1.17",
+            "platform/upstream/bzip2#02b16b3e548b68dcd1e8681cd0a472c336583ff3"
+          ],
+          "candidate": [
+            "1.0.8-1.18",
+            "platform/upstream/bzip2#02b16b3e548b68dcd1e8681cd0a472c336583ff3"
+          ]
+        },
+        "libcap-tools.armv7l": {
+          "baseline": [
+            "2.78-1.15",
+            "platform/upstream/libcap#ea493fb727970e443607ea147de75e0db253e516"
+          ],
+          "candidate": [
+            "2.78-1.16",
+            "platform/upstream/libcap#ea493fb727970e443607ea147de75e0db253e516"
+          ]
+        },
+        "libcap.armv7l": {
+          "baseline": [
+            "2.78-1.15",
+            "platform/upstream/libcap#ea493fb727970e443607ea147de75e0db253e516"
+          ],
+          "candidate": [
+            "2.78-1.16",
+            "platform/upstream/libcap#ea493fb727970e443607ea147de75e0db253e516"
+          ]
+        },
+        "libcom_err.armv7l": {
+          "baseline": [
+            "1.46.0-1.16",
+            "platform/upstream/e2fsprogs#4d13a389c5fafe3a1f63edd8f9d14f93cbb2696c"
+          ],
+          "candidate": [
+            "1.46.0-1.17",
+            "platform/upstream/e2fsprogs#4d13a389c5fafe3a1f63edd8f9d14f93cbb2696c"
+          ]
+        },
+        "libdw.armv7l": {
+          "baseline": [
+            "0.189-2.3",
+            "platform/upstream/elfutils#0c7a6942cca404d1a35a3f94f3fe00de589fa5c2"
+          ],
+          "candidate": [
+            "0.189-2.4",
+            "platform/upstream/elfutils#0c7a6942cca404d1a35a3f94f3fe00de589fa5c2"
+          ]
+        },
+        "libelf.armv7l": {
+          "baseline": [
+            "0.189-2.3",
+            "platform/upstream/elfutils#0c7a6942cca404d1a35a3f94f3fe00de589fa5c2"
+          ],
+          "candidate": [
+            "0.189-2.4",
+            "platform/upstream/elfutils#0c7a6942cca404d1a35a3f94f3fe00de589fa5c2"
+          ]
+        },
+        "libexpat.armv7l": {
+          "baseline": [
+            "2.7.3-1.19",
+            "platform/upstream/expat#a54f90dac4f176a4f3a84c5633627648fc66044b"
+          ],
+          "candidate": [
+            "2.7.3-1.20",
+            "platform/upstream/expat#a54f90dac4f176a4f3a84c5633627648fc66044b"
+          ]
+        },
+        "libext2fs.armv7l": {
+          "baseline": [
+            "1.46.0-1.16",
+            "platform/upstream/e2fsprogs#4d13a389c5fafe3a1f63edd8f9d14f93cbb2696c"
+          ],
+          "candidate": [
+            "1.46.0-1.17",
+            "platform/upstream/e2fsprogs#4d13a389c5fafe3a1f63edd8f9d14f93cbb2696c"
+          ]
+        },
+        "libfdisk.armv7l": {
+          "baseline": [
+            "2.41.2-1.11",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ],
+          "candidate": [
+            "2.41.2-1.12",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ]
+        },
+        "libffi.armv7l": {
+          "baseline": [
+            "3.4.7-1.16",
+            "platform/upstream/libffi#e5722acbe06d35db22dff89e418291c080813165"
+          ],
+          "candidate": [
+            "3.4.7-1.17",
+            "platform/upstream/libffi#e5722acbe06d35db22dff89e418291c080813165"
+          ]
+        },
+        "libgcc.armv7l": {
+          "baseline": [
+            "14.2.0-1.12",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ],
+          "candidate": [
+            "14.2.0-1.13",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ]
+        },
+        "libgfortran.armv7l": {
+          "baseline": [
+            "14.2.0-1.12",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ],
+          "candidate": [
+            "14.2.0-1.13",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ]
+        },
+        "libgomp.armv7l": {
+          "baseline": [
+            "14.2.0-1.12",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ],
+          "candidate": [
+            "14.2.0-1.13",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ]
+        },
+        "liblastlog2.armv7l": {
+          "baseline": [
+            "2.41.2-1.11",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ],
+          "candidate": [
+            "2.41.2-1.12",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ]
+        },
+        "libltdl.armv7l": {
+          "baseline": [
+            "2.5.4-1.13",
+            "platform/upstream/libtool#f3cb6f3b269c3a5c4c9e29d4779c08e58c923847"
+          ],
+          "candidate": [
+            "2.5.4-1.14",
+            "platform/upstream/libtool#f3cb6f3b269c3a5c4c9e29d4779c08e58c923847"
+          ]
+        },
+        "liblua.armv7l": {
+          "baseline": [
+            "5.1.5-1.14",
+            "platform/upstream/lua#6a9f9c9a9c554f33ba1a602fb7c88ce43c8240c2"
+          ],
+          "candidate": [
+            "5.1.5-1.15",
+            "platform/upstream/lua#6a9f9c9a9c554f33ba1a602fb7c88ce43c8240c2"
+          ]
+        },
+        "liblzma.armv7l": {
+          "baseline": [
+            "5.8.1-1.12",
+            "platform/upstream/xz#473a5d3073f8cb2401a889a5bb158fb6d0b425ae"
+          ],
+          "candidate": [
+            "5.8.1-1.13",
+            "platform/upstream/xz#473a5d3073f8cb2401a889a5bb158fb6d0b425ae"
+          ]
+        },
+        "libmagic-data.armv7l": {
+          "baseline": [
+            "5.46-2.7",
+            "platform/upstream/file#676573d6c37ede82a97796b5692dc0076dbd2ca3"
+          ],
+          "candidate": [
+            "5.46-2.8",
+            "platform/upstream/file#676573d6c37ede82a97796b5692dc0076dbd2ca3"
+          ]
+        },
+        "libmagic.armv7l": {
+          "baseline": [
+            "5.46-2.7",
+            "platform/upstream/file#676573d6c37ede82a97796b5692dc0076dbd2ca3"
+          ],
+          "candidate": [
+            "5.46-2.8",
+            "platform/upstream/file#676573d6c37ede82a97796b5692dc0076dbd2ca3"
+          ]
+        },
+        "libmount.armv7l": {
+          "baseline": [
+            "2.41.2-1.11",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ],
+          "candidate": [
+            "2.41.2-1.12",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ]
+        },
+        "libncurses6.armv7l": {
+          "baseline": [
+            "6.6-3.6",
+            "platform/upstream/ncurses#2423b921796e13a54e57ddd99b618d908cb9ff01"
+          ],
+          "candidate": [
+            "6.6-3.7",
+            "platform/upstream/ncurses#2423b921796e13a54e57ddd99b618d908cb9ff01"
+          ]
+        },
+        "libopenssl11.armv7l": {
+          "baseline": [
+            "1.1.1w-1.18",
+            "platform/upstream/openssl1.1#f0cb1d35340a20b2dd099a83cc350a52d1fd4948"
+          ],
+          "candidate": [
+            "1.1.1w-1.19",
+            "platform/upstream/openssl1.1#f0cb1d35340a20b2dd099a83cc350a52d1fd4948"
+          ]
+        },
+        "libopenssl3.armv7l": {
+          "baseline": [
+            "3.5.9-1.16",
+            "platform/upstream/openssl3#e7d5ed9cfa57a3ac11d4ca3b53b7d3aab7109513"
+          ],
+          "candidate": [
+            "3.5.9-1.17",
+            "platform/upstream/openssl3#e7d5ed9cfa57a3ac11d4ca3b53b7d3aab7109513"
+          ]
+        },
+        "libpcre.armv7l": {
+          "baseline": [
+            "8.45-1.16",
+            "platform/upstream/pcre#feba6a19627f5d6e74d551ef2fc8b33af0547780"
+          ],
+          "candidate": [
+            "8.45-1.17",
+            "platform/upstream/pcre#feba6a19627f5d6e74d551ef2fc8b33af0547780"
+          ]
+        },
+        "libpcrecpp.armv7l": {
+          "baseline": [
+            "8.45-1.16",
+            "platform/upstream/pcre#feba6a19627f5d6e74d551ef2fc8b33af0547780"
+          ],
+          "candidate": [
+            "8.45-1.17",
+            "platform/upstream/pcre#feba6a19627f5d6e74d551ef2fc8b33af0547780"
+          ]
+        },
+        "libpopt.armv7l": {
+          "baseline": [
+            "1.16-1.14",
+            "platform/upstream/popt#57a4b6aad5f2107aa86aaf2062d553e2b6edc5f0"
+          ],
+          "candidate": [
+            "1.16-1.15",
+            "platform/upstream/popt#57a4b6aad5f2107aa86aaf2062d553e2b6edc5f0"
+          ]
+        },
+        "libreadline.armv7l": {
+          "baseline": [
+            "5.2-1.17",
+            "platform/upstream/readline#953f3feb9acb73b8756a4bbcf04019e5e30001f4"
+          ],
+          "candidate": [
+            "5.2-1.18",
+            "platform/upstream/readline#953f3feb9acb73b8756a4bbcf04019e5e30001f4"
+          ]
+        },
+        "libsmack.armv7l": {
+          "baseline": [
+            "1.3.1-1.14",
+            "platform/upstream/smack#71d7ca64e36230a73493ca39167baea8b7a85b78"
+          ],
+          "candidate": [
+            "1.3.1-1.15",
+            "platform/upstream/smack#71d7ca64e36230a73493ca39167baea8b7a85b78"
+          ]
+        },
+        "libsmartcols.armv7l": {
+          "baseline": [
+            "2.41.2-1.11",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ],
+          "candidate": [
+            "2.41.2-1.12",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ]
+        },
+        "libsqlite.armv7l": {
+          "baseline": [
+            "3.51.0-1.16",
+            "platform/upstream/sqlite#6eb51b8c022e549032d5ed04ef5e53940f35ccad"
+          ],
+          "candidate": [
+            "3.51.0-1.17",
+            "platform/upstream/sqlite#6eb51b8c022e549032d5ed04ef5e53940f35ccad"
+          ]
+        },
+        "libstdc++.armv7l": {
+          "baseline": [
+            "14.2.0-1.12",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ],
+          "candidate": [
+            "14.2.0-1.13",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ]
+        },
+        "libuuid.armv7l": {
+          "baseline": [
+            "2.41.2-1.11",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ],
+          "candidate": [
+            "2.41.2-1.12",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ]
+        },
+        "libxcrypt.armv7l": {
+          "baseline": [
+            "4.5.2-1.17",
+            "platform/upstream/libxcrypt#9ccabe92445cec3fbd9de0a2a600a9b419be212f"
+          ],
+          "candidate": [
+            "4.5.2-1.18",
+            "platform/upstream/libxcrypt#9ccabe92445cec3fbd9de0a2a600a9b419be212f"
+          ]
+        },
+        "libxml2.armv7l": {
+          "baseline": [
+            "2.15.1-1.14",
+            "platform/upstream/libxml2#3b75470643e5886ad743b77735f3f8cb58bfb3f6"
+          ],
+          "candidate": [
+            "2.15.1-1.15",
+            "platform/upstream/libxml2#3b75470643e5886ad743b77735f3f8cb58bfb3f6"
+          ]
+        },
+        "libzstd1.armv7l": {
+          "baseline": [
+            "1.5.7-1.14",
+            "platform/upstream/zstd#bc7aa2a273237291f2f18d7122e5c8b1ac221548"
+          ],
+          "candidate": [
+            "1.5.7-1.15",
+            "platform/upstream/zstd#bc7aa2a273237291f2f18d7122e5c8b1ac221548"
+          ]
+        },
+        "minizip.armv7l": {
+          "baseline": [
+            "1.3.1-2.5",
+            "platform/upstream/zlib#219215ee07b73248974208b8c4c3f79a7af20ac6"
+          ],
+          "candidate": [
+            "1.3.1-2.6",
+            "platform/upstream/zlib#219215ee07b73248974208b8c4c3f79a7af20ac6"
+          ]
+        },
+        "openssl3.armv7l": {
+          "baseline": [
+            "3.5.9-1.16",
+            "platform/upstream/openssl3#e7d5ed9cfa57a3ac11d4ca3b53b7d3aab7109513"
+          ],
+          "candidate": [
+            "3.5.9-1.17",
+            "platform/upstream/openssl3#e7d5ed9cfa57a3ac11d4ca3b53b7d3aab7109513"
+          ]
+        },
+        "pam-modules-extra.armv7l": {
+          "baseline": [
+            "1.7.2-1.11",
+            "platform/upstream/pam#d5e654f53c982b70622cac9187c9145a9a1b0c73"
+          ],
+          "candidate": [
+            "1.7.2-1.12",
+            "platform/upstream/pam#d5e654f53c982b70622cac9187c9145a9a1b0c73"
+          ]
+        },
+        "pam.armv7l": {
+          "baseline": [
+            "1.7.2-1.11",
+            "platform/upstream/pam#d5e654f53c982b70622cac9187c9145a9a1b0c73"
+          ],
+          "candidate": [
+            "1.7.2-1.12",
+            "platform/upstream/pam#d5e654f53c982b70622cac9187c9145a9a1b0c73"
+          ]
+        },
+        "patchelf.armv7l": {
+          "baseline": [
+            "0.16.1-1.14",
+            "platform/upstream/patchelf#c3c65fdd0e57a845cdef3b0c6dc74c5288130aa4"
+          ],
+          "candidate": [
+            "0.16.1-1.15",
+            "platform/upstream/patchelf#c3c65fdd0e57a845cdef3b0c6dc74c5288130aa4"
+          ]
+        },
+        "pkg-config.armv7l": {
+          "baseline": [
+            "0.29.2-1.17",
+            "platform/upstream/pkg-config#106073832c95182583ccadffc697152f24f46024"
+          ],
+          "candidate": [
+            "0.29.2-1.18",
+            "platform/upstream/pkg-config#106073832c95182583ccadffc697152f24f46024"
+          ]
+        },
+        "rpm-security-plugin.armv7l": {
+          "baseline": [
+            "4.14.1.1-1.13",
+            "platform/upstream/rpm#02f6549b22131fb239314c19d084317409cd5cb4"
+          ],
+          "candidate": [
+            "4.14.1.1-1.14",
+            "platform/upstream/rpm#02f6549b22131fb239314c19d084317409cd5cb4"
+          ]
+        },
+        "rpm.armv7l": {
+          "baseline": [
+            "4.14.1.1-1.13",
+            "platform/upstream/rpm#02f6549b22131fb239314c19d084317409cd5cb4"
+          ],
+          "candidate": [
+            "4.14.1.1-1.14",
+            "platform/upstream/rpm#02f6549b22131fb239314c19d084317409cd5cb4"
+          ]
+        },
+        "sed.armv7l": {
+          "baseline": [
+            "4.1c-6.5",
+            "product/upstream/sed#c8e6ec69046a5e7010f140cc866dbdf8fbce4731"
+          ],
+          "candidate": [
+            "4.1c-6.6",
+            "product/upstream/sed#c8e6ec69046a5e7010f140cc866dbdf8fbce4731"
+          ]
+        },
+        "setup.noarch": {
+          "baseline": [
+            "0.9-1.19",
+            "platform/upstream/setup#70262d16a0a4277ec8fbff99c7aa9ce6535cd684"
+          ],
+          "candidate": [
+            "0.9-1.20",
+            "platform/upstream/setup#70262d16a0a4277ec8fbff99c7aa9ce6535cd684"
+          ]
+        },
+        "smack.armv7l": {
+          "baseline": [
+            "1.3.1-1.14",
+            "platform/upstream/smack#71d7ca64e36230a73493ca39167baea8b7a85b78"
+          ],
+          "candidate": [
+            "1.3.1-1.15",
+            "platform/upstream/smack#71d7ca64e36230a73493ca39167baea8b7a85b78"
+          ]
+        },
+        "sqlite.armv7l": {
+          "baseline": [
+            "3.51.0-1.16",
+            "platform/upstream/sqlite#6eb51b8c022e549032d5ed04ef5e53940f35ccad"
+          ],
+          "candidate": [
+            "3.51.0-1.17",
+            "platform/upstream/sqlite#6eb51b8c022e549032d5ed04ef5e53940f35ccad"
+          ]
+        },
+        "terminfo-base-full.armv7l": {
+          "baseline": [
+            "6.6-3.6",
+            "platform/upstream/ncurses#2423b921796e13a54e57ddd99b618d908cb9ff01"
+          ],
+          "candidate": [
+            "6.6-3.7",
+            "platform/upstream/ncurses#2423b921796e13a54e57ddd99b618d908cb9ff01"
+          ]
+        },
+        "toybox.armv7l": {
+          "baseline": [
+            "0.8.14-9.3",
+            "platform/upstream/toybox#dfdba87ecc56a76fb7af9b0bc6b46b9deddc2736"
+          ],
+          "candidate": [
+            "0.8.14-9.4",
+            "platform/upstream/toybox#dfdba87ecc56a76fb7af9b0bc6b46b9deddc2736"
+          ]
+        },
+        "unzip.armv7l": {
+          "baseline": [
+            "610c25-1.15",
+            "platform/upstream/unzip#42b27f19c06c13fc8e16fa093668c759711f8c78"
+          ],
+          "candidate": [
+            "610c25-1.16",
+            "platform/upstream/unzip#42b27f19c06c13fc8e16fa093668c759711f8c78"
+          ]
+        },
+        "util-linux.armv7l": {
+          "baseline": [
+            "2.41.2-1.11",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ],
+          "candidate": [
+            "2.41.2-1.12",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ]
+        },
+        "zlib.armv7l": {
+          "baseline": [
+            "1.3.1-2.5",
+            "platform/upstream/zlib#219215ee07b73248974208b8c4c3f79a7af20ac6"
+          ],
+          "candidate": [
+            "1.3.1-2.6",
+            "platform/upstream/zlib#219215ee07b73248974208b8c4c3f79a7af20ac6"
+          ]
+        }
+      },
+      "rpm_manifest_version_difference_count": 66,
+      "rpm_manifest_vcs_difference_count": 0,
+      "ks_normalized_equal_to_baseline": true,
+      "xml_normalized_equal_to_baseline": true
+    },
+    "relr": {
+      "base_source_differences": {
+        "platform/upstream/llvm": {
+          "baseline": "de305f2c4de2721c7aeb5a677cd0ee32c3be505c",
+          "candidate": "3bf2e511e562a4b434ebe0cfffc84fb694c897f5"
+        }
+      },
+      "unified_source_differences": {},
+      "rpm_manifest_entries": 1250,
+      "rpm_manifest_differences": {
+        "acl.armv7l": {
+          "baseline": [
+            "2.3.2-1.14",
+            "platform/upstream/acl#67dd6e32146fce62b09124fb9ef88c157e6b1d0c"
+          ],
+          "candidate": [
+            "2.3.2-1.15",
+            "platform/upstream/acl#67dd6e32146fce62b09124fb9ef88c157e6b1d0c"
+          ]
+        },
+        "bash.armv7l": {
+          "baseline": [
+            "3.2.57-2.8",
+            "product/upstream/bash#61696fc52cb6640490582b366a7afe324fc11ccf"
+          ],
+          "candidate": [
+            "3.2.57-2.9",
+            "product/upstream/bash#61696fc52cb6640490582b366a7afe324fc11ccf"
+          ]
+        },
+        "e2fsprogs.armv7l": {
+          "baseline": [
+            "1.46.0-1.16",
+            "platform/upstream/e2fsprogs#4d13a389c5fafe3a1f63edd8f9d14f93cbb2696c"
+          ],
+          "candidate": [
+            "1.46.0-1.17",
+            "platform/upstream/e2fsprogs#4d13a389c5fafe3a1f63edd8f9d14f93cbb2696c"
+          ]
+        },
+        "glibc-locale.armv7l": {
+          "baseline": [
+            "2.40-1.14",
+            "platform/upstream/glibc#d319f41bce39dbfc2e2c874c55216344dd337b2d"
+          ],
+          "candidate": [
+            "2.40-1.15",
+            "platform/upstream/glibc#d319f41bce39dbfc2e2c874c55216344dd337b2d"
+          ]
+        },
+        "glibc.armv7l": {
+          "baseline": [
+            "2.40-1.14",
+            "platform/upstream/glibc#d319f41bce39dbfc2e2c874c55216344dd337b2d"
+          ],
+          "candidate": [
+            "2.40-1.15",
+            "platform/upstream/glibc#d319f41bce39dbfc2e2c874c55216344dd337b2d"
+          ]
+        },
+        "grep.armv7l": {
+          "baseline": [
+            "2.5.2-5.6",
+            "product/upstream/grep#46badb48df5426139688a223107376f89955ef9f"
+          ],
+          "candidate": [
+            "2.5.2-5.7",
+            "product/upstream/grep#46badb48df5426139688a223107376f89955ef9f"
+          ]
+        },
+        "gzip.armv7l": {
+          "baseline": [
+            "1.3.12-3.10",
+            "product/upstream/gzip#8f32d07aef72d2e623498e50667612549d080f56"
+          ],
+          "candidate": [
+            "1.3.12-3.11",
+            "product/upstream/gzip#8f32d07aef72d2e623498e50667612549d080f56"
+          ]
+        },
+        "jsoncpp.armv7l": {
+          "baseline": [
+            "1.9.6-1.15",
+            "platform/upstream/jsoncpp#96bf0c36eed62a6d7bfc9bdb30f0e41d877aa6f0"
+          ],
+          "candidate": [
+            "1.9.6-1.16",
+            "platform/upstream/jsoncpp#96bf0c36eed62a6d7bfc9bdb30f0e41d877aa6f0"
+          ]
+        },
+        "libacl.armv7l": {
+          "baseline": [
+            "2.3.2-1.14",
+            "platform/upstream/acl#67dd6e32146fce62b09124fb9ef88c157e6b1d0c"
+          ],
+          "candidate": [
+            "2.3.2-1.15",
+            "platform/upstream/acl#67dd6e32146fce62b09124fb9ef88c157e6b1d0c"
+          ]
+        },
+        "libarchive-tools.armv7l": {
+          "baseline": [
+            "3.8.1-1.15",
+            "platform/upstream/libarchive#04aeba83d3da60ffb632a552742bebf1e7d919ff"
+          ],
+          "candidate": [
+            "3.8.1-1.16",
+            "platform/upstream/libarchive#04aeba83d3da60ffb632a552742bebf1e7d919ff"
+          ]
+        },
+        "libarchive.armv7l": {
+          "baseline": [
+            "3.8.1-1.15",
+            "platform/upstream/libarchive#04aeba83d3da60ffb632a552742bebf1e7d919ff"
+          ],
+          "candidate": [
+            "3.8.1-1.16",
+            "platform/upstream/libarchive#04aeba83d3da60ffb632a552742bebf1e7d919ff"
+          ]
+        },
+        "libatomic.armv7l": {
+          "baseline": [
+            "14.2.0-1.12",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ],
+          "candidate": [
+            "14.2.0-1.13",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ]
+        },
+        "libattr.armv7l": {
+          "baseline": [
+            "2.5.1-1.16",
+            "platform/upstream/attr#3cccb9e2a2b96d7a45d20e84a2835a1c0d9a5f72"
+          ],
+          "candidate": [
+            "2.5.1-1.17",
+            "platform/upstream/attr#3cccb9e2a2b96d7a45d20e84a2835a1c0d9a5f72"
+          ]
+        },
+        "libblkid.armv7l": {
+          "baseline": [
+            "2.41.2-1.11",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ],
+          "candidate": [
+            "2.41.2-1.12",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ]
+        },
+        "libbz2.armv7l": {
+          "baseline": [
+            "1.0.8-1.17",
+            "platform/upstream/bzip2#02b16b3e548b68dcd1e8681cd0a472c336583ff3"
+          ],
+          "candidate": [
+            "1.0.8-1.18",
+            "platform/upstream/bzip2#02b16b3e548b68dcd1e8681cd0a472c336583ff3"
+          ]
+        },
+        "libcap-tools.armv7l": {
+          "baseline": [
+            "2.78-1.15",
+            "platform/upstream/libcap#ea493fb727970e443607ea147de75e0db253e516"
+          ],
+          "candidate": [
+            "2.78-1.16",
+            "platform/upstream/libcap#ea493fb727970e443607ea147de75e0db253e516"
+          ]
+        },
+        "libcap.armv7l": {
+          "baseline": [
+            "2.78-1.15",
+            "platform/upstream/libcap#ea493fb727970e443607ea147de75e0db253e516"
+          ],
+          "candidate": [
+            "2.78-1.16",
+            "platform/upstream/libcap#ea493fb727970e443607ea147de75e0db253e516"
+          ]
+        },
+        "libcom_err.armv7l": {
+          "baseline": [
+            "1.46.0-1.16",
+            "platform/upstream/e2fsprogs#4d13a389c5fafe3a1f63edd8f9d14f93cbb2696c"
+          ],
+          "candidate": [
+            "1.46.0-1.17",
+            "platform/upstream/e2fsprogs#4d13a389c5fafe3a1f63edd8f9d14f93cbb2696c"
+          ]
+        },
+        "libdw.armv7l": {
+          "baseline": [
+            "0.189-2.3",
+            "platform/upstream/elfutils#0c7a6942cca404d1a35a3f94f3fe00de589fa5c2"
+          ],
+          "candidate": [
+            "0.189-2.4",
+            "platform/upstream/elfutils#0c7a6942cca404d1a35a3f94f3fe00de589fa5c2"
+          ]
+        },
+        "libelf.armv7l": {
+          "baseline": [
+            "0.189-2.3",
+            "platform/upstream/elfutils#0c7a6942cca404d1a35a3f94f3fe00de589fa5c2"
+          ],
+          "candidate": [
+            "0.189-2.4",
+            "platform/upstream/elfutils#0c7a6942cca404d1a35a3f94f3fe00de589fa5c2"
+          ]
+        },
+        "libexpat.armv7l": {
+          "baseline": [
+            "2.7.3-1.19",
+            "platform/upstream/expat#a54f90dac4f176a4f3a84c5633627648fc66044b"
+          ],
+          "candidate": [
+            "2.7.3-1.20",
+            "platform/upstream/expat#a54f90dac4f176a4f3a84c5633627648fc66044b"
+          ]
+        },
+        "libext2fs.armv7l": {
+          "baseline": [
+            "1.46.0-1.16",
+            "platform/upstream/e2fsprogs#4d13a389c5fafe3a1f63edd8f9d14f93cbb2696c"
+          ],
+          "candidate": [
+            "1.46.0-1.17",
+            "platform/upstream/e2fsprogs#4d13a389c5fafe3a1f63edd8f9d14f93cbb2696c"
+          ]
+        },
+        "libfdisk.armv7l": {
+          "baseline": [
+            "2.41.2-1.11",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ],
+          "candidate": [
+            "2.41.2-1.12",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ]
+        },
+        "libffi.armv7l": {
+          "baseline": [
+            "3.4.7-1.16",
+            "platform/upstream/libffi#e5722acbe06d35db22dff89e418291c080813165"
+          ],
+          "candidate": [
+            "3.4.7-1.17",
+            "platform/upstream/libffi#e5722acbe06d35db22dff89e418291c080813165"
+          ]
+        },
+        "libgcc.armv7l": {
+          "baseline": [
+            "14.2.0-1.12",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ],
+          "candidate": [
+            "14.2.0-1.13",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ]
+        },
+        "libgfortran.armv7l": {
+          "baseline": [
+            "14.2.0-1.12",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ],
+          "candidate": [
+            "14.2.0-1.13",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ]
+        },
+        "libgomp.armv7l": {
+          "baseline": [
+            "14.2.0-1.12",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ],
+          "candidate": [
+            "14.2.0-1.13",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ]
+        },
+        "liblastlog2.armv7l": {
+          "baseline": [
+            "2.41.2-1.11",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ],
+          "candidate": [
+            "2.41.2-1.12",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ]
+        },
+        "libltdl.armv7l": {
+          "baseline": [
+            "2.5.4-1.13",
+            "platform/upstream/libtool#f3cb6f3b269c3a5c4c9e29d4779c08e58c923847"
+          ],
+          "candidate": [
+            "2.5.4-1.14",
+            "platform/upstream/libtool#f3cb6f3b269c3a5c4c9e29d4779c08e58c923847"
+          ]
+        },
+        "liblua.armv7l": {
+          "baseline": [
+            "5.1.5-1.14",
+            "platform/upstream/lua#6a9f9c9a9c554f33ba1a602fb7c88ce43c8240c2"
+          ],
+          "candidate": [
+            "5.1.5-1.15",
+            "platform/upstream/lua#6a9f9c9a9c554f33ba1a602fb7c88ce43c8240c2"
+          ]
+        },
+        "liblzma.armv7l": {
+          "baseline": [
+            "5.8.1-1.12",
+            "platform/upstream/xz#473a5d3073f8cb2401a889a5bb158fb6d0b425ae"
+          ],
+          "candidate": [
+            "5.8.1-1.13",
+            "platform/upstream/xz#473a5d3073f8cb2401a889a5bb158fb6d0b425ae"
+          ]
+        },
+        "libmagic-data.armv7l": {
+          "baseline": [
+            "5.46-2.7",
+            "platform/upstream/file#676573d6c37ede82a97796b5692dc0076dbd2ca3"
+          ],
+          "candidate": [
+            "5.46-2.8",
+            "platform/upstream/file#676573d6c37ede82a97796b5692dc0076dbd2ca3"
+          ]
+        },
+        "libmagic.armv7l": {
+          "baseline": [
+            "5.46-2.7",
+            "platform/upstream/file#676573d6c37ede82a97796b5692dc0076dbd2ca3"
+          ],
+          "candidate": [
+            "5.46-2.8",
+            "platform/upstream/file#676573d6c37ede82a97796b5692dc0076dbd2ca3"
+          ]
+        },
+        "libmount.armv7l": {
+          "baseline": [
+            "2.41.2-1.11",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ],
+          "candidate": [
+            "2.41.2-1.12",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ]
+        },
+        "libncurses6.armv7l": {
+          "baseline": [
+            "6.6-3.6",
+            "platform/upstream/ncurses#2423b921796e13a54e57ddd99b618d908cb9ff01"
+          ],
+          "candidate": [
+            "6.6-3.7",
+            "platform/upstream/ncurses#2423b921796e13a54e57ddd99b618d908cb9ff01"
+          ]
+        },
+        "libopenssl11.armv7l": {
+          "baseline": [
+            "1.1.1w-1.18",
+            "platform/upstream/openssl1.1#f0cb1d35340a20b2dd099a83cc350a52d1fd4948"
+          ],
+          "candidate": [
+            "1.1.1w-1.19",
+            "platform/upstream/openssl1.1#f0cb1d35340a20b2dd099a83cc350a52d1fd4948"
+          ]
+        },
+        "libopenssl3.armv7l": {
+          "baseline": [
+            "3.5.9-1.16",
+            "platform/upstream/openssl3#e7d5ed9cfa57a3ac11d4ca3b53b7d3aab7109513"
+          ],
+          "candidate": [
+            "3.5.9-1.17",
+            "platform/upstream/openssl3#e7d5ed9cfa57a3ac11d4ca3b53b7d3aab7109513"
+          ]
+        },
+        "libpcre.armv7l": {
+          "baseline": [
+            "8.45-1.16",
+            "platform/upstream/pcre#feba6a19627f5d6e74d551ef2fc8b33af0547780"
+          ],
+          "candidate": [
+            "8.45-1.17",
+            "platform/upstream/pcre#feba6a19627f5d6e74d551ef2fc8b33af0547780"
+          ]
+        },
+        "libpcrecpp.armv7l": {
+          "baseline": [
+            "8.45-1.16",
+            "platform/upstream/pcre#feba6a19627f5d6e74d551ef2fc8b33af0547780"
+          ],
+          "candidate": [
+            "8.45-1.17",
+            "platform/upstream/pcre#feba6a19627f5d6e74d551ef2fc8b33af0547780"
+          ]
+        },
+        "libpopt.armv7l": {
+          "baseline": [
+            "1.16-1.14",
+            "platform/upstream/popt#57a4b6aad5f2107aa86aaf2062d553e2b6edc5f0"
+          ],
+          "candidate": [
+            "1.16-1.15",
+            "platform/upstream/popt#57a4b6aad5f2107aa86aaf2062d553e2b6edc5f0"
+          ]
+        },
+        "libreadline.armv7l": {
+          "baseline": [
+            "5.2-1.17",
+            "platform/upstream/readline#953f3feb9acb73b8756a4bbcf04019e5e30001f4"
+          ],
+          "candidate": [
+            "5.2-1.18",
+            "platform/upstream/readline#953f3feb9acb73b8756a4bbcf04019e5e30001f4"
+          ]
+        },
+        "libsmack.armv7l": {
+          "baseline": [
+            "1.3.1-1.14",
+            "platform/upstream/smack#71d7ca64e36230a73493ca39167baea8b7a85b78"
+          ],
+          "candidate": [
+            "1.3.1-1.15",
+            "platform/upstream/smack#71d7ca64e36230a73493ca39167baea8b7a85b78"
+          ]
+        },
+        "libsmartcols.armv7l": {
+          "baseline": [
+            "2.41.2-1.11",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ],
+          "candidate": [
+            "2.41.2-1.12",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ]
+        },
+        "libsqlite.armv7l": {
+          "baseline": [
+            "3.51.0-1.16",
+            "platform/upstream/sqlite#6eb51b8c022e549032d5ed04ef5e53940f35ccad"
+          ],
+          "candidate": [
+            "3.51.0-1.17",
+            "platform/upstream/sqlite#6eb51b8c022e549032d5ed04ef5e53940f35ccad"
+          ]
+        },
+        "libstdc++.armv7l": {
+          "baseline": [
+            "14.2.0-1.12",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ],
+          "candidate": [
+            "14.2.0-1.13",
+            "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140"
+          ]
+        },
+        "libuuid.armv7l": {
+          "baseline": [
+            "2.41.2-1.11",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ],
+          "candidate": [
+            "2.41.2-1.12",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ]
+        },
+        "libxcrypt.armv7l": {
+          "baseline": [
+            "4.5.2-1.17",
+            "platform/upstream/libxcrypt#9ccabe92445cec3fbd9de0a2a600a9b419be212f"
+          ],
+          "candidate": [
+            "4.5.2-1.18",
+            "platform/upstream/libxcrypt#9ccabe92445cec3fbd9de0a2a600a9b419be212f"
+          ]
+        },
+        "libxml2.armv7l": {
+          "baseline": [
+            "2.15.1-1.14",
+            "platform/upstream/libxml2#3b75470643e5886ad743b77735f3f8cb58bfb3f6"
+          ],
+          "candidate": [
+            "2.15.1-1.15",
+            "platform/upstream/libxml2#3b75470643e5886ad743b77735f3f8cb58bfb3f6"
+          ]
+        },
+        "libzstd1.armv7l": {
+          "baseline": [
+            "1.5.7-1.14",
+            "platform/upstream/zstd#bc7aa2a273237291f2f18d7122e5c8b1ac221548"
+          ],
+          "candidate": [
+            "1.5.7-1.15",
+            "platform/upstream/zstd#bc7aa2a273237291f2f18d7122e5c8b1ac221548"
+          ]
+        },
+        "minizip.armv7l": {
+          "baseline": [
+            "1.3.1-2.5",
+            "platform/upstream/zlib#219215ee07b73248974208b8c4c3f79a7af20ac6"
+          ],
+          "candidate": [
+            "1.3.1-2.6",
+            "platform/upstream/zlib#219215ee07b73248974208b8c4c3f79a7af20ac6"
+          ]
+        },
+        "openssl3.armv7l": {
+          "baseline": [
+            "3.5.9-1.16",
+            "platform/upstream/openssl3#e7d5ed9cfa57a3ac11d4ca3b53b7d3aab7109513"
+          ],
+          "candidate": [
+            "3.5.9-1.17",
+            "platform/upstream/openssl3#e7d5ed9cfa57a3ac11d4ca3b53b7d3aab7109513"
+          ]
+        },
+        "pam-modules-extra.armv7l": {
+          "baseline": [
+            "1.7.2-1.11",
+            "platform/upstream/pam#d5e654f53c982b70622cac9187c9145a9a1b0c73"
+          ],
+          "candidate": [
+            "1.7.2-1.12",
+            "platform/upstream/pam#d5e654f53c982b70622cac9187c9145a9a1b0c73"
+          ]
+        },
+        "pam.armv7l": {
+          "baseline": [
+            "1.7.2-1.11",
+            "platform/upstream/pam#d5e654f53c982b70622cac9187c9145a9a1b0c73"
+          ],
+          "candidate": [
+            "1.7.2-1.12",
+            "platform/upstream/pam#d5e654f53c982b70622cac9187c9145a9a1b0c73"
+          ]
+        },
+        "patchelf.armv7l": {
+          "baseline": [
+            "0.16.1-1.14",
+            "platform/upstream/patchelf#c3c65fdd0e57a845cdef3b0c6dc74c5288130aa4"
+          ],
+          "candidate": [
+            "0.16.1-1.15",
+            "platform/upstream/patchelf#c3c65fdd0e57a845cdef3b0c6dc74c5288130aa4"
+          ]
+        },
+        "pkg-config.armv7l": {
+          "baseline": [
+            "0.29.2-1.17",
+            "platform/upstream/pkg-config#106073832c95182583ccadffc697152f24f46024"
+          ],
+          "candidate": [
+            "0.29.2-1.18",
+            "platform/upstream/pkg-config#106073832c95182583ccadffc697152f24f46024"
+          ]
+        },
+        "rpm-security-plugin.armv7l": {
+          "baseline": [
+            "4.14.1.1-1.13",
+            "platform/upstream/rpm#02f6549b22131fb239314c19d084317409cd5cb4"
+          ],
+          "candidate": [
+            "4.14.1.1-1.14",
+            "platform/upstream/rpm#02f6549b22131fb239314c19d084317409cd5cb4"
+          ]
+        },
+        "rpm.armv7l": {
+          "baseline": [
+            "4.14.1.1-1.13",
+            "platform/upstream/rpm#02f6549b22131fb239314c19d084317409cd5cb4"
+          ],
+          "candidate": [
+            "4.14.1.1-1.14",
+            "platform/upstream/rpm#02f6549b22131fb239314c19d084317409cd5cb4"
+          ]
+        },
+        "sed.armv7l": {
+          "baseline": [
+            "4.1c-6.5",
+            "product/upstream/sed#c8e6ec69046a5e7010f140cc866dbdf8fbce4731"
+          ],
+          "candidate": [
+            "4.1c-6.6",
+            "product/upstream/sed#c8e6ec69046a5e7010f140cc866dbdf8fbce4731"
+          ]
+        },
+        "setup.noarch": {
+          "baseline": [
+            "0.9-1.19",
+            "platform/upstream/setup#70262d16a0a4277ec8fbff99c7aa9ce6535cd684"
+          ],
+          "candidate": [
+            "0.9-1.20",
+            "platform/upstream/setup#70262d16a0a4277ec8fbff99c7aa9ce6535cd684"
+          ]
+        },
+        "smack.armv7l": {
+          "baseline": [
+            "1.3.1-1.14",
+            "platform/upstream/smack#71d7ca64e36230a73493ca39167baea8b7a85b78"
+          ],
+          "candidate": [
+            "1.3.1-1.15",
+            "platform/upstream/smack#71d7ca64e36230a73493ca39167baea8b7a85b78"
+          ]
+        },
+        "sqlite.armv7l": {
+          "baseline": [
+            "3.51.0-1.16",
+            "platform/upstream/sqlite#6eb51b8c022e549032d5ed04ef5e53940f35ccad"
+          ],
+          "candidate": [
+            "3.51.0-1.17",
+            "platform/upstream/sqlite#6eb51b8c022e549032d5ed04ef5e53940f35ccad"
+          ]
+        },
+        "terminfo-base-full.armv7l": {
+          "baseline": [
+            "6.6-3.6",
+            "platform/upstream/ncurses#2423b921796e13a54e57ddd99b618d908cb9ff01"
+          ],
+          "candidate": [
+            "6.6-3.7",
+            "platform/upstream/ncurses#2423b921796e13a54e57ddd99b618d908cb9ff01"
+          ]
+        },
+        "toybox.armv7l": {
+          "baseline": [
+            "0.8.14-9.3",
+            "platform/upstream/toybox#dfdba87ecc56a76fb7af9b0bc6b46b9deddc2736"
+          ],
+          "candidate": [
+            "0.8.14-9.4",
+            "platform/upstream/toybox#dfdba87ecc56a76fb7af9b0bc6b46b9deddc2736"
+          ]
+        },
+        "unzip.armv7l": {
+          "baseline": [
+            "610c25-1.15",
+            "platform/upstream/unzip#42b27f19c06c13fc8e16fa093668c759711f8c78"
+          ],
+          "candidate": [
+            "610c25-1.16",
+            "platform/upstream/unzip#42b27f19c06c13fc8e16fa093668c759711f8c78"
+          ]
+        },
+        "util-linux.armv7l": {
+          "baseline": [
+            "2.41.2-1.11",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ],
+          "candidate": [
+            "2.41.2-1.12",
+            "platform/upstream/util-linux#3a24b7e09a0d765aabc050a948805d0b96e5b9d2"
+          ]
+        },
+        "zlib.armv7l": {
+          "baseline": [
+            "1.3.1-2.5",
+            "platform/upstream/zlib#219215ee07b73248974208b8c4c3f79a7af20ac6"
+          ],
+          "candidate": [
+            "1.3.1-2.6",
+            "platform/upstream/zlib#219215ee07b73248974208b8c4c3f79a7af20ac6"
+          ]
+        }
+      },
+      "rpm_manifest_version_difference_count": 66,
+      "rpm_manifest_vcs_difference_count": 0,
+      "ks_normalized_equal_to_baseline": true,
+      "xml_normalized_equal_to_baseline": true
+    }
+  }
+}

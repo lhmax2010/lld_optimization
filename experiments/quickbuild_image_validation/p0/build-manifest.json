@@ -1,0 +1,46 @@
+{
+  "scope": "published headed ARMv7l QuickBuild images; no build invoked",
+  "unified_input_snapshot": "20261127.023012",
+  "image_profile": "standard/tizen-headed-armv7l",
+  "cases": {
+    "baseline": {
+      "quickbuild_id": 1246357,
+      "published_snapshot": "20261202.093440",
+      "base_toolchain_snapshot": "20261127.122133",
+      "llvm_vcs": "de305f2c4de2721c7aeb5a677cd0ee32c3be505c",
+      "llvm_rpm_release": "22.1.8-2.3",
+      "archive_sha256": "1d01cdb731128da04f12a6b175dbe87db63fa8a275bc82dc340d160da3ef4807"
+    },
+    "safe_icf": {
+      "quickbuild_id": 1246356,
+      "published_snapshot": "20261202.093331",
+      "base_toolchain_snapshot": "20261202.015614",
+      "llvm_vcs": "96bcbbe63379f1cb45e1c08f3ff7aa98abcb6a90",
+      "llvm_patch_parent": "2c661e1c3976c8108987e05049af5cafd665a18d",
+      "llvm_rpm_release": "22.1.8-3.1",
+      "archive_sha256": "643362c7a9939a2c9a32516f1223e22bf802b2feb638ea52c6871d682ddb8223"
+    },
+    "guarded_relr": {
+      "quickbuild_id": 1245047,
+      "published_snapshot": "20261201.090353",
+      "base_toolchain_snapshot": "20261201.012629",
+      "llvm_vcs": "3bf2e511e562a4b434ebe0cfffc84fb694c897f5",
+      "llvm_patch_parent": "2c661e1c3976c8108987e05049af5cafd665a18d",
+      "llvm_rpm_release": "22.1.8-3.1",
+      "archive_sha256": "834bfeea2ba42f26e15bd573282b0861dce05a77c804dd91f6c0397f3bb968a6"
+    }
+  },
+  "source_identity": {
+    "unified_projects": 1028,
+    "base_projects": 251,
+    "only_base_source_difference": "platform/upstream/llvm",
+    "dali_adaptor_vcs": "d83b5df23341f62d9860d1fd5eff81c8a8f592d9",
+    "package_manifest_entries": 1250,
+    "baseline_to_each_candidate_nevr_differences": 66,
+    "baseline_to_each_candidate_source_vcs_differences": 0,
+    "modified_package_list_sha256": "4be51275ada33979ae008fcb77377460433bdf0b110429c38b47260a923b093c"
+  },
+  "build_linker_execve_hash": "UNKNOWN: published logs do not record the binary hash at exec time",
+  "packaged_arm_lld_hashes": "toolchain/arm-lld-hashes.json",
+  "integrity": "archive SHA-256 matched published SHA256SUMS; repository primary metadata matched repomd checksums"
+}

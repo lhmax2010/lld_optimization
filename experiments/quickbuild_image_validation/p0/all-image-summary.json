@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "runtime_unique_elf_count": 2838,
+    "boot_elf_copies": 159,
+    "all_elf_copies": 2997,
+    "boot_elf_bytes": 40415616,
+    "all_elf_bytes": 678165340,
+    "boot_dynamic_relocation_bytes": 1216824,
+    "all_dynamic_relocation_bytes": 25818224,
+    "boot_relr_copies": 0,
+    "all_relr_copies": 0,
+    "boot_format_issues": 0
+  },
+  "icf": {
+    "runtime_unique_elf_count": 2838,
+    "boot_elf_copies": 159,
+    "all_elf_copies": 2997,
+    "boot_elf_bytes": 40084916,
+    "all_elf_bytes": 670847792,
+    "boot_dynamic_relocation_bytes": 1217360,
+    "all_dynamic_relocation_bytes": 25776648,
+    "boot_relr_copies": 0,
+    "all_relr_copies": 0,
+    "boot_format_issues": 0
+  },
+  "relr": {
+    "runtime_unique_elf_count": 2838,
+    "boot_elf_copies": 159,
+    "all_elf_copies": 2997,
+    "boot_elf_bytes": 40069228,
+    "all_elf_bytes": 669618052,
+    "boot_dynamic_relocation_bytes": 1134200,
+    "all_dynamic_relocation_bytes": 18817984,
+    "boot_relr_copies": 44,
+    "all_relr_copies": 1373,
+    "boot_format_issues": 0
+  }
+}
