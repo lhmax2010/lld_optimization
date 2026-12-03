@@ -1,0 +1,31 @@
+Counters:
+  phase3_a:
+    Hash: 0x0a4d0ad3efffffff
+    Counters: 1
+    Block counts: [1]
+  phase3_b:
+    Hash: 0x0a4d0ad3efffffff
+    Counters: 1
+    Block counts: [2]
+  phase3_never:
+    Hash: 0x0a4d0ad3efffffff
+    Counters: 1
+    Block counts: [0]
+  main:
+    Hash: 0x0f37fb867e9623e1
+    Counters: 6
+    Block counts: [1, 1, 1, 1, 1, 0]
+Instrumentation level: IR  entry_first = 0  instrument_loop_entries = 0
+Functions shown: 4
+Total functions: 4
+Maximum function count: 2
+Maximum internal block count: 1
+Total number of blocks: 9
+Total count: 8
+Binary IDs:
+f986999dff7800a80785a019ba76c5906e5510a7
+Temporal Profile Traces (samples=1 seen=1):
+  Temporal Profile Trace 0 (weight=1 count=3):
+    main
+    phase3_b
+    phase3_a

@@ -1,0 +1,1 @@
+ld.lld: error: cannot open @WITHOUT_PROFILE@/lib/armv7l-tizen-linux-gnueabi/libclang_rt.profile.a: No such file or directory

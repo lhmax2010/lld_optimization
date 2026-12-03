@@ -1,0 +1,46 @@
+
+Relocation section '.rel.text' at offset 0x5e8 contains 16 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000028  00000503 R_ARM_REL32            00000000   .L__profc_phase3_a
+0000002c  00000603 R_ARM_REL32            00000000   state
+00000058  00000903 R_ARM_REL32            00000000   .L__profc_phase3_b
+0000005c  00000603 R_ARM_REL32            00000000   state
+00000088  00000c03 R_ARM_REL32            00000000   .L__profc_phase3_never
+0000008c  00000603 R_ARM_REL32            00000000   state
+000000f6  00001e0a R_ARM_THM_CALL         00000001   phase3_a
+000000fa  00001f0a R_ARM_THM_CALL         00000031   phase3_b
+000000fe  00001e0a R_ARM_THM_CALL         00000001   phase3_a
+00000114  00001f0a R_ARM_THM_CALL         00000031   phase3_b
+00000118  00001e0a R_ARM_THM_CALL         00000001   phase3_a
+0000011c  00001f0a R_ARM_THM_CALL         00000031   phase3_b
+0000012e  0000220a R_ARM_THM_CALL         00000000   printf
+0000013c  00000f03 R_ARM_REL32            00000000   .L__profc_main
+00000140  00000603 R_ARM_REL32            00000000   state
+00000144  00001003 R_ARM_REL32            00000000   .L.str
+
+Relocation section '.rel.ARM.exidx' at offset 0x668 contains 4 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000000  0000022a R_ARM_PREL31           00000000   .text
+00000008  0000022a R_ARM_PREL31           00000000   .text
+00000010  0000022a R_ARM_PREL31           00000000   .text
+00000018  0000022a R_ARM_PREL31           00000000   .text
+
+Relocation section '.rel__llvm_prf_data' at offset 0x688 contains 2 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000010  00000503 R_ARM_REL32            00000000   .L__profc_phase3_a
+00000018  00001e02 R_ARM_ABS32            00000001   phase3_a
+
+Relocation section '.rel__llvm_prf_data' at offset 0x698 contains 2 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000010  00000903 R_ARM_REL32            00000000   .L__profc_phase3_b
+00000018  00001f02 R_ARM_ABS32            00000031   phase3_b
+
+Relocation section '.rel__llvm_prf_data' at offset 0x6a8 contains 2 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000010  00000c03 R_ARM_REL32            00000000   .L__profc_phase3_never
+00000018  00002002 R_ARM_ABS32            00000061   phase3_never
+
+Relocation section '.rel__llvm_prf_data' at offset 0x6b8 contains 2 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000010  00000f03 R_ARM_REL32            00000000   .L__profc_main
+00000018  00002102 R_ARM_ABS32            00000091   main

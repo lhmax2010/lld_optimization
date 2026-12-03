@@ -13,8 +13,9 @@
 | Phase 3.1 L3 · 试验准备 | 已冻结 ELF，核验公开 CABAC oracle，实机另行批准与预检 | [执行与准入计划](research/phase3/PHASE3_L3_EXECUTION_PLAN.md) |
 | Phase 3.1 L3.1 · 设备预检 | 硬件 PMU 门禁失败，0/6 对 pilot，正式 A/B HOLD | [报告与回执](research/phase3/PHASE3_L3_PREFLIGHT_REPORT.md) |
 | Phase 3.1 L3.1 · PMU 根因 | 启动内核缺少 A72 PMUv3 驱动，正式 A/B HOLD | [根因证据](research/phase3/PMU_ROOT_CAUSE_ANALYSIS.md) · [恢复和独立准入](research/phase3/PMU_RECOVERY_PLAN.md) |
+| Phase 3.2a · ARM32 Temporal Runtime | T0–T3 通过，ARMv7l QEMU 的真实 profraw、merge/show/order 可复现 | [功能验收](research/phase3/PHASE3_2A_TEMPORAL_RUNTIME_REPORT.md) · [试验回执](research/phase3/evidence/3.2a/run/results.json) |
 | 后续阶段 | 待单独授权 | [计划](research/phase2/PHASE3_EXECUTION_PLAN.md) |
 
 Phase 3.1 固定 FFmpeg 8.0.1 ARMv7l AutoFDO 对象，仅切换 CDSort。87 条同域节对的加权中点距离下降 77.63%，固定热点页覆盖由 31/6 变为 26/3（4 KiB/64 KiB）。.text、thunk 数量和体积不变。运行期收益为 UNKNOWN。
 
-真实 ARM32 Temporal Runtime、FFmpeg 实机 A/B、下游产品匹配和性能各自需要配套实物。执行 L3.1 的设备提供软件计数器，普通会话的硬件 cycles/instructions 探测失败。正式 A/B 等待合格设备完成预检及 pilot。 [开放问题](research/phase1/OPEN_ISSUES.md) · [公开证据边界](PUBLIC_ARCHIVE.md)
+ARM32 Temporal Runtime 已通过固定工具链与 ARM 用户态的最小功能门禁，真实组件和物理设备覆盖待验证。执行 L3.1 的设备提供软件计数器，普通会话的硬件 cycles/instructions 探测失败。正式 A/B 等待合格设备完成预检及 pilot。 [开放问题](research/phase1/OPEN_ISSUES.md) · [公开证据边界](PUBLIC_ARCHIVE.md)

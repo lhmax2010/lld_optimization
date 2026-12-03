@@ -1,0 +1,225 @@
+{
+  "built": {
+    "pgo.elf": "40cc256f4cd87309141ba6fa62ab2be77399ee5ede44501763d212624ae405e5",
+    "pgo.o": "91c7f5c9f3967361f5b539f31c7063a6a0422a4a2052f2230afa82e87d4ecf3d",
+    "temporal.elf": "e828d369e3a83cf2608d14984edc70e46d06eca7c72cb7ed5484580a50db3d4f",
+    "temporal.o": "b94784888b4804e59ab2cf8c5164fe9ffd8b014172ed424d7e13ac4d1b374a8b"
+  },
+  "environment": {
+    "HOME": "@WORK@",
+    "LC_ALL": "C",
+    "PATH": "/bin:/usr/bin",
+    "TZ": "UTC"
+  },
+  "inputs": {
+    "@FIXTURE@": "bbae0533c129462b61a44132e4202156098c84326dca021980621d0d398d5a5b",
+    "@RESOURCE@/lib/linux/libclang_rt.profile-arm.a": "415c9d161a10e99a61eff50d39cb02f3f531f7eb870b1d52ed3acf4e72c2801e",
+    "@SYSROOT@/lib/ld-linux.so.3": "a643ffb2d4e706db9c7d23ed976f09f1354cbaa8bacf07276dd8cd0407eefa8f",
+    "@SYSROOT@/lib/libc.so.6": "80d9b0eeeea3daa08b40916780a43a1f28d3c95b2b8d899e93d6cea408144f3d",
+    "@SYSROOT@/lib/libgcc_s.so.1": "f19d58a7ff4a2d43fc43b8cb0443b3dfc6030cde3b4e2b78546d8f6e9e42903d",
+    "@SYSROOT@/usr/lib/libLLVM.so.22.1": "ab627ea49d23636d21059064f6209c947b3428fe57cc109c52418c8b4c25874b",
+    "@SYSROOT@/usr/lib/libclang-cpp.so.22.1": "9d5a7d5ed275ecf63838d823e0df1ad01f3b2887eceb3da03dcdcdb47e6e1fb6"
+  },
+  "merges": {
+    "canonical": {
+      "indexed_sha256": "7698d8a57bbd5fb794fdd18eec8984e1bb1f208ee795e1046fdda88a3f8c1c99",
+      "inputs": [
+        "A1.profraw",
+        "B1.profraw"
+      ],
+      "order": [
+        "main",
+        "phase3_a",
+        "phase3_b"
+      ],
+      "order_sha256": "6a347e83a89c9f106b27bd7d15ff93d968d10936b5e469a49ba1be2357b447ff",
+      "traces": [
+        [
+          "main",
+          "phase3_a",
+          "phase3_b"
+        ],
+        [
+          "main",
+          "phase3_b",
+          "phase3_a"
+        ]
+      ]
+    },
+    "identical": {
+      "indexed_sha256": "7698d8a57bbd5fb794fdd18eec8984e1bb1f208ee795e1046fdda88a3f8c1c99",
+      "inputs": [
+        "A1.profraw",
+        "B1.profraw"
+      ],
+      "order": [
+        "main",
+        "phase3_a",
+        "phase3_b"
+      ],
+      "order_sha256": "6a347e83a89c9f106b27bd7d15ff93d968d10936b5e469a49ba1be2357b447ff",
+      "traces": [
+        [
+          "main",
+          "phase3_a",
+          "phase3_b"
+        ],
+        [
+          "main",
+          "phase3_b",
+          "phase3_a"
+        ]
+      ]
+    },
+    "rerun": {
+      "indexed_sha256": "7698d8a57bbd5fb794fdd18eec8984e1bb1f208ee795e1046fdda88a3f8c1c99",
+      "inputs": [
+        "A2.profraw",
+        "B2.profraw"
+      ],
+      "order": [
+        "main",
+        "phase3_a",
+        "phase3_b"
+      ],
+      "order_sha256": "6a347e83a89c9f106b27bd7d15ff93d968d10936b5e469a49ba1be2357b447ff",
+      "traces": [
+        [
+          "main",
+          "phase3_a",
+          "phase3_b"
+        ],
+        [
+          "main",
+          "phase3_b",
+          "phase3_a"
+        ]
+      ]
+    },
+    "reverse": {
+      "indexed_sha256": "b2be5313fd754a6261414c8d9dad89e4fe0a71094e9424bd47a738505a19197d",
+      "inputs": [
+        "B1.profraw",
+        "A1.profraw"
+      ],
+      "order": [
+        "main",
+        "phase3_a",
+        "phase3_b"
+      ],
+      "order_sha256": "6a347e83a89c9f106b27bd7d15ff93d968d10936b5e469a49ba1be2357b447ff",
+      "traces": [
+        [
+          "main",
+          "phase3_b",
+          "phase3_a"
+        ],
+        [
+          "main",
+          "phase3_a",
+          "phase3_b"
+        ]
+      ]
+    }
+  },
+  "negative_controls": {
+    "missing_runtime": "PASS",
+    "pgo_without_temporal": "PASS"
+  },
+  "runs": {
+    "A1": {
+      "block_counts": {
+        "a": 2,
+        "b": 1,
+        "never": 0
+      },
+      "build_id": "f986999dff7800a80785a019ba76c5906e5510a7",
+      "fixture_stdout": "A:121",
+      "profraw_sha256": "26cf33288357009cc589842123f5505b85ba53528a3620b8445175f42d9d9f77",
+      "trace": [
+        "main",
+        "phase3_a",
+        "phase3_b"
+      ]
+    },
+    "A2": {
+      "block_counts": {
+        "a": 2,
+        "b": 1,
+        "never": 0
+      },
+      "build_id": "f986999dff7800a80785a019ba76c5906e5510a7",
+      "fixture_stdout": "A:121",
+      "profraw_sha256": "26cf33288357009cc589842123f5505b85ba53528a3620b8445175f42d9d9f77",
+      "trace": [
+        "main",
+        "phase3_a",
+        "phase3_b"
+      ]
+    },
+    "B1": {
+      "block_counts": {
+        "a": 1,
+        "b": 2,
+        "never": 0
+      },
+      "build_id": "f986999dff7800a80785a019ba76c5906e5510a7",
+      "fixture_stdout": "B:212",
+      "profraw_sha256": "a08adee3bf092f0a1b5e9d8131b6c626c8cef044ea4b9c6cd6a86e03b8c72929",
+      "trace": [
+        "main",
+        "phase3_b",
+        "phase3_a"
+      ]
+    },
+    "B2": {
+      "block_counts": {
+        "a": 1,
+        "b": 2,
+        "never": 0
+      },
+      "build_id": "f986999dff7800a80785a019ba76c5906e5510a7",
+      "fixture_stdout": "B:212",
+      "profraw_sha256": "a08adee3bf092f0a1b5e9d8131b6c626c8cef044ea4b9c6cd6a86e03b8c72929",
+      "trace": [
+        "main",
+        "phase3_b",
+        "phase3_a"
+      ]
+    },
+    "P1": {
+      "block_counts": {
+        "a": 2,
+        "b": 1,
+        "never": 0
+      },
+      "build_id": "7c09d9116f83efc8e6afc73ee37f70120030231e",
+      "fixture_stdout": "A:121",
+      "profraw_sha256": "3f4a83f7fb4e4bd074bb72e136638afa3a134cbedda8dda930dd7290858dff5b",
+      "trace": null
+    }
+  },
+  "status": "PASS",
+  "tools": {
+    "clang": {
+      "sha256": "a9013bfb8e990842490ed9e5bb44b1238bc8b486d435c1369ad963d3c735142b",
+      "version": "clang version 22.1.8\nTarget: armv7l-tizen-linux-gnueabi\nThread model: posix\nInstalledDir: @SYSROOT@/usr/bin"
+    },
+    "lld": {
+      "sha256": "449f94bfe341a89451d78807e04612d9314c9fad8cf00f2d91bcd19395631d12",
+      "version": "LLD 22.1.8 (compatible with GNU linkers)"
+    },
+    "llvm-profdata": {
+      "sha256": "dee384d9a93fd50f875eeeb725f4086ef88d9e30a4ec08e0d2e8d6a608f4c988",
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 22.1.8\n  Optimized build."
+    },
+    "qemu": {
+      "sha256": "cdfc34eccbfd6d46bca8983713845aa04bfb9c5505abb6e6ae6ea85bed6ef22e",
+      "version": "qemu-arm version 5.2.0\nCopyright (c) 2003-2020 Fabrice Bellard and the QEMU Project developers"
+    },
+    "readelf": {
+      "sha256": "b48f244581a13e9dc20f2a4760a3e4236e9752e251553b6b33e566809fd469c9",
+      "version": "GNU readelf (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "compared": {
+    "built": true,
+    "inputs": true,
+    "merges": true,
+    "negative_controls": true,
+    "runs": true,
+    "tools": true
+  },
+  "compiled_elf_and_objects": {
+    "pgo.elf": "40cc256f4cd87309141ba6fa62ab2be77399ee5ede44501763d212624ae405e5",
+    "pgo.o": "91c7f5c9f3967361f5b539f31c7063a6a0422a4a2052f2230afa82e87d4ecf3d",
+    "temporal.elf": "e828d369e3a83cf2608d14984edc70e46d06eca7c72cb7ed5484580a50db3d4f",
+    "temporal.o": "b94784888b4804e59ab2cf8c5164fe9ffd8b014172ed424d7e13ac4d1b374a8b"
+  },
+  "independent_work_directories": 2,
+  "indexed_and_order": {
+    "canonical": {
+      "indexed_sha256": "7698d8a57bbd5fb794fdd18eec8984e1bb1f208ee795e1046fdda88a3f8c1c99",
+      "order_sha256": "6a347e83a89c9f106b27bd7d15ff93d968d10936b5e469a49ba1be2357b447ff"
+    },
+    "identical": {
+      "indexed_sha256": "7698d8a57bbd5fb794fdd18eec8984e1bb1f208ee795e1046fdda88a3f8c1c99",
+      "order_sha256": "6a347e83a89c9f106b27bd7d15ff93d968d10936b5e469a49ba1be2357b447ff"
+    },
+    "rerun": {
+      "indexed_sha256": "7698d8a57bbd5fb794fdd18eec8984e1bb1f208ee795e1046fdda88a3f8c1c99",
+      "order_sha256": "6a347e83a89c9f106b27bd7d15ff93d968d10936b5e469a49ba1be2357b447ff"
+    },
+    "reverse": {
+      "indexed_sha256": "b2be5313fd754a6261414c8d9dad89e4fe0a71094e9424bd47a738505a19197d",
+      "order_sha256": "6a347e83a89c9f106b27bd7d15ff93d968d10936b5e469a49ba1be2357b447ff"
+    }
+  },
+  "status": "PASS"
+}
