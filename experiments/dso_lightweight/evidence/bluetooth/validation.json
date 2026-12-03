@@ -1,0 +1,16 @@
+{
+  "baseline_allocated_sections_equal_to_published": true,
+  "identical_expanded_linker_argv": true,
+  "cxx_units_changed_only_by_flag": 20,
+  "removed_weak_function_exports": 2140,
+  "preserved_xw_entry_and_rtti_related_exports": 43,
+  "unchanged_needed_and_imports": true,
+  "offline_lazy_plugin": "pass",
+  "cross_dso_rtti": "pass",
+  "eager_plugin": "same_existing_unresolved_picojson_import",
+  "physical_bluetooth_function": "not_run",
+  "provider_changes": {
+    "bluetooth-first": true,
+    "trainer-first": false
+  }
+}

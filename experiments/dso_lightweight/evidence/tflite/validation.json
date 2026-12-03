@@ -1,0 +1,66 @@
+{
+  "baseline_allocated_sections_byte_identical_to_published": true,
+  "baseline_load_segments_identical_to_published": true,
+  "expanded_link_argv_single_variable_verified": true,
+  "needed_A": [
+    "libdlog.so.0",
+    "libstdc++.so.6",
+    "libm.so.6",
+    "libgcc_s.so.1",
+    "libc.so.6",
+    "ld-linux.so.3"
+  ],
+  "needed_B": [
+    "libdlog.so.0",
+    "libstdc++.so.6",
+    "libm.so.6",
+    "libgcc_s.so.1",
+    "libc.so.6",
+    "ld-linux.so.3"
+  ],
+  "gnu_relro_A": [
+    {
+      "type": 1685382482,
+      "offset": 8192448,
+      "vaddr": 8200640,
+      "filesz": 15336,
+      "memsz": 15936,
+      "flags": 4,
+      "align": 1
+    }
+  ],
+  "gnu_relro_B": [
+    {
+      "type": 1685382482,
+      "offset": 6875472,
+      "vaddr": 6883664,
+      "filesz": 15324,
+      "memsz": 18096,
+      "flags": 4,
+      "align": 1
+    }
+  ],
+  "gnu_stack": [
+    "RW"
+  ],
+  "bind_now": false,
+  "writable_executable_load": false,
+  "textrel": false,
+  "runpath": [],
+  "interpreter_inputs_verified_by_receipts": true,
+  "nnfw": {
+    "nnfw-first": {
+      "unique_importer_symbol_keys": 223,
+      "provider_changed": 0
+    },
+    "wrapper-first": {
+      "unique_importer_symbol_keys": 223,
+      "provider_changed": 109
+    }
+  },
+  "gc_diagnostics": {
+    "A": 27,
+    "B": 290
+  },
+  "removed_dynamic_exports": 9087
+}

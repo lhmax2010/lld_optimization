@@ -1,0 +1,4 @@
+opened=/usr/lib/libcapi-nntrainer.so
+opened=/usr/lib/tizen-extensions-crosswalk/common/libtizen_bluetooth.so
+type_info::operator== provider=/lib/libnntrainer.so
+type_info::operator== same=1 different=0

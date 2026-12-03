@@ -1,0 +1,208 @@
+{
+  "A": {
+    "elf_class": 32,
+    "machine": 40,
+    "abi_flags": 83886592,
+    "soname": [
+      "libpsl.so.5"
+    ],
+    "needed": [
+      "libicuuc.so.78",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_files": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libgcc_s.so.1"
+    ],
+    "version_names": [
+      "GCC_3.5",
+      "GLIBC_2.33",
+      "GLIBC_2.4",
+      "GLIBC_2.4"
+    ],
+    "dyn_relocation_types": {
+      "23": 3,
+      "21": 5,
+      "22": 29
+    },
+    "gnu_stack": [
+      "RW"
+    ],
+    "gnu_relro": [
+      {
+        "type": 1685382482,
+        "offset": 57344,
+        "vaddr": 57344,
+        "filesz": 4096,
+        "memsz": 4096,
+        "flags": 4,
+        "align": 1
+      }
+    ],
+    "bind_now": false,
+    "writable_executable_load": false,
+    "textrel": false,
+    "runpath": [],
+    "load_segments": [
+      {
+        "type": 1,
+        "offset": 0,
+        "vaddr": 0,
+        "filesz": 56880,
+        "memsz": 56880,
+        "flags": 5,
+        "align": 4096
+      },
+      {
+        "type": 1,
+        "offset": 57344,
+        "vaddr": 57344,
+        "filesz": 4248,
+        "memsz": 4252,
+        "flags": 6,
+        "align": 4096
+      }
+    ],
+    "sha256": "9fe7df5b8591077d630677ff9fba208e8deaae49cd2dd8900871cc5bdf3185bf"
+  },
+  "B": {
+    "elf_class": 32,
+    "machine": 40,
+    "abi_flags": 83886592,
+    "soname": [
+      "libpsl.so.5"
+    ],
+    "needed": [
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_files": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libgcc_s.so.1"
+    ],
+    "version_names": [
+      "GCC_3.5",
+      "GLIBC_2.33",
+      "GLIBC_2.4",
+      "GLIBC_2.4"
+    ],
+    "dyn_relocation_types": {
+      "23": 3,
+      "21": 5,
+      "22": 29
+    },
+    "gnu_stack": [
+      "RW"
+    ],
+    "gnu_relro": [
+      {
+        "type": 1685382482,
+        "offset": 57344,
+        "vaddr": 57344,
+        "filesz": 4096,
+        "memsz": 4096,
+        "flags": 4,
+        "align": 1
+      }
+    ],
+    "bind_now": false,
+    "writable_executable_load": false,
+    "textrel": false,
+    "runpath": [],
+    "load_segments": [
+      {
+        "type": 1,
+        "offset": 0,
+        "vaddr": 0,
+        "filesz": 56872,
+        "memsz": 56872,
+        "flags": 5,
+        "align": 4096
+      },
+      {
+        "type": 1,
+        "offset": 57344,
+        "vaddr": 57344,
+        "filesz": 4248,
+        "memsz": 4252,
+        "flags": 6,
+        "align": 4096
+      }
+    ],
+    "sha256": "fa3e5664feef439ae1ff62635fe6ab9f132a05eb25e7eff607ef58ba560f49ec"
+  },
+  "published": {
+    "elf_class": 32,
+    "machine": 40,
+    "abi_flags": 83886592,
+    "soname": [
+      "libpsl.so.5"
+    ],
+    "needed": [
+      "libicuuc.so.78",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "version_files": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libgcc_s.so.1"
+    ],
+    "version_names": [
+      "GCC_3.5",
+      "GLIBC_2.33",
+      "GLIBC_2.4",
+      "GLIBC_2.4"
+    ],
+    "dyn_relocation_types": {
+      "23": 3,
+      "21": 5,
+      "22": 29
+    },
+    "gnu_stack": [
+      "RW"
+    ],
+    "gnu_relro": [
+      {
+        "type": 1685382482,
+        "offset": 57344,
+        "vaddr": 57344,
+        "filesz": 4096,
+        "memsz": 4096,
+        "flags": 4,
+        "align": 1
+      }
+    ],
+    "bind_now": false,
+    "writable_executable_load": false,
+    "textrel": false,
+    "runpath": [],
+    "load_segments": [
+      {
+        "type": 1,
+        "offset": 0,
+        "vaddr": 0,
+        "filesz": 56880,
+        "memsz": 56880,
+        "flags": 5,
+        "align": 4096
+      },
+      {
+        "type": 1,
+        "offset": 57344,
+        "vaddr": 57344,
+        "filesz": 4248,
+        "memsz": 4252,
+        "flags": 6,
+        "align": 4096
+      }
+    ],
+    "sha256": "36bb9132542d6cc6b29d6d6ebf5f4bef0caef41b8080e88a2c54987a1913280a"
+  }
+}

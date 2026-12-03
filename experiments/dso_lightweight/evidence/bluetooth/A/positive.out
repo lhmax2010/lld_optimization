@@ -1,0 +1,12 @@
+js-entry=tizen.BluetoothLEAdvertiseData
+js-entry=tizen.BluetoothLEServiceData
+js-entry=tizen.BluetoothLEManufacturerData
+init=XW_OK registrations=4 js-length=102294 js-fnv32=bb64f441 rtti=St17bad_function_call
+shutdown=ok
+unload=ok
+js-entry=tizen.BluetoothLEAdvertiseData
+js-entry=tizen.BluetoothLEServiceData
+js-entry=tizen.BluetoothLEManufacturerData
+init=XW_OK registrations=4 js-length=102294 js-fnv32=bb64f441 rtti=St17bad_function_call
+shutdown=ok
+unload=ok

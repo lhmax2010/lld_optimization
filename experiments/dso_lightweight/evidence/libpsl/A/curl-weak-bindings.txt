@@ -1,0 +1,12 @@
+binding file /lib/libm.so.6 [0] to /lib/libstdc++.so.6 [0]: normal symbol `__cxa_call_unexpected'
+binding file /lib/libm.so.6 [0] to /lib/libstdc++.so.6 [0]: normal symbol `__cxa_begin_cleanup'
+binding file /lib/libm.so.6 [0] to /lib/libstdc++.so.6 [0]: normal symbol `__cxa_type_match'
+binding file /lib/libgcc_s.so.1 [0] to /lib/libstdc++.so.6 [0]: normal symbol `__cxa_call_unexpected'
+binding file /lib/libgcc_s.so.1 [0] to /lib/libstdc++.so.6 [0]: normal symbol `__cxa_begin_cleanup'
+binding file /lib/libgcc_s.so.1 [0] to /lib/libstdc++.so.6 [0]: normal symbol `__cxa_type_match'
+binding file /lib/libstdc++.so.6 [0] to /lib/libstdc++.so.6 [0]: normal symbol `__cxa_begin_cleanup' [CXXABI_1.3]
+binding file /lib/libstdc++.so.6 [0] to /lib/libstdc++.so.6 [0]: normal symbol `__cxa_call_unexpected' [CXXABI_1.3]
+binding file /lib/libstdc++.so.6 [0] to /lib/libstdc++.so.6 [0]: normal symbol `__cxa_type_match' [CXXABI_1.3]
+binding file /lib/libpthread.so.0 [0] to /lib/libstdc++.so.6 [0]: normal symbol `__cxa_call_unexpected'
+binding file /lib/libpthread.so.0 [0] to /lib/libstdc++.so.6 [0]: normal symbol `__cxa_begin_cleanup'
+binding file /lib/libpthread.so.0 [0] to /lib/libstdc++.so.6 [0]: normal symbol `__cxa_type_match'

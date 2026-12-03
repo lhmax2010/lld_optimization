@@ -1,0 +1,7 @@
+importer	symbol	version	before	after
+/usr/lib/libgcc_s.so.1	__cxa_begin_cleanup		/usr/lib/libstdc++.so.6.0.33	unresolved
+/usr/lib/libgcc_s.so.1	__cxa_call_unexpected		/usr/lib/libstdc++.so.6.0.33	unresolved
+/usr/lib/libgcc_s.so.1	__cxa_type_match		/usr/lib/libstdc++.so.6.0.33	unresolved
+/usr/lib/libpthread.so.0	__cxa_begin_cleanup		/usr/lib/libstdc++.so.6.0.33	unresolved
+/usr/lib/libpthread.so.0	__cxa_call_unexpected		/usr/lib/libstdc++.so.6.0.33	unresolved
+/usr/lib/libpthread.so.0	__cxa_type_match		/usr/lib/libstdc++.so.6.0.33	unresolved

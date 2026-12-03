@@ -1,0 +1,203 @@
+{
+  "link_A": {
+    "icuuc": {
+      "index": 26,
+      "input": "icuuc",
+      "kind": "search",
+      "as_needed": false,
+      "static": false
+    },
+    "expected_flags": [
+      {
+        "expected": "--as-needed",
+        "status": "per-input-review",
+        "dso_input_states": {
+          "on": 3,
+          "off": 3,
+          "unknown": 0
+        }
+      },
+      {
+        "expected": "--gc-sections",
+        "last": "--gc-sections",
+        "status": "present"
+      },
+      {
+        "expected": "-z,relro",
+        "last": "-z,relro",
+        "status": "present"
+      },
+      {
+        "expected": "-z,max-page-size=4096",
+        "last": "-z,max-page-size=4096",
+        "status": "present"
+      }
+    ]
+  },
+  "link_B": {
+    "icuuc": {
+      "index": 27,
+      "input": "icuuc",
+      "kind": "search",
+      "as_needed": true,
+      "static": false
+    },
+    "expected_flags": [
+      {
+        "expected": "--as-needed",
+        "status": "per-input-review",
+        "dso_input_states": {
+          "on": 4,
+          "off": 2,
+          "unknown": 0
+        }
+      },
+      {
+        "expected": "--gc-sections",
+        "last": "--gc-sections",
+        "status": "present"
+      },
+      {
+        "expected": "-z,relro",
+        "last": "-z,relro",
+        "status": "present"
+      },
+      {
+        "expected": "-z,max-page-size=4096",
+        "last": "-z,max-page-size=4096",
+        "status": "present"
+      }
+    ]
+  },
+  "elf": {
+    "elf": {
+      "path": "/usr/lib/libpsl.so.5.3.2",
+      "comparison": "actual-elf",
+      "needed": [
+        "libicuuc.so.78",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux.so.3"
+      ],
+      "candidate_needed": [
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux.so.3"
+      ],
+      "version_files": [
+        "ld-linux.so.3",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "candidate_version_files": [
+        "ld-linux.so.3",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ],
+      "cache": "disabled"
+    },
+    "closures": [
+      {
+        "entry": "/usr/bin/curl",
+        "owner_in_baseline": true,
+        "owner_in_candidate": true,
+        "baseline": [
+          "/usr/bin/curl",
+          "/usr/lib/ld-linux.so.3",
+          "/usr/lib/libcurl.so.4.8.0",
+          "/usr/lib/libz.so.1.3.1",
+          "/usr/lib/libgcc_s.so.1",
+          "/usr/lib/libc.so.6",
+          "/usr/lib/libcares.so.2.19.2",
+          "/usr/lib/libnghttp2.so.14.24.1",
+          "/usr/lib/libpsl.so.5.3.2",
+          "/usr/lib/libssl.so.1.1",
+          "/usr/lib/libcrypto.so.1.1",
+          "/usr/lib/libpthread.so.0",
+          "/usr/lib/libicuuc.so.78.1",
+          "/usr/lib/libicudata.so.78.1",
+          "/usr/lib/libm.so.6",
+          "/usr/lib/libstdc++.so.6.0.33"
+        ],
+        "candidate": [
+          "/usr/bin/curl",
+          "/usr/lib/ld-linux.so.3",
+          "/usr/lib/libcurl.so.4.8.0",
+          "/usr/lib/libz.so.1.3.1",
+          "/usr/lib/libgcc_s.so.1",
+          "/usr/lib/libc.so.6",
+          "/usr/lib/libcares.so.2.19.2",
+          "/usr/lib/libnghttp2.so.14.24.1",
+          "/usr/lib/libpsl.so.5.3.2",
+          "/usr/lib/libssl.so.1.1",
+          "/usr/lib/libcrypto.so.1.1",
+          "/usr/lib/libpthread.so.0"
+        ],
+        "removed_paths": [
+          "/usr/lib/libicuuc.so.78.1",
+          "/usr/lib/libicudata.so.78.1",
+          "/usr/lib/libm.so.6",
+          "/usr/lib/libstdc++.so.6.0.33"
+        ],
+        "added_paths": [],
+        "unresolved_baseline": [],
+        "unresolved_candidate": [],
+        "dropped_version_anchors": [],
+        "removed_initializers": [
+          "/usr/lib/libicuuc.so.78.1",
+          "/usr/lib/libicudata.so.78.1",
+          "/usr/lib/libm.so.6",
+          "/usr/lib/libstdc++.so.6.0.33"
+        ],
+        "remaining_dynamic_lookup": [
+          "/usr/lib/libcrypto.so.1.1"
+        ],
+        "weak_provider_changes": [
+          {
+            "importer": "/usr/lib/libgcc_s.so.1",
+            "symbol": "__cxa_begin_cleanup",
+            "version": "",
+            "before": "/usr/lib/libstdc++.so.6.0.33",
+            "after": null
+          },
+          {
+            "importer": "/usr/lib/libgcc_s.so.1",
+            "symbol": "__cxa_call_unexpected",
+            "version": "",
+            "before": "/usr/lib/libstdc++.so.6.0.33",
+            "after": null
+          },
+          {
+            "importer": "/usr/lib/libgcc_s.so.1",
+            "symbol": "__cxa_type_match",
+            "version": "",
+            "before": "/usr/lib/libstdc++.so.6.0.33",
+            "after": null
+          },
+          {
+            "importer": "/usr/lib/libpthread.so.0",
+            "symbol": "__cxa_begin_cleanup",
+            "version": "",
+            "before": "/usr/lib/libstdc++.so.6.0.33",
+            "after": null
+          },
+          {
+            "importer": "/usr/lib/libpthread.so.0",
+            "symbol": "__cxa_call_unexpected",
+            "version": "",
+            "before": "/usr/lib/libstdc++.so.6.0.33",
+            "after": null
+          },
+          {
+            "importer": "/usr/lib/libpthread.so.0",
+            "symbol": "__cxa_type_match",
+            "version": "",
+            "before": "/usr/lib/libstdc++.so.6.0.33",
+            "after": null
+          }
+        ],
+        "strong_provider_changes": []
+      }
+    ]
+  }
+}

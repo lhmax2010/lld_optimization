@@ -1,0 +1,6 @@
+entry	DSOs_removed_by_single_edge	evidence
+/usr/bin/curl	/usr/lib/libicudata.so.78.1 /usr/lib/libicuuc.so.78.1 /usr/lib/libm.so.6 /usr/lib/libstdc++.so.6.0.33	arm-loader-observed
+/usr/bin/download-provider	/usr/lib/libicudata.so.78.1 /usr/lib/libicuuc.so.78.1	static-model
+/usr/bin/inm-manager	/usr/lib/libicudata.so.78.1 /usr/lib/libicuuc.so.78.1	static-model
+/usr/bin/pushd	/usr/lib/libicudata.so.78.1 /usr/lib/libicuuc.so.78.1	static-model
+/usr/bin/tizen-action-plugin-launcher	/usr/lib/libicudata.so.78.1 /usr/lib/libicuuc.so.78.1	static-model

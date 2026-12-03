@@ -1,0 +1,6 @@
+opened /usr/lib/libinference-engine-interface-common.so.0
+opened /usr/lib/libinference-engine-tflite.so
+lookup tflite_plugin_create_delegate=present
+lookup tflite_plugin_destroy_delegate=present
+factory=N19InferenceEngineImpl10TFLiteImpl15InferenceTFLiteE device=1 capacity=0 mask=3 set=0 missing=-27066364 valid=-27066365
+factory=N19InferenceEngineImpl10TFLiteImpl15InferenceTFLiteE device=2 capacity=0 mask=3 set=0 missing=-27066364 valid=-27066365

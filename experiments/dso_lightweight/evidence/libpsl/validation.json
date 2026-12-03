@@ -1,0 +1,52 @@
+{
+  "baseline_allocated_sections_byte_identical_to_published": true,
+  "baseline_load_segments_identical_to_published": true,
+  "expanded_link_argv_single_variable_verified": true,
+  "needed_A": [
+    "libicuuc.so.78",
+    "libgcc_s.so.1",
+    "libc.so.6",
+    "ld-linux.so.3"
+  ],
+  "needed_B": [
+    "libgcc_s.so.1",
+    "libc.so.6",
+    "ld-linux.so.3"
+  ],
+  "gnu_relro_A": [
+    {
+      "type": 1685382482,
+      "offset": 57344,
+      "vaddr": 57344,
+      "filesz": 4096,
+      "memsz": 4096,
+      "flags": 4,
+      "align": 1
+    }
+  ],
+  "gnu_relro_B": [
+    {
+      "type": 1685382482,
+      "offset": 57344,
+      "vaddr": 57344,
+      "filesz": 4096,
+      "memsz": 4096,
+      "flags": 4,
+      "align": 1
+    }
+  ],
+  "gnu_stack": [
+    "RW"
+  ],
+  "bind_now": false,
+  "writable_executable_load": false,
+  "textrel": false,
+  "runpath": [],
+  "interpreter_inputs_verified_by_receipts": true,
+  "curl_loader_members_removed": [
+    "libicudata.so.78",
+    "libicuuc.so.78",
+    "libm.so.6",
+    "libstdc++.so.6"
+  ]
+}

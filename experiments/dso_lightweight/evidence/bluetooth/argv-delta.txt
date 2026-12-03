@@ -1,0 +1,2 @@
+Verified 20 CXX command arrays differ only by -fvisibility-inlines-hidden.
+JS generation, compiler selection, and linker command are identical.

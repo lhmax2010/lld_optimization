@@ -1,0 +1,18 @@
+{
+  "state": "STOPPED",
+  "reason": "delegate dlsym exports lost, 109 NNFW bindings switched under wrapper-first, normal model path blocked by baseline",
+  "elf_delta_bytes": -1338940,
+  "rpm_delta_bytes": -221552,
+  "missing_delegate_exports": [
+    "tflite_plugin_create_delegate",
+    "tflite_plugin_destroy_delegate"
+  ],
+  "nnfw_provider_changes": 109,
+  "evidence": {
+    "2026-12-02-dso-package-ab/tflite/metrics.csv": "0a76ebda2e5682ebf72ef24b29246b570b4acf4c0de0d0ccaba12c181e94bc98",
+    "2026-12-02-dso-package-ab/tflite/removed-exports.tsv": "1ecc5b0fd923aa95a7ac10c58b099a80335eb7e011cbf619e0ecddc2a13c6a61",
+    "2026-12-02-dso-package-ab/tflite/nnfw-provider-changes.tsv": "f15bc030943843f9da9c54dfb2176ce7380d8e72424141cd359ef9472f9a0dfc",
+    "2026-12-02-dso-package-ab/tflite/baseline-load-check.txt": "7eda86646f7b8410d1ce43a2d0f4596889f7c0c4ffa3383ea72b3a718ec230a4",
+    "2026-12-02-dso-package-ab/tflite/B/libinference-engine-tflite.so": "6e1cb79660277d281a9baf11af360fed5bc74eea2056a0955b58d3fbef94d14d"
+  }
+}

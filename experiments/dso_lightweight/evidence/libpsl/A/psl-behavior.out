@@ -1,0 +1,25 @@
+version=0.21.0 (no IDNA support)
+domain=com public=1 icann=1 registrable=- unregistrable=com
+domain=www.example.com public=0 icann=0 registrable=example.com unregistrable=com
+domain=co.uk public=1 icann=1 registrable=- unregistrable=co.uk
+domain=foo.ck public=1 icann=1 registrable=- unregistrable=foo.ck
+domain=www.ck public=0 icann=0 registrable=www.ck unregistrable=ck
+domain=github.io public=1 icann=0 registrable=- unregistrable=github.io
+domain=foo.github.io public=0 icann=0 registrable=foo.github.io unregistrable=github.io
+domain=xn--55qx5d.cn public=1 icann=1 registrable=- unregistrable=xn--55qx5d.cn
+domain=公司.cn public=1 icann=1 registrable=- unregistrable=公司.cn
+domain=www.公司.cn public=0 icann=0 registrable=www.公司.cn unregistrable=公司.cn
+domain=a..com public=0 icann=0 registrable=a..com unregistrable=.com
+domain=example.com. public=0 icann=0 registrable=example.com. unregistrable=com.
+domain=EXAMPLE.COM public=0 icann=0 registrable=EXAMPLE.COM unregistrable=COM
+domain= public=1 icann=1 registrable=- unregistrable=
+cookie=com allowed=0
+cookie=.com allowed=0
+cookie=example.com allowed=1
+cookie=.example.com allowed=1
+cookie=other.com allowed=0
+lower.0=0:example.com
+lower.1=-1:-
+lower.2=-1:-
+lower.3=-1:-
+lower.4=0:

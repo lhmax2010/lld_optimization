@@ -1,0 +1,34 @@
+{
+  "linker": "ld.lld",
+  "expected_flags": [
+    {
+      "expected": "--as-needed",
+      "status": "all-dso-inputs",
+      "dso_input_states": {
+        "on": 20,
+        "off": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "expected": "-z,relro",
+      "last": "-z,relro",
+      "status": "present"
+    },
+    {
+      "expected": "--gc-sections",
+      "last": null,
+      "status": "missing"
+    },
+    {
+      "expected": "-z,max-page-size=4096",
+      "last": null,
+      "status": "missing"
+    },
+    {
+      "expected": "--hash-style=gnu",
+      "last": "--hash-style=gnu",
+      "status": "present"
+    }
+  ]
+}

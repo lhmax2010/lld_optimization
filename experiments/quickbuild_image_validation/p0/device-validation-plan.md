@@ -20,3 +20,7 @@ Deliver immutable raw Baseline `/proc` snapshots plus an aggregation table keyed
 ## Pilot decision rules
 
 Report raw values and differences for every metric. Function, loader, security and stability failures take precedence over size or speed changes. Treat noisy or state-confounded results as INCONCLUSIVE. A formal acceptance plan needs a matched baseline, pre-frozen thresholds, enough independent device sessions and target-device regression tests. The existing single-library RPi4 pilot and any QEMU results do not satisfy those gates for these images.
+
+## Session D package follow-up
+
+The G0 Baseline snapshots also serve the libpsl and Bluetooth follow-up where device, image, workload state and measurements match. Run the package candidates in separate A/B rounds after G0 admission and authorization for the package changes. The linked plan supplies the target processes, function and binding checks, measurement windows and rollback evidence for those rounds. [Session D device validation](../../dso_lightweight/DEVICE_VALIDATION.md)

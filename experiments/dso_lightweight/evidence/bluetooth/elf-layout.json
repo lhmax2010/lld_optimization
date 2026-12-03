@@ -1,0 +1,323 @@
+{
+  "A": {
+    "elf_class": 32,
+    "machine": 40,
+    "abi_flags": 83886592,
+    "soname": [
+      "libtizen_bluetooth.so"
+    ],
+    "needed": [
+      "libtizen_common.so",
+      "libdlog.so.0",
+      "libcapi-network-bluetooth.so.0",
+      "libglib-2.0.so.0",
+      "libcapi-appfw-app-control.so.0",
+      "libcapi-system-info.so.0",
+      "libcapi-base-common.so.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "version_files": [
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libstdc++.so.6"
+    ],
+    "version_names": [
+      "CXXABI_1.3",
+      "CXXABI_1.3.5",
+      "CXXABI_1.3.9",
+      "GCC_3.5",
+      "GLIBCXX_3.4",
+      "GLIBCXX_3.4.11",
+      "GLIBCXX_3.4.14",
+      "GLIBCXX_3.4.15",
+      "GLIBCXX_3.4.18",
+      "GLIBCXX_3.4.21",
+      "GLIBCXX_3.4.26",
+      "GLIBCXX_3.4.29",
+      "GLIBCXX_3.4.32",
+      "GLIBC_2.32",
+      "GLIBC_2.4"
+    ],
+    "dyn_relocation_types": {
+      "23": 309,
+      "21": 90,
+      "2": 112,
+      "22": 3075
+    },
+    "gnu_stack": [
+      "RW"
+    ],
+    "gnu_relro": [
+      {
+        "type": 1685382482,
+        "offset": 1577472,
+        "vaddr": 1708544,
+        "filesz": 1752,
+        "memsz": 3584,
+        "flags": 4,
+        "align": 1
+      }
+    ],
+    "bind_now": false,
+    "writable_executable_load": false,
+    "textrel": false,
+    "runpath": [
+      "/usr/lib/tizen-extensions-crosswalk"
+    ],
+    "load_segments": [
+      {
+        "type": 1,
+        "offset": 0,
+        "vaddr": 0,
+        "filesz": 656048,
+        "memsz": 656048,
+        "flags": 4,
+        "align": 65536
+      },
+      {
+        "type": 1,
+        "offset": 656048,
+        "vaddr": 721584,
+        "filesz": 921424,
+        "memsz": 921424,
+        "flags": 5,
+        "align": 65536
+      },
+      {
+        "type": 1,
+        "offset": 1577472,
+        "vaddr": 1708544,
+        "filesz": 1752,
+        "memsz": 3584,
+        "flags": 6,
+        "align": 65536
+      },
+      {
+        "type": 1,
+        "offset": 1579224,
+        "vaddr": 1775832,
+        "filesz": 12996,
+        "memsz": 16832,
+        "flags": 6,
+        "align": 65536
+      }
+    ],
+    "sha256": "d011f80418a6949780768d2d7db6606cc4caecfb766bb42819e3e2a595a0e6f2"
+  },
+  "B": {
+    "elf_class": 32,
+    "machine": 40,
+    "abi_flags": 83886592,
+    "soname": [
+      "libtizen_bluetooth.so"
+    ],
+    "needed": [
+      "libtizen_common.so",
+      "libdlog.so.0",
+      "libcapi-network-bluetooth.so.0",
+      "libglib-2.0.so.0",
+      "libcapi-appfw-app-control.so.0",
+      "libcapi-system-info.so.0",
+      "libcapi-base-common.so.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "version_files": [
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libstdc++.so.6"
+    ],
+    "version_names": [
+      "CXXABI_1.3",
+      "CXXABI_1.3.5",
+      "CXXABI_1.3.9",
+      "GCC_3.5",
+      "GLIBCXX_3.4",
+      "GLIBCXX_3.4.11",
+      "GLIBCXX_3.4.14",
+      "GLIBCXX_3.4.15",
+      "GLIBCXX_3.4.18",
+      "GLIBCXX_3.4.21",
+      "GLIBCXX_3.4.26",
+      "GLIBCXX_3.4.29",
+      "GLIBCXX_3.4.32",
+      "GLIBC_2.32",
+      "GLIBC_2.4"
+    ],
+    "dyn_relocation_types": {
+      "23": 317,
+      "21": 56,
+      "2": 104,
+      "22": 974
+    },
+    "gnu_stack": [
+      "RW"
+    ],
+    "gnu_relro": [
+      {
+        "type": 1685382482,
+        "offset": 1252400,
+        "vaddr": 1383472,
+        "filesz": 1616,
+        "memsz": 5072,
+        "flags": 4,
+        "align": 1
+      }
+    ],
+    "bind_now": false,
+    "writable_executable_load": false,
+    "textrel": false,
+    "runpath": [
+      "/usr/lib/tizen-extensions-crosswalk"
+    ],
+    "load_segments": [
+      {
+        "type": 1,
+        "offset": 0,
+        "vaddr": 0,
+        "filesz": 364592,
+        "memsz": 364592,
+        "flags": 4,
+        "align": 65536
+      },
+      {
+        "type": 1,
+        "offset": 364592,
+        "vaddr": 430128,
+        "filesz": 887808,
+        "memsz": 887808,
+        "flags": 5,
+        "align": 65536
+      },
+      {
+        "type": 1,
+        "offset": 1252400,
+        "vaddr": 1383472,
+        "filesz": 1616,
+        "memsz": 5072,
+        "flags": 6,
+        "align": 65536
+      },
+      {
+        "type": 1,
+        "offset": 1254016,
+        "vaddr": 1450624,
+        "filesz": 4592,
+        "memsz": 8424,
+        "flags": 6,
+        "align": 65536
+      }
+    ],
+    "sha256": "52e592523f4b755bda2a0ead4cd594dec31eae85ef457190e84a51ed6d996bec"
+  },
+  "published": {
+    "elf_class": 32,
+    "machine": 40,
+    "abi_flags": 83886592,
+    "soname": [
+      "libtizen_bluetooth.so"
+    ],
+    "needed": [
+      "libtizen_common.so",
+      "libdlog.so.0",
+      "libcapi-network-bluetooth.so.0",
+      "libglib-2.0.so.0",
+      "libcapi-appfw-app-control.so.0",
+      "libcapi-system-info.so.0",
+      "libcapi-base-common.so.0",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "version_files": [
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libstdc++.so.6"
+    ],
+    "version_names": [
+      "CXXABI_1.3",
+      "CXXABI_1.3.5",
+      "CXXABI_1.3.9",
+      "GCC_3.5",
+      "GLIBCXX_3.4",
+      "GLIBCXX_3.4.11",
+      "GLIBCXX_3.4.14",
+      "GLIBCXX_3.4.15",
+      "GLIBCXX_3.4.18",
+      "GLIBCXX_3.4.21",
+      "GLIBCXX_3.4.26",
+      "GLIBCXX_3.4.29",
+      "GLIBCXX_3.4.32",
+      "GLIBC_2.32",
+      "GLIBC_2.4"
+    ],
+    "dyn_relocation_types": {
+      "23": 309,
+      "21": 90,
+      "2": 112,
+      "22": 3075
+    },
+    "gnu_stack": [
+      "RW"
+    ],
+    "gnu_relro": [
+      {
+        "type": 1685382482,
+        "offset": 1577472,
+        "vaddr": 1708544,
+        "filesz": 1752,
+        "memsz": 3584,
+        "flags": 4,
+        "align": 1
+      }
+    ],
+    "bind_now": false,
+    "writable_executable_load": false,
+    "textrel": false,
+    "runpath": [
+      "/usr/lib/tizen-extensions-crosswalk"
+    ],
+    "load_segments": [
+      {
+        "type": 1,
+        "offset": 0,
+        "vaddr": 0,
+        "filesz": 656048,
+        "memsz": 656048,
+        "flags": 4,
+        "align": 65536
+      },
+      {
+        "type": 1,
+        "offset": 656048,
+        "vaddr": 721584,
+        "filesz": 921424,
+        "memsz": 921424,
+        "flags": 5,
+        "align": 65536
+      },
+      {
+        "type": 1,
+        "offset": 1577472,
+        "vaddr": 1708544,
+        "filesz": 1752,
+        "memsz": 3584,
+        "flags": 6,
+        "align": 65536
+      },
+      {
+        "type": 1,
+        "offset": 1579224,
+        "vaddr": 1775832,
+        "filesz": 12996,
+        "memsz": 16832,
+        "flags": 6,
+        "align": 65536
+      }
+    ],
+    "sha256": "fc4028c513e364cfc3cb5ca65ecf37a180f6bc226febdc0c77b28ec81aef27d6"
+  }
+}
