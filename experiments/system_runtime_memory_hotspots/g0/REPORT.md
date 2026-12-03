@@ -1,5 +1,7 @@
 # G0 系统内存采集准入结果：BLOCKED
 
+**2026-12-03 更新：** 授权的 `.13` 已连通，身份为 Raspberry Pi 4 Model B、ARMv7l、Tizen headed `20261127.023012`；但 SDB `owner` 无法读取 PID 1 的 `smaps_rollup`/`maps`，故全系统 G0 仍 **BLOCKED**，完整快照 0 轮。见 [本次只读准入报告](run_20261203/REPORT.md)和 [证据摘要](run_20261203/admission.json)。下面保留 2026-12-02 的历史连接失败记录，不将其当作当前设备状态。
+
 2026-12-02 04:49（America/Los_Angeles）；UTC 12:49:54。目标设备仍按已授权的 `192.168.108.13:26101` 处理。
 
 `timeout 8 sdb devices` 仅列出 `192.168.108.26:26101 device rpi4`；`timeout 8 sdb connect 192.168.108.13:26101` 输出 `error: failed to connect to remote target '192.168.108.13'`。后一命令虽然返回码为 0，但输出明确表示连接失败，因此不能按成功处理。原始观察保存于 [admission.json](admission.json)。

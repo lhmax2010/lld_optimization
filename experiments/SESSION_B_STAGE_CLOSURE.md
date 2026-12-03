@@ -2,6 +2,8 @@
 
 日期：2026-12-03。**阶段结论：保留已有 BP、COW/Layout、Guarded GC 与 Machine Outliner 证据及可回滚候选，停止本 Session 的参数扩大、通用布局补丁和新构建。当前没有可归因的系统级 PSS、Private Dirty、镜像体积或产品性能收益声明。** 后续由统一产品验证使用匹配镜像、业务工作负载与目标设备测量。
 
+**G0 后续准入更新：** 授权的 `.13` 已连通，但当前 SDB `owner` 无权读取系统 PID 的 `smaps_rollup`/`maps`，完整快照仍为 0；见 [2026-12-03 准入报告](system_runtime_memory_hotspots/g0/run_20261203/REPORT.md)。Guarded GC 在 Session B 结案；BP、Outliner、COW 不扩大。RPM 实际载荷压缩器为 xz `5T`，**所有 zstd-19 补测任务撤销**，不以其作为 Outliner/BP 放行条件。
+
 本文件只汇总已完成报告；没有重新链接、构建、连接设备、修改 LLVM/LLD、GBS 配置、Gerrit Change 或生产镜像。下表各行的 Baseline、输入、压缩和验证层级不同，**不能相加，也不能构成四项组合的 A/B 结果**。
 
 | 方向 | 已证实结果 | 未验证边界 | Session B 决策 |

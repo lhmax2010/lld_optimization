@@ -1,0 +1,94 @@
+{
+  "status": "BLOCKED",
+  "device_address": "192.168.108.13:26101",
+  "device_model": "Raspberry Pi 4 Model B Rev 1.5",
+  "architecture": "armv7l",
+  "kernel_release": "6.12.80-arm-rpi4-v7l",
+  "image_build_id": "tizen-unified-toolchain_20261127.023012_tizen-headed-armv7l",
+  "image_file_sha256": "UNKNOWN: no image file was supplied or read from the device",
+  "boot_id": "46298d35-aacf-49b9-a90d-a3affd9710e2",
+  "installed_rpm_manifest_sha256": "19655f04acbcfd026411f53ff46dc236376e27a5fc97d8676958b071043c1299",
+  "installed_rpm_manifest_lines": 1251,
+  "access_identity": "uid=5001(owner), Smack User::Shell",
+  "idle_indicators": {
+    "loadavg_single_read": "0.04 0.16 0.15 2/442 26516",
+    "memavailable_kib": 7653748,
+    "readable_ps_experiment_marker_matches": 0
+  },
+  "idle_verified": false,
+  "permission_probes": {
+    "proc_1_smaps_rollup": "cat: /proc/1/smaps_rollup: Permission denied",
+    "proc_1_maps": "cat: /proc/1/maps: Permission denied",
+    "su_c_id": "Password prompt; host timeout after 8 s; no privileged shell established"
+  },
+  "system_snapshot_count": 0,
+  "process_hotspot_rows": 0,
+  "reason": "The authorized SDB shell cannot read system-process smaps_rollup or maps; system-wide coverage is impossible without an approved read-only privileged channel.",
+  "device_changes": "none",
+  "raw_preflight_files": {
+    "boot-id.txt": {
+      "bytes": 38,
+      "sha256": "247e7847432942f5897a9e026ae009c516c8094b00a1b85a66b674c3d9bf2343"
+    },
+    "devices.txt": {
+      "bytes": 100,
+      "sha256": "c1e9960e1226c532f5fb1d35530866bc6cb8aaad753b2d7c2bf7ee519bb9e45c"
+    },
+    "id.txt": {
+      "bytes": 492,
+      "sha256": "52fcd66d5d08a2d0469d6be46c365a05bf45dd26dace0ff040bec53587b233ab"
+    },
+    "loadavg.txt": {
+      "bytes": 28,
+      "sha256": "14c71d4f2f136f7d3639d2213fae502e2ed7a828dd168af5f1090519c34045e9"
+    },
+    "meminfo.txt": {
+      "bytes": 1247,
+      "sha256": "22886bb347279edffbe38a74c5ce994a6245649e737fe2d8db3d8cfaa30213b8"
+    },
+    "model.txt": {
+      "bytes": 31,
+      "sha256": "0a97a076c00ac066d9627ec48fa1f0fe862226b0fc6681489b99b80e9ad78a5a"
+    },
+    "os-release.txt": {
+      "bytes": 254,
+      "sha256": "9389751f11121e776cc470758077d732c89a8f380c8a3bb2cd1c62083f9c8842"
+    },
+    "pid1-maps.txt": {
+      "bytes": 38,
+      "sha256": "6c2522ea2ad4eceb12907f40195345adb8ad08b3162577f1085c50a9f6d51cbd"
+    },
+    "pid1-smaps_rollup.txt": {
+      "bytes": 46,
+      "sha256": "87a128bb55ab13ecbdf7cafeb1dda1f70ec59f527299abf66771f22f0045f05d"
+    },
+    "ps-after-su.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ps-final.txt": {
+      "bytes": 5708,
+      "sha256": "b6a64ce27d4c671540dd4370fddccf7d7591afdda9532cb66753641c8dbea823"
+    },
+    "ps.txt": {
+      "bytes": 5538,
+      "sha256": "438358f5f4db539fa8c7860c9e03d9303f2bc8f5a2a7e16544f8ea0fcd722206"
+    },
+    "rpm-qa.txt": {
+      "bytes": 51818,
+      "sha256": "19655f04acbcfd026411f53ff46dc236376e27a5fc97d8676958b071043c1299"
+    },
+    "swaps.txt": {
+      "bytes": 107,
+      "sha256": "149e101d269ff7a672e293a688cf7da2275b1104661abc050271fc77c5cd0a26"
+    },
+    "uname.txt": {
+      "bytes": 88,
+      "sha256": "a54b85c88a26f2e859c52e425fc0485446fb448d4ea852711120bbf66fc7335b"
+    },
+    "uptime.txt": {
+      "bytes": 19,
+      "sha256": "5c04016f3a9c76b788df234dc833c0188164804315202120f383f8407e78a73c"
+    }
+  }
+}
