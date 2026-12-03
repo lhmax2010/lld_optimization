@@ -1,4 +1,6 @@
-# G0 系统内存采集准入结果：BLOCKED
+# G0 系统内存采集：最新状态 PASS
+
+**2026-12-03 权限解除后：** 已在授权的 `.13` RPi4 上用现有 SDB root 调试模式完成三次只读 Idle 快照，进程/ELF 热点已聚合；`sdb root off` 后 UID 恢复为 `5001(owner)`。参见[新实测报告](run_20261203_root/REPORT.md)、[ELF TOP 30](run_20261203_root/elf-hotspots-top30.csv)、[进程 TOP 30](run_20261203_root/process-hotspots-top30.csv)。下面的 BLOCKED 记录是权限解除前的历史状态。
 
 **2026-12-03 更新：** 授权的 `.13` 已连通，身份为 Raspberry Pi 4 Model B、ARMv7l、Tizen headed `20261127.023012`；但 SDB `owner` 无法读取 PID 1 的 `smaps_rollup`/`maps`，故全系统 G0 仍 **BLOCKED**，完整快照 0 轮。见 [本次只读准入报告](run_20261203/REPORT.md)和 [证据摘要](run_20261203/admission.json)。下面保留 2026-12-02 的历史连接失败记录，不将其当作当前设备状态。
 

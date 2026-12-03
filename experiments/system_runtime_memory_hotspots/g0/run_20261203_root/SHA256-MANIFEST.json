@@ -1,0 +1,162 @@
+{
+  "device": "192.168.108.13:26101",
+  "boot_id": "46298d35-aacf-49b9-a90d-a3affd9710e2",
+  "files": [
+    {
+      "name": "REPORT.md",
+      "bytes": 9350,
+      "sha256": "62645ce1cc5e3fcc46071cbb19d6b5ace0dcf6201d5e4782a2d7b755ebad03e0",
+      "published": true
+    },
+    {
+      "name": "aggregate.json",
+      "bytes": 2909,
+      "sha256": "4e304ca6cea4f6c583aa510b55d3e843214f231993638373911e050affd40099",
+      "published": true
+    },
+    {
+      "name": "analysis-console.json",
+      "bytes": 4018,
+      "sha256": "c76cefb4d110409c94df73528ad7565e50745bff4b5d1d28c597d5b6e7c6986f",
+      "published": false
+    },
+    {
+      "name": "analyze.py",
+      "bytes": 9885,
+      "sha256": "e3d732737a5266dce7965186dc55263235da9bf0663680ff5387da3ecca23fed",
+      "published": true
+    },
+    {
+      "name": "capture-manifest.json",
+      "bytes": 765,
+      "sha256": "88e2bc47663efa520766e4e42dbfdb3a3d491e4daa193133b62b5c722aca4c60",
+      "published": false
+    },
+    {
+      "name": "capture.py",
+      "bytes": 6126,
+      "sha256": "36110fa7b92a5cd89bffddfaf7860fc1f221bea42f9247a12164809d70763a0c",
+      "published": true
+    },
+    {
+      "name": "device-hashes.local.txt",
+      "bytes": 4470,
+      "sha256": "ea72c6b62f7a2651e9c480780f162729140706c43eb390278331f1db18f51e5c",
+      "published": false
+    },
+    {
+      "name": "device-hashes.stderr.local.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": false
+    },
+    {
+      "name": "device-owners.local.txt",
+      "bytes": 1463,
+      "sha256": "f15637ee48c5c02dbaa9bec35234c31b885413d0bbeef1003a2404e3298d7043",
+      "published": false
+    },
+    {
+      "name": "device-owners.stderr.local.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": false
+    },
+    {
+      "name": "elf-hotspots-top30.csv",
+      "bytes": 6685,
+      "sha256": "c5a7f1c15c567c916834bd6576050e2b96f29267b1f2196c23a067043df02dba",
+      "published": true
+    },
+    {
+      "name": "enrich.py",
+      "bytes": 4860,
+      "sha256": "7ddf7e6297ede182048bfd466dfb9f1d7de33e7275385f2f93dfb8b8aecb7c91",
+      "published": true
+    },
+    {
+      "name": "file-hotspots.local.csv",
+      "bytes": 61429,
+      "sha256": "7750b96a72705270212b5895b97cdec5d67bf9291657f6f3b61a292cb8e798ef",
+      "published": false
+    },
+    {
+      "name": "file-mapping-snapshots.local.csv",
+      "bytes": 171018,
+      "sha256": "4263d372f5a92347a323f102627d402c68f32b10f47907cf24239e0461bcf136",
+      "published": false
+    },
+    {
+      "name": "hashed-paths.local.txt",
+      "bytes": 1563,
+      "sha256": "c663cdf9b6bb10f116359f8302027305706ee62e8236bf5fde12a16d91fcabc4",
+      "published": false
+    },
+    {
+      "name": "idle-preflight.json",
+      "bytes": 564,
+      "sha256": "0b7b6983c8970ce775062a991536bc4c067ba8fda6cadae3aba9406d0d6c7e80",
+      "published": true
+    },
+    {
+      "name": "preflight-ps.local.txt",
+      "bytes": 14224,
+      "sha256": "6145ee2974423dd369c02de4eb2ab326f019ede159f3874a6d97d9416cc88dab",
+      "published": false
+    },
+    {
+      "name": "process-hotspots-top30.csv",
+      "bytes": 1856,
+      "sha256": "3eba7a2d8a2c98d292e7d9f417e896ead189c8a3748f3b81747d6cccdf2c72be",
+      "published": true
+    },
+    {
+      "name": "process-snapshots.local.csv",
+      "bytes": 13714,
+      "sha256": "375c17945afa2be93bc5be4e26bb830985c1ecf778a622181b4dd7c648ed95f7",
+      "published": false
+    },
+    {
+      "name": "restore.json",
+      "bytes": 622,
+      "sha256": "8a013297ec0ccbddd86baf6381f4504939005a270df2e4fe257f928a7eaba42e",
+      "published": true
+    },
+    {
+      "name": "snapshot-1.stderr.local.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": false
+    },
+    {
+      "name": "snapshot-1.txt.gz",
+      "bytes": 704926,
+      "sha256": "ce6e277493572020194f9c819ab594ee3f9836ab633eeee792eb07d76d501d74",
+      "published": false
+    },
+    {
+      "name": "snapshot-2.stderr.local.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": false
+    },
+    {
+      "name": "snapshot-2.txt.gz",
+      "bytes": 705299,
+      "sha256": "7ee07aaa48cd1effea6ca38d66da1b7ed12033fa2d700cdf8ae757e4c5a9ac77",
+      "published": false
+    },
+    {
+      "name": "snapshot-3.stderr.local.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": false
+    },
+    {
+      "name": "snapshot-3.txt.gz",
+      "bytes": 708851,
+      "sha256": "2058e0520c3d9f40a7fd1b8383c012f162c9af4dcd8cca5a372dba116a95dc7b",
+      "published": false
+    }
+  ]
+}

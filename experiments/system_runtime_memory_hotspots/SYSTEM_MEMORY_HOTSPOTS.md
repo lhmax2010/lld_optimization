@@ -1,5 +1,7 @@
 # System Memory Hotspots — 设备证据范围
 
+**2026-12-03 最新设备数据：** `.13` RPi4 当前 headed 镜像三轮 Idle 快照已完成；稳定 51 进程 cohort PSS 为 270,157/270,484/270,736 KiB。实测 [ELF TOP 30](g0/run_20261203_root/elf-hotspots-top30.csv)、[进程 TOP 30](g0/run_20261203_root/process-hotspots-top30.csv)及[方法/局限](g0/run_20261203_root/REPORT.md)覆盖下面的历史 BLOCKED 状态。最高 ELF PSS 是 Chromium `libchromium-impl.so` 21,840 KiB；libgeocoding、LWE common、nsjail 在此 Idle 未映射。
+
 **2026-12-03 最新状态：BLOCKED。** `.13` 已连接并确认 headed ARMv7l 镜像，但 `owner` 无法读取系统 PID 的 `smaps_rollup`/`maps`，完整系统快照仍为 0，真实热点排名未产生。见 [新准入报告](g0/run_20261203/REPORT.md)。下方 2026-12-02 条目保留历史连接状态。
 
 **G0 更新（2026-12-02）**：授权地址 `192.168.108.13:26101` 无法连接；SDB 仅列出未经核实的 `.26`。本轮 0 次设备 `/proc` 快照，System PSS 等仍 BLOCKED。证据见 [G0 准入报告](g0/REPORT.md)。

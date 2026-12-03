@@ -1,5 +1,7 @@
 # 前 10 个 ELF：静态内存机会排序
 
+**2026-12-03 最新实测排序：** 当前 `.13` 设备 Idle 的 [ELF TOP 30](g0/run_20261203_root/elf-hotspots-top30.csv)已产生。Chromium impl（21,840 KiB PSS，精确 SHA，933,184 条未打包相对重定位）优先供 RELR 可重链/Guard 核查；V8、`libcrypto.so.3`、homescreen/Flutter 及多进程共享库依次按实测成本调查。完整方法见[新 G0 报告](g0/run_20261203_root/REPORT.md)。下方旧 TOP 10 仅为 20261120 镜像静态排序，历史 BLOCKED 状态已解除；没有镜像 A/B 收益结论。
+
 **2026-12-03 最新状态：仍为静态排序。** `.13` 当前可连接，但跨进程 `smaps_rollup`/`maps` 读取被拒绝，G0 完整快照 0；未生成实测 TOP 30。见 [新准入报告](g0/run_20261203/REPORT.md)。以下 2026-12-02 的连接状态仅作历史记录。
 
 **G0 更新（2026-12-02）**：未获得全系统快照，以下仍为旧镜像静态 TOP 10；基于真实内存的 TOP 30 排序 BLOCKED，不新增虚构排名。证据见 [G0 准入报告](g0/REPORT.md)。

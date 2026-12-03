@@ -1,0 +1,23 @@
+[
+  {
+    "time_utc": "2026-12-03T09:14:14.630667+00:00",
+    "load1": 0.42,
+    "runnable": 1,
+    "mem_available_kib": 7656364,
+    "boot_id": "46298d35-aacf-49b9-a90d-a3affd9710e2"
+  },
+  {
+    "time_utc": "2026-12-03T09:14:19.769292+00:00",
+    "load1": 0.38,
+    "runnable": 1,
+    "mem_available_kib": 7656124,
+    "boot_id": "46298d35-aacf-49b9-a90d-a3affd9710e2"
+  },
+  {
+    "time_utc": "2026-12-03T09:14:24.911917+00:00",
+    "load1": 0.43,
+    "runnable": 1,
+    "mem_available_kib": 7662976,
+    "boot_id": "46298d35-aacf-49b9-a90d-a3affd9710e2"
+  }
+]

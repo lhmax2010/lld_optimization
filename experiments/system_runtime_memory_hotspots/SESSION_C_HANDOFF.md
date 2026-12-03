@@ -1,5 +1,7 @@
 # Session C：GC / ICF / RELR 静态候选交接
 
+**G0 实测交接（2026-12-03）：** [当前 RPi4 Idle 报告](g0/run_20261203_root/REPORT.md)和 [ELF TOP 30](g0/run_20261203_root/elf-hotspots-top30.csv)已发布。Chromium impl 在设备上 PSS 21,840 KiB、代码映射 RSS 6,940 KiB、Private Dirty 5,808 KiB；设备 SHA 精确匹配旧 Inventory，933,184 条 R_ARM_RELATIVE、7,568,768 B `.rel.dyn`，未用 RELR。先查实际 linker/Guard/可重链性，再测目标映射 PSS/RSS、加载 CPU/缺页。V8（PSS 6,892 KiB，29,111 条相对重定位）次之。ICF 优先看当前运行的 Chromium/Flutter 代码驻留与 `.data.rel.ro`，但后者和大部分文件缺精确 Inventory 哈希；不能预设收益。libgeocoding、LWE common、nsjail 在三轮 Idle 未映射，需业务加载场景；Guarded GC 仍结案。下面的 BLOCKED 描述是权限解除前历史状态。
+
 **G0 2026-12-03 状态：BLOCKED。** 授权 RPi4 `.13` 已连通并确认 headed ARMv7l 镜像，但 `owner` 无权读系统进程 `smaps_rollup`/`maps`。没有新增全系统 PSS、代码 RSS 或映射进程数，以下 RELR/ICF 候选仍仅按原静态证据排序；见[新准入证据](g0/run_20261203/REPORT.md)。Guarded GC 本轮结案，不提出新 GC 实验。
 
 数据来源：`top10-candidates.csv` 和原始 `reports/elf-inventory.csv`（20261120 headed ARMv7l）。这不是新的系统内存实测。
