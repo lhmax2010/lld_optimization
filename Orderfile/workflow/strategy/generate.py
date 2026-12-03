@@ -1,5 +1,7 @@
 """Generate Google Clustering and LLVM BP orders from the same real training traces."""
+import argparse
 import csv
+import hashlib
 from pathlib import Path
 import subprocess
 import sys
@@ -61,6 +63,8 @@ def generate(sdk, v01, policy, work):
     from cluster import Clustering
 
     old = WORKFLOW/"llvm/evidence"
+    check(sha(sdk/"sysroot/usr/bin/llvm-profdata") == read(old/"g0.json")["tool_hashes"]["llvm-profdata"],
+          "llvm-profdata input changed")
     proof = read(old/"profile-receipt.json")
     expected = ordered_names(WORKFLOW/"ffmpeg.order")
     check(sha(WORKFLOW/"ffmpeg.order") == read(old/"identity.json")["ffmpeg_order_sha256"],
@@ -142,7 +146,6 @@ def generate(sdk, v01, policy, work):
     result = {"G": work/"google.order", "S": work/"startup-bp.order", "S2": work/"startup-first.order"}
     for kind, names in (("G", google_names), ("S", startup_names), ("S2", startup_first)):
         result[kind].write_text("\n".join(names) + "\n")
-    import hashlib
     write_json(work/"generation.json", {
         "training_build_id": proof["dso_build_id"], "training": source_hashes, "trace_weight_each": 1,
         "full_indexed_sha256": sha(native), "startup_indexed_sha256": sha(prefix_profile),
@@ -158,3 +161,25 @@ def generate(sdk, v01, policy, work):
                                  if row["evidence"] == "RELEASE_INLINE_INSTANCE_NO_OUT_OF_LINE_SECTION"],
     })
     return result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    strategies = {"google-cluster": "G", "startup-only": "S", "startup-first": "S2"}
+    parser.add_argument("--strategy", choices=("llvm-bp", *strategies), required=True)
+    for key in ("sdk", "v01", "out"):
+        parser.add_argument("--"+key, type=lambda value: Path(value).resolve(), required=True)
+    args = parser.parse_args()
+    check(any(p.name == "Orderfile" for p in args.out.parents), "new output must be inside Orderfile/")
+    args.out.mkdir(mode=0o700)
+    outcomes = generate(args.sdk, args.v01, read(Path(__file__).with_name("policy.json")), args.out)
+    if args.strategy == "llvm-bp":
+        # generate() has just reproduced the complete native BP order from the raw inputs.
+        accepted = set(ordered_names(WORKFLOW/"ffmpeg.order"))
+        ranks = [name for _, name in parse_order(args.out/"full.native-order") if name in accepted]
+        path = args.out/"llvm-bp.order"
+        path.write_text("\n".join(ranks) + "\n")
+    else:
+        path = outcomes[strategies[args.strategy]]
+    (args.out/"selected.order").write_bytes(path.read_bytes())
+    print(f"{args.strategy}: {path.name} and selected.order, SHA256 {sha(path)}")

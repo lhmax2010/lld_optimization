@@ -1,0 +1,213 @@
+{
+  "timing": {
+    "seed": 46021,
+    "stages": [
+      [
+        "PILOT",
+        "AUD_MW_E.264",
+        "warm",
+        3,
+        0
+      ],
+      [
+        "PILOT",
+        "CABASTBR3_Sony_B.jsv",
+        "warm",
+        3,
+        0
+      ],
+      [
+        "STARTUP",
+        "AUD_MW_E.264",
+        "cold",
+        10,
+        0
+      ],
+      [
+        "STARTUP",
+        "AUD_MW_E.264",
+        "warm",
+        10,
+        0
+      ],
+      [
+        "STARTUP",
+        "CABASTBR3_Sony_B.jsv",
+        "cold",
+        10,
+        0
+      ],
+      [
+        "STARTUP",
+        "CABASTBR3_Sony_B.jsv",
+        "warm",
+        10,
+        0
+      ],
+      [
+        "STARTUP",
+        "SVA_BA1_B.264",
+        "cold",
+        10,
+        0
+      ],
+      [
+        "STARTUP",
+        "SVA_BA1_B.264",
+        "warm",
+        10,
+        0
+      ],
+      [
+        "STEADY",
+        "long.h264",
+        "warm",
+        5,
+        0
+      ],
+      [
+        "MEMORY",
+        "AUD_MW_E.264",
+        "warm",
+        3,
+        1
+      ],
+      [
+        "MEMORY",
+        "AUD_MW_E.264",
+        "warm",
+        3,
+        2
+      ],
+      [
+        "MEMORY",
+        "CABASTBR3_Sony_B.jsv",
+        "warm",
+        3,
+        1
+      ],
+      [
+        "MEMORY",
+        "CABASTBR3_Sony_B.jsv",
+        "warm",
+        3,
+        2
+      ],
+      [
+        "MEMORY",
+        "SVA_BA1_B.264",
+        "warm",
+        3,
+        1
+      ],
+      [
+        "MEMORY",
+        "SVA_BA1_B.264",
+        "warm",
+        3,
+        2
+      ],
+      [
+        "MEMORY",
+        "long.h264",
+        "warm",
+        3,
+        1
+      ],
+      [
+        "MEMORY",
+        "long.h264",
+        "warm",
+        3,
+        2
+      ]
+    ],
+    "cpu": 3,
+    "temperature_stop_mC": 75000,
+    "groups": [
+      "A1",
+      "A2",
+      "E0",
+      "E1",
+      "G1",
+      "S1"
+    ],
+    "pairing": "six arms in each seeded permuted block",
+    "cache_scope": "isolated codec and input only; proof immediately before exec",
+    "system_page_size": 4096
+  },
+  "memory": {
+    "seed": 46021,
+    "stages": [
+      [
+        "MEMORY",
+        "AUD_MW_E.264",
+        "warm",
+        3,
+        1
+      ],
+      [
+        "MEMORY",
+        "AUD_MW_E.264",
+        "warm",
+        3,
+        2
+      ],
+      [
+        "MEMORY",
+        "CABASTBR3_Sony_B.jsv",
+        "warm",
+        3,
+        1
+      ],
+      [
+        "MEMORY",
+        "CABASTBR3_Sony_B.jsv",
+        "warm",
+        3,
+        2
+      ],
+      [
+        "MEMORY",
+        "SVA_BA1_B.264",
+        "warm",
+        3,
+        1
+      ],
+      [
+        "MEMORY",
+        "SVA_BA1_B.264",
+        "warm",
+        3,
+        2
+      ],
+      [
+        "MEMORY",
+        "long.h264",
+        "warm",
+        3,
+        1
+      ],
+      [
+        "MEMORY",
+        "long.h264",
+        "warm",
+        3,
+        2
+      ]
+    ],
+    "cpu": 3,
+    "temperature_stop_mC": 75000,
+    "groups": [
+      "A1",
+      "A2",
+      "E0",
+      "E1",
+      "G1",
+      "S1"
+    ],
+    "pairing": "six arms in each seeded permuted block",
+    "cache_scope": "isolated codec and input only; proof immediately before exec",
+    "system_page_size": 4096
+  }
+}

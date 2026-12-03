@@ -1,0 +1,28 @@
+{
+  "passes": {
+    "timing": {
+      "raw_sha256": "9baf61fbc4ec40be793c3fd0260614ea6fcba449ae2c2f0b5b59ad63bec92573",
+      "status_counts": {
+        "PASS": 426,
+        "INVALID": 6
+      }
+    },
+    "memory": {
+      "raw_sha256": "71e7b3c0da221aba99d69aacfba778e6f5d63f8e1c4a07bcbcfb2f5db9977f74",
+      "status_counts": {
+        "PASS": 144
+      }
+    }
+  },
+  "archived_setup_calibration_sha256": "ab4cef85f026d57cfde5c5e9d79aed35c9097787f7ce5c8381538e0e79d675c3",
+  "calibration_used_in_summary": false,
+  "calibration_exclusion_reason": "Launcher exec preserved file-cache preparation CPU/faults. Timed fork pass measures a fresh child.",
+  "timing_pass_invalid_memory_reason": "VMA path matching did not prove mapping; all affected rows retained.",
+  "independent_memory_pass_fix": "Match executable VMA by device and inode.",
+  "failed_setup_without_performance_samples": [
+    "Stream terminator timed out; cleanup passed.",
+    "Stopped duplicate transport after identifying the stream terminator issue; cleanup passed.",
+    "Oracle actually loaded system libavcodec; no trial started (2 attempts), both cleaned.",
+    "Loader --library-path and actual loaded Build ID resolved the gate."
+  ]
+}

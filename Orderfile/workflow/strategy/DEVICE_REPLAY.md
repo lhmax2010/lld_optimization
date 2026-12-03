@@ -16,7 +16,7 @@ python3 -B "$dir/device_stats.py" --raw Orderfile/strategy-board-run/REAL_DEVICE
   --out Orderfile/strategy-board-run/REAL_DEVICE_COMPARISON.tsv
 ~~~
 
-计时窗口从独立启动器 exec 前的 monotonic 时间到实际首帧／末帧。记录 decoder init、init 完成至首帧、首末帧间 FPS、进程 user/system CPU、页错误和上下文切换。各组同样锁在 CPU 3，由新进程单线程解码。I420 输出校验独立运行，计时样本不写 YUV。内存观测是独立首帧／末帧运行，通过 `/proc/self/smaps` 记录目标 DSO r-x 和整个单进程的 RSS/PSS。
+计时窗口从独立启动器 fork 后、exec 前的 monotonic 时间到实际首帧／末帧。子进程的 CPU、页错误和上下文切换从冷暖文件准备中分离。各组同样锁在 CPU 3，单线程解码。启动使用受控 `LD_LIBRARY_PATH` 和 Tizen loader 的显式 `--library-path`，实际装载在每轮用路径与映射 Build ID 对照。I420 输出校验独立运行，计时样本不写 YUV。内存观测是独立首帧／末帧运行，通过 `/proc/self/smaps` 记录目标 DSO r-x 和整个单进程的 RSS/PSS。
 
 对隔离 DSO 和当前输入执行文件级 `posix_fadvise` 或预读，并在 exec 前读取两者的 mincore 页状态。冷态需要两者均为零页，暖态需要两者均全驻留。其余为 `PROCESS_START_ONLY`。共享库和 OS 的缓存不做全局驱逐。原始行保留请求状态、实际状态和计数。
 

@@ -12,7 +12,6 @@ import shlex
 import signal
 import subprocess
 import tarfile
-import time
 
 from generate import check, read, sha, write_json
 from prepare_device import VARIANTS
@@ -30,7 +29,8 @@ MEASURES = ("process_first_ns", "decoder_init_ns", "decoder_first_ns", "wall_ns"
 FIELDS = ("stage", "scene", "cache_request", "block", "position", "variant", "status", "reason",
           "cache_state", "dso_pages", "input_pages", "dso_advice", "input_advice", "temp_start_mC", "temp_end_mC",
           "cpu_start_kHz", "cpu_end_kHz", "load1_start", "load1_end", "cpu", "memory_marker",
-          "loaded_build_id", "loaded_sha256", *MEASURES, "cycles", "instructions", "L1I_misses", "iTLB_misses")
+          "memory_probe", "loaded_build_id", "loaded_sha256", *MEASURES, "cycles", "instructions", "L1I_misses",
+          "iTLB_misses")
 
 
 def quote(value):
@@ -111,16 +111,19 @@ printf 'tizen_build='; awk -F= '$1=="BUILD_ID" {gsub(/"/,"",$2); print $2}' /etc
         self.shell(f"cd {quote(self.root)} && sha256sum -c payload.sha256", timeout=45)
 
     def cleanup(self, before):
-        after = self.snapshot()
         removed = False
         residual = None
         if self.root and re.fullmatch(re.escape(BASE) + r"/ffmpeg-orderfile\.[A-Za-z0-9]{8}", self.root):
             root = quote(self.root)
-            command = (f"found=0; for e in /proc/[0-9]*/exe; do p=$(readlink \"$e\" 2>/dev/null) || continue; "
-                       f"case \"$p\" in {root}/*) found=$((found+1));; esac; done; printf '%s\\n' \"$found\"; "
+            command = (f"found=0; for p in /proc/[0-9]*/cmdline; do "
+                       f"if tr '\\000' '\\n' 2>/dev/null <\"$p\" | grep -Fxq "
+                       f"-e {root}/common/oracle -e {root}/common/decode-timed "
+                       f"-e {root}/common/launch -e {root}/common/pmu-probe; "
+                       f"then found=$((found+1)); fi; done; printf '%s\\n' \"$found\"; "
                        f"test \"$found\" -eq 0 && rm -rf -- {root} && test ! -e {root}")
             stdout, code = self.shell(command, required=False)
             residual, removed = int(stdout), code == 0
+        after = self.snapshot()
         stable = ("kernel", "uid", "governor", "randomize_va_space", "perf_event_paranoid", "system_elf_sha256")
         checks = {k: before[k] == after[k] for k in stable}
         write_json(self.out/"DEVICE_CLEANUP.json", {"status": "PASS" if removed and all(checks.values()) else "CHECK_REQUIRED",
@@ -137,7 +140,9 @@ def oracle(device, root, manifest):
         codec = f"{directory}/libavcodec.so.62"
         sample, output = f"{root}/samples/{scene}", f"{root}/oracle.i420"
         args = " ".join(map(quote, (sample, output, 1, *spec["dimensions"], spec["stream_video_delay"])))
-        command = (f"LD_LIBRARY_PATH={quote(directory+':'+util)} timeout 35 taskset -c {CPU} {quote(util+'/oracle')} {args} && "
+        libpath = quote(directory+':'+util)
+        command = (f"timeout 35 taskset -c {CPU} env LD_LIBRARY_PATH={libpath} "
+                   f"/lib/ld-linux.so.3 --library-path {libpath} {quote(util+'/oracle')} {args} && "
                    f"sha256sum {quote(output)} && rm -- {quote(output)}")
         stdout, _ = device.shell(command, timeout=50)
         with (device.out/"oracle-private.log").open("a") as log:
@@ -214,6 +219,7 @@ snapshot() {
                cache_state=cache, temp_start_mC=before[0], temp_end_mC=after[0], cpu_start_kHz=before[1],
                cpu_end_kHz=after[1], load1_start=before[2], load1_end=after[2], cpu=CPU,
                memory_marker={0: "NONE", 1: "FIRST", 2: "LAST"}[marker],
+               memory_probe=lines.get("memory_probe", "UNKNOWN" if marker else "NOT_APPLICABLE"),
                loaded_build_id=lines.get("loaded_build_id", "UNKNOWN"),
                loaded_sha256=expected["sha256"] if not errors else "UNKNOWN",
                cycles=HARDWARE, instructions=HARDWARE, L1I_misses=HARDWARE, iTLB_misses=HARDWARE)
@@ -223,10 +229,14 @@ snapshot() {
 def benchmark(args, device, manifest):
     state = random.Random(SEED)
     scenes = list(manifest["scenes"])
-    stages = [("PILOT", scene, "warm", args.pilot, 0) for scene in (scenes[0], scenes[2])]
-    stages += [("STARTUP", scene, mode, args.start, 0) for scene in scenes[:-1] for mode in ("cold", "warm")]
-    stages += [("STEADY", scenes[-1], "warm", args.steady, 0)]
-    stages += [("MEMORY", scene, "warm", args.memory, marker) for scene in (scenes[0], scenes[2], scenes[-1]) for marker in (1, 2)]
+    cabac = next(scene for scene in scenes if scene.startswith("CAB"))
+    stages = []
+    if not args.memory_only:
+        stages += [("PILOT", scene, "warm", args.pilot, 0) for scene in (scenes[0], cabac)]
+        stages += [("STARTUP", scene, mode, args.start, 0) for scene in scenes[:-1] for mode in ("cold", "warm")]
+        stages += [("STEADY", scenes[-1], "warm", args.steady, 0)]
+    if not args.timing_only:
+        stages += [("MEMORY", scene, "warm", args.memory, marker) for scene in scenes for marker in (1, 2)]
     write_json(args.out/"device-design.json", {"seed": SEED, "stages": stages, "cpu": CPU,
                "temperature_stop_mC": MAX_TEMP, "groups": VARIANTS, "pairing": "six arms in each seeded permuted block",
                "cache_scope": "isolated codec and input only; proof immediately before exec", "system_page_size": 4096})
@@ -274,7 +284,10 @@ def main(args):
         before["pmu_probe_stdout"] = probe.splitlines()
         before["mode"] = "SOFTWARE_ONLY"
         write_json(args.out/"DEVICE_PREFLIGHT.json", before)
-        check(code == 0 and "cycles" in probe and "OPEN_ERROR" in probe and "OPEN_OK" in probe,
+        events = {parts[0]: parts[1] for line in probe.splitlines() if len(parts := line.split("\t")) >= 2}
+        check(code == 0 and all(events.get(event) == "OPEN_ERROR" for event in
+              ("cycles:u", "instructions:u", "L1-icache-load-misses:u", "iTLB-load-misses:u"))
+              and all(events.get(event) == "OPEN_OK" for event in ("task-clock:u", "minor-faults:u", "major-faults:u")),
               "software/PMU event capability could not be confirmed")
         proofs = oracle(device, device.root, manifest)
         write_json(args.out/"DEVICE_ORACLE.json", {"status": "PASS", "checks": proofs, "payload": manifest})
@@ -293,6 +306,9 @@ if __name__ == "__main__":
         parser.add_argument("--"+field, required=True, type=lambda value: Path(value).resolve())
     for field, default in (("pilot", 3), ("start", 10), ("steady", 5), ("memory", 3)):
         parser.add_argument("--"+field, type=int, choices=range(1, 21), default=default)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--memory-only", action="store_true")
+    modes.add_argument("--timing-only", action="store_true")
     cli = parser.parse_args()
     check(any(p.name == "Orderfile" for p in cli.out.parents), "device run output must stay inside Orderfile/")
     # Route Ctrl+C/SIGTERM through the finally block to remove the isolated payload.

@@ -16,7 +16,8 @@ MEMORY = ("code_rss_kib", "code_pss_kib", "process_rss_kib", "process_pss_kib")
 PAIRS = tuple(("A1", variant) for variant in VARIANTS[1:]) + (
     ("E0", "E1"), ("A2", "E1"), ("E1", "G1"), ("E1", "S1"))
 SUMMARY = ("stage", "scene", "cache_request", "cache_state", "memory_marker", "reference", "candidate",
-           "metric", "n", "reference_median", "candidate_median", "candidate_mean", "candidate_IQR",
+           "metric", "n", "reference_median", "reference_mean", "reference_IQR", "reference_min", "reference_max",
+           "candidate_median", "candidate_mean", "candidate_IQR",
            "candidate_min", "candidate_max", "paired_median_delta", "paired_median_pct", "paired_pct_CI95_lo",
            "paired_pct_CI95_hi", "interpretation")
 
@@ -59,9 +60,10 @@ def summarize(rows):
                     verdict = "INCONCLUSIVE"
                 else:
                     verdict = "EXPLORATORY_INTERVAL_EXCLUDES_ZERO"
-                q = quantiles(candidates, n=4, method="inclusive") if len(values) > 1 else [0, 0, 0]
-                numbers = (len(values), median(references), median(candidates), mean(candidates), q[2]-q[0],
-                           min(candidates), max(candidates), median(absolute), ratio, lo, hi)
+                def descriptive(samples):
+                    q = quantiles(samples, n=4, method="inclusive") if len(samples) > 1 else [0, 0, 0]
+                    return median(samples), mean(samples), q[2]-q[0], min(samples), max(samples)
+                numbers = (len(values), *descriptive(references), *descriptive(candidates), median(absolute), ratio, lo, hi)
                 yield (*key, ref, arm, metric, *(round(v, 6) if isinstance(v, float) else v for v in numbers), verdict)
 
 

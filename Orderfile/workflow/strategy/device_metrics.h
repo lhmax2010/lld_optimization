@@ -1,7 +1,10 @@
 /* Timing and optional smaps hooks for the frozen Phase 3 decoder oracle. */
 #include <stdint.h>
 #include <link.h>
+#include <errno.h>
 #include <sys/resource.h>
+#include <sys/stat.h>
+#include <sys/sysmacros.h>
 #include <time.h>
 
 static uint64_t exec_ns, init_ns, initialized_ns, first_ns, last_ns;
@@ -18,19 +21,28 @@ static uint64_t now_ns(void)
 
 static void usage_memory(void)
 {
+    struct stat mapped;
+    if (stat(mapped_codec, &mapped)) {
+        printf("memory_probe=stat:%d\n", errno);
+        return;
+    }
     FILE *maps = fopen("/proc/self/smaps", "r");
-    if (!maps) return;
+    if (!maps) {
+        printf("memory_probe=smaps:%d\n", errno);
+        return;
+    }
     char line[1024], perms[5];
     size_t matches = 0;
     long r = 0, p = 0, all_r = 0, all_p = 0, kb;
     int executable = 0, fields = 0;
     while (fgets(line, sizeof(line), maps)) {
         unsigned long start, stop;
-        int offset = 0;
-        if (sscanf(line, "%lx-%lx %4s %*s %*s %*s %n", &start, &stop, perms, &offset) == 3 && offset) {
-            char *path = line + offset;
-            path[strcspn(path, "\r\n")] = '\0';
-            executable = !strcmp(perms, "r-xp") && !strcmp(path, mapped_codec);
+        unsigned int major_id, minor_id;
+        unsigned long long ino;
+        if (sscanf(line, "%lx-%lx %4s %*x %x:%x %llu",
+                   &start, &stop, perms, &major_id, &minor_id, &ino) == 6) {
+            executable = !strcmp(perms, "r-xp") && ino == mapped.st_ino &&
+                         major_id == major(mapped.st_dev) && minor_id == minor(mapped.st_dev);
             matches += executable;
         } else if (sscanf(line, "Rss: %ld kB", &kb) == 1) {
             all_r += kb;
@@ -42,6 +54,7 @@ static void usage_memory(void)
         }
     }
     fclose(maps);
+    printf("memory_probe=rx_vmas:%zu,pss_fields:%d\n", matches, fields);
     if (matches && fields) {
         code_rss = r;
         code_pss = p;

@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "timing": {
+    "status": "PASS",
+    "isolated_directory_removed": true,
+    "residual_executables": 0,
+    "unchanged": {
+      "kernel": true,
+      "uid": true,
+      "governor": true,
+      "randomize_va_space": true,
+      "perf_event_paranoid": true,
+      "system_elf_sha256": true
+    }
+  },
+  "memory": {
+    "status": "PASS",
+    "isolated_directory_removed": true,
+    "residual_executables": 0,
+    "unchanged": {
+      "kernel": true,
+      "uid": true,
+      "governor": true,
+      "randomize_va_space": true,
+      "perf_event_paranoid": true,
+      "system_elf_sha256": true
+    }
+  },
+  "calibration": {
+    "status": "PASS",
+    "isolated_directory_removed": true,
+    "residual_executables": 0,
+    "unchanged": {
+      "kernel": true,
+      "uid": true,
+      "governor": true,
+      "randomize_va_space": true,
+      "perf_event_paranoid": true,
+      "system_elf_sha256": true
+    }
+  },
+  "earlier_setup_attempts": [
+    {
+      "status": "PASS",
+      "isolated_directory_removed": true,
+      "residual_executables": 0,
+      "unchanged": {
+        "kernel": true,
+        "uid": true,
+        "governor": true,
+        "randomize_va_space": true,
+        "perf_event_paranoid": true,
+        "system_elf_sha256": true
+      }
+    },
+    {
+      "status": "PASS",
+      "isolated_directory_removed": true,
+      "residual_executables": 0,
+      "unchanged": {
+        "kernel": true,
+        "uid": true,
+        "governor": true,
+        "randomize_va_space": true,
+        "perf_event_paranoid": true,
+        "system_elf_sha256": true
+      }
+    },
+    {
+      "status": "PASS",
+      "isolated_directory_removed": true,
+      "residual_executables": 0,
+      "unchanged": {
+        "kernel": true,
+        "uid": true,
+        "governor": true,
+        "randomize_va_space": true,
+        "perf_event_paranoid": true,
+        "system_elf_sha256": true
+      }
+    },
+    {
+      "status": "PASS",
+      "isolated_directory_removed": true,
+      "residual_executables": 0,
+      "unchanged": {
+        "kernel": true,
+        "uid": true,
+        "governor": true,
+        "randomize_va_space": true,
+        "perf_event_paranoid": true,
+        "system_elf_sha256": true
+      }
+    }
+  ],
+  "post_run_read_only_scan": {
+    "remaining_isolated_dirs": 0,
+    "remaining_upload_shells": 0
+  }
+}

@@ -7,6 +7,7 @@
 #include <string.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
+#include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -43,13 +44,27 @@ int main(int argc, char **argv)
     const int warm = !strcmp(argv[1], "warm");
     if (cache_state("dso", argv[2], warm) || cache_state("input", argv[5], warm)) return 2;
     fflush(stdout);
+    /* Give the measured decoder fresh rusage, excluding file-cache preparation. */
+    pid_t child = fork();
+    if (child < 0) return 2;
+    if (child > 0) {
+        int status;
+        if (waitpid(child, &status, 0) != child || !WIFEXITED(status)) return 2;
+        return WEXITSTATUS(status);
+    }
     struct timespec moment;
     if (setenv("LD_LIBRARY_PATH", argv[3], 1) || clock_gettime(CLOCK_MONOTONIC, &moment)) return 2;
     char value[32];
     snprintf(value, sizeof(value), "%llu",
              (unsigned long long)moment.tv_sec * 1000000000 + moment.tv_nsec);
     if (setenv("BENCH_EXEC_NS", value, 1)) return 2;
-    execv(argv[4], &argv[4]);
+    /* Tizen can sanitize LD_LIBRARY_PATH at a security-domain transition. */
+    char *run[argc];
+    run[0] = "/lib/ld-linux.so.3";
+    run[1] = "--library-path";
+    run[2] = argv[3];
+    for (int i = 4; i <= argc; ++i) run[i-1] = argv[i];
+    execv(run[0], run);
     perror("exec");
     return 2;
 }

@@ -1,0 +1,49 @@
+{
+  "model": "Raspberry Pi 4 Model B Rev 1.5",
+  "arch": "armv7l",
+  "kernel": "6.12.80-arm-rpi4-v7l",
+  "uid": "5001",
+  "page_size": "4096",
+  "governor": "schedutil",
+  "online_cpus": "0-3",
+  "pmu_events": "breakpoint,kprobe,software,tracepoint,uprobe,",
+  "perf_event_paranoid": "2",
+  "randomize_va_space": "2",
+  "free_kib": "115367608",
+  "available_mem_kib": "7639752",
+  "smaps": "readable",
+  "temp_mC": "38946",
+  "cpu_kHz": "1000000",
+  "loadavg": "1.00 0.78 0.49",
+  "tizen_id": "tizen",
+  "system_elf_sha256": {
+    "libavcodec": "a1fce06157056f4335575a45efd0f4bb68e2b6d5c4e4447f3931bce8524fa39a",
+    "libavutil": "ba1a5274fce83fdff684bd338bda5244c5cb12c9a16a58c6eff1d42a77777da9",
+    "loader": "aae121ce4f7d7e9729b502ee78f8734503e635734aea7f1f881c22f547a390c6",
+    "libc": "e7306d88638d544fb3e4363947ccbeba0d9d7b169cfcb53ff872de176fb508bc"
+  },
+  "pmu_probe_returncode": 0,
+  "pmu_probe_stdout": [
+    "event\tstate\tcount_or_errno\tenabled_ns_or_error\trunning_ns",
+    "task-clock:u\tOPEN_OK\t1345241\t1345241\t1345241",
+    "cycles:u\tOPEN_ERROR\t2\tNo such file or directory",
+    "instructions:u\tOPEN_ERROR\t2\tNo such file or directory",
+    "L1-icache-load-misses:u\tOPEN_ERROR\t2\tNo such file or directory",
+    "iTLB-load-misses:u\tOPEN_ERROR\t2\tNo such file or directory",
+    "minor-faults:u\tOPEN_OK\t0\t744889\t744889",
+    "major-faults:u\tOPEN_OK\t0\t739667\t739667"
+  ],
+  "mode": "SOFTWARE_ONLY",
+  "build_fingerprint_sha256": "a621f51066f5fb3804ffe49df866fbac164997fbc3e4cc52086c39dcc362ab3e",
+  "memory_pass_same_device_build_fingerprint": true,
+  "memory_pass_pmu_probe_stdout": [
+    "event\tstate\tcount_or_errno\tenabled_ns_or_error\trunning_ns",
+    "task-clock:u\tOPEN_OK\t1367130\t1367130\t1367130",
+    "cycles:u\tOPEN_ERROR\t2\tNo such file or directory",
+    "instructions:u\tOPEN_ERROR\t2\tNo such file or directory",
+    "L1-icache-load-misses:u\tOPEN_ERROR\t2\tNo such file or directory",
+    "iTLB-load-misses:u\tOPEN_ERROR\t2\tNo such file or directory",
+    "minor-faults:u\tOPEN_OK\t0\t733611\t733611",
+    "major-faults:u\tOPEN_OK\t0\t732037\t732037"
+  ]
+}

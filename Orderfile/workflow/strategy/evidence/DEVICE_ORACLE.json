@@ -1,0 +1,507 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "variant": "A1",
+      "scene": "AUD_MW_E.264",
+      "frames": 100,
+      "actual_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "expected_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "loaded_sha256": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120"
+    },
+    {
+      "variant": "A1",
+      "scene": "CABASTBR3_Sony_B.jsv",
+      "frames": 25,
+      "actual_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+      "expected_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+      "loaded_sha256": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120"
+    },
+    {
+      "variant": "A1",
+      "scene": "SVA_BA1_B.264",
+      "frames": 17,
+      "actual_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+      "expected_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+      "loaded_sha256": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120"
+    },
+    {
+      "variant": "A1",
+      "scene": "long.h264",
+      "frames": 1200,
+      "actual_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+      "expected_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+      "loaded_sha256": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120"
+    },
+    {
+      "variant": "A2",
+      "scene": "AUD_MW_E.264",
+      "frames": 100,
+      "actual_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "expected_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "loaded_sha256": "814c26881519145d30d99e0699f41920c07b7a57fbd9eb779866a6895aa8d8b9"
+    },
+    {
+      "variant": "A2",
+      "scene": "CABASTBR3_Sony_B.jsv",
+      "frames": 25,
+      "actual_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+      "expected_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+      "loaded_sha256": "814c26881519145d30d99e0699f41920c07b7a57fbd9eb779866a6895aa8d8b9"
+    },
+    {
+      "variant": "A2",
+      "scene": "SVA_BA1_B.264",
+      "frames": 17,
+      "actual_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+      "expected_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+      "loaded_sha256": "814c26881519145d30d99e0699f41920c07b7a57fbd9eb779866a6895aa8d8b9"
+    },
+    {
+      "variant": "A2",
+      "scene": "long.h264",
+      "frames": 1200,
+      "actual_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+      "expected_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+      "loaded_sha256": "814c26881519145d30d99e0699f41920c07b7a57fbd9eb779866a6895aa8d8b9"
+    },
+    {
+      "variant": "E0",
+      "scene": "AUD_MW_E.264",
+      "frames": 100,
+      "actual_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "expected_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "loaded_sha256": "bbf86ddabdfbce3903cde54add009c7f3354b5f5f03d0f20591abb3c6baa4f62"
+    },
+    {
+      "variant": "E0",
+      "scene": "CABASTBR3_Sony_B.jsv",
+      "frames": 25,
+      "actual_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+      "expected_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+      "loaded_sha256": "bbf86ddabdfbce3903cde54add009c7f3354b5f5f03d0f20591abb3c6baa4f62"
+    },
+    {
+      "variant": "E0",
+      "scene": "SVA_BA1_B.264",
+      "frames": 17,
+      "actual_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+      "expected_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+      "loaded_sha256": "bbf86ddabdfbce3903cde54add009c7f3354b5f5f03d0f20591abb3c6baa4f62"
+    },
+    {
+      "variant": "E0",
+      "scene": "long.h264",
+      "frames": 1200,
+      "actual_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+      "expected_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+      "loaded_sha256": "bbf86ddabdfbce3903cde54add009c7f3354b5f5f03d0f20591abb3c6baa4f62"
+    },
+    {
+      "variant": "E1",
+      "scene": "AUD_MW_E.264",
+      "frames": 100,
+      "actual_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "expected_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "loaded_sha256": "af0d4e64fd126dd5cba75102b34d9a7d382508e1b8b874e1ab8b36ded88457b1"
+    },
+    {
+      "variant": "E1",
+      "scene": "CABASTBR3_Sony_B.jsv",
+      "frames": 25,
+      "actual_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+      "expected_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+      "loaded_sha256": "af0d4e64fd126dd5cba75102b34d9a7d382508e1b8b874e1ab8b36ded88457b1"
+    },
+    {
+      "variant": "E1",
+      "scene": "SVA_BA1_B.264",
+      "frames": 17,
+      "actual_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+      "expected_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+      "loaded_sha256": "af0d4e64fd126dd5cba75102b34d9a7d382508e1b8b874e1ab8b36ded88457b1"
+    },
+    {
+      "variant": "E1",
+      "scene": "long.h264",
+      "frames": 1200,
+      "actual_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+      "expected_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+      "loaded_sha256": "af0d4e64fd126dd5cba75102b34d9a7d382508e1b8b874e1ab8b36ded88457b1"
+    },
+    {
+      "variant": "G1",
+      "scene": "AUD_MW_E.264",
+      "frames": 100,
+      "actual_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "expected_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "loaded_sha256": "76369069e24418ed77fc645f9d38de89abf06b758f38d100d6436508e53c48ce"
+    },
+    {
+      "variant": "G1",
+      "scene": "CABASTBR3_Sony_B.jsv",
+      "frames": 25,
+      "actual_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+      "expected_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+      "loaded_sha256": "76369069e24418ed77fc645f9d38de89abf06b758f38d100d6436508e53c48ce"
+    },
+    {
+      "variant": "G1",
+      "scene": "SVA_BA1_B.264",
+      "frames": 17,
+      "actual_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+      "expected_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+      "loaded_sha256": "76369069e24418ed77fc645f9d38de89abf06b758f38d100d6436508e53c48ce"
+    },
+    {
+      "variant": "G1",
+      "scene": "long.h264",
+      "frames": 1200,
+      "actual_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+      "expected_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+      "loaded_sha256": "76369069e24418ed77fc645f9d38de89abf06b758f38d100d6436508e53c48ce"
+    },
+    {
+      "variant": "S1",
+      "scene": "AUD_MW_E.264",
+      "frames": 100,
+      "actual_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "expected_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "loaded_sha256": "7902bf65aaa0f33d0a23a1a1a3704c4baf4dea0a84ca96bd6d0d83f157b1a562"
+    },
+    {
+      "variant": "S1",
+      "scene": "CABASTBR3_Sony_B.jsv",
+      "frames": 25,
+      "actual_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+      "expected_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+      "loaded_sha256": "7902bf65aaa0f33d0a23a1a1a3704c4baf4dea0a84ca96bd6d0d83f157b1a562"
+    },
+    {
+      "variant": "S1",
+      "scene": "SVA_BA1_B.264",
+      "frames": 17,
+      "actual_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+      "expected_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+      "loaded_sha256": "7902bf65aaa0f33d0a23a1a1a3704c4baf4dea0a84ca96bd6d0d83f157b1a562"
+    },
+    {
+      "variant": "S1",
+      "scene": "long.h264",
+      "frames": 1200,
+      "actual_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+      "expected_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+      "loaded_sha256": "7902bf65aaa0f33d0a23a1a1a3704c4baf4dea0a84ca96bd6d0d83f157b1a562"
+    }
+  ],
+  "payload": {
+    "files": {
+      "A1/libavcodec.so.62": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120",
+      "A2/libavcodec.so.62": "814c26881519145d30d99e0699f41920c07b7a57fbd9eb779866a6895aa8d8b9",
+      "E0/libavcodec.so.62": "bbf86ddabdfbce3903cde54add009c7f3354b5f5f03d0f20591abb3c6baa4f62",
+      "E1/libavcodec.so.62": "af0d4e64fd126dd5cba75102b34d9a7d382508e1b8b874e1ab8b36ded88457b1",
+      "G1/libavcodec.so.62": "76369069e24418ed77fc645f9d38de89abf06b758f38d100d6436508e53c48ce",
+      "S1/libavcodec.so.62": "7902bf65aaa0f33d0a23a1a1a3704c4baf4dea0a84ca96bd6d0d83f157b1a562",
+      "common/decode-timed": "bbb35fea786f2511848876c13f47f64ad6ec940f716f6ecac109b792508c431d",
+      "common/launch": "21a6a65ea1eb7ec837583e9de41dcce3e95becbba5f33d5c846520ac5d1982d3",
+      "common/libavutil.so.60": "49b20f4281062f1ec3d9b825321976b26ebbb47026a69fe826f568c8295c4966",
+      "common/oracle": "131622b1e091385de356780432005c54484f8fbca5b28b34ccb267d648836222",
+      "common/pmu-probe": "170615a506ca83b81793a131d391d13d2c59326e8108055cda7ea8955e5133d2",
+      "samples/AUD_MW_E.264": "173b75a2883f3208894877549362f118721f45633bf08007396703ef2c358987",
+      "samples/CABASTBR3_Sony_B.jsv": "b2da637b6447340e8a63764bee20a49c255e2b59a9520ce45a303a5402752177",
+      "samples/SVA_BA1_B.264": "67c74b563820b3da6bda325dd2b37a957e9573429715464debe9b0d98d35636f",
+      "samples/long.h264": "d278c2c4d26c6c169104727128a9286b24586d9903b2556d1cdeee14381e76ae"
+    },
+    "variants": {
+      "A1": {
+        "build_id": "9d619e93c73f382f526b1ba153cdb5095dcd080a",
+        "sha256": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120"
+      },
+      "A2": {
+        "build_id": "7aa9121102477a7eb55c96b6dd4fa8928e6792e1",
+        "sha256": "814c26881519145d30d99e0699f41920c07b7a57fbd9eb779866a6895aa8d8b9"
+      },
+      "E0": {
+        "build_id": "5b73431331406f7b14cec8daf4b94df9a0ac8257",
+        "sha256": "bbf86ddabdfbce3903cde54add009c7f3354b5f5f03d0f20591abb3c6baa4f62"
+      },
+      "E1": {
+        "build_id": "d9679f1d0d9a4cd83c798be5047b8e71275cea62",
+        "sha256": "af0d4e64fd126dd5cba75102b34d9a7d382508e1b8b874e1ab8b36ded88457b1"
+      },
+      "G1": {
+        "build_id": "ee026b2c4e1d0e93a0e6cfbdcbcfa21d3f9756ed",
+        "sha256": "76369069e24418ed77fc645f9d38de89abf06b758f38d100d6436508e53c48ce"
+      },
+      "S1": {
+        "build_id": "17299864e4ab772b1e0b8740841b2fc08b805b60",
+        "sha256": "7902bf65aaa0f33d0a23a1a1a3704c4baf4dea0a84ca96bd6d0d83f157b1a562"
+      }
+    },
+    "scenes": {
+      "AUD_MW_E.264": {
+        "all_frame_digests_match": true,
+        "dimensions": [
+          176,
+          144
+        ],
+        "format": "yuv420p",
+        "frames": 100,
+        "input_sha256": "173b75a2883f3208894877549362f118721f45633bf08007396703ef2c358987",
+        "raw_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+        "stream_video_delay": 0
+      },
+      "CABASTBR3_Sony_B.jsv": {
+        "all_frame_digests_match": true,
+        "dimensions": [
+          352,
+          288
+        ],
+        "format": "yuv420p",
+        "frames": 25,
+        "input_sha256": "b2da637b6447340e8a63764bee20a49c255e2b59a9520ce45a303a5402752177",
+        "raw_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+        "stream_video_delay": 2
+      },
+      "SVA_BA1_B.264": {
+        "all_frame_digests_match": true,
+        "dimensions": [
+          176,
+          144
+        ],
+        "format": "yuv420p",
+        "frames": 17,
+        "input_sha256": "67c74b563820b3da6bda325dd2b37a957e9573429715464debe9b0d98d35636f",
+        "raw_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+        "stream_video_delay": 0
+      },
+      "long.h264": {
+        "dimensions": [
+          176,
+          144
+        ],
+        "stream_video_delay": 0,
+        "frames": 1200,
+        "input_sha256": "d278c2c4d26c6c169104727128a9286b24586d9903b2556d1cdeee14381e76ae",
+        "raw_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+        "source": "local FFmpeg testsrc2, fixed encoder recipe in prepare_device.py",
+        "host_ffmpeg_version": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "host_QEMU_identical": true
+      }
+    }
+  },
+  "memory_pass_repeated_oracle": {
+    "status": "PASS",
+    "checks": [
+      {
+        "variant": "A1",
+        "scene": "AUD_MW_E.264",
+        "frames": 100,
+        "actual_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+        "expected_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+        "loaded_sha256": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120"
+      },
+      {
+        "variant": "A1",
+        "scene": "CABASTBR3_Sony_B.jsv",
+        "frames": 25,
+        "actual_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+        "expected_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+        "loaded_sha256": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120"
+      },
+      {
+        "variant": "A1",
+        "scene": "SVA_BA1_B.264",
+        "frames": 17,
+        "actual_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+        "expected_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+        "loaded_sha256": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120"
+      },
+      {
+        "variant": "A1",
+        "scene": "long.h264",
+        "frames": 1200,
+        "actual_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+        "expected_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+        "loaded_sha256": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120"
+      },
+      {
+        "variant": "A2",
+        "scene": "AUD_MW_E.264",
+        "frames": 100,
+        "actual_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+        "expected_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+        "loaded_sha256": "814c26881519145d30d99e0699f41920c07b7a57fbd9eb779866a6895aa8d8b9"
+      },
+      {
+        "variant": "A2",
+        "scene": "CABASTBR3_Sony_B.jsv",
+        "frames": 25,
+        "actual_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+        "expected_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+        "loaded_sha256": "814c26881519145d30d99e0699f41920c07b7a57fbd9eb779866a6895aa8d8b9"
+      },
+      {
+        "variant": "A2",
+        "scene": "SVA_BA1_B.264",
+        "frames": 17,
+        "actual_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+        "expected_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+        "loaded_sha256": "814c26881519145d30d99e0699f41920c07b7a57fbd9eb779866a6895aa8d8b9"
+      },
+      {
+        "variant": "A2",
+        "scene": "long.h264",
+        "frames": 1200,
+        "actual_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+        "expected_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+        "loaded_sha256": "814c26881519145d30d99e0699f41920c07b7a57fbd9eb779866a6895aa8d8b9"
+      },
+      {
+        "variant": "E0",
+        "scene": "AUD_MW_E.264",
+        "frames": 100,
+        "actual_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+        "expected_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+        "loaded_sha256": "bbf86ddabdfbce3903cde54add009c7f3354b5f5f03d0f20591abb3c6baa4f62"
+      },
+      {
+        "variant": "E0",
+        "scene": "CABASTBR3_Sony_B.jsv",
+        "frames": 25,
+        "actual_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+        "expected_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+        "loaded_sha256": "bbf86ddabdfbce3903cde54add009c7f3354b5f5f03d0f20591abb3c6baa4f62"
+      },
+      {
+        "variant": "E0",
+        "scene": "SVA_BA1_B.264",
+        "frames": 17,
+        "actual_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+        "expected_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+        "loaded_sha256": "bbf86ddabdfbce3903cde54add009c7f3354b5f5f03d0f20591abb3c6baa4f62"
+      },
+      {
+        "variant": "E0",
+        "scene": "long.h264",
+        "frames": 1200,
+        "actual_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+        "expected_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+        "loaded_sha256": "bbf86ddabdfbce3903cde54add009c7f3354b5f5f03d0f20591abb3c6baa4f62"
+      },
+      {
+        "variant": "E1",
+        "scene": "AUD_MW_E.264",
+        "frames": 100,
+        "actual_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+        "expected_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+        "loaded_sha256": "af0d4e64fd126dd5cba75102b34d9a7d382508e1b8b874e1ab8b36ded88457b1"
+      },
+      {
+        "variant": "E1",
+        "scene": "CABASTBR3_Sony_B.jsv",
+        "frames": 25,
+        "actual_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+        "expected_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+        "loaded_sha256": "af0d4e64fd126dd5cba75102b34d9a7d382508e1b8b874e1ab8b36ded88457b1"
+      },
+      {
+        "variant": "E1",
+        "scene": "SVA_BA1_B.264",
+        "frames": 17,
+        "actual_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+        "expected_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+        "loaded_sha256": "af0d4e64fd126dd5cba75102b34d9a7d382508e1b8b874e1ab8b36ded88457b1"
+      },
+      {
+        "variant": "E1",
+        "scene": "long.h264",
+        "frames": 1200,
+        "actual_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+        "expected_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+        "loaded_sha256": "af0d4e64fd126dd5cba75102b34d9a7d382508e1b8b874e1ab8b36ded88457b1"
+      },
+      {
+        "variant": "G1",
+        "scene": "AUD_MW_E.264",
+        "frames": 100,
+        "actual_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+        "expected_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+        "loaded_sha256": "76369069e24418ed77fc645f9d38de89abf06b758f38d100d6436508e53c48ce"
+      },
+      {
+        "variant": "G1",
+        "scene": "CABASTBR3_Sony_B.jsv",
+        "frames": 25,
+        "actual_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+        "expected_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+        "loaded_sha256": "76369069e24418ed77fc645f9d38de89abf06b758f38d100d6436508e53c48ce"
+      },
+      {
+        "variant": "G1",
+        "scene": "SVA_BA1_B.264",
+        "frames": 17,
+        "actual_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+        "expected_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+        "loaded_sha256": "76369069e24418ed77fc645f9d38de89abf06b758f38d100d6436508e53c48ce"
+      },
+      {
+        "variant": "G1",
+        "scene": "long.h264",
+        "frames": 1200,
+        "actual_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+        "expected_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+        "loaded_sha256": "76369069e24418ed77fc645f9d38de89abf06b758f38d100d6436508e53c48ce"
+      },
+      {
+        "variant": "S1",
+        "scene": "AUD_MW_E.264",
+        "frames": 100,
+        "actual_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+        "expected_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+        "loaded_sha256": "7902bf65aaa0f33d0a23a1a1a3704c4baf4dea0a84ca96bd6d0d83f157b1a562"
+      },
+      {
+        "variant": "S1",
+        "scene": "CABASTBR3_Sony_B.jsv",
+        "frames": 25,
+        "actual_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+        "expected_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+        "loaded_sha256": "7902bf65aaa0f33d0a23a1a1a3704c4baf4dea0a84ca96bd6d0d83f157b1a562"
+      },
+      {
+        "variant": "S1",
+        "scene": "SVA_BA1_B.264",
+        "frames": 17,
+        "actual_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+        "expected_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+        "loaded_sha256": "7902bf65aaa0f33d0a23a1a1a3704c4baf4dea0a84ca96bd6d0d83f157b1a562"
+      },
+      {
+        "variant": "S1",
+        "scene": "long.h264",
+        "frames": 1200,
+        "actual_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+        "expected_i420_sha256": "2fee356a4ee8dcbd51bf339503dbf4192273f10251f3e1b06abcc88bd61c68b4",
+        "loaded_sha256": "7902bf65aaa0f33d0a23a1a1a3704c4baf4dea0a84ca96bd6d0d83f157b1a562"
+      }
+    ],
+    "payload_sha256": {
+      "A1/libavcodec.so.62": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120",
+      "A2/libavcodec.so.62": "814c26881519145d30d99e0699f41920c07b7a57fbd9eb779866a6895aa8d8b9",
+      "E0/libavcodec.so.62": "bbf86ddabdfbce3903cde54add009c7f3354b5f5f03d0f20591abb3c6baa4f62",
+      "E1/libavcodec.so.62": "af0d4e64fd126dd5cba75102b34d9a7d382508e1b8b874e1ab8b36ded88457b1",
+      "G1/libavcodec.so.62": "76369069e24418ed77fc645f9d38de89abf06b758f38d100d6436508e53c48ce",
+      "S1/libavcodec.so.62": "7902bf65aaa0f33d0a23a1a1a3704c4baf4dea0a84ca96bd6d0d83f157b1a562",
+      "common/decode-timed": "2f081b6eb865c3bfd747473231cbf10278cc0abcd9ff01f0ff3c150f2d98acaa",
+      "common/launch": "21a6a65ea1eb7ec837583e9de41dcce3e95becbba5f33d5c846520ac5d1982d3",
+      "common/libavutil.so.60": "49b20f4281062f1ec3d9b825321976b26ebbb47026a69fe826f568c8295c4966",
+      "common/oracle": "131622b1e091385de356780432005c54484f8fbca5b28b34ccb267d648836222",
+      "common/pmu-probe": "170615a506ca83b81793a131d391d13d2c59326e8108055cda7ea8955e5133d2",
+      "samples/AUD_MW_E.264": "173b75a2883f3208894877549362f118721f45633bf08007396703ef2c358987",
+      "samples/CABASTBR3_Sony_B.jsv": "b2da637b6447340e8a63764bee20a49c255e2b59a9520ce45a303a5402752177",
+      "samples/SVA_BA1_B.264": "67c74b563820b3da6bda325dd2b37a957e9573429715464debe9b0d98d35636f",
+      "samples/long.h264": "d278c2c4d26c6c169104727128a9286b24586d9903b2556d1cdeee14381e76ae"
+    }
+  }
+}
