@@ -22,6 +22,11 @@ def put(path, value):
 
 def table(work, output):
     result=read(work/"release-results.json")
+    for label, role in OUTCOME:
+        record = result[role]
+        if any(record.get(field) is not True for field in
+               ("historical_elf_byte_match", "historical_map_byte_match")):
+            raise ValueError(f"R-{label}: missing or failed fixed-input ELF/Map byte regression")
     identity=read(work/"identity.json")
     captured=read(work/"profile-receipt.json")
     with (ROOT/"research/phase3/E1_LAYOUT_COMPARISON.tsv").open() as f:
@@ -37,13 +42,12 @@ def table(work, output):
         distances=m["classes"]["all"]["means_bytes"]
         pages=m["pages"]["startup"]
         expected="R-"+label
-        if r["historical_elf_byte_match"] and r["historical_map_byte_match"]:
-            for dim in ("4096","65536"):
-                for coordinate in ("va","file"):
-                    assert pages[f"{dim}_{coordinate}"]==int(historical[f"startup_functions_{dim}_{coordinate}_pages"][expected])
-            for value,metric in zip(distances,("start","midpoint","both_centers")):
-                assert math.isclose(value,float(historical[f"weighted_{metric}_distance_mean"][expected]),
-                                    abs_tol=1e-6,rel_tol=0)
+        for dim in ("4096","65536"):
+            for coordinate in ("va","file"):
+                assert pages[f"{dim}_{coordinate}"]==int(historical[f"startup_functions_{dim}_{coordinate}_pages"][expected])
+        for value,metric in zip(distances,("start","midpoint","both_centers")):
+            assert math.isclose(value,float(historical[f"weighted_{metric}_distance_mean"][expected]),
+                                abs_tol=1e-6,rel_tol=0)
         rows.append((label,r["evidence"],"on" if r["cdsort_on"] else "off",r["applied_ranks"],
                     pages["4096_va"],pages["4096_file"],pages["65536_va"],pages["65536_file"],
                     *(f"{val:.6f}" for val in distances),m["text_bytes"],m["padding_bytes"],s["thunks"],s["thunk_bytes"],s["elf_bytes"],
@@ -69,8 +73,7 @@ def table(work, output):
     # Byte-identical historical layouts must reproduce historical metrics. This protects the
     # fixed section-ID mapping from silent regressions in future report changes.
     put(cases/"verification.json",{"status":"PASS","fresh_raw_profiles":4,"fresh_release_links":3,
-        "fresh_I420_frames":426,"retained_A2_I420_frames":142,"same_scope_map_and_elf":all(
-            r["historical_elf_byte_match"] and r["historical_map_byte_match"] for r in result.values()),
+        "fresh_I420_frames":426,"retained_A2_I420_frames":142,"same_scope_map_and_elf":True,
         "historical_metric_replay_where_ELF_and_Map_match":"PASS","runtime_performance":"UNKNOWN"})
     lines=["# LLVM Orderfile workflow run","",
            f'Fresh profile produced {identity["function_rank_count"]} explicit ranks. '

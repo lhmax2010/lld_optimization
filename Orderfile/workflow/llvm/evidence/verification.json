@@ -6,8 +6,5 @@
   "retained_A2_I420_frames": 142,
   "same_scope_map_and_elf": true,
   "historical_metric_replay_where_ELF_and_Map_match": "PASS",
-  "runtime_performance": "UNKNOWN",
-  "one_command_run_exit_status": 0,
-  "llvm_only_entrypoint": "bash run.sh INPUTS.env",
-  "release_artifacts_verified_from_disk": true
+  "runtime_performance": "UNKNOWN"
 }

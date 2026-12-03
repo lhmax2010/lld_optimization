@@ -1,6 +1,8 @@
-# FFmpeg LLVM Orderfile Workflow PoC
+# FFmpeg LLVM Orderfile Generation Workflow v0.1
 
-在保留的 FFmpeg 8.0.1 ARMv7l H.264 构建中，从源码重编 93 个 Temporal C TU，运行训练并生成新 profraw。随后用 LLVM 22.1.8 直接 merge/order，校验完整符号名与 TU，生成 `ffmpeg.order`。Release 链接复用锁定的 AutoFDO 对象。 [实际名单](ffmpeg.order) · [A1/A2/E0/E1 对照](LLVM_ORDERFILE_COMPARISON.tsv) · [结果](REPORT.md)
+**已冻结，PASS_WITH_OPEN_ISSUES。** 工作流基于保留的 FFmpeg 8.0.1 ARMv7l H.264 构建，从源码重编 93 个 Temporal C TU，训练生成 profraw，经 LLVM 22.1.8 merge/order 和符号身份检查生成 `ffmpeg.order`。Release 链接复用锁定的 AutoFDO 对象。归档包含各阶段回执，完整入口日志缺少可归档原件。 [实际名单](ffmpeg.order) · [实验验收](REPORT.md) · [v0.2 TODO](V0.2_TODO.md)
+
+固定输入下，纯 Orderfile 使 4 KiB/64 KiB 启动页减少 **53.57%/80%**，加权调用距离增加 **41.93%**。单独启用 CDSort 使距离减少 **77.63%**。组合 E1 相对 A1 保持相同启动页降幅，距离减少 **74.15%**，相对只启用 CDSort 的 A2 则增加 **15.55%**。这些是静态布局指标，实机性能为 **UNKNOWN**。 [四组对照 TSV](LLVM_ORDERFILE_COMPARISON.tsv)
 
 ## 一键运行
 
@@ -24,7 +26,7 @@ bash run.sh inputs.env
 
 E0 使用 `-Wl,--symbol-ordering-file=ffmpeg.order`，CDSort OFF。E1 同用新名单并启用 `-Wl,--call-graph-profile-sort=cdsort`。原 Phase 3 的 ASM 产物及 libavutil 沿用，H1 保留在历史结果。 [G0](llvm/g0.json) · [H1 历史结论](../research/phase3/H1_REAL_LINK_REPORT.md)
 
-仅复核公开产物和归档测试结果时运行：
+固定输入的 ELF 或 Map 哈希与冻结基线不符时，工作流以失败结束。报告阶段也要求四组均有明确的字节一致证据。以下命令离线复核归档及门禁的缺失和失配分支。
 
 ```bash
 python3 -B llvm/check.py

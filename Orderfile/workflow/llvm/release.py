@@ -31,6 +31,12 @@ def ordered_names(path):
     return names
 
 
+def verify_frozen_layout(group, actual, frozen):
+    for artifact in ("result.elf", "layout.map"):
+        check(actual.get(artifact) == frozen[artifact],
+              f"{group}: fixed-input byte regression failed for {artifact}")
+
+
 def rank_evidence(inputs, baseline, rows, names):
     """Prove each name via ET_REL offset, frozen Map input span, and final ELF."""
     final = defaultdict(list)
@@ -332,15 +338,14 @@ def main():
             check(read(dest/"ld.argv.json")==argv,"retained fresh link argv changed")
         else:
             linked=link(cfg,files,baseline,argv,outputs,dest,selected)
+        verify_frozen_layout(ref_name, linked["hashes"], original_bytes[ref_name][0]["hashes"])
         metrics=audit(group,dest,retained,cfg,argv,selected,bindings,ref,fixture,src,prior,arm)
         loaded=codec_path(plot,group,dest/"result.elf")
         oracle(Path(cfg["sysroot"]),util,harness,training,held,loaded,plot)
         oracle_path = plot/"oracle-frames.tsv"
         oracle_path.write_text(oracle_path.read_text().replace("R-H1_sha256","actual_sha256",1))
-        historical=original_bytes[ref_name][0]["hashes"]
         metrics.update({"evidence":"FRESH_LINK", "oracle":read(plot/"qemu-oracle.json"),"link":linked,"cdsort_on":cdsort,
-                        "historical_elf_byte_match":historical["result.elf"]==linked["hashes"]["result.elf"],
-                        "historical_map_byte_match":historical["layout.map"]==linked["hashes"]["layout.map"]})
+                        "historical_elf_byte_match":True,"historical_map_byte_match":True})
         if results:
             check(metrics["metrics"]["text_bytes"]<=results["baseline"]["metrics"]["text_bytes"]
                   and all(metrics["size"][x]<=results["baseline"]["size"][x] for x in ("thunks","thunk_bytes")),
