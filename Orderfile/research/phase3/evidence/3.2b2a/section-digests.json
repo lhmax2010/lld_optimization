@@ -1,0 +1,38 @@
+{
+  "R-A1": {
+    ".ARM.exidx": {
+      "sha256": "5edf7addee653766225601d668c295fd246a1e6730756d4c6a263a407349f62a",
+      "size": 10872
+    },
+    ".ARM.extab": {
+      "sha256": "cac5bc6482f0bdbde6611c516d9a81f43e9b2ca7d5ee70ee32785a52739d7bad",
+      "size": 1472
+    },
+    ".relro_padding": {
+      "sha256": "NA_NOBITS",
+      "size": 1236
+    },
+    ".text": {
+      "sha256": "a712d242f96c2afece8b87ae7d200b4b9dbd5c4ee6876cfb652bb3f180485d55",
+      "size": 3372792
+    }
+  },
+  "R-E0": {
+    ".ARM.exidx": {
+      "sha256": "34bf9ab4e22fdba5ea715d9d42037bc957153f36fe6557d88920dc4e66d6d4dd",
+      "size": 10880
+    },
+    ".ARM.extab": {
+      "sha256": "cac5bc6482f0bdbde6611c516d9a81f43e9b2ca7d5ee70ee32785a52739d7bad",
+      "size": 1472
+    },
+    ".relro_padding": {
+      "sha256": "NA_NOBITS",
+      "size": 1284
+    },
+    ".text": {
+      "sha256": "6cc38d09f7ba9f9df494df8f0b3c232cacae16ba39375b90f6ea4e7a1ae6e553",
+      "size": 3372744
+    }
+  }
+}

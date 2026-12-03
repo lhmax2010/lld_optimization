@@ -1,0 +1,45 @@
+metric	unit	R-A1	R-E0	E0_minus_A1	scope
+validated_repeated_links	links	3	3	0	R-A1 archived and independently revalidated; R-E0 relinked
+exact_retained_order_names	functions	199	199	0	same list as counterfactual for R-A1
+ranked_section_inversions	pairs	8699	0	-8699	19,701 distinct comparable same-default-ISD pairs per group
+consecutive_ordered_text_input_sections	sections	0	199	199	prefix among nonempty nonsynthetic .text Map inputs
+startup_functions_bytes_union	B	156428	156428	0	frozen 158 pre-first-frame release functions
+startup_functions_4096_va_pages	pages	84	39	-45	frozen 158 pre-first-frame release functions
+startup_functions_4096_file_pages	pages	84	39	-45	frozen 158 pre-first-frame release functions
+startup_functions_65536_va_pages	pages	20	4	-16	frozen 158 pre-first-frame release functions
+startup_functions_65536_file_pages	pages	20	4	-16	frozen 158 pre-first-frame release functions
+all_ordered_functions_bytes_union	B	169896	169896	0	199 full exact release functions
+all_ordered_functions_4096_va_pages	pages	89	43	-46	199 full exact release functions
+all_ordered_functions_4096_file_pages	pages	89	43	-46	199 full exact release functions
+all_ordered_functions_65536_va_pages	pages	21	4	-17	199 full exact release functions
+all_ordered_functions_65536_file_pages	pages	21	4	-17	199 full exact release functions
+startup_release_text_coverage	percent	4.637938	4.638004	0.000066	fixed byte union divided by each final .text size
+weighted_start_distance_mean	B	160144.918836	222727.212864	62582.294028	87 retained CGProfile edges, total weight 1306; midpoint is legacy caller-center to callee-start
+weighted_midpoint_distance_mean	B	150991.753446	214301.977029	63310.223583	87 retained CGProfile edges, total weight 1306; midpoint is legacy caller-center to callee-start
+weighted_both_centers_distance_mean	B	151427.438744	216211.818530	64784.379786	87 retained CGProfile edges, total weight 1306; midpoint is legacy caller-center to callee-start
+adjacent_edges	edges	13	17	4	87 retained CGProfile edges, total weight 1306; midpoint is legacy caller-center to callee-start
+top_CABAC_start_distance	B	41032	41032	0	weight 324; ff_h264_decode_mb_cabac to get_cabac_noinline
+top_CABAC_midpoint_distance	B	20516	20516	0	weight 324; ff_h264_decode_mb_cabac to get_cabac_noinline
+top_CABAC_both_centers_distance	B	20612.000000	20612.000000	0.000000	weight 324; ff_h264_decode_mb_cabac to get_cabac_noinline
+top_CABAC_gap	B	0	0	0	weight 324; ff_h264_decode_mb_cabac to get_cabac_noinline
+text_bytes	B	3372792	3372744	-48	same frozen input set
+text_padding_bytes	B	1098	1050	-48	same frozen input set
+thunk_count	thunks	22	22	0	same frozen input set
+thunk_bytes	B	264	264	0	same frozen input set
+arm_exidx_bytes	B	10872	10880	8	same frozen input set
+arm_extab_bytes	B	1472	1472	0	same frozen input set
+elf_bytes	B	23422660	23422612	-48	same frozen input set
+link_wall_ms_median	ms	70.956788	97.709261	26.752473	historical A1 and current E0 time
+link_peak_rss_kib_max	KiB	141332	133788	-7544	historical A1 and current E0 time
+interworking_thunks	thunks	22	22	0	Thumb-to-ARM PLT confirmed by final instructions
+range_only_thunks	thunks	0	0	0	no range-only thunk found in branch audit
+effective_unwind_sections	sections	4564	4564	0	all normalized descriptors agree
+abi_contract_fields_changed	fields	0	0	0	dynamic symbols/versions/NEEDED/flags/attributes/relocs
+executable_PT_LOAD_file_bytes	B	3377328	3377280	-48	one R-X segment, 4K p_align
+executable_PT_LOAD_4096_file_pages	pages	826	826	0	full executable mapping
+executable_PT_LOAD_65536_file_pages	pages	53	53	0	full executable mapping
+CGProfile_original_hot_80pct_4096_file_pages	pages	31	35	4	fixed Phase 3.1 edge endpoints
+CGProfile_all_4096_file_pages	pages	74	70	-4	fixed Phase 3.1 edge endpoints
+CGProfile_original_hot_80pct_65536_file_pages	pages	6	6	0	fixed Phase 3.1 edge endpoints
+CGProfile_all_65536_file_pages	pages	9	11	2	fixed Phase 3.1 edge endpoints
+qemu_functional_decode	status	PASS	PASS	NA	100/17 frames, dimensions and format; frame bytes unavailable from null sink

@@ -16,6 +16,7 @@
 | Phase 3.2a · ARM32 Temporal Runtime | T0–T3 通过，ARMv7l QEMU 的真实 profraw、merge/show/order 可复现 | [功能验收](research/phase3/PHASE3_2A_TEMPORAL_RUNTIME_REPORT.md) · [试验回执](research/phase3/evidence/3.2a/run/results.json) |
 | Phase 3.2b-1 · FFmpeg Temporal PoC | QEMU 真 profile 与解码验证通过，Release 身份门禁未达标，E0/E1/F0 HOLD | [阶段报告](research/phase3/PHASE3_2B1_REPORT.md) · [映射](research/phase3/FUNCTION_IDENTITY_MAPPING.md) |
 | Phase 3.2b-1R · Function Identity Compatibility | 名称与已知字节门禁通过，E0 CONDITIONAL GO，E1 待 E0 实验通过，F0 HOLD | [验收报告](research/phase3/IDENTITY_COMPATIBILITY_REPORT.md) · [对照](research/phase3/IDENTITY_COMPATIBILITY_COMPARISON.tsv) |
+| Phase 3.2b-2a · Real Temporal E0 | 明确节序与首帧页覆盖改善，原调用边距离增加，E1 CONDITIONAL GO，F0 HOLD | [E0 报告](research/phase3/PHASE3_2B2A_E0_REPORT.md) · [布局与体积](research/phase3/E0_LAYOUT_COMPARISON.tsv) |
 | 后续阶段 | 待单独授权 | [计划](research/phase2/PHASE3_EXECUTION_PLAN.md) |
 
 Phase 3.1 固定 FFmpeg 8.0.1 ARMv7l AutoFDO 对象，仅切换 CDSort。87 条同域节对的加权中点距离下降 77.63%，固定热点页覆盖由 31/6 变为 26/3（4 KiB/64 KiB）。.text、thunk 数量和体积不变。运行期收益为 UNKNOWN。

@@ -1,0 +1,64 @@
+{
+  "A1_argv_sha256": "4d8b8166875d417b7628291ee39fcb83de8d9228691baf68176f6db109dcbc36",
+  "A1_build_id": "9d619e93c73f382f526b1ba153cdb5095dcd080a",
+  "A1_elf_sha256": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120",
+  "A1_map_sha256": "e587f1ecc377e5d772197173f1fe83d837f8c4d2e375aff1dbae1301673168ee",
+  "acceptance": {
+    "new_unexplained_thunk_kind": "HOLD",
+    "no_text_growth": true,
+    "no_thunk_count_or_byte_growth": true,
+    "required_repeated_links": 3,
+    "unexpected_link_warning": "HOLD"
+  },
+  "archived_A1_repetitions_verified": 3,
+  "args_delta": [
+    "--symbol-ordering-file=@RUN@/E0.order"
+  ],
+  "excluded_inline_only": [
+    "_ZL15vlc_common_initP3VLCiiPP7VLCcodei.__uniq.229407523006446259166924310423479240139",
+    "_ZL19init_dequant_tablesP3PPSPK3SPS.__uniq.35381650120998527721471358555147152607",
+    "_ZL22codec_parameters_resetP17AVCodecParameters.__uniq.185441620652484654134611615364683722825",
+    "_ZL31codec_parameters_copy_side_dataPP16AVPacketSideDataPiPKS_i.__uniq.185441620652484654134611615364683722825"
+  ],
+  "excluded_markers": [
+    "av_poc_phase_end",
+    "av_poc_phase_first_frame",
+    "av_poc_phase_flush",
+    "av_poc_phase_open"
+  ],
+  "f0_conflict_sha256": "0bf0edee629890f3540a398b1b95c24a95de4ca33aafe11cddaf409becaf9d3d",
+  "fixed_startup_symbols": 158,
+  "input_file_lock_sha256": "5965df23358fd9bb8347dae8478026b520089d3010583b6bdb34e1b0ccd0d933",
+  "limits": {
+    "builds": 0,
+    "maximum_links": 6,
+    "minimum_scratch_available_gib": 1,
+    "peak_rss_kib_per_link": 1048576,
+    "vsize_limit_kib": 2097152,
+    "wall_seconds_per_link": 30
+  },
+  "locked_direct_object_count": 367,
+  "order_sha256": "36a618ea748df5ef25c3069ee9a62731bc982d0f8a882095eb5e717cad0f8152",
+  "original_90_percent_gates": {
+    "canonical": {
+      "denominator": 203,
+      "exact": 199,
+      "known_training_bytes": 284088,
+      "mapped_training_bytes": 279492,
+      "profile_order_sha256": "99b2c0465bab8a1448ab9fdd2fd3de5c1b87ab0a8222ec47492259f9d3d83c97"
+    },
+    "startup": {
+      "denominator": 162,
+      "exact": 158,
+      "known_training_bytes": 277896,
+      "mapped_training_bytes": 274320,
+      "profile_order_sha256": "652a91bd3bff3193221b5095ba2370454ad79c65e43702b9a56efa5673f94910"
+    }
+  },
+  "original_order_sha256": "99b2c0465bab8a1448ab9fdd2fd3de5c1b87ab0a8222ec47492259f9d3d83c97",
+  "profile_sha256": "0202bb9e99ca2c0023a7ae51156db254733423911d009d012882a680496276cb",
+  "rank_count": 199,
+  "selector": "keep canonical llvm-profdata order, omit source comments, remove only four named PoC markers and four inline-only names, preserve all remaining ranks",
+  "startup_set_sha256": "0c49771536a5b9c94bd5815412f553af3f0e96f8491cb31c5274a7e6f372e1bd",
+  "status": "PASS"
+}

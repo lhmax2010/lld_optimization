@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "actual_dso_open": "openat(AT_FDCWD, \"@RUN@/null-smoke/R-A1/libavcodec.so.62\", O_RDONLY|O_CLOEXEC) = 3",
+      "frame_bytes_sha256": "UNKNOWN (retained binary uses a null output sink)",
+      "frames": 100,
+      "input": "AUD_MW_E.264",
+      "loaded_dso_sha256": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120",
+      "pixel_format": "yuv420p",
+      "size": "176x144"
+    },
+    {
+      "actual_dso_open": "openat(AT_FDCWD, \"@RUN@/null-smoke/R-A1/libavcodec.so.62\", O_RDONLY|O_CLOEXEC) = 3",
+      "frame_bytes_sha256": "UNKNOWN (retained binary uses a null output sink)",
+      "frames": 17,
+      "input": "SVA_BA1_B.264",
+      "loaded_dso_sha256": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120",
+      "pixel_format": "yuv420p",
+      "size": "176x144"
+    }
+  ],
+  "input_launcher_sha256": "0cc6177102249eec574fed2d1438711508e28a69e19af1cac9ff29b06e47423b",
+  "scope": "functional CLI decode only"
+}

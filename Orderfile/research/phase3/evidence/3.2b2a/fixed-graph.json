@@ -1,0 +1,105 @@
+{
+  "edges": 87,
+  "weight": 1306,
+  "source_sha256": "8c2fbc5934b7aa2b69c97063107502e674ca34986fa76d950b4191941f026400",
+  "legacy_distance": "caller input section midpoint to callee section start",
+  "top_CABAC": {
+    "caller_input": "libavcodec/h264_cabac.o:(.text.hot.ff_h264_decode_mb_cabac)",
+    "callee_input": "libavcodec/h264_cabac.o:(.text.hot._ZL18get_cabac_noinlineP12CABACContextPh.__uniq.27894887720519182085624620829320312160)",
+    "weight": 324,
+    "R-A1_caller_va": 1222548,
+    "R-A1_callee_va": 1263580,
+    "R-A1_start_distance": 41032,
+    "R-A1_midpoint_distance": 20516,
+    "R-A1_both_centers_distance": 20612.0,
+    "R-A1_gap": 0,
+    "R-E0_caller_va": 1366452,
+    "R-E0_callee_va": 1407484,
+    "R-E0_start_distance": 41032,
+    "R-E0_midpoint_distance": 20516,
+    "R-E0_both_centers_distance": 20612.0,
+    "R-E0_gap": 0
+  },
+  "groups": {
+    "R-A1": {
+      "weighted_midpoint_distance_mean": 150991.75344563552,
+      "weighted_both_centers_distance_mean": 151427.43874425726,
+      "weighted_start_distance_mean": 160144.9188361409,
+      "adjacent_edges": 13,
+      "original_hot_80pct_endpoint_pages": {
+        "evidence": "DERIVED",
+        "virtual_bytes": 93442,
+        "file_mapping_complete": true,
+        "sizes": {
+          "4096": {
+            "va_pages": 31,
+            "file_pages": 31,
+            "known_file_pages": 31
+          },
+          "65536": {
+            "va_pages": 6,
+            "file_pages": 6,
+            "known_file_pages": 6
+          }
+        }
+      },
+      "all_endpoint_pages": {
+        "evidence": "DERIVED",
+        "virtual_bytes": 184022,
+        "file_mapping_complete": true,
+        "sizes": {
+          "4096": {
+            "va_pages": 74,
+            "file_pages": 74,
+            "known_file_pages": 74
+          },
+          "65536": {
+            "va_pages": 9,
+            "file_pages": 9,
+            "known_file_pages": 9
+          }
+        }
+      }
+    },
+    "R-E0": {
+      "weighted_midpoint_distance_mean": 214301.97702909648,
+      "weighted_both_centers_distance_mean": 216211.81852986218,
+      "weighted_start_distance_mean": 222727.21286370596,
+      "adjacent_edges": 17,
+      "original_hot_80pct_endpoint_pages": {
+        "evidence": "DERIVED",
+        "virtual_bytes": 93442,
+        "file_mapping_complete": true,
+        "sizes": {
+          "4096": {
+            "va_pages": 35,
+            "file_pages": 35,
+            "known_file_pages": 35
+          },
+          "65536": {
+            "va_pages": 6,
+            "file_pages": 6,
+            "known_file_pages": 6
+          }
+        }
+      },
+      "all_endpoint_pages": {
+        "evidence": "DERIVED",
+        "virtual_bytes": 184022,
+        "file_mapping_complete": true,
+        "sizes": {
+          "4096": {
+            "va_pages": 70,
+            "file_pages": 70,
+            "known_file_pages": 70
+          },
+          "65536": {
+            "va_pages": 11,
+            "file_pages": 11,
+            "known_file_pages": 11
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "A1": 3,
+  "E0": 3,
+  "E0_hashes": {
+    "dependency-paths.json": "0331b0f9c0723838faf89a4832ab38c6f01bc7562a64f9faac8c3e136c59b43d",
+    "layout.map": "bdd64d0e06edd448202829700b93b700827fe09ffb28fed9b8faff22ab6f9b13",
+    "ld.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ld.stdout.txt": "b4883124b1b0f13b81ed826e47f7c591ef411510decc288e25d838dde3d69eeb",
+    "link.d": "107f508d8e79aae5f5becb8cd401a9dc3bc4b03f3433a1873f33b09b1cc78a04",
+    "result.elf": "bbf86ddabdfbce3903cde54add009c7f3354b5f5f03d0f20591abb3c6baa4f62"
+  },
+  "status": "PASS"
+}

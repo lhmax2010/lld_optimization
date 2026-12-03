@@ -1,0 +1,1393 @@
+{
+  "R-A1": {
+    "all_ordered_functions": {
+      "evidence": "DERIVED",
+      "file_mapping_complete": true,
+      "sizes": {
+        "4096": {
+          "file_pages": 89,
+          "known_file_pages": 89,
+          "va_pages": 89
+        },
+        "65536": {
+          "file_pages": 21,
+          "known_file_pages": 21,
+          "va_pages": 21
+        }
+      },
+      "virtual_bytes": 169896
+    },
+    "counterfactual": true,
+    "first_ranked_prefix_count": 0,
+    "orderable_names_exact_et_rel_map_elf": 199,
+    "same_default_isd_pair_counts": {
+      "address_ties": 0,
+      "comparable": 19701,
+      "inversions": 8699,
+      "rank_ties": 0
+    },
+    "startup_functions": {
+      "evidence": "DERIVED",
+      "file_mapping_complete": true,
+      "sizes": {
+        "4096": {
+          "file_pages": 84,
+          "known_file_pages": 84,
+          "va_pages": 84
+        },
+        "65536": {
+          "file_pages": 20,
+          "known_file_pages": 20,
+          "va_pages": 20
+        }
+      },
+      "virtual_bytes": 156428
+    },
+    "startup_sections": {
+      "evidence": "DERIVED",
+      "file_mapping_complete": true,
+      "sizes": {
+        "4096": {
+          "file_pages": 84,
+          "known_file_pages": 84,
+          "va_pages": 84
+        },
+        "65536": {
+          "file_pages": 20,
+          "known_file_pages": 20,
+          "va_pages": 20
+        }
+      },
+      "virtual_bytes": 156428
+    },
+    "unique_ranked_sections": 199,
+    "validator": {
+      "capability": {
+        "argv_complete": true,
+        "features": {
+          "bp_compression": {
+            "configuration": {
+              "evidence": "DIRECT",
+              "value": "none"
+            },
+            "effect": {
+              "evidence": "DERIVED",
+              "status": "DISABLED_BY_CONFIGURATION"
+            },
+            "option_listed_in_help": true,
+            "support": {
+              "evidence": "DIRECT",
+              "status": "ADVERTISED"
+            }
+          },
+          "bp_startup": {
+            "configuration": {
+              "evidence": "DIRECT",
+              "value": "none"
+            },
+            "effect": {
+              "evidence": "DERIVED",
+              "status": "DISABLED_BY_CONFIGURATION"
+            },
+            "option_listed_in_help": true,
+            "support": {
+              "evidence": "DIRECT",
+              "status": "ADVERTISED"
+            }
+          },
+          "cdsort": {
+            "configuration": {
+              "evidence": "DIRECT",
+              "value": "none"
+            },
+            "effect": {
+              "evidence": "DERIVED",
+              "status": "DISABLED_BY_CONFIGURATION"
+            },
+            "option_listed_in_help": true,
+            "support": {
+              "evidence": "DIRECT",
+              "status": "ADVERTISED"
+            }
+          },
+          "orderfile": {
+            "configuration": {
+              "evidence": "DERIVED",
+              "value": "none"
+            },
+            "effect": {
+              "evidence": "DERIVED",
+              "status": "DISABLED_BY_CONFIGURATION"
+            },
+            "option_listed_in_help": true,
+            "support": {
+              "evidence": "DIRECT",
+              "status": "ADVERTISED"
+            }
+          },
+          "print_symbol_order": {
+            "configuration": {
+              "evidence": "DERIVED",
+              "value": "none"
+            },
+            "effect": {
+              "evidence": "UNKNOWN",
+              "status": "UNKNOWN"
+            },
+            "option_listed_in_help": true,
+            "support": {
+              "evidence": "DIRECT",
+              "status": "ADVERTISED"
+            }
+          },
+          "temporal_profile": {
+            "configuration": {
+              "evidence": "DERIVED",
+              "value": "none"
+            },
+            "effect": {
+              "evidence": "UNKNOWN",
+              "status": "UNKNOWN"
+            },
+            "option_listed_in_help": true,
+            "support": {
+              "evidence": "DIRECT",
+              "status": "ADVERTISED"
+            }
+          }
+        },
+        "id": "ffmpeg-E0-lld",
+        "linker_sha256": "8b078d75bfd4a07f8e713ccd714b90091690393b7d2f5183f2a5f1ae49e19a65",
+        "orderfile_binding": "UNKNOWN",
+        "print_symbol_order_scope": {
+          "evidence": "DERIVED",
+          "value": "hfsort"
+        },
+        "semantics": "tizen-llvm-22.1.8-de305f2",
+        "symbol_order_warnings": {
+          "evidence": "DERIVED",
+          "value": true
+        },
+        "version": "LLD 22.1.8 (compatible with GNU linkers)"
+      },
+      "identity": {
+        "argv_output_path_binding": "DIRECT",
+        "build_id": "9d619e93c73f382f526b1ba153cdb5095dcd080a",
+        "debuginfo_checks": [],
+        "elf_class": 32,
+        "elf_type": 3,
+        "evidence": "DIRECT",
+        "machine": 40,
+        "symbol_source": "elf .symtab"
+      },
+      "isd_compliance": {
+        "address_ties": 0,
+        "comparable": 0,
+        "cross_isd_pairs": 0,
+        "groups": [],
+        "inversion_rate": null,
+        "inversions": 0,
+        "rank_ties": 0,
+        "ranked_sections": [],
+        "source": "DERIVED",
+        "status": "UNKNOWN",
+        "unknown_isd_sections": 0,
+        "unmapped_or_ambiguous_entries": 199
+      },
+      "page_footprint": {
+        "executable_load": {
+          "evidence": "DERIVED",
+          "file_mapping_complete": true,
+          "sizes": {
+            "4096": {
+              "file_pages": 826,
+              "known_file_pages": 826,
+              "va_pages": 826
+            },
+            "65536": {
+              "file_pages": 53,
+              "known_file_pages": 53,
+              "va_pages": 53
+            }
+          },
+          "virtual_bytes": 3377328
+        },
+        "matched_functions": {
+          "evidence": "DERIVED",
+          "file_mapping_complete": true,
+          "lower_bound": false,
+          "scope": "unique final exact function ranges with known nonzero size",
+          "sizes": {
+            "4096": {
+              "file_pages": 89,
+              "known_file_pages": 89,
+              "va_pages": 89
+            },
+            "65536": {
+              "file_pages": 21,
+              "known_file_pages": 21,
+              "va_pages": 21
+            }
+          },
+          "virtual_bytes": 169896
+        }
+      },
+      "repeated_output_sha256": {
+        "REPORT.md": "b43c68eec376ef0b66187556715bf8e1c3939e286eb52a95d35594a965fa0552",
+        "entries.tsv": "977caa9763e6a37e67eed35b8a7ed4bd0c49440eee8de6caf28e2edb84056089",
+        "report.json": "c11e13e8e34c3497cbfd5a46d2cac4743a0d5760a99973a7a7f262d409324c65"
+      },
+      "summary": {
+        "M": 199,
+        "N": 199,
+        "O": 0,
+        "U": 199,
+        "blank": 0,
+        "comment": 0,
+        "duplicate": 0,
+        "effective_evidence": "UNKNOWN",
+        "effective_lower_bound": 0.0,
+        "matches": {
+          "EXACT_UNIQUE": 199
+        },
+        "raw_exact": 1.0,
+        "raw_lines": 199,
+        "unresolved": 1.0
+      }
+    }
+  },
+  "R-E0": {
+    "all_ordered_functions": {
+      "evidence": "DERIVED",
+      "file_mapping_complete": true,
+      "sizes": {
+        "4096": {
+          "file_pages": 43,
+          "known_file_pages": 43,
+          "va_pages": 43
+        },
+        "65536": {
+          "file_pages": 4,
+          "known_file_pages": 4,
+          "va_pages": 4
+        }
+      },
+      "virtual_bytes": 169896
+    },
+    "counterfactual": false,
+    "first_ranked_prefix_count": 199,
+    "orderable_names_exact_et_rel_map_elf": 199,
+    "same_default_isd_pair_counts": {
+      "address_ties": 0,
+      "comparable": 19701,
+      "inversions": 0,
+      "rank_ties": 0
+    },
+    "startup_functions": {
+      "evidence": "DERIVED",
+      "file_mapping_complete": true,
+      "sizes": {
+        "4096": {
+          "file_pages": 39,
+          "known_file_pages": 39,
+          "va_pages": 39
+        },
+        "65536": {
+          "file_pages": 4,
+          "known_file_pages": 4,
+          "va_pages": 4
+        }
+      },
+      "virtual_bytes": 156428
+    },
+    "startup_sections": {
+      "evidence": "DERIVED",
+      "file_mapping_complete": true,
+      "sizes": {
+        "4096": {
+          "file_pages": 39,
+          "known_file_pages": 39,
+          "va_pages": 39
+        },
+        "65536": {
+          "file_pages": 4,
+          "known_file_pages": 4,
+          "va_pages": 4
+        }
+      },
+      "virtual_bytes": 156428
+    },
+    "unique_ranked_sections": 199,
+    "validator": {
+      "capability": {
+        "argv_complete": true,
+        "features": {
+          "bp_compression": {
+            "configuration": {
+              "evidence": "DIRECT",
+              "value": "none"
+            },
+            "effect": {
+              "evidence": "DERIVED",
+              "status": "DISABLED_BY_CONFIGURATION"
+            },
+            "option_listed_in_help": true,
+            "support": {
+              "evidence": "DIRECT",
+              "status": "ADVERTISED"
+            }
+          },
+          "bp_startup": {
+            "configuration": {
+              "evidence": "DIRECT",
+              "value": "none"
+            },
+            "effect": {
+              "evidence": "DERIVED",
+              "status": "DISABLED_BY_CONFIGURATION"
+            },
+            "option_listed_in_help": true,
+            "support": {
+              "evidence": "DIRECT",
+              "status": "ADVERTISED"
+            }
+          },
+          "cdsort": {
+            "configuration": {
+              "evidence": "DIRECT",
+              "value": "none"
+            },
+            "effect": {
+              "evidence": "DERIVED",
+              "status": "DISABLED_BY_CONFIGURATION"
+            },
+            "option_listed_in_help": true,
+            "support": {
+              "evidence": "DIRECT",
+              "status": "ADVERTISED"
+            }
+          },
+          "orderfile": {
+            "configuration": {
+              "evidence": "DIRECT",
+              "value": "@RUN@/E0.order"
+            },
+            "effect": {
+              "evidence": "UNKNOWN",
+              "status": "UNKNOWN"
+            },
+            "option_listed_in_help": true,
+            "support": {
+              "evidence": "DIRECT",
+              "status": "ADVERTISED"
+            }
+          },
+          "print_symbol_order": {
+            "configuration": {
+              "evidence": "DERIVED",
+              "value": "none"
+            },
+            "effect": {
+              "evidence": "UNKNOWN",
+              "status": "UNKNOWN"
+            },
+            "option_listed_in_help": true,
+            "support": {
+              "evidence": "DIRECT",
+              "status": "ADVERTISED"
+            }
+          },
+          "temporal_profile": {
+            "configuration": {
+              "evidence": "DERIVED",
+              "value": "none"
+            },
+            "effect": {
+              "evidence": "UNKNOWN",
+              "status": "UNKNOWN"
+            },
+            "option_listed_in_help": true,
+            "support": {
+              "evidence": "DIRECT",
+              "status": "ADVERTISED"
+            }
+          }
+        },
+        "id": "ffmpeg-E0-lld",
+        "linker_sha256": "8b078d75bfd4a07f8e713ccd714b90091690393b7d2f5183f2a5f1ae49e19a65",
+        "orderfile_binding": "DIRECT",
+        "print_symbol_order_scope": {
+          "evidence": "DERIVED",
+          "value": "hfsort"
+        },
+        "semantics": "tizen-llvm-22.1.8-de305f2",
+        "symbol_order_warnings": {
+          "evidence": "DERIVED",
+          "value": true
+        },
+        "version": "LLD 22.1.8 (compatible with GNU linkers)"
+      },
+      "identity": {
+        "argv_output_path_binding": "DIRECT",
+        "build_id": "5b73431331406f7b14cec8daf4b94df9a0ac8257",
+        "debuginfo_checks": [],
+        "elf_class": 32,
+        "elf_type": 3,
+        "evidence": "DIRECT",
+        "machine": 40,
+        "symbol_source": "elf .symtab"
+      },
+      "isd_compliance": {
+        "address_ties": 0,
+        "comparable": 7503,
+        "cross_isd_pairs": 0,
+        "groups": [
+          {
+            "address_ties": 0,
+            "comparable": 7503,
+            "evidence": "DIRECT",
+            "inversions": 0,
+            "isd": "default-.text",
+            "output": ".text",
+            "output_map_row": 1919,
+            "rank_ties": 0,
+            "references": [
+              "DERIVED: Full consumed inputs inspected; only GNU GROUP/OUTPUT_FORMAT scripts and a symbol version script. No SECTIONS or text prefix retention; 22.1.8 lld/ELF/LinkerScript.cpp:77-104 and OutputSections.cpp:105-112."
+            ],
+            "sections": 123
+          }
+        ],
+        "inversion_rate": 0.0,
+        "inversions": 0,
+        "rank_ties": 0,
+        "ranked_sections": [
+          {
+            "address": 580288,
+            "input": "libavcodec/allcodecs.o:(.text.avcodec_find_decoder)",
+            "map_row": 1920,
+            "output": ".text",
+            "rank": 0
+          },
+          {
+            "address": 580608,
+            "input": "libavcodec/options.o:(.text.avcodec_alloc_context3)",
+            "map_row": 1928,
+            "output": ".text",
+            "rank": 2
+          },
+          {
+            "address": 581024,
+            "input": "libavcodec/parser.o:(.text.av_parser_init)",
+            "map_row": 1932,
+            "output": ".text",
+            "rank": 3
+          },
+          {
+            "address": 581240,
+            "input": "libavcodec/parsers.o:(.text.av_parser_iterate)",
+            "map_row": 1936,
+            "output": ".text",
+            "rank": 4
+          },
+          {
+            "address": 581396,
+            "input": "libavcodec/h264dsp.o:(.text.unlikely.ff_h264dsp_init)",
+            "map_row": 1944,
+            "output": ".text",
+            "rank": 6
+          },
+          {
+            "address": 583680,
+            "input": "libavcodec/arm/h264dsp_init_arm.o:(.text.unlikely.ff_h264dsp_init_arm)",
+            "map_row": 1952,
+            "output": ".text",
+            "rank": 7
+          },
+          {
+            "address": 583796,
+            "input": "libavcodec/avcodec.o:(.text.avcodec_open2)",
+            "map_row": 1956,
+            "output": ".text",
+            "rank": 8
+          },
+          {
+            "address": 585344,
+            "input": "libavcodec/decode.o:(.text.ff_decode_internal_alloc)",
+            "map_row": 1962,
+            "output": ".text",
+            "rank": 9
+          },
+          {
+            "address": 585400,
+            "input": "libavcodec/packet.o:(.text.unlikely.av_packet_alloc)",
+            "map_row": 1966,
+            "output": ".text",
+            "rank": 10
+          },
+          {
+            "address": 585520,
+            "input": "libavcodec/codec_desc.o:(.text.avcodec_descriptor_get)",
+            "map_row": 1970,
+            "output": ".text",
+            "rank": 11
+          },
+          {
+            "address": 585632,
+            "input": "libavcodec/decode.o:(.text.ff_decode_preinit)",
+            "map_row": 1974,
+            "output": ".text",
+            "rank": 12
+          },
+          {
+            "address": 586492,
+            "input": "libavcodec/bsf.o:(.text.av_bsf_list_parse_str)",
+            "map_row": 1978,
+            "output": ".text",
+            "rank": 13
+          },
+          {
+            "address": 586944,
+            "input": "libavcodec/bsf.o:(.text.av_bsf_alloc)",
+            "map_row": 1982,
+            "output": ".text",
+            "rank": 14
+          },
+          {
+            "address": 587104,
+            "input": "libavcodec/codec_par.o:(.text.avcodec_parameters_alloc)",
+            "map_row": 1986,
+            "output": ".text",
+            "rank": 15
+          },
+          {
+            "address": 587288,
+            "input": "libavcodec/packet.o:(.text.av_packet_side_data_free)",
+            "map_row": 1990,
+            "output": ".text",
+            "rank": 16
+          },
+          {
+            "address": 587376,
+            "input": "libavcodec/codec_par.o:(.text.avcodec_parameters_from_context)",
+            "map_row": 1994,
+            "output": ".text",
+            "rank": 17
+          },
+          {
+            "address": 587880,
+            "input": "libavcodec/bsf.o:(.text.av_bsf_init)",
+            "map_row": 1998,
+            "output": ".text",
+            "rank": 18
+          },
+          {
+            "address": 588112,
+            "input": "libavcodec/codec_par.o:(.text.avcodec_parameters_copy)",
+            "map_row": 2002,
+            "output": ".text",
+            "rank": 19
+          },
+          {
+            "address": 588656,
+            "input": "libavcodec/lcevcdec.o:(.text.ff_lcevc_alloc)",
+            "map_row": 2010,
+            "output": ".text",
+            "rank": 21
+          },
+          {
+            "address": 588708,
+            "input": "libavcodec/pthread.o:(.text.unlikely.ff_thread_init)",
+            "map_row": 2014,
+            "output": ".text",
+            "rank": 22
+          },
+          {
+            "address": 589464,
+            "input": "libavcodec/h264_sei.o:(.text.unlikely.ff_h264_sei_uninit)",
+            "map_row": 2022,
+            "output": ".text",
+            "rank": 24
+          },
+          {
+            "address": 589540,
+            "input": "libavcodec/h2645_sei.o:(.text.ff_h2645_sei_reset)",
+            "map_row": 2026,
+            "output": ".text",
+            "rank": 25
+          },
+          {
+            "address": 589684,
+            "input": "libavcodec/aom_film_grain.o:(.text.ff_aom_uninit_film_grain_params)",
+            "map_row": 2030,
+            "output": ".text",
+            "rank": 26
+          },
+          {
+            "address": 589796,
+            "input": "libavcodec/h264_cavlc.o:(.text.unlikely.ff_h264_decode_init_vlc)",
+            "map_row": 2034,
+            "output": ".text",
+            "rank": 27
+          },
+          {
+            "address": 590464,
+            "input": "libavcodec/vlc.o:(.text.unlikely.ff_vlc_init_table_sparse)",
+            "map_row": 2038,
+            "output": ".text",
+            "rank": 28
+          },
+          {
+            "address": 591428,
+            "input": "libavcodec/vlc.o:(.text.unlikely.ff_vlc_init_tables_sparse)",
+            "map_row": 2050,
+            "output": ".text",
+            "rank": 31
+          },
+          {
+            "address": 591564,
+            "input": "libavcodec/h264dec.o:(.text.ff_h264_flush_change)",
+            "map_row": 2054,
+            "output": ".text",
+            "rank": 32
+          },
+          {
+            "address": 591784,
+            "input": "libavcodec/h264_refs.o:(.text.unlikely.ff_h264_remove_all_refs)",
+            "map_row": 2058,
+            "output": ".text",
+            "rank": 33
+          },
+          {
+            "address": 592140,
+            "input": "libavcodec/h264_picture.o:(.text.hot.ff_h264_unref_picture)",
+            "map_row": 2062,
+            "output": ".text",
+            "rank": 34
+          },
+          {
+            "address": 592336,
+            "input": "libavcodec/parser.o:(.text.av_parser_parse2)",
+            "map_row": 2066,
+            "output": ".text",
+            "rank": 35
+          },
+          {
+            "address": 593280,
+            "input": "libavcodec/parser.o:(.text.ff_fetch_timestamp)",
+            "map_row": 2070,
+            "output": ".text",
+            "rank": 36
+          },
+          {
+            "address": 599324,
+            "input": "libavcodec/startcode.o:(.text.ff_startcode_find_candidate_c)",
+            "map_row": 2090,
+            "output": ".text",
+            "rank": 39
+          },
+          {
+            "address": 599428,
+            "input": "libavcodec/parser.o:(.text.ff_combine_frame)",
+            "map_row": 2094,
+            "output": ".text",
+            "rank": 40
+          },
+          {
+            "address": 599892,
+            "input": "libavcodec/utils.o:(.text.av_fast_padded_malloc)",
+            "map_row": 2098,
+            "output": ".text",
+            "rank": 41
+          },
+          {
+            "address": 600016,
+            "input": "libavcodec/utils.o:(.text.avpriv_find_start_code)",
+            "map_row": 2102,
+            "output": ".text",
+            "rank": 42
+          },
+          {
+            "address": 600264,
+            "input": "libavcodec/h2645_parse.o:(.text.hot.ff_h2645_extract_rbsp)",
+            "map_row": 2106,
+            "output": ".text",
+            "rank": 43
+          },
+          {
+            "address": 600788,
+            "input": "libavcodec/h264_ps.o:(.text.ff_h264_decode_seq_parameter_set)",
+            "map_row": 2110,
+            "output": ".text",
+            "rank": 44
+          },
+          {
+            "address": 605452,
+            "input": "libavcodec/h264_ps.o:(.text.ff_h264_decode_picture_parameter_set)",
+            "map_row": 2126,
+            "output": ".text",
+            "rank": 45
+          },
+          {
+            "address": 610044,
+            "input": "libavcodec/h264_parse.o:(.text.ff_h264_get_profile)",
+            "map_row": 2138,
+            "output": ".text",
+            "rank": 46
+          },
+          {
+            "address": 610136,
+            "input": "libavcodec/h264_parse.o:(.text.unlikely.ff_h264_init_poc)",
+            "map_row": 2142,
+            "output": ".text",
+            "rank": 47
+          },
+          {
+            "address": 610596,
+            "input": "libavcodec/decode.o:(.text.hot.avcodec_send_packet)",
+            "map_row": 2146,
+            "output": ".text",
+            "rank": 48
+          },
+          {
+            "address": 610780,
+            "input": "libavcodec/avcodec.o:(.text.unlikely.avcodec_is_open)",
+            "map_row": 2150,
+            "output": ".text",
+            "rank": 49
+          },
+          {
+            "address": 610832,
+            "input": "libavcodec/utils.o:(.text.av_codec_is_decoder)",
+            "map_row": 2154,
+            "output": ".text",
+            "rank": 50
+          },
+          {
+            "address": 610888,
+            "input": "libavcodec/packet.o:(.text.hot.av_packet_ref)",
+            "map_row": 2158,
+            "output": ".text",
+            "rank": 51
+          },
+          {
+            "address": 611284,
+            "input": "libavcodec/packet.o:(.text.av_packet_copy_props)",
+            "map_row": 2162,
+            "output": ".text",
+            "rank": 52
+          },
+          {
+            "address": 612648,
+            "input": "libavcodec/decode.o:(.text.unlikely.ff_decode_receive_frame_internal)",
+            "map_row": 2170,
+            "output": ".text",
+            "rank": 54
+          },
+          {
+            "address": 613592,
+            "input": "libavcodec/packet.o:(.text.hot.av_packet_unref)",
+            "map_row": 2174,
+            "output": ".text",
+            "rank": 55
+          },
+          {
+            "address": 613720,
+            "input": "libavcodec/decode.o:(.text.hot.ff_decode_get_packet)",
+            "map_row": 2178,
+            "output": ".text",
+            "rank": 56
+          },
+          {
+            "address": 614160,
+            "input": "libavcodec/bsf.o:(.text.hot.av_bsf_receive_packet)",
+            "map_row": 2182,
+            "output": ".text",
+            "rank": 57
+          },
+          {
+            "address": 614216,
+            "input": "libavcodec/vlc.o:(.text.ff_vlc_init_sparse)",
+            "map_row": 2186,
+            "output": ".text",
+            "rank": 58
+          },
+          {
+            "address": 616172,
+            "input": "libavcodec/bsf.o:(.text.av_bsf_send_packet)",
+            "map_row": 2196,
+            "output": ".text",
+            "rank": 60
+          },
+          {
+            "address": 616312,
+            "input": "libavcodec/packet.o:(.text.unlikely.av_packet_make_refcounted)",
+            "map_row": 2200,
+            "output": ".text",
+            "rank": 61
+          },
+          {
+            "address": 616448,
+            "input": "libavcodec/packet.o:(.text.av_packet_move_ref)",
+            "map_row": 2204,
+            "output": ".text",
+            "rank": 62
+          },
+          {
+            "address": 616584,
+            "input": "libavcodec/packet.o:(.text.av_packet_get_side_data)",
+            "map_row": 2208,
+            "output": ".text",
+            "rank": 63
+          },
+          {
+            "address": 619340,
+            "input": "libavcodec/h2645_parse.o:(.text.hot.ff_h2645_packet_split)",
+            "map_row": 2222,
+            "output": ".text",
+            "rank": 65
+          },
+          {
+            "address": 621124,
+            "input": "libavcodec/h264_slice.o:(.text.hot.ff_h264_queue_decode_slice)",
+            "map_row": 2228,
+            "output": ".text",
+            "rank": 66
+          },
+          {
+            "address": 630040,
+            "input": "libavcodec/h264_parse.o:(.text.hot.ff_h264_parse_ref_count)",
+            "map_row": 2244,
+            "output": ".text",
+            "rank": 67
+          },
+          {
+            "address": 630372,
+            "input": "libavcodec/h264_refs.o:(.text.unlikely.ff_h264_decode_ref_pic_marking)",
+            "map_row": 2248,
+            "output": ".text",
+            "rank": 68
+          },
+          {
+            "address": 631076,
+            "input": "libavcodec/decode.o:(.text.ff_get_format)",
+            "map_row": 2258,
+            "output": ".text",
+            "rank": 70
+          },
+          {
+            "address": 631940,
+            "input": "libavcodec/decode.o:(.text.ff_hwaccel_uninit)",
+            "map_row": 2262,
+            "output": ".text",
+            "rank": 71
+          },
+          {
+            "address": 632028,
+            "input": "libavcodec/decode.o:(.text.avcodec_default_get_format)",
+            "map_row": 2266,
+            "output": ".text",
+            "rank": 72
+          },
+          {
+            "address": 634100,
+            "input": "libavcodec/utils.o:(.text.ff_set_sar)",
+            "map_row": 2276,
+            "output": ".text",
+            "rank": 74
+          },
+          {
+            "address": 634204,
+            "input": "libavcodec/h264dec.o:(.text.ff_h264_free_tables)",
+            "map_row": 2280,
+            "output": ".text",
+            "rank": 75
+          },
+          {
+            "address": 634596,
+            "input": "libavcodec/h264dec.o:(.text.hot.ff_h264_alloc_tables)",
+            "map_row": 2284,
+            "output": ".text",
+            "rank": 76
+          },
+          {
+            "address": 635344,
+            "input": "libavcodec/h264chroma.o:(.text.unlikely.ff_h264chroma_init)",
+            "map_row": 2288,
+            "output": ".text",
+            "rank": 77
+          },
+          {
+            "address": 635556,
+            "input": "libavcodec/arm/h264chroma_init_arm.o:(.text.unlikely.ff_h264chroma_init_arm)",
+            "map_row": 2292,
+            "output": ".text",
+            "rank": 78
+          },
+          {
+            "address": 635692,
+            "input": "libavcodec/h264qpel.o:(.text.unlikely.ff_h264qpel_init)",
+            "map_row": 2296,
+            "output": ".text",
+            "rank": 79
+          },
+          {
+            "address": 638992,
+            "input": "libavcodec/arm/h264qpel_init_arm.o:(.text.unlikely.ff_h264qpel_init_arm)",
+            "map_row": 2306,
+            "output": ".text",
+            "rank": 80
+          },
+          {
+            "address": 639884,
+            "input": "libavcodec/h264pred.o:(.text.unlikely.ff_h264_pred_init)",
+            "map_row": 2310,
+            "output": ".text",
+            "rank": 81
+          },
+          {
+            "address": 644048,
+            "input": "libavcodec/arm/h264pred_init_arm.o:(.text.unlikely.ff_h264_pred_init_arm)",
+            "map_row": 2320,
+            "output": ".text",
+            "rank": 82
+          },
+          {
+            "address": 644148,
+            "input": "libavcodec/videodsp.o:(.text.unlikely.ff_videodsp_init)",
+            "map_row": 2324,
+            "output": ".text",
+            "rank": 83
+          },
+          {
+            "address": 644232,
+            "input": "libavcodec/arm/videodsp_init_arm.o:(.text.unlikely.ff_videodsp_init_arm)",
+            "map_row": 2328,
+            "output": ".text",
+            "rank": 84
+          },
+          {
+            "address": 644324,
+            "input": "libavcodec/arm/videodsp_init_armv5te.o:(.text.unlikely.ff_videodsp_init_armv5te)",
+            "map_row": 2332,
+            "output": ".text",
+            "rank": 85
+          },
+          {
+            "address": 644380,
+            "input": "libavcodec/h264dec.o:(.text.ff_h264_slice_context_init)",
+            "map_row": 2336,
+            "output": ".text",
+            "rank": 86
+          },
+          {
+            "address": 646548,
+            "input": "libavcodec/pthread_frame.o:(.text.ff_thread_can_start_frame)",
+            "map_row": 2346,
+            "output": ".text",
+            "rank": 88
+          },
+          {
+            "address": 646628,
+            "input": "libavcodec/pthread_frame.o:(.text.ff_thread_get_ext_buffer)",
+            "map_row": 2350,
+            "output": ".text",
+            "rank": 89
+          },
+          {
+            "address": 646784,
+            "input": "libavcodec/decode.o:(.text.hot.ff_get_buffer)",
+            "map_row": 2354,
+            "output": ".text",
+            "rank": 90
+          },
+          {
+            "address": 647292,
+            "input": "libavcodec/decode.o:(.text.ff_decode_frame_props)",
+            "map_row": 2358,
+            "output": ".text",
+            "rank": 91
+          },
+          {
+            "address": 647996,
+            "input": "libavcodec/decode.o:(.text.hot.ff_decode_frame_props_from_pkt)",
+            "map_row": 2366,
+            "output": ".text",
+            "rank": 93
+          },
+          {
+            "address": 648176,
+            "input": "libavcodec/packet.o:(.text.av_packet_unpack_dictionary)",
+            "map_row": 2370,
+            "output": ".text",
+            "rank": 94
+          },
+          {
+            "address": 648556,
+            "input": "libavcodec/get_buffer.o:(.text.avcodec_default_get_buffer2)",
+            "map_row": 2378,
+            "output": ".text",
+            "rank": 96
+          },
+          {
+            "address": 649936,
+            "input": "libavcodec/utils.o:(.text.avcodec_align_dimensions2)",
+            "map_row": 2384,
+            "output": ".text",
+            "rank": 97
+          },
+          {
+            "address": 650876,
+            "input": "libavcodec/decode.o:(.text.ff_hwaccel_frame_priv_alloc)",
+            "map_row": 2394,
+            "output": ".text",
+            "rank": 99
+          },
+          {
+            "address": 651036,
+            "input": "libavcodec/h264_picture.o:(.text.unlikely.ff_h264_set_erpic)",
+            "map_row": 2398,
+            "output": ".text",
+            "rank": 100
+          },
+          {
+            "address": 651148,
+            "input": "libavcodec/h264_picture.o:(.text.hot.ff_h264_ref_picture)",
+            "map_row": 2402,
+            "output": ".text",
+            "rank": 101
+          },
+          {
+            "address": 651376,
+            "input": "libavcodec/utils.o:(.text.unlikely.ff_thread_ref_frame)",
+            "map_row": 2406,
+            "output": ".text",
+            "rank": 102
+          },
+          {
+            "address": 651776,
+            "input": "libavcodec/error_resilience.o:(.text.unlikely.ff_er_frame_start)",
+            "map_row": 2414,
+            "output": ".text",
+            "rank": 104
+          },
+          {
+            "address": 651876,
+            "input": "libavcodec/me_cmp.o:(.text.unlikely.ff_me_cmp_init)",
+            "map_row": 2418,
+            "output": ".text",
+            "rank": 105
+          },
+          {
+            "address": 652368,
+            "input": "libavcodec/arm/me_cmp_init_arm.o:(.text.unlikely.ff_me_cmp_init_arm)",
+            "map_row": 2422,
+            "output": ".text",
+            "rank": 106
+          },
+          {
+            "address": 652496,
+            "input": "libavcodec/h2645_sei.o:(.text.hot.ff_h2645_sei_to_frame)",
+            "map_row": 2426,
+            "output": ".text",
+            "rank": 107
+          },
+          {
+            "address": 655156,
+            "input": "libavcodec/h264_refs.o:(.text.hot.ff_h264_build_ref_list)",
+            "map_row": 2438,
+            "output": ".text",
+            "rank": 109
+          },
+          {
+            "address": 660440,
+            "input": "libavcodec/h264_direct.o:(.text.hot.ff_h264_direct_ref_list_init)",
+            "map_row": 2460,
+            "output": ".text",
+            "rank": 113
+          },
+          {
+            "address": 661144,
+            "input": "libavcodec/h264_slice.o:(.text.unlikely.ff_h264_execute_decode_slices)",
+            "map_row": 2464,
+            "output": ".text",
+            "rank": 114
+          },
+          {
+            "address": 663308,
+            "input": "libavcodec/h264_cavlc.o:(.text.ff_h264_decode_mb_cavlc)",
+            "map_row": 2474,
+            "output": ".text",
+            "rank": 116
+          },
+          {
+            "address": 683560,
+            "input": "libavcodec/h264_parse.o:(.text.hot.ff_h264_check_intra4x4_pred_mode)",
+            "map_row": 2500,
+            "output": ".text",
+            "rank": 119
+          },
+          {
+            "address": 683944,
+            "input": "libavcodec/h264_parse.o:(.text.hot.ff_h264_check_intra_pred_mode)",
+            "map_row": 2504,
+            "output": ".text",
+            "rank": 120
+          },
+          {
+            "address": 686516,
+            "input": "libavcodec/h264_mb.o:(.text.hot.ff_h264_hl_decode_mb)",
+            "map_row": 2516,
+            "output": ".text",
+            "rank": 122
+          },
+          {
+            "address": 691852,
+            "input": "libavcodec/h264idct.o:(.text.hot.ff_h264_chroma_dc_dequant_idct_8_c)",
+            "map_row": 2562,
+            "output": ".text",
+            "rank": 133
+          },
+          {
+            "address": 696324,
+            "input": "libavcodec/h264_loopfilter.o:(.text.hot.ff_h264_filter_mb_fast)",
+            "map_row": 2586,
+            "output": ".text",
+            "rank": 139
+          },
+          {
+            "address": 709664,
+            "input": "libavcodec/h264_loopfilter.o:(.text.hot.ff_h264_filter_mb)",
+            "map_row": 2618,
+            "output": ".text",
+            "rank": 140
+          },
+          {
+            "address": 725028,
+            "input": "libavcodec/h264dec.o:(.text.hot.ff_h264_draw_horiz_band)",
+            "map_row": 2646,
+            "output": ".text",
+            "rank": 141
+          },
+          {
+            "address": 725216,
+            "input": "libavcodec/pthread_frame.o:(.text.hot.ff_thread_report_progress)",
+            "map_row": 2650,
+            "output": ".text",
+            "rank": 142
+          },
+          {
+            "address": 726460,
+            "input": "libavcodec/h264idct.o:(.text.unlikely.ff_h264_luma_dc_dequant_idct_8_c)",
+            "map_row": 2662,
+            "output": ".text",
+            "rank": 145
+          },
+          {
+            "address": 727084,
+            "input": "libavcodec/error_resilience.o:(.text.hot.ff_er_add_slice)",
+            "map_row": 2666,
+            "output": ".text",
+            "rank": 146
+          },
+          {
+            "address": 727612,
+            "input": "libavcodec/error_resilience.o:(.text.hot.ff_er_frame_end)",
+            "map_row": 2670,
+            "output": ".text",
+            "rank": 147
+          },
+          {
+            "address": 732084,
+            "input": "libavcodec/h264_picture.o:(.text.unlikely.ff_h264_field_end)",
+            "map_row": 2680,
+            "output": ".text",
+            "rank": 148
+          },
+          {
+            "address": 732864,
+            "input": "libavcodec/h264_refs.o:(.text.hot.ff_h264_execute_ref_pic_marking)",
+            "map_row": 2688,
+            "output": ".text",
+            "rank": 150
+          },
+          {
+            "address": 736292,
+            "input": "libavcodec/h264_sei.o:(.text.hot.ff_h264_sei_stereo_mode)",
+            "map_row": 2714,
+            "output": ".text",
+            "rank": 155
+          },
+          {
+            "address": 736500,
+            "input": "libavcodec/avcodec.o:(.text.hot.avcodec_receive_frame)",
+            "map_row": 2720,
+            "output": ".text",
+            "rank": 156
+          },
+          {
+            "address": 736652,
+            "input": "libavcodec/decode.o:(.text.hot.ff_decode_receive_frame)",
+            "map_row": 2724,
+            "output": ".text",
+            "rank": 157
+          },
+          {
+            "address": 736788,
+            "input": "libavcodec/h264_refs.o:(.text.unlikely.ff_h264_decode_ref_pic_list_reordering)",
+            "map_row": 2728,
+            "output": ".text",
+            "rank": 158
+          },
+          {
+            "address": 737060,
+            "input": "libavcodec/pthread_frame.o:(.text.hot.ff_thread_release_ext_buffer)",
+            "map_row": 2732,
+            "output": ".text",
+            "rank": 159
+          },
+          {
+            "address": 741776,
+            "input": "libavcodec/videodsp.o:(.text.hot.ff_emulated_edge_mc_8)",
+            "map_row": 2754,
+            "output": ".text",
+            "rank": 163
+          },
+          {
+            "address": 745072,
+            "input": "libavcodec/parser.o:(.text.av_parser_close)",
+            "map_row": 2790,
+            "output": ".text",
+            "rank": 172
+          },
+          {
+            "address": 746692,
+            "input": "libavcodec/h264_ps.o:(.text.ff_h264_ps_uninit)",
+            "map_row": 2810,
+            "output": ".text",
+            "rank": 177
+          },
+          {
+            "address": 747460,
+            "input": "libavcodec/options.o:(.text.avcodec_free_context)",
+            "map_row": 2826,
+            "output": ".text",
+            "rank": 181
+          },
+          {
+            "address": 747780,
+            "input": "libavcodec/avcodec.o:(.text.unlikely.ff_codec_close)",
+            "map_row": 2834,
+            "output": ".text",
+            "rank": 183
+          },
+          {
+            "address": 748592,
+            "input": "libavcodec/h2645_parse.o:(.text.ff_h2645_packet_uninit)",
+            "map_row": 2846,
+            "output": ".text",
+            "rank": 186
+          },
+          {
+            "address": 748808,
+            "input": "libavcodec/packet.o:(.text.hot.av_packet_free)",
+            "map_row": 2858,
+            "output": ".text",
+            "rank": 189
+          },
+          {
+            "address": 749264,
+            "input": "libavcodec/decode.o:(.text.ff_decode_internal_uninit)",
+            "map_row": 2870,
+            "output": ".text",
+            "rank": 192
+          },
+          {
+            "address": 749760,
+            "input": "libavcodec/bsf.o:(.text.av_bsf_free)",
+            "map_row": 2882,
+            "output": ".text",
+            "rank": 195
+          },
+          {
+            "address": 750000,
+            "input": "libavcodec/codec_par.o:(.text.avcodec_parameters_free)",
+            "map_row": 2890,
+            "output": ".text",
+            "rank": 197
+          },
+          {
+            "address": 750204,
+            "input": "libavcodec/utils.o:(.text.av_codec_is_encoder)",
+            "map_row": 2894,
+            "output": ".text",
+            "rank": 198
+          }
+        ],
+        "source": "DERIVED",
+        "status": "PARTIAL",
+        "unknown_isd_sections": 0,
+        "unmapped_or_ambiguous_entries": 76
+      },
+      "page_footprint": {
+        "executable_load": {
+          "evidence": "DERIVED",
+          "file_mapping_complete": true,
+          "sizes": {
+            "4096": {
+              "file_pages": 826,
+              "known_file_pages": 826,
+              "va_pages": 826
+            },
+            "65536": {
+              "file_pages": 53,
+              "known_file_pages": 53,
+              "va_pages": 53
+            }
+          },
+          "virtual_bytes": 3377280
+        },
+        "matched_functions": {
+          "evidence": "DERIVED",
+          "file_mapping_complete": true,
+          "lower_bound": false,
+          "scope": "unique final exact function ranges with known nonzero size",
+          "sizes": {
+            "4096": {
+              "file_pages": 43,
+              "known_file_pages": 43,
+              "va_pages": 43
+            },
+            "65536": {
+              "file_pages": 4,
+              "known_file_pages": 4,
+              "va_pages": 4
+            }
+          },
+          "virtual_bytes": 169896
+        }
+      },
+      "repeated_output_sha256": {
+        "REPORT.md": "b14f65078ecb8422faaf0617d06738778508352f82da961f01bf1213b47e322e",
+        "entries.tsv": "d20695812206801afa7117bf123f980eb2d6681e92c9ff5ad8445f08bd3f617e",
+        "report.json": "41635d31f135487b22c9dacf6062619df586f523a6141deebd918f43ac888ae2"
+      },
+      "summary": {
+        "M": 199,
+        "N": 199,
+        "O": 123,
+        "U": 76,
+        "blank": 0,
+        "comment": 0,
+        "duplicate": 0,
+        "effective_evidence": "DERIVED",
+        "effective_lower_bound": 0.6180904522613065,
+        "matches": {
+          "EXACT_UNIQUE": 199
+        },
+        "raw_exact": 1.0,
+        "raw_lines": 199,
+        "unresolved": 0.38190954773869346
+      }
+    }
+  }
+}
