@@ -1,0 +1,147 @@
+{
+  "G0": {
+    "expected_changed_arguments": [
+      [
+        11,
+        "ORIGINAL_ELF_OUTPUT",
+        "ISOLATED_ELF_OUTPUT"
+      ],
+      [
+        434,
+        "--Map=ORIGINAL_OUTPUT",
+        "--Map=ISOLATED_OUTPUT"
+      ],
+      [
+        435,
+        "--dependency-file=ORIGINAL_OUTPUT",
+        "--dependency-file=ISOLATED_OUTPUT"
+      ],
+      [
+        437,
+        "ABSENT",
+        "--symbol-ordering-file=google.order"
+      ]
+    ],
+    "all_other_arguments_identical_to_A1": true,
+    "input_file_closure_equals_A1_except_order": true
+  },
+  "G1": {
+    "expected_changed_arguments": [
+      [
+        11,
+        "ORIGINAL_ELF_OUTPUT",
+        "ISOLATED_ELF_OUTPUT"
+      ],
+      [
+        434,
+        "--Map=ORIGINAL_OUTPUT",
+        "--Map=ISOLATED_OUTPUT"
+      ],
+      [
+        435,
+        "--dependency-file=ORIGINAL_OUTPUT",
+        "--dependency-file=ISOLATED_OUTPUT"
+      ],
+      [
+        436,
+        "--call-graph-profile-sort=none",
+        "--call-graph-profile-sort=cdsort"
+      ],
+      [
+        437,
+        "ABSENT",
+        "--symbol-ordering-file=google.order"
+      ]
+    ],
+    "all_other_arguments_identical_to_A1": true,
+    "input_file_closure_equals_A1_except_order": true
+  },
+  "S0": {
+    "expected_changed_arguments": [
+      [
+        11,
+        "ORIGINAL_ELF_OUTPUT",
+        "ISOLATED_ELF_OUTPUT"
+      ],
+      [
+        434,
+        "--Map=ORIGINAL_OUTPUT",
+        "--Map=ISOLATED_OUTPUT"
+      ],
+      [
+        435,
+        "--dependency-file=ORIGINAL_OUTPUT",
+        "--dependency-file=ISOLATED_OUTPUT"
+      ],
+      [
+        437,
+        "ABSENT",
+        "--symbol-ordering-file=startup-bp.order"
+      ]
+    ],
+    "all_other_arguments_identical_to_A1": true,
+    "input_file_closure_equals_A1_except_order": true
+  },
+  "S1": {
+    "expected_changed_arguments": [
+      [
+        11,
+        "ORIGINAL_ELF_OUTPUT",
+        "ISOLATED_ELF_OUTPUT"
+      ],
+      [
+        434,
+        "--Map=ORIGINAL_OUTPUT",
+        "--Map=ISOLATED_OUTPUT"
+      ],
+      [
+        435,
+        "--dependency-file=ORIGINAL_OUTPUT",
+        "--dependency-file=ISOLATED_OUTPUT"
+      ],
+      [
+        436,
+        "--call-graph-profile-sort=none",
+        "--call-graph-profile-sort=cdsort"
+      ],
+      [
+        437,
+        "ABSENT",
+        "--symbol-ordering-file=startup-bp.order"
+      ]
+    ],
+    "all_other_arguments_identical_to_A1": true,
+    "input_file_closure_equals_A1_except_order": true
+  },
+  "S2": {
+    "expected_changed_arguments": [
+      [
+        11,
+        "ORIGINAL_ELF_OUTPUT",
+        "ISOLATED_ELF_OUTPUT"
+      ],
+      [
+        434,
+        "--Map=ORIGINAL_OUTPUT",
+        "--Map=ISOLATED_OUTPUT"
+      ],
+      [
+        435,
+        "--dependency-file=ORIGINAL_OUTPUT",
+        "--dependency-file=ISOLATED_OUTPUT"
+      ],
+      [
+        436,
+        "--call-graph-profile-sort=none",
+        "--call-graph-profile-sort=cdsort"
+      ],
+      [
+        437,
+        "ABSENT",
+        "--symbol-ordering-file=startup-first.order"
+      ]
+    ],
+    "all_other_arguments_identical_to_A1": true,
+    "input_file_closure_equals_A1_except_order": true
+  }
+}

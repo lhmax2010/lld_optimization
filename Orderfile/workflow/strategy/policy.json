@@ -1,0 +1,73 @@
+{
+  "target": "FFmpeg 8.0.1 ARMv7l softfp",
+  "new_candidates": [
+    "G0",
+    "G1",
+    "S0",
+    "S1",
+    "S2"
+  ],
+  "max_candidate_links": 10,
+  "holdout_runs": 2,
+  "max_holdout_compile_seconds": 90,
+  "selectors": {
+    "default": "balanced",
+    "ranking": {
+      "startup": [
+        "startup_4K_va",
+        "startup_64K_va",
+        "startup_4K_file",
+        "startup_64K_file",
+        "weighted_midpoint_B",
+        "text_B"
+      ],
+      "balanced": [
+        "weighted_midpoint_B",
+        "startup_4K_va",
+        "startup_64K_va",
+        "text_B"
+      ],
+      "distance": [
+        "weighted_midpoint_B",
+        "text_B",
+        "startup_4K_va",
+        "startup_64K_va"
+      ]
+    },
+    "optimization_gate": {
+      "max_text_delta_vs_A1": 0,
+      "max_thunk_count_delta_vs_A1": 0,
+      "max_thunk_bytes_delta_vs_A1": 0
+    },
+    "pareto": [
+      "startup_4K_va",
+      "startup_64K_va",
+      "weighted_midpoint_B",
+      "text_B"
+    ],
+    "balanced_startup_ceiling": {
+      "startup_4K_va": 39,
+      "startup_64K_va": 4,
+      "startup_4K_file": 39,
+      "startup_64K_file": 4
+    }
+  },
+  "chromium": {
+    "tag": "128.0.6613.84",
+    "commit": "606aa55c7d687518d34b55accc5a71ea0bd28727",
+    "license": "BSD-3-Clause",
+    "source_sha256": "fdc8620a709c8e84c7fbfb827fe4247b64a640d19a4dc83b9e08e20c8b640db3",
+    "license_sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b"
+  },
+  "training_DSO_sha256": "2e908ad96ad601aa2cbc73bf6087e5a2a0968ff3d68ea08a652423d9737fd972",
+  "harness_source_sha256": "88e94d26c5ebf541eb46e08afae34dccc3c0b71ee108326696e3c9bc8170ae81",
+  "scope": {
+    "sections": 4564,
+    "full_order": 199,
+    "startup_functions": 158,
+    "edges": 87,
+    "edge_weight": 1306
+  },
+  "holdout_sample": "CABASTBR3_Sony_B.jsv",
+  "ffmpeg_source_commit": "5fe76358596f66e955f005094e6f34ca525ab23d"
+}

@@ -1,0 +1,32 @@
+{
+  "objective": "balanced",
+  "criteria": [
+    "weighted_midpoint_B",
+    "startup_4K_va",
+    "startup_64K_va",
+    "text_B"
+  ],
+  "pareto_includes_controls": [
+    "A2",
+    "H1",
+    "S1"
+  ],
+  "pareto_axes": [
+    "startup_4K_va",
+    "startup_64K_va",
+    "weighted_midpoint_B",
+    "text_B"
+  ],
+  "holdout_used_for_selection": false,
+  "orderfile_candidates_in_objective_order": [
+    "H1",
+    "S1",
+    "E1",
+    "S2",
+    "E0",
+    "S0"
+  ],
+  "recommended_orderfile_candidate": "H1",
+  "runtime_performance": "UNKNOWN",
+  "order_sha256": "1db2942c4617346483c14224b2a4d3dcd12ffc7c7e40c40bcc8bc35f6e607a1a"
+}

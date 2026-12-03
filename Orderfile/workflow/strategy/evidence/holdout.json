@@ -1,0 +1,26 @@
+{
+  "sample": "CABASTBR3_Sony_B.jsv",
+  "input_sha256": "b2da637b6447340e8a63764bee20a49c255e2b59a9520ce45a303a5402752177",
+  "frames": 25,
+  "temporal_dso_build_id": "8702949d5a090f22f6171e218ba019e5c7f7d256",
+  "harness_sha256": "3fbe8e075edac257a33262350e1fee2d39359fd3e36f627371e71ff9e5d8b410",
+  "runs": [
+    {
+      "raw_sha256": "0d0665c38341be27bbcd4f686dbaa7654f538c20ff251d513acd2a84ce3f612b",
+      "trace_sha256": "cf29e0994dd9c9a65937c174a73076b6e53f0776136b2f3bbf37dd312ee3ac4d",
+      "I420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69"
+    },
+    {
+      "raw_sha256": "0d0665c38341be27bbcd4f686dbaa7654f538c20ff251d513acd2a84ce3f612b",
+      "trace_sha256": "cf29e0994dd9c9a65937c174a73076b6e53f0776136b2f3bbf37dd312ee3ac4d",
+      "I420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69"
+    }
+  ],
+  "used_for_generation": false,
+  "counts": {
+    "full_observed": 237,
+    "full_exact": 223,
+    "startup_observed": 201,
+    "startup_exact": 189
+  }
+}

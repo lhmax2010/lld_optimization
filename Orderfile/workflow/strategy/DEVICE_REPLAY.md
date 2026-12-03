@@ -1,0 +1,25 @@
+# RPi4 Software-only 复现
+
+设备须为获准的 Raspberry Pi 4、ARMv7l Tizen，普通调试用户。保持系统库、配置、服务和 Kernel 原样。复用 Phase 3 的 `decode_release.c` 和 PMU 探针，小型计时夹具复用同一解码循环。 [L3 计划](../../research/phase3/PHASE3_L3_EXECUTION_PLAN.md)
+
+以下路径变量指向已有冻结输入与本轮主机输出。 `DEVICE` 由设备负责人提供。输出目录使用新的 `Orderfile/` 子目录。
+
+~~~bash
+dir=Orderfile/workflow/strategy
+python3 -B "$dir/prepare_device.py" --strategy "$STRATEGY_RUN" \
+  --sdk "$TEMPORAL_SDK" --v01 "$WORKFLOW_V01" --retained "$RELEASE_EVIDENCE" \
+  --harness "$DECODE_RELEASE" --held-out "$HELD_OUT_COLLECTION" --pmu "$RETAINED_PMU_PROBE" \
+  --out Orderfile/strategy-board-payload
+python3 -Bu "$dir/device.py" --serial "$DEVICE" --prepared Orderfile/strategy-board-payload \
+  --out Orderfile/strategy-board-run
+python3 -B "$dir/device_stats.py" --raw Orderfile/strategy-board-run/REAL_DEVICE_RAW_RESULTS.tsv \
+  --out Orderfile/strategy-board-run/REAL_DEVICE_COMPARISON.tsv
+~~~
+
+计时窗口从独立启动器 exec 前的 monotonic 时间到实际首帧／末帧。记录 decoder init、init 完成至首帧、首末帧间 FPS、进程 user/system CPU、页错误和上下文切换。各组同样锁在 CPU 3，由新进程单线程解码。I420 输出校验独立运行，计时样本不写 YUV。内存观测是独立首帧／末帧运行，通过 `/proc/self/smaps` 记录目标 DSO r-x 和整个单进程的 RSS/PSS。
+
+对隔离 DSO 和当前输入执行文件级 `posix_fadvise` 或预读，并在 exec 前读取两者的 mincore 页状态。冷态需要两者均为零页，暖态需要两者均全驻留。其余为 `PROCESS_START_ONLY`。共享库和 OS 的缓存不做全局驱逐。原始行保留请求状态、实际状态和计数。
+
+六个变体在同一随机旋转块内比较。统计排除身份、功能、温度或测量失败行，只配对同一场景、阶段、缓存状态和块。IQR 采用 inclusive quartiles，至少 8 对且分母为正时用固定种子对整对进行 bootstrap。区间未做多重比较校正，且此为软件探索。真实 PMU 数值只在探针通过且有成套计数证据时适用。
+
+将 `DEVICE_PREFLIGHT.json` 的设备唯一标识留在受控原件。公开目录仅保存脱敏环境、候选 SHA256/Build ID、量化 TSV、I420 哈希和清理回执。

@@ -1,0 +1,52 @@
+{
+  "policy_sha256": "e6d3ea24069759c6f615280bad258f9970c570b9f1964e0d070c1f6b93d3cf05",
+  "selector_policy": {
+    "default": "balanced",
+    "ranking": {
+      "startup": [
+        "startup_4K_va",
+        "startup_64K_va",
+        "startup_4K_file",
+        "startup_64K_file",
+        "weighted_midpoint_B",
+        "text_B"
+      ],
+      "balanced": [
+        "weighted_midpoint_B",
+        "startup_4K_va",
+        "startup_64K_va",
+        "text_B"
+      ],
+      "distance": [
+        "weighted_midpoint_B",
+        "text_B",
+        "startup_4K_va",
+        "startup_64K_va"
+      ]
+    },
+    "optimization_gate": {
+      "max_text_delta_vs_A1": 0,
+      "max_thunk_count_delta_vs_A1": 0,
+      "max_thunk_bytes_delta_vs_A1": 0
+    },
+    "pareto": [
+      "startup_4K_va",
+      "startup_64K_va",
+      "weighted_midpoint_B",
+      "text_B"
+    ],
+    "balanced_startup_ceiling": {
+      "startup_4K_va": 39,
+      "startup_64K_va": 4,
+      "startup_4K_file": 39,
+      "startup_64K_file": 4
+    }
+  },
+  "order_sha256": {
+    "G": "eae9ce327125ea8c9829319ad2d6608df3ef32807d05ee5f43fa8677092314d5",
+    "S": "56abe73af50068ca23a11f7fea3719bafa5dc914a792b23201e4e430805049d4",
+    "S2": "36a618ea748df5ef25c3069ee9a62731bc982d0f8a882095eb5e717cad0f8152"
+  },
+  "replayed_generation": "BYTE_IDENTICAL",
+  "holdout_available_to_generator_or_selection": false
+}

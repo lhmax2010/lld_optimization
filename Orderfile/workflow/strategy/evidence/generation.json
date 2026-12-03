@@ -1,0 +1,50 @@
+{
+  "training_build_id": "8702949d5a090f22f6171e218ba019e5c7f7d256",
+  "training": {
+    "AUD1": {
+      "profraw_sha256": "f6983c958307e87c1c0c1e35d43904001c982809297bee714d3a37f786f9de15",
+      "trace_sha256": "fd9390712bb8bb3513389b4a0539866f863105a0682d705ddd42c18d1ab3c401",
+      "full_events": 200,
+      "first_frame_prefix_events": 156
+    },
+    "SVA1": {
+      "profraw_sha256": "c3cecd962c7d8bfa447f8c6df076cb561fa2fc385933d12deaee713ae63ea531",
+      "trace_sha256": "f5811642745a720d90e21b08c1e4258c493dfe966d9672be7ecf919cad7f6cb0",
+      "full_events": 185,
+      "first_frame_prefix_events": 163
+    }
+  },
+  "trace_weight_each": 1,
+  "full_indexed_sha256": "711da50cdd6d05660622e6469d0c63a1fa5c9ff5272c3aa8433b3e825af9aae8",
+  "startup_indexed_sha256": "88880255fa8d3a5fc5c17c9b4dfef1fd177dd4f9d9b4240a702cc9fedfaa158a",
+  "real_counter_records_sha256": "3a985cd9467d978f8afa35b9bd4ac52d2e7aef3f19689d4885df4cb755558476",
+  "real_counter_records_text_roundtrip_identical": true,
+  "startup_prefixes_roundtrip_identical": true,
+  "derived_profile_use": "llvm-profdata order only",
+  "chromium": {
+    "tag": "128.0.6613.84",
+    "commit": "606aa55c7d687518d34b55accc5a71ea0bd28727",
+    "license": "BSD-3-Clause",
+    "source_sha256": "fdc8620a709c8e84c7fbfb827fe4247b64a640d19a4dc83b9e08e20c8b640db3",
+    "license_sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b"
+  },
+  "google_pre_filter_ranks": 207,
+  "google_order_sha256": "eae9ce327125ea8c9829319ad2d6608df3ef32807d05ee5f43fa8677092314d5",
+  "google_ranks": 199,
+  "startup_order_sha256": "56abe73af50068ca23a11f7fea3719bafa5dc914a792b23201e4e430805049d4",
+  "startup_ranks": 158,
+  "startup_first_order_sha256": "36a618ea748df5ef25c3069ee9a62731bc982d0f8a882095eb5e717cad0f8152",
+  "startup_first_ranks": 199,
+  "excluded_markers": [
+    "av_poc_phase_open",
+    "av_poc_phase_first_frame",
+    "av_poc_phase_flush",
+    "av_poc_phase_end"
+  ],
+  "excluded_inline_only": [
+    "_ZL22codec_parameters_resetP17AVCodecParameters.__uniq.185441620652484654134611615364683722825",
+    "_ZL31codec_parameters_copy_side_dataPP16AVPacketSideDataPiPKS_i.__uniq.185441620652484654134611615364683722825",
+    "_ZL19init_dequant_tablesP3PPSPK3SPS.__uniq.35381650120998527721471358555147152607",
+    "_ZL15vlc_common_initP3VLCiiPP7VLCcodei.__uniq.229407523006446259166924310423479240139"
+  ]
+}
