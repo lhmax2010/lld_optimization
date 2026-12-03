@@ -1,0 +1,37 @@
+{
+  "AUD1-AUD2": {
+    "positions_differ_in_common_prefix": 0,
+    "raw_equal": true,
+    "trace_equal": true,
+    "trace_membership_delta": 0
+  },
+  "MTB1-MTB2": {
+    "positions_differ_in_common_prefix": 36,
+    "raw_equal": false,
+    "trace_equal": false,
+    "trace_membership_delta": 0
+  },
+  "SVA1-SVA2": {
+    "positions_differ_in_common_prefix": 0,
+    "raw_equal": true,
+    "trace_equal": true,
+    "trace_membership_delta": 0
+  },
+  "identical": {
+    "order_equal": true,
+    "profdata_equal": true
+  },
+  "rerun": {
+    "order_equal": true,
+    "profdata_equal": true
+  },
+  "reservoir_repeat": {
+    "order_equal": true,
+    "profdata_equal": true
+  },
+  "reverse": {
+    "order_equal": true,
+    "profdata_equal": false
+  },
+  "training_dso_build_id": "5b4fec28aa6fda4603cc531e2322d65542812105"
+}

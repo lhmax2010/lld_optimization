@@ -13,6 +13,7 @@
 | 核对实机 A/B 准入、CABAC 诊断和回退门禁 | [Phase 3.1 L3 计划](research/phase3/PHASE3_L3_EXECUTION_PLAN.md) · [L3.1 预检](research/phase3/PHASE3_L3_PREFLIGHT_REPORT.md) |
 | 复核 ARMv7l PMU 缺失及恢复准入 | [根因证据](research/phase3/PMU_ROOT_CAUSE_ANALYSIS.md) · [恢复计划](research/phase3/PMU_RECOVERY_PLAN.md) |
 | 复验 ARM32 Temporal Runtime | [Phase 3.2a 报告](research/phase3/PHASE3_2A_TEMPORAL_RUNTIME_REPORT.md) · [夹具与复验命令](research/phase3/evidence/3.2a/REPLAY.md) |
+| 复验 FFmpeg Temporal profile 和 Release 名字覆盖 | [Phase 3.2b-1 报告](research/phase3/PHASE3_2B1_REPORT.md) · [指标](research/phase3/TEMPORAL_PROFILE_METRICS.tsv) · [复验命令](research/phase3/evidence/3.2b1/REPLAY.md) |
 | 核对公开材料完整性 | [公开范围、目录与校验](PUBLIC_ARCHIVE.md) |
 
 ## 归档流程

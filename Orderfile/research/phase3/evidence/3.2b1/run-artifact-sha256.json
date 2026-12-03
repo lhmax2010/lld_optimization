@@ -1,0 +1,10 @@
+{
+  "build.log": "04a006a848bdbbd0ad97b7975a1489e0674bfd4277302a936097fa0544643235",
+  "build/config.h": "10d707c972517da55da00692efc991fe32045d3496f90152a7a2923d3bddaa10",
+  "build/config_components.h": "87bb1ee78bc4e2288128c20d933e35c3b5bd0fc067f3bf9081ee9a1bd666c278",
+  "build/ffbuild/config.mak": "4abd812d2a0a4fe70dcc803d4b66904d42b76fd06823979e40b778d2c8996270",
+  "build/libavcodec/libavcodec.so.62": "6b3e246cb3b9d9fab8db97bb8deaf83681196b8ab4f2bb174842fcc1669a5b21",
+  "build/libavutil/libavutil.so.60": "3b01b4c2036b7b410d14a60c8456969ebeb496233bd87a348dd2d7941e353aeb",
+  "collection.log": "3abd3036ac963f8ca66200b28310685ea0705d603bee1a53bb79291e159eda7e",
+  "collection/decode_poc": "7e84ee0578efa36fac8d9a58bdd199f763e62c9b39eb383fa4c32b5e99c318df"
+}

@@ -1,0 +1,18 @@
+AUD1
+libavcodec=@WORK@/build/libavcodec/libavcodec.so.62
+frames=100 requested_threads=1 active_thread_type=0
+AUD2
+libavcodec=@WORK@/build/libavcodec/libavcodec.so.62
+frames=100 requested_threads=1 active_thread_type=0
+SVA1
+libavcodec=@WORK@/build/libavcodec/libavcodec.so.62
+frames=17 requested_threads=1 active_thread_type=0
+SVA2
+libavcodec=@WORK@/build/libavcodec/libavcodec.so.62
+frames=17 requested_threads=1 active_thread_type=0
+MTB1
+libavcodec=@WORK@/build/libavcodec/libavcodec.so.62
+frames=100 requested_threads=2 active_thread_type=1
+MTB2
+libavcodec=@WORK@/build/libavcodec/libavcodec.so.62
+frames=100 requested_threads=2 active_thread_type=1

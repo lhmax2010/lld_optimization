@@ -1,0 +1,53 @@
+#!/usr/bin/python3
+"""Invoke pinned ARM Clang and replay its linker job under QEMU."""
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import sys
+import tempfile
+
+sdk = Path(os.environ["TEMPORAL_SDK"])
+sysroot = sdk / "sysroot"
+tools = sysroot / "usr/bin"
+guest = ["qemu-arm-static", "-cpu", "cortex-a15", "-L", str(sysroot)]
+args = sys.argv[1:]
+compile_only = any(a in {"-c", "-E", "-S", "-M", "-MM", "--version", "-###"}
+                   or a.startswith(("-print-", "-dump")) for a in args)
+out = args[args.index("-o") + 1] if "-o" in args else ""
+path = Path(out)
+profile = (path.parts[:1] == ("libavcodec",)
+           and (path.name.startswith("libavcodec.so") or
+                (compile_only and any(a.endswith(".c") for a in args))))
+command = [
+    *guest, str(tools / "clang-22"), "--no-default-config",
+    "--target=armv7l-tizen-linux-gnueabi", "-march=armv7-a", "-mthumb",
+    "-mfpu=neon", "-mfloat-abi=softfp", f"--sysroot={sysroot}",
+    f"-resource-dir={sdk / 'resource'}",
+]
+if not compile_only:
+    command.append(f"--ld-path={tools / 'ld.lld'}")
+if profile:
+    command += ["-fprofile-generate", "-ftemporal-profile", "-gline-tables-only"]
+command += args
+assembly_pipeline = "-c" in args and any(arg.endswith((".S", ".s")) for arg in args)
+if compile_only and ("-###" in args or not assembly_pipeline):
+    os.execvp(command[0], command)
+scratch = tempfile.TemporaryDirectory()
+job_env = os.environ | {"TMPDIR": scratch.name}
+preview = subprocess.run([*command, "-###"], text=True, capture_output=True, env=job_env)
+if preview.returncode:
+    sys.stderr.write(preview.stderr)
+    sys.exit(preview.returncode)
+jobs = [shlex.split(line) for line in preview.stderr.splitlines() if line.startswith(' "')]
+if not jobs:
+    sys.stderr.write(preview.stderr)
+    sys.exit(1)
+if profile:
+    (Path(os.environ["TEMPORAL_WORK"]) / "dso-link.jobs").write_text(preview.stderr)
+for job in jobs:
+    if job[0] not in {str(tools / "clang-22"), str(tools / "ld.lld")}:
+        sys.exit(f"Unfrozen clang job: {job[0]}")
+    rc = subprocess.run([*guest, *job], env=job_env).returncode
+    if rc:
+        sys.exit(rc)

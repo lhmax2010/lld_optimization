@@ -1,0 +1,19 @@
+00180e4c <__llvm_profile_set_timestamp>:
+  180e4c:	e9d0 1200 	ldrd	r1, r2, [r0]
+  180e50:	f06f 0301 	mvn.w	r3, #1
+  180e54:	3901      	subs	r1, #1
+  180e56:	f162 0200 	sbc.w	r2, r2, #0
+  180e5a:	1ac9      	subs	r1, r1, r3
+  180e5c:	f172 31ff 	sbcs.w	r1, r2, #4294967295
+  180e60:	bf38      	it	cc
+  180e62:	4770      	bxcc	lr
+  180e64:	4904      	ldr	r1, [pc, #16]	@ (180e78 <__llvm_profile_set_timestamp+0x2c>)
+  180e66:	2200      	movs	r2, #0
+  180e68:	4479      	add	r1, pc
+  180e6a:	680b      	ldr	r3, [r1, #0]
+  180e6c:	e9c0 3200 	strd	r3, r2, [r0]
+  180e70:	1c58      	adds	r0, r3, #1
+  180e72:	6008      	str	r0, [r1, #0]
+  180e74:	4770      	bx	lr
+  180e76:	bf00      	nop
+  180e78:	0002dcdc 	.word	0x0002dcdc

@@ -1,0 +1,51 @@
+codec
+Class:                             ELF32
+Machine:                           ARM
+Flags:                             0x5000200, Version5 EABI, soft-float ABI
+[12] __llvm_prf_names  PROGBITS        000235e4 0235e4 0029bd 00  Ao  0   0  1
+[28] __llvm_prf_cnts   PROGBITS        001aeb98 17eb98 01c398 00  WA  0   0  8
+[29] __llvm_prf_data   PROGBITS        001caf30 19af30 014730 00  WA  0   0  8
+[30] __llvm_prf_vals   PROGBITS        001df660 1af660 001f90 00  WA  0   0  8
+[31] __llvm_prf_vnds   PROGBITS        001e15f0 1b15f0 00cfa8 00 WAo  0   0  8
+Key to Flags:
+01     .note.gnu.build-id .dynsym .gnu.version .gnu.version_d .gnu.version_r .gnu.hash .dynstr .rel.dyn .ARM.exidx .rel.plt .rodata __llvm_prf_names .ARM.extab .eh_frame_hdr .eh_frame
+04     .data .tm_clone_table __llvm_prf_cnts __llvm_prf_data __llvm_prf_vals __llvm_prf_vnds .got.plt .bss
+0x00000001 (NEEDED)                     Shared library: [libavutil.so.60]
+0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+0x00000001 (NEEDED)                     Shared library: [libgcc_s.so.1]
+0x00000001 (NEEDED)                     Shared library: [libpthread.so.0]
+0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+0x00000001 (NEEDED)                     Shared library: [ld-linux.so.3]
+0x0000000e (SONAME)                     Library soname: [libavcodec.so.62]
+GNU                  0x00000014	NT_GNU_BUILD_ID (unique build ID bitstring)	    Build ID: 5b4fec28aa6fda4603cc531e2322d65542812105
+Tag_CPU_arch: v7
+Tag_THUMB_ISA_use: Thumb-2
+util
+Class:                             ELF32
+Machine:                           ARM
+Flags:                             0x5000200, Version5 EABI, soft-float ABI
+Key to Flags:
+0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+0x00000001 (NEEDED)                     Shared library: [libpthread.so.0]
+0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+0x0000000e (SONAME)                     Library soname: [libavutil.so.60]
+GNU                  0x00000014	NT_GNU_BUILD_ID (unique build ID bitstring)	    Build ID: bdb32c60fe36411f5b28a9683e39c98fcbb3cc67
+Tag_CPU_arch: v7
+Tag_THUMB_ISA_use: Thumb-2
+launcher
+Class:                             ELF32
+Machine:                           ARM
+Flags:                             0x5000200, Version5 EABI, soft-float ABI
+Key to Flags:
+[Requesting program interpreter: /lib/ld-linux.so.3]
+0x00000001 (NEEDED)                     Shared library: [libavcodec.so.62]
+0x00000001 (NEEDED)                     Shared library: [libavutil.so.60]
+0x00000001 (NEEDED)                     Shared library: [libdl.so.2]
+0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+0x6ffffffb (FLAGS_1)                    Flags: PIE
+GNU                  0x00000014	NT_GNU_BUILD_ID (unique build ID bitstring)	    Build ID: b29804f1809de7bf03903e53294d871fa4160246
+Tag_CPU_arch: v7
+Tag_THUMB_ISA_use: Thumb-2
+codec runtime symbols
+6521: 00180e4d    48 FUNC    LOCAL  HIDDEN    16 __llvm_profile_set_timestamp
+6764: 00182361   308 FUNC    LOCAL  HIDDEN    16 __llvm_profile_write_file

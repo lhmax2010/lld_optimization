@@ -1,0 +1,116 @@
++ @WORK@/bin/cc -O2 -I@WORK@/build -I@WORK@/src @WORK@/decode_poc.c -L@WORK@/build/libavcodec -L@WORK@/build/libavutil -Wl,-rpath-link,@WORK@/build/libavcodec:@WORK@/build/libavutil -Wl,--build-id=sha1 -lavcodec -lavutil -ldl -o decode_poc
++ readelf -WhldnAS @WORK@/build/libavcodec/libavcodec.so.62
++ readelf -WhldnAS @WORK@/build/libavutil/libavutil.so.60
++ readelf -WhldnAS decode_poc
++ readelf -Ws @WORK@/build/libavcodec/libavcodec.so.62
++ rg -q __llvm_prf_ util.elf.txt launcher.elf.txt
++ rg -q __llvm_prf_cnts codec.elf.txt
++ rg -q __llvm_prf_data codec.elf.txt
++ rg -q __llvm_profile_set_timestamp codec.sym.txt
++ rg -q __llvm_profile_write_file codec.sym.txt
++ for case in AUD1 AUD2 SVA1 SVA2 MTB1 MTB2
++ case "$case" in
++ input=AUD_MW_E.264
++ threads=1
++ test '!' -e AUD1.profraw
++ LLVM_PROFILE_FILE=AUD1.profraw
++ timeout 45 qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot -E LD_LIBRARY_PATH=@WORK@/build/libavcodec:@WORK@/build/libavutil ./decode_poc AUD_MW_E.264 AUD1.yuv 1
++ cmp AUD_MW_E.264.yuv AUD1.yuv
++ test -s AUD1.profraw
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids AUD1.profraw
++ for case in AUD1 AUD2 SVA1 SVA2 MTB1 MTB2
++ case "$case" in
++ input=AUD_MW_E.264
++ threads=1
++ test '!' -e AUD2.profraw
++ LLVM_PROFILE_FILE=AUD2.profraw
++ timeout 45 qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot -E LD_LIBRARY_PATH=@WORK@/build/libavcodec:@WORK@/build/libavutil ./decode_poc AUD_MW_E.264 AUD2.yuv 1
++ cmp AUD_MW_E.264.yuv AUD2.yuv
++ test -s AUD2.profraw
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids AUD2.profraw
++ for case in AUD1 AUD2 SVA1 SVA2 MTB1 MTB2
++ case "$case" in
++ input=SVA_BA1_B.264
++ threads=1
++ test '!' -e SVA1.profraw
++ LLVM_PROFILE_FILE=SVA1.profraw
++ timeout 45 qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot -E LD_LIBRARY_PATH=@WORK@/build/libavcodec:@WORK@/build/libavutil ./decode_poc SVA_BA1_B.264 SVA1.yuv 1
++ cmp SVA_BA1_B.264.yuv SVA1.yuv
++ test -s SVA1.profraw
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids SVA1.profraw
++ for case in AUD1 AUD2 SVA1 SVA2 MTB1 MTB2
++ case "$case" in
++ input=SVA_BA1_B.264
++ threads=1
++ test '!' -e SVA2.profraw
++ LLVM_PROFILE_FILE=SVA2.profraw
++ timeout 45 qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot -E LD_LIBRARY_PATH=@WORK@/build/libavcodec:@WORK@/build/libavutil ./decode_poc SVA_BA1_B.264 SVA2.yuv 1
++ cmp SVA_BA1_B.264.yuv SVA2.yuv
++ test -s SVA2.profraw
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids SVA2.profraw
++ for case in AUD1 AUD2 SVA1 SVA2 MTB1 MTB2
++ case "$case" in
++ input=AUD_MW_E.264
++ threads=2
++ test '!' -e MTB1.profraw
++ LLVM_PROFILE_FILE=MTB1.profraw
++ timeout 45 qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot -E LD_LIBRARY_PATH=@WORK@/build/libavcodec:@WORK@/build/libavutil ./decode_poc AUD_MW_E.264 MTB1.yuv 2
++ cmp AUD_MW_E.264.yuv MTB1.yuv
++ test -s MTB1.profraw
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids MTB1.profraw
++ for case in AUD1 AUD2 SVA1 SVA2 MTB1 MTB2
++ case "$case" in
++ input=AUD_MW_E.264
++ threads=2
++ test '!' -e MTB2.profraw
++ LLVM_PROFILE_FILE=MTB2.profraw
++ timeout 45 qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot -E LD_LIBRARY_PATH=@WORK@/build/libavcodec:@WORK@/build/libavutil ./decode_poc AUD_MW_E.264 MTB2.yuv 2
++ cmp AUD_MW_E.264.yuv MTB2.yuv
++ test -s MTB2.profraw
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids MTB2.profraw
++ merge canonical 8 4096 AUD1.profraw SVA1.profraw
++ local name=canonical reservoir=8 max=4096
++ shift 3
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata merge --num-threads=1 --temporal-profile-trace-reservoir-size=8 --temporal-profile-max-trace-length=4096 AUD1.profraw SVA1.profraw -o canonical.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids canonical.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata order canonical.profdata -o canonical.order
++ merge identical 8 4096 AUD1.profraw SVA1.profraw
++ local name=identical reservoir=8 max=4096
++ shift 3
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata merge --num-threads=1 --temporal-profile-trace-reservoir-size=8 --temporal-profile-max-trace-length=4096 AUD1.profraw SVA1.profraw -o identical.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids identical.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata order identical.profdata -o identical.order
++ merge rerun 8 4096 AUD2.profraw SVA2.profraw
++ local name=rerun reservoir=8 max=4096
++ shift 3
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata merge --num-threads=1 --temporal-profile-trace-reservoir-size=8 --temporal-profile-max-trace-length=4096 AUD2.profraw SVA2.profraw -o rerun.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids rerun.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata order rerun.profdata -o rerun.order
++ merge reverse 8 4096 SVA1.profraw AUD1.profraw
++ local name=reverse reservoir=8 max=4096
++ shift 3
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata merge --num-threads=1 --temporal-profile-trace-reservoir-size=8 --temporal-profile-max-trace-length=4096 SVA1.profraw AUD1.profraw -o reverse.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids reverse.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata order reverse.profdata -o reverse.order
++ merge truncated 8 32 AUD1.profraw SVA1.profraw
++ local name=truncated reservoir=8 max=32
++ shift 3
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata merge --num-threads=1 --temporal-profile-trace-reservoir-size=8 --temporal-profile-max-trace-length=32 AUD1.profraw SVA1.profraw -o truncated.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids truncated.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata order truncated.profdata -o truncated.order
++ merge reservoir 1 4096 AUD1.profraw SVA1.profraw
++ local name=reservoir reservoir=1 max=4096
++ shift 3
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata merge --num-threads=1 --temporal-profile-trace-reservoir-size=1 --temporal-profile-max-trace-length=4096 AUD1.profraw SVA1.profraw -o reservoir.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids reservoir.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata order reservoir.profdata -o reservoir.order
++ merge reservoir_repeat 1 4096 AUD1.profraw SVA1.profraw
++ local name=reservoir_repeat reservoir=1 max=4096
++ shift 3
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata merge --num-threads=1 --temporal-profile-trace-reservoir-size=1 --temporal-profile-max-trace-length=4096 AUD1.profraw SVA1.profraw -o reservoir_repeat.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids reservoir_repeat.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata order reservoir_repeat.profdata -o reservoir_repeat.order
++ cmp canonical.profdata identical.profdata
++ cmp canonical.order identical.order
++ cmp reservoir.profdata reservoir_repeat.profdata
++ cmp reservoir.order reservoir_repeat.order

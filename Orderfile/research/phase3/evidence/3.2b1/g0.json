@@ -1,0 +1,67 @@
+{
+  "budget": {
+    "build_parallelism": 3,
+    "build_peak_child_rss_kib": 1048576,
+    "build_timeout_seconds": 600,
+    "disk_scratch_max_bytes": 2147483648,
+    "qemu_decode_timeout_seconds": 45,
+    "thread_diagnostic_runs": 2,
+    "training_runs": 4
+  },
+  "compiler_rt_rpm_sha256": "1fa2a0fe88ddb5b7ddf48ee9e7d411532bebfef37836dc60e22919a011eb015f",
+  "configure_recovery": "Pinned host gcc for generated native build tools; replayed split ARM .S cc1/cc1as jobs under QEMU as well as LLD. Target SDK and workload unchanged.",
+  "gates": {
+    "layout_admission_attributed_hot_known_instrumented_byte_pct_min": 90,
+    "layout_admission_scope": "existing AutoFDO Release objects and exact native resolution; root-only and ambiguous candidates remain unresolved",
+    "layout_admission_unique_release_name_pct_min": 90,
+    "training_oracle": "All visible I420 bytes, frame counts and expected dimensions for two public FATE inputs, each repeated",
+    "training_trace": "single-thread only; zero lost initial traces, no length truncation, all phase markers in order, all observed names validated against instrumentation DSO"
+  },
+  "profile": {
+    "canonical_input_order": [
+      "AUD1",
+      "SVA1"
+    ],
+    "num_threads": 1,
+    "reservoir": 8,
+    "reservoir_test_size": 1,
+    "trace_max_length": 4096,
+    "truncation_test_length": 32
+  },
+  "release_elf_sha256": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120",
+  "release_inputs_manifest_sha256": "5965df23358fd9bb8347dae8478026b520089d3010583b6bdb34e1b0ccd0d933",
+  "release_map_sha256": "e587f1ecc377e5d772197173f1fe83d837f8c4d2e375aff1dbae1301673168ee",
+  "sdk_build_source": "f999bd406c0a70fe8107aa992164fe6945c5d46a",
+  "source_commit": "5fe76358596f66e955f005094e6f34ca525ab23d",
+  "source_tree": "2d8e24488dc1bc60a39f8271a859abcd108cc3c6",
+  "status": "PASS",
+  "target": "armv7l-tizen-linux-gnueabi ARMv7-A Thumb-2 NEON softfp",
+  "toolchain": "Tizen 22.1.8-1.6.armv7l",
+  "tools_and_fixture_sha256": {
+    "cc": "f8009190ef3d2842b3f4714b1008c4e35ed769b9a1dbe2fecc39158af748c5b8",
+    "clang-22": "a9013bfb8e990842490ed9e5bb44b1238bc8b486d435c1369ad963d3c735142b",
+    "configure.sh": "169073e170001123ecaf413e51369b1b900b08c7daa7683bd8a96ea204da51ed",
+    "decode_poc.c": "fa1cb0ea19582115f4ee149adf92cd32cac0f6e140fad470348704a1fc0b443d",
+    "ld-linux.so.3": "a643ffb2d4e706db9c7d23ed976f09f1354cbaa8bacf07276dd8cd0407eefa8f",
+    "ld.lld": "449f94bfe341a89451d78807e04612d9314c9fad8cf00f2d91bcd19395631d12",
+    "libclang_rt.profile-arm.a": "415c9d161a10e99a61eff50d39cb02f3f531f7eb870b1d52ed3acf4e72c2801e",
+    "llvm-profdata": "dee384d9a93fd50f875eeeb725f4086ef88d9e30a4ec08e0d2e8d6a608f4c988",
+    "phase_markers.c": "3024c3d9b79e491e2056c9e45a46ceb0a4edf7865241cc1bf0412a35759319e7",
+    "qemu-arm-static": "cdfc34eccbfd6d46bca8983713845aa04bfb9c5505abb6e6ae6ea85bed6ef22e"
+  },
+  "training": {
+    "AUD_MW_E.264": {
+      "decoded_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "dimensions": "176x144",
+      "frames": 100,
+      "stream_sha256": "173b75a2883f3208894877549362f118721f45633bf08007396703ef2c358987"
+    },
+    "SVA_BA1_B.264": {
+      "decoded_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+      "dimensions": "176x144",
+      "frames": 17,
+      "stream_sha256": "67c74b563820b3da6bda325dd2b37a957e9573429715464debe9b0d98d35636f"
+    }
+  },
+  "version": "8.0.1"
+}

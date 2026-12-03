@@ -1,0 +1,75 @@
+Instrumentation level: IR  entry_first = 0  instrument_loop_entries = 0
+Total functions: 1745
+Maximum function count: 33152
+Maximum internal block count: 243540
+Total number of blocks: 12706
+Total count: 2858214
+Binary IDs:
+5b4fec28aa6fda4603cc531e2322d65542812105
+Temporal Profile Traces (samples=2 seen=2):
+  Temporal Profile Trace 0 (weight=1 count=32):
+    av_poc_phase_open
+    avcodec_find_decoder
+    src/libavcodec/allcodecs.c;av_codec_init_static
+    avcodec_alloc_context3
+    av_parser_init
+    av_parser_iterate
+    src/libavcodec/h264_parser.c;init
+    ff_h264dsp_init
+    ff_h264dsp_init_arm
+    avcodec_open2
+    ff_decode_internal_alloc
+    av_packet_alloc
+    avcodec_descriptor_get
+    ff_decode_preinit
+    av_bsf_list_parse_str
+    av_bsf_alloc
+    avcodec_parameters_alloc
+    src/libavcodec/codec_par.c;codec_parameters_reset
+    av_packet_side_data_free
+    avcodec_parameters_from_context
+    src/libavcodec/codec_par.c;codec_parameters_copy_side_data
+    av_bsf_init
+    avcodec_parameters_copy
+    src/libavcodec/bsf.c;bsf_list_init
+    ff_lcevc_alloc
+    ff_thread_init
+    src/libavcodec/h264dec.c;h264_decode_init
+    ff_h264_sei_uninit
+    ff_h2645_sei_reset
+    ff_aom_uninit_film_grain_params
+    ff_h264_decode_init_vlc
+    ff_vlc_init_table_sparse
+  Temporal Profile Trace 1 (weight=1 count=32):
+    av_poc_phase_open
+    avcodec_find_decoder
+    src/libavcodec/allcodecs.c;av_codec_init_static
+    avcodec_alloc_context3
+    av_parser_init
+    av_parser_iterate
+    src/libavcodec/h264_parser.c;init
+    ff_h264dsp_init
+    ff_h264dsp_init_arm
+    avcodec_open2
+    ff_decode_internal_alloc
+    av_packet_alloc
+    avcodec_descriptor_get
+    ff_decode_preinit
+    av_bsf_list_parse_str
+    av_bsf_alloc
+    avcodec_parameters_alloc
+    src/libavcodec/codec_par.c;codec_parameters_reset
+    av_packet_side_data_free
+    avcodec_parameters_from_context
+    src/libavcodec/codec_par.c;codec_parameters_copy_side_data
+    av_bsf_init
+    avcodec_parameters_copy
+    src/libavcodec/bsf.c;bsf_list_init
+    ff_lcevc_alloc
+    ff_thread_init
+    src/libavcodec/h264dec.c;h264_decode_init
+    ff_h264_sei_uninit
+    ff_h2645_sei_reset
+    ff_aom_uninit_film_grain_params
+    ff_h264_decode_init_vlc
+    ff_vlc_init_table_sparse

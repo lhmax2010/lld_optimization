@@ -1,0 +1,17 @@
+{
+  "AUD1": {
+    "missing_profiles": 0,
+    "profile_function_records": 1745,
+    "trace_identities": 200
+  },
+  "MTB1": {
+    "missing_profiles": 0,
+    "profile_function_records": 1745,
+    "trace_identities": 222
+  },
+  "SVA1": {
+    "missing_profiles": 0,
+    "profile_function_records": 1745,
+    "trace_identities": 185
+  }
+}

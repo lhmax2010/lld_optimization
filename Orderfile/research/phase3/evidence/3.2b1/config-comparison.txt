@@ -1,0 +1,30 @@
+Frozen configuration evidence
+
+[release]
+#define CONFIG_H264_DECODER 1
+#define CONFIG_VP9_DECODER 1
+#define CONFIG_AAC_DECODER 1
+#define CONFIG_H264_PARSER 1
+#define HAVE_NEON 1
+#define HAVE_PTHREADS 1
+-Os
+-ffunction-sections
+-fdata-sections
+-mfloat-abi=softfp
+-mthumb
+-funique-internal-linkage-names
+-fprofile-sample-use=@PROFILE_FILE@
+-mthumb
+-mthumb
+-O3
+
+[training]
+#define CONFIG_H264_DECODER 1
+#define CONFIG_VP9_DECODER 0
+#define CONFIG_AAC_DECODER 0
+#define CONFIG_H264_PARSER 1
+#define HAVE_NEON 1
+#define HAVE_PTHREADS 1
+-ffunction-sections
+-mthumb
+-O3
