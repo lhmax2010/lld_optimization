@@ -1,6 +1,6 @@
 # G0 后的 Session D 设备验收计划
 
-状态为待 G0、待授权。沿用 [P0 设备计划](../quickbuild_image_validation/p0/device-validation-plan.md) 的设备独占、身份校验、原始取证和回滚要求。G0 采集可以与 Session D 共用原始 Baseline 数据，候选替换属于后续独立授权的设备操作。
+现有 Idle G0 已完成。包级匹配验收及设备操作待准入和授权。沿用 [P0 设备计划](../quickbuild_image_validation/p0/device-validation-plan.md) 的设备独占、身份校验、原始取证和回滚要求。G0 采集可以与 Session D 共用身份和场景匹配的原始 Baseline 数据，候选替换属于后续独立授权的设备操作。
 
 ## 准入和顺序
 

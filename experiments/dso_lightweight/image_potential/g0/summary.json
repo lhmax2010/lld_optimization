@@ -1,0 +1,193 @@
+{
+  "counts": {
+    "all_loss_members_comapped_contexts": 29,
+    "endpoints_comapped_contexts": 29,
+    "exe_observed_contexts": 29,
+    "hash_matched_endpoint_and_lost_contexts": 0,
+    "loss_member_comapped_contexts": 29,
+    "model_contexts": 257,
+    "observed_consumer_exe_paths": 21,
+    "observed_distinct_loss_paths": 10,
+    "observed_historic_edge_keys": 16,
+    "observed_ordinary_contexts": 19,
+    "owner_observed_contexts": 29,
+    "positive_context_loss_path_rows": 30
+  },
+  "exact_matched_device_paths": 7,
+  "focus": [
+    {
+      "current_comapped_historical_lost_contexts": 1,
+      "device_path_inventory_status": "hash-mismatch",
+      "exact_co_mapped_needed_requesters": [
+        "/usr/lib/libicui18n.so.78.1",
+        "/usr/lib/libicuuc.so.78.1",
+        "/usr/share/chromium-efl/lib/libchromium-impl.so",
+        "/usr/share/chromium-efl/lib/libnode.so",
+        "/usr/share/chromium-efl/lib/libv8.so",
+        "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so",
+        "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so"
+      ],
+      "exact_inventory_images": [],
+      "historical_lost_contexts": 2,
+      "historical_owner_contexts": 0,
+      "mapped_processes_by_round": [
+        45,
+        45,
+        45
+      ],
+      "observed_device_sha256": "02fb3a692e617e988d4cea03ed48ddaccb3c576ef9c2bd0199dcb592cb0e959b",
+      "path": "/usr/lib/libstdc++.so.6.0.33",
+      "private_dirty_kib_by_round": [
+        1180,
+        1180,
+        1180
+      ],
+      "private_dirty_kib_median": 1180,
+      "pss_kib_by_round": [
+        2548,
+        2549,
+        2549
+      ],
+      "pss_kib_median": 2549
+    },
+    {
+      "current_comapped_historical_lost_contexts": 0,
+      "device_path_inventory_status": "hash-mismatch",
+      "exact_co_mapped_needed_requesters": [],
+      "exact_inventory_images": [],
+      "historical_lost_contexts": 0,
+      "historical_owner_contexts": 9,
+      "mapped_processes_by_round": [
+        14,
+        14,
+        14
+      ],
+      "observed_device_sha256": "8207cb43842ef451ee3e7c006ca490e00146764f59b3e21cdf08f8b26084225c",
+      "path": "/usr/lib/libcrypto.so.3",
+      "private_dirty_kib_by_round": [
+        2508,
+        2508,
+        2508
+      ],
+      "private_dirty_kib_median": 2508,
+      "pss_kib_by_round": [
+        4742,
+        4742,
+        4742
+      ],
+      "pss_kib_median": 4742
+    },
+    {
+      "current_comapped_historical_lost_contexts": 0,
+      "device_path_inventory_status": "hash-mismatch",
+      "exact_co_mapped_needed_requesters": [],
+      "exact_inventory_images": [],
+      "historical_lost_contexts": 0,
+      "historical_owner_contexts": 0,
+      "mapped_processes_by_round": [
+        41,
+        41,
+        41
+      ],
+      "observed_device_sha256": "d782f5fecec75b730cd6296041d3b57dc4e3856e2559d1c3e5a139070a4b96a8",
+      "path": "/usr/lib/libgio-2.0.so.0.8000.5",
+      "private_dirty_kib_by_round": [
+        896,
+        896,
+        896
+      ],
+      "private_dirty_kib_median": 896,
+      "pss_kib_by_round": [
+        1216,
+        1226,
+        1226
+      ],
+      "pss_kib_median": 1226
+    },
+    {
+      "current_comapped_historical_lost_contexts": 14,
+      "device_path_inventory_status": "hash-unknown",
+      "exact_co_mapped_needed_requesters": [],
+      "exact_inventory_images": [],
+      "historical_lost_contexts": 131,
+      "historical_owner_contexts": 0,
+      "mapped_processes_by_round": [
+        19,
+        19,
+        19
+      ],
+      "observed_device_sha256": "UNKNOWN",
+      "path": "/usr/lib/libattr.so.1.1.2501",
+      "private_dirty_kib_by_round": [
+        124,
+        124,
+        124
+      ],
+      "private_dirty_kib_median": 124,
+      "pss_kib_by_round": [
+        130,
+        130,
+        130
+      ],
+      "pss_kib_median": 130
+    },
+    {
+      "current_comapped_historical_lost_contexts": 0,
+      "device_path_inventory_status": "hash-unknown",
+      "exact_co_mapped_needed_requesters": [],
+      "exact_inventory_images": [],
+      "historical_lost_contexts": 0,
+      "historical_owner_contexts": 5,
+      "mapped_processes_by_round": [
+        2,
+        2,
+        2
+      ],
+      "observed_device_sha256": "UNKNOWN",
+      "path": "/usr/lib/libpsl.so.5.3.2",
+      "private_dirty_kib_by_round": [
+        16,
+        16,
+        16
+      ],
+      "private_dirty_kib_median": 16,
+      "pss_kib_by_round": [
+        16,
+        16,
+        16
+      ],
+      "pss_kib_median": 16
+    }
+  ],
+  "g0_input_sha256": {
+    "aggregate.json": "4e304ca6cea4f6c583aa510b55d3e843214f231993638373911e050affd40099",
+    "analyze.py": "e3d732737a5266dce7965186dc55263235da9bf0663680ff5387da3ecca23fed",
+    "capture-manifest.json": "88e2bc47663efa520766e4e42dbfdb3a3d491e4daa193133b62b5c722aca4c60",
+    "device-hashes.local.txt": "ea72c6b62f7a2651e9c480780f162729140706c43eb390278331f1db18f51e5c",
+    "snapshot-1.txt.gz": "ce6e277493572020194f9c819ab594ee3f9836ab633eeee792eb07d76d501d74",
+    "snapshot-2.txt.gz": "7ee07aaa48cd1effea6ca38d66da1b7ed12033fa2d700cdf8ae757e4c5a9ac77",
+    "snapshot-3.txt.gz": "2058e0520c3d9f40a7fd1b8383c012f162c9af4dcd8cca5a372dba116a95dc7b"
+  },
+  "g0_manifest_sha256": "6553e9fa565e82442f39b32c313397aed1d38e15edac59e19560268722019798",
+  "inventory_sha256": {
+    "baseline": "368cde5acedcd234a8c8aa889e19832ae1a74a5d3190572d0b58ea0d9ba543a2",
+    "icf": "7ccbe511ae85e88eeadfe593a8c37e8b0a994e8ef6173c7a804df456b0b0fcb6",
+    "relr": "aecb2d7c4a7002748efa5d59e8a55c1d0bdc562baad8aa8444d40f4931d3d2e7"
+  },
+  "sampled_device_path_hashes": 42,
+  "source_commit": "51b09bc6463bca0de6afbf22cb947329c2f6a1eb",
+  "static_image_labels": [
+    "baseline",
+    "icf",
+    "relr"
+  ],
+  "static_input_sha256": {
+    "contexts.csv.gz": "8c04cb15220060710e7bd32bd0c0dd9a0e390a77d3b25097b2f86aa3e64c1ecc",
+    "edges.csv.gz": "1eacc0c8e5157bbe981d4e1c5bb7ecd07213c8ecafe0e607eaf226d2ec05fbff"
+  },
+  "valid_processes_by_round": [
+    52,
+    52,
+    54
+  ]
+}

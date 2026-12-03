@@ -2,7 +2,7 @@
 
 2026-12-03 · Tizen headed ARMv7l · REVIEW V4 §2.3 / §2.4
 
-**每个镜像的运行时共有 18,684 条 `DT_NEEDED` 边。** 1,268 条进入单边重算，其中 959 条只减少直接边，209 条只让独立 DSO 根的闭包缩小，100 条能让至少一个可执行入口的闭包减少对象。100 条中有 67 条指向 glibc 兼容存根。其余 33 条普通边中，29 条各只影响一个静态可执行入口。当前有 0 条达到高置信分类，libpsl 仍是已有实际 ARM A/B 支持的候选。G0 完整快照为 0，映射进程数及内存成本为 UNKNOWN。 [边统计](edge-summary.json) · [1246357 的 100 条入口闭包候选](baseline-executable-candidates.tsv)
+**每个镜像的运行时共有 18,684 条 `DT_NEEDED` 边。** 1,268 条进入单边重算，其中 959 条只减少直接边，209 条只让独立 DSO 根的闭包缩小，100 条能让至少一个可执行入口的闭包减少对象。100 条中有 67 条指向 glibc 兼容存根。其余 33 条普通边中，29 条各只影响一个静态可执行入口。当前有 0 条达到高置信分类，libpsl 仍是已有实际 ARM A/B 支持的候选。本页保留静态统计口径。三轮 Idle 实测及候选关联见 [G0 补充报告](g0/REPORT.md)。 [边统计](edge-summary.json) · [1246357 的 100 条入口闭包候选](baseline-executable-candidates.tsv)
 
 ## 覆盖和分类
 
@@ -47,4 +47,4 @@
 - **libpsl 保留。** 既有 A/B 的隔离 ARM loader 已观察到 `curl` 少加载 ICU uc、ICU data、libm、libstdc++ 四个 DSO。B 的两个保留对象各有三个 `__cxa_*` 弱引用失去提供者。实际文件中 `__cxa_call_unexpected` 是 `R_ARM_GLOB_DAT`，`__cxa_begin_cleanup` 和 `__cxa_type_match` 是 `R_ARM_JUMP_SLOT`。推广前必须验证启动后 `RTLD_LOCAL` 后加载 C++ 模块时的 ARM EHABI 异常传播、线程取消/清理及实际绑定。有未覆盖或失败的路径时仍保留推广门槛。 [已有实证](../REPORT.md) · [完整设备条件](../DEVICE_VALIDATION.md)
 - **Bluetooth 等待设备验收，TFLite 维持停止。** 蓝牙的继承缺口作为工具链诊断证据独立记录，当前 package candidate 仍以实体业务与共载行为验收为准。 [Session D 归档](../REPORT.md)
 - **Toolchain 先做只读非阻塞 CI。** 捕获实际 ld/LLD argv、响应文件、初态来源、最终 ELF SHA-256 与 RPM 包身份，用同一目标关联 “输入状态 → 实际 `DT_NEEDED` → 对象集合 → 风险”。分开展示未打印、隐藏默认、显式 opt-out、参数覆盖和已确认的真实缺口。优先审查闭包确实缩小且有实际场景覆盖的普通边，构造/版本/弱绑定与插件语义由包 owner 审查。
-- **G0 后再排序。** 采用设备实际 ELF 哈希、PID/starttime、boot ID、映射设备号/inode 和场景关联。输出每个候选退出对象实际映射的去重进程数及每轮 PSS、Private Dirty、Shared Clean、SwapPss，汇总同一 `(快照, PID/starttime, VMA)` 只计一次。同一对象继续被别的进程或加载入口使用时保留在负担模型中。G0 的现有只读预检因跨 PID 读取受限没有形成完整映射快照，进程列表和总 `meminfo` 无法用于逐 ELF 关联。真实收益等待设备 A/B。若剩余候选主要落在短命入口且无业务时窗证据，按 REVIEW 降级。 [本次 G0 证据状态](g0-evidence.json) · [G0 权限复核](../../system_runtime_memory_hotspots/g0/run_20261203/REPORT.md)
+- **G0 后再排序。** 采用设备实际 ELF 哈希、PID/starttime、boot ID、映射设备号/inode 和场景关联。输出每个候选退出对象实际映射的去重进程数及每轮 PSS、Private Dirty、Shared Clean、SwapPss，汇总同一 `(快照, PID/starttime, VMA)` 只计一次。同一对象继续被别的进程或加载入口使用时保留在负担模型中。静态统计时的预检没有完整映射快照。后续 G0 的三轮观测、哈希核对和排序已见 [G0 补充报告](g0/REPORT.md)。真实收益等待设备 A/B。若剩余候选主要落在短命入口且无业务时窗证据，按 REVIEW 降级。 [静态统计时的 G0 状态](g0-evidence.json) · [G0 权限复核](../../system_runtime_memory_hotspots/g0/run_20261203/REPORT.md)

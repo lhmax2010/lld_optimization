@@ -1,0 +1,17 @@
+historical_owner	edge_index	historical_needed	kind	observed_old_root_count	mapped_processes_by_round	pss_kib_by_round	private_dirty_kib_by_round	pss_kib_median	private_dirty_kib_median
+/usr/lib/libacl.so.1.1.2302	0	libattr.so.1	ordinary	14	[17, 17, 17]	[114, 114, 114]	[108, 108, 108]	114	108
+/usr/lib/libpsl.so.5.3.2	0	libicuuc.so.78	ordinary	1	[1, 1, 1]	[94, 94, 94]	[52, 52, 52]	94	52
+/usr/bin/wrt-loader	2	libstdc++.so.6	ordinary	1	[1, 1, 1]	[60, 60, 60]	[28, 28, 28]	60	28
+/usr/lib/libamd.so.1.82.20	0	libdl.so.2	glibc-compat	1	[1, 1, 1]	[12, 12, 12]	[8, 8, 8]	12	8
+/usr/bin/calendar-serviced	9	libcapi-appfw-application.so.0	ordinary	1	[1, 1, 1]	[9, 9, 9]	[8, 8, 8]	9	8
+/usr/apps/org.tizen.homescreen/lib/libflutter_plugins.so	2	libBrokenLocale.so.1	ordinary	1	[1, 1, 1]	[8, 8, 8]	[8, 8, 8]	8	8
+/usr/bin/dlog_logger	0	libpthread.so.0	glibc-compat	1	[1, 1, 1]	[8, 8, 8]	[8, 8, 8]	8	8
+/usr/bin/pass	14	libdl.so.2	glibc-compat	1	[1, 1, 1]	[8, 8, 8]	[8, 8, 8]	8	8
+/usr/bin/storaged	0	librt.so.1	glibc-compat	1	[1, 1, 1]	[8, 8, 8]	[8, 8, 8]	8	8
+/usr/bin/wrt-loader	0	libdl.so.2	glibc-compat	1	[1, 1, 1]	[8, 8, 8]	[8, 8, 8]	8	8
+/usr/lib/hal/libhal-api-location.so.0.1.0	0	librt.so.1	glibc-compat	1	[1, 1, 1]	[8, 8, 8]	[8, 8, 8]	8	8
+/usr/lib/hal/libhal-api-sensor.so.0.1.0	0	librt.so.1	glibc-compat	1	[1, 1, 1]	[8, 8, 8]	[8, 8, 8]	8	8
+/usr/lib/hal/libhal-api-wifi.so.0.1.0	0	librt.so.1	glibc-compat	1	[1, 1, 1]	[8, 8, 8]	[8, 8, 8]	8	8
+/usr/lib/libsyscommon-plugin-api-deviced.so.0.1.0	0	librt.so.1	glibc-compat	1	[1, 1, 1]	[8, 8, 8]	[8, 8, 8]	8	8
+/usr/lib/libsyscommon-plugin-api-resourced.so.0.1.0	0	librt.so.1	glibc-compat	1	[1, 1, 1]	[8, 8, 8]	[8, 8, 8]	8	8
+/usr/bin/pass	2	libdbus-1.so.3	ordinary	1	[1, 1, 1]	[4, 4, 4]	[4, 4, 4]	4	4
