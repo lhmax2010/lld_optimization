@@ -1,0 +1,21 @@
+{
+  "stage": "L3.1",
+  "preflight": "FAILED_HARDWARE_PMU",
+  "formal_admission": "HOLD",
+  "planned_pairs": 6,
+  "started_pairs": 0,
+  "complete_pairs": 0,
+  "pair_data": "PILOT_RAW.tsv",
+  "pair_data_rows": 0,
+  "not_started_reason": "User-space hardware cycles and instructions could not be opened on the authorized device (ENOENT).",
+  "statistics": {
+    "first_frame_noise": null,
+    "first_frame_paired_ci": null,
+    "cabac_cycles_per_frame": null,
+    "cabac_decode_ns_per_frame": null,
+    "steady_decode_paired_ci": null,
+    "dso_code_rss_noise": null,
+    "process_pss_noise": null,
+    "sample_size_for_formal_run": null
+  }
+}

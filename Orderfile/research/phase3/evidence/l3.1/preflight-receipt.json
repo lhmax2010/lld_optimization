@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-02",
+  "device_model": "Raspberry Pi 4 Model B Rev 1.5",
+  "architecture": "armv7l",
+  "userspace_bits": 32,
+  "kernel": "6.12.80-arm-rpi4-v7l",
+  "page_bytes": 4096,
+  "cpu_affinity": 3,
+  "perf_event_paranoid": 2,
+  "perf_event_source_devices": ["breakpoint", "kprobe", "software", "tracepoint", "uprobe"],
+  "userspace_probe": {
+    "source_sha256": "77fb13afb533953bb4f676bb8d5481a8fbaf551526bac1a4fd41e9213bca54b1",
+    "matching_local_and_deployed_elf_sha256": "170615a506ca83b81793a131d391d13d2c59326e8108055cda7ea8955e5133d2",
+    "elf_abi": "ARM ELF32 EABI5 soft-float",
+    "exit_code": 0,
+    "stdout": "pmu-probe.stdout.txt"
+  },
+  "temp_c": 43.816,
+  "governor_before_after": ["schedutil", "schedutil"],
+  "frequency_khz_at_inventory": 1000000,
+  "voltage_alarm_at_inventory": 0,
+  "self_smaps_rollup_readable": true,
+  "variants_deployed": false,
+  "probe_paths_removed": 2,
+  "debug_shell_root_off_verified": true,
+  "system_elf_hash_match_before_after": [
+    "libavcodec.so.62",
+    "libavutil.so.60",
+    "libc.so.6",
+    "ld-linux.so.3"
+  ]
+}

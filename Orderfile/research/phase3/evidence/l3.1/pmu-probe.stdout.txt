@@ -1,0 +1,10 @@
+PMU_PROBE_BEGIN
+event	state	count_or_errno	enabled_ns_or_error	running_ns
+task-clock:u	OPEN_OK	1009685	1009685	1009685
+cycles:u	OPEN_ERROR	2	No such file or directory
+instructions:u	OPEN_ERROR	2	No such file or directory
+L1-icache-load-misses:u	OPEN_ERROR	2	No such file or directory
+iTLB-load-misses:u	OPEN_ERROR	2	No such file or directory
+minor-faults:u	OPEN_OK	0	1136333	1136333
+major-faults:u	OPEN_OK	0	754278	754278
+PMU_PROBE_END=0

@@ -1,0 +1,1 @@
+pair	workload	cache_mode	order	variant	frames	first_frame_ns	decode_ns_per_frame	cycles_per_frame	code_rss_kib	process_pss_kib	minor_faults	major_faults

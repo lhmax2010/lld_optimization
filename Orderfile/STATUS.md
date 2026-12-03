@@ -11,8 +11,9 @@
 | Phase 2.3 · 结项 | Phase 2 正式验收 `PASS_WITH_OPEN_ISSUES` | [报告](research/phase2/PHASE2_FINAL_REPORT.md) · [ARM32 Runtime 缺口](research/phase2/ARM32_TEMPORAL_RUNTIME_GAP.md) |
 | Phase 3.1 · FFmpeg | 主机链接和离线审计完成，独立评审验收 `PASS_WITH_OPEN_ISSUES` | [报告](research/phase3/PHASE3_1_REPORT.md) · [完整对照口径](research/phase3/FFMPEG_CDSORT_COMPARISON.tsv) |
 | Phase 3.1 L3 · 试验准备 | 已冻结 ELF，核验公开 CABAC oracle，实机另行批准与预检 | [执行与准入计划](research/phase3/PHASE3_L3_EXECUTION_PLAN.md) |
+| Phase 3.1 L3.1 · 设备预检 | 硬件 PMU 门禁失败，0/6 对 pilot，正式 A/B HOLD | [报告与回执](research/phase3/PHASE3_L3_PREFLIGHT_REPORT.md) |
 | 后续阶段 | 待单独授权 | [计划](research/phase2/PHASE3_EXECUTION_PLAN.md) |
 
 Phase 3.1 固定 FFmpeg 8.0.1 ARMv7l AutoFDO 对象，仅切换 CDSort。87 条同域节对的加权中点距离下降 77.63%，固定热点页覆盖由 31/6 变为 26/3（4 KiB/64 KiB）。.text、thunk 数量和体积不变。运行期收益为 UNKNOWN。
 
-真实 ARM32 Temporal Runtime、FFmpeg 实机 A/B、下游产品匹配和性能各自需要配套实物。FFmpeg L3 的批准与预检条件已登记。 [开放问题](research/phase1/OPEN_ISSUES.md) · [公开证据边界](PUBLIC_ARCHIVE.md)
+真实 ARM32 Temporal Runtime、FFmpeg 实机 A/B、下游产品匹配和性能各自需要配套实物。执行 L3.1 的设备提供软件计数器，普通会话的硬件 cycles/instructions 探测失败。正式 A/B 等待合格设备完成预检及 pilot。 [开放问题](research/phase1/OPEN_ISSUES.md) · [公开证据边界](PUBLIC_ARCHIVE.md)
