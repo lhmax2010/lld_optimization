@@ -1,0 +1,177 @@
+{
+  "groups": {
+    "R-A1": {
+      "cases": {
+        "AUD_MW_E.264": {
+          "all_frame_digests_match": true,
+          "dimensions": [
+            176,
+            144
+          ],
+          "format": "yuv420p",
+          "frames": 100,
+          "input_sha256": "173b75a2883f3208894877549362f118721f45633bf08007396703ef2c358987",
+          "raw_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+          "stream_video_delay": 0
+        },
+        "CABASTBR3_Sony_B.jsv": {
+          "all_frame_digests_match": true,
+          "dimensions": [
+            352,
+            288
+          ],
+          "format": "yuv420p",
+          "frames": 25,
+          "input_sha256": "b2da637b6447340e8a63764bee20a49c255e2b59a9520ce45a303a5402752177",
+          "raw_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+          "stream_video_delay": 2
+        },
+        "SVA_BA1_B.264": {
+          "all_frame_digests_match": true,
+          "dimensions": [
+            176,
+            144
+          ],
+          "format": "yuv420p",
+          "frames": 17,
+          "input_sha256": "67c74b563820b3da6bda325dd2b37a957e9573429715464debe9b0d98d35636f",
+          "raw_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+          "stream_video_delay": 0
+        }
+      },
+      "loaded_dso_build_id": "9d619e93c73f382f526b1ba153cdb5095dcd080a",
+      "loaded_dso_sha256": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120"
+    },
+    "R-A2": {
+      "cases": {
+        "AUD_MW_E.264": {
+          "all_frame_digests_match": true,
+          "dimensions": [
+            176,
+            144
+          ],
+          "format": "yuv420p",
+          "frames": 100,
+          "input_sha256": "173b75a2883f3208894877549362f118721f45633bf08007396703ef2c358987",
+          "raw_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+          "stream_video_delay": 0
+        },
+        "CABASTBR3_Sony_B.jsv": {
+          "all_frame_digests_match": true,
+          "dimensions": [
+            352,
+            288
+          ],
+          "format": "yuv420p",
+          "frames": 25,
+          "input_sha256": "b2da637b6447340e8a63764bee20a49c255e2b59a9520ce45a303a5402752177",
+          "raw_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+          "stream_video_delay": 2
+        },
+        "SVA_BA1_B.264": {
+          "all_frame_digests_match": true,
+          "dimensions": [
+            176,
+            144
+          ],
+          "format": "yuv420p",
+          "frames": 17,
+          "input_sha256": "67c74b563820b3da6bda325dd2b37a957e9573429715464debe9b0d98d35636f",
+          "raw_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+          "stream_video_delay": 0
+        }
+      },
+      "loaded_dso_build_id": "7aa9121102477a7eb55c96b6dd4fa8928e6792e1",
+      "loaded_dso_sha256": "814c26881519145d30d99e0699f41920c07b7a57fbd9eb779866a6895aa8d8b9"
+    },
+    "R-E0": {
+      "cases": {
+        "AUD_MW_E.264": {
+          "all_frame_digests_match": true,
+          "dimensions": [
+            176,
+            144
+          ],
+          "format": "yuv420p",
+          "frames": 100,
+          "input_sha256": "173b75a2883f3208894877549362f118721f45633bf08007396703ef2c358987",
+          "raw_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+          "stream_video_delay": 0
+        },
+        "CABASTBR3_Sony_B.jsv": {
+          "all_frame_digests_match": true,
+          "dimensions": [
+            352,
+            288
+          ],
+          "format": "yuv420p",
+          "frames": 25,
+          "input_sha256": "b2da637b6447340e8a63764bee20a49c255e2b59a9520ce45a303a5402752177",
+          "raw_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+          "stream_video_delay": 2
+        },
+        "SVA_BA1_B.264": {
+          "all_frame_digests_match": true,
+          "dimensions": [
+            176,
+            144
+          ],
+          "format": "yuv420p",
+          "frames": 17,
+          "input_sha256": "67c74b563820b3da6bda325dd2b37a957e9573429715464debe9b0d98d35636f",
+          "raw_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+          "stream_video_delay": 0
+        }
+      },
+      "loaded_dso_build_id": "5b73431331406f7b14cec8daf4b94df9a0ac8257",
+      "loaded_dso_sha256": "bbf86ddabdfbce3903cde54add009c7f3354b5f5f03d0f20591abb3c6baa4f62"
+    },
+    "R-E1": {
+      "cases": {
+        "AUD_MW_E.264": {
+          "all_frame_digests_match": true,
+          "dimensions": [
+            176,
+            144
+          ],
+          "format": "yuv420p",
+          "frames": 100,
+          "input_sha256": "173b75a2883f3208894877549362f118721f45633bf08007396703ef2c358987",
+          "raw_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+          "stream_video_delay": 0
+        },
+        "CABASTBR3_Sony_B.jsv": {
+          "all_frame_digests_match": true,
+          "dimensions": [
+            352,
+            288
+          ],
+          "format": "yuv420p",
+          "frames": 25,
+          "input_sha256": "b2da637b6447340e8a63764bee20a49c255e2b59a9520ce45a303a5402752177",
+          "raw_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+          "stream_video_delay": 2
+        },
+        "SVA_BA1_B.264": {
+          "all_frame_digests_match": true,
+          "dimensions": [
+            176,
+            144
+          ],
+          "format": "yuv420p",
+          "frames": 17,
+          "input_sha256": "67c74b563820b3da6bda325dd2b37a957e9573429715464debe9b0d98d35636f",
+          "raw_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+          "stream_video_delay": 0
+        }
+      },
+      "loaded_dso_build_id": "d9679f1d0d9a4cd83c798be5047b8e71275cea62",
+      "loaded_dso_sha256": "af0d4e64fd126dd5cba75102b34d9a7d382508e1b8b874e1ab8b36ded88457b1"
+    }
+  },
+  "harness_sha256": "131622b1e091385de356780432005c54484f8fbca5b28b34ccb267d648836222",
+  "harness_source_sha256": "88e94d26c5ebf541eb46e08afae34dccc3c0b71ee108326696e3c9bc8170ae81",
+  "qemu_only": true,
+  "status": "PASS",
+  "total_matching_frames": 568
+}

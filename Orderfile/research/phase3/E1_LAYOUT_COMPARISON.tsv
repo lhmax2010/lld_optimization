@@ -1,0 +1,44 @@
+metric	unit	R-A1	R-A2	R-E0	R-E1	E1_minus_E0	scope
+measured_link_repetitions	links	3	3	3	3	0	A1, A2, E0 retained; E1 newly linked
+exact_names_in_fixed_list	functions	199	199	199	199	0	verified against unstripped symtabs
+same_default_ISD_inversions	pairs	8699	9177	0	0	0	19,701 comparable pairs per group; A1 and A2 are counterfactual
+contiguous_explicit_input_section_prefix	sections	0	0	199	199	0	nonempty nonsynthetic text sections
+startup_functions_code_bytes_union	B	156428	156428	156428	156428	0	fixed 158 pre-first-frame functions
+startup_functions_4096_va_pages	pages	84	90	39	39	0	fixed 158 pre-first-frame functions
+startup_functions_4096_file_pages	pages	84	90	39	39	0	fixed 158 pre-first-frame functions
+startup_functions_65536_va_pages	pages	20	20	4	4	0	fixed 158 pre-first-frame functions
+startup_functions_65536_file_pages	pages	20	21	4	4	0	fixed 158 pre-first-frame functions
+all_ordered_functions_code_bytes_union	B	169896	169896	169896	169896	0	all 199 exact names
+all_ordered_functions_4096_va_pages	pages	89	92	43	43	0	all 199 exact names
+all_ordered_functions_4096_file_pages	pages	89	92	43	43	0	all 199 exact names
+all_ordered_functions_65536_va_pages	pages	21	21	4	4	0	all 199 exact names
+all_ordered_functions_65536_file_pages	pages	21	22	4	4	0	all 199 exact names
+weighted_start_distance_mean	B	160144.918836	29718.918836	222727.212864	34997.739663	-187729.473201	fixed 87 edges and 1306 weight; legacy midpoint is caller center to callee start
+weighted_midpoint_distance_mean	B	150991.753446	33781.352221	214301.977029	39035.609495	-175266.367534	fixed 87 edges and 1306 weight; legacy midpoint is caller center to callee start
+weighted_both_centers_distance_mean	B	151427.438744	35354.005360	216211.818530	40643.561256	-175568.257274	fixed 87 edges and 1306 weight; legacy midpoint is caller center to callee start
+adjacent_edges	edges	13	35	17	21	4	fixed 87 edges and 1306 weight; legacy midpoint is caller center to callee start
+top_CABAC_start_distance	B	41032	42720	41032	11528	-29504	weight 324, R-R, ff_h264_decode_mb_cabac to get_cabac_noinline
+top_CABAC_midpoint_distance	B	20516	63236	20516	32044	11528	weight 324, R-R, ff_h264_decode_mb_cabac to get_cabac_noinline
+top_CABAC_both_centers_distance	B	20612.000000	63140.000000	20612.000000	31948.000000	11336.000000	weight 324, R-R, ff_h264_decode_mb_cabac to get_cabac_noinline
+top_CABAC_gap	B	0	42528	0	11336	11336	weight 324, R-R, ff_h264_decode_mb_cabac to get_cabac_noinline
+text_bytes	B	3372792	3372792	3372744	3372728	-16	same frozen Release inputs
+text_padding_bytes	B	1098	1098	1050	1034	-16	same frozen Release inputs
+thunk_count	thunks	22	22	22	22	0	same frozen Release inputs
+thunk_bytes	B	264	264	264	264	0	same frozen Release inputs
+arm_exidx_bytes	B	10872	10968	10880	10944	64	same frozen Release inputs
+arm_extab_bytes	B	1472	1472	1472	1472	0	same frozen Release inputs
+elf_bytes	B	23422660	23422724	23422612	23422660	48	same frozen Release inputs
+link_wall_ms_median	ms	70.956788	72.965858	97.709261	74.437811	-23.271450	archived or current observations; timing sessions differ
+link_peak_rss_kib_max	KiB	141332	141640	133788	135076	1288	archived or current observations; timing sessions differ
+interworking_thunks	thunks	22	22	22	22	0	observed Thumb halfwords, decoded targets and original relocations
+range_only_thunks	thunks	0	0	0	0	0	none in this verified set
+exidx_records	entries	1359	1371	1360	1368	8	normalized unwind coverage equivalent across 4564 sections
+executable_PT_LOAD_file_bytes	B	3377328	3377328	3377280	3377264	-16	PT_LOAD p_align fixed 4096
+executable_PT_LOAD_4096_file_pages	pages	826	826	826	826	0	whole executable segment footprint
+CGProfile_original_hot_80pct_4096_file_pages	pages	31	26	35	28	-7	fixed graph endpoint sections, separate from Temporal startup set
+CGProfile_all_4096_file_pages	pages	74	46	70	54	-16	fixed graph endpoint sections, separate from Temporal startup set
+executable_PT_LOAD_65536_file_pages	pages	53	53	53	53	0	whole executable segment footprint
+CGProfile_original_hot_80pct_65536_file_pages	pages	6	3	6	3	-3	fixed graph endpoint sections, separate from Temporal startup set
+CGProfile_all_65536_file_pages	pages	9	4	11	5	-6	fixed graph endpoint sections, separate from Temporal startup set
+ABI_contract	result	PASS	PASS	PASS	PASS	NA	no contract field changes vs R-A1
+QEMU_I420_oracle_frames	frames	142	142	142	142	0	100+17+25 frozen oracle frames verified in each group

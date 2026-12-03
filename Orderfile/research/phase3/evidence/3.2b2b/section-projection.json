@@ -1,0 +1,8 @@
+{
+  "ordered_prefix_equal": true,
+  "ordered_offsets_equal": true,
+  "R-E0_residual_equals_projection_of_R-A1": true,
+  "R-E1_residual_equals_projection_of_R-A2": true,
+  "ordered_text_sections": 199,
+  "unordered_by_orderfile_text_sections": 4365
+}

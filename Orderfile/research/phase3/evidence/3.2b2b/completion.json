@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "repetitions": 3,
+  "e1_hashes": {
+    "result.elf": "af0d4e64fd126dd5cba75102b34d9a7d382508e1b8b874e1ab8b36ded88457b1",
+    "layout.map": "179dac134e92c60928f3fc828fbd5ab5630d208b36b574a4c1b47996f788b925",
+    "link.d": "107f508d8e79aae5f5becb8cd401a9dc3bc4b03f3433a1873f33b09b1cc78a04",
+    "ld.stdout.txt": "b4883124b1b0f13b81ed826e47f7c591ef411510decc288e25d838dde3d69eeb",
+    "ld.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dependency-paths.json": "0331b0f9c0723838faf89a4832ab38c6f01bc7562a64f9faac8c3e136c59b43d"
+  }
+}

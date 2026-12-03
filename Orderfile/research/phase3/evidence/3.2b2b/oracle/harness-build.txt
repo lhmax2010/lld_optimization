@@ -1,0 +1,1 @@
++ @RELEASE_EVIDENCE@/3.2b1/bin/cc -O2 -I@RELEASE_BUILD@ decode_release.c -L@RELEASE_BUILD@/libavcodec -L@RELEASE_BUILD@/libavutil -Wl,-rpath-link,@RELEASE_BUILD@/libavcodec:@RELEASE_BUILD@/libavutil -Wl,--build-id=sha1 -lavcodec -lavutil -ldl -o decode_release

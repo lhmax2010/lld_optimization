@@ -1,0 +1,94 @@
+{
+  "R-A1": {
+    "AUD_MW_E.264": {
+      "opened": [
+        "openat(AT_FDCWD, \"@E1_RUN@/oracle/R-A1/libavcodec.so.62\", O_RDONLY|O_CLOEXEC) = 3",
+        "openat(AT_FDCWD, \"@RELEASE_BUILD@/libavutil/libavutil.so.60\", O_RDONLY|O_CLOEXEC) = 3"
+      ],
+      "stdout": "libavcodec=@E1_RUN@/oracle/R-A1/libavcodec.so.62\nframes=100 requested_threads=1 active_thread_type=0"
+    },
+    "CABASTBR3_Sony_B.jsv": {
+      "opened": [
+        "openat(AT_FDCWD, \"@E1_RUN@/oracle/R-A1/libavcodec.so.62\", O_RDONLY|O_CLOEXEC) = 3",
+        "openat(AT_FDCWD, \"@RELEASE_BUILD@/libavutil/libavutil.so.60\", O_RDONLY|O_CLOEXEC) = 3"
+      ],
+      "stdout": "libavcodec=@E1_RUN@/oracle/R-A1/libavcodec.so.62\nframes=25 requested_threads=1 active_thread_type=0"
+    },
+    "SVA_BA1_B.264": {
+      "opened": [
+        "openat(AT_FDCWD, \"@E1_RUN@/oracle/R-A1/libavcodec.so.62\", O_RDONLY|O_CLOEXEC) = 3",
+        "openat(AT_FDCWD, \"@RELEASE_BUILD@/libavutil/libavutil.so.60\", O_RDONLY|O_CLOEXEC) = 3"
+      ],
+      "stdout": "libavcodec=@E1_RUN@/oracle/R-A1/libavcodec.so.62\nframes=17 requested_threads=1 active_thread_type=0"
+    }
+  },
+  "R-A2": {
+    "AUD_MW_E.264": {
+      "opened": [
+        "openat(AT_FDCWD, \"@E1_RUN@/oracle/R-A2/libavcodec.so.62\", O_RDONLY|O_CLOEXEC) = 3",
+        "openat(AT_FDCWD, \"@RELEASE_BUILD@/libavutil/libavutil.so.60\", O_RDONLY|O_CLOEXEC) = 3"
+      ],
+      "stdout": "libavcodec=@E1_RUN@/oracle/R-A2/libavcodec.so.62\nframes=100 requested_threads=1 active_thread_type=0"
+    },
+    "CABASTBR3_Sony_B.jsv": {
+      "opened": [
+        "openat(AT_FDCWD, \"@E1_RUN@/oracle/R-A2/libavcodec.so.62\", O_RDONLY|O_CLOEXEC) = 3",
+        "openat(AT_FDCWD, \"@RELEASE_BUILD@/libavutil/libavutil.so.60\", O_RDONLY|O_CLOEXEC) = 3"
+      ],
+      "stdout": "libavcodec=@E1_RUN@/oracle/R-A2/libavcodec.so.62\nframes=25 requested_threads=1 active_thread_type=0"
+    },
+    "SVA_BA1_B.264": {
+      "opened": [
+        "openat(AT_FDCWD, \"@E1_RUN@/oracle/R-A2/libavcodec.so.62\", O_RDONLY|O_CLOEXEC) = 3",
+        "openat(AT_FDCWD, \"@RELEASE_BUILD@/libavutil/libavutil.so.60\", O_RDONLY|O_CLOEXEC) = 3"
+      ],
+      "stdout": "libavcodec=@E1_RUN@/oracle/R-A2/libavcodec.so.62\nframes=17 requested_threads=1 active_thread_type=0"
+    }
+  },
+  "R-E0": {
+    "AUD_MW_E.264": {
+      "opened": [
+        "openat(AT_FDCWD, \"@E1_RUN@/oracle/R-E0/libavcodec.so.62\", O_RDONLY|O_CLOEXEC) = 3",
+        "openat(AT_FDCWD, \"@RELEASE_BUILD@/libavutil/libavutil.so.60\", O_RDONLY|O_CLOEXEC) = 3"
+      ],
+      "stdout": "libavcodec=@E1_RUN@/oracle/R-E0/libavcodec.so.62\nframes=100 requested_threads=1 active_thread_type=0"
+    },
+    "CABASTBR3_Sony_B.jsv": {
+      "opened": [
+        "openat(AT_FDCWD, \"@E1_RUN@/oracle/R-E0/libavcodec.so.62\", O_RDONLY|O_CLOEXEC) = 3",
+        "openat(AT_FDCWD, \"@RELEASE_BUILD@/libavutil/libavutil.so.60\", O_RDONLY|O_CLOEXEC) = 3"
+      ],
+      "stdout": "libavcodec=@E1_RUN@/oracle/R-E0/libavcodec.so.62\nframes=25 requested_threads=1 active_thread_type=0"
+    },
+    "SVA_BA1_B.264": {
+      "opened": [
+        "openat(AT_FDCWD, \"@E1_RUN@/oracle/R-E0/libavcodec.so.62\", O_RDONLY|O_CLOEXEC) = 3",
+        "openat(AT_FDCWD, \"@RELEASE_BUILD@/libavutil/libavutil.so.60\", O_RDONLY|O_CLOEXEC) = 3"
+      ],
+      "stdout": "libavcodec=@E1_RUN@/oracle/R-E0/libavcodec.so.62\nframes=17 requested_threads=1 active_thread_type=0"
+    }
+  },
+  "R-E1": {
+    "AUD_MW_E.264": {
+      "opened": [
+        "openat(AT_FDCWD, \"@E1_RUN@/oracle/R-E1/libavcodec.so.62\", O_RDONLY|O_CLOEXEC) = 3",
+        "openat(AT_FDCWD, \"@RELEASE_BUILD@/libavutil/libavutil.so.60\", O_RDONLY|O_CLOEXEC) = 3"
+      ],
+      "stdout": "libavcodec=@E1_RUN@/oracle/R-E1/libavcodec.so.62\nframes=100 requested_threads=1 active_thread_type=0"
+    },
+    "CABASTBR3_Sony_B.jsv": {
+      "opened": [
+        "openat(AT_FDCWD, \"@E1_RUN@/oracle/R-E1/libavcodec.so.62\", O_RDONLY|O_CLOEXEC) = 3",
+        "openat(AT_FDCWD, \"@RELEASE_BUILD@/libavutil/libavutil.so.60\", O_RDONLY|O_CLOEXEC) = 3"
+      ],
+      "stdout": "libavcodec=@E1_RUN@/oracle/R-E1/libavcodec.so.62\nframes=25 requested_threads=1 active_thread_type=0"
+    },
+    "SVA_BA1_B.264": {
+      "opened": [
+        "openat(AT_FDCWD, \"@E1_RUN@/oracle/R-E1/libavcodec.so.62\", O_RDONLY|O_CLOEXEC) = 3",
+        "openat(AT_FDCWD, \"@RELEASE_BUILD@/libavutil/libavutil.so.60\", O_RDONLY|O_CLOEXEC) = 3"
+      ],
+      "stdout": "libavcodec=@E1_RUN@/oracle/R-E1/libavcodec.so.62\nframes=17 requested_threads=1 active_thread_type=0"
+    }
+  }
+}

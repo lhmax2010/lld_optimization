@@ -1,0 +1,32 @@
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 11 program headers, starting at offset 52
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  PHDR           0x000034 0x00000034 0x00000034 0x00160 0x00160 R   0x4
+  LOAD           0x000000 0x00000000 0x00000000 0x8cadc 0x8cadc R   0x1000
+  LOAD           0x08cb00 0x0008db00 0x0008db00 0x338870 0x338870 R E 0x1000
+  LOAD           0x3c5370 0x003c7370 0x003c7370 0x157bc 0x15c90 RW  0x1000
+  LOAD           0x3dab2c 0x003ddb2c 0x003ddb2c 0x00770 0x2725c4 RW  0x1000
+  DYNAMIC        0x3d93b4 0x003db3b4 0x003db3b4 0x00110 0x00110 RW  0x4
+  GNU_RELRO      0x3c5370 0x003c7370 0x003c7370 0x157bc 0x15c90 R   0x1
+  GNU_EH_FRAME   0x08cacc 0x0008cacc 0x0008cacc 0x0000c 0x0000c R   0x4
+  GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0
+  NOTE           0x000194 0x00000194 0x00000194 0x00024 0x00024 R   0x4
+  EXIDX          0x014644 0x00014644 0x00014644 0x02ac0 0x02ac0 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00
+   01     .note.gnu.build-id .dynsym .gnu.version .gnu.version_d .gnu.version_r .gnu.hash .dynstr .rel.dyn .ARM.exidx .rel.plt .ARM.extab .rodata .eh_frame_hdr .eh_frame
+   02     .text .init .fini .plt
+   03     .fini_array .init_array .data.rel.ro .dynamic .got .got.plt .relro_padding
+   04     .data .bss
+   05     .dynamic
+   06     .fini_array .init_array .data.rel.ro .dynamic .got .got.plt .relro_padding
+   07     .eh_frame_hdr
+   08
+   09     .note.gnu.build-id
+   10     .ARM.exidx

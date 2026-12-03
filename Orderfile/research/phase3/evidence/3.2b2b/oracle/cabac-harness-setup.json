@@ -1,0 +1,64 @@
+{
+  "ffprobe_stream_video_delay": 2,
+  "final_four_variants_match_retained_oracle": true,
+  "final_rule": "Copy video_delay=2 using avcodec_parameters_to_context before opening decoder for H1, in all four variants.",
+  "initial_R_A1_probes": {
+    "default": {
+      "frames": 23,
+      "matching_display_positions": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    "show-all": {
+      "frames": 23,
+      "matching_display_positions": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    }
+  },
+  "retained_oracle_frame_count": 25
+}

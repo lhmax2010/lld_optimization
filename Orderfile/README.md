@@ -16,6 +16,7 @@
 | 复验 FFmpeg Temporal profile 和 Release 名字覆盖 | [Phase 3.2b-1 报告](research/phase3/PHASE3_2B1_REPORT.md) · [指标](research/phase3/TEMPORAL_PROFILE_METRICS.tsv) · [复验命令](research/phase3/evidence/3.2b1/REPLAY.md) |
 | 复核 Temporal 与 AutoFDO 的内部函数身份 | [3.2b-1R 报告](research/phase3/IDENTITY_COMPATIBILITY_REPORT.md) · [对照 TSV](research/phase3/IDENTITY_COMPATIBILITY_COMPARISON.tsv) |
 | 核对真实 Temporal Orderfile 的 E0 布局 | [E0 报告](research/phase3/PHASE3_2B2A_E0_REPORT.md) · [对照 TSV](research/phase3/E0_LAYOUT_COMPARISON.tsv) |
+| 复核 Temporal Orderfile + CDSort 的 E1 布局与逐帧验证 | [E1 报告](research/phase3/PHASE3_2B2B_E1_REPORT.md) · [四组对照](research/phase3/E1_LAYOUT_COMPARISON.tsv) · [残余边分析](research/phase3/RESIDUAL_CDSORT_ANALYSIS.md) |
 | 核对公开材料完整性 | [公开范围、目录与校验](PUBLIC_ARCHIVE.md) |
 
 ## 归档流程

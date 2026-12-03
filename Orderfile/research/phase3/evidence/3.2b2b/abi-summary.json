@@ -1,0 +1,439 @@
+{
+  "R-A1": {
+    "bind_now": true,
+    "defined_dynamic_symbols": 145,
+    "dynsym_canonical_sha256": "fd5b090ddafebae6a5a5d1df744b984ab3cb74d4a8572cc9aa186aec3f6d78d1",
+    "elf_attributes": [
+      "  Tag_CPU_name: \"7-A\"",
+      "  Tag_CPU_arch: v7",
+      "  Tag_CPU_arch_profile: Application",
+      "  Tag_ARM_ISA_use: Yes",
+      "  Tag_THUMB_ISA_use: Thumb-2",
+      "  Tag_ABI_align_needed: 8-byte",
+      "  Tag_ABI_align_preserved: 8-byte, except leaf SP"
+    ],
+    "elf_identity": [
+      "ELF32",
+      "2's complement, little endian",
+      "DYN (Shared object file)",
+      "ARM",
+      "0x5000200, Version5 EABI, soft-float ABI"
+    ],
+    "exec_layout_flags": [
+      [
+        "LOAD",
+        "R",
+        "0x1000"
+      ],
+      [
+        "LOAD",
+        "R",
+        "E",
+        "0x1000"
+      ],
+      [
+        "LOAD",
+        "RW",
+        "0x1000"
+      ],
+      [
+        "LOAD",
+        "RW",
+        "0x1000"
+      ],
+      [
+        "GNU_RELRO",
+        "R",
+        "0x1"
+      ],
+      [
+        "EXIDX",
+        "R",
+        "0x4"
+      ]
+    ],
+    "gnu_stack": [
+      [
+        "0x00000",
+        "RW"
+      ]
+    ],
+    "load_align": [
+      "0x1000",
+      "0x1000",
+      "0x1000",
+      "0x1000"
+    ],
+    "needed": [
+      "libavutil.so.60",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libpthread.so.0",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "relocations": {
+      "R_ARM_ABS32": 19,
+      "R_ARM_GLOB_DAT": 7,
+      "R_ARM_JUMP_SLOT": 280,
+      "R_ARM_RELATIVE": 8164
+    },
+    "relr": false,
+    "relro": true,
+    "soname": [
+      "libavcodec.so.62"
+    ],
+    "undefined_dynamic_symbols": 288,
+    "versions_defined": [
+      "Cnt: 1  Name: libavcodec.so.62",
+      "Cnt: 1  Name: LIBAVCODEC_62"
+    ],
+    "versions_required": [
+      "libavutil.so.60",
+      "LIBAVUTIL_60",
+      "libm.so.6",
+      "GLIBC_2.4",
+      "GLIBC_2.27",
+      "GLIBC_2.29",
+      "GLIBC_2.35",
+      "libgcc_s.so.1",
+      "GCC_3.5",
+      "libc.so.6",
+      "GLIBC_2.4",
+      "GLIBC_2.7",
+      "GLIBC_2.16",
+      "GLIBC_2.34",
+      "ld-linux.so.3",
+      "GLIBC_2.4"
+    ]
+  },
+  "R-A2": {
+    "bind_now": true,
+    "defined_dynamic_symbols": 145,
+    "dynsym_canonical_sha256": "fd5b090ddafebae6a5a5d1df744b984ab3cb74d4a8572cc9aa186aec3f6d78d1",
+    "elf_attributes": [
+      "  Tag_CPU_name: \"7-A\"",
+      "  Tag_CPU_arch: v7",
+      "  Tag_CPU_arch_profile: Application",
+      "  Tag_ARM_ISA_use: Yes",
+      "  Tag_THUMB_ISA_use: Thumb-2",
+      "  Tag_ABI_align_needed: 8-byte",
+      "  Tag_ABI_align_preserved: 8-byte, except leaf SP"
+    ],
+    "elf_identity": [
+      "ELF32",
+      "2's complement, little endian",
+      "DYN (Shared object file)",
+      "ARM",
+      "0x5000200, Version5 EABI, soft-float ABI"
+    ],
+    "exec_layout_flags": [
+      [
+        "LOAD",
+        "R",
+        "0x1000"
+      ],
+      [
+        "LOAD",
+        "R",
+        "E",
+        "0x1000"
+      ],
+      [
+        "LOAD",
+        "RW",
+        "0x1000"
+      ],
+      [
+        "LOAD",
+        "RW",
+        "0x1000"
+      ],
+      [
+        "GNU_RELRO",
+        "R",
+        "0x1"
+      ],
+      [
+        "EXIDX",
+        "R",
+        "0x4"
+      ]
+    ],
+    "gnu_stack": [
+      [
+        "0x00000",
+        "RW"
+      ]
+    ],
+    "load_align": [
+      "0x1000",
+      "0x1000",
+      "0x1000",
+      "0x1000"
+    ],
+    "needed": [
+      "libavutil.so.60",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libpthread.so.0",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "relocations": {
+      "R_ARM_ABS32": 19,
+      "R_ARM_GLOB_DAT": 7,
+      "R_ARM_JUMP_SLOT": 280,
+      "R_ARM_RELATIVE": 8164
+    },
+    "relr": false,
+    "relro": true,
+    "soname": [
+      "libavcodec.so.62"
+    ],
+    "undefined_dynamic_symbols": 288,
+    "versions_defined": [
+      "Cnt: 1  Name: libavcodec.so.62",
+      "Cnt: 1  Name: LIBAVCODEC_62"
+    ],
+    "versions_required": [
+      "libavutil.so.60",
+      "LIBAVUTIL_60",
+      "libm.so.6",
+      "GLIBC_2.4",
+      "GLIBC_2.27",
+      "GLIBC_2.29",
+      "GLIBC_2.35",
+      "libgcc_s.so.1",
+      "GCC_3.5",
+      "libc.so.6",
+      "GLIBC_2.4",
+      "GLIBC_2.7",
+      "GLIBC_2.16",
+      "GLIBC_2.34",
+      "ld-linux.so.3",
+      "GLIBC_2.4"
+    ]
+  },
+  "R-E0": {
+    "bind_now": true,
+    "defined_dynamic_symbols": 145,
+    "dynsym_canonical_sha256": "fd5b090ddafebae6a5a5d1df744b984ab3cb74d4a8572cc9aa186aec3f6d78d1",
+    "elf_attributes": [
+      "  Tag_CPU_name: \"7-A\"",
+      "  Tag_CPU_arch: v7",
+      "  Tag_CPU_arch_profile: Application",
+      "  Tag_ARM_ISA_use: Yes",
+      "  Tag_THUMB_ISA_use: Thumb-2",
+      "  Tag_ABI_align_needed: 8-byte",
+      "  Tag_ABI_align_preserved: 8-byte, except leaf SP"
+    ],
+    "elf_identity": [
+      "ELF32",
+      "2's complement, little endian",
+      "DYN (Shared object file)",
+      "ARM",
+      "0x5000200, Version5 EABI, soft-float ABI"
+    ],
+    "exec_layout_flags": [
+      [
+        "LOAD",
+        "R",
+        "0x1000"
+      ],
+      [
+        "LOAD",
+        "R",
+        "E",
+        "0x1000"
+      ],
+      [
+        "LOAD",
+        "RW",
+        "0x1000"
+      ],
+      [
+        "LOAD",
+        "RW",
+        "0x1000"
+      ],
+      [
+        "GNU_RELRO",
+        "R",
+        "0x1"
+      ],
+      [
+        "EXIDX",
+        "R",
+        "0x4"
+      ]
+    ],
+    "gnu_stack": [
+      [
+        "0x00000",
+        "RW"
+      ]
+    ],
+    "load_align": [
+      "0x1000",
+      "0x1000",
+      "0x1000",
+      "0x1000"
+    ],
+    "needed": [
+      "libavutil.so.60",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libpthread.so.0",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "relocations": {
+      "R_ARM_ABS32": 19,
+      "R_ARM_GLOB_DAT": 7,
+      "R_ARM_JUMP_SLOT": 280,
+      "R_ARM_RELATIVE": 8164
+    },
+    "relr": false,
+    "relro": true,
+    "soname": [
+      "libavcodec.so.62"
+    ],
+    "undefined_dynamic_symbols": 288,
+    "versions_defined": [
+      "Cnt: 1  Name: libavcodec.so.62",
+      "Cnt: 1  Name: LIBAVCODEC_62"
+    ],
+    "versions_required": [
+      "libavutil.so.60",
+      "LIBAVUTIL_60",
+      "libm.so.6",
+      "GLIBC_2.4",
+      "GLIBC_2.27",
+      "GLIBC_2.29",
+      "GLIBC_2.35",
+      "libgcc_s.so.1",
+      "GCC_3.5",
+      "libc.so.6",
+      "GLIBC_2.4",
+      "GLIBC_2.7",
+      "GLIBC_2.16",
+      "GLIBC_2.34",
+      "ld-linux.so.3",
+      "GLIBC_2.4"
+    ]
+  },
+  "R-E1": {
+    "bind_now": true,
+    "defined_dynamic_symbols": 145,
+    "dynsym_canonical_sha256": "fd5b090ddafebae6a5a5d1df744b984ab3cb74d4a8572cc9aa186aec3f6d78d1",
+    "elf_attributes": [
+      "  Tag_CPU_name: \"7-A\"",
+      "  Tag_CPU_arch: v7",
+      "  Tag_CPU_arch_profile: Application",
+      "  Tag_ARM_ISA_use: Yes",
+      "  Tag_THUMB_ISA_use: Thumb-2",
+      "  Tag_ABI_align_needed: 8-byte",
+      "  Tag_ABI_align_preserved: 8-byte, except leaf SP"
+    ],
+    "elf_identity": [
+      "ELF32",
+      "2's complement, little endian",
+      "DYN (Shared object file)",
+      "ARM",
+      "0x5000200, Version5 EABI, soft-float ABI"
+    ],
+    "exec_layout_flags": [
+      [
+        "LOAD",
+        "R",
+        "0x1000"
+      ],
+      [
+        "LOAD",
+        "R",
+        "E",
+        "0x1000"
+      ],
+      [
+        "LOAD",
+        "RW",
+        "0x1000"
+      ],
+      [
+        "LOAD",
+        "RW",
+        "0x1000"
+      ],
+      [
+        "GNU_RELRO",
+        "R",
+        "0x1"
+      ],
+      [
+        "EXIDX",
+        "R",
+        "0x4"
+      ]
+    ],
+    "gnu_stack": [
+      [
+        "0x00000",
+        "RW"
+      ]
+    ],
+    "load_align": [
+      "0x1000",
+      "0x1000",
+      "0x1000",
+      "0x1000"
+    ],
+    "needed": [
+      "libavutil.so.60",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libpthread.so.0",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "relocations": {
+      "R_ARM_ABS32": 19,
+      "R_ARM_GLOB_DAT": 7,
+      "R_ARM_JUMP_SLOT": 280,
+      "R_ARM_RELATIVE": 8164
+    },
+    "relr": false,
+    "relro": true,
+    "soname": [
+      "libavcodec.so.62"
+    ],
+    "undefined_dynamic_symbols": 288,
+    "versions_defined": [
+      "Cnt: 1  Name: libavcodec.so.62",
+      "Cnt: 1  Name: LIBAVCODEC_62"
+    ],
+    "versions_required": [
+      "libavutil.so.60",
+      "LIBAVUTIL_60",
+      "libm.so.6",
+      "GLIBC_2.4",
+      "GLIBC_2.27",
+      "GLIBC_2.29",
+      "GLIBC_2.35",
+      "libgcc_s.so.1",
+      "GCC_3.5",
+      "libc.so.6",
+      "GLIBC_2.4",
+      "GLIBC_2.7",
+      "GLIBC_2.16",
+      "GLIBC_2.34",
+      "ld-linux.so.3",
+      "GLIBC_2.4"
+    ]
+  },
+  "difference_fields_vs_A1": {
+    "R-A2": [],
+    "R-E0": [],
+    "R-E1": []
+  }
+}

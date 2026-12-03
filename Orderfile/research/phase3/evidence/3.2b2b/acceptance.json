@@ -1,0 +1,15 @@
+{
+  "BP_Replay": "HOLD",
+  "E1": "PASS_WITH_OPEN_ISSUES",
+  "E1_3x_link_hashes": "PASS",
+  "F0": "HOLD",
+  "FFmpeg_hardware_A_B": "HOLD",
+  "G0": "PASS",
+  "candidate_for_later_real_device_A_B": "E1",
+  "explicit_prefix_and_order": "PASS",
+  "qemu_I420_oracle": "PASS_568_OF_568",
+  "retained_real_device_control": "A2",
+  "startup_page_gate": "PASS",
+  "text_thunk_unwind_abi": "PASS",
+  "weighted_call_distance_E1_vs_E0": "IMPROVED"
+}
