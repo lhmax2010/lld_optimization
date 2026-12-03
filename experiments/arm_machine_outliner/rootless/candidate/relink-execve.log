@@ -1,0 +1,36 @@
+3649553 execve("/usr/bin/bwrap", ["bwrap", "--die-with-parent", "--unshare-user", "--uid", "0", "--gid", "0", "--unshare-net", "--unshare-pid", "--ro-bind", "experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0", "/", "--bind", "experiments/arm_machine_outliner/rootless/out_tizen", "/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/out_tizen", "--ro-bind", "experiments/arm_machine_outliner/rootless/candidate-starfish.cmake", "/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/build/starfish.cmake", "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "/usr/bin/ninja", "-C", "/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/out_tizen/build_29810086/unified_common/release", "-j1", "-d", "keeprsp", "starfish.shared_library"], 0x7fff83675e58 /* 94 vars */) = 0
+3649555 execve("/usr/bin/ninja", ["/usr/bin/ninja", "-C", "/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/out_tizen/build_29810086/unified_common/release", "-j1", "-d", "keeprsp", "starfish.shared_library"], 0x7fffe353aca8 /* 94 vars */) = 0
+3649555 execve("/usr/bin/qemu-arm", ["/usr/bin/qemu-arm", "-0", "/usr/bin/ninja", "/usr/bin/ninja", "-C", "/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/out_tizen/build_29810086/unified_common/release", "-j1", "-d", "keeprsp", "starfish.shared_library"], 0x7ffe0bc8d838 /* 94 vars */) = 0
+3649567 execve("/bin/sh", ["/bin/sh", "-c", ": && /bin/armv7l-tizen-linux-gnueabi-clang++ -fPIC -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -DSTARFISH_TIZEN_MAJOR_VERSION=11  -DSTARFISH_TIZEN_VERSION_11_0 -O2 -g -DNDEBUG  -Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections   -Xlinker --dependency-file=CMakeFiles/starfish.shared_library.dir/link.d -shared  -o lib/liblightweight-web-engine.common-impl.so @CMakeFiles/starfish.shared_library.rsp && :"], 0x290c60c0 /* 94 vars */ <unfinished ...>
+3649568 +++ exited with 0 +++
+3649567 <... execve resumed>)           = 0
+3649567 execve("/emul//usr/bin/bash", ["/bin/sh", "-c", ": && /bin/armv7l-tizen-linux-gnueabi-clang++ -fPIC -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -DSTARFISH_TIZEN_MAJOR_VERSION=11  -DSTARFISH_TIZEN_VERSION_11_0 -O2 -g -DNDEBUG  -Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections   -Xlinker --dependency-file=CMakeFiles/starfish.shared_library.dir/link.d -shared  -o lib/liblightweight-web-engine.common-impl.so @CMakeFiles/starfish.shared_library.rsp && :"], 0x7ffc4d9c4e68 /* 94 vars */) = 0
+3649569 execve("/bin/armv7l-tizen-linux-gnueabi-clang++", ["/bin/armv7l-tizen-linux-gnueabi-clang++", "-fPIC", "-Os", "-ffunction-sections", "-fdata-sections", "-fstack-protector", "-Wno-unused-command-line-argument", "-Wno-error=unused-but-set-variable", "-Wno-error=unused-command-line-argument", "-g2", "-gdwarf-4", "-pipe", "-Wall", "-Wp,-D_FORTIFY_SOURCE=2", "-fexceptions", "-Wformat", "-Wformat-security", "-fmessage-length=0", "-frecord-gcc-switches", "-march=armv7-a", "-mtune=cortex-a8", "-mlittle-endian", "-mfpu=neon", "-mfloat-abi=softfp", "-mthumb", "-Wp,-D__SOFTFP__", "-D_FILE_OFFSET_BITS=64", "-g", "-DSTARFISH_TIZEN_MAJOR_VERSION=11", "-DSTARFISH_TIZEN_VERSION_11_0", "-O2", "-g", "-DNDEBUG", "-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096", "-Wl,--gc-sections", "-Xlinker", "--dependency-file=CMakeFiles/starfish.shared_library.dir/link.d", "-shared", "-o", "lib/liblightweight-web-engine.common-impl.so", "@CMakeFiles/starfish.shared_library.rsp"], 0x63d977fb1000 /* 94 vars */) = 0
+3649569 execve("/emul//usr/bin/clang-22", ["/bin/armv7l-tizen-linux-gnueabi-clang++", "-fPIC", "-Os", "-ffunction-sections", "-fdata-sections", "-fstack-protector", "-Wno-unused-command-line-argument", "-Wno-error=unused-but-set-variable", "-Wno-error=unused-command-line-argument", "-g2", "-gdwarf-4", "-pipe", "-Wall", "-Wp,-D_FORTIFY_SOURCE=2", "-fexceptions", "-Wformat", "-Wformat-security", "-fmessage-length=0", "-frecord-gcc-switches", "-march=armv7-a", "-mtune=cortex-a8", "-mlittle-endian", "-mfpu=neon", "-mfloat-abi=softfp", "-mthumb", "-Wp,-D__SOFTFP__", "-D_FILE_OFFSET_BITS=64", "-g", "-DSTARFISH_TIZEN_MAJOR_VERSION=11", "-DSTARFISH_TIZEN_VERSION_11_0", "-O2", "-g", "-DNDEBUG", "-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096", "-Wl,--gc-sections", "-Xlinker", "--dependency-file=CMakeFiles/starfish.shared_library.dir/link.d", "-shared", "-o", "lib/liblightweight-web-engine.common-impl.so", "@CMakeFiles/starfish.shared_library.rsp"], 0x7fffbf784b48 /* 94 vars */) = 0
+3649570 execve("/usr/bin/ld.lld", ["/usr/bin/ld.lld", "@/tmp/response-b885ec.txt"], 0x7fff4cca0588 /* 94 vars */) = 0
+3649570 execve("/emul//usr/bin/lld", ["/usr/bin/ld.lld", "@/tmp/response-b885ec.txt"], 0x7ffd121e0cb0 /* 94 vars */) = 0
+3649724 +++ exited with 0 +++
+3649722 +++ exited with 0 +++
+3649719 +++ exited with 0 +++
+3649718 +++ exited with 0 +++
+3649716 +++ exited with 0 +++
+3649714 +++ exited with 0 +++
+3649712 +++ exited with 0 +++
+3649711 +++ exited with 0 +++
+3649720 +++ exited with 0 +++
+3649723 +++ exited with 0 +++
+3649717 +++ exited with 0 +++
+3649725 +++ exited with 0 +++
+3649721 +++ exited with 0 +++
+3649713 +++ exited with 0 +++
+3649710 +++ exited with 0 +++
+3649715 +++ exited with 0 +++
+3649570 +++ exited with 0 +++
+3649569 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=7, si_uid=0, si_status=0, si_utime=80 /* 0.80 s */, si_stime=53 /* 0.53 s */} ---
+3649569 +++ exited with 0 +++
+3649567 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=6, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+3649567 +++ exited with 0 +++
+3649556 +++ exited with 0 +++
+3649555 +++ exited with 0 +++
+3649553 +++ exited with 0 +++
+3649554 +++ exited with 0 +++

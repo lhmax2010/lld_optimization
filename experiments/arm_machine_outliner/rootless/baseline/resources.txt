@@ -1,0 +1,23 @@
+	Command being timed: "/usr/bin/bwrap --die-with-parent --unshare-user --uid 0 --gid 0 --unshare-net --unshare-pid --ro-bind /home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0 / --bind /home/linhao/lss/LLD_Optimization/experiments/arm_machine_outliner/rootless/out_tizen /home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/out_tizen --ro-bind /home/linhao/lss/LLD_Optimization/experiments/arm_machine_outliner/rootless/baseline-starfish.cmake /home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/build/starfish.cmake --proc /proc --dev /dev --tmpfs /tmp --setenv HOME /root --setenv TMPDIR /tmp --setenv CFLAGS -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g --setenv CXXFLAGS -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -DSTARFISH_TIZEN_MAJOR_VERSION=11  -DSTARFISH_TIZEN_VERSION_11_0  --setenv LDFLAGS -Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections /usr/bin/ninja -C /home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/out_tizen/build_29810086/unified_common/release -j1 -d keeprsp starfish.shared_library"
+	User time (seconds): 0.00
+	System time (seconds): 0.00
+	Percent of CPU this job got: 0%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:49.34
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1780
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 130
+	Voluntary context switches: 17
+	Involuntary context switches: 1
+	Swaps: 0
+	File system inputs: 72
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

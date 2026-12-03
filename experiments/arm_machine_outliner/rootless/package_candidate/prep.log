@@ -1,0 +1,33 @@
+warning: Macro expanded in comment on line 27: %arm
+
+warning: Macro expanded in comment on line 36: %{?tizen_profile_name:1}%{!?tizen_profile_name:0}
+
+warning: Macro expanded in comment on line 37: %define profile %{tizen_profile_name}
+
+warning: Macro expanded in comment on line 39: %define profile undefined
+
+warning: Macro expanded in comment on line 221: %{?TIZEN_PRODUCT_TV}" == "1"
+
+warning: Macro expanded in comment on line 222: %define profile tv
+
+warning: Macro expanded in comment on line 224: %{?TIZEN_PRODUCT_COMMON}" == "1"
+
+warning: Macro expanded in comment on line 225: %define profile common
+
+warning: Macro expanded in comment on line 228: %define profile undefined
+
+Building target platforms: armv7l-tizen-linux
+Building for target armv7l-tizen-linux
+Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.o1H1bm
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ cd /home/abuild/rpmbuild/BUILD
++ rm -rf lightweight-web-engine-1.5.11
++ /bin/tar -xof -
++ /bin/gzip -dc /home/abuild/rpmbuild/SOURCES/lightweight-web-engine-1.5.11.tar.gz
+tar: Failed to set default locale
++ STATUS=0
++ '[' 0 -ne 0 ']'
++ cd lightweight-web-engine-1.5.11
++ /bin/chmod -Rf a+rX,u+w,g-w,o-w .
++ exit 0

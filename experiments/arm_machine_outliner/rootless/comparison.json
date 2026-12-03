@@ -1,0 +1,40 @@
+{
+  "prior_verified_baseline_unstripped_sha256": "53657aee112eb585d38b3bfc29ab72918a95765c1419804d78efbabc208f786b",
+  "relinked_baseline_equals_prior": true,
+  "elf_bytes_delta": -457656,
+  "section_bytes_delta": {
+    ".text": -319564,
+    ".rodata": 0,
+    ".data": 0,
+    ".bss": 0,
+    ".ARM.exidx": 6520,
+    ".ARM.extab": 21964,
+    ".dynsym": 0,
+    ".dynstr": 0,
+    ".rel.dyn": 0,
+    ".relr.dyn": 0,
+    ".rel.plt": 0
+  },
+  "pt_load_file_bytes_delta": -291072,
+  "exports_equal": true,
+  "soname_equal": true,
+  "needed_equal": true,
+  "elf_identity_equal": true,
+  "version_need_names_equal": true,
+  "load_and_stack_permissions_equal": true,
+  "gnu_relro_present_both": true,
+  "textrel_absent_both": true,
+  "helper_symbol_count_baseline": 0,
+  "helper_symbol_count_candidate": 10376,
+  "compile_commands": {
+    "baseline": {
+      "total": 1391,
+      "outlined": 0
+    },
+    "candidate": {
+      "total": 1391,
+      "outlined": 1391
+    }
+  },
+  "rpm_result": "UNKNOWN: package build not completed by this target-level fallback"
+}

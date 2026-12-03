@@ -1,0 +1,8 @@
+{
+  "cantunwind_helper_count": 109,
+  "helpers_with_calls": 0,
+  "call_examples": [],
+  "objdump_exit": 0,
+  "objdump_stderr": "",
+  "scope": "static call-instruction screening; exception propagation still requires runtime test"
+}

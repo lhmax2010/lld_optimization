@@ -1,0 +1,32 @@
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 11 program headers, starting at offset 52
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  PHDR           0x000034 0x00000034 0x00000034 0x00160 0x00160 R   0x4
+  LOAD           0x000000 0x00000000 0x00000000 0x2cf550 0x2cf550 R   0x1000
+  LOAD           0x2cf550 0x002d0550 0x002d0550 0x629620 0x629620 R E 0x1000
+  LOAD           0x8f8b70 0x008fab70 0x008fab70 0xa1628 0xa2490 RW  0x1000
+  LOAD           0x99a198 0x0099d198 0x0099d198 0x02270 0x0a898 RW  0x1000
+  TLS            0x8f8b70 0x008fab70 0x008fab70 0x00238 0x1f560 R   0x8
+  DYNAMIC        0x998aa4 0x0099aaa4 0x0099aaa4 0x001d8 0x001d8 RW  0x4
+  GNU_RELRO      0x8f8b70 0x008fab70 0x008fab70 0xa1628 0xa2490 R   0x1
+  GNU_EH_FRAME   0x2cf540 0x002cf540 0x002cf540 0x0000c 0x0000c R   0x4
+  GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0
+  EXIDX          0x165038 0x00165038 0x00165038 0x38730 0x38730 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .dynsym .gnu.version .gnu.version_r .gnu.hash .dynstr .rel.dyn .ARM.exidx .rel.plt .ARM.extab .rodata .eh_frame_hdr .eh_frame 
+   02     .text .init .fini .plt 
+   03     .tdata .fini_array .init_array .data.rel.ro .dynamic .got .relro_padding 
+   04     .tm_clone_table .data .got.plt .bss 
+   05     .tdata .tbss 
+   06     .dynamic 
+   07     .tdata .fini_array .init_array .data.rel.ro .dynamic .got .relro_padding 
+   08     .eh_frame_hdr 
+   09     
+   10     .ARM.exidx 

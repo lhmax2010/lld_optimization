@@ -1,0 +1,30 @@
+{
+  "helper_symbol_count": 10376,
+  "unique_helper_addresses": 10376,
+  "exidx_entry_count": 29717,
+  "classifications": {
+    "outlined_unwindable": 10267,
+    "outlined_cantunwind": 109
+  },
+  "examples": {
+    "outlined_unwindable": {
+      "helper_address": "0x2d902a",
+      "helper": "OUTLINED_FUNCTION_2",
+      "covering_entry": [
+        2986000,
+        "OUTLINED_FUNCTION_0",
+        "0x80b0b0b0"
+      ]
+    },
+    "outlined_cantunwind": {
+      "helper_address": "0x301a74",
+      "helper": "OUTLINED_FUNCTION_2",
+      "covering_entry": [
+        3152500,
+        "OUTLINED_FUNCTION_2",
+        "0x1 [cantunwind]"
+      ]
+    }
+  },
+  "scope": "static exidx coverage only; no thrown exception or stack-unwind runtime test"
+}

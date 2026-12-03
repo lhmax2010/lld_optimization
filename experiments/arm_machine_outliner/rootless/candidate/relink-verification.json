@@ -1,0 +1,15 @@
+{
+  "actual_execve_paths": [
+    "/bin/armv7l-tizen-linux-gnueabi-clang++",
+    "/emul//usr/bin/clang-22",
+    "/usr/bin/ld.lld",
+    "/emul//usr/bin/lld"
+  ],
+  "native_clang_execve": true,
+  "native_lld_execve": true,
+  "saved_candidate_sha256": "77f8de5c40531664fc03d04d14df9a09a18a8c837ceddb7313bfe1417cc28cd7",
+  "diagnostic_relink_sha256": "77f8de5c40531664fc03d04d14df9a09a18a8c837ceddb7313bfe1417cc28cd7",
+  "diagnostic_relink_exactly_equal": true,
+  "native_clang_sha256": "796d9c4650490199a50af32f3f1d56aa5e37f5516b6c6f959d4995dcd016325f",
+  "native_lld_sha256": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405"
+}

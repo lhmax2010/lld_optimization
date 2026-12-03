@@ -1,0 +1,11 @@
+{
+  "object_count": 1391,
+  "ninja_log_sha256": "c1fe7e5e3c1debfa87ddca85957cf6c93734180075214a1c07e573a971a359a3",
+  "baseline_compile_sum_ms": 885453,
+  "candidate_compile_sum_ms": 905765,
+  "compile_sum_delta_ms": 20312,
+  "baseline_compile_median_ms": 492,
+  "candidate_compile_median_ms": 499,
+  "command_hash_changed_count": 1391,
+  "interpretation": "single serial target rebuild each; cache/system variability remains; no controlled peak RSS comparison"
+}

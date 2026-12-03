@@ -1,0 +1,13 @@
+{
+  "baseline_rpm_bytes": 3464984,
+  "candidate_rpm_bytes": 3545208,
+  "delta_bytes": 80224,
+  "change_percent": 2.3152776463037057,
+  "payload_changed_paths": [
+    "usr/lib/lwe/common/liblightweight-web-engine.common-impl.so"
+  ],
+  "requires_equal": true,
+  "provides_equal": true,
+  "metadata_baseline": "lightweight-web-engine-profile_common|0|1.5.11|1|armv7l|(none)|0|xz",
+  "metadata_candidate": "lightweight-web-engine-profile_common|0|1.5.11|1|armv7l|(none)|0|xz"
+}

@@ -1,0 +1,11 @@
+libclipper.so
+liblightweight-web-engine.common-impl.so
+liblightweight-web-engine.so.1
+libmp4parse.so
+libskia_matrix.so
+libtuv.so
+libwebm.so
+libwebsockets_lwe.so
+lightweight-web-engine-compat = 1.5.11-1
+lightweight-web-engine-profile_common = 1.5.11-1
+lightweight-web-engine-profile_common(armv7l-32) = 1.5.11-1

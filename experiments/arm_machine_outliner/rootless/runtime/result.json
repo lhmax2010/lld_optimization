@@ -1,0 +1,131 @@
+{
+  "identities": {
+    "harness": "849b512da440ed9bcff9e21bb794ec211bb23b74d435351a73bb7faa4a5df44e",
+    "qemu": "8ee43bc800f9d708a8606310fa9cce476ce4fb02d31cfd910fd9b50cdbba470a",
+    "loader": "b011ebe723dc6e8115f4eb44c964817f7d61878e44d6de3a9367e7359b5bf7da",
+    "libc": "9f2ae4ee0d10374c7681a33b09b5a84dbfca82c3d1bc012edf81483f11202b96"
+  },
+  "scope": "isolated QEMU loader smoke only; no business or EHABI exception-path validation",
+  "results": [
+    {
+      "stage": "baseline",
+      "elf_sha256": "c33dca921253a0a88e219deac1988b03d72812fcf22ca948281fa2ad0424bbb7",
+      "argv": [
+        "bwrap",
+        "--die-with-parent",
+        "--unshare-user",
+        "--uid",
+        "0",
+        "--gid",
+        "0",
+        "--unshare-net",
+        "--unshare-pid",
+        "--ro-bind",
+        "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0",
+        "/",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--tmpfs",
+        "/tmp",
+        "--ro-bind",
+        "/home/linhao/lss/LLD_Optimization/experiments/arm_machine_outliner/rootless/runtime/payload",
+        "/tmp/payload",
+        "--ro-bind",
+        "/home/linhao/lss/LLD_Optimization/experiments/arm_machine_outliner/rootless/baseline/packaged-like.so",
+        "/tmp/payload/liblightweight-web-engine.common-impl.so",
+        "--ro-bind",
+        "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/runtime/loader_smoke",
+        "/tmp/loader_smoke",
+        "--setenv",
+        "LD_LIBRARY_PATH",
+        "/tmp/payload",
+        "/usr/bin/qemu-arm",
+        "-L",
+        "/",
+        "/lib/ld-linux.so.3",
+        "/tmp/loader_smoke",
+        "/tmp/payload/liblightweight-web-engine.common-impl.so"
+      ],
+      "attempts": [
+        {
+          "exit_code": 0,
+          "passed": true,
+          "output_sha256": "57cd4173bc5c63c6ebd3404293aa4f2de76272d18ac538ddf10475f10a37ec74"
+        },
+        {
+          "exit_code": 0,
+          "passed": true,
+          "output_sha256": "57cd4173bc5c63c6ebd3404293aa4f2de76272d18ac538ddf10475f10a37ec74"
+        },
+        {
+          "exit_code": 0,
+          "passed": true,
+          "output_sha256": "57cd4173bc5c63c6ebd3404293aa4f2de76272d18ac538ddf10475f10a37ec74"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "stage": "candidate",
+      "elf_sha256": "4631612ce57373e3215f686f1fd834844b7e08fc4bea2e0ac9352b8679691043",
+      "argv": [
+        "bwrap",
+        "--die-with-parent",
+        "--unshare-user",
+        "--uid",
+        "0",
+        "--gid",
+        "0",
+        "--unshare-net",
+        "--unshare-pid",
+        "--ro-bind",
+        "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0",
+        "/",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--tmpfs",
+        "/tmp",
+        "--ro-bind",
+        "/home/linhao/lss/LLD_Optimization/experiments/arm_machine_outliner/rootless/runtime/payload",
+        "/tmp/payload",
+        "--ro-bind",
+        "/home/linhao/lss/LLD_Optimization/experiments/arm_machine_outliner/rootless/candidate/packaged-like.so",
+        "/tmp/payload/liblightweight-web-engine.common-impl.so",
+        "--ro-bind",
+        "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/runtime/loader_smoke",
+        "/tmp/loader_smoke",
+        "--setenv",
+        "LD_LIBRARY_PATH",
+        "/tmp/payload",
+        "/usr/bin/qemu-arm",
+        "-L",
+        "/",
+        "/lib/ld-linux.so.3",
+        "/tmp/loader_smoke",
+        "/tmp/payload/liblightweight-web-engine.common-impl.so"
+      ],
+      "attempts": [
+        {
+          "exit_code": 0,
+          "passed": true,
+          "output_sha256": "57cd4173bc5c63c6ebd3404293aa4f2de76272d18ac538ddf10475f10a37ec74"
+        },
+        {
+          "exit_code": 0,
+          "passed": true,
+          "output_sha256": "57cd4173bc5c63c6ebd3404293aa4f2de76272d18ac538ddf10475f10a37ec74"
+        },
+        {
+          "exit_code": 0,
+          "passed": true,
+          "output_sha256": "57cd4173bc5c63c6ebd3404293aa4f2de76272d18ac538ddf10475f10a37ec74"
+        }
+      ],
+      "status": "PASS"
+    }
+  ]
+}

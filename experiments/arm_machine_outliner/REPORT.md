@@ -1,64 +1,77 @@
-# LLVM ARM Machine Outliner 轻量化研究
+# LWE common ARM Machine Outliner 单变量实测
 
-日期：2026-12-02。范围：LLVM/Clang 22.1.8 的 ARMv7-A Thumb-2 与 AArch64 ELF，现有 Tizen 编译日志和第一阶段 ELF Inventory。**本轮只读研究与实验设计；未构建 A/B、未测得优化收益、未连接设备、未触发 QuickBuild。**
+**结论：完整 Baseline/Candidate RPM 构建 PASS，静态 ABI/安全检查 PASS，隔离 QEMU loader smoke PASS；主 RPM 压缩体积负优化。** `-moutline` 在 LWE common 的 1,391 条对象编译命令中真实生效，剥离后目标 ELF 减少 **291,072 B（2.8880%）**，但匹配构建的主 RPM **增加 79,904 B（2.306%）**。按本轮“没有明确净收益即停止扩大”的条件，**不纳入全局 LLVM Toolchain 默认策略，不开展 gRPC、QuickBuild 或设备测试**。实际业务、EHABI 异常传播和热点性能仍未验证。此前源码研究原文保存在 [RESEARCH_REPORT.md](RESEARCH_REPORT.md)；本报告仅记录本次实验。
 
-## 结论
+## 范围与输入身份
 
-**值得做目标级 opt-in 实验，不应全局开启。** 22.1.8 已有原生 `-moutline`，无需修改 LLVM 源码。ARMv7-A Thumb-2 后端支持提取，但其*默认*筛选条件是 M-profile 且 `minsize`，因此当前 ARMv7-A `-Os` 常规函数不会因默认路径被提取。AArch64 默认只选有 `minsize` 的函数；普通 `-Os` 不等于 `minsize`。显式 `-moutline` 对 ARM/Thumb/AArch64 走 `-enable-machine-outliner`，绕过上述目标默认筛选，同时保留合法性与成本判断。[源码依据](SOURCE_BASIS.md)。
+仅测试 `lightweight-web-engine-1.5.11-1` 的 `liblightweight-web-engine.common-impl.so`，未测试 gRPC、设备、系统镜像。使用原有 LWE GBS 构建根作为只读 sysroot、原有 441 个依赖和单任务 Ninja。原 SRPM SHA-256 为 `0c39190450493279ecd3e719067df397f5ed5cf367ce3ef0b80234d8f6dfecc5`。两侧使用相同的已验证串行构建 spec，SHA-256 `f30155691b6545641573618c66eb6e1bfe31beb47e7f987496817861c661d941`；候选源码归档 6,801 个成员中只有 `build/starfish.cmake` 变化，[逐成员证据](source-diff-verification.json)和[完整 diff](candidate.diff)已保存。
 
-已核查的 LWE、gRPC、nsjail ARMv7l 日志均无 `-moutline`、`-mno-outline` 或 `enable-machine-outliner` 字符串。LWE/gRPC 的 RPM/CMake 配置呈现 `-Os`，LWE 部分目标另有 `-O2 -flto -Os ... -fno-lto`，必须以最终每目标命令判定；nsjail 部分实际编译行同时出现 `-Os` 与后置 `-O2`，有效优化等级不能简单按 RPM 宏称为 `-Os`。这些证据与源码共同说明**当前 ARMv7-A 的普通构建没有默认机器码提取**；是否有个别 `minsize`、内联汇编、特殊 target override 及后续下游 patch，需要 IR/MIR 或完整最终 argv 才能逐函数确认，状态为 **UNKNOWN**。没有从 ELF 特征反推编译选项。
+真正编译主引擎代码的是 CMake 对象库 `starfish_object_library`，共享目标再链接该对象库。因此仅在 `TARGETNAME STREQUAL "lightweight-web-engine.common"` 时向该对象库追加 `-moutline`。TV 目标与其他链接参数不变；没有添加 GC、ICF、RELR、LTO、`-Oz` 或其他优化。[输入清单](baseline_run/input-manifest.json)、[前次依赖内容核验](prior_evidence/dependency-content-verification.json)。Clang 22.1.8 `/emul/usr/bin/clang-22` SHA-256 `796d9c4650490199a50af32f3f1d56aa5e37f5516b6c6f959d4995dcd016325f`；LLD 22.1.8 `/emul/usr/bin/lld` SHA-256 `9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405`。本轮重算哈希与前次 [tool-identities.json](prior_evidence/tool-identities.json)一致。
 
-## 支持、默认行为与架构边界
+## 构建方法、失效尝试与单变量证据
 
-| 范围 | 源码支持 | 默认路径 | 显式参数 | 主要限制 |
-|---|---|---|---|---|
-| ARMv7-A Thumb-2 ELF | ARM 后端启用 pass | `shouldOutlineFromFunctionByDefault = isMClass && hasMinSize`；ARMv7-A 不满足 M-class | `-moutline`，Clang 转为 `-mllvm -enable-machine-outliner` | Thumb-1-only 函数跳过；命名 section、`linkonce_odr` 默认跳过；PIC label、IT、CFI、LR/PC 及不安全 SP 操作受限 |
-| AArch64 ELF | AArch64 后端启用 pass | 只选 `minsize` 函数；一般 `-Os` 函数不符合 | 同上 | 命名 section、`linkonce_odr`、red zone、streaming mode、Windows CFI 情况受限 |
-| `-O0` | pass 调度条件不满足 | 不运行 | `-moutline` 也不应被当作可绕过 `-O0` 的保证 | 实验需保留原优化等级 |
+原 GBS 入口需要管理员身份为隔离 user namespace 写入 `0 0 65536` UID/GID 映射；这就是此前出现图形认证的原因，它不用于安装软件或更改系统设置。首次已认证的 GBS 调用在编译前因冻结仓库索引不可访问而返回 `no available repositories`；[原始日志](baseline_run/logs/attempt-online.log)已保存。准备了双方同样使用的 `--noinit` 离线命令，但之后图形认证连续被取消，因此没有继续使用 GBS 前端，也未继续弹出认证窗口。后续使用下述只读 GBS 构建根，以原 `rpmbuild -ba` 参数在 rootless Bubblewrap 内完成双方完整 RPM。
 
-Clang 同时有 `-mno-outline`，向 LLVM 传 `-enable-machine-outliner=never`；`-moutline-atomics` 是 AArch64 原子操作选项，不能用作本实验开关。`-moutline` 是**编译期**代码生成选项，不是 LLD 的链接节排序/折叠选项；若目标用 LTO，还需验证 linker plugin 收到同一开关。本轮建议的 LWE 目标现有构建显式 `-fno-lto`，从非 LTO 路径开始。[Driver 源码](SOURCE_BASIS.md)。
+为取得可归因的目标级结果，将已验证 GBS 根只读绑定到 rootless Bubblewrap，在本实验目录中保存可写的 `out_tizen` 副本；`-j1` 只重建 common 目标。第一次诊断性 Baseline 因 CMake 读取 `$ENV{CXXFLAGS}` 而遗漏原 RPM 环境，实际末尾优化级别变为 `-O2`，该产物和日志保留在 `rootless/invalid_missing_gbs_env/`，**不参与 A/B**。随后从原 GBS [build.log](prior_evidence/gbs-build-flags.txt)恢复完整 CFLAGS、CXXFLAGS、LDFLAGS，两侧均按有效 `-Os` 重新生成同一路径的构建图。[最终 Baseline argv](rootless/baseline/argv.json)、[Candidate argv](rootless/candidate/argv.json)、[原 GBS 图对照](rootless/prior-build-graph-identity.json)。
 
-Machine Outliner 在同一 codegen module 中寻找重复机器指令序列，以额外调用/共享 helper 换取代码节省；它不是跨已编译 `.o` 的全局去重。预计收益由重复序列、候选次数、调用与 LR/栈保存成本、链接/对齐及最终压缩率决定，**不能从 `.text` 大小直接推算**。默认不处理 `linkonce_odr`，对模板密集 C++ 包尤其可能限制收益。成本模型本身不保证运行时热点无回退。
+最终 Baseline 未 strip ELF SHA-256 为 `53657aee112eb585d38b3bfc29ab72918a95765c1419804d78efbabc208f786b`，**逐字节等于**先前 GBS Baseline，也等于本轮完整 Baseline RPM 构建的链接产物。以相同 `eu-strip -R .comment` 和相同 debuglink 名称剥离后，大小逐字节等于原 RPM 中的 ELF，二进制比较仅 `.gnu_debuglink` CRC 四字节不同；这四字节不在 PT_LOAD 中。[剥离命令与哈希](rootless/baseline/strip-result.json)。Candidate 完整 RPM 构建的未 strip 链接产物也与目标级 Candidate 哈希 `77f8de5c40531664fc03d04d14df9a09a18a8c837ceddb7313bfe1417cc28cd7` **逐字节一致**。
 
-## 现有 Tizen 证据
+两侧构建图均有 1,728 条目标及依赖命令，其中恰好 1,391 条改变；每条改变仅在 common 对象编译命令追加一个 `-moutline`，所有其他命令逐字一致。[逐条图差异](rootless/build-graph-diff.json)、[Baseline 完整命令（gzip）](rootless/baseline/target-commands.txt.gz)、[Candidate 完整命令（gzip）](rootless/candidate/target-commands.txt.gz)。两侧最终链接命令相同，保存的 `starfish.shared_library.rsp` SHA-256 均为 `77cccf4c7400a0872625a27bf2cd6ba10d515b6f4d12fdaed29946e34e0a9c0b`。Clang `-###` 先选中 ARM 端 `/usr/bin/ld.lld`；对 Candidate 做一次不改输入的隔离诊断重链后，[实际 execve](rootless/candidate/relink-execve.log)确认 qemu-cross 转调 `/emul//usr/bin/clang-22` 与 `/emul//usr/bin/lld`，两者哈希与上述前次 GBS 身份相同，重链 ELF 哈希也与保存的 Candidate 完全一致，[核验摘要](rootless/candidate/relink-verification.json)。用图中的实际 `Starfish.cpp` 编译命令执行 Clang `-###`，Baseline cc1 无 `-enable-machine-outliner`，Candidate cc1 有该参数；[Baseline cc1](rootless/baseline/cc1-dry-run.txt)、[Candidate cc1](rootless/candidate/cc1-dry-run.txt)。Candidate 的对象和 ELF 也实际产生 outlined helper，故不是仅配置了未生效的开关。两侧目标构建日志中各有 12 条相同的既有 warning/error 文本行，没有新增 Machine Outliner 诊断；完整日志均已保留。
 
-下表的 `.text` 来自 `reports/elf-inventory.csv` 的 2026-11-20 headed ARMv7l 镜像，作为**待测代码池**，不是可节省字节数。[摘录](evidence/candidate-text.csv)和[源清单哈希](evidence/inventory-source.json)一并保存。日志来自 QuickBuild 1246354 的成功 ARMv7l 包子任务（编译设置与发布版不能无条件等同）。原始日志 SHA 及行号摘要见 [flag-summary.json](evidence/flag-summary.json)。
+## 体积与布局
 
-| 包/目标 ELF | 镜像 `.text` | 编译证据 | 当前 outliner 判断 |
-|---|---:|---|---|
-| LWE common `liblightweight-web-engine.common-impl.so` | 6,428,908 B | LWE 日志 982、984、1077、1168–1175 行有 `-Os` 配置；无显式 outliner。此前本地 GBS A/B 固定了 SRPM、441 依赖及 3,732 对象/归档，可复用隔离构建流程。 | ARMv7-A 默认不提取；实际逐函数结果 UNKNOWN |
-| gRPC `libgrpc.so.51.0.0` | 3,419,268 B | gRPC 日志 293、295、320 行有 `-Os` 和 Clang CMake 配置，2806–2807 行确认 `grpc` 目标成功；无显式 outliner。 | ARMv7-A 默认不提取；本地可比 Baseline 尚未建立 |
-| gRPC `libgrpc_unsecure.so.51.0.0` | 2,548,480 B | 同包另一个链接目标；本次不同时改它 | 仅说明包内存在更多代码，不纳入首个单变量目标 |
-| nsjail `/usr/bin/nsjail` | 138,744 B | 日志有 `-Os ... -O2` 编译行；已有可复用 GBS A/B。 | `.text` 小、涉及安全功能，暂不优先 |
-| libgeocoding `libgeocoding.so.7.0` | 5,460 B | 文件大小主要由重定位/只读数据构成 | 不适合机器码提取优先实验 |
+单位 B，差值为 Candidate − Baseline。`packaged-like` 表示对本轮目标 ELF 使用同一 `eu-strip` 策略；完整 RPM 则来自两次匹配的 `rpmbuild -ba`。RPM 内主库大小恰好等于该 `packaged-like` 大小，只有 `.gnu_debuglink` CRC 字节因 debuginfo 文件不同而可能变化。
 
-LWE 和 gRPC 的目标大小提供了值得筛选重复机器码的理由，**不是重复序列的实证**。gRPC 源码/依赖、最终编译 argv 的可重现性尚需前置锁定，不能直接开启该包的 Candidate。
+| 指标 | Baseline | Candidate | 差值 | 变化率 |
+| --- | ---: | ---: | ---: | ---: |
+| 未 strip ELF | 190,002,564 | 189,544,908 | -457,656 | -0.2409% |
+| packaged-like ELF | 10,078,772 | 9,787,700 | **-291,072** | **-2.8880%** |
+| `.text` | 6,428,924 | 6,109,360 | -319,564 | -4.9707% |
+| `.ARM.exidx` | 231,216 | 237,736 | +6,520 | +2.8199% |
+| `.ARM.extab` | 661,980 | 683,944 | +21,964 | +3.3179% |
+| `.rodata` | 574,848 | 574,848 | 0 | 0% |
+| `.dynsym` | 40,256 | 40,256 | 0 | 0% |
+| `.dynstr` | 152,975 | 152,975 | 0 | 0% |
+| `.rel.dyn` | 1,251,912 | 1,251,912 | 0 | 0% |
+| PT_LOAD 文件字节合计 | 10,077,192 | 9,786,120 | -291,072 | -2.8884% |
+| 主 RPM，匹配构建 | 3,465,304 | 3,545,208 | **+79,904** | **+2.3058%** |
 
-## 与已有 GC、Safe ICF、RELR 的关系
+完整 ELF 指标、节表及程序头：[Baseline](rootless/baseline/metrics.json)、[Candidate](rootless/candidate/metrics.json)、[对比](rootless/comparison.json)。只读 PT_LOAD 增 28,480 B，RX PT_LOAD 减 319,552 B，两个 RW PT_LOAD 文件大小不变；四段权限与 4 KiB 对齐不变。按每段完全映射的 4 KiB 文件页计算，容量为 2,464 → 2,393 页，**静态差 71 页**；这不是实测 RSS/PSS。PT_GNU_RELRO 仍存在，文件大小同为 661,032 B，`p_memsz` 因布局变化增加 256 B，不据此声称运行时私有页改变。未观察到 RELR 或普通动态重定位表大小变化。
 
-- **GC Sections：** GC 在链接时删除不可达输入节；outliner 在代码生成时把多处序列变成调用与一个 helper。helper 的引用和函数布局会改变 GC 的最终结果，两者收益不可简单相加。必须保持 Baseline/Candidate 既有 GC 参数一致。
-- **Safe ICF：** ICF 折叠整个等价的可执行输入节；outliner 共享函数*内部*片段。增加 helper 与调用重定位可能改变 ICF 等价类，也可能与已有折叠收益重叠。需保存 ICF 报告和最终 map，而不是只计新 helper。
-- **RELR：** RELR 压缩动态相对重定位元数据，outliner 主要改变代码。新增 PC 相对调用通常不直接形成 `R_ARM_RELATIVE`，但辅助数据、展开表和布局可能改变；逐项检查 `.rel.dyn/.relr.dyn` 与 decoded targets，不能假设完全不变。双方保持现有 RELR 状态一致。
+### RPM 压缩与构建可比性
 
-## 功能、性能及可调试性风险
+两次 `rpmbuild -ba` 均返回 0，单任务运行，使用相同原 spec、源归档除三行 `-moutline` 目标级 CMake 修改以外的相同成员、相同只读 GBS 构建根与 441 个依赖、Clang/LLD 22.1.8、宏、strip/debuginfo 策略。[Baseline 完整日志](rootless/package_baseline/full.log)、[Candidate 完整日志](rootless/package_candidate/full.log)、双方实际 [Baseline argv](rootless/package_baseline/full-argv.json) / [Candidate argv](rootless/package_candidate/full-argv.json) 与 [退出状态](rootless/package_baseline/full-exit.json) / [退出状态](rootless/package_candidate/full-exit.json)。两次包构建均有 119 条 warning 文本行且**逐行相同**，没有新增 Machine Outliner 构建警告。spec 没有 `%check` 阶段，因此 RPM 成功不等于业务测试通过。
 
-ARM 成本模型区分尾调用、thunk、LR 可用/寄存器保存/栈保存等路径。新调用可能增加分支、预测压力、指令 cache miss、栈操作及热点时延；即使 `.text` 缩小，工作集也可能恶化。ARM 源码屏蔽 Thumb-1-only、命名 section 和若干 PIC/IT/CFI 指令，并为 LR 的栈或寄存器保存构造 CFI，但这**不证明 ARM EHABI 异常展开在目标库的所有路径都正确**。需检查 `.ARM.exidx/.ARM.extab`、`readelf --unwind` 和 C++/C 异常、signal unwind、backtrace。AArch64 也需检查 `.eh_frame`、CFI/回溯和可用时的 PAC/BTI 属性。
+[7 个子包的原始大小和哈希](rootless/rpm_analysis/paired-package-sizes.csv)显示主 common RPM +79,904 B，common debuginfo RPM +42,020 B；TV 主 RPM -160 B、TV debuginfo -252 B，debugsource -68 B，其他两个包 0 B。TV 等微小差值受构建时间元数据影响，不归因于 `-moutline`。[主包逐文件对照](rootless/rpm_analysis/paired-comparison.json)确认只有 `liblightweight-web-engine.common-impl.so` 的内容摘要改变，`Requires`/`Provides` 以及文件权限、所有者、软链接目标相同。两次包构建的文件 mtime 仍有差异，故 **79,904 B 是观察到的匹配构建 RPM 差值，不宣称精确到每字节的纯选项因果值**。此前旧 Baseline RPM 为 3,464,984 B，与本次新 Baseline 差 320 B，进一步表明时间元数据存在小幅扰动。
 
-源码明确在复制到 outlined helper 时清除原指令的 `DebugLoc`，再为 helper 生成调试条目。源码行级单步、采样调用栈归属和 profiler 符号化可能改变；保留/比对 debuginfo，不能把不变的动态 ABI 误当成调试体验不变。导出符号与 SONAME 预期不变，但必须实查。相关源码行见 [SOURCE_BASIS.md](SOURCE_BASIS.md)。
+为检查体积反转是否来自压缩性，单独对两份 RPM 载荷主库执行同一 XZ preset 5：3,141,064 B → 3,220,220 B，**增加 79,156 B**，[脚本与原始结果](rootless/rpm_analysis/target-xz5-comparison.json)。这是独立压缩诊断，**不是** RPM payload 大小；其方向和量级与主 RPM +79,904 B 一致，表明本次机器码提取虽减少未压缩代码，却降低了此库在现用 XZ 类压缩下的压缩率。其他包级结论不从这项单文件诊断外推。
 
-## 推荐实施与停止条件
+## outlined 代码、ABI、安全与 EHABI
 
-第一包选 LWE common 主目标，复用已固定的 GBS 输入，Candidate 只追加目标级 **`-moutline`**。第二包仅在 gRPC 同源 SRPM、依赖及实际 argv 可固定后执行，且只修改 `grpc` 目标。详细构建命令证据、测量矩阵、回归及回滚见 [EXPERIMENT_PLAN.md](EXPERIMENT_PLAN.md)。不建议为此改 LLVM 源码或全局 RPM 宏，不启动 QuickBuild。
+Candidate 有 10,376 个本地 outlined helper 符号；`OUTLINED_FUNCTION_*` 名称会在不同对象中重复，故不能用 514 个唯一名字冒充 helper 总数。反汇编识别到 **82,087 条 `bl`** 和 **1,289 条 `b`** 转向 helper，Baseline 均为零。[调用点计数和样例](rootless/candidate/outlined-calls.json)。新增控制流可能带来热点运行性能回退，尚未测量。
 
-首个实验的判定先看实际 cc1 是否收到开关、有无 outlined helper、`.text`/ELF/RPM 是否真实减小，同时测构建时间、峰值 RSS、ABI/安全和 ARM unwind。若无实际提取或无可确认净体积收益，停止扩展；若有任何链接、异常展开、功能、安全或热点性能问题，回退 Candidate 并停止推广。未经真实设备测量，运行时 PSS 和性能均为 **NOT_TESTED**。本研究没有提出或宣称任何百分比收益。
+静态 ABI/安全核验通过：ELF32 little-endian ARM EABI soft-float 身份相同；1,379 个导出符号的名称、类型、绑定、可见性与版本相同；36 个版本需求和全部 DT_NEEDED 相同；两侧都无 SONAME；PT_LOAD 数量、权限与对齐相同；GNU_STACK 仍不可执行，GNU_RELRO 保留，无 TEXTREL。R_ARM_RELATIVE 均为 154,515，其他动态重定位类型及数量也相同。[动态重定位计数](rootless/relocation-types.json)、[完整只读输出](rootless/candidate/)。
 
-## 复核命令与限制
+EHABI `.ARM.exidx` 条目 28,902 → 29,717。所有 10,376 个 helper 地址均由以 outlined helper 开始的 exidx 范围覆盖；10,267 个落在可展开规则下，109 个落在显式 `cantunwind` 规则下。[覆盖核验](rootless/candidate/ehabi-helper-coverage.json)。反汇编显示这 109 个 `cantunwind` helper **没有 `bl`/`blx` 调用指令**，[原始筛查](rootless/candidate/cantunwind-helper-calls.json)；这是有限静态证据，**不能替代真实异常传播和栈回溯测试**。
 
-```sh
-rg -n 'setMachineOutliner|setSupportsDefaultOutlining|shouldOutlineFromFunctionByDefault' experiments/arm_machine_outliner/source/llvm__lib__Target__{ARM,AArch64}__*.cpp
-rg -n 'addMachineOutlinerArgs|OPT_moutline|OPT_mno_outline' experiments/arm_machine_outliner/source/clang__lib__Driver__ToolChains__{Clang,CommonArgs}.cpp
-rg -n 'EnableMachineOutliner|createMachineOutlinerPass' experiments/arm_machine_outliner/source/llvm__lib__CodeGen__TargetPassConfig.cpp
-rg -n --max-columns 220 --max-columns-preview -- '-Os|-Oz|-moutline|enable-machine-outliner' experiments/gc_sections_quickbuild_failure/1246354/armv7l_validation/raw/logs/{grpc,lightweight-web-engine,nsjail}.buildlog.txt
-```
+## 运行与构建开销
 
-源码为上游 `llvmorg-22.1.8` 固定 tag；当前 Tizen clang/LLVM RPM 是否有未保存的后续 downstream 覆盖，及每个目标最终 cc1/pass 轨迹，**UNKNOWN**。本地 native Clang 带 `/emul/...` 动态解释器，宿主机无法直接运行；本轮没有更改宿主设置来补这一项。真正的编译路径需在现有隔离 GBS 中验证。所有新文件仅在本独立目录；原始日志、报告、GBS 配置、Patch 和镜像未修改。
+使用前次固定 QEMU、Tizen loader/libc 和配套库，在私有网络/PID 命名空间中对双方各运行 3 个独立进程；每进程 3 轮 `dlopen`/`dlinfo`/缺失符号/`dlclose`，均正常退出。[执行 argv、哈希及原始日志](rootless/runtime/result.json)。这是 **QEMU loader smoke PASS**，不是页面渲染、JS、媒体、插件、真实设备或异常路径验证；业务功能 **NOT_TESTED**，实际运行性能和 PSS **NOT_TESTED**。
+
+目标级串行构建墙钟 949.37 s / 948.50 s，但 Baseline 还重建了依赖目标（1,475 步），Candidate 只重编译 common 对象与链接（1,393 步），因此总墙钟不可作为 A/B 性能结论。Ninja 对同一 1,391 个 common 对象的编译耗时和为 885.453 s / 905.765 s（Candidate +20.312 s，+2.29%），单次、不同缓存与主机负载；最终链接记录 35.171 s / 29.683 s，同样只作描述。[逐对象原始数据](rootless/object-compile-durations.csv)、[汇总](rootless/compile-duration-summary.json)。完整包的串行墙钟为 Baseline 1,672.52 s / Candidate 1,819.65 s，构建顺序、缓存与主机负载不同，**不作为 Machine Outliner 的链接或构建性能收益/回退结论**。外层 `/usr/bin/time` 未覆盖命名空间内编译器进程的峰值 RSS，**构建峰值 RSS A/B 为 UNKNOWN**，不使用包装器的 1.8 MiB 数字。
+
+## 状态、停止条件与下一步
+
+| 检查项 | 状态 | 判定范围 |
+| --- | --- | --- |
+| common 目标与完整 RPM BUILD | PASS | 原 Baseline ELF 完全复现；双方 7 个 RPM 均构建成功 |
+| 单变量与 cc1 | PASS | 1,391 条编译命令只增加 `-moutline`；实际产生 helper |
+| 目标 ELF 净体积 | PASS | packaged-like ELF 减少 291,072 B |
+| 主 RPM 压缩体积 | FAIL | 匹配构建增加 79,904 B；独立 XZ 诊断同方向 |
+| 静态 ABI 与安全 | PASS | 导出、依赖、版本、加载权限、RELRO、TEXTREL 检查 |
+| EHABI 异常传播 | BLOCKED | 仅有静态覆盖，缺业务异常/回溯入口 |
+| QEMU loader smoke | PASS | 有限隔离加载；不代表业务验证 |
+| 目标设备性能、内存 | NOT_TESTED | 未连接设备 |
+| 全局 Toolchain 推广 | FAIL | 主 RPM 压缩体积负优化，业务及热点性能未知 |
+
+本轮存在明确未压缩代码体积收益，但**主 RPM 净增 79,904 B**，已触发停止扩大实验的条件。保留可复核 Candidate 作为研究证据，**不提交 LLVM Toolchain 默认开启策略，不继续 gRPC，不启动 QuickBuild**。如未来仅针对内存受限且确认常驻的 LWE 进程重新考虑，应先建立业务功能、EHABI 异常/回溯及热点性能测试；新增 **83,376 个 helper 分支/调用点** 与 EHABI 扩张均不能仅凭 loader smoke 排除回退。回滚方式是在目标 CMake 文件移除 `candidate.diff` 的三行 `-moutline` 条件块并重建；原 spec、GBS 配置和工具链均未改动。所有新增文件只在本实验目录；未修改原始 GBS 配置、LLVM 源码、已有实验产物、生产库或设备。完整本地证据哈希见 [EVIDENCE_SHA256.json](EVIDENCE_SHA256.json)。

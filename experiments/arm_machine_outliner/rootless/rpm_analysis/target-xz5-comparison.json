@@ -1,0 +1,14 @@
+{
+  "baseline": {
+    "elf_bytes": 10078772,
+    "sha256": "afb823494bdb9effeb58db40e13de05fa47acabddcdb21075e7cc73177c84cac",
+    "xz5_bytes": 3141064
+  },
+  "candidate": {
+    "elf_bytes": 9787700,
+    "sha256": "d9fa5aabb22cd2fa3c6f1b4c6ebcbbb7f028dd68bdb7c3a5cece47bd46af3b7f",
+    "xz5_bytes": 3220220
+  },
+  "delta_xz5_bytes": 79156,
+  "note": "Standalone XZ preset 5 diagnostic, not the RPM payload size."
+}

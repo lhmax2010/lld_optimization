@@ -1,0 +1,34 @@
+{
+  "baseline_main_rpm_sha256": "ffad35d27219c8c3d8f65bdd367c572084c03158ef5e7c209bffa787c28632f3",
+  "candidate_main_rpm_sha256": "b28ea65602c6f694192868f33360d7437c9f7049d743c678c2df4c07cac105f0",
+  "baseline_main_rpm_bytes": 3465304,
+  "candidate_main_rpm_bytes": 3545208,
+  "delta_main_rpm_bytes": 79904,
+  "change_main_rpm_percent": 2.3058294452665624,
+  "changed_content_paths": [
+    "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so"
+  ],
+  "changed_mtime_paths": [
+    "/etc/ld.so.conf.d/lightweight-web-engine.conf",
+    "/usr/lib/liblightweight-web-engine.so",
+    "/usr/lib/lwe/common/VERSION",
+    "/usr/lib/lwe/common/libclipper.so",
+    "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so",
+    "/usr/lib/lwe/common/liblightweight-web-engine.common.so",
+    "/usr/lib/lwe/common/libmp4parse.so",
+    "/usr/lib/lwe/common/libskia_matrix.so",
+    "/usr/lib/lwe/common/libtuv.so",
+    "/usr/lib/lwe/common/libwebm.so",
+    "/usr/lib/lwe/common/libwebsockets_lwe.so",
+    "/usr/lib/lwe/liblightweight-web-engine.so",
+    "/usr/lib/systemd/system/lightweight-web-engine-update.service",
+    "/usr/lib/systemd/system/multi-user.target.wants/lightweight-web-engine-update.service",
+    "/usr/share/licenses/lightweight-web-engine-profile_common",
+    "/usr/share/lwe/update"
+  ],
+  "other_metadata_changed_paths": [],
+  "requires_equal": true,
+  "provides_equal": true,
+  "target_baseline_bytes": 10078772,
+  "target_candidate_bytes": 9787700
+}

@@ -1,0 +1,10 @@
+{
+  "baseline_member_count": 6801,
+  "candidate_member_count": 6801,
+  "changed_members": [
+    "lightweight-web-engine-1.5.11/build/starfish.cmake"
+  ],
+  "only_expected_cmake_change": true,
+  "baseline_tar_sha256": "f2912cf443a6e4b035ecd463a6d96faa76b600db190efa86fbcf9209453a1e35",
+  "candidate_tar_sha256": "fddeb8825682bedd6e29f3fdafb8c7421e2debdcaac9421c97a149660139d1d0"
+}

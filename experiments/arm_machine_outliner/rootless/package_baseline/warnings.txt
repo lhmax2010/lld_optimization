@@ -1,0 +1,119 @@
+warning: Macro expanded in comment on line 27: %arm
+warning: Macro expanded in comment on line 36: %{?tizen_profile_name:1}%{!?tizen_profile_name:0}
+warning: Macro expanded in comment on line 37: %define profile %{tizen_profile_name}
+warning: Macro expanded in comment on line 39: %define profile undefined
+warning: Macro expanded in comment on line 221: %{?TIZEN_PRODUCT_TV}" == "1"
+warning: Macro expanded in comment on line 222: %define profile tv
+warning: Macro expanded in comment on line 224: %{?TIZEN_PRODUCT_COMMON}" == "1"
+warning: Macro expanded in comment on line 225: %define profile common
+warning: Macro expanded in comment on line 228: %define profile undefined
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/third_party/escargot/src/runtime/TemporalDurationObject.cpp:809:9: warning: variable 'roundTo' is used uninitialized whenever 'if' condition is true [-Wsometimes-uninitialized]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:400:25: warning: implicit conversion from 'char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:933:23: warning: implicit conversion from 'const value_type' (aka 'const char32_t') to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:954:30: warning: implicit conversion from 'const char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:985:30: warning: implicit conversion from 'const value_type' (aka 'const char32_t') to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:1708:27: warning: implicit conversion from 'char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:1740:31: warning: implicit conversion from 'char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:2599:46: warning: implicit conversion from 'const char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:2612:55: warning: implicit conversion from 'char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:2620:46: warning: implicit conversion from 'const char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:2633:55: warning: implicit conversion from 'char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:3031:43: warning: implicit conversion from 'char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:3036:41: warning: implicit conversion from 'char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/third_party/escargot/src/runtime/TemporalDurationObject.cpp:809:9: warning: variable 'roundTo' is used uninitialized whenever 'if' condition is true [-Wsometimes-uninitialized]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:400:25: warning: implicit conversion from 'char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:933:23: warning: implicit conversion from 'const value_type' (aka 'const char32_t') to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:954:30: warning: implicit conversion from 'const char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:985:30: warning: implicit conversion from 'const value_type' (aka 'const char32_t') to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:1708:27: warning: implicit conversion from 'char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:1740:31: warning: implicit conversion from 'char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:2599:46: warning: implicit conversion from 'const char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:2612:55: warning: implicit conversion from 'char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:2620:46: warning: implicit conversion from 'const char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:2633:55: warning: implicit conversion from 'char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:3031:43: warning: implicit conversion from 'char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+/home/abuild/rpmbuild/BUILD/lightweight-web-engine-1.5.11/src/core/util/String.cpp:3036:41: warning: implicit conversion from 'char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]
+*** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/common/libclipper.so
+*** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so
+*** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/common/liblightweight-web-engine.common.so
+*** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/common/libmp4parse.so
+*** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/common/libskia_matrix.so
+*** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/common/libtuv.so
+*** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/common/libwebm.so
+*** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/common/libwebsockets_lwe.so
+*** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/tv/libclipper.so
+*** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/tv/liblightweight-web-engine.tv-impl.so
+*** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/tv/liblightweight-web-engine.tv.so
+*** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/tv/libmp4parse.so
+*** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/tv/libskia_matrix.so
+*** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/tv/libtuv.so
+*** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/tv/libwebm.so
+*** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/tv/libwebsockets_lwe.so
+warning: Macro expanded in comment on line 27: %arm
+warning: Macro expanded in comment on line 36: %{?tizen_profile_name:1}%{!?tizen_profile_name:0}
+warning: Macro expanded in comment on line 37: %define profile %{tizen_profile_name}
+warning: Macro expanded in comment on line 39: %define profile undefined
+warning: Macro expanded in comment on line 221: %{?TIZEN_PRODUCT_TV}" == "1"
+warning: Macro expanded in comment on line 222: %define profile tv
+warning: Macro expanded in comment on line 224: %{?TIZEN_PRODUCT_COMMON}" == "1"
+warning: Macro expanded in comment on line 225: %define profile common
+warning: Macro expanded in comment on line 228: %define profile undefined
+warning: Macro expanded in comment on line 27: %arm
+warning: Macro expanded in comment on line 36: %{?tizen_profile_name:1}%{!?tizen_profile_name:0}
+warning: Macro expanded in comment on line 37: %define profile %{tizen_profile_name}
+warning: Macro expanded in comment on line 39: %define profile undefined
+warning: Macro expanded in comment on line 221: %{?TIZEN_PRODUCT_TV}" == "1"
+warning: Macro expanded in comment on line 222: %define profile tv
+warning: Macro expanded in comment on line 224: %{?TIZEN_PRODUCT_COMMON}" == "1"
+warning: Macro expanded in comment on line 225: %define profile common
+warning: Macro expanded in comment on line 228: %define profile undefined
+warning: Macro expanded in comment on line 27: %arm
+warning: Macro expanded in comment on line 36: %{?tizen_profile_name:1}%{!?tizen_profile_name:0}
+warning: Macro expanded in comment on line 37: %define profile %{tizen_profile_name}
+warning: Macro expanded in comment on line 39: %define profile undefined
+warning: Macro expanded in comment on line 221: %{?TIZEN_PRODUCT_TV}" == "1"
+warning: Macro expanded in comment on line 222: %define profile tv
+warning: Macro expanded in comment on line 224: %{?TIZEN_PRODUCT_COMMON}" == "1"
+warning: Macro expanded in comment on line 225: %define profile common
+warning: Macro expanded in comment on line 228: %define profile undefined
+warning: Macro expanded in comment on line 27: %arm
+warning: Macro expanded in comment on line 36: %{?tizen_profile_name:1}%{!?tizen_profile_name:0}
+warning: Macro expanded in comment on line 37: %define profile %{tizen_profile_name}
+warning: Macro expanded in comment on line 39: %define profile undefined
+warning: Macro expanded in comment on line 221: %{?TIZEN_PRODUCT_TV}" == "1"
+warning: Macro expanded in comment on line 222: %define profile tv
+warning: Macro expanded in comment on line 224: %{?TIZEN_PRODUCT_COMMON}" == "1"
+warning: Macro expanded in comment on line 225: %define profile common
+warning: Macro expanded in comment on line 228: %define profile undefined
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/tv/libclipper.so
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/tv/liblightweight-web-engine.tv-impl.so
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/tv/liblightweight-web-engine.tv.so
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/tv/libmp4parse.so
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/tv/libskia_matrix.so
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/tv/libtuv.so
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/tv/libwebm.so
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/tv/libwebsockets_lwe.so
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/common/libclipper.so
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/common/liblightweight-web-engine.common.so
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/common/libmp4parse.so
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/common/libskia_matrix.so
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/common/libtuv.so
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/common/libwebm.so
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/lwe/common/libwebsockets_lwe.so
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/debug/usr/lib/lwe/tv/libclipper.so.debug
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/debug/usr/lib/lwe/tv/liblightweight-web-engine.tv-impl.so.debug
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/debug/usr/lib/lwe/tv/liblightweight-web-engine.tv.so.debug
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/debug/usr/lib/lwe/tv/libmp4parse.so.debug
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/debug/usr/lib/lwe/tv/libskia_matrix.so.debug
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/debug/usr/lib/lwe/tv/libtuv.so.debug
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/debug/usr/lib/lwe/tv/libwebm.so.debug
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/debug/usr/lib/lwe/tv/libwebsockets_lwe.so.debug
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/debug/usr/lib/lwe/common/libclipper.so.debug
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/debug/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so.debug
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/debug/usr/lib/lwe/common/liblightweight-web-engine.common.so.debug
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/debug/usr/lib/lwe/common/libmp4parse.so.debug
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/debug/usr/lib/lwe/common/libskia_matrix.so.debug
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/debug/usr/lib/lwe/common/libtuv.so.debug
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/debug/usr/lib/lwe/common/libwebm.so.debug
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/lightweight-web-engine-1.5.11-1.arm/usr/lib/debug/usr/lib/lwe/common/libwebsockets_lwe.so.debug

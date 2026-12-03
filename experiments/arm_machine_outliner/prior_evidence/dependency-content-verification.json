@@ -1,0 +1,1769 @@
+{
+  "verified": [
+    {
+      "rpm": "eldbus-1.25.1-0.armv7l.rpm",
+      "sha256": "989c964bb33b539cb83cb23121d37358019fb5717f118a6b3adb047c6d29701e"
+    },
+    {
+      "rpm": "libmagic-data-5.46-1.6.armv7l.rpm",
+      "sha256": "82ca5d25fb6dea6a5ce8eac836432886cd715632148dc82441ed64a50fd7bc41"
+    },
+    {
+      "rpm": "tizen-core-devel-0.4.2-0.armv7l.rpm",
+      "sha256": "7c11d0f6365631c1999441d19b7a914fefe8b84dcd82b7ba2f816c175a8c02d2"
+    },
+    {
+      "rpm": "bash-3.2.57-1.6.armv7l.rpm",
+      "sha256": "fddf5a68a04124c0d1de942ecc4d1f01baeb13a9542e7762c129f7e79c9153f6"
+    },
+    {
+      "rpm": "ecore-audio-1.25.1-0.armv7l.rpm",
+      "sha256": "58f793a6bcfa6725998916969b3272d6949fee1824b96f8e89f6ebc57f0291f1"
+    },
+    {
+      "rpm": "libelf-0.189-1.8.armv7l.rpm",
+      "sha256": "41e6d2374abf709553f7bfaa7170a39230e2f089f216a1943e5f5c9aa8de754d"
+    },
+    {
+      "rpm": "lottie-player-devel-0.2.5-1.armv7l.rpm",
+      "sha256": "050e7c6400fee958dc5c3ed75f4da0568644fc476b1f1d0323a42d6e6556be7c"
+    },
+    {
+      "rpm": "libdw-0.189-1.8.armv7l.rpm",
+      "sha256": "2bb6e854fe2d1c6308af3f27c714fac2d4ea562a562e6bb915859fa53efd6ea3"
+    },
+    {
+      "rpm": "libmm-common-devel-0.2.132-0.armv7l.rpm",
+      "sha256": "e475bd5a16179c48dd556968efdc8d143f707b09c8e7d75be9441a6f6103f4b4"
+    },
+    {
+      "rpm": "bundle-devel-0.18.15-0.armv7l.rpm",
+      "sha256": "d789f9d81d958bf3c701ddfdd1dbc914f53d9cfe99e6b2fd583de055fcb109c0"
+    },
+    {
+      "rpm": "nspr-4.36-1.1.armv7l.rpm",
+      "sha256": "795fe79ac014474a634849463b552bd8680480d987ab39968dae57eaf435a7fd"
+    },
+    {
+      "rpm": "libgthread-2.80.5-0.armv7l.rpm",
+      "sha256": "db116616e0c8ff62e18ffd95e6ee59e0927d24dbe10f39b6c550de57b643e012"
+    },
+    {
+      "rpm": "libfreebl3-3.109-1.1.armv7l.rpm",
+      "sha256": "ef09635605b9b8ef5906eaadfaf59bf1870b21790e5827b2f905c289eaeec411"
+    },
+    {
+      "rpm": "libtiff-4.7.0-1.1.armv7l.rpm",
+      "sha256": "b7aac81bae604bdeb148620ed5d448cc7ecf740371ec5bf15e67408a1f9b3c42"
+    },
+    {
+      "rpm": "coreutils-6.9-16.1.armv7l.rpm",
+      "sha256": "7683106a0533eb9fbfdda704646ca8afd8b060c589f59b2d85b374d9154a8611"
+    },
+    {
+      "rpm": "pcre2-utf32-10.47-1.1.armv7l.rpm",
+      "sha256": "f680f5e4d6809c944e6465cd6d7e607e79f2caa0630ff5167f577a59e79642e6"
+    },
+    {
+      "rpm": "pkg-config-0.29.2-1.7.armv7l.rpm",
+      "sha256": "73ddfa83cdfbd14a55ba7f0110125e20d92cfdfe865f4b40f4f2839bbea804f8"
+    },
+    {
+      "rpm": "cynara-db-migration-0.27.0-1.armv7l.rpm",
+      "sha256": "f44a9273d2ef3039105b6b3846d23dca7ced48f492e294e7d571cee9e2f05eaf"
+    },
+    {
+      "rpm": "terminfo-base-full-6.6-1.8.armv7l.rpm",
+      "sha256": "d3e97b927cddc5d6d63c7cadef30cfbe60b46fc2cbc7e8aa0b2c53506aefbf63"
+    },
+    {
+      "rpm": "libpulse-15.0-50.armv7l.rpm",
+      "sha256": "8126fc18b5ee2ca3459467289190c6377fc45cc8500d60eee727454b48a5a447"
+    },
+    {
+      "rpm": "clang-22.1.8-1.6.armv7l.rpm",
+      "sha256": "8494ff20405897d4e84a7594e3448c243fabecddf269e4f23ffb35e04cd3b9ac"
+    },
+    {
+      "rpm": "libcynara-agent-0.27.0-1.armv7l.rpm",
+      "sha256": "64911e41090af7d0487935e3d5735721f925859fc1a1d4c94cf9a2d26b74e7ea"
+    },
+    {
+      "rpm": "liblastlog2-2.41.2-1.6.armv7l.rpm",
+      "sha256": "3c5c103b2cd65eb3dbe9bec1f6ab72c06b4247e1f2990884593a0e0131852224"
+    },
+    {
+      "rpm": "libpsl-0.21.0-1.1.armv7l.rpm",
+      "sha256": "971569b7f3535a5dd38d0bcf46f5c4f10819cf179ce044a09525ed1558f2598e"
+    },
+    {
+      "rpm": "systemd-devel-244-0.armv7l.rpm",
+      "sha256": "2edab32b7e87e81c3adfe891a2b49321dbf8adc1bd3a8c356f38c922c107adb1"
+    },
+    {
+      "rpm": "libmount-2.41.2-1.6.armv7l.rpm",
+      "sha256": "6bbf2abadb284dfb91b432ef56742872aa9e8f5a24ba905c0c4ed44897774d23"
+    },
+    {
+      "rpm": "libxml2-tools-2.15.1-1.8.armv7l.rpm",
+      "sha256": "ef730009ae93d01288a7486b02143a6c120616efd7563f3adf02f71d3b962f2c"
+    },
+    {
+      "rpm": "capi-system-info-0.5.2-1.armv7l.rpm",
+      "sha256": "b6294be3b26ae3fd326e92b14b57a2e7ebad5e56ef8369f447e4309d7b933b84"
+    },
+    {
+      "rpm": "fontconfig-devel-2.14.2-1.armv7l.rpm",
+      "sha256": "40b9a9da3973431a2363af1c2980a27307d0b75f5190d5c34c255e563f970407"
+    },
+    {
+      "rpm": "resource-manager-0.1-8.armv7l.rpm",
+      "sha256": "d77c48f0ae5c5a71f3e9ad75cd3f14469648588fbb83cbd4cccb481bda9f1edd"
+    },
+    {
+      "rpm": "pkgmgr-info-parser-0.37.7-1.armv7l.rpm",
+      "sha256": "38b4cd0c767db5e2dc1e594d4302ece20514e61eb3ca05d28d13e4d997124a65"
+    },
+    {
+      "rpm": "libsecurity-manager-client-2.6.2-0.armv7l.rpm",
+      "sha256": "03d80d82ad336703bbf3aab157bcb024df51215aeeecfe177ba94f24e4f4c70f"
+    },
+    {
+      "rpm": "capi-network-connection-1.0.126-0.armv7l.rpm",
+      "sha256": "8f69891290e1f4710a703af0f2bdcf58cc744c54cdaa18c03d6843f37a133eb2"
+    },
+    {
+      "rpm": "context-sensor-recorder-dummy-4.0.1-1.armv7l.rpm",
+      "sha256": "f2456cd24b6c57dae6ca067d5d27e0d67477716f207b6dfef50cbcd82b6bf912"
+    },
+    {
+      "rpm": "rpc-port-1.21.19-0.armv7l.rpm",
+      "sha256": "908ebc6d9d92135d904fabea9d192a7cffd51fefe914d74526ec9d57702bf247"
+    },
+    {
+      "rpm": "perl-5.42.0-1.8.armv7l.rpm",
+      "sha256": "044fcf42b41735aca122a881b26fd66b6a16954bede92ff415264bb0d657ab6c"
+    },
+    {
+      "rpm": "app-core-common-1.28.10-0.armv7l.rpm",
+      "sha256": "e08263b56a9b1af7a8fa26833fdaee9d1559af0e15a366e0e9bb8477614eb50d"
+    },
+    {
+      "rpm": "libarchive-3.8.1-1.8.armv7l.rpm",
+      "sha256": "7565a98846379aef4e84437bf3c6632a98960935b0b717f75651d9b02d37b89c"
+    },
+    {
+      "rpm": "capi-appfw-app-control-0.26.4-0.armv7l.rpm",
+      "sha256": "20da3e8e58e9d0278d9bfb0eeb9583da3579d58be3c9cd15a6161c8e20480ba6"
+    },
+    {
+      "rpm": "libgfortran-14.2.0-1.7.armv7l.rpm",
+      "sha256": "84b040786f92314c0c94c680d5f941e0b0219e2ed57b5a41e149cfd5911c5c0a"
+    },
+    {
+      "rpm": "capi-location-manager-0.8.4-1.armv7l.rpm",
+      "sha256": "c21df9f27f48153c49e55096f58c46aab36617b48b46c012a979f2c85ffbc8f9"
+    },
+    {
+      "rpm": "liblua-5.1.5-1.5.armv7l.rpm",
+      "sha256": "1d660208d023dcc5c5f7190addd9a506c7feffd1ae19d6ea1705187902bbfb12"
+    },
+    {
+      "rpm": "hal-api-camera-1.4.0-0.armv7l.rpm",
+      "sha256": "441eab7eb9a561590de766a6c6cef12bfa85297b2de78a290cc8315f64e1d477"
+    },
+    {
+      "rpm": "rpm-4.14.1.1-1.8.armv7l.rpm",
+      "sha256": "fdebaa27f6a2aee6d4a32fe1a4089d2f46bfc8e10f16f195220af5977e1df260"
+    },
+    {
+      "rpm": "hal-api-device-1.0.0-0.armv7l.rpm",
+      "sha256": "eb9474e6d281c045df6309f43e9af84f09143d9c58f3cee54086b706386816e4"
+    },
+    {
+      "rpm": "patch-2.8-1.6.armv7l.rpm",
+      "sha256": "d5bfc1bf99fc3385879f7c4fa3f613302f811821e9374833725f1b9eac62cabc"
+    },
+    {
+      "rpm": "libaudio-effect-0.0.27-0.armv7l.rpm",
+      "sha256": "2735a8984fb41bab0e2efab2597cfed948acf39395e20b39a06881cd0b075f48"
+    },
+    {
+      "rpm": "gcc-14.2.0-1.7.armv7l.rpm",
+      "sha256": "03602649d21fd21e0d3ae4150d9b3f78357f0c19e786586da3eae157f15f3396"
+    },
+    {
+      "rpm": "python3-3.14.2-1.8.armv7l.rpm",
+      "sha256": "4d8bdff26aac5c94c31416ecaf3e0803b29157d2c5fb34c319299b6329b5489c"
+    },
+    {
+      "rpm": "qemu-accel-x86_64-armv7l-0.4-1.1.armv7l.rpm",
+      "sha256": "d5837bfc51c532dc33ad8091e782704931a893f7387770e2875ef431daa6fc9b"
+    },
+    {
+      "rpm": "aul-devel-0.85.10-1.armv7l.rpm",
+      "sha256": "28f8dc4d9f7183985f088db97dd16f897ce94e2ad9045d3a3201da9e080520c4"
+    },
+    {
+      "rpm": "at-spi2-core-devel-2.44.1-1.armv7l.rpm",
+      "sha256": "e693b58571409e6899ecb22d4e13beaf99499b8f97cc9dd2a76dafb5fd94b7d1"
+    },
+    {
+      "rpm": "app-rootstrap-checker-1.0.0-1.1.armv7l.rpm",
+      "sha256": "39dfda0ea298056e242ed882bd1e586160508d62debbaec2a444801c7aed2224"
+    },
+    {
+      "rpm": "libtbm-4.8.7-1.armv7l.rpm",
+      "sha256": "e0c202b451903b340a6e969b3bfee804e61348322ba7f959e4f976cfebbcb7b6"
+    },
+    {
+      "rpm": "qemu-linux-user-x86_64-cross-9.2.3.1-3.1.armv7l.rpm",
+      "sha256": "82b1ff565cd0e4ee3ec171a05d6940a997c6b8fce7b2d1fd6f9a69d024ecbcdb"
+    },
+    {
+      "rpm": "capi-media-tool-1.2.4-0.armv7l.rpm",
+      "sha256": "033818fc7cc9dc656a68cda18e0b0cc218029ffdd3a675a0430e530dac6cd2b5"
+    },
+    {
+      "rpm": "cmake-3.31.2-1.7.armv7l.rpm",
+      "sha256": "3355be2cdc387a8274bf0a67c3395f18bfba9153019106a02da7d44ce007cf89"
+    },
+    {
+      "rpm": "ecore-input-evas-1.25.1-0.armv7l.rpm",
+      "sha256": "83c46571db3f8d31d3710580d43b7f580e1c3ce6773eb94bfb578608c9b3b7f2"
+    },
+    {
+      "rpm": "less-685-1.1.armv7l.rpm",
+      "sha256": "695ba09ae01a27cf585015c99094566256e83bd1d9f5392c3b960525b084e38b"
+    },
+    {
+      "rpm": "ecore-imf-evas-1.25.1-0.armv7l.rpm",
+      "sha256": "c6e33e35f5a60b5dca800bc5ae2fbf63de84a3dc84cf3870cab2cdff348e310c"
+    },
+    {
+      "rpm": "smack-1.3.1-1.6.armv7l.rpm",
+      "sha256": "614b7d549094aac3a2cd49420b973844571b25021fbf5daed37a3a5f05e8ca3e"
+    },
+    {
+      "rpm": "gst-plugins-base-1.24.11-42.armv7l.rpm",
+      "sha256": "450ebd805000a59988c910c8f18610e2c7e61f913919a0d67d940d8d75f557a4"
+    },
+    {
+      "rpm": "dash-0.5.13.4-1.1.armv7l.rpm",
+      "sha256": "d828a3c34aca49794429b1b7be87fef8954d6e6af90bc339b10537350706a337"
+    },
+    {
+      "rpm": "capi-media-audio-io-0.9.6-0.armv7l.rpm",
+      "sha256": "ee8fc85ded044c0b35f3ed124ceb258b8443bd3bf8f0a66225c5e10a4b6985c2"
+    },
+    {
+      "rpm": "hostname-3.23-1.1.armv7l.rpm",
+      "sha256": "060262ab4cb63d79384c2a0c95415856ed9b408d9ea1147213916cb7b9976cb7"
+    },
+    {
+      "rpm": "capi-media-camera-1.7.0-0.armv7l.rpm",
+      "sha256": "7842f37b180d91660b048e3f8832e874119e78457b178b98e10f5e6e83936a47"
+    },
+    {
+      "rpm": "tizen-platform-config-5.0-1.armv7l.rpm",
+      "sha256": "7aa8e56f5a09f8881f696acd4c5870c8b941a159a1df9a961fd473b12361845c"
+    },
+    {
+      "rpm": "esplusplayer-1.4.6-0.armv7l.rpm",
+      "sha256": "5d3e0603bf9d58158668f2c96c41491717f30a133cc7ae9b170143ffbe7fc284"
+    },
+    {
+      "rpm": "xz-devel-5.8.1-1.7.armv7l.rpm",
+      "sha256": "edf6f836625698deeba98055c9c0f43d5b57d3b035a8713ce880843135184ed9"
+    },
+    {
+      "rpm": "libcairo-script-interpreter-1.14.2-0.armv7l.rpm",
+      "sha256": "7fd45011c04ee74ed4adf01b2c1f94943ea8c5a4e0be78eb8d40c3ad7318f625"
+    },
+    {
+      "rpm": "typelib-1_0-Atspi-2_0-2.44.1-1.armv7l.rpm",
+      "sha256": "f02c40a89f9c67ec76f54057c9210ba968cd9d5b3a0de188c28b164537d4382c"
+    },
+    {
+      "rpm": "ecore-buffer-1.25.1-0.armv7l.rpm",
+      "sha256": "a05b02eb5a2018bf2eb7358000735e30508fbb90a3506436bb62d4ea309ee0c0"
+    },
+    {
+      "rpm": "dlog-config-persistent-logs-11.0.0-1.armv7l.rpm",
+      "sha256": "4fdafb94316f61cd50fb9f41ed360c572556cff196d55ef0aabd86f76f1261cd"
+    },
+    {
+      "rpm": "ecore-core-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "bf608b29ad2520c510155d0be926363c275c0fc98d9d02bb5560c20331cafa8b"
+    },
+    {
+      "rpm": "capi-base-common-0.4.90-1.armv7l.rpm",
+      "sha256": "fea5e2b20b7803855c4066ff36e6b9d67022c025ca5a7f218945589ee1d52648"
+    },
+    {
+      "rpm": "eldbus-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "d26f4a23579ca0633792ce4b2fb04d89d327abd0454706ed0194d3e7ccc87bd2"
+    },
+    {
+      "rpm": "dbus-libs-1.12.20-3.armv7l.rpm",
+      "sha256": "44c3efe51d91936afc5aaa56d17a3b3456fb1a112556de93b1823811d4706661"
+    },
+    {
+      "rpm": "eeze-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "3b9a07069109ef39b61cb4384b4fed4bc239b6787df8642a42d0495176398b3a"
+    },
+    {
+      "rpm": "ttrace-1.1.0-1.armv7l.rpm",
+      "sha256": "0b06e261839c00d09d6665ea741d560890c97acdbc1f5bfa7194b1b95b2df21c"
+    },
+    {
+      "rpm": "ecore-input-evas-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "6b1c660dd8c0bce858cf7d2a7cf36a04fb7dc396cfb16eb283586676c9f03c3e"
+    },
+    {
+      "rpm": "libvorbis-1.3.7-1.1.armv7l.rpm",
+      "sha256": "f014e25f31a22bd356e8b38b5a7779783ef2c8bc2e6c0c10e809cc4ae2013674"
+    },
+    {
+      "rpm": "eio-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "904c8be998405120ae1f30077447844a2c0f6bd12f09e06c060c087cc2e00bd2"
+    },
+    {
+      "rpm": "libpng-devel-1.6.44-0.armv7l.rpm",
+      "sha256": "ffd16ed2548f0bf28082e6a060ed944de48a875e9532a5cde1d395a8dc44b1fd"
+    },
+    {
+      "rpm": "ecore-imf-evas-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "94161162dbf3780964cf84142ee32f18c79d1f25869c4d51ff1e5969786e48f4"
+    },
+    {
+      "rpm": "libxkbcommon-1.13.2-0.armv7l.rpm",
+      "sha256": "100b6fd78f757f43e35a016cbc97f060b06545fcc5c48fbeb788b6997a40da33"
+    },
+    {
+      "rpm": "elementary-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "956f225778c9bd42b7d2518fbe182e47be13efedcecfeb70665edfc3aec750f8"
+    },
+    {
+      "rpm": "libogg-devel-1.3.2-1.1.armv7l.rpm",
+      "sha256": "4ae7bc76ace5b61aa67dcbe64d0793e24d9b15c3d492c1dc181b60bca17de9cb"
+    },
+    {
+      "rpm": "cairo-devel-1.14.2-0.armv7l.rpm",
+      "sha256": "7111267978b472e628acd31fd25cba95e99800c55ae9d2d55838fb746a7442e1"
+    },
+    {
+      "rpm": "libglib-2.80.5-0.armv7l.rpm",
+      "sha256": "53da396aa29698722ca4ed99a05b23d6ef32465990fb843605864036b2021583"
+    },
+    {
+      "rpm": "capi-media-player-devel-1.0.17-0.armv7l.rpm",
+      "sha256": "f256911f25b918d731590f638d9ef239f1a443dc54f6f0fdb5d7814f6947e85e"
+    },
+    {
+      "rpm": "libopenssl11-1.1.1w-1.8.armv7l.rpm",
+      "sha256": "9293864527bac38ab5d7de376fe22faf8c3fb1f4a1a6f544f1cdfdc29e22f73d"
+    },
+    {
+      "rpm": "libpulse-devel-15.0-50.armv7l.rpm",
+      "sha256": "668a7f9f035dcb02263d2e21898f85221660db4f8e318258b0120915e2c8d34c"
+    },
+    {
+      "rpm": "libatk-2.36.0-0.armv7l.rpm",
+      "sha256": "e9cb1d913c8f8e54fa2318a530388d1006ee6b8fc6361f3232fd42d7bfaee3be"
+    },
+    {
+      "rpm": "tizen-core-imf-devel-0.2.25-0.armv7l.rpm",
+      "sha256": "a2c172d8d9e137807c447d65d32c89f393d1a74c9ce6af834a2b12ef1f090dfa"
+    },
+    {
+      "rpm": "libharfbuzz-8.2.2-0.armv7l.rpm",
+      "sha256": "9641fbc0820d9490f4dbe0acc20a8a22ec5b0e618cdd0167454ee76f14c9de8d"
+    },
+    {
+      "rpm": "libwebp-devel-1.4.0-1.1.armv7l.rpm",
+      "sha256": "e8e8b79d8c377701420667b1650395e3be6a55387f8641ebca8a978f5bb1e1d7"
+    },
+    {
+      "rpm": "minizip-1.3.1-1.8.armv7l.rpm",
+      "sha256": "4b197c9db7b63d9ef6a4e6d0e4facd9d14ff8c32b4a94e684dcc197ea9068d30"
+    },
+    {
+      "rpm": "libcurl-8.11.0-1.1.armv7l.rpm",
+      "sha256": "2d51ead44831f7e26cc72cd3f0fdecc6b89e0d5d25a6fb94fe5f242268b7eb2e"
+    },
+    {
+      "rpm": "libjson-0.18-0.armv7l.rpm",
+      "sha256": "2b37fb41e389d6326b0ca45d99be1ba2ba4383aff9a1d13164fa4daf58d64330"
+    },
+    {
+      "rpm": "ninja-1.13.1-1.7.armv7l.rpm",
+      "sha256": "d855aafacd5a4268dacfaa4d4264d9ed74b2bf8ce6b052bd647f38431718a0e3"
+    },
+    {
+      "rpm": "fribidi-devel-1.0.10-1.1.armv7l.rpm",
+      "sha256": "59c2cec17e710a49c0c739d7c8cc35f5e4ec0f253851a97db3a9d5bbb18ca630"
+    },
+    {
+      "rpm": "dlog-logger-11.0.0-1.armv7l.rpm",
+      "sha256": "165d8728ba568f9d688eb06c30f2885b1214f4061d8ad9d1803cac6add20f6ad"
+    },
+    {
+      "rpm": "libdlog-devel-11.0.0-1.armv7l.rpm",
+      "sha256": "9d9f181b40905ae98ea09c36e0639f8aa68dd9a369ffe0366354d9fec45b28ed"
+    },
+    {
+      "rpm": "eo-1.25.1-0.armv7l.rpm",
+      "sha256": "58ae03b18092e8ea1e863f1c9e89aeeb5963bbc63d46820d211fa5075230ecdc"
+    },
+    {
+      "rpm": "efl-1.25.1-0.armv7l.rpm",
+      "sha256": "f97645b8b11f60673545f193705123d3699000e405bbd50be004458131e32bf3"
+    },
+    {
+      "rpm": "eo-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "f5132150f532111f126c971c22a9b61e6fb33b913865f3db79a4a432ae14181c"
+    },
+    {
+      "rpm": "gstreamer-1.24.11-42.armv7l.rpm",
+      "sha256": "694e30db09545adec656fd84f934b9e116d73f25dc4c5f138356dd521f416fcc"
+    },
+    {
+      "rpm": "wayland-extension-client-devel-1.3.91-0.armv7l.rpm",
+      "sha256": "fa1810167704f4266a22d29d904f22d38168e3c5a393fcd96a4e2f5e3edab027"
+    },
+    {
+      "rpm": "efreet-1.25.1-0.armv7l.rpm",
+      "sha256": "fdf2442da67cb5c31c98a946c64c9720170a2d9be98c26e7dd4a710b5d9a9497"
+    },
+    {
+      "rpm": "boost-license-1.83.0-1.1.noarch.rpm",
+      "sha256": "918ebc962bcd40e957bc1a8097d58231ebbd0250f2e2c35dc75eb2cc54ac0b92"
+    },
+    {
+      "rpm": "ecore-imf-1.25.1-0.armv7l.rpm",
+      "sha256": "6d19e9c6966b6ab16f42b7a32039149ca94b045fbf99e0baf433b87e3aa85d81"
+    },
+    {
+      "rpm": "filesystem-3.1-1.1.armv7l.rpm",
+      "sha256": "ff4c4f3720f016958da970246d817e522fc8b1c26a2c5d4fc42e52722af57bb3"
+    },
+    {
+      "rpm": "coregl-0.4.0-0.armv7l.rpm",
+      "sha256": "d489c07eb435f8b67b3b4b0a1c762450d8b87e6b830abbb88ad9e3107b4873bf"
+    },
+    {
+      "rpm": "glibc-2.40-1.8.armv7l.rpm",
+      "sha256": "bf7f128afc248f79fbac3490cd4ed7bd4f295711fa422b295181948b64eeb2a6"
+    },
+    {
+      "rpm": "libsessiond-11.0.0-1.armv7l.rpm",
+      "sha256": "0366aba183e2ad096730416b4475693224dfc7d3090eefb5b1b7775e700c7161"
+    },
+    {
+      "rpm": "libstdc++-14.2.0-1.7.armv7l.rpm",
+      "sha256": "ce3d1f09ecc395a0cf8b275b1c62d6a80c839638e7b9aa6e8b62f62c423da03d"
+    },
+    {
+      "rpm": "libwayland-egl-tizen-devel-1.1.1-0.armv7l.rpm",
+      "sha256": "b067e959ad3f7a91a763fa832401ad1a363be55f62fd4f412e1640116c671b9c"
+    },
+    {
+      "rpm": "zlib-1.3.1-1.8.armv7l.rpm",
+      "sha256": "76e71f3fdf223db8aec9573c5b6d455a5c3fe05e8283ddb79718baee3c0ad218"
+    },
+    {
+      "rpm": "ector-1.25.1-0.armv7l.rpm",
+      "sha256": "5af4f50ca2dd761d2f76af0633ab9927e66d88c14590e1477d45893db2bc4ae9"
+    },
+    {
+      "rpm": "liblzma-5.8.1-1.7.armv7l.rpm",
+      "sha256": "106b83f2030dbef939bd4fd9dfa185b622e8fa7dabf24670399eac3166c80337"
+    },
+    {
+      "rpm": "lottie-player-0.2.5-1.armv7l.rpm",
+      "sha256": "16652748dd0215743dd658f2f0a5ca7dd09aa05650a3198cb3e12c37bdec6967"
+    },
+    {
+      "rpm": "capi-system-resource-devel-1.0.0-0.armv7l.rpm",
+      "sha256": "4cab98e051deebf2f6879c61270906f3277ee494eb9b3cd029fdbac0320ea8a1"
+    },
+    {
+      "rpm": "libxcrypt-4.4.36-1.8.armv7l.rpm",
+      "sha256": "f6db5e68656b1721f0e761ee0889696dbf3e30281e38f1901d399a10d76b2ac7"
+    },
+    {
+      "rpm": "ecore-wayland-1.25.1-0.armv7l.rpm",
+      "sha256": "956154918c728eefb8e4e0755bf3748c71e9fbfd7df99c06b72ad44430a9cafd"
+    },
+    {
+      "rpm": "libxml2-2.15.1-1.8.armv7l.rpm",
+      "sha256": "598f2f6b2ab33b6cfe9e6be351623c9d6786fba0d21e11c548b53410338f2671"
+    },
+    {
+      "rpm": "libmm-common-0.2.132-0.armv7l.rpm",
+      "sha256": "08413f2640113d99264a4529087071997cd1746e315fb362c13dd91677123601"
+    },
+    {
+      "rpm": "libllvm-22.1.8-1.6.armv7l.rpm",
+      "sha256": "a483ed8689ebf77d06a729777f9e6c57f00d4392563c41783f5aa9f3ba3e8c24"
+    },
+    {
+      "rpm": "libnet-client-1.2.10-0.armv7l.rpm",
+      "sha256": "de345d44c95641c2e4c22c59bb35e0723b35bf36ccea16ca84ae0eda678b3278"
+    },
+    {
+      "rpm": "bundle-0.18.15-0.armv7l.rpm",
+      "sha256": "388f526b06da6b653914adee3bf936b3a85c2f86f809700e12f5a818427fa830"
+    },
+    {
+      "rpm": "libopenssl3-3.5.9-1.6.armv7l.rpm",
+      "sha256": "3af40ccfd3c772030303712f5723494eb73c84b7c6a082ac04239635efea9ffa"
+    },
+    {
+      "rpm": "glib2-tools-2.80.5-0.armv7l.rpm",
+      "sha256": "feb91b8356eb95311174c7e027bf1b0ba42ca88d790a3f6b267ef573a53a80cb"
+    },
+    {
+      "rpm": "libmagic-5.46-1.6.armv7l.rpm",
+      "sha256": "e537da16f34d96240efa7b6116053b0a3de872209629573362c32e39c5959c88"
+    },
+    {
+      "rpm": "nghttp2-1.51.0-1.1.armv7l.rpm",
+      "sha256": "b051cf06daca794985fa99032fa97684cfb06681a4b4d6214a4ba64f2191f4a2"
+    },
+    {
+      "rpm": "boost-filesystem-1.83.0-1.1.armv7l.rpm",
+      "sha256": "61c10a092faf5d724fac6c8c11d32ba0fee0ca87ea2f2ff659d4016eed28e129"
+    },
+    {
+      "rpm": "libvorbisfile-1.3.7-1.1.armv7l.rpm",
+      "sha256": "15b09de00ff02d17d14eb50efe239c6b9b8e053d5c07eabecf7c27cc8f1990a9"
+    },
+    {
+      "rpm": "libpopt-1.16-1.6.armv7l.rpm",
+      "sha256": "041ab270111e5c244dde9cdc9073c33a39eaf62dea84e1be71ba85d2c419edd9"
+    },
+    {
+      "rpm": "libsndfile-devel-1.2.2-1.1.armv7l.rpm",
+      "sha256": "a53584e5084bcaa62946b6a804149afc5efa851ad9d44ed328a1d1649023385e"
+    },
+    {
+      "rpm": "toybox-0.8.14-5.1.armv7l.rpm",
+      "sha256": "146e7d0286442f193a50ccb6816aa79062076ef7bfcada1efc1ed3f5a6c49279"
+    },
+    {
+      "rpm": "libtheora-1.1.1-14.armv7l.rpm",
+      "sha256": "8c3db0f339c99088d7dfcd60c5aff6709d2e444ebed4a82efb25b449664cb07f"
+    },
+    {
+      "rpm": "pam-1.7.2-1.5.armv7l.rpm",
+      "sha256": "772f8cc4c754f10f30b5a02eaecbed8d6e9ad777b866a3dcf923bd590a8db1c4"
+    },
+    {
+      "rpm": "pcre2-utf16-10.47-1.1.armv7l.rpm",
+      "sha256": "4a9e2b33847f52c99c03986d2c0df32124cbd3cee885f3f42ffc0b8a03afa6bd"
+    },
+    {
+      "rpm": "libuuid-2.41.2-1.6.armv7l.rpm",
+      "sha256": "265682cdcdb5bd8ccbd358d0ad467799e6ce061865d08b8938094c6c5ff89ffb"
+    },
+    {
+      "rpm": "pcre2-devel-10.47-1.1.armv7l.rpm",
+      "sha256": "c7df83161714a3b539616d2c25e2ff7250b14416b6f1a3aee42d38c3ba90b9e5"
+    },
+    {
+      "rpm": "linux-glibc-devel-6.6-1.8.armv7l.rpm",
+      "sha256": "d801cabe8d1c8ab1e6791a1a9f2f2632858d1ec40b9bf0941fa4afad2f739251"
+    },
+    {
+      "rpm": "lua-devel-5.1.5-1.5.armv7l.rpm",
+      "sha256": "b9cb2d61f0d3632f84fd38f0d6164b752ae63a5f81c629bfa0ec63ddcc2407a2"
+    },
+    {
+      "rpm": "glibc-devel-2.40-1.8.armv7l.rpm",
+      "sha256": "53df79c1a6fa8752ab017d54a113a4e43978c854b9855eea2f88fa71b5d48b55"
+    },
+    {
+      "rpm": "libcynara-commons-0.27.0-1.armv7l.rpm",
+      "sha256": "7afaf8a4ee9b36d752250381ee8046ef1bb724df346365249930116f0e06e888"
+    },
+    {
+      "rpm": "libstdc++-devel-14.2.0-1.7.armv7l.rpm",
+      "sha256": "94e80c9f90168e9898811bf4288449ac1d3b89cebe8247fd836ce42e9a4ed5f3"
+    },
+    {
+      "rpm": "libcynara-client-0.27.0-1.armv7l.rpm",
+      "sha256": "2b1bb9dfbd1aa6b69c1a889ace9ee15909c04e9295649a314031563a54ad0d9c"
+    },
+    {
+      "rpm": "libreadline-5.2-1.7.armv7l.rpm",
+      "sha256": "87f5d35b4a3949e38b2c902910497c6fb823aad80ce13b8dbde0bdb678a42608"
+    },
+    {
+      "rpm": "libcynara-admin-0.27.0-1.armv7l.rpm",
+      "sha256": "49a50c90078efdb11007b81b181d89f7c0690aee578be87eb9800049b4b83cfd"
+    },
+    {
+      "rpm": "lldb-22.1.8-1.6.armv7l.rpm",
+      "sha256": "5219f744682baa768b198220fb43d0a9603fcc14c322925639c7aaa93f00d924"
+    },
+    {
+      "rpm": "libpulse-mainloop-glib-15.0-50.armv7l.rpm",
+      "sha256": "b531f7cba934095571f23d60e89a0ec07ba6477abff418b1c557fab7225bd4c9"
+    },
+    {
+      "rpm": "libfdisk-2.41.2-1.6.armv7l.rpm",
+      "sha256": "5f664172878efa1fffddc9ab6fae37b832f28a50274f7831197d49e3d8920fec"
+    },
+    {
+      "rpm": "libncurses5-6.6-1.8.armv7l.rpm",
+      "sha256": "d13ee8d731163c8705c960d19801f6283233383000a22b35122eae7b483ab759"
+    },
+    {
+      "rpm": "findutils-4.3.8-11.6.armv7l.rpm",
+      "sha256": "4a4bda7df1266e92c1a3219489bcdd281b47eb1baa43c5f995b6ed4e5f1bad90"
+    },
+    {
+      "rpm": "readline-devel-5.2-1.7.armv7l.rpm",
+      "sha256": "801e58bd80d3f0d031b09e5183aa794b7cf595de49223096fdf17476853202f4"
+    },
+    {
+      "rpm": "acl-2.3.2-1.6.armv7l.rpm",
+      "sha256": "855d9485a16855152f7499581c66ffbc533ce5e8d52a87fd7df0d100ad418b83"
+    },
+    {
+      "rpm": "nss-certs-3.109-1.1.armv7l.rpm",
+      "sha256": "115467d48d43fd99f3115ea3982c55794a642e7445d604962577dc55dfdb75da"
+    },
+    {
+      "rpm": "systemd-244-0.armv7l.rpm",
+      "sha256": "b4442f69096e4747ad74d350344d292a768888491f900ee6702c1098ea8014b1"
+    },
+    {
+      "rpm": "nss-3.109-1.1.armv7l.rpm",
+      "sha256": "a0292cbe1505fd0bedc30fba278babc399f98fcbfec586b6760a4d10cc97353c"
+    },
+    {
+      "rpm": "cynara-0.27.0-1.armv7l.rpm",
+      "sha256": "1853654dced1018d73d6e779410002bee537d48bb3db9be02bbe9c8f7274ad53"
+    },
+    {
+      "rpm": "webrtc-audio-processing-0.3.1-2.armv7l.rpm",
+      "sha256": "c730f8510af5762f76e5b3a408348ce52ae61bda043f80af227038f2071f913d"
+    },
+    {
+      "rpm": "libnss-security-manager-2.6.2-0.armv7l.rpm",
+      "sha256": "befe0f9614e4e8fcb51dcd4cfc25a64e16ac1bec9eb9a2eb57bf368c8de73681"
+    },
+    {
+      "rpm": "security-config-1.0-1.armv7l.rpm",
+      "sha256": "c610a7a5cd23e832126ff7030a138d2212faa41f94b20560e5982585d46ac3c2"
+    },
+    {
+      "rpm": "fontconfig-2.14.2-1.armv7l.rpm",
+      "sha256": "3b19f680d45ef6ad95e9e8f4e9e354e8460b039f5275afa7a79db5bc12b3018f"
+    },
+    {
+      "rpm": "libmm-sound-0.21.4-0.armv7l.rpm",
+      "sha256": "97419df06cf3cf2c2c13073043e88e39ed7584d95bc52a5037fe9e7cbf26f06c"
+    },
+    {
+      "rpm": "bzip2-1.0.8-1.6.armv7l.rpm",
+      "sha256": "3a6b8be10cb15202b1fee84601e707df2475d41c038b720674c04bc7c369c70a"
+    },
+    {
+      "rpm": "capi-media-sound-manager-0.9.9-0.armv7l.rpm",
+      "sha256": "9dd780d38eea4a406da8fe1392c2219d2e63459cbcbc61708e2ccf5242d04e43"
+    },
+    {
+      "rpm": "binutils-libs-2.43-1.8.armv7l.rpm",
+      "sha256": "713b8e0154d76ccf7e35ca74819650e66175cd73854dbbe3ec6c74230935573a"
+    },
+    {
+      "rpm": "resource-information-0.1-3.armv7l.rpm",
+      "sha256": "437e851ee173b0aaca15e52627af74fd1c284f6272f93695326eb84ead69b62a"
+    },
+    {
+      "rpm": "make-4.4.1-1.6.armv7l.rpm",
+      "sha256": "66e90d5f4f96dac839cb4e3fdfb2b46e28d2e4c0850a8f3ba93104ae691f8720"
+    },
+    {
+      "rpm": "buxton2-1.9.15-0.armv7l.rpm",
+      "sha256": "54dd8503b19f27834766ac06a2adfabd080270ba7ea5104d6032e11e625fd225"
+    },
+    {
+      "rpm": "vconf-compat-1.9.15-0.armv7l.rpm",
+      "sha256": "73856e348715cbb8029eb12b81f68dde4453d926c9c8dfd6a50b829f9e770dba"
+    },
+    {
+      "rpm": "libcc1-14.2.0-1.7.armv7l.rpm",
+      "sha256": "1554759a4719a22e250eed67d32d082d028d24dd5490afba43df5310a56bb494"
+    },
+    {
+      "rpm": "pkgmgr-info-0.37.7-1.armv7l.rpm",
+      "sha256": "8f033ad5d4af4872ff72e9a1e42d95cf1d1849f7ea688237db53d23bd7f1a74f"
+    },
+    {
+      "rpm": "security-privilege-manager-1.5.0-0.armv7l.rpm",
+      "sha256": "d190f11888a022eb564f4e2a65ad3e8c5dc6c7b9d474f50b409885caae4c15fe"
+    },
+    {
+      "rpm": "security-manager-2.6.2-0.armv7l.rpm",
+      "sha256": "68b0dbe3abd5ded8b180da665539b47bc55f3943a830b57f85a8bb49532d2950"
+    },
+    {
+      "rpm": "tizen-core-imf-0.2.25-0.armv7l.rpm",
+      "sha256": "c062ad23dd21aa04dbd250d8e4a9c36b6bc81939b5659c8e661d015338e38924"
+    },
+    {
+      "rpm": "resource-center-api-0.1-1.armv7l.rpm",
+      "sha256": "30f1e69d4b99bd9745bf86876ad7bb6845e22ed65bbb53a4a4d2f8882fad2c3d"
+    },
+    {
+      "rpm": "db4-4.8.30.NC-1.8.armv7l.rpm",
+      "sha256": "07a0360f281e3a70a1350a5fcc76fdd4802bc50434be6f3cec72f10c687a2a25"
+    },
+    {
+      "rpm": "rnnoise-0-0.4.armv7l.rpm",
+      "sha256": "9177b1b477a7c578ab8f812a7129953cb4a1a830a3a13f42701453e9437afc3e"
+    },
+    {
+      "rpm": "aul-0.85.10-1.armv7l.rpm",
+      "sha256": "233256c2fea74a9954b179fe4a48de7c4afde37025e23d684ae2033667ab53ec"
+    },
+    {
+      "rpm": "gdbm-1.8.3-1.8.armv7l.rpm",
+      "sha256": "887a1fdfa9d4681a26dd2119852f41c46bab3265d0513cf2752f7f8a0ae20444"
+    },
+    {
+      "rpm": "hal-api-common-2.0.0-2.armv7l.rpm",
+      "sha256": "11a215429431748e645035ed04242146ab1d08a83a38ed6a656aae25c198f44f"
+    },
+    {
+      "rpm": "build-mkbaselibs-20120927-1.1.noarch.rpm",
+      "sha256": "19390c4caad3393f4c47bbf42cceda134b3244971ae076ed81378aa9d7832b3c"
+    },
+    {
+      "rpm": "sensord-10.0.0-1.armv7l.rpm",
+      "sha256": "d5182b5d9bf5d82e9615bc7208409c132b9b04968da28d1e49885f550195e60a"
+    },
+    {
+      "rpm": "libacl-2.3.2-1.6.armv7l.rpm",
+      "sha256": "c7bd25c4336526badcb0d56d07a934b9c51a94d2e467dc02ea621d0f1d29ace6"
+    },
+    {
+      "rpm": "pkgmgr-client-0.23.6-0.armv7l.rpm",
+      "sha256": "3bbc2c678cc1bb51e646591818d0c0b0c4baf813fc8dcf9ff2e0b77dafda878d"
+    },
+    {
+      "rpm": "libarchive-tools-3.8.1-1.8.armv7l.rpm",
+      "sha256": "c740fc9876cc8b498389672d94774a7536b0400bf91715e41a0c88ca0d7c340e"
+    },
+    {
+      "rpm": "capi-appfw-app-manager-0.18.0-1.armv7l.rpm",
+      "sha256": "cff6addb7babe13121f2aa3e99fa9aceb31ba8afbeb1518831ee97d5edd2d08c"
+    },
+    {
+      "rpm": "libexpat-2.7.3-1.8.armv7l.rpm",
+      "sha256": "51b6b9beae7c61de4948ad98532282123fb32a3014c918c9a01d6f97bd9d0a93"
+    },
+    {
+      "rpm": "at-spi2-core-2.44.1-1.armv7l.rpm",
+      "sha256": "af4a736a477519a54813c8a789a4a10e6002f45ce26f0c6f596266f39bae7a05"
+    },
+    {
+      "rpm": "libgomp-14.2.0-1.7.armv7l.rpm",
+      "sha256": "39d2971b5ad917c79223b578dedc38a6b8e682f56b342eec28e34343ecde3d4b"
+    },
+    {
+      "rpm": "liblbs-location-1.4.9-1.armv7l.rpm",
+      "sha256": "7ba77200a14970d1be89a0922805bbeb059eafa5174920cec55bfb3c2929d96d"
+    },
+    {
+      "rpm": "libltdl-2.5.4-1.8.armv7l.rpm",
+      "sha256": "aeb91548d6cb3e7aca6f5e17db83f21f58c8f6509fb18ff8352c17e22bcf83ac"
+    },
+    {
+      "rpm": "hal-api-audio-2.0.5-0.armv7l.rpm",
+      "sha256": "be90384f686df104c2a59b91d434dad038ac6de6820f6c1f6317accc4d6287d4"
+    },
+    {
+      "rpm": "libpcre-8.45-1.6.armv7l.rpm",
+      "sha256": "d53f004cf1902b1bca16d1ef556841039d1669038d91b95da84279c909e79dbb"
+    },
+    {
+      "rpm": "hal-api-tdm-1.0-1.armv7l.rpm",
+      "sha256": "b25abf8b9d3b5dce951645a5530e319b9e0db0edc495764626a5cd9aa2f4f31d"
+    },
+    {
+      "rpm": "libzstd1-1.5.7-1.5.armv7l.rpm",
+      "sha256": "e1e5ea7cf3f7ab3d3894eef9d0a2c2fab9803a85efc108f7c61fcb44d002bc19"
+    },
+    {
+      "rpm": "pkgmgr-installer-0.23.6-0.armv7l.rpm",
+      "sha256": "0e0c3572c4f9f215426c12da18412f100cdeb12bddb80878ca0fd926a81a493e"
+    },
+    {
+      "rpm": "m4-1.4.20-1.1.armv7l.rpm",
+      "sha256": "7bc7f09dbdbe85e503af3edc43083b954fbcdf8cf6f79065b2bd064bd51e3fa9"
+    },
+    {
+      "rpm": "capi-appfw-app-common-0.16.4-0.armv7l.rpm",
+      "sha256": "4ef35512bcd13f3878ab971d64546b8ff8570442cdb4f8648f08ea17d72cc29f"
+    },
+    {
+      "rpm": "automake-1.16.5-1.8.noarch.rpm",
+      "sha256": "f4b32149691da6f7d60398ce3dd8f3359d35c6c788d302c8bed4eee7697c9276"
+    },
+    {
+      "rpm": "capi-system-runtime-info-0.5.2-1.armv7l.rpm",
+      "sha256": "66830cfa249da3d4006b661210d969fe9fa2380ef4468e4aa06402213eca649a"
+    },
+    {
+      "rpm": "sed-4.1c-1.7.armv7l.rpm",
+      "sha256": "9aa878a521569953e9f16bd68561fa6bb743f98a7c74fd8781dd276ffc77bafa"
+    },
+    {
+      "rpm": "libspeexdsp-1.2.1-10.armv7l.rpm",
+      "sha256": "bcfab74289036d4072b79e687be68a5408ed389306a09d3449e18f35dd8d03f2"
+    },
+    {
+      "rpm": "libatomic-14.2.0-1.7.armv7l.rpm",
+      "sha256": "f6b8c7de652b162c4663da5d1acbc2466e60e2e18af9427e3e4121d8fa963b58"
+    },
+    {
+      "rpm": "libaudio-effect-devel-0.0.27-0.armv7l.rpm",
+      "sha256": "5310204fd9280d3167041b5b0cafb8b36d06bf8cda4dc41a4606e8e3a96e6348"
+    },
+    {
+      "rpm": "python3-base-3.14.2-1.6.armv7l.rpm",
+      "sha256": "14aa40ee6acd7deae5e8256df5b80a88a4164103c33df654f7ab14918d372d7a"
+    },
+    {
+      "rpm": "python3-setuptools-80.9.0-1.8.noarch.rpm",
+      "sha256": "e94ba7f6e4985be120c450b152ffddf6fca25936e39ce37def0e6f9701bd9685"
+    },
+    {
+      "rpm": "libtool-2.5.4-1.8.armv7l.rpm",
+      "sha256": "d6c005fcd118cbed2d25b80e9191f3c35630f8983d02d325d19b2bd54e3be4da"
+    },
+    {
+      "rpm": "vconf-compat-devel-1.9.15-0.armv7l.rpm",
+      "sha256": "1b9940d05683017eaf64f40a7a15c77b2c23393bc6d94ad898860e0708661427"
+    },
+    {
+      "rpm": "sensord-devel-10.0.0-1.armv7l.rpm",
+      "sha256": "13a1c4db265376bd3ea8c76a983bf31ecb4f2e387751e82be4ad352e2a5f20e4"
+    },
+    {
+      "rpm": "harfbuzz-devel-8.2.2-0.armv7l.rpm",
+      "sha256": "1e9afcd87a1cfe1d7ca8e93b0b3590d3a25b2b7f3d0b3e5a2b4f1eaa697414e1"
+    },
+    {
+      "rpm": "libicu-devel-78.1-1.1.armv7l.rpm",
+      "sha256": "7f48230f372d110b5480844ffb688577aafea656e411f3d0f3979541cecc482b"
+    },
+    {
+      "rpm": "libpython-2.7.18-1.6.armv7l.rpm",
+      "sha256": "b983f9f36ec270393ef716655e366446fa3ce07ea3d82b663695f22a7754175e"
+    },
+    {
+      "rpm": "build-compare-2023.06.18-1.1.noarch.rpm",
+      "sha256": "aced9a0cbad77c8d9472772c57671ef8be85f264454194a5a008445037280309"
+    },
+    {
+      "rpm": "libdrm-2.4.131-1.1.armv7l.rpm",
+      "sha256": "7d501a33a6c0f2eb9f476751c7aa85a15de3cde09f4015354fad6aa925b3f108"
+    },
+    {
+      "rpm": "hal-rootstrap-checker-1.0.0-4.1.armv7l.rpm",
+      "sha256": "cf52075fdc1e5ea487a60f8aa3d3ced5374ba7c6cd6c650c6b9fd9cc20ea2c9c"
+    },
+    {
+      "rpm": "libtbm-devel-4.8.7-1.armv7l.rpm",
+      "sha256": "00ceefbe8be0547fb1d8217b8a1f2e7a2eb682a47e3ff0fa5afae08454c2f162"
+    },
+    {
+      "rpm": "util-linux-su-2.41.2-1.6.armv7l.rpm",
+      "sha256": "01bb1bcce514c5ea67528ee30a7c6ffa8d6de58e959d6153eeb57f8727b83cf2"
+    },
+    {
+      "rpm": "ecore-wl2-1.25.1-0.armv7l.rpm",
+      "sha256": "f4cb76324afe913efff1086db695e605bb21c806a699f507ae652e7d43259e3f"
+    },
+    {
+      "rpm": "grep-2.5.2-1.5.armv7l.rpm",
+      "sha256": "185f96c4af6618304a1068dbe7039e3cee22ba9ed82ae35c8990862aeab58f35"
+    },
+    {
+      "rpm": "capi-media-tool-devel-1.2.4-0.armv7l.rpm",
+      "sha256": "9c98249882c84bb3d7a0761034a2cc4ed902dcf1042e5f5049f87d428800a005"
+    },
+    {
+      "rpm": "tar-1.17-1.1.armv7l.rpm",
+      "sha256": "fbad95817236a80f7d673c50901dc94ddc66fedf3e95fd2d5ac41917287dcabe"
+    },
+    {
+      "rpm": "libtdm-client-3.4.0-0.armv7l.rpm",
+      "sha256": "f1fcf5a54135474e40a3b3b1bfd76282eb7e622bf6f21672ad2d7b5c295018a2"
+    },
+    {
+      "rpm": "llvm-devel-22.1.8-1.6.armv7l.rpm",
+      "sha256": "92311d3647c24aefb9e6b60f04d8bf2a293ac6d070c7cf853c82c03680f0b885"
+    },
+    {
+      "rpm": "evas-1.25.1-0.armv7l.rpm",
+      "sha256": "ac00a9df225aea28b979a20c1610c9d1869041d9d3395cfee9ec2e25acb6ce21"
+    },
+    {
+      "rpm": "tzdata-2026d-1.1.armv7l.rpm",
+      "sha256": "e6ca1a376a6e6a9947bd6da61668e7278f2405bcc7ae3758a24d784472e0c74f"
+    },
+    {
+      "rpm": "libcairo-1.14.2-0.armv7l.rpm",
+      "sha256": "22b14b6a11639b96477ff204add9f4e1e1086c99cf3b2907fc81b48e852e7d61"
+    },
+    {
+      "rpm": "which-2.17-11.1.armv7l.rpm",
+      "sha256": "beb9469052d4fa078e6423cc0093261831cf45fc003a5fa3594923c2cfbf7e2e"
+    },
+    {
+      "rpm": "edje-1.25.1-0.armv7l.rpm",
+      "sha256": "219036dba21bac300aae53173895033d9fb2f37b2c5ed72303615cf5bb7e0a31"
+    },
+    {
+      "rpm": "file-5.46-1.6.armv7l.rpm",
+      "sha256": "838a1effbb11465ae90b8a23962a9a9911c84b872a36aa2dcc9a97afa528f9e4"
+    },
+    {
+      "rpm": "ethumb-1.25.1-0.armv7l.rpm",
+      "sha256": "674c14c262c987893042492c14e58cdc474baba5a663ef1e9c967d183c527238"
+    },
+    {
+      "rpm": "gcc-c++-14.2.0-1.7.armv7l.rpm",
+      "sha256": "a16b90f61f894bf51cf81470e1fea82c86c8903a3aed898eb1b9f498219e87f9"
+    },
+    {
+      "rpm": "pipewire-utils-1.6.0-15.armv7l.rpm",
+      "sha256": "b85070813f270ce19b7f531545ac1f9a554474708851b0a3903dd1e0fbb9b18a"
+    },
+    {
+      "rpm": "gawk-3.1.5-1.1.armv7l.rpm",
+      "sha256": "229a2c4597cf1d07384723d83533e728944b301723d601b01995c11aab07cac3"
+    },
+    {
+      "rpm": "pipewire-libs-1.6.0-15.armv7l.rpm",
+      "sha256": "98f20aefd75b15219251020023c755b8a2a1431c95740c7a6b32f2abd127bd9d"
+    },
+    {
+      "rpm": "diffutils-3.10-1.1.armv7l.rpm",
+      "sha256": "ced8af5c8617916f7898d744c846ce955feefa2da6721cbb410f6def3e9ff6ea"
+    },
+    {
+      "rpm": "mused-0.6.1-0.armv7l.rpm",
+      "sha256": "04447af3b57e71697d0b9ab710a48d5f5dde4eec32944042376d846ac5de2d6b"
+    },
+    {
+      "rpm": "net-tools-2.0_20121208git-1.1.armv7l.rpm",
+      "sha256": "126c8eb453e7e703e964e23fc50e4f9274f827b283c24f6d793d9a21cdbd4d92"
+    },
+    {
+      "rpm": "libtdm-client-devel-3.4.0-0.armv7l.rpm",
+      "sha256": "b7b686865dbc13b3df25cc5f7a9f6dcce1c953a918412feb190e080c7b397b3f"
+    },
+    {
+      "rpm": "zlib-devel-1.3.1-1.8.armv7l.rpm",
+      "sha256": "e4bd35e995af47338c4e73c17e32b10da4935aa4277ba538515456375fe2e735"
+    },
+    {
+      "rpm": "capi-media-player-1.0.17-0.armv7l.rpm",
+      "sha256": "6baba8c276bd50f70e7ed17731b138897272dd433df2f350286a972416177aa3"
+    },
+    {
+      "rpm": "pcre2-syntax-10.47-1.1.armv7l.rpm",
+      "sha256": "27dbedfb0e393b9883426b67b3edfe5163475c726df5b5189a3e90c5ae0a0bce"
+    },
+    {
+      "rpm": "libtrackrenderer-0.2.14-0.armv7l.rpm",
+      "sha256": "bb8d167fca440b0a77b46fb2032236ac0c66b8296b97b32a0e5f5ebcc1b4295a"
+    },
+    {
+      "rpm": "default-ac-domains-0.2-1.1.armv7l.rpm",
+      "sha256": "135f8aff021b3d15d344962ba540d1ca24fcf2d7856ff7d8d21a6a92e002d018"
+    },
+    {
+      "rpm": "elementary-1.25.1-0.armv7l.rpm",
+      "sha256": "03b385a1457a156b9ca42051f08ba045741c0639ead43fb06cdc3dcf434cc0e4"
+    },
+    {
+      "rpm": "libblkid-devel-2.41.2-1.6.armv7l.rpm",
+      "sha256": "e5009ec93e53879bd2b9daa80fa66ef25b27f402240659b4d4535511f25d097b"
+    },
+    {
+      "rpm": "libcairo-gobject-1.14.2-0.armv7l.rpm",
+      "sha256": "cd8c74e1a5295f6d2b0805c038aebad1c75b0b3fa87fc44e79a903014bf6bead"
+    },
+    {
+      "rpm": "vconf-internal-keys-devel-0.0.203-0.armv7l.rpm",
+      "sha256": "a2b7a1640106a937f731c9c60679b018408d8cbcd9cb624d4cfa736bbf4d761e"
+    },
+    {
+      "rpm": "tizen-core-wl-0.2.3-0.armv7l.rpm",
+      "sha256": "6f65652335be02405b71a999c7166fc867ea9a6c99791a72fd1891a820004513"
+    },
+    {
+      "rpm": "python3-six-1.17.0-1.8.noarch.rpm",
+      "sha256": "30b39130ba537ae3bc8e610db7c986a7436fc327390bfa856077c2ba6841e20c"
+    },
+    {
+      "rpm": "libwayland-tbm-devel-0.9.0-0.armv7l.rpm",
+      "sha256": "7ca86735967bff7711f2b6ed626d4d73b69a3869f0da3788133cae7836286ab1"
+    },
+    {
+      "rpm": "python3-packaging-25.0-1.8.noarch.rpm",
+      "sha256": "11d54bcb8629395f95594b051c952ead56e7dcfbe1df7dce7e5a7afc9dd3629f"
+    },
+    {
+      "rpm": "emile-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "ceb35afab89c84ff3a1f1a91fd90e336a325abe90c4ea804632c48156eb95d18"
+    },
+    {
+      "rpm": "capi-system-sensor-isu-0.2.5-1.armv7l.rpm",
+      "sha256": "5f8a107a46d8e2bfa331c32ae10b1fb8fadc802dd02114a0e02a96c533810b02"
+    },
+    {
+      "rpm": "capi-system-device-isu-0.1.0-0.armv7l.rpm",
+      "sha256": "0c31a6ce83bbcb469226ad800b84bc95ec19fc6248d1040f8d5695ff8c88c142"
+    },
+    {
+      "rpm": "capi-base-common-devel-0.4.90-1.armv7l.rpm",
+      "sha256": "fc29c7fa02ba9cf452f665aebf5c1ef814f422a720fe03daaf9be890ba33bee9"
+    },
+    {
+      "rpm": "libtzplatform-config-5.0-1.armv7l.rpm",
+      "sha256": "37bef4b351d83980437e90a60cd53757e24bf14eca498b574abd82a291fe3be3"
+    },
+    {
+      "rpm": "libpng-1.6.44-0.armv7l.rpm",
+      "sha256": "d97043e0d1431b57e1a850c2c28c6a27c434e029a91695202b469dd05550d51a"
+    },
+    {
+      "rpm": "libfreetype-2.13.2-1.armv7l.rpm",
+      "sha256": "1b2c823443751164168f9bd27352a64ee4b1b0023794db75738b2418917c3699"
+    },
+    {
+      "rpm": "shadow-utils-4.20.2-1.1.armv7l.rpm",
+      "sha256": "d3c09eca03b9774a07e06c1fb4e4cfac6b328bcba8029cb21d492454a3fa6f30"
+    },
+    {
+      "rpm": "libjpeg-8.2.2-1.1.armv7l.rpm",
+      "sha256": "fcbdb88c872c9226972d2d8780136461ea0ceeb65b407c387eb4f6b125d3ea4b"
+    },
+    {
+      "rpm": "pixman-0.38.4-0.armv7l.rpm",
+      "sha256": "5e56471c89d6c2b3929b86da3e497fbb82997daf51262d80d6ea24a08d9635fa"
+    },
+    {
+      "rpm": "libjpeg-devel-8.2.2-1.1.armv7l.rpm",
+      "sha256": "35ea53763088c6c3e618109736f47e357f287776eaa8ace44490e05383c04655"
+    },
+    {
+      "rpm": "freetype2-devel-2.13.2-1.armv7l.rpm",
+      "sha256": "44817f111ca12c09393bc83d982a4ce1a6ef11e639df6a21e3a54ac3dc4a158f"
+    },
+    {
+      "rpm": "opus-1.3.1-2.1.armv7l.rpm",
+      "sha256": "c61975d7464c2adb9ac568c373d4c320c32fbf9ecfb9d8db1faf44864355d467"
+    },
+    {
+      "rpm": "libxkbcommon-devel-1.13.2-0.armv7l.rpm",
+      "sha256": "046dbe6fe4303cbf1117a16aa6e27a2a43d9c8225677522c7373c386e01b9ea6"
+    },
+    {
+      "rpm": "iniparser-4.2.6-1.1.armv7l.rpm",
+      "sha256": "fb412255dd1c4e608fee5dc544b6e75e656cbd96bfaaf70b97af54012f8852b6"
+    },
+    {
+      "rpm": "libvorbisenc-1.3.7-1.1.armv7l.rpm",
+      "sha256": "0ba537224ec416d0f02e34c625cb81cb33141b5662b0db04099cc102b9c518db"
+    },
+    {
+      "rpm": "pcre2-10.47-1.1.armv7l.rpm",
+      "sha256": "f2ec3b422333464f9b8fb503926ba35bbe55ca778ef92d0482c8daed4365ff4d"
+    },
+    {
+      "rpm": "libgobject-2.80.5-0.armv7l.rpm",
+      "sha256": "9f55b0a13ded08e976f8dbf027caadf456fdc8a6d1ceb33d917bc9214e1bb3e0"
+    },
+    {
+      "rpm": "libatspi0-2.44.1-1.armv7l.rpm",
+      "sha256": "26c699246acdc25ae44f24771a1c13b4e6c4652610412c81a1421928c40d3aa0"
+    },
+    {
+      "rpm": "pixman-devel-0.38.4-0.armv7l.rpm",
+      "sha256": "a5da7507341f349d311e2637394cacdba5f8a6f4d5967d1c3bcbde33140feb67"
+    },
+    {
+      "rpm": "libgirepository2-2.80.5-0.armv7l.rpm",
+      "sha256": "fc558693fa2d0549b8e8de87d56073555fe0bd56842aed66c01a247db97f6e2b"
+    },
+    {
+      "rpm": "shared-mime-info-1.7-0.armv7l.rpm",
+      "sha256": "9bf6742a1b0880572f2bdfa9ca2ba0dc4582b95df7c9940c46125d65997d2a40"
+    },
+    {
+      "rpm": "libgio-2.80.5-0.armv7l.rpm",
+      "sha256": "60ab831fb1b86323fad6c91e52b33716156352b47c6c4afe5550242ec552f700"
+    },
+    {
+      "rpm": "thorvg-1.0.0-1.armv7l.rpm",
+      "sha256": "8f181299a2c909ab5c75f1963d599f7427f78f5560807d4fc46389c1b67cea03"
+    },
+    {
+      "rpm": "sqlite-3.51.0-1.6.armv7l.rpm",
+      "sha256": "574d377f01c915b6e41532dc1b80d011d72fe79bd2491aae012eb6f2563716a9"
+    },
+    {
+      "rpm": "jsoncpp-1.9.6-1.5.armv7l.rpm",
+      "sha256": "0f2dd11039ab032257864faf7c3766a42c4cd96c38fe607a5a32f052264c5de8"
+    },
+    {
+      "rpm": "libwebp-1.4.0-1.1.armv7l.rpm",
+      "sha256": "b9b797f9e4adac0837ebd5f1663d870ecae225c147edc90b3da6d2559895ddfe"
+    },
+    {
+      "rpm": "libsyscommon-5.0.0-0.armv7l.rpm",
+      "sha256": "fd76971697a0ee5c6daf3ce412275a136edbac7bd3788065d951d46ee7feaceb"
+    },
+    {
+      "rpm": "giflib-5.2.2-1.1.armv7l.rpm",
+      "sha256": "8d5a9d1440fd1a24c0dfff1eb939ec3af7812d9173eece3b996cd87fbb1d5c33"
+    },
+    {
+      "rpm": "xdgmime-devel-0.0.20-1.1.armv7l.rpm",
+      "sha256": "e039e3a1acdfd1015e207c85c9132509fca982af3855d4a1df8cf6a8ac2acb3c"
+    },
+    {
+      "rpm": "opus-devel-1.3.1-2.1.armv7l.rpm",
+      "sha256": "ca35ed1ac334346a884f23460948f6509515169f365b2251a14b02732936b758"
+    },
+    {
+      "rpm": "libdlog-11.0.0-1.armv7l.rpm",
+      "sha256": "7cbe95cf3a4423f7ebbdd72cec9dfddcce76bf14a39c220f17c931b43e0818c5"
+    },
+    {
+      "rpm": "capi-system-resource-1.0.0-0.armv7l.rpm",
+      "sha256": "4ada5e9b32ae3bf1ea360eb74b41197eb7c1103b8216fe932ac31510ff6f14e9"
+    },
+    {
+      "rpm": "ttrace-devel-1.1.0-1.armv7l.rpm",
+      "sha256": "b6a89b627e9deae8fc327389199a4be8b6e22e10357fbe9b0a82e6fdc65f13bf"
+    },
+    {
+      "rpm": "libwayland-egl-tizen-1.1.1-0.armv7l.rpm",
+      "sha256": "79e1c317448ff484c9dbd53c20df3af2d5fccab317ac2f1ed06384a007213b7b"
+    },
+    {
+      "rpm": "ecore-core-1.25.1-0.armv7l.rpm",
+      "sha256": "5361f6d175735367aa03b285a88163c4069f396a4952a4ad6f29a6d8dbfce796"
+    },
+    {
+      "rpm": "eet-1.25.1-0.armv7l.rpm",
+      "sha256": "757181dfe3e1c0471c0d614b79022c0ec3b4493e15e2f7789909d2cae3b712c3"
+    },
+    {
+      "rpm": "eina-1.25.1-0.armv7l.rpm",
+      "sha256": "9519b82bbd40072b59979fa7bd3fcae87d7a8566926fff3362d612aefbe8480d"
+    },
+    {
+      "rpm": "eina-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "aabb65ae841b335fc92992b2890653ce2c106940d18c0918634e1eee7c02a632"
+    },
+    {
+      "rpm": "ecore-file-1.25.1-0.armv7l.rpm",
+      "sha256": "3dc9975370ab173ebabfabd2245c97523594e6a01ea07833f4ca6736cf943eff"
+    },
+    {
+      "rpm": "parcel-0.18.15-0.armv7l.rpm",
+      "sha256": "57073768acc9f38b21a1ad01393b5de233e08bdf2392154656f0f29bbfd6c580"
+    },
+    {
+      "rpm": "tizen-core-0.4.2-0.armv7l.rpm",
+      "sha256": "b88409db75bd79f08f5d8a836ce25ab56acbf5ee29fc554a47013653b68891e9"
+    },
+    {
+      "rpm": "wayland-devel-1.23.1-0.armv7l.rpm",
+      "sha256": "71360974ebdc593eda417255d305ace22569fbc1883cd1392cfb5076fea1bfc4"
+    },
+    {
+      "rpm": "eeze-1.25.1-0.armv7l.rpm",
+      "sha256": "73b05ec2012b396ebd07aabbdb4f1adf4a5b9208f172b99c4c1f7461c38b815d"
+    },
+    {
+      "rpm": "ecore-ipc-1.25.1-0.armv7l.rpm",
+      "sha256": "a2499e46eaec49cb4d18dee4a7c6f69e56195515640807c56a3d8fa59c2bad2d"
+    },
+    {
+      "rpm": "ector-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "36d7b31e865f190caa5ccd80fe9f4e7a2400214f3e2c100d033716cbad4f5829"
+    },
+    {
+      "rpm": "embryo-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "778e7a3a0124b3c94e3fb12ea1a1fca7f3f641d6a97e7c16d49def3fb7e11d47"
+    },
+    {
+      "rpm": "ecore-buffer-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "51a0947664ac5f8507d6fcbde2f6616b6c452f8356b9f9de397bb0495b1e05f4"
+    },
+    {
+      "rpm": "ecore-con-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "b55f34104ba2765c733d360ce5a98ba6e2e87d401760ec009a0cfcf3632ec4d5"
+    },
+    {
+      "rpm": "ecore-ipc-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "b7f071d38fdc58dd2b305a3dcfd538c5090cc5bbbfa8f5a189e0677c749d998d"
+    },
+    {
+      "rpm": "efreet-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "70b4087478c443c398ed0097d381ace22a7f220a7b226cc49d132edea6f07d85"
+    },
+    {
+      "rpm": "ecore-wayland-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "a190fe2049216bbeab8d642be1534e9ab7452b3474cdd93885cccdfc483d69ba"
+    },
+    {
+      "rpm": "ecore-input-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "9161dc0de9f8021804cb6a99e05ec5ea75215b6af020a50196d6744991ef4f72"
+    },
+    {
+      "rpm": "ecore-wl2-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "10402a76f31ed4eeb0e60be1a2e8c2621563db8416485bd3ac9b0e3d9ed386ca"
+    },
+    {
+      "rpm": "ethumb-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "9e118603bdc127d1b4d013cc5b9479ba8b78bc01ceee52cb9a7bab211166115d"
+    },
+    {
+      "rpm": "ecore-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "95c43a6b01ae8da33a4a4ee286e36534854cb033e6c74c15c8e62d32ff527101"
+    },
+    {
+      "rpm": "efl-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "c1b0083e58c57c958be2e3e48e04b5048e730cd4ccc20ea77b4958ad13ae93aa"
+    },
+    {
+      "rpm": "edje-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "5b14e299dc7a8e10405d382c51c8683331a548425a8f319afd9c30a2c2fb289d"
+    },
+    {
+      "rpm": "app-core-common-devel-1.28.10-0.armv7l.rpm",
+      "sha256": "3be3058ca8a4f480da3bd1849314d404b2359429194fea67fcc2f51bfdcc6acf"
+    },
+    {
+      "rpm": "capi-appfw-app-common-devel-0.16.4-0.armv7l.rpm",
+      "sha256": "82c0c47a0a496d8f06e0c9bfcc5252b75f77a2af0f56d667c2136693bd0691f7"
+    },
+    {
+      "rpm": "tizen-core-wl-devel-0.2.3-0.armv7l.rpm",
+      "sha256": "3b54cb487fc9c49fb6ba1dec7c274d5adabfca95972e78d693a83aa2ed0817d6"
+    },
+    {
+      "rpm": "tts-devel-1.100.10-1.armv7l.rpm",
+      "sha256": "a35c5032069afc1887e687e420e530fce71820966b26d2e06a833706bb230e6d"
+    },
+    {
+      "rpm": "capi-media-camera-devel-1.7.0-0.armv7l.rpm",
+      "sha256": "b0c5c3feac0e998c5695273149472fee6b55ac3e17ecfd234356841b3591495c"
+    },
+    {
+      "rpm": "at-spi2-atk-devel-2.38.0-0.armv7l.rpm",
+      "sha256": "05ad485d464ea69fce895aac48f882653ae70eccd191fde47d1c0080418fa6ff"
+    },
+    {
+      "rpm": "capi-system-device-devel-0.1.0-0.armv7l.rpm",
+      "sha256": "34d306941f38a37c44a6fcf2a7a2f448ebd1bbf10a4bb02ec81dfd110ffe817d"
+    },
+    {
+      "rpm": "capi-network-connection-devel-1.0.126-0.armv7l.rpm",
+      "sha256": "5a8eca855bcfa7b36d9ba99abcd86348dce587d47e1bead26e1d2ef114a27589"
+    },
+    {
+      "rpm": "capi-system-info-devel-0.5.2-1.armv7l.rpm",
+      "sha256": "96af412e834ba0b8b2bb41311bb461f82f97802bbf5f971296df3774d59c874a"
+    },
+    {
+      "rpm": "giflib-devel-5.2.2-1.1.armv7l.rpm",
+      "sha256": "f4405bdacc5df1a1357297e86d42f5ea7e13ec897c6d9bf8f7fd8d6a69b48287"
+    },
+    {
+      "rpm": "libasound-devel-1.2.12-1.1.armv7l.rpm",
+      "sha256": "a11bf8c7b71d6152811e1799a7fc3caea55857445180f0d1b5e6bf8b95568d32"
+    },
+    {
+      "rpm": "libopenssl3-devel-3.5.9-1.6.armv7l.rpm",
+      "sha256": "1f201bf56b34c297089425dbfa2ecab8443217ea2b1a50e9588956879150169b"
+    },
+    {
+      "rpm": "libcurl-devel-8.11.0-1.1.armv7l.rpm",
+      "sha256": "9c764522c7c1c9e40dc2a1503129a68e427b27ff8c5cffe334365d49903ff6cd"
+    },
+    {
+      "rpm": "patchelf-0.16.1-1.6.armv7l.rpm",
+      "sha256": "c0635a37fb5f56fce45e3e44caaecdc96709e87d8258859550986ef11e8ef1bf"
+    },
+    {
+      "rpm": "unzip-610c25-1.6.armv7l.rpm",
+      "sha256": "2cde9e95905eaba53bdfe8091648bce0070b51a7d440a7c2aa018a322d0891c9"
+    },
+    {
+      "rpm": "eio-1.25.1-0.armv7l.rpm",
+      "sha256": "e00383c50aee0d2243c01ac93f03356e005a040e18d4999f9c53f6e90a85b021"
+    },
+    {
+      "rpm": "setup-0.9-1.8.noarch.rpm",
+      "sha256": "e28ec2c95e88b9a81f7b8dc0405273eb9daa9145aceb65e31bc71de8d047459e"
+    },
+    {
+      "rpm": "libmm-display-interface-1.1.5-1.armv7l.rpm",
+      "sha256": "51d767073f1da2f311d28d89d4e7464dbe6833d5d11e2f2128ec73692577131b"
+    },
+    {
+      "rpm": "libgcc-14.2.0-1.7.armv7l.rpm",
+      "sha256": "ef5e4873d5486a6e99d247c537cfef0f504852b564f86ba18b3ecf3903819b68"
+    },
+    {
+      "rpm": "embryo-1.25.1-0.armv7l.rpm",
+      "sha256": "ffc8bcb6d0d88443aacdb5ccf728039284061dbd347e2a45b00a0c9c93b846d9"
+    },
+    {
+      "rpm": "libbz2-1.0.8-1.6.armv7l.rpm",
+      "sha256": "967d8f3a2185ff5c0ccb85860b34a6417d494e53d2c5d49a2fcc8999fd853e41"
+    },
+    {
+      "rpm": "coregl-devel-0.4.0-0.armv7l.rpm",
+      "sha256": "70151dff6e7c248b4004215416d5086551c27cba6c710da68052687447562529"
+    },
+    {
+      "rpm": "libtracker-1.0.1-1.armv7l.rpm",
+      "sha256": "0ffe2dac95054e9ce993d1235aee01c5c71f11c68e468428556af0f9b5d76132"
+    },
+    {
+      "rpm": "libjson-glib-1.8.0-0.armv7l.rpm",
+      "sha256": "959113a03f88dd32517ebd339220e4d1539be7036b119ed1c22b5273499c7729"
+    },
+    {
+      "rpm": "libblkid-2.41.2-1.6.armv7l.rpm",
+      "sha256": "982f5ef42ead64b2162a7b9d386ae3b59d91b5ef2a19ebcfdd7b3ac464ab4371"
+    },
+    {
+      "rpm": "libatk-bridge-2_0-0-2.38.0-0.armv7l.rpm",
+      "sha256": "159a811e1c7c7b3249849ddfb57a627da0528c4f859a855b6586b3dcd63556c6"
+    },
+    {
+      "rpm": "libicu-78.1-1.1.armv7l.rpm",
+      "sha256": "875db111d581167a78a3b41c5581f474bd51eb65d968d8c4c0c937bb76e9848b"
+    },
+    {
+      "rpm": "libvorbis-devel-1.3.7-1.1.armv7l.rpm",
+      "sha256": "9963816d7e7d16b7e3334edc6bb22433b2553c739d13449a5c50b5f51a9c120f"
+    },
+    {
+      "rpm": "libsmack-1.3.1-1.6.armv7l.rpm",
+      "sha256": "ef4c3edde3edf90d20a3e059ab26cd7b3e26b31c909588f20220374d48c3a960"
+    },
+    {
+      "rpm": "tizen-platform-config-tools-5.0-1.armv7l.rpm",
+      "sha256": "701b719c63ab3b5c20b761210c3935a64d64ccdaab9fe374bbefb9551bc1c6a5"
+    },
+    {
+      "rpm": "libsqlite-3.51.0-1.6.armv7l.rpm",
+      "sha256": "8e263180c971dd147ac8a1dcb02684d685ce0326ac54221ed1ab58470b2c1afc"
+    },
+    {
+      "rpm": "lua-5.1.5-1.5.armv7l.rpm",
+      "sha256": "e0389037fd5656f959838630aee36a40b877cac45fdff9b2bbb5c9ae743ef062"
+    },
+    {
+      "rpm": "libxcrypt-devel-4.4.36-1.8.armv7l.rpm",
+      "sha256": "c144632a4070ed3a226012f78cb1f6d4442bb33abbecb404c0100904391e6539"
+    },
+    {
+      "rpm": "libcynara-client-helpers-0.27.0-1.armv7l.rpm",
+      "sha256": "f871adf860cf5502a9f4d6d4aac95c873d9ace116c40af8dfc91cccac9dd77d4"
+    },
+    {
+      "rpm": "libncurses6-6.6-1.8.armv7l.rpm",
+      "sha256": "f978916bc5276ee74748c358bf15b9448ae70fefec368a1faf82e460c608072e"
+    },
+    {
+      "rpm": "cyad-0.27.0-1.armv7l.rpm",
+      "sha256": "b09492e3d7f7d6c1ca09c05fd21469cadf6eb6174b48adfe9291bdd11370a0f0"
+    },
+    {
+      "rpm": "llvm-22.1.8-1.6.armv7l.rpm",
+      "sha256": "1cfda9694d06cb45ae468f843bc35ec7165b317ce2282802226b324123f422c0"
+    },
+    {
+      "rpm": "ncurses-devel-6.6-1.8.armv7l.rpm",
+      "sha256": "b6b3ee8e14f2eb4e5451f42e3f4d6ea809c4e1632d121ea91e5c00fc014c4b37"
+    },
+    {
+      "rpm": "gzip-1.3.12-1.6.armv7l.rpm",
+      "sha256": "a94be2a6daf91e4b40ab8f9b99d67501d008857fa8e0dfe2fbba08c413f94f2f"
+    },
+    {
+      "rpm": "libkmod-34.2-1.1.armv7l.rpm",
+      "sha256": "5b8c3806e975f9ab18789290e6862949f895e1dd5860d7835eee256940dc9743"
+    },
+    {
+      "rpm": "libsoftokn3-3.109-1.1.armv7l.rpm",
+      "sha256": "e541902fe64f40e7294e956c5f7a73f872d0a460a35816ec801e208b8ba7982a"
+    },
+    {
+      "rpm": "security-license-manager-2.6.2-0.armv7l.rpm",
+      "sha256": "e3c49582b52ab3e45a3ec35bc34728ded43678964448bdbceb80a694db012e64"
+    },
+    {
+      "rpm": "libcap-tools-2.73-1.7.armv7l.rpm",
+      "sha256": "239b5cdfa8f58e4d596e43768e752d29f30fd27c6af6ed13529f26c4905a5b63"
+    },
+    {
+      "rpm": "libasm-0.189-1.8.armv7l.rpm",
+      "sha256": "eef4a3edf0d0d59eafb3d4acd7ebace5df88fcc47bed99dba306b41e95940e11"
+    },
+    {
+      "rpm": "pkgmgr-0.23.6-0.armv7l.rpm",
+      "sha256": "eec5b51f4cb21ce305b91ce2f4dfc5da88a56578b164ba78a57095ceb859d97d"
+    },
+    {
+      "rpm": "xz-5.8.1-1.7.armv7l.rpm",
+      "sha256": "25a87a8727a9a85d0263d49f2c374cd2184786752a3c1f3cdc5cb2078bea44db"
+    },
+    {
+      "rpm": "capi-media-sound-manager-devel-0.9.9-0.armv7l.rpm",
+      "sha256": "5f945303c4d5e2399c2b551d729a81043a70a7e4e29529057a2107d5894ea66e"
+    },
+    {
+      "rpm": "binutils-2.43-1.8.armv7l.rpm",
+      "sha256": "f79e7dde345edae70096631ff71d9e935e2501a1fc11fa1937852f8cad772a5a"
+    },
+    {
+      "rpm": "libmm-sound-devel-0.21.4-0.armv7l.rpm",
+      "sha256": "397ae76e4d877a6b5e3d5ab9f099a80e7d43573915ea83e445af889ce89b31ed"
+    },
+    {
+      "rpm": "libstorage-1.0.0-0.armv7l.rpm",
+      "sha256": "19a27bf2c246323c8f5e0de5b0af0eb232cbd1d57ae2dd8a09393ccaba6e5118"
+    },
+    {
+      "rpm": "security-manager-policy-2.6.2-0.armv7l.rpm",
+      "sha256": "f370e8f33c24d18e3d57b70bd7a4cf70037ba5aa44171da693075019faebdaca"
+    },
+    {
+      "rpm": "boost-program-options-1.83.0-1.1.armv7l.rpm",
+      "sha256": "1059b906f2ffbc3eb815eeec57f473194bb7f363efd17ccba0c8758ada2fb315"
+    },
+    {
+      "rpm": "dbus-1.12.20-3.armv7l.rpm",
+      "sha256": "bced83c029eaae1c4a56c0b45eae1282ddfbb0a8dd9a241d007b25beceac3158"
+    },
+    {
+      "rpm": "libunwind-1.6.2-1.1.armv7l.rpm",
+      "sha256": "ed90979411331f9397f7ec480a3520f4fca8e5dea09022d8edf66ff6f42a2bee"
+    },
+    {
+      "rpm": "hal-api-sensor-0.0.1-1.armv7l.rpm",
+      "sha256": "9473aef9475c7ff7e7aa75dbde5c8c57f04ab2ae2a6467637d0833962192615a"
+    },
+    {
+      "rpm": "libattr-2.5.1-1.6.armv7l.rpm",
+      "sha256": "f9250fcf6df8599c33ce49f70a4392a7caaf33201b2b77351d9df9dd930f1939"
+    },
+    {
+      "rpm": "hal-api-sensor-devel-0.0.1-1.armv7l.rpm",
+      "sha256": "c4b586a50f79a41f3fee0f10e7bce96c9efa473fbe76bd89dc6696a873181a57"
+    },
+    {
+      "rpm": "libcap-2.73-1.7.armv7l.rpm",
+      "sha256": "fa62931e17824eccd04b78d916ad2289cb0a959632f8530c3e3511a25c375483"
+    },
+    {
+      "rpm": "capi-system-sensor-0.2.5-1.armv7l.rpm",
+      "sha256": "82842232a15e58ef5ebda6e2dc9341cff2011d44cc1602765e02565926af8e2c"
+    },
+    {
+      "rpm": "libitm-14.2.0-1.7.armv7l.rpm",
+      "sha256": "8173bbeeaedef79c96c7fb3fbf5a6eb8e30115e599866e2473c613daf1af04c0"
+    },
+    {
+      "rpm": "hal-api-tbm-2.0-1.armv7l.rpm",
+      "sha256": "e30c7b745e103903ea642da2212cf9e249d2e32bf5c8e1667c48b7a9e87a033e"
+    },
+    {
+      "rpm": "libsmartcols-2.41.2-1.6.armv7l.rpm",
+      "sha256": "565cc220452b8e47a0a4cc17fda43401ca915e112708c86a04f26edb6cc09573"
+    },
+    {
+      "rpm": "aul-rsc-mgr-0.85.10-1.armv7l.rpm",
+      "sha256": "4390a17c7065a063e153d099c234d43b64712be262888727162871d33fa731e3"
+    },
+    {
+      "rpm": "autoconf-2.71-1.8.noarch.rpm",
+      "sha256": "dd58d9362a975d744fba0c63b2ea606e94b8ada40db760fa2556635ad94ccbc6"
+    },
+    {
+      "rpm": "capi-system-device-0.1.0-0.armv7l.rpm",
+      "sha256": "b9af21183713d516cff89498acb00a9d30444a93b4b8ce0c08698ef3057814d1"
+    },
+    {
+      "rpm": "util-linux-2.41.2-1.6.armv7l.rpm",
+      "sha256": "a086d35438bf0bc69f85e56e80a3312ebda0fd1c2b12663d301c6a80dbfa8fa0"
+    },
+    {
+      "rpm": "libpython3_141_0-3.14.2-1.6.armv7l.rpm",
+      "sha256": "87383162d133f895502bb3014528c95fef5db986cc4cc190723fb627d3b63c15"
+    },
+    {
+      "rpm": "glib2-devel-2.80.5-0.armv7l.rpm",
+      "sha256": "5544520b59e141e8012b59b6700f977814868f5337d029a24c03351fea8c1eaf"
+    },
+    {
+      "rpm": "build-20120927-1.1.noarch.rpm",
+      "sha256": "759a0153d2b21c4e88baf96becc040aa13ebf771a4187dacd473902a2c16a40c"
+    },
+    {
+      "rpm": "atk-devel-2.36.0-0.armv7l.rpm",
+      "sha256": "4e80dacfcd139e9c5734c37c2ab57e01451e8865d0e68c162b481c1a3b076961"
+    },
+    {
+      "rpm": "libncurses-6.6-1.8.armv7l.rpm",
+      "sha256": "06d06a9a137df681df3a5c125f83015e788915cc92be17907ecae85e4532a595"
+    },
+    {
+      "rpm": "libhyphen-2.8.8-1.armv7l.rpm",
+      "sha256": "3cd90f7b9711986c0c8ba55a8e92edad8951fda909c6f10d1c10fb7c46df2348"
+    },
+    {
+      "rpm": "clang-accel-x86_64-armv7l-0.4-1.1.armv7l.rpm",
+      "sha256": "d93bd3069d25ed9c6c71d5483833c7106a9ab0c5b3960fe873510241b15e15bc"
+    },
+    {
+      "rpm": "libwayland-tbm-client-0.9.0-0.armv7l.rpm",
+      "sha256": "b14743ac50b77fdc05a64c8082e5028d6a644314585961a4320d20f31f950405"
+    },
+    {
+      "rpm": "rpm-build-4.14.1.1-1.8.armv7l.rpm",
+      "sha256": "237171372ec8479f1ff71865e55cf9e88c7b8378d25b5cadebc5e08a05333d98"
+    },
+    {
+      "rpm": "libtdm-3.4.0-0.armv7l.rpm",
+      "sha256": "fd826c3527579ff95f29884dacd8d1bbdf5df48a48c9068d796542bb486bdd08"
+    },
+    {
+      "rpm": "elfutils-0.189-1.8.armv7l.rpm",
+      "sha256": "e1d4a6fc47a4dde63b37618922765a1453b1a332376712fc5a479f40e8234d86"
+    },
+    {
+      "rpm": "ecore-evas-1.25.1-0.armv7l.rpm",
+      "sha256": "4057d8196576e5f59939947a601f39a2baf21162108c08191de592018ac0780c"
+    },
+    {
+      "rpm": "glibc-locale-2.40-1.8.armv7l.rpm",
+      "sha256": "4ad7e4474dc50efe1d8e29bd8c994f84173ff9d269482534448878af318c7038"
+    },
+    {
+      "rpm": "emotion-1.25.1-0.armv7l.rpm",
+      "sha256": "02ff80cbd84ec755c31b2c80385a6af6886687c62196408ae3516445239bc9f9"
+    },
+    {
+      "rpm": "cpp-14.2.0-1.7.armv7l.rpm",
+      "sha256": "ac481f4d3a560e6feb7b06dfad2d51b138a942052714dc1f54e75e2e6932801a"
+    },
+    {
+      "rpm": "pipewire-1.6.0-15.armv7l.rpm",
+      "sha256": "9e954ad1ac89f563d8d98e40ab80c3310844efe12f39d2aec7a05435f376256a"
+    },
+    {
+      "rpm": "cpio-2.8-1.1.armv7l.rpm",
+      "sha256": "4c1b5f3031a6795f0ac72f1c2e38c1ccd6b8bd21f0c54756a4ceef76c94a4107"
+    },
+    {
+      "rpm": "libtdm-devel-3.4.0-0.armv7l.rpm",
+      "sha256": "d3031fcbe3024ef377d61c872c4412e17037e99f9b69a7bde5af2545775ae1c5"
+    },
+    {
+      "rpm": "update-alternatives-1.22.21-1.1.armv7l.rpm",
+      "sha256": "0e5b756be4cacd8b5e5f5f6ae7a8574fc1599fa27c6dcb82bc8085d1d67b9fe6"
+    },
+    {
+      "rpm": "tts-1.100.10-1.armv7l.rpm",
+      "sha256": "bdb68dc8c84c28fcb8ce99abce6e29c5242f0a6744fdad54561bb1461d8e82e8"
+    },
+    {
+      "rpm": "libuuid-devel-2.41.2-1.6.armv7l.rpm",
+      "sha256": "0bc63247e86e944a1275c4062ac6df0bbb369ef29363b2d89853aaea21a3414f"
+    },
+    {
+      "rpm": "edje-tools-1.25.1-0.armv7l.rpm",
+      "sha256": "765ab40fc5c20f1287840022e3f4f3163d4f10a62837ec413885ba63cb4a70ba"
+    },
+    {
+      "rpm": "libmount-devel-2.41.2-1.6.armv7l.rpm",
+      "sha256": "c6dbae8049e609566bb6969baeb08ffbaf16e60b4eb9eb6e19ed8f3951c5e0e3"
+    },
+    {
+      "rpm": "libwayland-tbm-server-0.9.0-0.armv7l.rpm",
+      "sha256": "1e353b8b2c55d5a654d0805ce6c45bdb2291373a31626881b99520951a56d9c8"
+    },
+    {
+      "rpm": "python3-pyparsing-3.3.1-1.7.noarch.rpm",
+      "sha256": "a7826ebc58fe8424b5b6d634080a83b5606cdd0cb40e84ae656b242b5409fd26"
+    },
+    {
+      "rpm": "eet-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "0c7ac4a4246ee842e8484a83c47347c1b4c48cdba59ccaeb97b78a1b7ac0ff25"
+    },
+    {
+      "rpm": "capi-system-resource-isu-1.0.0-0.armv7l.rpm",
+      "sha256": "b32a1e24702cfd51d66f7a9b29e040841b7e2f5e6c430d8c8ace3bdb2b5c72ae"
+    },
+    {
+      "rpm": "ecore-audio-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "9ac97fd012b04f5c2dbf194bc8653e3a4328a65e05cdec31981b39c4f7513254"
+    },
+    {
+      "rpm": "libsystemd-244-0.armv7l.rpm",
+      "sha256": "1a45dfc705df06849da7c55699f182bb4525a12866e68f977dca02b2482c4262"
+    },
+    {
+      "rpm": "ecore-file-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "6ffdd277d2e4404a367b470ec7b4f9587e6a292c8bb8391788514716e9095737"
+    },
+    {
+      "rpm": "libffi-3.4.7-1.7.armv7l.rpm",
+      "sha256": "dec09bc4e4c94008b904161c9a8e55894d4a6bf001146a2179a43974686b666b"
+    },
+    {
+      "rpm": "evas-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "31a76c6d84172c64ce627d8f2104a400026f3bdfc8c20053f4833670d91dca9d"
+    },
+    {
+      "rpm": "libogg-1.3.2-1.1.armv7l.rpm",
+      "sha256": "48cd31c2caf936965d1e981d5a3fb93227113bcc68434c6b34dd6cb0e7f03521"
+    },
+    {
+      "rpm": "emotion-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "2f11f7e3a7591291a701c222db2118a0a251a1b4cb332c40274854fc9630200a"
+    },
+    {
+      "rpm": "libwayland-egl-1.23.1-0.armv7l.rpm",
+      "sha256": "0c1dde53b7ac1d1d2be154f700d0b45f8fd788d0d4bbae981db57eb42aa720b6"
+    },
+    {
+      "rpm": "ecore-imf-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "1bca176a25deff6b4b2e160aeacbb234cfae94cfd3a5ed71785d0d679e69d150"
+    },
+    {
+      "rpm": "dbus-devel-1.12.20-3.armv7l.rpm",
+      "sha256": "420b4652e4c9e1c528aacc534a03b5c9bfee521be8f6b854059cf517f02a1da8"
+    },
+    {
+      "rpm": "ecore-evas-devel-1.25.1-0.armv7l.rpm",
+      "sha256": "dd57ff12f764637ac47660d43c5f9c544cc70f21f19774f99c543cc7579f75a7"
+    },
+    {
+      "rpm": "libasound-1.2.12-1.1.armv7l.rpm",
+      "sha256": "2adfe5d0e777ddc1a25553572533d23757d7cce27f996c19fbea60271e018b64"
+    },
+    {
+      "rpm": "libcares-1.21.0-1.1.armv7l.rpm",
+      "sha256": "58b8d3f8bf5ddb266adb62eba0eab084147cb7140d80c6a79dbc3726b4aa0bba"
+    },
+    {
+      "rpm": "libsndfile-1.2.2-1.1.armv7l.rpm",
+      "sha256": "3c6880ec8396a5eb7127f1c0886a89fb3757415888ed24a963afe041a2ff427f"
+    },
+    {
+      "rpm": "esplusplayer-devel-1.4.6-0.armv7l.rpm",
+      "sha256": "b54545f5b97afa9fc42ec400448fd8fcef9e4a8b51a1fbd4f142a0f714cfe2c6"
+    },
+    {
+      "rpm": "libgmodule-2.80.5-0.armv7l.rpm",
+      "sha256": "55c496845bde14b8da6622b287dbffa239bae50b7e98c47389a01060833ce6dc"
+    },
+    {
+      "rpm": "capi-media-audio-io-devel-0.9.6-0.armv7l.rpm",
+      "sha256": "a0b16e80389aa33568c62562bc2fe4d0ddd5682dd001442fa0811c5fb0384146"
+    },
+    {
+      "rpm": "libffi-devel-3.4.7-1.7.armv7l.rpm",
+      "sha256": "31549320ba5f8132485bc4e9617419d3129f83e7bb6614a5e8f93fdeb9416e8e"
+    },
+    {
+      "rpm": "capi-location-manager-devel-0.8.4-1.armv7l.rpm",
+      "sha256": "faa00abdb0c8ffd4554f01de6aee44f556a87220a6313ab51f6ecadab61c88da"
+    },
+    {
+      "rpm": "gio-branding-upstream-2.80.5-0.noarch.rpm",
+      "sha256": "5eeb10353b2b282b206f17b305bbcb67155fd651fddcb7db14a9916b3afa36d1"
+    },
+    {
+      "rpm": "libxml2-devel-2.15.1-1.8.armv7l.rpm",
+      "sha256": "ab4a736e1a25d1e15cca70b3c980d22e982fc298d985c1f0753c952e14dabeb9"
+    },
+    {
+      "rpm": "dlog-11.0.0-1.armv7l.rpm",
+      "sha256": "6c1383e8ee95c80090dbf30e63b922ba5ce5205fd3991c7923589b5f52f112cb"
+    },
+    {
+      "rpm": "libtzplatform-config-devel-5.0-1.armv7l.rpm",
+      "sha256": "28f1fb56d20e41654c1fd7f00fd1e425278d034e8eca42abed26ab8cca7f9a03"
+    },
+    {
+      "rpm": "xdgmime-0.0.20-1.1.armv7l.rpm",
+      "sha256": "c0f6c1a8469d716bc87e29a948c17aad33d550fe7ae46e0ff82aa49bb013d163"
+    },
+    {
+      "rpm": "python-2.7.18-1.6.armv7l.rpm",
+      "sha256": "f6f1b083c1686ec560d02551e69fe348e6a788aabdb113cddb3596c4d65f3281"
+    },
+    {
+      "rpm": "fribidi-1.0.10-1.1.armv7l.rpm",
+      "sha256": "342210b57fdec474464bbef7f38cf80a77552ac199d1a356a3ae8929da0dad43"
+    },
+    {
+      "rpm": "thorvg-devel-1.0.0-1.armv7l.rpm",
+      "sha256": "84730a9674bb94135b8eb011de2ec7798b7b2d4f76c0785e13ecff588f399b73"
+    },
+    {
+      "rpm": "libwayland-client-1.23.1-0.armv7l.rpm",
+      "sha256": "018b7aef275ed730581b6f1999bb6baecfa03812231922ebcf37aea5902650ad"
+    },
+    {
+      "rpm": "libwayland-extension-client-1.3.91-0.armv7l.rpm",
+      "sha256": "4f7f2b57e3b3d0f71ef902f9319fffababf13d5fe05b22e5da317d2653ef893b"
+    },
+    {
+      "rpm": "emile-1.25.1-0.armv7l.rpm",
+      "sha256": "d9443e45af2fcd73432831b6725dc17587c949848afd90c64c8c83af45545e8d"
+    },
+    {
+      "rpm": "ecore-con-1.25.1-0.armv7l.rpm",
+      "sha256": "e508e7f22760e00e0361a90e0245e3232801c3281e8dc01e34b20276d1b22986"
+    },
+    {
+      "rpm": "libwayland-server-1.23.1-0.armv7l.rpm",
+      "sha256": "160241bca913351385b260e73d884f9c1113835f103c20044c4b986b09a22c37"
+    },
+    {
+      "rpm": "libwayland-cursor-1.23.1-0.armv7l.rpm",
+      "sha256": "51fc402c175270d0e1bf1988d408f552aa5fe7ab759bacac15b8f2c92685722b"
+    },
+    {
+      "rpm": "ecore-input-1.25.1-0.armv7l.rpm",
+      "sha256": "e5932e6a621ecd4fc8a3a90abb3eb52ae3d2a26b0dd2f9b53ce4f5d4a485e101"
+    }
+  ],
+  "missing": []
+}

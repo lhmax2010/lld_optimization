@@ -1,0 +1,7 @@
+{
+  "original_srpm_sha256": "0c39190450493279ecd3e719067df397f5ed5cf367ce3ef0b80234d8f6dfecc5",
+  "source_tar_sha256": "fddeb8825682bedd6e29f3fdafb8c7421e2debdcaac9421c97a149660139d1d0",
+  "spec_sha256": "f30155691b6545641573618c66eb6e1bfe31beb47e7f987496817861c661d941",
+  "cmake_member_before_sha256": "609cf0f270abb79103f7efafd129bbcb925a2e2217382e89e294e1a1783030e8",
+  "cmake_member_after_sha256": "c663b855fc7e0ae88d6b2084c0f7a17bd84a467b177d6a7e42266f2173cae5b8"
+}

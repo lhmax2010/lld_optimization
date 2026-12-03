@@ -1,0 +1,18 @@
+[
+  {
+    "path": "/emul/usr/bin/clang-22",
+    "sha256": "796d9c4650490199a50af32f3f1d56aa5e37f5516b6c6f959d4995dcd016325f"
+  },
+  {
+    "path": "/emul/usr/bin/lld",
+    "sha256": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405"
+  },
+  {
+    "path": "/usr/bin/qemu-arm",
+    "sha256": "8ee43bc800f9d708a8606310fa9cce476ce4fb02d31cfd910fd9b50cdbba470a"
+  },
+  {
+    "path": "/usr/bin/clang.cfg",
+    "sha256": "e6156541d0fe74f3ff71e8706d4ec983c36ade34776808477c55deeb1dd98cc5"
+  }
+]

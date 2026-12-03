@@ -1,0 +1,4 @@
+PASS round=0 bias=409a2000 object=/tmp/payload/liblightweight-web-engine.common-impl.so missing_symbol=expected_error
+PASS round=1 bias=409a2000 object=/tmp/payload/liblightweight-web-engine.common-impl.so missing_symbol=expected_error
+PASS round=2 bias=409a2000 object=/tmp/payload/liblightweight-web-engine.common-impl.so missing_symbol=expected_error
+PASS missing_library=expected_error
