@@ -1,0 +1,50 @@
+{
+  "R-A1": {
+    "sections": 4564,
+    "different_addresses": 0,
+    "max_abs_address_error": 0,
+    "alignment_violations": 0,
+    "edge_rows": 87,
+    "max_abs_per_edge_error_bytes": 0.0,
+    "max_abs_page_count_error": 0,
+    "text_padding_error_bytes": 0,
+    "text_size_error_bytes": 0,
+    "synthetic_tail_address_error_bytes": 0
+  },
+  "R-A2": {
+    "sections": 4564,
+    "different_addresses": 0,
+    "max_abs_address_error": 0,
+    "alignment_violations": 0,
+    "edge_rows": 87,
+    "max_abs_per_edge_error_bytes": 0.0,
+    "max_abs_page_count_error": 0,
+    "text_padding_error_bytes": 0,
+    "text_size_error_bytes": 0,
+    "synthetic_tail_address_error_bytes": 0
+  },
+  "R-E0": {
+    "sections": 4564,
+    "different_addresses": 0,
+    "max_abs_address_error": 0,
+    "alignment_violations": 0,
+    "edge_rows": 87,
+    "max_abs_per_edge_error_bytes": 0.0,
+    "max_abs_page_count_error": 0,
+    "text_padding_error_bytes": 0,
+    "text_size_error_bytes": 0,
+    "synthetic_tail_address_error_bytes": 0
+  },
+  "R-E1": {
+    "sections": 4564,
+    "different_addresses": 0,
+    "max_abs_address_error": 0,
+    "alignment_violations": 0,
+    "edge_rows": 87,
+    "max_abs_per_edge_error_bytes": 0.0,
+    "max_abs_page_count_error": 0,
+    "text_padding_error_bytes": 0,
+    "text_size_error_bytes": 0,
+    "synthetic_tail_address_error_bytes": 0
+  }
+}

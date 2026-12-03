@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "unittest": {
+    "test_all_four_calibrations_reconstruct_address_and_distance": "ok",
+    "test_h1_reconstructs_fixed_prefix_and_passes_registered_gates": "ok",
+    "test_individual_regression_guards_reject_changes": "ok",
+    "test_relaxed_bound_is_below_observed_and_proposed_cross_distance": "ok",
+    "test_align_sections_and_synthetic_tail": "ok",
+    "test_half_open_pages_and_shared_ranges": "ok",
+    "test_minimal_extra_prefix_matches_exhaustive_small_permutations": "ok",
+    "test_permutation_rejects_duplicates_and_missing_sections": "ok",
+    "test_stable_extraction_is_residual_only": "ok",
+    "test_three_distances_and_gap_are_distinct": "ok"
+  },
+  "negative_fixture_hash_check": "PASS",
+  "python_hash_seeds": [
+    0,
+    173
+  ],
+  "public_model_files_byte_identical": {
+    "model-validation.json": "e07dd5d12d5ecffad11a371606ae3566f6982ee2250679ee04ae8807e6582afb",
+    "simulation.json": "16106225d0fc45a966b07be92ebf2d3cc8ffc417e228d7fc1d8969286ee338db",
+    "HYBRID_LAYOUT_COMPARISON.tsv": "08045ee653d3a8f141143c0d09939500219aba9e1d41735d5bbb8c124f1e0ec7",
+    "modeled-orders.tsv": "7e7f39894b9fc4de1ab9142c3b571676009dbaca53ca421d68a1e42e577b05f1"
+  },
+  "private_reextraction_fixture_files_byte_identical": [
+    "sections.tsv",
+    "explicit.tsv",
+    "edges.tsv",
+    "artifact-metadata.json"
+  ],
+  "rank_audit_replay_identical": true,
+  "retained_maps_and_elf_read_only": true,
+  "rank_audit_sha256": "f92e18e3b403f9e8284832a87aa5899461dbc01351f80dd9159ad9ecec96bafb"
+}

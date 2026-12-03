@@ -1,12 +1,13 @@
 # Orderfile 与 LLVM 代码布局研究
 
-本目录归档 LLVM/LLD 22.1.8、ARMv7l Thumb-2 与 AArch64 的布局设计、Validator v0 和受控实验。公开证据覆盖 Phase 1–3.3a。当前状态和准入门禁见[项目状态](STATUS.md)。
+本目录归档 LLVM/LLD 22.1.8、ARMv7l Thumb-2 与 AArch64 的布局设计、Validator v0 和受控实验。公开证据覆盖 Phase 1–3.3b。当前状态和准入门禁见[项目状态](STATUS.md)。
 
 ## 独立 Review 入口
 
 | 目的 | 阅读入口 |
 |---|---|
 | 查阅 Phase 1–3 技术结论、应用与后续研究 | [阶段总结](research/phase3/PHASE3_SUMMARY.md) · [应用指南](research/phase3/LLVM_ORDERFILE_APPLICATION_GUIDE.md) · [研究路线](research/phase3/LLVM_ENHANCEMENT_ROADMAP.md) |
+| 复验保持启动前缀的残余布局 | [H1 可行性](research/phase3/STARTUP_CONSTRAINED_LAYOUT_REPORT.md) · [模型校验](research/phase3/OFFLINE_LAYOUT_MODEL_VALIDATION.md) · [离线复现](research/phase3/evidence/3.3b/REPLAY.md) |
 | 设计、算法和验收门禁 | [v1.2 设计](Tizen_LLVM_Orderfile_Design_CN_v1.2.md) · [v1.1](Tizen_LLVM_Orderfile_Design_CN_v1.1.md) · [v1.0](Tizen_LLVM_Orderfile_Design_CN.md) |
 | 核对源码身份、适用范围与假设 | [Phase 1 结项](research/phase1/PHASE1_FINAL_REPORT.md) · [源码证据矩阵](research/phase1/SOURCE_EVIDENCE_MATRIX.md) · [开放问题](research/phase1/OPEN_ISSUES.md) |
 | 核对算法与工具能力 | [Phase 2 结项](research/phase2/PHASE2_FINAL_REPORT.md) · [Validator v0](research/phase2/validator/README.md) · [原生布局 TSV](research/phase2/NATIVE_LAYOUT_EVALUATION.tsv) |

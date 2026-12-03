@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "parent_evidence_commit": "7bc4d3e8ff72ffe776ee0b462ac12bf374b7f060",
+  "reference": "R-E1",
+  "scope": {"sections": 4564, "explicit_sections": 199, "startup_functions": 158, "edges": 87, "weight": 1306},
+  "source_hashes": {
+    "R-A1": {"elf": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120", "map": "e587f1ecc377e5d772197173f1fe83d837f8c4d2e375aff1dbae1301673168ee"},
+    "R-A2": {"elf": "814c26881519145d30d99e0699f41920c07b7a57fbd9eb779866a6895aa8d8b9", "map": "910bd304f3e31706850c07201db207aa98db6bb1d1031345da9e9f35de169fae"},
+    "R-E0": {"elf": "bbf86ddabdfbce3903cde54add009c7f3354b5f5f03d0f20591abb3c6baa4f62", "map": "bdd64d0e06edd448202829700b93b700827fe09ffb28fed9b8faff22ab6f9b13"},
+    "R-E1": {"elf": "af0d4e64fd126dd5cba75102b34d9a7d382508e1b8b874e1ab8b36ded88457b1", "map": "179dac134e92c60928f3fc828fbd5ab5630d208b36b574a4c1b47996f788b925"}
+  },
+  "list_hashes": {
+    "E0.order": "36a618ea748df5ef25c3069ee9a62731bc982d0f8a882095eb5e717cad0f8152",
+    "startup-symbols.txt": "0c49771536a5b9c94bd5815412f553af3f0e96f8491cb31c5274a7e6f372e1bd"
+  },
+  "calibration": {"allowed_section_address_error_bytes": 0, "allowed_text_padding_error_bytes": 0, "allowed_page_count_error": 0, "allowed_per_edge_distance_error_bytes": 0},
+  "acceptance": {
+    "minimum_cross_midpoint_improvement_bps": 1000,
+    "minimum_all_midpoint_improvement_bps": 300,
+    "maximum_rr_regression_bps_each_distance": 100,
+    "maximum_cabac_regression_bytes_each_distance_and_gap": 0,
+    "maximum_padding_growth_bytes": 0,
+    "maximum_startup_page_growth_each_coordinate": 0,
+    "maximum_hot80_page_growth_each_coordinate": 0
+  },
+  "search": {
+    "strategies": ["E1", "STABLE_PULL", "H1_BOUNDARY"],
+    "h1_seed": "E1",
+    "residual_insertion_ranks_zero_based": [0, 8, 32, 128, 512],
+    "max_passes": 8,
+    "moves": "single cross endpoint or its full R-R connected component, stable extraction and insertion",
+    "objective": ["cross_midpoint_weighted_sum", "all_midpoint_weighted_sum", "padding_bytes"],
+    "tie_break": "first deterministic move in sorted member IDs then insertion rank",
+    "other_metric_constraints": "O-O distances unchanged; cross and whole-graph start and both-centers distances non-increasing; exact E1 prefix section addresses"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "R-A1": {
+    "text_base": 580288,
+    "text_size": 3372792,
+    "exec_segment": [
+      580288,
+      576192,
+      3377328
+    ],
+    "build_id": "9d619e93c73f382f526b1ba153cdb5095dcd080a",
+    "synthetic_tail": {
+      "address": 3952816,
+      "size": 264,
+      "alignment": 4
+    }
+  },
+  "R-A2": {
+    "text_base": 580352,
+    "text_size": 3372792,
+    "exec_segment": [
+      580352,
+      576256,
+      3377328
+    ],
+    "build_id": "7aa9121102477a7eb55c96b6dd4fa8928e6792e1",
+    "synthetic_tail": {
+      "address": 3952880,
+      "size": 264,
+      "alignment": 4
+    }
+  },
+  "R-E0": {
+    "text_base": 580288,
+    "text_size": 3372744,
+    "exec_segment": [
+      580288,
+      576192,
+      3377280
+    ],
+    "build_id": "5b73431331406f7b14cec8daf4b94df9a0ac8257",
+    "synthetic_tail": {
+      "address": 3952768,
+      "size": 264,
+      "alignment": 4
+    }
+  },
+  "R-E1": {
+    "text_base": 580352,
+    "text_size": 3372728,
+    "exec_segment": [
+      580352,
+      576256,
+      3377264
+    ],
+    "build_id": "d9679f1d0d9a4cd83c798be5047b8e71275cea62",
+    "synthetic_tail": {
+      "address": 3952816,
+      "size": 264,
+      "alignment": 4
+    }
+  }
+}

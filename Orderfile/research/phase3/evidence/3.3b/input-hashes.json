@@ -1,0 +1,16 @@
+{
+  "freeze.json": "d4208c08997ca37088064d672a438751adf6c106377668150186dd95cedb3be6",
+  "artifact-metadata.json": "e776fc8ef7c50419b7953d3cd8aaa5c215204320d314d0ccd486ad7676d899e5",
+  "sections.tsv": "5a28b132c7daf95de8b292b2729649ee197cc806a846e573e34f034211f5dd09",
+  "explicit.tsv": "56bfe9185fb6209d05312606eaf2ca4e940460e94ee0b79f945684b40be4539d",
+  "edges.tsv": "78f0a8edeb8827e9929dfe3daafda80c7686067d41742dd45356c467970e0f10",
+  "../3.2b2a/E0.order": "36a618ea748df5ef25c3069ee9a62731bc982d0f8a882095eb5e717cad0f8152",
+  "../3.2b2a/startup-symbols.txt": "0c49771536a5b9c94bd5815412f553af3f0e96f8491cb31c5274a7e6f372e1bd",
+  "../3.2b2b/ranked-placement.tsv": "72a51e70a4e93db59de550e82570d186f68a151ea2fcd013aea896e3eb656d11",
+  "../3.2b2b/fixed-87-edges.tsv": "b67ec081f6a266b996d60d753724f1425a6eb8f26af410382231705c30096b68",
+  "../3.2b2b/fixed-graph.json": "7a96eff6b92b1f6ad1662ce80f20a67d1b39dcc98d6cff18c10a51b1272a6e77",
+  "../3.2b2b/repeatability.json": "d8d163be818d9dfe823c957d92df884d9f00cd4bbb0f8ebdcc67dff760da91fe",
+  "../3.2b2b/size-unwind.json": "e5c519311d9823ab833fe48fa21ca7503bd1c6ada2dd1e4d068c55d9c2010091",
+  "../3.2b2b/layout.json": "1ecbb5f3c6b4f76ee9b1a1944226ee7d85eeaa320c50dc68702a6f227086d60a",
+  "../../E1_LAYOUT_COMPARISON.tsv": "fbcb1d986e712904339491755a75ec32b4aa7629b707f927b4dccfaf5c0c72a5"
+}
