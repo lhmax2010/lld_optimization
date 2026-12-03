@@ -1,0 +1,20 @@
+{
+  "tag": "128.0.6613.84",
+  "file_sha256": {
+    "LICENSE": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b",
+    "docs/orderfile.md": "78fcd395164ba9f3c52f073af9600f3cc527bc57cd237a20498c8fb06bd7cbf4",
+    "tools/cygprofile/cluster.py": "fdc8620a709c8e84c7fbfb827fe4247b64a640d19a4dc83b9e08e20c8b640db3",
+    "tools/cygprofile/cluster_unittest.py": "f244ac30552b57015026aad8cebf77c1102b0f182cee8d0c3dcecd43196f347a",
+    "tools/cygprofile/process_profiles.py": "ebe7ecde9ad07ab7a21837a027b5c0db554f4b42d657d633b3c0c950659a0ca2",
+    "tools/cygprofile/symbol_extractor.py": "37005b7559eedcf7251149f1c5140ea1581d8fe85a758892e832d3177a5388e1",
+    "tools/cygprofile/orderfile_generator_backend.py": "8ce842ef0f5f343733d03375854d375659632c7a66346d4a05d8249447ed905c",
+    "base/android/orderfile/orderfile_instrumentation.cc": "f9e389a7591dbe98955edb3a6feeff19b0db2bd98fcbb478a0feb188270f49ee",
+    "base/android/orderfile/orderfile_instrumentation.h": "0a4724f83e3d0756c64a37572115bd2e9dcd69acbb88e6b57c5bd8057e470b2f",
+    "base/android/library_loader/anchor_functions.h": "d8e0e3e00f742b6d72b0b5f8765c3396dbbc53b9a19b41da2fefca8af766c583"
+  },
+  "shipped": [
+    "LICENSE",
+    "tools/cygprofile/cluster.py"
+  ],
+  "resolved_commit": "606aa55c7d687518d34b55accc5a71ea0bd28727"
+}

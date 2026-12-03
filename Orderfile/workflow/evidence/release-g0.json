@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "budget": 8,
+  "input_lock_sha256": "5965df23358fd9bb8347dae8478026b520089d3010583b6bdb34e1b0ccd0d933",
+  "study_g0_sha256": "bb753827d4d366c410a4a3234f1c515450c5a71ac04daa4e132c9f7b656fc83f",
+  "common_exact": 194,
+  "variants": {
+    "T-llvm-bp": {
+      "backend": "llvm-bp",
+      "trace_sha256": "a0a5531ce64448ea06500fc1471e68ac8378a57d0855d17494c47b5fef7abcde",
+      "orderfile_sha256": "c0258486ee2ee7313c64936190609d665b4894a3682352e2846ba28387743ace",
+      "ranks": 194
+    },
+    "T-chromium": {
+      "backend": "chromium",
+      "trace_sha256": "a0a5531ce64448ea06500fc1471e68ac8378a57d0855d17494c47b5fef7abcde",
+      "orderfile_sha256": "67c8b7f1e5ac9befaf9c9f9b7764ad3f340dd9ccd214cfb0de6e9aca8081e772",
+      "ranks": 194
+    },
+    "C-llvm-bp": {
+      "backend": "llvm-bp",
+      "trace_sha256": "2ec626964e7b2959a680369ef49c19871b0db941045e1f7e3f8d353e09107cae",
+      "orderfile_sha256": "41a2fa88721c8efff4807cc7f79df9ace8ccacfe8b17bb18014ffee7baab7422",
+      "ranks": 194
+    },
+    "C-chromium": {
+      "backend": "chromium",
+      "trace_sha256": "2ec626964e7b2959a680369ef49c19871b0db941045e1f7e3f8d353e09107cae",
+      "orderfile_sha256": "8d1d93d9dacf1f9cd3295506949891a7393442307a6b5cf6ecbb7cb059a5ac6c",
+      "ranks": 194
+    }
+  },
+  "control_argv_count": 437,
+  "same_cdsort": "none",
+  "added_argv": [
+    "--symbol-ordering-file"
+  ]
+}

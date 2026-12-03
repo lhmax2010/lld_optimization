@@ -1,0 +1,154 @@
+{
+  "captured": {
+    "temporal": {
+      "collector": "llvm-temporal",
+      "build_id": "d8ec49d1734a1ef05d0034fc316138de455cd404",
+      "capture_semantics": "per-function first seen, timestamp rank",
+      "cases": [
+        {
+          "scene": "AUD_MW_E.264",
+          "run": 0,
+          "events": 200,
+          "markers_one_based": {
+            "av_poc_phase_open": 1,
+            "av_poc_phase_first_frame": 157,
+            "av_poc_phase_flush": 183,
+            "av_poc_phase_end": 200
+          },
+          "elapsed_time_semantics": "UNKNOWN",
+          "source_phases": {
+            "None": 200
+          },
+          "mapping": {
+            "SYMBOL_FROM_PROFILE": 200
+          },
+          "startup_named_functions": 155,
+          "reported_dropped": null
+        },
+        {
+          "scene": "SVA_BA1_B.264",
+          "run": 1,
+          "events": 185,
+          "markers_one_based": {
+            "av_poc_phase_open": 1,
+            "av_poc_phase_first_frame": 164,
+            "av_poc_phase_flush": 168,
+            "av_poc_phase_end": 185
+          },
+          "elapsed_time_semantics": "UNKNOWN",
+          "source_phases": {
+            "None": 185
+          },
+          "mapping": {
+            "SYMBOL_FROM_PROFILE": 185
+          },
+          "startup_named_functions": 162,
+          "reported_dropped": null
+        }
+      ]
+    },
+    "chromium": {
+      "collector": "tizen-chromium-style",
+      "build_id": "137204bb57ecb431f1691408bd67f92f6675e4a3",
+      "capture_semantics": "first hit per module offset",
+      "cases": [
+        {
+          "scene": "AUD_MW_E.264",
+          "run": "1",
+          "events": 201,
+          "markers_one_based": {
+            "av_poc_phase_open": 1,
+            "av_poc_phase_first_frame": 159,
+            "av_poc_phase_flush": 184,
+            "av_poc_phase_end": 201
+          },
+          "elapsed_time_semantics": "UNKNOWN",
+          "source_phases": {
+            "0": 201
+          },
+          "mapping": {
+            "EXACT_RANGE": 201
+          },
+          "startup_named_functions": 157,
+          "reported_dropped": 0
+        },
+        {
+          "scene": "AUD_MW_E.264",
+          "run": "2",
+          "events": 201,
+          "markers_one_based": {
+            "av_poc_phase_open": 1,
+            "av_poc_phase_first_frame": 159,
+            "av_poc_phase_flush": 184,
+            "av_poc_phase_end": 201
+          },
+          "elapsed_time_semantics": "UNKNOWN",
+          "source_phases": {
+            "0": 201
+          },
+          "mapping": {
+            "EXACT_RANGE": 201
+          },
+          "startup_named_functions": 157,
+          "reported_dropped": 0
+        },
+        {
+          "scene": "SVA_BA1_B.264",
+          "run": "1",
+          "events": 185,
+          "markers_one_based": {
+            "av_poc_phase_open": 1,
+            "av_poc_phase_first_frame": 165,
+            "av_poc_phase_flush": 168,
+            "av_poc_phase_end": 185
+          },
+          "elapsed_time_semantics": "UNKNOWN",
+          "source_phases": {
+            "0": 185
+          },
+          "mapping": {
+            "EXACT_RANGE": 185
+          },
+          "startup_named_functions": 163,
+          "reported_dropped": 0
+        },
+        {
+          "scene": "SVA_BA1_B.264",
+          "run": "2",
+          "events": 185,
+          "markers_one_based": {
+            "av_poc_phase_open": 1,
+            "av_poc_phase_first_frame": 165,
+            "av_poc_phase_flush": 168,
+            "av_poc_phase_end": 185
+          },
+          "elapsed_time_semantics": "UNKNOWN",
+          "source_phases": {
+            "0": 185
+          },
+          "mapping": {
+            "EXACT_RANGE": 185
+          },
+          "startup_named_functions": 163,
+          "reported_dropped": 0
+        }
+      ]
+    }
+  },
+  "tizen_normalized_repeats_identical": {
+    "AUD_MW_E.264": true,
+    "SVA_BA1_B.264": true
+  },
+  "projection_across_collectors": [
+    {
+      "equal_symbol_sets": true,
+      "different_ordinals": 113,
+      "length": 187
+    },
+    {
+      "equal_symbol_sets": true,
+      "different_ordinals": 98,
+      "length": 172
+    }
+  ]
+}

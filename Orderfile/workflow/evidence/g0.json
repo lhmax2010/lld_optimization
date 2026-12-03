@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "pre_execution_parent": "293522392e2a283a6d5d3465e245f51c78ba3670",
+  "chromium_revision": "128.0.6613.84",
+  "chromium_runtime_port": {"scope": "retained Tizen Chromium-style recorder, source not redistributed", "sha256": "0bb422a3b82c52ca871f36c9a2beaf7dd40cf06cd293aa6db00da30d8e7c3030"},
+  "ffmpeg": "8.0.1 ARMv7l Thumb-2 softfp",
+  "training_lock_sha256": "6281107c1657aba29fc8422bbe8d432d71730b9b090f8e60f07fe7c13a1a298f",
+  "release_lock_sha256": "5965df23358fd9bb8347dae8478026b520089d3010583b6bdb34e1b0ccd0d933",
+  "release_linker_sha256": "8b078d75bfd4a07f8e713ccd714b90091690393b7d2f5183f2a5f1ae49e19a65",
+  "temporal_index_sha256": "0202bb9e99ca2c0023a7ae51156db254733423911d009d012882a680496276cb",
+  "training_scenes": ["AUD_MW_E.264", "SVA_BA1_B.264"],
+  "held_out_function_only": "CABASTBR3_Sony_B.jsv",
+  "budget": {"capture_compile_c_TUs": 93, "capture_runtime_TUs": 1, "untouched_training_ET_REL": 17, "capture_DSO_links": 1, "capture_workers": 3, "capture_qemu_per_scene_repeats": 2, "release_variant_candidates": 4, "release_links_per_variant": 2, "release_link_wall_seconds": 30, "release_link_peak_rss_KiB": 1048576, "capture_compile_per_job_seconds": 120},
+  "matrix": [["LLVM Temporal", "LLVM Offline BP"], ["LLVM Temporal", "Chromium Clustering"], ["Tizen Chromium-style offsets", "LLVM Offline BP"], ["Tizen Chromium-style offsets", "Chromium Clustering"]],
+  "crossed_scope": "Full first-seen sequence. Remove marker, ambiguous and unresolved entries and project both collectors to their common uniquely proven Release name universe before either generator. Equal unit weight per scene, the exact same per-scene event lists fed to both generators for each collector. Preserve original per-source phase semantics separately.",
+  "release_controls": "R-A1 OFF, same LLD and all consumed inputs, append only the selected orderfile flag. Reuse A1/A2/E0/E1/H1 historical references. No new CDSort, BP or H1 recombination experiments.",
+  "admission": {"identity": "No ambiguous final rank, reject unproved aliases, full intended universe must be ranked; collector match below 90% is exploratory", "pages": "Report fixed 158 function 4/64 KiB VA/file footprint; regression against E0 is flagged", "text_thunks": "Compare against A1; .text/Thunk growth flagged for production review, no allowed additional range-only thunk", "function": "ABI and effective EHABI must match A1 and 142 I420 hashes must match; stop on a correctness failure"}
+}

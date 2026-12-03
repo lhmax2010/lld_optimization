@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "workflow_unit_tests": 6,
+  "real_ARM_ELF_offset_fixture": "PASS",
+  "native_llvm_show_matches_retained": true,
+  "native_profile_sha256": "0202bb9e99ca2c0023a7ae51156db254733423911d009d012882a680496276cb",
+  "generator_pythonhashseeds": [
+    0,
+    173
+  ],
+  "generator_output_byte_identical": true,
+  "vendor_unchanged": true,
+  "actual_release_repeats": 8,
+  "new_release_oracle_frames": 568
+}
