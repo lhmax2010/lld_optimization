@@ -1,0 +1,172 @@
+{
+  "nsjail": {
+    "baseline": {
+      "path": "experiments/quickbuild_image_validation/p0/samples/baseline/4710-nsjail",
+      "sha256": "c6dbd544343088f9a578432fc0e54e779ecfdeb87b8a2aa36f30a8777178da25",
+      "size": 411780,
+      "text": 138744,
+      "needed": [
+        "libprotobuf.so.33.1.0",
+        "libabsl_log_internal_check_op.so.2508.0.0",
+        "libabsl_log_internal_message.so.2508.0.0",
+        "libabsl_log_internal_nullguard.so.2508.0.0",
+        "libnl-route-3.so.200",
+        "libnl-3.so.200",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux.so.3"
+      ],
+      "export_signature": "4708584194bfe81eae0eee7575e0ecdcbc101251867a135a03bb1d81c062e9b6",
+      "version_defs": [],
+      "relro_count": 1,
+      "bind_now": false,
+      "gnu_stack_flags": [
+        6
+      ],
+      "wx": false,
+      "textrel": false
+    },
+    "icf": {
+      "path": "experiments/quickbuild_image_validation/p0/samples/icf/4710-nsjail",
+      "sha256": "ed870f7736ef96199f889cce485c2effd5d22206e8ed96a0e0b8b75669d8a694",
+      "size": 411732,
+      "text": 138696,
+      "needed": [
+        "libprotobuf.so.33.1.0",
+        "libabsl_log_internal_check_op.so.2508.0.0",
+        "libabsl_log_internal_message.so.2508.0.0",
+        "libabsl_log_internal_nullguard.so.2508.0.0",
+        "libnl-route-3.so.200",
+        "libnl-3.so.200",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux.so.3"
+      ],
+      "export_signature": "4708584194bfe81eae0eee7575e0ecdcbc101251867a135a03bb1d81c062e9b6",
+      "version_defs": [],
+      "relro_count": 1,
+      "bind_now": false,
+      "gnu_stack_flags": [
+        6
+      ],
+      "wx": false,
+      "textrel": false
+    }
+  },
+  "perf": {
+    "baseline": {
+      "path": "experiments/quickbuild_parent_baseline/debug/baseline-linux-rpi/usr/bin/perf",
+      "sha256": "a0faf524d7d8ceb0098907765b3bbdb302455d7158486ac2aa761b5bbf924108",
+      "size": 2992168,
+      "text": 2355104,
+      "needed": [
+        "libunwind.so.8",
+        "libunwind-arm.so.8",
+        "libpthread.so.0",
+        "librt.so.1",
+        "libm.so.6",
+        "libdl.so.2",
+        "libz.so.1",
+        "libelf.so.1",
+        "libdw.so.1",
+        "libcrypto.so.3",
+        "libLLVM.so.22.1",
+        "libstdc++.so.6",
+        "liblzma.so.5",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux.so.3"
+      ],
+      "export_signature": "dead4f6f2070864b8529448a37d220d66dc09a2820de7e800f4b3020f39001eb",
+      "version_defs": [],
+      "relro_count": 1,
+      "bind_now": false,
+      "gnu_stack_flags": [
+        6
+      ],
+      "wx": false,
+      "textrel": false
+    },
+    "icf": {
+      "path": "experiments/quickbuild_parent_baseline/debug/icf-linux-rpi/usr/bin/perf",
+      "sha256": "a0faf524d7d8ceb0098907765b3bbdb302455d7158486ac2aa761b5bbf924108",
+      "size": 2992168,
+      "text": 2355104,
+      "needed": [
+        "libunwind.so.8",
+        "libunwind-arm.so.8",
+        "libpthread.so.0",
+        "librt.so.1",
+        "libm.so.6",
+        "libdl.so.2",
+        "libz.so.1",
+        "libelf.so.1",
+        "libdw.so.1",
+        "libcrypto.so.3",
+        "libLLVM.so.22.1",
+        "libstdc++.so.6",
+        "liblzma.so.5",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux.so.3"
+      ],
+      "export_signature": "dead4f6f2070864b8529448a37d220d66dc09a2820de7e800f4b3020f39001eb",
+      "version_defs": [],
+      "relro_count": 1,
+      "bind_now": false,
+      "gnu_stack_flags": [
+        6
+      ],
+      "wx": false,
+      "textrel": false
+    }
+  },
+  "bpftool": {
+    "baseline": {
+      "path": "experiments/quickbuild_parent_baseline/debug/baseline-linux-rpi/usr/sbin/bpftool",
+      "sha256": "23058a1411621048c4d49879a617e1d62139536534cd6b01198a70af7a69fde1",
+      "size": 630716,
+      "text": 492028,
+      "needed": [
+        "libelf.so.1",
+        "libz.so.1",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux.so.3"
+      ],
+      "export_signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "version_defs": [],
+      "relro_count": 1,
+      "bind_now": false,
+      "gnu_stack_flags": [
+        6
+      ],
+      "wx": false,
+      "textrel": false
+    },
+    "icf": {
+      "path": "experiments/quickbuild_parent_baseline/debug/icf-linux-rpi/usr/sbin/bpftool",
+      "sha256": "6374abafc966d9a76d4580802b64c4a227259dc760df9c1ba7cb9d30a15b40ff",
+      "size": 629500,
+      "text": 491348,
+      "needed": [
+        "libelf.so.1",
+        "libz.so.1",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux.so.3"
+      ],
+      "export_signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "version_defs": [],
+      "relro_count": 1,
+      "bind_now": false,
+      "gnu_stack_flags": [
+        6
+      ],
+      "wx": false,
+      "textrel": false
+    }
+  }
+}

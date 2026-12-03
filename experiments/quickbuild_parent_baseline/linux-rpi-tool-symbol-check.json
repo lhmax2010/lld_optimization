@@ -1,0 +1,189 @@
+{
+  "perf": {
+    "main_sha256": {
+      "baseline": "a0faf524d7d8ceb0098907765b3bbdb302455d7158486ac2aa761b5bbf924108",
+      "icf": "a0faf524d7d8ceb0098907765b3bbdb302455d7158486ac2aa761b5bbf924108"
+    },
+    "debug_sha256": {
+      "baseline": "e8fa99db26bbf76283a851313003799a83b021129e9ecad58da5ca9be7a38ea2",
+      "icf": "e8fa99db26bbf76283a851313003799a83b021129e9ecad58da5ca9be7a38ea2"
+    },
+    "debuglink": {
+      "baseline": {
+        "name": "perf.debug",
+        "crc32": "223fc771",
+        "valid": true
+      },
+      "icf": {
+        "name": "perf.debug",
+        "crc32": "223fc771",
+        "valid": true
+      }
+    },
+    "common_unique_function_keys": 5935,
+    "new_same_address_groups": [],
+    "libbpf_related_common_functions": 321,
+    "new_groups_with_libbpf_related_symbol": 0,
+    "text_bytes": {
+      "baseline": 2355104,
+      "icf": 2355104
+    }
+  },
+  "bpftool": {
+    "main_sha256": {
+      "baseline": "23058a1411621048c4d49879a617e1d62139536534cd6b01198a70af7a69fde1",
+      "icf": "6374abafc966d9a76d4580802b64c4a227259dc760df9c1ba7cb9d30a15b40ff"
+    },
+    "debug_sha256": {
+      "baseline": "5c3db80dff6db8779b4f7c75d857a52110ec4f4620b85248387e967ec69fb549",
+      "icf": "cb7da227b8c82e7fcf5492621b536147b118e683379b7a7905503127cbadecf7"
+    },
+    "debuglink": {
+      "baseline": {
+        "name": "bpftool.debug",
+        "crc32": "5348abbe",
+        "valid": true
+      },
+      "icf": {
+        "name": "bpftool.debug",
+        "crc32": "c6676f24",
+        "valid": true
+      }
+    },
+    "common_unique_function_keys": 1611,
+    "new_same_address_groups": [
+      [
+        {
+          "file": "GLOBAL",
+          "name": "jsonw_lluint_field"
+        },
+        {
+          "file": "GLOBAL",
+          "name": "jsonw_uint_field"
+        }
+      ],
+      [
+        {
+          "file": "prog.c",
+          "name": "_ZL7fprintfP8_IO_FILEU17pass_object_size1PKcz"
+        },
+        {
+          "file": "perf.c",
+          "name": "_ZL7fprintfP8_IO_FILEU17pass_object_size1PKcz"
+        },
+        {
+          "file": "net.c",
+          "name": "_ZL7fprintfP8_IO_FILEU17pass_object_size1PKcz"
+        },
+        {
+          "file": "common.c",
+          "name": "_ZL7fprintfP8_IO_FILEU17pass_object_size1PKcz"
+        },
+        {
+          "file": "netlink_dumper.c",
+          "name": "_ZL7fprintfP8_IO_FILEU17pass_object_size1PKcz"
+        },
+        {
+          "file": "main.c",
+          "name": "_ZL7fprintfP8_IO_FILEU17pass_object_size1PKcz"
+        }
+      ],
+      [
+        {
+          "file": "cgroup.c",
+          "name": "_ZL6printfPKcU17pass_object_size1z"
+        },
+        {
+          "file": "map.c",
+          "name": "_ZL6printfPKcU17pass_object_size1z"
+        },
+        {
+          "file": "map_perf_ring.c",
+          "name": "_ZL6printfPKcU17pass_object_size1z"
+        },
+        {
+          "file": "common.c",
+          "name": "_ZL6printfPKcU17pass_object_size1z"
+        },
+        {
+          "file": "link.c",
+          "name": "_ZL6printfPKcU17pass_object_size1z"
+        },
+        {
+          "file": "main.c",
+          "name": "_ZL6printfPKcU17pass_object_size1z"
+        },
+        {
+          "file": "btf.c",
+          "name": "_ZL6printfPKcU17pass_object_size1z"
+        },
+        {
+          "file": "btf_dumper.c",
+          "name": "_ZL6printfPKcU17pass_object_size1z"
+        },
+        {
+          "file": "cfg.c",
+          "name": "_ZL6printfPKcU17pass_object_size1z"
+        },
+        {
+          "file": "xlated_dumper.c",
+          "name": "_ZL6printfPKcU17pass_object_size1z"
+        },
+        {
+          "file": "gen.c",
+          "name": "_ZL6printfPKcU17pass_object_size1z"
+        },
+        {
+          "file": "prog.c",
+          "name": "_ZL6printfPKcU17pass_object_size1z"
+        },
+        {
+          "file": "feature.c",
+          "name": "_ZL6printfPKcU17pass_object_size1z"
+        },
+        {
+          "file": "perf.c",
+          "name": "_ZL6printfPKcU17pass_object_size1z"
+        }
+      ],
+      [
+        {
+          "file": "GLOBAL",
+          "name": "emit_obj_refs_plain"
+        },
+        {
+          "file": "GLOBAL",
+          "name": "delete_obj_refs_table"
+        },
+        {
+          "file": "GLOBAL",
+          "name": "emit_obj_refs_json"
+        }
+      ],
+      [
+        {
+          "file": "common.c",
+          "name": "_ZL8snprintfPcU17pass_object_size1jPKcz"
+        },
+        {
+          "file": "link.c",
+          "name": "_ZL8snprintfPcU17pass_object_size1jPKcz"
+        },
+        {
+          "file": "btf_dumper.c",
+          "name": "_ZL8snprintfPcU17pass_object_size1jPKcz"
+        },
+        {
+          "file": "feature.c",
+          "name": "_ZL8snprintfPcU17pass_object_size1jPKcz"
+        }
+      ]
+    ],
+    "libbpf_related_common_functions": 321,
+    "new_groups_with_libbpf_related_symbol": 0,
+    "text_bytes": {
+      "baseline": 492028,
+      "icf": 491348
+    }
+  }
+}

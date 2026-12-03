@@ -1,0 +1,14 @@
+[
+  {
+    "label": "relr",
+    "url": "https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261201.012629/builddata/buildlogs/standard/armv7l/succeeded/llvm.buildlog.txt",
+    "bytes": 1736035,
+    "sha256": "16e764099dac2bcd82c1992ab198fcc74471d1ee3d2f461c7c61a5330525aab8"
+  },
+  {
+    "label": "icf",
+    "url": "https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261202.015614/builddata/buildlogs/standard/armv7l/succeeded/llvm.buildlog.txt",
+    "bytes": 1735872,
+    "sha256": "de4ab82b0926673bdadc058ab859a3ae7211d03fab9b9b570961d79de0a5f43d"
+  }
+]

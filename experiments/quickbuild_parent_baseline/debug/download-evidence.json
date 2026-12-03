@@ -1,0 +1,14 @@
+[
+  {
+    "label": "baseline",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093440/repos/standard/debug/nsjail-debuginfo-3.0.20210707-0.armv7l.rpm",
+    "bytes": 501248,
+    "sha256": "87cdd1151d2ca87a53f8cecc3ea6a22b8205ed1db0a68c65eef51ea5ec67e27a"
+  },
+  {
+    "label": "icf",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093331/repos/standard/debug/nsjail-debuginfo-3.0.20210707-0.armv7l.rpm",
+    "bytes": 500796,
+    "sha256": "1df9868023556432dee2dc79a3705d542301933d89030c8b18a0d3ffea79298b"
+  }
+]

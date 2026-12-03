@@ -1,0 +1,16 @@
+{
+  "build_id": 1247057,
+  "url": "https://quickbuild.tizen.org/build/1247057",
+  "snapshot": "tizen-base-toolchain_20261203.022926",
+  "status": "Running",
+  "checked_utc": "2026-12-03T02:56:09.922816+00:00",
+  "variables": {
+    "Build Package List": "platform/upstream/llvm@2c661e1c3976c8108987e05049af5cafd665a18d",
+    "Build Type": "Full",
+    "Build Reference": "Snapshot Number",
+    "Profile URL": "http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261127.122133",
+    "Base URL": "http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261030.061318",
+    "Build Notes": "P0 parent-only Baseline for Safe ICF 1246356 and Guarded RELR 1245047; same Base profile/input as 1245787 and 1244549.",
+    "Repository-Architecture": "QB Build URL"
+  }
+}

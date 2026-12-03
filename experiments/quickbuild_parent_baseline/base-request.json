@@ -1,0 +1,15 @@
+{
+  "quickbuild_configuration_id": 1917,
+  "quickbuild_configuration": "root/CI_TIZEN/TIZEN/Tizen/Tizen-Base-Toolchain/RBS/TRIGGER",
+  "build_type": "Full",
+  "repository_type": "ALL",
+  "build_reference": "Snapshot Number",
+  "profile_snapshot": "tizen-base-toolchain_20261127.122133",
+  "base_snapshot": "tizen-base-toolchain_20261030.061318",
+  "project_branch": "tizen_base",
+  "child_configurations": "standard-armv7l:aarch64:x86_64",
+  "build_package_list": "platform/upstream/llvm@2c661e1c3976c8108987e05049af5cafd665a18d",
+  "candidate_base_builds": [1244549, 1245787],
+  "candidate_inputs_except_llvm": "Same QuickBuild configuration, Profile URL, Base URL, build type and child configurations per published candidate overview pages",
+  "purpose": "Shared parent-only Base snapshot for one matching Unified headed ARMv7l baseline"
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "label": "baseline",
+    "package": "linux-kernel-perf",
+    "kind": "rpm",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093440/repos/standard/packages/armv7l/linux-kernel-perf-6.12.80-0.armv7l.rpm",
+    "bytes": 1115900,
+    "sha256": "fe23fb7a2c3ff6a6b64459ac7d401e8bf3fbd486024a58eb34d28b6326e32099"
+  },
+  {
+    "label": "baseline",
+    "package": "linux-kernel-perf",
+    "kind": "debuginfo",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093440/repos/standard/debug/linux-kernel-perf-debuginfo-6.12.80-0.armv7l.rpm",
+    "bytes": 198284,
+    "sha256": "079a8bb387cdca0ee312111d8530c0d2ffc22ba8f85c05db57b52edd8fcc43ce"
+  },
+  {
+    "label": "baseline",
+    "package": "linux-kernel-bpftool",
+    "kind": "rpm",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093440/repos/standard/packages/armv7l/linux-kernel-bpftool-6.12.80-0.armv7l.rpm",
+    "bytes": 199076,
+    "sha256": "7a1629ae8a780c307e91c2273118d4adb1a74760930c0a5f57d56f52f272d760"
+  },
+  {
+    "label": "baseline",
+    "package": "linux-kernel-bpftool",
+    "kind": "debuginfo",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093440/repos/standard/debug/linux-kernel-bpftool-debuginfo-6.12.80-0.armv7l.rpm",
+    "bytes": 200200,
+    "sha256": "9cdb0efae4b84dd65c40ef7a41ffe3b404d055b7690aa0e40eee01cd5582b1f1"
+  },
+  {
+    "label": "icf",
+    "package": "linux-kernel-perf",
+    "kind": "rpm",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093331/repos/standard/packages/armv7l/linux-kernel-perf-6.12.80-0.armv7l.rpm",
+    "bytes": 1115836,
+    "sha256": "c651495f3a1caab03edd2b238f1290f6b361193e1ac0a03f8378f3a7857ceb32"
+  },
+  {
+    "label": "icf",
+    "package": "linux-kernel-perf",
+    "kind": "debuginfo",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093331/repos/standard/debug/linux-kernel-perf-debuginfo-6.12.80-0.armv7l.rpm",
+    "bytes": 199184,
+    "sha256": "d760b83cd5ba78b4e681f26558d69e47b8190f1bca5989883fa33e32b66ac08c"
+  },
+  {
+    "label": "icf",
+    "package": "linux-kernel-bpftool",
+    "kind": "rpm",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093331/repos/standard/packages/armv7l/linux-kernel-bpftool-6.12.80-0.armv7l.rpm",
+    "bytes": 198976,
+    "sha256": "011b0eefcf10c5141c4457d398a83b76fbabcc3044e910572b85cbb60970ffa6"
+  },
+  {
+    "label": "icf",
+    "package": "linux-kernel-bpftool",
+    "kind": "debuginfo",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261202.093331/repos/standard/debug/linux-kernel-bpftool-debuginfo-6.12.80-0.armv7l.rpm",
+    "bytes": 200072,
+    "sha256": "19ea38eb9005fe657e9c50e68b37f2562c7d859886704a9599e21080cc16adb3"
+  }
+]

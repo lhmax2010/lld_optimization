@@ -1,0 +1,18 @@
+{
+  "1246356": {
+    "Build Package List": "4be51275ada33979ae008fcb77377460433bdf0b110429c38b47260a923b093c",
+    "Build Type": "Full",
+    "Build Reference": "Ref. Snapshot",
+    "Profile URL": "http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261127.023012",
+    "Base URL": "http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261202.015614",
+    "Build Notes": "check lld optimization with Safe ICF only"
+  },
+  "1245047": {
+    "Build Package List": "4be51275ada33979ae008fcb77377460433bdf0b110429c38b47260a923b093c",
+    "Build Type": "Full",
+    "Build Reference": "Ref. Snapshot",
+    "Profile URL": "http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261127.023012",
+    "Base URL": "http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261201.012629",
+    "Build Notes": "lld optimization with Guarded RELR"
+  }
+}

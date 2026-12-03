@@ -1,0 +1,26 @@
+{
+  "debuglink": {
+    "baseline": {
+      "filename": "nsjail.debug",
+      "expected_crc32": "1f57e78e",
+      "actual_crc32": "1f57e78e",
+      "verified": true
+    },
+    "icf": {
+      "filename": "nsjail.debug",
+      "expected_crc32": "49e480fb",
+      "actual_crc32": "49e480fb",
+      "verified": true
+    }
+  },
+  "unique_function_names_both": 310,
+  "new_alias_groups_all": [
+    [
+      "_ZN4absl12lts_2025081412log_internal10LogMessagelsILi2EEERS2_RAT__Kc",
+      "_ZN4absl12lts_2025081412log_internal10LogMessagelsILi48EEERS2_RAT__Kc"
+    ]
+  ],
+  "kafel_related_function_names": 64,
+  "new_alias_groups_kafel_related": [],
+  "scope": "published nsjail debuginfo; prefix-based kafel-related symbol sample, not complete archive member attribution"
+}
