@@ -1,16 +1,17 @@
 # Orderfile 与 LLVM 代码布局研究
 
-本目录归档 LLVM/LLD 22.1.8、ARMv7l Thumb-2 与 AArch64 的布局设计、Validator v0 和受控实验。公开证据覆盖 Phase 1、Phase 2 和 Phase 3.1。当前阶段、门禁和下一阶段入口见[项目状态](STATUS.md)。
+本目录归档 LLVM/LLD 22.1.8、ARMv7l Thumb-2 与 AArch64 的布局设计、Validator v0 和受控实验。公开证据覆盖 Phase 1–3.3a。当前状态和准入门禁见[项目状态](STATUS.md)。
 
 ## 独立 Review 入口
 
 | 目的 | 阅读入口 |
 |---|---|
+| 查阅 Phase 1–3 技术结论、应用与后续研究 | [阶段总结](research/phase3/PHASE3_SUMMARY.md) · [应用指南](research/phase3/LLVM_ORDERFILE_APPLICATION_GUIDE.md) · [研究路线](research/phase3/LLVM_ENHANCEMENT_ROADMAP.md) |
 | 设计、算法和验收门禁 | [v1.2 设计](Tizen_LLVM_Orderfile_Design_CN_v1.2.md) · [v1.1](Tizen_LLVM_Orderfile_Design_CN_v1.1.md) · [v1.0](Tizen_LLVM_Orderfile_Design_CN.md) |
 | 核对源码身份、适用范围与假设 | [Phase 1 结项](research/phase1/PHASE1_FINAL_REPORT.md) · [源码证据矩阵](research/phase1/SOURCE_EVIDENCE_MATRIX.md) · [开放问题](research/phase1/OPEN_ISSUES.md) |
 | 核对算法与工具能力 | [Phase 2 结项](research/phase2/PHASE2_FINAL_REPORT.md) · [Validator v0](research/phase2/validator/README.md) · [原生布局 TSV](research/phase2/NATIVE_LAYOUT_EVALUATION.tsv) |
 | 核对真实组件的单变量归因 | [Phase 3.1 FFmpeg](research/phase3/PHASE3_1_REPORT.md) · [对照 TSV](research/phase3/FFMPEG_CDSORT_COMPARISON.tsv) · [CGProfile](research/phase3/CGPROFILE_EFFECTIVENESS.md) · [Thunk 与体积](research/phase3/THUNK_AND_SIZE_ANALYSIS.md) |
-| 核对实机 A/B 准入、CABAC 诊断和回退门禁 | [Phase 3.1 L3 计划](research/phase3/PHASE3_L3_EXECUTION_PLAN.md) · [L3.1 预检](research/phase3/PHASE3_L3_PREFLIGHT_REPORT.md) |
+| 核对实机 A/B 准入、CABAC 诊断和回退门禁 | [Phase 3 L3 更新计划](research/phase3/PHASE3_L3_EXECUTION_PLAN.md) · [L3.1 预检](research/phase3/PHASE3_L3_PREFLIGHT_REPORT.md) |
 | 复核 ARMv7l PMU 缺失及恢复准入 | [根因证据](research/phase3/PMU_ROOT_CAUSE_ANALYSIS.md) · [恢复计划](research/phase3/PMU_RECOVERY_PLAN.md) |
 | 复验 ARM32 Temporal Runtime | [Phase 3.2a 报告](research/phase3/PHASE3_2A_TEMPORAL_RUNTIME_REPORT.md) · [夹具与复验命令](research/phase3/evidence/3.2a/REPLAY.md) |
 | 复验 FFmpeg Temporal profile 和 Release 名字覆盖 | [Phase 3.2b-1 报告](research/phase3/PHASE3_2B1_REPORT.md) · [指标](research/phase3/TEMPORAL_PROFILE_METRICS.tsv) · [复验命令](research/phase3/evidence/3.2b1/REPLAY.md) |

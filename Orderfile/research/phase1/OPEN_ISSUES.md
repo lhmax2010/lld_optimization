@@ -2,14 +2,23 @@
 
 > 公开归档版。证据范围见[归档说明](../../PUBLIC_ARCHIVE.md)。
 
-Phase 1 和 Phase 2.1a–2.2b 已验收为 `PASS_WITH_OPEN_ISSUES`，Phase 2.3 已完成静态结项，最终验收建议为 `PASS_WITH_OPEN_ISSUES`。真实 ARM32 Temporal runtime 在 O17 单独跟踪。产品和真实组件的剩余证据见下表，Phase 3 执行待批。 [Phase 1](PHASE1_FINAL_REPORT.md) · [Phase 2 结项](../phase2/PHASE2_FINAL_REPORT.md) · [Phase 3 计划](../phase2/PHASE3_EXECUTION_PLAN.md)
+2026-12-03 更新。Phase 1 和 Phase 2 已验收，Phase 3.3a 已完成静态整理。下方保留历次基线和收据。当前剩余范围如下。
+
+| 关联问题 | 已补证与仍开放的范围 |
+|---|---|
+| O3 / O9 · CGProfile 与排位 | FFmpeg 3.1 已在实际闭包核对 152 条 raw 记录，对应 87 条有效节对；E1 有投影与最终地址证据。下方 89 条是历史八对象子集。实际 WebEngine 图、有效 ISD、配置和效果保持 UNKNOWN。 [图闭包](../phase3/CGPROFILE_EFFECTIVENESS.md) · [E1](../phase3/RESIDUAL_CDSORT_ANALYSIS.md) |
+| O10 · F0 和 BP Replay | FFmpeg 发现跨 TU 的 Root 冲突；实际 Native BP 成员和排位仍 UNKNOWN。F0、J0/J1 均 HOLD。 [研究路线](../phase3/LLVM_ENHANCEMENT_ROADMAP.md) |
+| O11 / O17 · Temporal | ARM32 最小 Runtime 和 FFmpeg 单线程真实 profile 已在固定 QEMU 条件验收；WebEngine 同源 trace、阶段边界、多线程 Timestamp 语义与实机验证仍开放。 [Runtime](../phase3/PHASE3_2A_TEMPORAL_RUNTIME_REPORT.md) · [FFmpeg profile](../phase3/PHASE3_2B1_REPORT.md) |
+| O12 / O13 · 产品与设备 | FFmpeg A1/A2/E0/E1 的静态布局、ABI、页足迹和 QEMU 像素输出已冻结。目标产品部署数据与实机结果仍为 UNKNOWN；FFmpeg L3 等待 PMU 恢复及新 pilot。 [L3 计划](../phase3/PHASE3_L3_EXECUTION_PLAN.md) · [产品数据](WEBENGINE_DATA_REQUEST.md) |
+
+[Phase 1](PHASE1_FINAL_REPORT.md) · [Phase 2 结项](../phase2/PHASE2_FINAL_REPORT.md) · [Phase 3 总结](../phase3/PHASE3_SUMMARY.md)
 
 | ID / 优先级 | 当前证据与 UNKNOWN 范围 | 请求对象与关闭条件 | 影响 |
 |---|---|---|---|
 | 受控证据摘要 | — | — | — |
 | O3 / P0 | 部分关闭。FFmpeg 89 条图记录格式已验；28 条 peer-only 与 3 条无候选边的 callee 均在所属 DSO 最终 dynsym 为 UND。46 条同 DSO 候选中 32 DEF、14 ABSENT。实际进图解析、linker、CDSort 和 WebEngine 产消仍 UNKNOWN。 | AutoFDO、WebEngine。提供同一构建的已保留 ET_REL/ThinLTO backend 对象、展开 argv、图诊断、map/ELF；对 WebEngine 另给 profile 类型和 SHA。 | CDSort 和自动布局归因。 [端点实物](../../PUBLIC_ARCHIVE.md) · [解释](CGPROFILE_DATA_FLOW.md) |
 | O4 / P0 | 旧 SRPM 的补丁清单和两个 Base 的固定 Git 源码可核验。实际发布的 `22.1.8-2.3` 与 `22.1.8-1.7` SRPM 的 Source0 完整哈希、生成补丁和应用日志未复核。本地 OBS 项目配置副本对应的精确 revision 亦为 UNKNOWN。 | Toolchain/OBS。提供发布 SRPM 校验回执、Source0、生成 spec/patch 列表及 `%prep` 归档；提供具体快照的 project-config 或已展开宏。 | 对打包/发布字节作完整归因。所查固定源码的 42 文件已核验。 [源码身份](SOURCE_EVIDENCE_MATRIX.md#身份和平台补丁) |
-| O5 / P1 | WebEngine 发布目标的 BP、Temporal trace、实际 PGO/AutoFDO、MFS、BOLT 状态 UNKNOWN。历史 x86_64 Clang BOLT 及 FFmpeg IP sample profile 已证实。 | WebEngine、PGO/BOLT 维护者。提供每个确有部署的目标的已保留命令、profile SHA/格式、trace 证据、优化日志及同 build ID 产物。AArch64 和内部 ARM32 port 单独确认。 | 现有布局叠加效果和后续实验的控制变量。 [工作流矩阵](TIZEN_LAYOUT_CONFIG_MATRIX.md#已有-pgoautofdo-和-bolt-工作流) |
+| O5 / P1 | WebEngine 发布目标的 BP、Temporal trace、实际 PGO/AutoFDO、MFS、BOLT 状态 UNKNOWN。历史 x86_64 Clang BOLT 及 FFmpeg IP sample profile 已证实。 | WebEngine、PGO/BOLT 维护者。提供每个确有部署的目标的已保留命令、profile SHA/格式、trace 证据、优化日志及同 build ID 产物。AArch64 和内部 ARM32 port 单独确认。 | 现有布局叠加效果和后续实验的控制变量。 [工作流矩阵](TIZEN_LAYOUT_CONFIG_MATRIX.md) |
 | 受控证据摘要 | — | — | — |
 | O7 / P2 | 官方发布资产 digest 已吻合，本机未独立验证 detached signature 或 attestation。 | 如果评审要求独立信任链，再补签名/attestation 使用的信任根和校验回执。 | 当前官方 checksum 满足设计的归档口径。 [上游回执](../../evidence/source-provenance/upstream-verification.log) |
 | 受控证据摘要 | — | — | — |
@@ -30,7 +39,7 @@ Phase 1 和 Phase 2.1a–2.2b 已验收为 `PASS_WITH_OPEN_ISSUES`，Phase 2.3 �
 | 产品 E0/E1/E2/F0 | 依赖 O11 的 Temporal trace；E1 另依赖 O3 的有效图；E2 依赖 O2 的唯一身份。没有有效图时只保留可解释的 E0/F0。 |
 | J0/J1 与后续增强 | O9/O10 缺口维持阻断。O12 用于决定是否推进 page/thunk 外置原型；O13/O15/O16 阻断相应产品 Sampling/Hybrid 指标。O7、O14 可单独并行追踪。 |
 
-[HQ 侧与南京侧数据分工](WEBENGINE_DATA_REQUEST.md#阻塞项分级) · [技术决策及复审条件](WP1.5_TECHNICAL_DECISION.md#八项决策)
+[下游布局证据请求](WEBENGINE_DATA_REQUEST.md) · [技术决策及复审条件](WP1.5_TECHNICAL_DECISION.md#八项决策)
 
 ## Phase 2.1b 补证及阻塞范围
 
