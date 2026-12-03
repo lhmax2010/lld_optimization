@@ -21,6 +21,7 @@ ORACLE = ARCHIVE/"3.2b2b/oracle"
 CONTROLS = {"A1": "baseline", "A2": "cdsort_control", "E0": "orderfile", "E1": "orderfile_cdsort"}
 CANDIDATES = {"G0": ("G", False), "G1": ("G", True), "S0": ("S", False), "S1": ("S", True),
               "S2": ("S2", True)}
+STATIC_ORDERFILE = "static-recommended.order"
 
 
 def holdout(args, policy, work, base_elf, rows, inputs):
@@ -154,7 +155,14 @@ def recommend(rows, policy, objective):
     return {"objective": objective, "criteria": criteria, "pareto_includes_controls": front,
             "pareto_axes": pareto_fields, "holdout_used_for_selection": False,
             "orderfile_candidates_in_objective_order": [r["case"] for r in ranked],
-            "recommended_orderfile_candidate": ranked[0]["case"], "runtime_performance": "UNKNOWN"}
+            "static_orderfile_candidate": ranked[0]["case"], "orderfile": STATIC_ORDERFILE,
+            "selection_scope": "FROZEN_FFMPEG_STATIC_LAYOUT", "board_validated": False,
+            "runtime_performance": "UNKNOWN",
+            "board_candidate": {"case": "E1", "orderfile": "ffmpeg.order", "cdsort": "cdsort",
+                                "board_validated": True, "runtime_performance": "SOFTWARE_ONLY_MEASURED",
+                                "order_sha256": sha(WORKFLOW/"ffmpeg.order")},
+            "board_disposition": {"G1": "INSUFFICIENT_EVIDENCE_TO_REPLACE_E1", "S1": "REJECTED_HOLDOUT_REGRESSION"},
+            "H1_graph_evaluation": "SAME_FIXED_GRAPH_USED_FOR_OPTIMIZATION_AND_EVALUATION"}
 
 
 def row_for(name, metrics, size, held, contract, receipt, oracle_data, policy, size_base):
@@ -322,8 +330,8 @@ def compare(args):
     write_json(work/"results.json", receipts)
     chosen = recommend(results, policy, args.objective)
     source = {"E0": e1_order, "E1": e1_order, "H1": ARCHIVE/"3.3c/H1.order",
-              **{name: written[key] for name, (key, _) in CANDIDATES.items()}}[chosen["recommended_orderfile_candidate"]]
-    shutil.copyfile(source, work/"recommended.order")
+              **{name: written[key] for name, (key, _) in CANDIDATES.items()}}[chosen["static_orderfile_candidate"]]
+    shutil.copyfile(source, work/STATIC_ORDERFILE)
     chosen["order_sha256"] = sha(source)
     write_json(work/"recommendation.json", chosen)
 

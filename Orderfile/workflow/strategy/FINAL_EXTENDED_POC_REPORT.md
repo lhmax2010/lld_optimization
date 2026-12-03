@@ -1,6 +1,6 @@
 # LLVM Orderfile v0.2 扩展 PoC 结项
 
-**PASS_WITH_OPEN_ISSUES。** 已完成相同真实 Temporal Trace 的两种生成器对比、首帧策略、十组真实布局、独立 CABAC 留出、静态自动推荐，以及指定 RPi4 的六组 Software-only 试验。主机 QEMU 校验 1,420 帧，真机计时与内存两批各校验 8,052 帧。v0.1 默认入口和结果保留。 [主机回执](STATIC_VALIDATION_REPORT.md) · [真机验收](REAL_DEVICE_POC_REPORT.md)
+**PASS_WITH_OPEN_ISSUES，v0.2 正式冻结。** 已完成两种生成器、首帧策略、十组真实布局、单一 CABAC 留出、静态自动选择以及 RPi4 的六组 Software-only 试验。主机 QEMU 校验 1,420 帧，真机计时与内存两批各校验 8,052 帧。冻结整改仅重放公开证据和离线统计，v0.1 默认入口、候选名单字节及 ELF/Map 回执保留。 [主机回执](STATIC_VALIDATION_REPORT.md) · [真机验收](REAL_DEVICE_POC_REPORT.md) · [冻结问题](FREEZE_OPEN_ISSUES.md)
 
 ## 策略对比
 
@@ -21,9 +21,9 @@
 
 ## 实机决策
 
-- **静态平衡首选 H1**。保留 E1 的 39/4，图距离比 E1 低 10.61%。静态自动推荐产物为 `recommended.order`，SHA256 `1db2942c4617346483c14224b2a4d3dcd12ffc7c7e40c40bcc8bc35f6e607a1a`。H1 本轮未上板。 [静态推荐](STRATEGY_SELECTION_REPORT.md) · [Orderfile](recommended.order)
-- **真机综合候选 E1**。相对 A1，AUD/SVA/CABAC 的冷态首帧配对中位数分别降低 28.33% / 28.52% / 22.95%，暖态驻留也下降。G1 的 CABAC 冷态中位数最低（103.37 ms），与 E1 的配对区间跨零。S1 的 CABAC 冷态首帧比 E1 慢 12.70%。G1 没有充分证据替换 E1。 [板端统计](REAL_DEVICE_COMPARISON.tsv)
-- **稳态没有确认的赢家**。长视频每组 5 对，E1 单组 FPS 中位数最高的同时，其对 A1 的配对中位数变化为 −0.12%。CPU、内存和 faults 保留独立口径。硬件 PMU 不可用，结果适用于该板、该配置和所测场景。 [完整真机报告](REAL_DEVICE_POC_REPORT.md)
+- **冻结输入下的静态候选 H1**。保留 E1 的 39/4，同一固定图上的距离比 E1 低 10.61%。这张图同时用于 H1 优化和评价，独立泛化尚未验证。产物为 `static-recommended.order`，SHA256 `1db2942c4617346483c14224b2a4d3dcd12ffc7c7e40c40bcc8bc35f6e607a1a`，`board_validated=false`、`runtime_performance=UNKNOWN`。 [静态推荐](STRATEGY_SELECTION_REPORT.md) · [Orderfile](static-recommended.order)
+- **真机综合候选 E1（`ffmpeg.order` + CDSort）**。相对 A1，AUD/SVA/CABAC 的目标文件冷态首帧配对中位数分别降低 28.33% / 28.52% / 22.95%，各有 10/10 个先到首帧。G1 与 E1 的冷态区间跨零，证据不足以替换 E1。S1 的单一 CABAC 留出冷态首帧比 E1 慢 12.70%，冻结决策为不采用。 [板端统计](REAL_DEVICE_COMPARISON.tsv)
+- **稳态没有确认的赢家**。长视频每组 5 对，E1 相对 A1 的 FPS 和 Total CPU 配对中位数变化为 −0.12% 和 +0.06%。AUD 和 CABAC 暖态首帧均为 INCONCLUSIVE。426 个有效计时样本中 36 个属于 pilot，分析使用 390 个。内存各配对 n=3，仅作描述。 [完整真机报告](REAL_DEVICE_POC_REPORT.md)
 
 ## 适用范围
 

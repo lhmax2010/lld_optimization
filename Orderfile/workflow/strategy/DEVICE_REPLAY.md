@@ -20,6 +20,6 @@ python3 -B "$dir/device_stats.py" --raw Orderfile/strategy-board-run/REAL_DEVICE
 
 对隔离 DSO 和当前输入执行文件级 `posix_fadvise` 或预读，并在 exec 前读取两者的 mincore 页状态。冷态需要两者均为零页，暖态需要两者均全驻留。其余为 `PROCESS_START_ONLY`。共享库和 OS 的缓存不做全局驱逐。原始行保留请求状态、实际状态和计数。
 
-六个变体在同一随机旋转块内比较。统计排除身份、功能、温度或测量失败行，只配对同一场景、阶段、缓存状态和块。IQR 采用 inclusive quartiles，至少 8 对且分母为正时用固定种子对整对进行 bootstrap。区间未做多重比较校正，且此为软件探索。真实 PMU 数值只在探针通过且有成套计数证据时适用。
+六组在每个场景、缓存和采样条件先洗牌一次，再按块循环移位，每六块反转一次。统计排除失败行，只配对同一场景、阶段、缓存状态和块。IQR 采用 inclusive quartiles，至少 8 对且分母为正时用固定种子做 20,000 次配对 bootstrap。计时分析同时列出忽略平局的双侧精确符号检验。内存 n=3，仅作描述。区间和 p 值未做多重比较校正。真实 PMU 数值依据探针。
 
-将 `DEVICE_PREFLIGHT.json` 的设备唯一标识留在受控原件。公开目录仅保存脱敏环境、候选 SHA256/Build ID、量化 TSV、I420 哈希和清理回执。
+公开 RAW 保留历史字段 `loaded_sha256`，其值为部署 manifest 期望 SHA256。各次运行直接核验实际装载路径和 Build ID。设备唯一标识留在受控原件，公开证据经脚本脱敏和组装。 [组装与离线复算](EVIDENCE_PROVENANCE.md)

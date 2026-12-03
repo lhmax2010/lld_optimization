@@ -1,0 +1,106 @@
+{
+  "binding_rule": "A Git source blob hash identifies a recoverable repository snapshot. Runtime source hashes were not recorded in the historical batch receipts. Retained executable hashes and Build IDs are direct evidence matched to the original payload receipts.",
+  "timing": {
+    "device.py": {
+      "status": "HISTORICAL_SOURCE_UNAVAILABLE",
+      "git_commit": null,
+      "git_blob": null,
+      "source_sha256": null,
+      "run_time_source_sha256": "NOT_RECORDED",
+      "basis": "The Timing RAW lacks memory_probe. The earlier Git checkpoint has the old launcher invocation and pilot/memory plan; the later Git snapshot includes the Memory-only interface. No original intermediate script snapshot is present in the retained run or prepared bundle."
+    },
+    "device_launch.c": {
+      "status": "GIT_SNAPSHOT_CORROBORATED",
+      "git_commit": "166f6bd2be73685fad9d45d7ef8eef5e88a98996",
+      "git_blob": "808c93c17ca93b47ebdcf62d0c5206a5dce02fbe",
+      "source_sha256": "b588ad7dd61e3525dad06b8d67d71cde3dd81172796ba1419c25ab567053081d",
+      "source_hash_kind": "RETROSPECTIVE_GIT_BLOB_SHA256",
+      "run_time_source_sha256": "NOT_RECORDED",
+      "basis": "Fork plus explicit loader path, corroborated by the retained binary fork reference and the identical launcher binary in both batches."
+    },
+    "device_metrics.h": {
+      "status": "GIT_SNAPSHOT_CORROBORATED",
+      "git_commit": "958e56aec56c4506230b15762bc3167923e3e608",
+      "git_blob": "5262de4c34ee61159e0d26049322fdc82ae96988",
+      "source_sha256": "df8f055ef6af2f2a809b9feeeaeb775bb93586bd0f5ff49562cb7b9b27246d2d",
+      "source_hash_kind": "RETROSPECTIVE_GIT_BLOB_SHA256",
+      "run_time_source_sha256": "NOT_RECORDED",
+      "basis": "The retained Timing binary contains the pathname-based VMA format and lacks the inode memory_probe strings."
+    },
+    "original_artifacts": {
+      "launcher": {
+        "status": "ORIGINAL_RETAINED_EXECUTABLE",
+        "sha256": "21a6a65ea1eb7ec837583e9de41dcce3e95becbba5f33d5c846520ac5d1982d3",
+        "build_id": "11b1a0c2a9ea732d7237b7147b7b2812ebca3b45"
+      },
+      "timed_oracle": {
+        "status": "ORIGINAL_RETAINED_EXECUTABLE",
+        "sha256": "bbb35fea786f2511848876c13f47f64ad6ec940f716f6ecac109b792508c431d",
+        "build_id": "b5aef10f064f631d27f0bc0c96ea487c033c3059"
+      },
+      "original_generated_oracle_c_sha256": "2fde53d8fe800b2198b2763ef825aa81e724409efdc3f7364a1db5638d905bde"
+    }
+  },
+  "memory": {
+    "device.py": {
+      "status": "GIT_SNAPSHOT_CORROBORATED",
+      "git_commit": "166f6bd2be73685fad9d45d7ef8eef5e88a98996",
+      "git_blob": "940229b684699417435312f7ec3ca57b204b38af",
+      "source_sha256": "e12bece36aff46ff62cdf9b9f51387ec936d03c9914837e1451b632aa3044be0",
+      "source_hash_kind": "RETROSPECTIVE_GIT_BLOB_SHA256",
+      "run_time_source_sha256": "NOT_RECORDED",
+      "basis": "Memory-only plan and memory_probe column match the retained design and raw file; archived after the run."
+    },
+    "device_launch.c": {
+      "status": "GIT_SNAPSHOT_CORROBORATED",
+      "git_commit": "166f6bd2be73685fad9d45d7ef8eef5e88a98996",
+      "git_blob": "808c93c17ca93b47ebdcf62d0c5206a5dce02fbe",
+      "source_sha256": "b588ad7dd61e3525dad06b8d67d71cde3dd81172796ba1419c25ab567053081d",
+      "source_hash_kind": "RETROSPECTIVE_GIT_BLOB_SHA256",
+      "run_time_source_sha256": "NOT_RECORDED",
+      "basis": "The same fork launcher executable and Build ID are retained for Timing and Memory."
+    },
+    "device_metrics.h": {
+      "status": "GIT_SNAPSHOT_CORROBORATED",
+      "git_commit": "166f6bd2be73685fad9d45d7ef8eef5e88a98996",
+      "git_blob": "b36571828d5c4be2675b7306bccdfdbe6caf5095",
+      "source_sha256": "5814866a5a1e2e4eb204a2e331b79cf6336b156d1c118fcb57baccf0b12e6824",
+      "source_hash_kind": "RETROSPECTIVE_GIT_BLOB_SHA256",
+      "run_time_source_sha256": "NOT_RECORDED",
+      "basis": "The retained Memory binary contains the device/inode VMA format and rx_vmas memory_probe strings."
+    },
+    "original_artifacts": {
+      "launcher": {
+        "status": "ORIGINAL_RETAINED_EXECUTABLE",
+        "sha256": "21a6a65ea1eb7ec837583e9de41dcce3e95becbba5f33d5c846520ac5d1982d3",
+        "build_id": "11b1a0c2a9ea732d7237b7147b7b2812ebca3b45"
+      },
+      "timed_oracle": {
+        "status": "ORIGINAL_RETAINED_EXECUTABLE",
+        "sha256": "2f081b6eb865c3bfd747473231cbf10278cc0abcd9ff01f0ff3c150f2d98acaa",
+        "build_id": "6e423e3980516ec8eb596fd88ac967324e42a096"
+      },
+      "original_generated_oracle_c_sha256": "2fde53d8fe800b2198b2763ef825aa81e724409efdc3f7364a1db5638d905bde"
+    }
+  },
+  "host_strategy": {
+    "generate.py": {
+      "status": "GIT_SNAPSHOT_CORROBORATED",
+      "git_commit": "958e56aec56c4506230b15762bc3167923e3e608",
+      "git_blob": "537d06460426dd57e4f650174e14caed30ccf428",
+      "source_sha256": "535b0fab9ef90475a5af57b98f4b1204fc1da882ee39b6b92fbd01e32496af33",
+      "source_hash_kind": "RETROSPECTIVE_GIT_BLOB_SHA256",
+      "run_time_source_sha256": "NOT_RECORDED",
+      "basis": "The host comparison used generate() before the standalone CLI change. The retained generation and repeat receipts match the initial checkpoint archive."
+    },
+    "later_standalone_generate.py": {
+      "status": "GIT_SNAPSHOT_CORROBORATED",
+      "git_commit": "166f6bd2be73685fad9d45d7ef8eef5e88a98996",
+      "git_blob": "cca72ca13be95a1361dc3e34a3187e8045ebb20c",
+      "source_sha256": "347b9b93a74b0d10c6199aecf6c45a06c54350045b661c3913a9eba22d44b0bd",
+      "source_hash_kind": "RETROSPECTIVE_GIT_BLOB_SHA256",
+      "run_time_source_sha256": "NOT_RECORDED",
+      "basis": "The emitted-list smoke check used the later standalone command. This source is not attributed to the earlier comparison links."
+    }
+  }
+}

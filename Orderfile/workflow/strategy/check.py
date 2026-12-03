@@ -2,9 +2,11 @@
 """Check the public strategy receipts and replay the frozen ranking."""
 from collections import Counter
 import csv
+from hashlib import sha256
 from pathlib import Path
 
-from compare import CANDIDATES, recommend
+from assemble_evidence import reconstruct_raw
+from compare import CANDIDATES, STATIC_ORDERFILE, recommend
 from generate import check, ordered_names, read, sha
 
 ROOT = Path(__file__).resolve().parent
@@ -20,6 +22,16 @@ def check_device():
     expected = {("PILOT", "PASS"): 36, ("STARTUP", "PASS"): 360, ("STEADY", "PASS"): 30,
                 ("MEMORY", "PASS"): 144, ("MEMORY", "INVALID"): 6}
     check(Counter((r["stage"], r["status"]) for r in rows) == expected, "device observation scope diverged")
+    assembly = read(EVIDENCE/"EVIDENCE_ASSEMBLY.json")
+    for lane, records in assembly["original_pass_receipt_sha256"].items():
+        check(sha256(reconstruct_raw(rows, lane)).hexdigest() == records[raw.name],
+              f"{lane}: reconstructed source RAW hash mismatch")
+    for file, digest in assembly["public_output_sha256"].items():
+        check(sha(raw if file == raw.name else EVIDENCE/file) == digest, f"{file}: assembled output changed")
+    history = read(EVIDENCE/"HISTORICAL_SOURCE_PROVENANCE.json")
+    timing_source = history["timing"]["device.py"]
+    check(timing_source["status"] == "HISTORICAL_SOURCE_UNAVAILABLE" and timing_source["source_sha256"] is None,
+          "unattested Timing driver must stay explicitly unknown")
     variants = read(EVIDENCE/"DEVICE_ORACLE.json")["payload"]["variants"]
     valid = [r for r in rows if r["status"] == "PASS"]
     for row in valid:
@@ -76,10 +88,13 @@ def main():
             row[key] = float(row[key])
     for objective in policy["selectors"]["ranking"]:
         selection = recommend(rows, policy, objective)
-        check(selection["recommended_orderfile_candidate"] == "H1"
+        check(selection["static_orderfile_candidate"] == "H1"
               and selection["pareto_includes_controls"] == ["A2", "H1", "S1"], "selection replay diverged")
-    check(sha(ROOT/"recommended.order") == read(EVIDENCE/"strategy-selection.json")["order_sha256"],
-          "recommended artifact hash mismatch")
+    frozen_selection = read(EVIDENCE/"strategy-selection.json")
+    static_hash = sha(ROOT/STATIC_ORDERFILE)
+    check(frozen_selection == {**recommend(rows, policy, "balanced"), "order_sha256": static_hash}
+          and static_hash == sha(ROOT/"../../research/phase3/evidence/3.3c/H1.order")
+          and not (ROOT/"recommended.order").exists(), "static selection or candidate scope changed")
     with (EVIDENCE/"oracle-frames.tsv").open() as file:
         frames = list(csv.DictReader(file, delimiter="\t"))
     check(len(frames) == 1420 and all(r["expected_sha256"] == r["actual_sha256"] for r in frames),

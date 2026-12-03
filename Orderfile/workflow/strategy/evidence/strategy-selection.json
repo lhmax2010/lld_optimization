@@ -26,7 +26,23 @@
     "E0",
     "S0"
   ],
-  "recommended_orderfile_candidate": "H1",
+  "static_orderfile_candidate": "H1",
+  "orderfile": "static-recommended.order",
+  "selection_scope": "FROZEN_FFMPEG_STATIC_LAYOUT",
+  "board_validated": false,
   "runtime_performance": "UNKNOWN",
+  "board_candidate": {
+    "case": "E1",
+    "orderfile": "ffmpeg.order",
+    "cdsort": "cdsort",
+    "board_validated": true,
+    "runtime_performance": "SOFTWARE_ONLY_MEASURED",
+    "order_sha256": "36a618ea748df5ef25c3069ee9a62731bc982d0f8a882095eb5e717cad0f8152"
+  },
+  "board_disposition": {
+    "G1": "INSUFFICIENT_EVIDENCE_TO_REPLACE_E1",
+    "S1": "REJECTED_HOLDOUT_REGRESSION"
+  },
+  "H1_graph_evaluation": "SAME_FIXED_GRAPH_USED_FOR_OPTIMIZATION_AND_EVALUATION",
   "order_sha256": "1db2942c4617346483c14224b2a4d3dcd12ffc7c7e40c40bcc8bc35f6e607a1a"
 }

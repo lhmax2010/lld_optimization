@@ -4,7 +4,7 @@
 
 FFmpeg LLVM Orderfile Generation Workflow v0.1 已冻结，验收为 `PASS_WITH_OPEN_ISSUES`。纯 Orderfile 缩小启动页覆盖，CDSort 降低加权调用距离。E1 保留启动页收益，调用距离低于 A1、高于只启用 CDSort 的 A2。以上为静态布局结果，实机性能为 `UNKNOWN`。 [复现入口](workflow/README.md) · [实际名单](workflow/ffmpeg.order) · [量化对照](workflow/LLVM_ORDERFILE_COMPARISON.tsv) · [v0.2 TODO](workflow/V0.2_TODO.md)
 
-独立 v0.2 PoC 使用同一真实 Temporal Trace 比较全量 BP、Chromium Clustering、Startup-only、Startup-first 和 CDSort，包含固定训练指标、独立 CABAC 留出与六组 RPi4 Software-only 实测。 [扩展入口](workflow/strategy/README.md) · [最终结项](workflow/strategy/FINAL_EXTENDED_POC_REPORT.md) · [真实设备对照](workflow/strategy/REAL_DEVICE_POC_REPORT.md)
+独立 v0.2 PoC 已冻结，`PASS_WITH_OPEN_ISSUES`。E1（`ffmpeg.order` + CDSort）保留为 RPi4 实机综合候选，H1 静态候选单列。 [扩展入口](workflow/strategy/README.md) · [最终结项](workflow/strategy/FINAL_EXTENDED_POC_REPORT.md) · [真实设备对照](workflow/strategy/REAL_DEVICE_POC_REPORT.md) · [证据组装与复算](workflow/strategy/EVIDENCE_PROVENANCE.md)
 
 ## 独立 Review 入口
 

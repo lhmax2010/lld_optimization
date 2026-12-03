@@ -1,0 +1,36 @@
+{
+  "original_pass_receipt_sha256": {
+    "timing": {
+      "REAL_DEVICE_RAW_RESULTS.tsv": "9baf61fbc4ec40be793c3fd0260614ea6fcba449ae2c2f0b5b59ad63bec92573",
+      "DEVICE_PREFLIGHT.json": "4d864b9f2f19b5ce1aa0c801ce58a2a0cbb418fd3293a0a3f10c2f468cca0612",
+      "DEVICE_ORACLE.json": "cd6151c6caa245c9704f5d434496bacd59a4ae80ca27d21fd1a43fb3cdbfd925",
+      "DEVICE_CLEANUP.json": "e21aee62307cc730a4eee11f77d5cd115a6bc07d643e1cd978e2e2c3ca31ecb3",
+      "device-design.json": "128c20379a246fbee207264a7a12361d6890a6855d732c9191687d40b9ac7b11"
+    },
+    "memory": {
+      "REAL_DEVICE_RAW_RESULTS.tsv": "71e7b3c0da221aba99d69aacfba778e6f5d63f8e1c4a07bcbcfb2f5db9977f74",
+      "DEVICE_PREFLIGHT.json": "b402e63feddda97d1ac4537ac89844f0b0b9901c5370403a4d1ea7c6659332a8",
+      "DEVICE_ORACLE.json": "9a67cabf31b31bc69d15193c26ca700fff22c4462148eb20b98aa41b48e10822",
+      "DEVICE_CLEANUP.json": "e21aee62307cc730a4eee11f77d5cd115a6bc07d643e1cd978e2e2c3ca31ecb3",
+      "device-design.json": "b2fea55e4584a95e430731bad672da9fc8ba8e01cc12f2ed652a968de91579b5"
+    }
+  },
+  "public_output_sha256": {
+    "DEVICE_CLEANUP.json": "0354d9d82df5d0b7cb5892d293e4ccedee6a45fd56aa92151ef1df5aed7ec8d2",
+    "DEVICE_ORACLE.json": "5141f26d36b19129ffb93492feaee75df750b7a65f98cc51c0353303db6c5600",
+    "DEVICE_PREFLIGHT.json": "b603b6b61c2f00304585e496f66abd1cdaf0f3479d73d6a9d7d85a4b597486af",
+    "REAL_DEVICE_RAW_RESULTS.tsv": "88488b9730e704aa7abde1dcb7abb7724b751073feb561e410c473c59035614e",
+    "device-design.json": "60dba22e7d89307b862a8f8d9b84ecc8d619b9df8cdd3de6c5085438c0e2e045"
+  },
+  "historical_revision_index_sha256": "1b093937f70b560d537acb03921d0e998627e91c8c460d5c9d5470f4304bd85e",
+  "public_cleanup_supplement_sha256": "0354d9d82df5d0b7cb5892d293e4ccedee6a45fd56aa92151ef1df5aed7ec8d2",
+  "raw_row_count": 576,
+  "public_raw_is_reversible_projection": true,
+  "added_public_fields": {
+    "measurement_pass": "SOURCE_BATCH_LABEL",
+    "timing.memory_probe": "NOT_APPLICABLE"
+  },
+  "loaded_sha256": "DEPLOYMENT_MANIFEST_EXPECTED_SHA256",
+  "preflight_image_identifier": "SHA256_OF_ORIGINAL_TIZEN_BUILD_STRING",
+  "merged_json_is_derived": true
+}
