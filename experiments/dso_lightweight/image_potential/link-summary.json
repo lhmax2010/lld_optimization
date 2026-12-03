@@ -1,0 +1,122 @@
+{
+  "commands": {
+    "as_needed_missing_token": 335,
+    "as_needed_token": 4592,
+    "driver_modeled": 4925,
+    "explicit_arm_lines": 4920,
+    "explicit_off_before_later_on": 0,
+    "literal_linker_modeled": 2,
+    "response_contents_unavailable": 2,
+    "unknown_before_later_on": 326,
+    "unparsed_shell_candidates": 1506,
+    "visible_lines": 4929,
+    "with_potential_dso_inputs": 4478
+  },
+  "exact_archived_linker_traces": {
+    "Bluetooth-A": {
+      "as_needed_on_tokens": 1,
+      "flags": {
+        "--as-needed": "all-dso-inputs",
+        "--gc-sections": "missing",
+        "--hash-style=gnu": "present",
+        "-O1": "missing",
+        "-z,max-page-size=4096": "missing",
+        "-z,relro": "present"
+      },
+      "library_inputs": 20,
+      "linker": "ld.lld",
+      "off_before_later_on": [],
+      "off_inputs": 0,
+      "on_inputs": 20,
+      "path": "bluetooth/A/build.log",
+      "sha256": "d24e67e452d2e0618b34676edcdc889e492eff4563c9307c63bb6fd36eeaad01",
+      "unknown_before_later_on": [],
+      "unknown_inputs": 0
+    },
+    "libpsl-A": {
+      "as_needed_on_tokens": 3,
+      "flags": {
+        "--as-needed": "per-input-review",
+        "--gc-sections": "present",
+        "--hash-style=gnu": "present",
+        "-O1": "present",
+        "-z,max-page-size=4096": "present",
+        "-z,relro": "present"
+      },
+      "library_inputs": 6,
+      "linker": "ld",
+      "off_before_later_on": [
+        "icuuc",
+        "c",
+        "gcc"
+      ],
+      "off_inputs": 3,
+      "on_inputs": 3,
+      "path": "libpsl/A/final-argv.log",
+      "sha256": "4922462b4a827fb791d6592b9f3f2887d9af56025522cae2f7868b70a9c74212",
+      "unknown_before_later_on": [],
+      "unknown_inputs": 0
+    },
+    "libpsl-B": {
+      "as_needed_on_tokens": 3,
+      "flags": {
+        "--as-needed": "per-input-review",
+        "--gc-sections": "present",
+        "--hash-style=gnu": "present",
+        "-O1": "present",
+        "-z,max-page-size=4096": "present",
+        "-z,relro": "present"
+      },
+      "library_inputs": 6,
+      "linker": "ld",
+      "off_before_later_on": [
+        "c",
+        "gcc"
+      ],
+      "off_inputs": 2,
+      "on_inputs": 4,
+      "path": "libpsl/B/final-argv.log",
+      "sha256": "aa3354475eefea0f8b6851a64b46d4959279983dbd3455780f9a0c3d1a440324",
+      "unknown_before_later_on": [],
+      "unknown_inputs": 0
+    }
+  },
+  "historical_logs": 1006,
+  "initial_ldflags_top": {
+    " -Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections": 1,
+    "-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 ": 5,
+    "-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections": 995
+  },
+  "log_snapshot": "Tizen 20261120.082536 headed ARMv7l",
+  "logs_with_explicit_off_before_later_on": 0,
+  "logs_with_initial_ldflags": 1001,
+  "logs_with_later_ldflags_losing_initial_policy": 14,
+  "logs_with_modeled_driver_or_linker": 449,
+  "logs_with_unknown_inputs_before_later_on": 40,
+  "visible_policy_status_on_modeled_commands": {
+    "--as-needed": {
+      "all-dso-inputs": 3868,
+      "per-input-review": 1059
+    },
+    "--gc-sections": {
+      "missing": 638,
+      "present": 4289
+    },
+    "--hash-style=gnu": {
+      "missing": 869,
+      "present": 4058
+    },
+    "-O1": {
+      "missing": 869,
+      "present": 4058
+    },
+    "-z,max-page-size=4096": {
+      "missing": 869,
+      "present": 4058
+    },
+    "-z,relro": {
+      "missing": 797,
+      "present": 4130
+    }
+  }
+}

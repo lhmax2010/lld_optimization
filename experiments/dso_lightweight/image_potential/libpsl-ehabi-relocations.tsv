@@ -1,0 +1,7 @@
+importer	offset	relocation	symbol
+libgcc_s.so.1	0001a998	R_ARM_GLOB_DAT	__cxa_call_unexpected
+libgcc_s.so.1	0001a91c	R_ARM_JUMP_SLOT	__cxa_begin_cleanup
+libgcc_s.so.1	0001a934	R_ARM_JUMP_SLOT	__cxa_type_match
+libpthread.so.0	00002158	R_ARM_GLOB_DAT	__cxa_call_unexpected
+libpthread.so.0	00002128	R_ARM_JUMP_SLOT	__cxa_begin_cleanup
+libpthread.so.0	00002130	R_ARM_JUMP_SLOT	__cxa_type_match

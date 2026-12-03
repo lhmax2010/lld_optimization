@@ -1,0 +1,416 @@
+{
+  "baseline": {
+    "ramdisk-recovery.img": {
+      "classification_by_effect": {
+        "keep/not-modeled": 366,
+        "runtime-review/direct-edge-only": 59,
+        "runtime-review/exec-closure-drop": 35,
+        "runtime-review/owner-only-closure-drop": 38
+      },
+      "classifications": {
+        "keep": 366,
+        "runtime-review": 132
+      },
+      "counts": {
+        "all_edges": 498,
+        "compat_edges": 20,
+        "direct_unresolved": 0,
+        "dynamic_elfs": 101,
+        "evaluated": 132,
+        "executable_roots": 29,
+        "previous_screen_edges": 0,
+        "symbol_covered_elfs": 0
+      },
+      "distinct_exec_roots_with_loss_by_class": {
+        "keep": 0,
+        "runtime-review": 9
+      },
+      "distinct_lost_paths_by_class": {
+        "keep": 0,
+        "runtime-review": 59
+      },
+      "owner_paths_by_class": {
+        "keep": 100,
+        "runtime-review": 52
+      },
+      "reasons": {
+        "direct-version-anchor": 366,
+        "glibc-compat": 20,
+        "lost-init-or-fini": 73,
+        "same-members-scope-order-change": 64,
+        "symbol-evidence-missing": 132,
+        "unknown-host-scope": 112
+      }
+    },
+    "ramdisk.img": {
+      "classification_by_effect": {
+        "keep/not-modeled": 189,
+        "runtime-review/direct-edge-only": 11,
+        "runtime-review/exec-closure-drop": 16,
+        "runtime-review/owner-only-closure-drop": 4
+      },
+      "classifications": {
+        "keep": 189,
+        "runtime-review": 31
+      },
+      "counts": {
+        "all_edges": 220,
+        "compat_edges": 14,
+        "direct_unresolved": 0,
+        "dynamic_elfs": 54,
+        "evaluated": 31,
+        "executable_roots": 27,
+        "previous_screen_edges": 0,
+        "symbol_covered_elfs": 0
+      },
+      "distinct_exec_roots_with_loss_by_class": {
+        "keep": 0,
+        "runtime-review": 8
+      },
+      "distinct_lost_paths_by_class": {
+        "keep": 0,
+        "runtime-review": 9
+      },
+      "owner_paths_by_class": {
+        "keep": 53,
+        "runtime-review": 17
+      },
+      "reasons": {
+        "direct-version-anchor": 189,
+        "glibc-compat": 14,
+        "lost-init-or-fini": 20,
+        "same-members-scope-order-change": 11,
+        "symbol-evidence-missing": 31,
+        "unknown-host-scope": 9
+      }
+    },
+    "runtime": {
+      "classification_by_effect": {
+        "keep/not-modeled": 17416,
+        "runtime-review/direct-edge-only": 959,
+        "runtime-review/exec-closure-drop": 100,
+        "runtime-review/owner-only-closure-drop": 209
+      },
+      "classifications": {
+        "keep": 17416,
+        "runtime-review": 1268
+      },
+      "counts": {
+        "all_edges": 18684,
+        "compat_edges": 813,
+        "direct_unresolved": 30,
+        "dynamic_elfs": 2829,
+        "evaluated": 1268,
+        "executable_roots": 773,
+        "previous_screen_edges": 1278,
+        "symbol_covered_elfs": 2829
+      },
+      "distinct_exec_roots_with_loss_by_class": {
+        "keep": 0,
+        "runtime-review": 206
+      },
+      "distinct_lost_paths_by_class": {
+        "keep": 0,
+        "runtime-review": 98
+      },
+      "owner_paths_by_class": {
+        "keep": 2818,
+        "runtime-review": 724
+      },
+      "reasons": {
+        "baseline-incomplete-scope": 72,
+        "baseline-unresolved-target": 30,
+        "direct-name-overlap-other-version": 32,
+        "direct-strong-match": 17245,
+        "direct-version-anchor": 9310,
+        "direct-weak-match": 2872,
+        "glibc-compat": 803,
+        "loader-or-libc": 4918,
+        "lost-init-or-fini": 308,
+        "modeled-strong-provider-change": 61,
+        "modeled-weak-provider-change": 7,
+        "owner-dynamic-lookup": 247,
+        "owner-plugin": 253,
+        "same-members-scope-order-change": 965,
+        "scope-dynamic-lookup": 186,
+        "unknown-host-scope": 866
+      }
+    }
+  },
+  "icf": {
+    "ramdisk-recovery.img": {
+      "classification_by_effect": {
+        "keep/not-modeled": 366,
+        "runtime-review/direct-edge-only": 59,
+        "runtime-review/exec-closure-drop": 35,
+        "runtime-review/owner-only-closure-drop": 38
+      },
+      "classifications": {
+        "keep": 366,
+        "runtime-review": 132
+      },
+      "counts": {
+        "all_edges": 498,
+        "compat_edges": 20,
+        "direct_unresolved": 0,
+        "dynamic_elfs": 101,
+        "evaluated": 132,
+        "executable_roots": 29,
+        "previous_screen_edges": 0,
+        "symbol_covered_elfs": 0
+      },
+      "distinct_exec_roots_with_loss_by_class": {
+        "keep": 0,
+        "runtime-review": 9
+      },
+      "distinct_lost_paths_by_class": {
+        "keep": 0,
+        "runtime-review": 59
+      },
+      "owner_paths_by_class": {
+        "keep": 100,
+        "runtime-review": 52
+      },
+      "reasons": {
+        "direct-version-anchor": 366,
+        "glibc-compat": 20,
+        "lost-init-or-fini": 73,
+        "same-members-scope-order-change": 64,
+        "symbol-evidence-missing": 132,
+        "unknown-host-scope": 112
+      }
+    },
+    "ramdisk.img": {
+      "classification_by_effect": {
+        "keep/not-modeled": 189,
+        "runtime-review/direct-edge-only": 11,
+        "runtime-review/exec-closure-drop": 16,
+        "runtime-review/owner-only-closure-drop": 4
+      },
+      "classifications": {
+        "keep": 189,
+        "runtime-review": 31
+      },
+      "counts": {
+        "all_edges": 220,
+        "compat_edges": 14,
+        "direct_unresolved": 0,
+        "dynamic_elfs": 54,
+        "evaluated": 31,
+        "executable_roots": 27,
+        "previous_screen_edges": 0,
+        "symbol_covered_elfs": 0
+      },
+      "distinct_exec_roots_with_loss_by_class": {
+        "keep": 0,
+        "runtime-review": 8
+      },
+      "distinct_lost_paths_by_class": {
+        "keep": 0,
+        "runtime-review": 9
+      },
+      "owner_paths_by_class": {
+        "keep": 53,
+        "runtime-review": 17
+      },
+      "reasons": {
+        "direct-version-anchor": 189,
+        "glibc-compat": 14,
+        "lost-init-or-fini": 20,
+        "same-members-scope-order-change": 11,
+        "symbol-evidence-missing": 31,
+        "unknown-host-scope": 9
+      }
+    },
+    "runtime": {
+      "classification_by_effect": {
+        "keep/not-modeled": 17416,
+        "runtime-review/direct-edge-only": 959,
+        "runtime-review/exec-closure-drop": 100,
+        "runtime-review/owner-only-closure-drop": 209
+      },
+      "classifications": {
+        "keep": 17416,
+        "runtime-review": 1268
+      },
+      "counts": {
+        "all_edges": 18684,
+        "compat_edges": 813,
+        "direct_unresolved": 30,
+        "dynamic_elfs": 2829,
+        "evaluated": 1268,
+        "executable_roots": 773,
+        "previous_screen_edges": 1278,
+        "symbol_covered_elfs": 2829
+      },
+      "distinct_exec_roots_with_loss_by_class": {
+        "keep": 0,
+        "runtime-review": 206
+      },
+      "distinct_lost_paths_by_class": {
+        "keep": 0,
+        "runtime-review": 98
+      },
+      "owner_paths_by_class": {
+        "keep": 2818,
+        "runtime-review": 724
+      },
+      "reasons": {
+        "baseline-incomplete-scope": 72,
+        "baseline-unresolved-target": 30,
+        "direct-name-overlap-other-version": 32,
+        "direct-strong-match": 17245,
+        "direct-version-anchor": 9310,
+        "direct-weak-match": 2872,
+        "glibc-compat": 803,
+        "loader-or-libc": 4918,
+        "lost-init-or-fini": 308,
+        "modeled-strong-provider-change": 61,
+        "modeled-weak-provider-change": 7,
+        "owner-dynamic-lookup": 247,
+        "owner-plugin": 253,
+        "same-members-scope-order-change": 965,
+        "scope-dynamic-lookup": 186,
+        "unknown-host-scope": 866
+      }
+    }
+  },
+  "relr": {
+    "ramdisk-recovery.img": {
+      "classification_by_effect": {
+        "keep/not-modeled": 366,
+        "runtime-review/direct-edge-only": 59,
+        "runtime-review/exec-closure-drop": 35,
+        "runtime-review/owner-only-closure-drop": 38
+      },
+      "classifications": {
+        "keep": 366,
+        "runtime-review": 132
+      },
+      "counts": {
+        "all_edges": 498,
+        "compat_edges": 20,
+        "direct_unresolved": 0,
+        "dynamic_elfs": 101,
+        "evaluated": 132,
+        "executable_roots": 29,
+        "previous_screen_edges": 0,
+        "symbol_covered_elfs": 0
+      },
+      "distinct_exec_roots_with_loss_by_class": {
+        "keep": 0,
+        "runtime-review": 9
+      },
+      "distinct_lost_paths_by_class": {
+        "keep": 0,
+        "runtime-review": 59
+      },
+      "owner_paths_by_class": {
+        "keep": 100,
+        "runtime-review": 52
+      },
+      "reasons": {
+        "direct-version-anchor": 366,
+        "glibc-compat": 20,
+        "lost-init-or-fini": 73,
+        "same-members-scope-order-change": 64,
+        "symbol-evidence-missing": 132,
+        "unknown-host-scope": 112
+      }
+    },
+    "ramdisk.img": {
+      "classification_by_effect": {
+        "keep/not-modeled": 189,
+        "runtime-review/direct-edge-only": 11,
+        "runtime-review/exec-closure-drop": 16,
+        "runtime-review/owner-only-closure-drop": 4
+      },
+      "classifications": {
+        "keep": 189,
+        "runtime-review": 31
+      },
+      "counts": {
+        "all_edges": 220,
+        "compat_edges": 14,
+        "direct_unresolved": 0,
+        "dynamic_elfs": 54,
+        "evaluated": 31,
+        "executable_roots": 27,
+        "previous_screen_edges": 0,
+        "symbol_covered_elfs": 0
+      },
+      "distinct_exec_roots_with_loss_by_class": {
+        "keep": 0,
+        "runtime-review": 8
+      },
+      "distinct_lost_paths_by_class": {
+        "keep": 0,
+        "runtime-review": 9
+      },
+      "owner_paths_by_class": {
+        "keep": 53,
+        "runtime-review": 17
+      },
+      "reasons": {
+        "direct-version-anchor": 189,
+        "glibc-compat": 14,
+        "lost-init-or-fini": 20,
+        "same-members-scope-order-change": 11,
+        "symbol-evidence-missing": 31,
+        "unknown-host-scope": 9
+      }
+    },
+    "runtime": {
+      "classification_by_effect": {
+        "keep/not-modeled": 17416,
+        "runtime-review/direct-edge-only": 959,
+        "runtime-review/exec-closure-drop": 100,
+        "runtime-review/owner-only-closure-drop": 209
+      },
+      "classifications": {
+        "keep": 17416,
+        "runtime-review": 1268
+      },
+      "counts": {
+        "all_edges": 18684,
+        "compat_edges": 813,
+        "direct_unresolved": 30,
+        "dynamic_elfs": 2829,
+        "evaluated": 1268,
+        "executable_roots": 773,
+        "previous_screen_edges": 1278,
+        "symbol_covered_elfs": 2829
+      },
+      "distinct_exec_roots_with_loss_by_class": {
+        "keep": 0,
+        "runtime-review": 206
+      },
+      "distinct_lost_paths_by_class": {
+        "keep": 0,
+        "runtime-review": 98
+      },
+      "owner_paths_by_class": {
+        "keep": 2818,
+        "runtime-review": 724
+      },
+      "reasons": {
+        "baseline-incomplete-scope": 72,
+        "baseline-unresolved-target": 30,
+        "direct-name-overlap-other-version": 32,
+        "direct-strong-match": 17245,
+        "direct-version-anchor": 9310,
+        "direct-weak-match": 2872,
+        "glibc-compat": 803,
+        "loader-or-libc": 4918,
+        "lost-init-or-fini": 308,
+        "modeled-strong-provider-change": 61,
+        "modeled-weak-provider-change": 7,
+        "owner-dynamic-lookup": 247,
+        "owner-plugin": 253,
+        "same-members-scope-order-change": 965,
+        "scope-dynamic-lookup": 186,
+        "unknown-host-scope": 866
+      }
+    }
+  }
+}

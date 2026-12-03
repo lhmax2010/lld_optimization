@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-03",
+  "status": "BLOCKED",
+  "complete_system_mapping_snapshots": 0,
+  "available_preflight": [
+    "image identity",
+    "limited process list",
+    "system meminfo"
+  ],
+  "mapping_cost": null,
+  "mapped_process_counts": null,
+  "reason": "G0 preflight could not read cross-process maps and smaps_rollup",
+  "local_report_sha256": "6667c8f0dc676c84374d3fe3bd88654b77083a3672fc33daa470c27e0a05484b"
+}

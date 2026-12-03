@@ -1,0 +1,6 @@
+root	lost	lost_pt_load_filesz	strong_provider_changes	weak_provider_changes
+/usr/bin/curl	"[""/usr/lib/libicudata.so.78.1"", ""/usr/lib/libicuuc.so.78.1"", ""/usr/lib/libm.so.6"", ""/usr/lib/libstdc++.so.6.0.33""]"	3353116	0	6
+/usr/bin/download-provider	"[""/usr/lib/libicudata.so.78.1"", ""/usr/lib/libicuuc.so.78.1""]"	1357848	0	0
+/usr/bin/inm-manager	"[""/usr/lib/libicudata.so.78.1"", ""/usr/lib/libicuuc.so.78.1""]"	1357848	0	0
+/usr/bin/pushd	"[""/usr/lib/libicudata.so.78.1"", ""/usr/lib/libicuuc.so.78.1""]"	1357848	0	0
+/usr/bin/tizen-action-plugin-launcher	"[""/usr/lib/libicudata.so.78.1"", ""/usr/lib/libicuuc.so.78.1""]"	1357848	0	0

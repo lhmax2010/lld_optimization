@@ -39,3 +39,7 @@ B 获得 1,338,940 B ELF、221,552 B 本地 RPM 和 5,494 条重定位的缩减�
 1. 在生成器及 final link 层留存实际 argv、工具版本、响应文件、输入哈希及发布 ELF，先接入只读诊断。默认参数以每个目标的实际继承和生效顺序来审查。蓝牙的原 GYP 链接继承 `--as-needed` 和 RELRO，缺少预期的 GC 与 4 KiB 页参数。此项作为诊断线索归档，原 A/B 继续使用与发布版一致的 64 KiB LOAD 对齐。 [Bluetooth 链接诊断](evidence/bluetooth/link-defaults.json) · [只读诊断说明](../../analysis/dso_diagnose/README.md)
 2. 仅在目标范围内试行候选。删依赖需要核对真实闭包、版本锚点、构造函数和弱绑定。隐藏导出需要消费者、动态查找、版本化符号、RTTI 和两种共载顺序证据。已确认的 ABI/业务/安全回退直接停止，新增提供者差分进入人工审查。
 3. 分别验收包体积、ELF/LOAD、动态装载行为和实机 PSS。设备状态冻结、G0 基线和逐包功能门禁到齐后再评估推广。保留两套可回滚的候选及 A/B 哈希。
+
+## REVIEW V4 全镜像跟进
+
+后续只读统计复用了原镜像、链接日志和 Session D 候选证据。与本轮 A/B 的处置一并使用。 [全镜像潜力统计](image_potential/REPORT.md)

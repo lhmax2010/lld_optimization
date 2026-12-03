@@ -17,6 +17,12 @@
 | download-provider、inm-manager、pushd、tizen-action-plugin-launcher | 使用固定对端和测试数据执行下载、网络状态、测试 push 及 action 启动的成功与失败用例。验证重试、取消、错误码及服务稳定性。 | 逐进程观察两项 ICU 库是否仍映射，并记录新增 loader 模块、额外消费者与进程生命周期。 |
 | 实际异常与取消清理 | 在支持这些行为的进程路径验证 C++ 异常传播、清理回调、线程取消。若缺少可执行生产路径，标记未覆盖，并留受控 harness 回执以量化差距。 | 用单独调试轮次核验三个 `__cxa_*` 弱符号在两个保留 DSO 中的 provider、顺序和调用结果。保留初始化和退出错误。 |
 
+### libpsl 推广门槛：后加载 RTLD_LOCAL C++ 模块
+
+在与 G0 分开的已批准功能轮次，让 `curl`、`download-provider` 或可复现同装载作用域的受控宿主先稳定启动，再以 `RTLD_LOCAL` 后加载 C++ 模块。A/B 复用相同模块与输入。覆盖模块内 catch、跨模块或 C 帧的异常传播、异常展开时的析构/清理，以及 `pthread_cancel` 强制展开、清理回调和 join。尽量触发 ARM EHABI pr0/pr1/pr2 路径并保存回执。
+
+分别保留产品自然绑定和独立的 eager 对照，记录弱引用的实际 provider 或空绑定、首次解析与首次调用时点、异常是否到达预期 handler、清理顺序和退出结果。实物 ARM 重定位显示 `__cxa_call_unexpected` 为 `R_ARM_GLOB_DAT`，另两项为 `R_ARM_JUMP_SLOT`。检查后加载模块前后的差别，并区分 `RTLD_LOCAL` 与其他全局提供者遮蔽。若实际业务路径无法覆盖，要记录覆盖缺口。异常、线程取消、清理及弱绑定场景验证通过后才可推广 libpsl。 [重定位证据](image_potential/libpsl-ehabi-relocations.tsv)
+
 ## Bluetooth 业务矩阵
 
 | 场景 | 功能与绑定验收 | 取证 |
