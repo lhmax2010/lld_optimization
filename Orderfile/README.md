@@ -10,6 +10,7 @@
 | 核对源码身份、适用范围与假设 | [Phase 1 结项](research/phase1/PHASE1_FINAL_REPORT.md) · [源码证据矩阵](research/phase1/SOURCE_EVIDENCE_MATRIX.md) · [开放问题](research/phase1/OPEN_ISSUES.md) |
 | 核对算法与工具能力 | [Phase 2 结项](research/phase2/PHASE2_FINAL_REPORT.md) · [Validator v0](research/phase2/validator/README.md) · [原生布局 TSV](research/phase2/NATIVE_LAYOUT_EVALUATION.tsv) |
 | 核对真实组件的单变量归因 | [Phase 3.1 FFmpeg](research/phase3/PHASE3_1_REPORT.md) · [对照 TSV](research/phase3/FFMPEG_CDSORT_COMPARISON.tsv) · [CGProfile](research/phase3/CGPROFILE_EFFECTIVENESS.md) · [Thunk 与体积](research/phase3/THUNK_AND_SIZE_ANALYSIS.md) |
+| 核对实机 A/B 准入、CABAC 诊断和回退门禁 | [Phase 3.1 L3 计划](research/phase3/PHASE3_L3_EXECUTION_PLAN.md) |
 | 核对公开材料完整性 | [公开范围、目录与校验](PUBLIC_ARCHIVE.md) |
 
 ## 归档流程
