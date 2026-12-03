@@ -1,0 +1,191 @@
+{
+  "device": "192.168.108.13:26101",
+  "build_id": "tizen-unified-toolchain_20261127.023012",
+  "boot_id": "46298d35-aacf-49b9-a90d-a3affd9710e2",
+  "pid": 1,
+  "starttime": 0,
+  "elf": "/usr/lib/libc.so.6",
+  "mapping_dev_inode": [
+    "b3:02",
+    "1244"
+  ],
+  "elf_sha256": "e7306d88638d544fb3e4363947ccbeba0d9d7b169cfcb53ff872de176fb508bc",
+  "overhead_sdb_wall_ms": {
+    "light": {
+      "n": 3,
+      "mean": 152.988,
+      "median": 151.17,
+      "min": 149.108,
+      "max": 158.686,
+      "range": 9.578
+    },
+    "full": {
+      "n": 3,
+      "mean": 183.854,
+      "median": 185.81,
+      "min": 179.892,
+      "max": 185.86,
+      "range": 5.968
+    }
+  },
+  "overhead_individual_ms": [
+    {
+      "mode": "light",
+      "wall_ms": 158.686,
+      "raw_bytes": 6175
+    },
+    {
+      "mode": "full",
+      "wall_ms": 179.892,
+      "raw_bytes": 52699
+    },
+    {
+      "mode": "light",
+      "wall_ms": 151.17,
+      "raw_bytes": 6175
+    },
+    {
+      "mode": "full",
+      "wall_ms": 185.86,
+      "raw_bytes": 52699
+    },
+    {
+      "mode": "light",
+      "wall_ms": 149.108,
+      "raw_bytes": 6175
+    },
+    {
+      "mode": "full",
+      "wall_ms": 185.81,
+      "raw_bytes": 52699
+    }
+  ],
+  "repeatability_sdb_wall_ms": {
+    "n": 5,
+    "mean": 865.369,
+    "median": 182.4,
+    "min": 181.678,
+    "max": 3597.042,
+    "range": 3415.364
+  },
+  "repeatability": {
+    "process": {
+      "pss_kib": {
+        "n": 5,
+        "mean": 2672.4,
+        "median": 2672,
+        "min": 2672,
+        "max": 2673,
+        "range": 1
+      },
+      "rss_kib": {
+        "n": 5,
+        "mean": 6072,
+        "median": 6072,
+        "min": 6072,
+        "max": 6072,
+        "range": 0
+      },
+      "private_dirty_kib": {
+        "n": 5,
+        "mean": 1688,
+        "median": 1688,
+        "min": 1688,
+        "max": 1688,
+        "range": 0
+      },
+      "shared_clean_kib": {
+        "n": 5,
+        "mean": 4368,
+        "median": 4368,
+        "min": 4368,
+        "max": 4368,
+        "range": 0
+      },
+      "swap_pss_kib": {
+        "n": 5,
+        "mean": 0,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "range": 0
+      }
+    },
+    "libc_mapping": {
+      "pss_kib": {
+        "n": 5,
+        "mean": 41.4,
+        "median": 41,
+        "min": 41,
+        "max": 42,
+        "range": 1
+      },
+      "rss_kib": {
+        "n": 5,
+        "mean": 1240,
+        "median": 1240,
+        "min": 1240,
+        "max": 1240,
+        "range": 0
+      },
+      "private_dirty_kib": {
+        "n": 5,
+        "mean": 12,
+        "median": 12,
+        "min": 12,
+        "max": 12,
+        "range": 0
+      },
+      "shared_clean_kib": {
+        "n": 5,
+        "mean": 1228,
+        "median": 1228,
+        "min": 1228,
+        "max": 1228,
+        "range": 0
+      },
+      "swap_pss_kib": {
+        "n": 5,
+        "mean": 0,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "range": 0
+      },
+      "code_rss_kib": {
+        "n": 5,
+        "mean": 1228,
+        "median": 1228,
+        "min": 1228,
+        "max": 1228,
+        "range": 0
+      }
+    }
+  },
+  "fault_deltas": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "sdb_uid_before_after": [
+    5001,
+    5001
+  ]
+}
