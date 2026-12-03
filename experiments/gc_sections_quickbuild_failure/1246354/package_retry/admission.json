@@ -1,0 +1,40 @@
+{
+  "quickbuild_parent_id": 1246354,
+  "aarch64_child_id": 1246359,
+  "parent_status": "Failed",
+  "aarch64_child_status": "Failed",
+  "report_url": "https://quickbuild.tizen.org/download/1246354/html/GBS%20Reports@%5E@standard-aarch64/index.html",
+  "report_sha256": "bac4f117081a25415ace88da4f8c1af0c769e86fed442e275a7a812aa7b5b76f",
+  "gbs_report": {
+    "total_packages": 1023,
+    "succeeded": 1016,
+    "build_error": 1,
+    "expansion_error": 6,
+    "build_error_package": "enlightenment"
+  },
+  "retry_ui": {
+    "original_failed_snapshot_listed": false,
+    "build_types": [
+      "Full",
+      "Partial"
+    ],
+    "snapshot_options": [
+      "reference",
+      "tizen-unified-toolchain_20261125.124025",
+      "tizen-unified-toolchain_20261127.023012",
+      "tizen-unified-toolchain_20261201.022643"
+    ],
+    "package_selector_is_source_revision_list": true
+  },
+  "host": {
+    "architecture": "x86_64",
+    "gbs": "/usr/bin/gbs",
+    "qemu_aarch64": null,
+    "qemu_aarch64_static": null,
+    "registered_binfmt_interpreter": "/usr/bin/qemu-aarch64-binfmt",
+    "registered_binfmt_interpreter_exists": false,
+    "gbs_profile": "profile.tizen_unified_standard",
+    "gbs_base_repo": "http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261119.042539/repos/standard/packages/",
+    "gbs_unified_repo": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261120.082536/repos/standard/packages/"
+  }
+}

@@ -1,0 +1,1 @@
+The complete binary source/LLVM RPMs and extracted source tree remain in the original workspace at `/home/linhao/lss/LLD_Optimization/experiments/gc_sections_quickbuild_failure/1246354/convergence/`. This GitHub copy includes the report, dependency delta, and both full build logs. The published QuickBuild and RBS URLs in the report provide the upstream artifacts.

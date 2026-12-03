@@ -1,0 +1,13 @@
+{
+  "rpm": "experiments/gc_sections_quickbuild_failure/1246354/convergence/candidate-llvm-22.1.8-3.1.aarch64.rpm",
+  "rpm_sha256": "66306bac8953e4623303daf073e4645ecc72c1824f6e5fc0e407d1a5f10491c1",
+  "name": "llvm",
+  "version": "22.1.8",
+  "release": "3.1",
+  "arch": "aarch64",
+  "vcs": "platform/upstream/llvm#83fc3e2a800afcbf298ecf13e870a3a74dc546e9",
+  "packaged_lld_sha256": "934fa13977bccf17304b30e2f8b70a8de4dc1cd06220c611b16ddb11d0bcc024",
+  "actual_final_link_process_path": "UNKNOWN",
+  "actual_final_link_argv": "UNKNOWN",
+  "response_file": "UNKNOWN"
+}
