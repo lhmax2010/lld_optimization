@@ -12,6 +12,7 @@
 | Phase 3.1 · FFmpeg | 主机链接和离线审计完成，独立评审验收 `PASS_WITH_OPEN_ISSUES` | [报告](research/phase3/PHASE3_1_REPORT.md) · [完整对照口径](research/phase3/FFMPEG_CDSORT_COMPARISON.tsv) |
 | Phase 3.1 L3 · 试验准备 | 已冻结 ELF，核验公开 CABAC oracle，实机另行批准与预检 | [执行与准入计划](research/phase3/PHASE3_L3_EXECUTION_PLAN.md) |
 | Phase 3.1 L3.1 · 设备预检 | 硬件 PMU 门禁失败，0/6 对 pilot，正式 A/B HOLD | [报告与回执](research/phase3/PHASE3_L3_PREFLIGHT_REPORT.md) |
+| Phase 3.1 L3.1 · PMU 根因 | 启动内核缺少 A72 PMUv3 驱动，正式 A/B HOLD | [根因证据](research/phase3/PMU_ROOT_CAUSE_ANALYSIS.md) · [恢复和独立准入](research/phase3/PMU_RECOVERY_PLAN.md) |
 | 后续阶段 | 待单独授权 | [计划](research/phase2/PHASE3_EXECUTION_PLAN.md) |
 
 Phase 3.1 固定 FFmpeg 8.0.1 ARMv7l AutoFDO 对象，仅切换 CDSort。87 条同域节对的加权中点距离下降 77.63%，固定热点页覆盖由 31/6 变为 26/3（4 KiB/64 KiB）。.text、thunk 数量和体积不变。运行期收益为 UNKNOWN。
