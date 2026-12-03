@@ -1,0 +1,70 @@
+{
+  "orderfile_commit": "0aa1b7eb34a3f7ee8b0a67af938eaa7482ab829f",
+  "autofdo_commit": "3f9962d160f1614958d5330a1aa7382d289ccc25",
+  "autofdo_repository": "https://github.com/lhmax2010/autofdo_bolt_agent",
+  "assets": {
+    "workflow/packages/ffmpeg/build/m6_entry_runtime.c": {
+      "role": "entry_recorder",
+      "git_blob": "bb8714bd84bfcbd30751c925c42a7db43863c4ee",
+      "sha256": "2422b3d33f16c598a642971653e6caca715408d254f7cee975e138d99216b5ea"
+    },
+    "workflow/packages/ffmpeg/build/launch-layout.patch": {
+      "role": "collector_and_link_build_flags",
+      "git_blob": "8efc53ac3a86e723a513e2650b8c5a8f6364f5f3",
+      "sha256": "667b2bb9aafd38e76df153e190c95a6af7aea17ed8afc1829651bad8c11ccf7b"
+    },
+    "workflow/afdo_wf/launch_layout.py": {
+      "role": "reused_parser_elf_reader_and_file_mapping",
+      "git_blob": "f7416c2d9146269e557ad0682f090a3244889b11",
+      "sha256": "204af72e753574910cb1444b13cae90f72af6904e733713184ee20177244ffac"
+    },
+    "workflow/afdo_wf/common.py": {
+      "role": "external_parser_dependency",
+      "git_blob": "4820c027b063f418d7b2f2053a34dd848d6ee384",
+      "sha256": "70ef7f77f512e89e98927f461bb4d8b1ee24761d708dc42d17b9b5bbc8e3ef2d"
+    },
+    "workflow/afdo_wf/layout_inference.py": {
+      "role": "owned_by_autofdo_statistics",
+      "git_blob": "0c12de81dddb2c96a5440cea4e2d70487413d706",
+      "sha256": "7a1b2a1be3b860ae2ce7b961ea47a246efd44071d5825cf52da957bdb560f3b9"
+    },
+    "workflow/afdo_wf/layout_relink.py": {
+      "role": "owned_by_autofdo_linking",
+      "git_blob": "150fa99ae9bfe90702d5346e5a523b94f86c5f60",
+      "sha256": "ca53b211430fe52bff87767e38b2b7c1fdeaa68e2e28f2030399c27999ce1d80"
+    },
+    "workflow/afdo_wf/layout_link_provenance.py": {
+      "role": "archive_provenance",
+      "git_blob": "52bc04ad6a435e4937d545b33d25c9f614333f74",
+      "sha256": "ebe8d2483925c06b30bb75cd47f5ba116e2428b957af5ccbd74c911f78ae0c1d"
+    },
+    "docs/workflow/m6/evidence/l2-20261202/process-sources.py": {
+      "role": "median_rank",
+      "git_blob": "3ad75d5d1bed6bc351bc8ab8ebadc0ec09770e08",
+      "sha256": "e3741f5faffbfebf7513062dfb7370b879539cbe1cd713a2872c720292494a6f"
+    },
+    "docs/workflow/m6/evidence/l3-poc-20261203/controller/orders.py": {
+      "role": "chromium_and_ofh_comparison",
+      "git_blob": "baa6a99c4246b8f35500445fc7c1d80a28822a7f",
+      "sha256": "2dd420fdae8f741485c578788b81608fa0148c5a80260b58b8596e9f7fe0c05d"
+    },
+    "docs/workflow/m6/00_design_v0.2.2.md": {
+      "role": "configuration_and_phase_design",
+      "git_blob": "5d6c9f949066d84e3dcf376fb4f5b23e9d1c3163",
+      "sha256": "ad4cc81c5dfbbbe184135f6277251388bcb3b59c442c662b0d7934dc3505ab30"
+    },
+    "docs/workflow/m6/evidence/l3-poc-20261203/controller/chromium_cluster.py": {
+      "role": "existing_m6_variant_tie_break_comparison_only",
+      "git_blob": "82c253ad71dc3ad2b7c3e2740cc5990bd56f9813",
+      "sha256": "1fc1b96196fbe419b98552913e6e5b702227bb5928717d3ca5c41c17e2da0d52"
+    }
+  },
+  "chromium": {
+    "source_commit": "606aa55c7d687518d34b55accc5a71ea0bd28727",
+    "local_path": "workflow/vendor/chromium/cluster.py",
+    "sha256": "fdc8620a709c8e84c7fbfb827fe4247b64a640d19a4dc83b9e08e20c8b640db3",
+    "size_map": null,
+    "license": "BSD-3-Clause",
+    "license_sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b"
+  }
+}
