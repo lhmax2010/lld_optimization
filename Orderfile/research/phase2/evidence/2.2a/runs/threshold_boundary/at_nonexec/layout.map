@@ -1,0 +1,22 @@
+     VMA      LMA     Size Align Out     In      Symbol
+   100b4    100b4       24     4 .note.gnu.build-id
+   100b4    100b4       24     4         <internal>:(.note.gnu.build-id)
+   100d8    100d8   fd0000     1 .rodata
+   100d8    100d8        4     1         /review-inputs/checkout/Orderfile/research/phase2/evidence/2.2a/runs/objects/threshold_at_nonexec/threshold_at_nonexec.o:(.rodata.ordered_marker)
+   100d8    100d8        4     1                 ordered_marker
+   100dc    100dc        4     1         /review-inputs/checkout/Orderfile/research/phase2/evidence/2.2a/runs/objects/threshold_at_nonexec/threshold_at_nonexec.o:(.rodata.before_marker)
+   100dc    100dc        4     1                 before_marker
+   100e0    100e0   fcfff4     1         /review-inputs/checkout/Orderfile/research/phase2/evidence/2.2a/runs/objects/threshold_at_nonexec/threshold_at_nonexec.o:(.rodata.bulk_marker)
+   100e0    100e0   fcfff4     1                 bulk_marker
+  fe00d4   fe00d4        4     1         /review-inputs/checkout/Orderfile/research/phase2/evidence/2.2a/runs/objects/threshold_at_nonexec/threshold_at_nonexec.o:(.rodata.after_marker)
+  fe00d4   fe00d4        4     1                 after_marker
+       0        0       21     1 .ARM.attributes
+       0        0       21     1         /review-inputs/checkout/Orderfile/research/phase2/evidence/2.2a/runs/objects/threshold_at_nonexec/threshold_at_nonexec.o:(.ARM.attributes)
+       0        0       13     1 .comment
+       0        0       13     1         <internal>:(.comment)
+       0        0       a0     4 .symtab
+       0        0       a0     4         <internal>:(.symtab)
+       0        0       4f     1 .shstrtab
+       0        0       4f     1         <internal>:(.shstrtab)
+       0        0       4a     1 .strtab
+       0        0       4a     1         <internal>:(.strtab)

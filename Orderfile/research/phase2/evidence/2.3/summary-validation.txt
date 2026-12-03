@@ -1,0 +1,9 @@
+2.2a: all 671 archived artifact SHA256 values verified
+2.2b: all 559 archived artifact SHA256 values verified
+compiler-rt-22.1.8-1.6.armv7l.receipt.txt: OK
+compiler-rt-22.1.8-2.3.armv7l.receipt.txt: OK
+retained-sysroot-runtime.txt: OK
+13/13 primary groups: 39 receipts checked. Confirmed identical ELF/map/stdout/stderr per group and reproduced TSV measures, link wall medians and peak RSS maxima from retained data.
+4/4 route decisions checked.
+7/7 profile cases: two retained profdata/orderfile receipts agree with the archive.
+51 local references resolve across the three new reports, excluding this self-reference.

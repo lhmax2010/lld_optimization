@@ -1,0 +1,69 @@
+url=https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261030.061318/repos/standard/packages/armv7l/compiler-rt-22.1.8-1.6.armv7l.rpm
+rpm_sha256=1fa2a0fe88ddb5b7ddf48ee9e7d411532bebfef37836dc60e22919a011eb015f
+nevr=compiler-rt-22.1.8-1.6.armv7l
+sourcerpm=llvm-22.1.8-1.6.src.rpm
+vcs=platform/upstream/llvm#f999bd406c0a70fe8107aa992164fe6945c5d46a
+rpm_payload_digest=e98bc31cf1394b1c4a173bae073ad6e0114e732a1e598e7c38c6297eb57b612b
+ digests OK
+
+rpm -qpl (profile entries):
+/usr/lib/clang/22/include/profile
+/usr/lib/clang/22/include/profile/InstrProfData.inc
+/usr/lib/clang/22/include/profile/instr_prof_interface.h
+/usr/lib/clang/22/lib/linux/libclang_rt.profile-arm.a
+
+One member read from RPM cpio to a temporary file with rpm2cpio | cpio --to-stdout.
+archive_sha256=415c9d161a10e99a61eff50d39cb02f3f531f7eb870b1d52ed3acf4e72c2801e
+archive_size_bytes=340386
+
+nm -A --defined-only <archive> (selected symbols):
+InstrProfiling.c.o:00000001 T __llvm_profile_set_timestamp
+InstrProfilingFile.c.o:00000001 T __llvm_profile_write_file
+
+ar p <archive> InstrProfiling.c.o | temporary file then readelf -h -A:
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              REL (Relocatable file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          0 (bytes into file)
+  Start of section headers:          9312 (bytes into file)
+  Flags:                             0x5000000, Version5 EABI
+  Size of this header:               52 (bytes)
+  Size of program headers:           0 (bytes)
+  Number of program headers:         0
+  Size of section headers:           40 (bytes)
+  Number of section headers:         44
+  Section header string table index: 1
+Attribute Section: aeabi
+File Attributes
+  Tag_conformance: "2.09"
+  Tag_CPU_arch: v7
+  Tag_CPU_arch_profile: Application
+  Tag_ARM_ISA_use: Yes
+  Tag_THUMB_ISA_use: Thumb-2
+  Tag_FP_arch: VFPv3
+  Tag_Advanced_SIMD_arch: NEONv1
+  Tag_ABI_PCS_R9_use: V6
+  Tag_ABI_PCS_RW_data: PC-relative
+  Tag_ABI_PCS_RO_data: PC-relative
+  Tag_ABI_PCS_GOT_use: GOT-indirect
+  Tag_ABI_PCS_wchar_t: 4
+  Tag_ABI_FP_denormal: Needed
+  Tag_ABI_FP_exceptions: Unused
+  Tag_ABI_FP_number_model: IEEE 754
+  Tag_ABI_align_needed: 8-byte
+  Tag_ABI_align_preserved: 8-byte, except leaf SP
+  Tag_ABI_enum_size: int
+  Tag_ABI_optimization_goals: Prefer Size
+  Tag_CPU_unaligned_access: v6
+  Tag_ABI_FP_16bit_format: IEEE 754
+
+readelf -WhA <archive> (all members):
+members=19 ELF32=19 ARM=19 little_endian=19 EABI5=19 explicit_Tag_ABI_VFP_args=0

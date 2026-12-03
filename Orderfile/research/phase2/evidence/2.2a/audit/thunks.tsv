@@ -1,0 +1,9 @@
+group	caller	relocation	target	source_va	target_va	target_raw_st_value	direct_displacement_pc4	branch_destination	branch_destination_va	thunk_bytes	kind
+A1	range_src	R_ARM_THM_JUMP24	range_dst	131372	16912710	16912711	16781334	__Thumbv7ABSLongThunk_range_dst	131376	10	RANGE
+A1	thumb_jump	R_ARM_THM_JUMP24	arm_target	16912720	16912724	16912724	0	__Thumbv7ABSLongThunk_arm_target	16912700	10	INTERWORKING
+A2	range_src	R_ARM_THM_JUMP24	range_dst	131372	131376	131377	0	range_dst	131376	0	DIRECT
+A2	thumb_jump	R_ARM_THM_JUMP24	arm_target	16912708	16912712	16912712	0	__Thumbv7ABSLongThunk_arm_target	16912692	10	INTERWORKING
+B0	range_src	R_ARM_THM_JUMP24	range_dst	131368	16912714	16912715	16781342	__Thumbv7ABSLongThunk_range_dst	131380	10	RANGE
+B0	thumb_jump	R_ARM_THM_JUMP24	arm_target	16912720	16912724	16912724	0	__Thumbv7ABSLongThunk_arm_target	16912704	10	INTERWORKING
+B1	range_src	R_ARM_THM_JUMP24	range_dst	131376	131380	131381	0	range_dst	131380	0	DIRECT
+B1	thumb_jump	R_ARM_THM_JUMP24	arm_target	16912708	16912712	16912712	0	__Thumbv7ABSLongThunk_arm_target	16912696	10	INTERWORKING

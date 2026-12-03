@@ -1,0 +1,8 @@
+../../validator/capabilities.py: OK
+../../validator/cgprofile.py: OK
+../../validator/elf.py: OK
+../../validator/extended.py: OK
+../../validator/layout.py: OK
+../../validator/run_acceptance.py: OK
+../../validator/run_extended_acceptance.py: OK
+../../validator/validate.py: OK

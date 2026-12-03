@@ -1,0 +1,19 @@
+{
+  "status": "BYTE_IDENTICAL",
+  "groups": {
+    "E1": {
+      "phase0.tsv": "49223f017dea8e08682134813afb408f5393bf419eb6b9381d3b24ba8006cf0b",
+      "report.json": "8768cc10ea0858c885de503a594b08d4ff690f52030b598f5c3579433ec822cc",
+      "REPORT.md": "5fe75fe7f739549125f508058f6eb49dd6de87f14b66c86ae24cfd705c31d676",
+      "entries.tsv": "705001aded4532448d8f8b9ae6ad5ee6a282e08dcec4dcc1a994a150b23c917e",
+      "cgprofile.tsv": "89c0bc53e2746af400b513d3da5a4aa09f5dbbca7ff17a480ea53299cf8b82fe"
+    },
+    "F0": {
+      "phase0.tsv": "49223f017dea8e08682134813afb408f5393bf419eb6b9381d3b24ba8006cf0b",
+      "report.json": "06a9da2676231bb465ca70734d37d418b4b202b986f5f12dfc942877a67f78bb",
+      "REPORT.md": "fc5d8a93844ae6c7289525557ef4408b0caab50ce7eafab11c3005ccd6b8145a",
+      "entries.tsv": "b9dd7d61a3da2675df01aa4c5541614a073d95f50677ef5691a49c66a6233e9d",
+      "cgprofile.tsv": "89c0bc53e2746af400b513d3da5a4aa09f5dbbca7ff17a480ea53299cf8b82fe"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# Orderfile 与 LLVM 代码布局研究
+
+本目录归档 LLVM/LLD 22.1.8、ARMv7l Thumb-2 与 AArch64 的布局设计、Validator v0 和受控实验。公开证据覆盖 Phase 1、Phase 2 和 Phase 3.1。当前阶段、门禁和下一阶段入口见[项目状态](STATUS.md)。
+
+## 独立 Review 入口
+
+| 目的 | 阅读入口 |
+|---|---|
+| 设计、算法和验收门禁 | [v1.2 设计](Tizen_LLVM_Orderfile_Design_CN_v1.2.md) · [v1.1](Tizen_LLVM_Orderfile_Design_CN_v1.1.md) · [v1.0](Tizen_LLVM_Orderfile_Design_CN.md) |
+| 核对源码身份、适用范围与假设 | [Phase 1 结项](research/phase1/PHASE1_FINAL_REPORT.md) · [源码证据矩阵](research/phase1/SOURCE_EVIDENCE_MATRIX.md) · [开放问题](research/phase1/OPEN_ISSUES.md) |
+| 核对算法与工具能力 | [Phase 2 结项](research/phase2/PHASE2_FINAL_REPORT.md) · [Validator v0](research/phase2/validator/README.md) · [原生布局 TSV](research/phase2/NATIVE_LAYOUT_EVALUATION.tsv) |
+| 核对真实组件的单变量归因 | [Phase 3.1 FFmpeg](research/phase3/PHASE3_1_REPORT.md) · [对照 TSV](research/phase3/FFMPEG_CDSORT_COMPARISON.tsv) · [CGProfile](research/phase3/CGPROFILE_EFFECTIVENESS.md) · [Thunk 与体积](research/phase3/THUNK_AND_SIZE_ANALYSIS.md) |
+| 核对公开材料完整性 | [公开范围、目录与校验](PUBLIC_ARCHIVE.md) |
+
+## 归档流程
+
+本项目的永久公开归档位于 [GitHub main](https://github.com/lhmax2010/lld_optimization/tree/main/Orderfile)。每次归档先检查拟提交内容和 staged 路径，所有变更必须位于 `Orderfile/`，再直接提交并以 fast-forward push 到 `main`。直接 push 失败即停止并报告。禁止 PR、Draft PR、临时提交分支及 force push。
+
+公开归档保留相对目录、可发布的分析与原始证据哈希。提交人需逐次排除保密资料、凭据、未经授权的源码、产品数据及大体积二进制。推送后核对远端 commit、文件列表和变更范围。

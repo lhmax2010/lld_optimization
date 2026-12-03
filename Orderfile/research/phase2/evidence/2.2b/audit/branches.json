@@ -1,0 +1,37 @@
+{
+  "A1": {
+    "caller": "res_from",
+    "displacement_thumb_pc4": 69648,
+    "final_is_direct": true,
+    "relocation": "R_ARM_THM_JUMP24",
+    "target": "res_to"
+  },
+  "A2": {
+    "caller": "res_from",
+    "displacement_thumb_pc4": 0,
+    "final_is_direct": true,
+    "relocation": "R_ARM_THM_JUMP24",
+    "target": "res_to"
+  },
+  "E0": {
+    "caller": "res_from",
+    "displacement_thumb_pc4": 69636,
+    "final_is_direct": true,
+    "relocation": "R_ARM_THM_JUMP24",
+    "target": "res_to"
+  },
+  "E1": {
+    "caller": "res_from",
+    "displacement_thumb_pc4": 0,
+    "final_is_direct": true,
+    "relocation": "R_ARM_THM_JUMP24",
+    "target": "res_to"
+  },
+  "F0": {
+    "caller": "res_from",
+    "displacement_thumb_pc4": 69640,
+    "final_is_direct": true,
+    "relocation": "R_ARM_THM_JUMP24",
+    "target": "res_to"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "raw_argv": {
+    "path": "/review-inputs/checkout/Orderfile/research/phase3/evidence/links/R-A1/r1/ld.argv.json",
+    "sha256": "4d8b8166875d417b7628291ee39fcb83de8d9228691baf68176f6db109dcbc36"
+  },
+  "validator_argv": {
+    "path": "/review-inputs/checkout/Orderfile/research/phase3/evidence/audit/R-A1/validator-archive-paths.argv.json",
+    "sha256": "49cc623eed1e9a7b33f7fe3679ea7237202c28479d63bb072a3c4da279827d7f"
+  },
+  "relocated_output_values": [
+    {
+      "index": 11,
+      "recorded": "/review-inputs/ffmpeg-replay/work/result.elf",
+      "archived": "/review-inputs/checkout/Orderfile/research/phase3/evidence/links/R-A1/r1/result.elf"
+    },
+    {
+      "index": 434,
+      "recorded": "--Map=/review-inputs/ffmpeg-replay/work/layout.map",
+      "archived": "--Map=/review-inputs/checkout/Orderfile/research/phase3/evidence/links/R-A1/r1/layout.map"
+    }
+  ],
+  "captured_output_hashes": {
+    "result.elf": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120",
+    "layout.map": "e587f1ecc377e5d772197173f1fe83d837f8c4d2e375aff1dbae1301673168ee",
+    "link.d": "3f8237a59bc41dc50830e77d49a688fe451a1a5c4eb7520beee90f25981bb425",
+    "ld.stdout.txt": "b4883124b1b0f13b81ed826e47f7c591ef411510decc288e25d838dde3d69eeb",
+    "ld.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dependency-paths.json": "2bae895bd8218023943013a31b560ad9e97cd2b4b2bee129ad810a3723ec08ff"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "needed": true,
+  "soname": true,
+  "dynsymbols": true,
+  "relr": true,
+  "bind_now": true,
+  "relro": true,
+  "gnu_stack": true,
+  "load_align": true,
+  "elf_identity": true,
+  "elf_attributes": true,
+  "versions_defined": true,
+  "versions_required": true
+}

@@ -1,0 +1,9 @@
+fixture	comparison	text_bytes	thunk_count	thunk_bytes	passed
+core	A2-A1	0	0	0	True
+core	B0-A1	0	0	0	True
+core	B1-A1	0	0	0	True
+core	B1-B0	0	0	0	True
+stress	A2-A1	-12	-1	-10	True
+stress	B0-A1	0	0	0	True
+stress	B1-A1	-12	-1	-10	True
+stress	B1-B0	-12	-1	-10	True

@@ -1,0 +1,70 @@
+{
+  "core/A1": [
+    "pin_left",
+    "hot_from",
+    "cold_gap",
+    "hot_to",
+    "pin_right",
+    "icf_left"
+  ],
+  "core/A2": [
+    "hot_from",
+    "hot_to",
+    "icf_left",
+    "pin_left",
+    "cold_gap",
+    "pin_right"
+  ],
+  "core/B0": [
+    "pin_right",
+    "pin_left",
+    "hot_from",
+    "cold_gap",
+    "hot_to",
+    "icf_left"
+  ],
+  "core/B1": [
+    "pin_right",
+    "pin_left",
+    "hot_from",
+    "hot_to",
+    "icf_left",
+    "cold_gap"
+  ],
+  "stress/A1": [
+    "pin_left",
+    "range_src",
+    "gap_pad",
+    "range_dst",
+    "pin_right",
+    "thumb_jump",
+    "arm_target"
+  ],
+  "stress/A2": [
+    "pin_left",
+    "range_src",
+    "range_dst",
+    "gap_pad",
+    "pin_right",
+    "thumb_jump",
+    "arm_target"
+  ],
+  "stress/B0": [
+    "range_src",
+    "pin_right",
+    "pin_left",
+    "gap_pad",
+    "range_dst",
+    "thumb_jump",
+    "arm_target"
+  ],
+  "stress/B1": [
+    "pin_right",
+    "pin_left",
+    "range_src",
+    "range_dst",
+    "gap_pad",
+    "thumb_jump",
+    "arm_target"
+  ]
+}

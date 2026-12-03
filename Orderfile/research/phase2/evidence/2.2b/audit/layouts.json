@@ -1,0 +1,57 @@
+{
+  "A1": [
+    "boot_a",
+    "res_from",
+    "gap_blob",
+    "boot_b",
+    "pair_head",
+    "pair_tail",
+    "boot_leaf.llvm.42",
+    "res_to",
+    "tail_end"
+  ],
+  "A2": [
+    "res_from",
+    "res_to",
+    "boot_a",
+    "gap_blob",
+    "boot_b",
+    "pair_head",
+    "pair_tail",
+    "boot_leaf.llvm.42",
+    "tail_end"
+  ],
+  "E0": [
+    "boot_b",
+    "pair_head",
+    "pair_tail",
+    "boot_a",
+    "res_from",
+    "gap_blob",
+    "boot_leaf.llvm.42",
+    "res_to",
+    "tail_end"
+  ],
+  "E1": [
+    "boot_b",
+    "pair_head",
+    "pair_tail",
+    "boot_a",
+    "res_from",
+    "res_to",
+    "gap_blob",
+    "boot_leaf.llvm.42",
+    "tail_end"
+  ],
+  "F0": [
+    "boot_b",
+    "boot_a",
+    "boot_leaf.llvm.42",
+    "res_from",
+    "gap_blob",
+    "pair_head",
+    "pair_tail",
+    "res_to",
+    "tail_end"
+  ]
+}

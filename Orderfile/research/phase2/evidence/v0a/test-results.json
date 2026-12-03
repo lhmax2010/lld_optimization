@@ -1,0 +1,44 @@
+[
+  {
+    "id": "V01",
+    "result": "PASS",
+    "scope": "retained Native/ThinLTO A/B + derived text",
+    "details": "Both A/B layouts and missing diagnostics agree. Duplicate/inline comment and boundary checks exercised offline."
+  },
+  {
+    "id": "V02",
+    "result": "PASS",
+    "scope": "retained promotion A/B and FFmpeg debuginfo + rank unit test",
+    "details": "Exact promotion moves. Bare name warned. Two real STB_LOCAL definitions retained; equal ranks excluded."
+  },
+  {
+    "id": "V05",
+    "result": "PASS",
+    "scope": "retained ELF alias negative + derived map/log positive",
+    "details": "Address alone stays unknown for ICF. Explicit fold + two map names produces one section at earliest rank."
+  },
+  {
+    "id": "V09",
+    "result": "PASS",
+    "scope": "retained argv/help + derived flag-order cases",
+    "details": "Default/override/BP selection evidence checked. Residual graph effect and CDSort ranks remain UNKNOWN."
+  },
+  {
+    "id": "V11",
+    "result": "PASS",
+    "scope": "retained map, final ELF, object + derived ISD receipt",
+    "details": "Unknown without receipt. Two known ISDs compare one intra-domain pair. ET_REL and .init/.fini excluded."
+  },
+  {
+    "id": "V13",
+    "result": "PASS",
+    "scope": "retained matched/foreign debuginfo + manifest negatives",
+    "details": "Build ID and debuglink validated on positive pair. Mismatched pair, expected ID, bad hash and empty list block."
+  },
+  {
+    "id": "REPRO",
+    "result": "PASS",
+    "scope": "fresh CLI subprocesses",
+    "details": "14 manifests x two replays, 42 distinct files byte-identical."
+  }
+]

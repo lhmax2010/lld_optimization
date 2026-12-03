@@ -1,0 +1,47 @@
+[
+  {
+    "evidence": "Locked sources, tool identity and profile/name bytes before assembly",
+    "status": "PASS",
+    "test": "G0"
+  },
+  {
+    "evidence": "Native decode, truncation, cap, order sensitivity, two replays each",
+    "status": "PASS",
+    "test": "Temporal"
+  },
+  {
+    "evidence": "Exact layout and comparison controls for A1/A2/E0/E1/F0",
+    "status": "PASS",
+    "test": "Matrix"
+  },
+  {
+    "evidence": "E0/E1 matched rank preserved; actual residual pair moved with CDSort only",
+    "status": "PASS",
+    "test": "V09 residual"
+  },
+  {
+    "evidence": "F0 real 3 section/12B startup aggregate. Empty trace gives A1 bytes; absent profile and conflicting text graph rejected",
+    "status": "PASS",
+    "test": "V10 BP"
+  },
+  {
+    "evidence": "All five gates, zero thunk. Retained input Thumb relocation and direct final branches verified",
+    "status": "PASS",
+    "test": "Size and branch"
+  },
+  {
+    "evidence": "All three ELF/map/stdout/stderr hashes agree within each primary group",
+    "status": "PASS",
+    "test": "Repeat link"
+  },
+  {
+    "evidence": "Static compiler/root checks only, compiler-rt archive missing in inspected resource dir",
+    "status": "BLOCKED",
+    "test": "ARM32 Temporal runtime"
+  },
+  {
+    "evidence": "No replay or product-level acceptance run",
+    "status": "OUT_OF_SCOPE",
+    "test": "BP membership replay or product"
+  }
+]

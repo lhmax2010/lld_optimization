@@ -1,0 +1,52 @@
+{
+  "project": "FFmpeg 8.0.1 ARMv7l Thumb-2 softfp, libavcodec only",
+  "status": "PASS",
+  "source_commit": "5fe76358596f66e955f005094e6f34ca525ab23d",
+  "cwd": "/review-inputs/ffmpeg-replay/build",
+  "tool_wrapper": [
+    "/review-inputs/llvm-toolchain/usr/lib64/ld-linux-x86-64.so.2",
+    "--library-path",
+    "/review-inputs/llvm-toolchain/usr/lib64",
+    "/review-inputs/llvm-toolchain/usr/bin/ld.lld"
+  ],
+  "sysroot": "/review-inputs/ffmpeg-sysroot",
+  "profile_sha256": "bab0130ccf4b72952092cfbdcd0c19b820bb2e85cb7843d9ecff667225be8485",
+  "controlled_options": {
+    "icf": "none",
+    "gc_sections": false,
+    "lto": "367 ARM ET_REL, no bitcode or backend",
+    "relr": "none",
+    "bp": "off",
+    "orderfile": "none",
+    "page_alignment_bytes": 4096,
+    "max_link_threads": 1
+  },
+  "order": [
+    "R-A1",
+    "R-A2",
+    "R-A2",
+    "R-A1",
+    "R-A1",
+    "R-A2"
+  ],
+  "cpu": 0,
+  "limits": {
+    "wall_seconds_per_link": 30,
+    "peak_rss_kib_per_link": 1048576,
+    "vsize_limit_kib": 2097152,
+    "minimum_scratch_available_gib": 1,
+    "builds": 0,
+    "maximum_links": 6
+  },
+  "gates": {
+    "candidate_text_delta_max": 0,
+    "candidate_thunk_count_delta_max": 0,
+    "candidate_thunk_bytes_delta_max": 0,
+    "unexplained_new_thunk_kind": "HOLD",
+    "abi_public_exports_dependencies": "no unexplained difference",
+    "effective_layout": "at least one positive canonical same-ISD edge and placement change",
+    "repetitions": "3 per variant; within variant ELF/map/trace/diagnostics/dependency hashes match"
+  },
+  "hot_proxy": "highest weights among eligible live positive same-ISD edges; tie by input section identity, minimal prefix covering >=80% of eligible weight. Fixed endpoint input section union, use 4096/65536 VA/file pages. Also report all eligible endpoint sections.",
+  "attribution": "Pair differs only in last sort arg. Historical abbreviated LD means argv reconstructed from retained make config and pinned cross-driver dry run. Fixed 4 KiB max page size from legacy PT_LOAD; ARM LLD default 64 KiB. No claim of byte-exact historical link."
+}

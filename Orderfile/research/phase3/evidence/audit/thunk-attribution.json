@@ -1,0 +1,18 @@
+{
+  "R-A1": {
+    "verified_interworking_thunks": 22,
+    "known_range_only_thunks": 0,
+    "sites": 147,
+    "relocations": {
+      "R_ARM_THM_JUMP24": 147
+    }
+  },
+  "R-A2": {
+    "verified_interworking_thunks": 22,
+    "known_range_only_thunks": 0,
+    "sites": 147,
+    "relocations": {
+      "R_ARM_THM_JUMP24": 147
+    }
+  }
+}

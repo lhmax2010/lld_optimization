@@ -1,0 +1,37 @@
+[
+  {
+    "id": "V01/V09",
+    "scope": "real native matched layout and CDSort precedence",
+    "status": "PASS"
+  },
+  {
+    "id": "V04/V05",
+    "scope": "real GC-discarded and ICF alias diagnoses for this fixture",
+    "status": "PASS"
+  },
+  {
+    "id": "V07",
+    "scope": "real ARM ET_REL graph, no-graph control; ThinLTO backend remains out of scope",
+    "status": "PASS"
+  },
+  {
+    "id": "V08/V11",
+    "scope": "real same/cross-output and cross-ISD, canonical, GC, zero and self",
+    "status": "PASS"
+  },
+  {
+    "id": "V12",
+    "scope": "real range/interworking branches, separate below/at/above/nonexec threshold controls",
+    "status": "PASS"
+  },
+  {
+    "id": "REPRO",
+    "scope": "three measured primary copies have identical ELF and map hashes per variant",
+    "status": "PASS"
+  },
+  {
+    "id": "Other variant-specific BLOCKED",
+    "scope": "V04 COMDAT/extraction, V06, V07 ThinLTO/RELA/CREL, V10 Temporal BP and product adoption",
+    "status": "BLOCKED"
+  }
+]

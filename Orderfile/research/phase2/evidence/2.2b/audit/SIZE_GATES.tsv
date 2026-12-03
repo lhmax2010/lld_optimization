@@ -1,0 +1,6 @@
+comparison	text_bytes	thunk_count	thunk_bytes	passed
+A2-A1	0	0	0	True
+E0-A1	0	0	0	True
+E1-A1	0	0	0	True
+F0-A1	0	0	0	True
+E1-E0	0	0	0	True

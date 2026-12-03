@@ -1,0 +1,128 @@
+[
+  {
+    "case": "v0a-suite",
+    "detail": "All six core tests and their replays reran from the retained inputs.",
+    "scope": "CORE_SUITE",
+    "status": "PASS"
+  },
+  {
+    "case": "v0a-archive",
+    "detail": "14 original manifests, 42 byte-identical outputs, 4 rejection cases.",
+    "scope": "FROZEN_BASELINE",
+    "status": "PASS"
+  },
+  {
+    "case": "V03-promotion",
+    "detail": "Local live leaf provenance follows bitcode module hash and exact backend row.",
+    "scope": "REAL_PLUS_NEGATIVE",
+    "status": "PASS"
+  },
+  {
+    "case": "V03-phase0",
+    "detail": "Native & ThinLTO validate 16/16 bytes. ICF aliases share a single code span. Unknown range invalidates complete ratio.",
+    "scope": "REAL_RANGES_DERIVED_PHASES",
+    "status": "PASS"
+  },
+  {
+    "case": "V03-shared-section",
+    "detail": "Different function addresses in one input section count as one layout unit.",
+    "scope": "REAL_ELF_DERIVED_SHARED_MAP",
+    "status": "PASS"
+  },
+  {
+    "case": "V03-inline",
+    "detail": "Fully inlined requires an explicit record. Shared range handled by canonical section.",
+    "scope": "DERIVED_EVENTS",
+    "status": "PASS"
+  },
+  {
+    "case": "V04-classes",
+    "detail": "COMDAT and archive decisions require explicit records. ELF ABS is direct.",
+    "scope": "DERIVED_EVENTS_AND_REAL_ABS",
+    "status": "PASS"
+  },
+  {
+    "case": "V06",
+    "detail": "Parent/helper/fragment associated separately. Names alone stay UNKNOWN.",
+    "scope": "DERIVED_EVENTS",
+    "status": "PASS"
+  },
+  {
+    "case": "V06-execution",
+    "detail": "No matching ARM/AArch64 Outliner/MFS toggle or ARM32 rejection log.",
+    "scope": "NO_RETAINED_PAIR",
+    "status": "BLOCKED"
+  },
+  {
+    "case": "V04-gc",
+    "detail": "GC removal classified via explicit log + original section/symbol. Omitted name stays UNKNOWN.",
+    "scope": "DERIVED_LOG_REAL_OBJECT",
+    "status": "PASS"
+  },
+  {
+    "case": "V04-link",
+    "detail": "No paired GC/COMDAT/extraction link with full diagnostic provenance.",
+    "scope": "NO_RETAINED_PAIR",
+    "status": "BLOCKED"
+  },
+  {
+    "case": "ICF-import",
+    "detail": "An explicit ICF original section supports the alias. Final UND is observed separately from input/link resolution.",
+    "scope": "DERIVED_ICF_REAL_FINAL_IMPORT",
+    "status": "PASS"
+  },
+  {
+    "case": "V07",
+    "detail": "89 records, 178 relocations, weight 305. Invalid input differs from absent and bitcode.",
+    "scope": "REAL_ELF_REL_AND_DERIVED_INVALID_CREL",
+    "status": "PASS"
+  },
+  {
+    "case": "V07-thinlto",
+    "detail": "No retained ThinLTO CGProfile backend or real RELA/CREL product sample.",
+    "scope": "NO_RETAINED_BACKEND_OBJECT",
+    "status": "BLOCKED"
+  },
+  {
+    "case": "V08",
+    "detail": "Canonical pair merging, GC/ICF, zero/self, cross-output vs cross-ISD and UNKNOWN independently exercised.",
+    "scope": "DERIVED_GRAPH",
+    "status": "PASS"
+  },
+  {
+    "case": "V08-effect",
+    "detail": "FFmpeg final glyphs do not prove canonical graph or actual sorter ranks.",
+    "scope": "NO_RETAINED_LINK_RESOLUTION",
+    "status": "BLOCKED"
+  },
+  {
+    "case": "V10",
+    "detail": "BP branch precedence, required profile and conflicts classified. No membership/replay.",
+    "scope": "DERIVED_ARGV_LOCKED_SOURCE",
+    "status": "PASS"
+  },
+  {
+    "case": "V10-link",
+    "detail": "No observed BP link on the locked fixture.",
+    "scope": "NO_RETAINED_TEMPORAL_LINK",
+    "status": "BLOCKED"
+  },
+  {
+    "case": "V12",
+    "detail": "ISD threshold/control and direct branch constraints checked with derived inputs. Read retained .ARM.exidx.",
+    "scope": "REAL_ELF_DERIVED_BRANCH_MODEL",
+    "status": "PASS"
+  },
+  {
+    "case": "V12-link",
+    "detail": "No range/interworking paired artifact with exact relocations and final thunk attribution.",
+    "scope": "NO_RETAINED_RELOCATION_PAIR",
+    "status": "BLOCKED"
+  },
+  {
+    "case": "v0b-replay",
+    "detail": "14 manifests, 70 outputs, two identical replays.",
+    "scope": "FRESH_CLI",
+    "status": "PASS"
+  }
+]

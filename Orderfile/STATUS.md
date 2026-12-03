@@ -1,0 +1,17 @@
+# Orderfile 项目状态
+
+归档日期 2026-12-02。阶段报告保留当时的决策和证据口径。本表记录当前边界。
+
+| 工作包 | 状态 | 可独立复核的证据 |
+|---|---|---|
+| Phase 1 · WP1.1–1.5 | 静态调研结项，`PASS_WITH_OPEN_ISSUES` | [报告](research/phase1/PHASE1_FINAL_REPORT.md) · [技术决策](research/phase1/WP1.5_TECHNICAL_DECISION.md) · [证据矩阵](research/phase1/SOURCE_EVIDENCE_MATRIX.md) |
+| Phase 2.1 · Validator v0 | 已验收并冻结 | [结果](research/phase2/VALIDATOR_V0_REPORT.md) · [接口和源码](research/phase2/validator/README.md) |
+| Phase 2.2a · Native | ARMv7l 固定夹具验证显式优先、残余 CDSort、ISD 和 thunk；`PASS_WITH_OPEN_ISSUES` | [报告](research/phase2/PHASE2_2A_REPORT.md) · [测试](research/phase2/evidence/2.2a/audit/TEST_RESULTS.tsv) |
+| Phase 2.2b · Temporal/BP | 合成 trace 已验证 Offline/Native BP；`PASS_WITH_OPEN_ISSUES` | [报告](research/phase2/PHASE2_2B_REPORT.md) · [对照](research/phase2/evidence/2.2b/audit/BP_COMPARISON.tsv) |
+| Phase 2.3 · 结项 | Phase 2 正式验收 `PASS_WITH_OPEN_ISSUES` | [报告](research/phase2/PHASE2_FINAL_REPORT.md) · [ARM32 Runtime 缺口](research/phase2/ARM32_TEMPORAL_RUNTIME_GAP.md) |
+| Phase 3.1 · FFmpeg | 主机链接和离线审计完成，验收建议 `PASS_WITH_OPEN_ISSUES` | [报告](research/phase3/PHASE3_1_REPORT.md) · [完整对照口径](research/phase3/FFMPEG_CDSORT_COMPARISON.tsv) |
+| 后续阶段 | 待单独授权 | [计划](research/phase2/PHASE3_EXECUTION_PLAN.md) |
+
+Phase 3.1 固定 FFmpeg 8.0.1 ARMv7l AutoFDO 对象，仅切换 CDSort。87 条同域节对的加权中点距离下降 77.63%，固定热点页覆盖由 31/6 变为 26/3（4 KiB/64 KiB）。.text、thunk 数量和体积不变。运行期收益为 UNKNOWN。
+
+真实 ARM32 Temporal Runtime、FFmpeg 实机 A/B、下游产品匹配和性能各自需要配套实物。Phase 3.1 只建议待审批的 FFmpeg L3。 [开放问题](research/phase1/OPEN_ISSUES.md) · [公开证据边界](PUBLIC_ARCHIVE.md)

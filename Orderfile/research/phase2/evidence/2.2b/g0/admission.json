@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-02T12:00:01.884546+00:00",
+  "checks": {
+    "authorized_phase_2_2b_and_prior_acceptance": true,
+    "start_without_generated_outputs": true,
+    "frozen_validator_unchanged": true,
+    "archive_checksums_match": true,
+    "reuse_prior_linker_mc_libLlvm": true,
+    "required_tool_versions": true,
+    "ARM_target": true,
+    "profile_and_link_flags": true,
+    "resources": true
+  },
+  "scope": "synthetic profiles + local ARM32 links only",
+  "host_available_kib": 15630340,
+  "free_bytes": 120311312384
+}

@@ -1,0 +1,47 @@
+metric	unit	R-A1	R-A2	delta_on_minus_off	evidence_or_scope
+link_input_direct_objects	objects	367	367	0	evidence/g0/link-input-lock.json; 363 FFmpeg and 4 CRT
+link_input_archive_members	objects	12	12	0	evidence/audit/archive-members.json; same libgcc.a members
+linked_dependencies	paths	379	379	0	evidence/links/{variant}/r1/dependency-paths.json; ordered trace identical
+cgprofile_input_objects	objects	19	19	0	evidence/audit/cgprofile-objects.tsv; graph files present, not consumed on OFF
+cgprofile_input_raw_records	records	152	152	0	evidence/audit/cgprofile-objects.tsv
+cgprofile_input_raw_relocations	R_ARM_NONE	304	304	0	2 per record; Validator v0
+cgprofile_input_raw_weight	weight	1554	1554	0	evidence/audit/graph-metrics.json
+cgprofile_shared_import_records	records	65	65	0	evidence/audit/graph-metrics.json and hashed resolution receipts
+cgprofile_shared_import_weight	weight	248	248	0	evidence/audit/graph-metrics.json
+cgprofile_common_eligible_pairs	ordered pairs	87	87	0	evidence/audit/weighted-edges.tsv; positive, different live sections, same ISD; OFF as reference
+cgprofile_common_eligible_weight	weight	1306	1306	0	same fixed pair set
+cgprofile_actual_internal_rank	rank	UNKNOWN	UNKNOWN	NA	LLD has no per-section CDSort rank receipt
+weighted_midpoint_distance_sum	B x weight	197195230	44118446	-153076784	evidence/audit/weighted-edges.tsv; LLD midpoint is a modeled callsite
+weighted_start_distance_sum	B x weight	209149264	38812908	-170336356	evidence/audit/weighted-edges.tsv; LLD midpoint is a modeled callsite
+weighted_midpoint_distance_mean	B	150991.753	33781.352	-117210.401	evidence/audit/weighted-edges.tsv; LLD midpoint is a modeled callsite
+weighted_start_distance_mean	B	160144.919	29718.919	-130426.000	evidence/audit/weighted-edges.tsv; LLD midpoint is a modeled callsite
+adjacent_pairs	pairs	13	35	22	evidence/audit/weighted-edges.tsv; LLD midpoint is a modeled callsite
+exec_va_pages_4096	pages	826	826	0	evidence/audit/{graph,size}-metrics.json; entire executable PT_LOAD
+exec_file_pages_4096	pages	826	826	0	evidence/audit/{graph,size}-metrics.json; entire executable PT_LOAD
+exec_va_pages_65536	pages	53	53	0	evidence/audit/{graph,size}-metrics.json; entire executable PT_LOAD
+exec_file_pages_65536	pages	53	53	0	evidence/audit/{graph,size}-metrics.json; entire executable PT_LOAD
+hot_va_pages_4096	pages	31	26	-5	evidence/audit/{graph,size}-metrics.json; fixed top-80%-weight prefix endpoints
+hot_file_pages_4096	pages	31	26	-5	evidence/audit/{graph,size}-metrics.json; fixed top-80%-weight prefix endpoints
+hot_va_pages_65536	pages	6	3	-3	evidence/audit/{graph,size}-metrics.json; fixed top-80%-weight prefix endpoints
+hot_file_pages_65536	pages	6	3	-3	evidence/audit/{graph,size}-metrics.json; fixed top-80%-weight prefix endpoints
+all_va_pages_4096	pages	74	46	-28	evidence/audit/{graph,size}-metrics.json; all eligible endpoints
+all_file_pages_4096	pages	74	46	-28	evidence/audit/{graph,size}-metrics.json; all eligible endpoints
+all_va_pages_65536	pages	9	4	-5	evidence/audit/{graph,size}-metrics.json; all eligible endpoints
+all_file_pages_65536	pages	9	4	-5	evidence/audit/{graph,size}-metrics.json; all eligible endpoints
+text_bytes	B	3372792	3372792	0	evidence/audit/size-metrics.json; wall/RSS from three links per group
+text_padding_bytes	B	1098	1098	0	evidence/audit/size-metrics.json; wall/RSS from three links per group
+thunk_count	thunks	22	22	0	evidence/audit/size-metrics.json; wall/RSS from three links per group
+thunk_bytes	B	264	264	0	evidence/audit/size-metrics.json; wall/RSS from three links per group
+arm_exidx_bytes	B	10872	10968	96	evidence/audit/size-metrics.json; wall/RSS from three links per group
+arm_extab_bytes	B	1472	1472	0	evidence/audit/size-metrics.json; wall/RSS from three links per group
+elf_bytes	B	23422660	23422724	64	evidence/audit/size-metrics.json; wall/RSS from three links per group
+link_wall_ms_median	ms	70.957	72.966	2.009	evidence/audit/size-metrics.json; wall/RSS from three links per group
+link_peak_rss_kib_max	KiB	141332	141640	308	evidence/audit/size-metrics.json; wall/RSS from three links per group
+range_only_thunks	thunks	0	0	0	evidence/audit/thunk-attribution.json
+interworking_thunks	thunks	22	22	0	linked Thumb branch to ARM PLT verified
+interworking_sites	sites	147	147	0	evidence/audit/{variant}/thunk-callers.tsv
+unwind_table_entries	entries	1359	1371	12	evidence/audit/unwind-coverage.json; effective descriptor unchanged per input text range
+static_abi_contract	state	MATCH	MATCH	NA	evidence/audit/abi-contract-match.json
+runtime_results	state	UNKNOWN	UNKNOWN	NA	No runtime execution, device, RPM, or image A/B in Phase 3.1
+build_id	identity	9d619e93c73f382f526b1ba153cdb5095dcd080a	7aa9121102477a7eb55c96b6dd4fa8928e6792e1	NA	evidence/links/{variant}/r1/hashes.json
+elf_sha256	identity	6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120	814c26881519145d30d99e0699f41920c07b7a57fbd9eb779866a6895aa8d8b9	NA	evidence/links/{variant}/r1/hashes.json

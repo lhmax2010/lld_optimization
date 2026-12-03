@@ -1,0 +1,67 @@
+{
+  "no_graph_elf_sha256": "d725c35c37c19ed9f4ceda2360acf53ae2d13dbb22032c355f4316bb9ff351d0",
+  "threshold": {
+    "above": {
+      "bytes": 16580609,
+      "executable": true,
+      "icf_all_bytes": 16580601,
+      "ordered": [
+        "before_marker",
+        "ordered_marker",
+        "bulk_marker",
+        "after_marker"
+      ]
+    },
+    "at": {
+      "bytes": 16580608,
+      "executable": true,
+      "icf_all_bytes": 16580600,
+      "ordered": [
+        "before_marker",
+        "ordered_marker",
+        "bulk_marker",
+        "after_marker"
+      ]
+    },
+    "at_nonexec": {
+      "bytes": 16580608,
+      "executable": false,
+      "icf_all_bytes": 16580608,
+      "ordered": [
+        "ordered_marker",
+        "before_marker",
+        "bulk_marker",
+        "after_marker"
+      ]
+    },
+    "below": {
+      "bytes": 16580607,
+      "executable": true,
+      "icf_all_bytes": 16580599,
+      "ordered": [
+        "ordered_marker",
+        "before_marker",
+        "bulk_marker",
+        "after_marker"
+      ]
+    }
+  },
+  "two_isds": {
+    "A1": [
+      "pin_left",
+      "hot_from",
+      "cold_gap",
+      "hot_to",
+      "pin_right",
+      "icf_left"
+    ],
+    "A2": [
+      "hot_from",
+      "pin_left",
+      "cold_gap",
+      "hot_to",
+      "icf_left",
+      "pin_right"
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "scope": "Phase 2.2a local ARMv7l native fixtures; no WebEngine, runtime, native tool changes, temporal profile or BP replay",
+  "stage": "2.2a",
+  "target": "armv7l-linux-gnueabihf",
+  "cpu": "cortex-a9",
+  "threads": 1,
+  "warmup": "none",
+  "measured_repetitions": [
+    [
+      "A1",
+      "B1",
+      "A2",
+      "B0"
+    ],
+    [
+      "B0",
+      "A2",
+      "B1",
+      "A1"
+    ],
+    [
+      "A2",
+      "A1",
+      "B0",
+      "B1"
+    ]
+  ],
+  "layout_options": {
+    "A1": [
+      "--call-graph-profile-sort=none"
+    ],
+    "A2": [
+      "--call-graph-profile-sort=cdsort"
+    ],
+    "B0": [
+      "--call-graph-profile-sort=none",
+      "--symbol-ordering-file={primary_orderfile}"
+    ],
+    "B1": [
+      "--call-graph-profile-sort=cdsort",
+      "--symbol-ordering-file={primary_orderfile}"
+    ]
+  },
+  "expected_order": {
+    "core": {
+      "A1": [
+        "pin_left",
+        "hot_from",
+        "cold_gap",
+        "hot_to",
+        "pin_right",
+        "icf_left"
+      ],
+      "A2": [
+        "hot_from",
+        "hot_to",
+        "icf_left",
+        "pin_left",
+        "cold_gap",
+        "pin_right"
+      ],
+      "B0": [
+        "pin_right",
+        "pin_left",
+        "hot_from",
+        "cold_gap",
+        "hot_to",
+        "icf_left"
+      ],
+      "B1": [
+        "pin_right",
+        "pin_left",
+        "hot_from",
+        "hot_to",
+        "icf_left",
+        "cold_gap"
+      ]
+    },
+    "stress": {
+      "A1": [
+        "pin_left",
+        "range_src",
+        "gap_pad",
+        "range_dst",
+        "pin_right",
+        "thumb_jump",
+        "arm_target"
+      ],
+      "A2": [
+        "pin_left",
+        "range_src",
+        "range_dst",
+        "gap_pad",
+        "pin_right",
+        "thumb_jump",
+        "arm_target"
+      ],
+      "B0": [
+        "range_src",
+        "pin_right",
+        "pin_left",
+        "gap_pad",
+        "range_dst",
+        "thumb_jump",
+        "arm_target"
+      ],
+      "B1": [
+        "pin_right",
+        "pin_left",
+        "range_src",
+        "range_dst",
+        "gap_pad",
+        "thumb_jump",
+        "arm_target"
+      ]
+    }
+  },
+  "controls": {
+    "no_graph": "A1 and A2 use identical no-profile .o; final ELF hashes/placements agree",
+    "two_isds": "A1 and A2 use identical core.o and script; hot_from and hot_to stay in distinct ISDs in that order",
+    "threshold": {
+      "below": 16580607,
+      "at": 16580608,
+      "above": 16580609,
+      "at_nonexec": 16580608
+    }
+  },
+  "gates": {
+    "core": {
+      "max_increase_text_bytes": 0,
+      "max_increase_thunks": 0,
+      "max_increase_thunk_bytes": 0
+    },
+    "stress": {
+      "max_increase_text_bytes": 16,
+      "max_increase_thunks": 0,
+      "max_increase_thunk_bytes": 0
+    },
+    "comparisons": [
+      "A2-A1",
+      "B0-A1",
+      "B1-A1",
+      "B1-B0"
+    ],
+    "expected_stress_range_count": {
+      "A1": 1,
+      "A2": 0,
+      "B0": 1,
+      "B1": 0
+    },
+    "expected_stress_interworking_count": 1,
+    "warning_expected": [
+      "duplicate ordered symbol: pin_right",
+      "symbol ordering file: no such symbol: missing_deliberately"
+    ],
+    "unexpected_diagnostics": "FAIL",
+    "unattributed_thunks": "FAIL",
+    "pending_on_product": "limits are for synthetic local fixtures"
+  },
+  "limits": {
+    "max_assemblies": 7,
+    "max_links": 32,
+    "concurrent_tools": 1,
+    "process_as_bytes": 2147483648,
+    "process_cpu_seconds": 20,
+    "process_timeout_seconds": 25,
+    "file_bytes": 67108864,
+    "peak_link_rss_kib": 524288,
+    "run_data_mib": 300,
+    "wall_budget_seconds": 180
+  }
+}

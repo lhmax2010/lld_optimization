@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "round": 2,
+  "time_utc": "2026-12-02T11:41:15.449230+00:00",
+  "scope": "ARM32 L0 retry. Experimental settings unchanged. Inputs independently frozen.",
+  "checks": {
+    "phase_2_2a_explicitly_authorized": true,
+    "validator_v0_accepted_and_frozen": true,
+    "no_assembly_or_link_output": true,
+    "inputs_and_oracles_hashed": true,
+    "platform_llvm_mc_arm": true,
+    "layout_and_diagnostic_flags": true,
+    "pinned_platform_lld": true,
+    "host_available_memory": true,
+    "disk_floor": true,
+    "original_failure_preserved": true,
+    "oracle_limits_unchanged": true,
+    "explicit_attributes_in_sources": true,
+    "checksums_verified": true
+  }
+}

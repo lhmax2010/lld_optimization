@@ -1,0 +1,286 @@
+{
+  "scope": "Phase 2.2b synthetic Temporal IRPGO; ARMv7l native local link only",
+  "target": "armv7l-linux-gnueabihf",
+  "cpu": "cortex-a9",
+  "cpu_affinity": 0,
+  "layouts": {
+    "A1": [
+      "none",
+      "none",
+      false
+    ],
+    "A2": [
+      "cdsort",
+      "none",
+      false
+    ],
+    "E0": [
+      "none",
+      "none",
+      true
+    ],
+    "E1": [
+      "cdsort",
+      "none",
+      true
+    ],
+    "F0": [
+      "none",
+      "function",
+      false
+    ]
+  },
+  "root_symbols": [
+    "res_from",
+    "gap_blob",
+    "boot_b",
+    "pair_head",
+    "boot_leaf.llvm.42",
+    "res_to",
+    "tail_end"
+  ],
+  "profile": {
+    "main_cap": 8,
+    "main_max_length": 5,
+    "num_threads": 1,
+    "num_test_traces_main": 0,
+    "traces": {
+      "main": [
+        [
+          1,
+          [
+            "boot_b",
+            "pair_tail",
+            "boot_a",
+            "boot_leaf",
+            "profile_absent"
+          ]
+        ]
+      ],
+      "alpha": [
+        [
+          101,
+          [
+            "boot_b",
+            "pair_tail",
+            "boot_a",
+            "boot_leaf",
+            "profile_absent"
+          ]
+        ],
+        [
+          102,
+          [
+            "pair_tail",
+            "boot_a",
+            "boot_b",
+            "profile_absent",
+            "boot_leaf"
+          ]
+        ]
+      ],
+      "beta": [
+        [
+          201,
+          [
+            "boot_a",
+            "boot_leaf",
+            "boot_b",
+            "pair_tail",
+            "profile_absent"
+          ]
+        ],
+        [
+          202,
+          [
+            "boot_leaf",
+            "boot_b",
+            "boot_a",
+            "pair_tail",
+            "profile_absent"
+          ]
+        ]
+      ]
+    },
+    "sensitivity": {
+      "retain_ab": {
+        "files": [
+          "alpha",
+          "beta"
+        ],
+        "cap": 8,
+        "limit": 5
+      },
+      "retain_ba": {
+        "files": [
+          "beta",
+          "alpha"
+        ],
+        "cap": 8,
+        "limit": 5
+      },
+      "short_ab": {
+        "files": [
+          "alpha",
+          "beta"
+        ],
+        "cap": 8,
+        "limit": 3
+      },
+      "reservoir_ab": {
+        "files": [
+          "alpha",
+          "beta"
+        ],
+        "cap": 2,
+        "limit": 5
+      },
+      "reservoir_ba": {
+        "files": [
+          "beta",
+          "alpha"
+        ],
+        "cap": 2,
+        "limit": 5
+      },
+      "drop_ab": {
+        "files": [
+          "alpha",
+          "beta"
+        ],
+        "cap": 8,
+        "limit": 0
+      }
+    }
+  },
+  "expected_offline_order": [
+    "boot_b",
+    "pair_tail",
+    "boot_a",
+    "boot_leaf",
+    "profile_absent"
+  ],
+  "expected_bp_aggregate": {
+    "count": 3,
+    "bytes": 12
+  },
+  "symbol_distinctions": {
+    "shared_section": [
+      "pair_head",
+      "pair_tail"
+    ],
+    "root_projection": {
+      "boot_leaf": "boot_leaf.llvm.42"
+    },
+    "expected_explicit_absent": [
+      "boot_leaf",
+      "profile_absent"
+    ]
+  },
+  "expected_layouts": {
+    "A1": [
+      "boot_a",
+      "res_from",
+      "gap_blob",
+      "boot_b",
+      "pair_head",
+      "pair_tail",
+      "boot_leaf.llvm.42",
+      "res_to",
+      "tail_end"
+    ],
+    "A2": [
+      "res_from",
+      "res_to",
+      "boot_a",
+      "gap_blob",
+      "boot_b",
+      "pair_head",
+      "pair_tail",
+      "boot_leaf.llvm.42",
+      "tail_end"
+    ],
+    "E0": [
+      "boot_b",
+      "pair_head",
+      "pair_tail",
+      "boot_a",
+      "res_from",
+      "gap_blob",
+      "boot_leaf.llvm.42",
+      "res_to",
+      "tail_end"
+    ],
+    "E1": [
+      "boot_b",
+      "pair_head",
+      "pair_tail",
+      "boot_a",
+      "res_from",
+      "res_to",
+      "gap_blob",
+      "boot_leaf.llvm.42",
+      "tail_end"
+    ],
+    "F0": [
+      "boot_b",
+      "boot_a",
+      "boot_leaf.llvm.42",
+      "res_from",
+      "gap_blob",
+      "pair_head",
+      "pair_tail",
+      "res_to",
+      "tail_end"
+    ]
+  },
+  "measurement_orders": [
+    [
+      "A1",
+      "E1",
+      "A2",
+      "F0",
+      "E0"
+    ],
+    [
+      "F0",
+      "E0",
+      "A2",
+      "A1",
+      "E1"
+    ],
+    [
+      "E0",
+      "A2",
+      "E1",
+      "A1",
+      "F0"
+    ]
+  ],
+  "gates": {
+    "max_text_delta": 0,
+    "max_thunk_count_delta": 0,
+    "max_thunk_bytes_delta": 0,
+    "expected_text": 69664,
+    "unexpected_warnings": "FAIL",
+    "comparisons": [
+      "A2-A1",
+      "E0-A1",
+      "E1-A1",
+      "F0-A1",
+      "E1-E0"
+    ]
+  },
+  "limits": {
+    "process_as_bytes": 2147483648,
+    "process_cpu_seconds": 15,
+    "process_timeout_s": 20,
+    "process_max_file_bytes": 8388608,
+    "peak_rss_kib": 524288,
+    "wall_budget_s": 180,
+    "allocated_run_mib": 24,
+    "assemblies": 1,
+    "links": 18,
+    "profile_calls": 54
+  }
+}

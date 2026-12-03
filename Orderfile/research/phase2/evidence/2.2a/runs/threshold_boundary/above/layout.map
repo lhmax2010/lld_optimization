@@ -1,0 +1,22 @@
+     VMA      LMA     Size Align Out     In      Symbol
+   100d4    100d4       24     4 .note.gnu.build-id
+   100d4    100d4       24     4         <internal>:(.note.gnu.build-id)
+   200f8    200f8   fd0001     1 .text
+   200f8    200f8        4     1         /review-inputs/checkout/Orderfile/research/phase2/evidence/2.2a/runs/objects/threshold_above/threshold_above.o:(.text.before_marker)
+   200f8    200f8        4     1                 before_marker
+   200fc    200fc        4     1         /review-inputs/checkout/Orderfile/research/phase2/evidence/2.2a/runs/objects/threshold_above/threshold_above.o:(.text.ordered_marker)
+   200fc    200fc        4     1                 ordered_marker
+   20100    20100   fcfff5     1         /review-inputs/checkout/Orderfile/research/phase2/evidence/2.2a/runs/objects/threshold_above/threshold_above.o:(.text.bulk_marker)
+   20100    20100   fcfff5     1                 bulk_marker
+  ff00f5   ff00f5        4     1         /review-inputs/checkout/Orderfile/research/phase2/evidence/2.2a/runs/objects/threshold_above/threshold_above.o:(.text.after_marker)
+  ff00f5   ff00f5        4     1                 after_marker
+       0        0       21     1 .ARM.attributes
+       0        0       21     1         /review-inputs/checkout/Orderfile/research/phase2/evidence/2.2a/runs/objects/threshold_above/threshold_above.o:(.ARM.attributes)
+       0        0       13     1 .comment
+       0        0       13     1         <internal>:(.comment)
+       0        0       90     4 .symtab
+       0        0       90     4         <internal>:(.symtab)
+       0        0       4d     1 .shstrtab
+       0        0       4d     1         <internal>:(.shstrtab)
+       0        0       41     1 .strtab
+       0        0       41     1         <internal>:(.strtab)

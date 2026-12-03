@@ -1,0 +1,3 @@
+section	R-A1	R-A2	delta
+.ARM.exidx	10872	10968	96
+.relro_padding	1236	1172	-64

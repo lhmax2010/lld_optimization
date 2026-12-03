@@ -1,0 +1,14 @@
+{
+  "R-A1": {
+    "R_ARM_RELATIVE": 8164,
+    "R_ARM_GLOB_DAT": 7,
+    "R_ARM_ABS32": 19,
+    "R_ARM_JUMP_SLOT": 280
+  },
+  "R-A2": {
+    "R_ARM_RELATIVE": 8164,
+    "R_ARM_GLOB_DAT": 7,
+    "R_ARM_ABS32": 19,
+    "R_ARM_JUMP_SLOT": 280
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "R-A1": {
+    "text_bytes": 3372792,
+    "text_padding_bytes": 1098,
+    "thunk_count": 22,
+    "thunk_bytes": 264,
+    "thunk_section_count": 1,
+    "thunk_names": [
+      [
+        "__ThumbV7PILongThunk_av_buffer_pool_uninit",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_buffer_replace",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_buffer_unref",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_dynarray_add_nofree",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_frame_apply_cropping",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_frame_free",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_frame_unref",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_free",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_freep",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_image_copy_plane",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_lfg_init",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_log",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_mallocz",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_refstruct_replace",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_refstruct_unref",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_tx_uninit",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_ioctl",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_memcpy",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_memmove",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_memset",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_pthread_mutex_unlock",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_pthread_once",
+        12,
+        true
+      ]
+    ],
+    "arm_exidx_bytes": 10872,
+    "arm_extab_bytes": 1472,
+    "elf_bytes": 23422660,
+    "exec_pages": {
+      "evidence": "DERIVED",
+      "virtual_bytes": 3377328,
+      "file_mapping_complete": true,
+      "sizes": {
+        "4096": {
+          "va_pages": 826,
+          "file_pages": 826,
+          "known_file_pages": 826
+        },
+        "65536": {
+          "va_pages": 53,
+          "file_pages": 53,
+          "known_file_pages": 53
+        }
+      }
+    },
+    "link_wall_ms_median": 70.956788,
+    "link_peak_rss_kib_max": 141332,
+    "elf_sha256": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120",
+    "build_id": "9d619e93c73f382f526b1ba153cdb5095dcd080a"
+  },
+  "R-A2": {
+    "text_bytes": 3372792,
+    "text_padding_bytes": 1098,
+    "thunk_count": 22,
+    "thunk_bytes": 264,
+    "thunk_section_count": 1,
+    "thunk_names": [
+      [
+        "__ThumbV7PILongThunk_av_buffer_pool_uninit",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_buffer_replace",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_buffer_unref",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_dynarray_add_nofree",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_frame_apply_cropping",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_frame_free",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_frame_unref",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_free",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_freep",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_image_copy_plane",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_lfg_init",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_log",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_mallocz",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_refstruct_replace",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_refstruct_unref",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_av_tx_uninit",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_ioctl",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_memcpy",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_memmove",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_memset",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_pthread_mutex_unlock",
+        12,
+        true
+      ],
+      [
+        "__ThumbV7PILongThunk_pthread_once",
+        12,
+        true
+      ]
+    ],
+    "arm_exidx_bytes": 10968,
+    "arm_extab_bytes": 1472,
+    "elf_bytes": 23422724,
+    "exec_pages": {
+      "evidence": "DERIVED",
+      "virtual_bytes": 3377328,
+      "file_mapping_complete": true,
+      "sizes": {
+        "4096": {
+          "va_pages": 826,
+          "file_pages": 826,
+          "known_file_pages": 826
+        },
+        "65536": {
+          "va_pages": 53,
+          "file_pages": 53,
+          "known_file_pages": 53
+        }
+      }
+    },
+    "link_wall_ms_median": 72.965858,
+    "link_peak_rss_kib_max": 141640,
+    "elf_sha256": "814c26881519145d30d99e0699f41920c07b7a57fbd9eb779866a6895aa8d8b9",
+    "build_id": "7aa9121102477a7eb55c96b6dd4fa8928e6792e1"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "status": "BYTE_IDENTICAL",
+  "variants": {
+    "core": {
+      "REPORT.md": "cfd429d29291cd665b297d19602cedd69f461e2699c69b8932fd06e6b41791c8",
+      "cgprofile.tsv": "bd586ded3f251c8ba19b78a0d38d4fe72b5d001688e4c78d91111a310c597420",
+      "entries.tsv": "68ffd1d83ae5f21aff3e7fe07df723749fbcfc56b683ad9bd06162352a386868",
+      "phase0.tsv": "49223f017dea8e08682134813afb408f5393bf419eb6b9381d3b24ba8006cf0b",
+      "report.json": "e715387e1038a198648e005d096d99d4cdf13ed1e515ca916e50e005ce7b6608"
+    },
+    "stress": {
+      "REPORT.md": "cf6eb3e3804cbb666469865978783669dd3581792bcadcf22ed492fb809ad055",
+      "cgprofile.tsv": "e1a4fe50a0e8fb887b861f995b2cb9b7015a0cfec11eb3319f9804b64442aa54",
+      "entries.tsv": "9f066e85949459ba73de8e6aee58273acbc65508349bfafc968f87488ad30cd4",
+      "phase0.tsv": "49223f017dea8e08682134813afb408f5393bf419eb6b9381d3b24ba8006cf0b",
+      "report.json": "69545f5072fdb4d1846d54b2597ebc67b9abee05f40fb6c566b5487a4929bbe1"
+    }
+  }
+}
