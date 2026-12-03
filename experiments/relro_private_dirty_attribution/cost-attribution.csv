@@ -1,0 +1,4 @@
+elf,device_sha256,g0_mapped_processes,g0_relro_vma_private_dirty_kib_median,pt_gnu_relro_pages,relocated_relro_pages,relro_relative_sites,relro_other_sites,all_dynamic_relocations,all_relative_relocations,mixed_category_pages,unrelocated_relro_pages,symbol_table_present
+/usr/share/chromium-efl/lib/libchromium-impl.so,a9bfe6fd60e1fa695904a22fef8fa02f9e79983424f08a715098926f3563b1ad,1,5048,1266,1262,896051,16720,949927,933184,3,4,False
+/usr/share/chromium-efl/lib/libv8.so,fd40731beda6df0a259a447bea4ec5f0136a3006deab2ab436856c400be566cc,1,236,59,59,24818,11743,41679,29111,19,0,False
+/usr/share/chromium-efl/lib/libnode.so,335b9da28dae0c3c098ea7f0a8e9d1fb2d04290522e08cb1109a49492a05673d,1,156,39,39,24615,2248,27901,25608,5,0,False

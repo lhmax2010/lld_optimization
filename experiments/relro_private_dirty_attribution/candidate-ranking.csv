@@ -1,0 +1,17 @@
+elf,device_sha256,hash_match,g0_file_pss_kib,g0_file_private_dirty_kib,g0_mapped_processes,g0_relro_vma_dirty_kib,unique_relocated_relro_pages,decision
+/usr/share/chromium-efl/lib/libchromium-impl.so,a9bfe6fd60e1fa695904a22fef8fa02f9e79983424f08a715098926f3563b1ad,"HASH_MATCH:old_baseline,icf,relr",21840,5808,1,5048,1262,symbolized owner handoff
+/usr/lib/libcrypto.so.3,8207cb43842ef451ee3e7c006ca490e00146764f59b3e21cdf08f8b26084225c,HASH_MISMATCH,4742,2508,14,UNKNOWN,UNKNOWN,UNKNOWN: device ELF hash differs or unavailable
+/usr/lib/libstdc++.so.6.0.33,02fb3a692e617e988d4cea03ed48ddaccb3c576ef9c2bd0199dcb592cb0e959b,HASH_MISMATCH,2549,1180,45,UNKNOWN,UNKNOWN,UNKNOWN: device ELF hash differs or unavailable
+/usr/lib/libgio-2.0.so.0.8000.5,d782f5fecec75b730cd6296041d3b57dc4e3856e2559d1c3e5a139070a4b96a8,HASH_MISMATCH,1226,896,41,UNKNOWN,UNKNOWN,UNKNOWN: device ELF hash differs or unavailable
+/usr/lib/libxml2.so.16.1.1,29e91a0279ee9abb205b942490a599c00b60b19d565b75e910ebbede9bc2f327,HASH_MISMATCH,726,704,39,UNKNOWN,UNKNOWN,UNKNOWN: device ELF hash differs or unavailable
+/usr/lib/libblkid.so.1.1.0,18706422e0a46b2eaca06e4178cfd217669b4eba33c69b18cfe6c58ae3b36a32,HASH_MISMATCH,779,660,45,UNKNOWN,UNKNOWN,UNKNOWN: device ELF hash differs or unavailable
+/usr/lib/libc.so.6,e7306d88638d544fb3e4363947ccbeba0d9d7b169cfcb53ff872de176fb508bc,HASH_MISMATCH,1919,592,54,UNKNOWN,UNKNOWN,UNKNOWN: device ELF hash differs or unavailable
+/usr/lib/ld-linux.so.3,aae121ce4f7d7e9729b502ee78f8734503e635734aea7f1f881c22f547a390c6,HASH_MISMATCH,756,592,54,UNKNOWN,UNKNOWN,UNKNOWN: device ELF hash differs or unavailable
+/usr/lib/libcynara-commons.so.0.27.0,740233a721ae8cbe7a3aab3290f13f3a56eec905794802617dc7e313b79c85e7,HASH_MISMATCH,595,472,43,UNKNOWN,UNKNOWN,UNKNOWN: device ELF hash differs or unavailable
+/usr/lib/libsqlite3.so.3.51.0,adcf6c324edc091189cd10f0a88b99978df430ae081c3ed22cac6dd3fa4d60fb,HASH_MISMATCH,904,412,24,UNKNOWN,UNKNOWN,UNKNOWN: device ELF hash differs or unavailable
+/usr/lib/libm.so.6,a8c996350fb3a1c83e1607b11d57ebca59e05319f9056ced776c43a3381eaf25,HASH_MISMATCH,593,364,50,UNKNOWN,UNKNOWN,UNKNOWN: device ELF hash differs or unavailable
+/usr/share/chromium-efl/lib/libv8.so,fd40731beda6df0a259a447bea4ec5f0136a3006deab2ab436856c400be566cc,"HASH_MATCH:old_baseline,icf,relr",6892,320,1,236,59,static attribution possible
+/usr/lib/libglib-2.0.so.0.8000.5,6fe425e92628d0b7ab4128c7319b5922ee2e34f1026298090ff8dd5287cd4ecc,HASH_MISMATCH,749,312,41,UNKNOWN,UNKNOWN,UNKNOWN: device ELF hash differs or unavailable
+/usr/lib/systemd/systemd,8c3ed20ac6df33a17d2c657b754c8269af032753bb4f0c749f426c5b4e42244a,HASH_MISMATCH,1176,248,2,UNKNOWN,UNKNOWN,UNKNOWN: device ELF hash differs or unavailable
+/usr/lib/libicuuc.so.78.1,b40890b6b4e4e99cd3620ee30997d85967a42d6020b039fbc2afdf07b03f9c52,"HASH_MATCH:old_baseline,icf,relr",1054,220,8,UNKNOWN,UNKNOWN,UNKNOWN: exact saved ELF outside bounded sample set
+/usr/share/chromium-efl/lib/libnode.so,335b9da28dae0c3c098ea7f0a8e9d1fb2d04290522e08cb1109a49492a05673d,"HASH_MATCH:old_baseline,icf,relr",3944,172,1,156,39,static attribution possible

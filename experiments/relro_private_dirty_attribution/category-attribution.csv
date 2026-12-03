@@ -1,0 +1,15 @@
+elf,device_sha256,category,relocation_sites,page_membership,exclusive_pages,mixed_pages,caveat
+/usr/share/chromium-efl/lib/libchromium-impl.so,a9bfe6fd60e1fa695904a22fef8fa02f9e79983424f08a715098926f3563b1ad,GOT,34113,34,34,0,page_membership overlaps; sum only exclusive pages plus global mixed union
+/usr/share/chromium-efl/lib/libchromium-impl.so,a9bfe6fd60e1fa695904a22fef8fa02f9e79983424f08a715098926f3563b1ad,data_rel_ro_symbol_unknown,878578,1228,1225,3,page_membership overlaps; sum only exclusive pages plus global mixed union
+/usr/share/chromium-efl/lib/libchromium-impl.so,a9bfe6fd60e1fa695904a22fef8fa02f9e79983424f08a715098926f3563b1ad,global_object_named,16,3,0,3,page_membership overlaps; sum only exclusive pages plus global mixed union
+/usr/share/chromium-efl/lib/libchromium-impl.so,a9bfe6fd60e1fa695904a22fef8fa02f9e79983424f08a715098926f3563b1ad,init_fini_array,63,1,0,1,page_membership overlaps; sum only exclusive pages plus global mixed union
+/usr/share/chromium-efl/lib/libchromium-impl.so,a9bfe6fd60e1fa695904a22fef8fa02f9e79983424f08a715098926f3563b1ad,other_relro_section,1,1,0,1,page_membership overlaps; sum only exclusive pages plus global mixed union
+/usr/share/chromium-efl/lib/libv8.so,fd40731beda6df0a259a447bea4ec5f0136a3006deab2ab436856c400be566cc,GOT,11036,12,11,1,page_membership overlaps; sum only exclusive pages plus global mixed union
+/usr/share/chromium-efl/lib/libv8.so,fd40731beda6df0a259a447bea4ec5f0136a3006deab2ab436856c400be566cc,data_rel_ro_symbol_unknown,22384,47,28,19,page_membership overlaps; sum only exclusive pages plus global mixed union
+/usr/share/chromium-efl/lib/libv8.so,fd40731beda6df0a259a447bea4ec5f0136a3006deab2ab436856c400be566cc,global_object_named,1641,9,1,8,page_membership overlaps; sum only exclusive pages plus global mixed union
+/usr/share/chromium-efl/lib/libv8.so,fd40731beda6df0a259a447bea4ec5f0136a3006deab2ab436856c400be566cc,init_fini_array,3,1,0,1,page_membership overlaps; sum only exclusive pages plus global mixed union
+/usr/share/chromium-efl/lib/libv8.so,fd40731beda6df0a259a447bea4ec5f0136a3006deab2ab436856c400be566cc,vtable_named,1497,12,0,12,page_membership overlaps; sum only exclusive pages plus global mixed union
+/usr/share/chromium-efl/lib/libnode.so,335b9da28dae0c3c098ea7f0a8e9d1fb2d04290522e08cb1109a49492a05673d,GOT,2765,4,3,1,page_membership overlaps; sum only exclusive pages plus global mixed union
+/usr/share/chromium-efl/lib/libnode.so,335b9da28dae0c3c098ea7f0a8e9d1fb2d04290522e08cb1109a49492a05673d,data_rel_ro_symbol_unknown,24034,36,31,5,page_membership overlaps; sum only exclusive pages plus global mixed union
+/usr/share/chromium-efl/lib/libnode.so,335b9da28dae0c3c098ea7f0a8e9d1fb2d04290522e08cb1109a49492a05673d,global_object_named,22,3,0,3,page_membership overlaps; sum only exclusive pages plus global mixed union
+/usr/share/chromium-efl/lib/libnode.so,335b9da28dae0c3c098ea7f0a8e9d1fb2d04290522e08cb1109a49492a05673d,init_fini_array,42,1,0,1,page_membership overlaps; sum only exclusive pages plus global mixed union

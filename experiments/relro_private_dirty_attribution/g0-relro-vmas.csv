@@ -1,0 +1,10 @@
+snapshot,elf,device_sha256,pid,vma_start,vma_end,file_offset,vma_private_dirty_kib,vma_pss_kib,vma_rss_kib,mapped_processes
+1,/usr/share/chromium-efl/lib/libchromium-impl.so,a9bfe6fd60e1fa695904a22fef8fa02f9e79983424f08a715098926f3563b1ad,809,0xb629c000,0xb678e000,0x06d2c000,5048,5048,5048,1
+2,/usr/share/chromium-efl/lib/libchromium-impl.so,a9bfe6fd60e1fa695904a22fef8fa02f9e79983424f08a715098926f3563b1ad,809,0xb629c000,0xb678e000,0x06d2c000,5048,5048,5048,1
+3,/usr/share/chromium-efl/lib/libchromium-impl.so,a9bfe6fd60e1fa695904a22fef8fa02f9e79983424f08a715098926f3563b1ad,809,0xb629c000,0xb678e000,0x06d2c000,5048,5048,5048,1
+1,/usr/share/chromium-efl/lib/libv8.so,fd40731beda6df0a259a447bea4ec5f0136a3006deab2ab436856c400be566cc,809,0xaf497000,0xaf4d2000,0x01307000,236,236,236,1
+2,/usr/share/chromium-efl/lib/libv8.so,fd40731beda6df0a259a447bea4ec5f0136a3006deab2ab436856c400be566cc,809,0xaf497000,0xaf4d2000,0x01307000,236,236,236,1
+3,/usr/share/chromium-efl/lib/libv8.so,fd40731beda6df0a259a447bea4ec5f0136a3006deab2ab436856c400be566cc,809,0xaf497000,0xaf4d2000,0x01307000,236,236,236,1
+1,/usr/share/chromium-efl/lib/libnode.so,335b9da28dae0c3c098ea7f0a8e9d1fb2d04290522e08cb1109a49492a05673d,809,0xae111000,0xae138000,0x00ed1000,156,156,156,1
+2,/usr/share/chromium-efl/lib/libnode.so,335b9da28dae0c3c098ea7f0a8e9d1fb2d04290522e08cb1109a49492a05673d,809,0xae111000,0xae138000,0x00ed1000,156,156,156,1
+3,/usr/share/chromium-efl/lib/libnode.so,335b9da28dae0c3c098ea7f0a8e9d1fb2d04290522e08cb1109a49492a05673d,809,0xae111000,0xae138000,0x00ed1000,156,156,156,1

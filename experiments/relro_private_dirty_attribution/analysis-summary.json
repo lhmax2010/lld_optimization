@@ -1,0 +1,52 @@
+{
+  "elfs": [
+    {
+      "elf": "/usr/share/chromium-efl/lib/libchromium-impl.so",
+      "device_sha256": "a9bfe6fd60e1fa695904a22fef8fa02f9e79983424f08a715098926f3563b1ad",
+      "g0_mapped_processes": 1,
+      "g0_relro_vma_private_dirty_kib_median": 5048,
+      "pt_gnu_relro_pages": 1266,
+      "relocated_relro_pages": 1262,
+      "relro_relative_sites": 896051,
+      "relro_other_sites": 16720,
+      "all_dynamic_relocations": 949927,
+      "all_relative_relocations": 933184,
+      "mixed_category_pages": 3,
+      "unrelocated_relro_pages": 4,
+      "symbol_table_present": false
+    },
+    {
+      "elf": "/usr/share/chromium-efl/lib/libv8.so",
+      "device_sha256": "fd40731beda6df0a259a447bea4ec5f0136a3006deab2ab436856c400be566cc",
+      "g0_mapped_processes": 1,
+      "g0_relro_vma_private_dirty_kib_median": 236,
+      "pt_gnu_relro_pages": 59,
+      "relocated_relro_pages": 59,
+      "relro_relative_sites": 24818,
+      "relro_other_sites": 11743,
+      "all_dynamic_relocations": 41679,
+      "all_relative_relocations": 29111,
+      "mixed_category_pages": 19,
+      "unrelocated_relro_pages": 0,
+      "symbol_table_present": false
+    },
+    {
+      "elf": "/usr/share/chromium-efl/lib/libnode.so",
+      "device_sha256": "335b9da28dae0c3c098ea7f0a8e9d1fb2d04290522e08cb1109a49492a05673d",
+      "g0_mapped_processes": 1,
+      "g0_relro_vma_private_dirty_kib_median": 156,
+      "pt_gnu_relro_pages": 39,
+      "relocated_relro_pages": 39,
+      "relro_relative_sites": 24615,
+      "relro_other_sites": 2248,
+      "all_dynamic_relocations": 27901,
+      "all_relative_relocations": 25608,
+      "mixed_category_pages": 5,
+      "unrelocated_relro_pages": 0,
+      "symbol_table_present": false
+    }
+  ],
+  "category_rows": 14,
+  "distinct_relocated_pages": 1360,
+  "g0_vma_rows": 9
+}
