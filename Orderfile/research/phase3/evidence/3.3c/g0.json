@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "new_links_budget": 3,
+  "ffmpeg_rebuilds": 0,
+  "baseline_runs_verified": 3,
+  "changed_argv_index_zero_based": 437,
+  "only_changed_option": "--symbol-ordering-file",
+  "argv_argument_count": 438,
+  "original_order_sha256": "36a618ea748df5ef25c3069ee9a62731bc982d0f8a882095eb5e717cad0f8152",
+  "h1_order_sha256": "1db2942c4617346483c14224b2a4d3dcd12ffc7c7e40c40bcc8bc35f6e607a1a",
+  "original_names": 199,
+  "appended_names": 32,
+  "total_names": 231,
+  "frozen_gates_sha256": "d4208c08997ca37088064d672a438751adf6c106377668150186dd95cedb3be6",
+  "frozen_model_sha256": "16106225d0fc45a966b07be92ebf2d3cc8ffc417e228d7fc1d8969286ee338db",
+  "frozen_order_projection_sha256": "7e7f39894b9fc4de1ab9142c3b571676009dbaca53ca421d68a1e42e577b05f1",
+  "checked_lock_files": 413,
+  "release_input_lock_sha256": "5965df23358fd9bb8347dae8478026b520089d3010583b6bdb34e1b0ccd0d933",
+  "linker_sha256": "8b078d75bfd4a07f8e713ccd714b90091690393b7d2f5183f2a5f1ae49e19a65",
+  "cpu": 0,
+  "limits": {
+    "wall_seconds_per_link": 30,
+    "peak_rss_kib_per_link": 1048576,
+    "vsize_limit_kib": 2097152,
+    "minimum_scratch_available_gib": 1,
+    "builds": 0,
+    "maximum_links": 6
+  }
+}

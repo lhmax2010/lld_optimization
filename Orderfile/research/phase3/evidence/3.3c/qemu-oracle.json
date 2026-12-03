@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "total_frames": 142,
+  "QEMU_only": true,
+  "harness_sha256": "131622b1e091385de356780432005c54484f8fbca5b28b34ccb267d648836222",
+  "loaded_libavutil_sha256": "49b20f4281062f1ec3d9b825321976b26ebbb47026a69fe826f568c8295c4966",
+  "loaded_dso_sha256": "7ef1ee412dbaf448d2a4aba2d3ff2903bc69635e52c82cf86e02d9bb1b301078",
+  "loaded_dso_build_id": "49113a3b4d8bcc65c20bf287ccdbb26e6b924d52",
+  "cases": {
+    "AUD_MW_E.264": {
+      "all_frame_digests_match": true,
+      "dimensions": [
+        176,
+        144
+      ],
+      "format": "yuv420p",
+      "frames": 100,
+      "input_sha256": "173b75a2883f3208894877549362f118721f45633bf08007396703ef2c358987",
+      "raw_i420_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "stream_video_delay": 0
+    },
+    "CABASTBR3_Sony_B.jsv": {
+      "all_frame_digests_match": true,
+      "dimensions": [
+        352,
+        288
+      ],
+      "format": "yuv420p",
+      "frames": 25,
+      "input_sha256": "b2da637b6447340e8a63764bee20a49c255e2b59a9520ce45a303a5402752177",
+      "raw_i420_sha256": "785309af8601d278741a2fe1d347250b069bccc4515e9569723ef4d60f959c69",
+      "stream_video_delay": 2
+    },
+    "SVA_BA1_B.264": {
+      "all_frame_digests_match": true,
+      "dimensions": [
+        176,
+        144
+      ],
+      "format": "yuv420p",
+      "frames": 17,
+      "input_sha256": "67c74b563820b3da6bda325dd2b37a957e9573429715464debe9b0d98d35636f",
+      "raw_i420_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+      "stream_video_delay": 0
+    }
+  }
+}

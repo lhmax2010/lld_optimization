@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "QEMU_only": true,
+  "launcher_sha256": "6e1dcb7d00c391c1cc8bf572687c439114b252b27472f2bde64b5a99b90450e9",
+  "launcher_build_id": "59fa490d3c87720b75e583de61f8e6980d6fced9",
+  "launcher_source_sha256": "92a53f2413c25b6156b80eb17d91da892b27b256eb0d62526e97e72a069f25ee",
+  "groups": {
+    "R-E1": {
+      "explicit_close_unmaps": 2,
+      "reloads": 2,
+      "finalize_at_exit": true,
+      "loader_events": [
+        "init",
+        "fini",
+        "init",
+        "fini",
+        "init",
+        "fini"
+      ],
+      "loader_destroyed_link_maps": 2,
+      "probe_output": [
+        "cycle=1 opened=1 api=PASS",
+        "cycle=1 closed=1 link_map_absent=1",
+        "cycle=2 opened=1 api=PASS",
+        "cycle=2 closed=1 link_map_absent=1",
+        "cycle=3 opened=1 api=PASS finalize_at_exit=1"
+      ],
+      "dso_sha256": "af0d4e64fd126dd5cba75102b34d9a7d382508e1b8b874e1ab8b36ded88457b1"
+    },
+    "R-H1": {
+      "explicit_close_unmaps": 2,
+      "reloads": 2,
+      "finalize_at_exit": true,
+      "loader_events": [
+        "init",
+        "fini",
+        "init",
+        "fini",
+        "init",
+        "fini"
+      ],
+      "loader_destroyed_link_maps": 2,
+      "probe_output": [
+        "cycle=1 opened=1 api=PASS",
+        "cycle=1 closed=1 link_map_absent=1",
+        "cycle=2 opened=1 api=PASS",
+        "cycle=2 closed=1 link_map_absent=1",
+        "cycle=3 opened=1 api=PASS finalize_at_exit=1"
+      ],
+      "dso_sha256": "7ef1ee412dbaf448d2a4aba2d3ff2903bc69635e52c82cf86e02d9bb1b301078"
+    }
+  }
+}
