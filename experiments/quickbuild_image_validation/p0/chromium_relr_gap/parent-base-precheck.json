@@ -1,0 +1,133 @@
+{
+  "snapshot": "tizen-base-toolchain_20261203.022926",
+  "repomd_sha256": "f367804dfa5b48b2efe785549af34b1b429597fd9c0a351b162abf3868850113",
+  "primary_sha256": "90443aa7a5ef4901a3f004b8adcbac2055f8a5183bfe82c247afd8993054e992",
+  "primary_official_checksum_match": true,
+  "llvm_buildlog_sha256": "190706d6b892fbbffae70b0ea1fd45078e2be2b725788a53ca76393c9072a2c6",
+  "llvm_build_dependency_slots": 131,
+  "llvm_build_accelerator": "clang-accel-x86_64-armv7l-0.4-2.2",
+  "base_rpm_count": 1704,
+  "comparisons": {
+    "icf": {
+      "candidate_rpm_count": 1704,
+      "common_rpm_keys": 1704,
+      "nevr_differences": [
+        [
+          [
+            "grep",
+            "x86_64"
+          ],
+          [
+            "2.5.2",
+            "5.9"
+          ],
+          [
+            "2.5.2",
+            "5.8"
+          ]
+        ],
+        [
+          [
+            "bash",
+            "x86_64"
+          ],
+          [
+            "3.2.57",
+            "2.9"
+          ],
+          [
+            "3.2.57",
+            "2.8"
+          ]
+        ],
+        [
+          [
+            "grep-locale",
+            "noarch"
+          ],
+          [
+            "2.5.2",
+            "5.9"
+          ],
+          [
+            "2.5.2",
+            "5.8"
+          ]
+        ],
+        [
+          [
+            "jsoncpp-devel",
+            "x86_64"
+          ],
+          [
+            "1.9.6",
+            "1.14"
+          ],
+          [
+            "1.9.6",
+            "1.13"
+          ]
+        ],
+        [
+          [
+            "jsoncpp",
+            "x86_64"
+          ],
+          [
+            "1.9.6",
+            "1.14"
+          ],
+          [
+            "1.9.6",
+            "1.13"
+          ]
+        ]
+      ],
+      "nevr_difference_count": 5,
+      "rpm_checksum_difference_count": 746,
+      "llvm_build_dep_differences": {},
+      "llvm_host_vcs": "platform/upstream/llvm#2c661e1c3976c8108987e05049af5cafd665a18d",
+      "candidate_llvm_host_vcs": "platform/upstream/llvm#96bcbbe63379f1cb45e1c08f3ff7aa98abcb6a90",
+      "llvm_build_flags_match": true,
+      "source_revision_differences": {
+        "platform/upstream/llvm": [
+          "2c661e1c3976c8108987e05049af5cafd665a18d",
+          "96bcbbe63379f1cb45e1c08f3ff7aa98abcb6a90"
+        ]
+      }
+    },
+    "relr": {
+      "candidate_rpm_count": 1704,
+      "common_rpm_keys": 1704,
+      "nevr_differences": [],
+      "nevr_difference_count": 0,
+      "rpm_checksum_difference_count": 746,
+      "llvm_build_dep_differences": {},
+      "llvm_host_vcs": "platform/upstream/llvm#2c661e1c3976c8108987e05049af5cafd665a18d",
+      "candidate_llvm_host_vcs": "platform/upstream/llvm#3bf2e511e562a4b434ebe0cfffc84fb694c897f5",
+      "llvm_build_flags_match": true,
+      "source_revision_differences": {
+        "platform/upstream/llvm": [
+          "2c661e1c3976c8108987e05049af5cafd665a18d",
+          "3bf2e511e562a4b434ebe0cfffc84fb694c897f5"
+        ]
+      }
+    }
+  },
+  "llvm_build_flag_hashes": {
+    "CFLAGS": {
+      "lines": 1,
+      "sha256": "c476f9c401514b519631e84fec74aa04ab6cc30ee10a780ad1c768067eea3bff"
+    },
+    "CXXFLAGS": {
+      "lines": 1,
+      "sha256": "9e89ec73b45c86bd1b9a126fab70cf307f2398a015efec33effab9bb77badd3a"
+    },
+    "LDFLAGS": {
+      "lines": 1,
+      "sha256": "1ccdadded4e1d32d52e74c5e9657d62b7dea4c9bf06650f21f4f0690daf63ab1"
+    }
+  },
+  "parent_source_manifest_sha256": "4a8eb7ac9210b1070d6343b993e22807f9e82a4edff73981670c536b7934117f",
+  "parent_source_projects": 251
+}
