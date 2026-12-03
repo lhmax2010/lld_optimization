@@ -1,0 +1,11 @@
+{
+  "source": "reports/elf-inventory.csv",
+  "sha256": "296073873ad0387c5727430b15f7b2cffdf28e95701d48f07ee36d4335ac8fae",
+  "selected_paths": [
+    "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so",
+    "/usr/lib/libgrpc.so.51.0.0",
+    "/usr/lib/libgrpc_unsecure.so.51.0.0",
+    "/usr/bin/nsjail",
+    "/usr/lib/libgeocoding.so.7.0"
+  ]
+}

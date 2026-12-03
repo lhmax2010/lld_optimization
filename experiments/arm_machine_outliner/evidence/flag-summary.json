@@ -1,0 +1,225 @@
+[
+  {
+    "package": "grpc",
+    "log": "experiments/gc_sections_quickbuild_failure/1246354/armv7l_validation/raw/logs/grpc.buildlog.txt",
+    "sha256": "771b5e33c22d3eec76bb26c688d13a486e026259d84a86d02b2da49fe244b7fb",
+    "total_lines": 3961,
+    "outliner_flag_mentions": 0,
+    "selected": [
+      {
+        "line": 293,
+        "flags": {
+          "-Os": false,
+          "-Oz": false,
+          "-O2": false,
+          "-moutline": false,
+          "-mno-outline": false,
+          "-fno-lto": false,
+          "-flto": false,
+          "-mthumb": true
+        },
+        "prefix": "[   63s] + CFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-arg"
+      },
+      {
+        "line": 295,
+        "flags": {
+          "-Os": false,
+          "-Oz": false,
+          "-O2": false,
+          "-moutline": false,
+          "-mno-outline": false,
+          "-fno-lto": false,
+          "-flto": false,
+          "-mthumb": true
+        },
+        "prefix": "[   63s] + CXXFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-a"
+      },
+      {
+        "line": 311,
+        "flags": {
+          "-Os": false,
+          "-Oz": false,
+          "-O2": false,
+          "-moutline": false,
+          "-mno-outline": false,
+          "-fno-lto": false,
+          "-flto": false,
+          "-mthumb": false
+        },
+        "prefix": "[   64s] + export CC=armv7l-tizen-linux-gnueabi-clang CXX=armv7l-tizen-linux-gnueabi-clang++"
+      },
+      {
+        "line": 320,
+        "flags": {
+          "-Os": false,
+          "-Oz": false,
+          "-O2": false,
+          "-moutline": false,
+          "-mno-outline": false,
+          "-fno-lto": false,
+          "-flto": false,
+          "-mthumb": true
+        },
+        "prefix": "[   64s] + /usr/bin/cmake ../.. -DCMAKE_INSTALL_PREFIX=/usr '-DCMAKE_C_FLAGS=-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error="
+      },
+      {
+        "line": 2806,
+        "flags": {
+          "-Os": false,
+          "-Oz": false,
+          "-O2": false,
+          "-moutline": false,
+          "-mno-outline": false,
+          "-fno-lto": false,
+          "-flto": false,
+          "-mthumb": false
+        },
+        "prefix": "[ 1048s] [ 96%] Linking CXX shared library libgrpc.so"
+      }
+    ]
+  },
+  {
+    "package": "lightweight-web-engine",
+    "log": "experiments/gc_sections_quickbuild_failure/1246354/armv7l_validation/raw/logs/lightweight-web-engine.buildlog.txt",
+    "sha256": "ce8b1af4cb23289be6961d6b79d73238d90b1228332479947f284b95ac030376",
+    "total_lines": 6664,
+    "outliner_flag_mentions": 0,
+    "selected": [
+      {
+        "line": 982,
+        "flags": {
+          "-Os": false,
+          "-Oz": false,
+          "-O2": false,
+          "-moutline": false,
+          "-mno-outline": false,
+          "-fno-lto": false,
+          "-flto": false,
+          "-mthumb": true
+        },
+        "prefix": "[   32s] + CFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-arg"
+      },
+      {
+        "line": 984,
+        "flags": {
+          "-Os": false,
+          "-Oz": false,
+          "-O2": false,
+          "-moutline": false,
+          "-mno-outline": false,
+          "-fno-lto": false,
+          "-flto": false,
+          "-mthumb": true
+        },
+        "prefix": "[   32s] + CXXFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-a"
+      },
+      {
+        "line": 1077,
+        "flags": {
+          "-Os": false,
+          "-Oz": false,
+          "-O2": false,
+          "-moutline": false,
+          "-mno-outline": false,
+          "-fno-lto": false,
+          "-flto": false,
+          "-mthumb": true
+        },
+        "prefix": "[   32s] + CXXFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-a"
+      },
+      {
+        "line": 1168,
+        "flags": {
+          "-Os": true,
+          "-Oz": false,
+          "-O2": true,
+          "-moutline": false,
+          "-mno-outline": false,
+          "-fno-lto": true,
+          "-flto": true,
+          "-mthumb": true
+        },
+        "prefix": "[  104s] -- FLAGS: -std=c++11 -g3 -Wall -Wextra -Werror -Wno-unused-parameter -Wno-unused-result -Wno-unused-variable -Wno-unused-function -Wno-deprecated-declarations -Wno-type-li"
+      },
+      {
+        "line": 1175,
+        "flags": {
+          "-Os": true,
+          "-Oz": false,
+          "-O2": true,
+          "-moutline": false,
+          "-mno-outline": false,
+          "-fno-lto": true,
+          "-flto": true,
+          "-mthumb": true
+        },
+        "prefix": "[  104s] -- FLAGS: -std=c++11 -g3 -Wall -Wextra -Werror -Wno-unused-parameter -Wno-unused-result -Wno-unused-variable -Wno-unused-function -Wno-deprecated-declarations -Wno-type-li"
+      },
+      {
+        "line": 3782,
+        "flags": {
+          "-Os": true,
+          "-Oz": false,
+          "-O2": true,
+          "-moutline": false,
+          "-mno-outline": false,
+          "-fno-lto": true,
+          "-flto": true,
+          "-mthumb": true
+        },
+        "prefix": "[  335s] -- FLAGS: -std=c++11 -g3 -Wall -Wextra -Werror -Wno-unused-parameter -Wno-unused-result -Wno-unused-variable -Wno-unused-function -Wno-deprecated-declarations -Wno-type-li"
+      }
+    ]
+  },
+  {
+    "package": "nsjail",
+    "log": "experiments/gc_sections_quickbuild_failure/1246354/armv7l_validation/raw/logs/nsjail.buildlog.txt",
+    "sha256": "13e844f336909562c869a1fc635c245d7b14bf23a51a67702e874abefde0cdf3",
+    "total_lines": 606,
+    "outliner_flag_mentions": 0,
+    "selected": [
+      {
+        "line": 432,
+        "flags": {
+          "-Os": true,
+          "-Oz": false,
+          "-O2": true,
+          "-moutline": false,
+          "-mno-outline": false,
+          "-fno-lto": false,
+          "-flto": false,
+          "-mthumb": true
+        },
+        "prefix": "[   20s] armv7l-tizen-linux-gnueabi-clang++ -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-erro"
+      },
+      {
+        "line": 433,
+        "flags": {
+          "-Os": true,
+          "-Oz": false,
+          "-O2": true,
+          "-moutline": false,
+          "-mno-outline": false,
+          "-fno-lto": false,
+          "-flto": false,
+          "-mthumb": true
+        },
+        "prefix": "[   23s] armv7l-tizen-linux-gnueabi-clang++ -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-erro"
+      },
+      {
+        "line": 434,
+        "flags": {
+          "-Os": true,
+          "-Oz": false,
+          "-O2": true,
+          "-moutline": false,
+          "-mno-outline": false,
+          "-fno-lto": false,
+          "-flto": false,
+          "-mthumb": true
+        },
+        "prefix": "[   27s] armv7l-tizen-linux-gnueabi-clang++ -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-erro"
+      }
+    ]
+  }
+]

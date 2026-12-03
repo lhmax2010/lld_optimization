@@ -1,0 +1,95 @@
+{
+  "release_tag": "llvmorg-22.1.8",
+  "files": [
+    {
+      "path": "clang/lib/CodeGen/CodeGenModule.cpp",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/clang/lib/CodeGen/CodeGenModule.cpp",
+      "sha256": "18898c5f06ec2289f85e60b479d20655b380cb15703609c597cfda292239754f",
+      "bytes": 329496
+    },
+    {
+      "path": "clang/lib/Driver/ToolChains/Clang.cpp",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/clang/lib/Driver/ToolChains/Clang.cpp",
+      "sha256": "ea510f785926c2558b1a8a9848359acd70a998b1a02429a48606f34d32ab0e36",
+      "bytes": 378197
+    },
+    {
+      "path": "clang/lib/Driver/ToolChains/CommonArgs.cpp",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/clang/lib/Driver/ToolChains/CommonArgs.cpp",
+      "sha256": "a07518418877d6c6a99bdca730cfdad6bd46b4a5a04af85722131faa8fde9cc9",
+      "bytes": 134882
+    },
+    {
+      "path": "clang/lib/Driver/ToolChains/Darwin.cpp",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/clang/lib/Driver/ToolChains/Darwin.cpp",
+      "sha256": "8d43fc0992b31e82d16d0d1a817258113ced1c6a5ca609dacb20aa9070885ccd",
+      "bytes": 150483
+    },
+    {
+      "path": "clang/lib/Frontend/CompilerInvocation.cpp",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/clang/lib/Frontend/CompilerInvocation.cpp",
+      "sha256": "f038e215fc70270144a570b3757ed2f55f5d2c64c427542c8c8e7316d30567f5",
+      "bytes": 217095
+    },
+    {
+      "path": "llvm/include/llvm/CodeGen/MachineOutliner.h",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/include/llvm/CodeGen/MachineOutliner.h",
+      "sha256": "e05da642c1e32722af2042078e08e200a84882a39ef25b3e042392a4aa537094",
+      "bytes": 11270
+    },
+    {
+      "path": "llvm/include/llvm/Target/TargetMachine.h",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/include/llvm/Target/TargetMachine.h",
+      "sha256": "082ec73e1ecba07bdf472f57c01603758517bb19264d33775890b193952ae253",
+      "bytes": 20804
+    },
+    {
+      "path": "llvm/lib/CodeGen/MachineOutliner.cpp",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/lib/CodeGen/MachineOutliner.cpp",
+      "sha256": "e788bd03fc3f64dc8393724f891a4cf58d2d94e22d14058afecf72a8d8cf8475",
+      "bytes": 62702
+    },
+    {
+      "path": "llvm/lib/CodeGen/TargetPassConfig.cpp",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/lib/CodeGen/TargetPassConfig.cpp",
+      "sha256": "13ed5508692e6d88a982c72a972c8efeaf67262f3866f61a239822a837c08011",
+      "bytes": 62693
+    },
+    {
+      "path": "llvm/lib/Target/AArch64/AArch64InstrInfo.cpp",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/lib/Target/AArch64/AArch64InstrInfo.cpp",
+      "sha256": "debd8c8b5e7151d5d507ab2ab7f3f1caa7e25fb9c79614c5affd43ba703357d5",
+      "bytes": 421359
+    },
+    {
+      "path": "llvm/lib/Target/AArch64/AArch64InstrInfo.h",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/lib/Target/AArch64/AArch64InstrInfo.h",
+      "sha256": "3151c2d5a9ae1122eb7ee877ec1c42dbbebbd13b3b45e653e798b147ccbaa3a9",
+      "bytes": 36271
+    },
+    {
+      "path": "llvm/lib/Target/AArch64/AArch64TargetMachine.cpp",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/lib/Target/AArch64/AArch64TargetMachine.cpp",
+      "sha256": "6318015be9919ee6b72f0d433a37bdb8b4641661f8339721a4c219eae91b08da",
+      "bytes": 36594
+    },
+    {
+      "path": "llvm/lib/Target/ARM/ARMBaseInstrInfo.cpp",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/lib/Target/ARM/ARMBaseInstrInfo.cpp",
+      "sha256": "9378f51289f8e4e3f64ab004cefeaf873e2ff576064e89788eadd432194de1ff",
+      "bytes": 245665
+    },
+    {
+      "path": "llvm/lib/Target/ARM/ARMBaseInstrInfo.h",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/lib/Target/ARM/ARMBaseInstrInfo.h",
+      "sha256": "97b3bc7879c24fe51bede04f85eaf05ab4c1438fa33e528a9f889d093873d6ca",
+      "bytes": 41950
+    },
+    {
+      "path": "llvm/lib/Target/ARM/ARMTargetMachine.cpp",
+      "url": "https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/lib/Target/ARM/ARMTargetMachine.cpp",
+      "sha256": "7f51320767cbc5d588cff239bb5a9707c50c64583ba1396d93513e84f5545168",
+      "bytes": 22040
+    }
+  ]
+}
