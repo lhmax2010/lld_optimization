@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "fresh_training_profile_sha256": "711da50cdd6d05660622e6469d0c63a1fa5c9ff5272c3aa8433b3e825af9aae8",
+  "fresh_native_order_sha256": "99b2c0465bab8a1448ab9fdd2fd3de5c1b87ab0a8222ec47492259f9d3d83c97",
+  "ffmpeg_order_sha256": "36a618ea748df5ef25c3069ee9a62731bc982d0f8a882095eb5e717cad0f8152",
+  "training_build_id": "8702949d5a090f22f6171e218ba019e5c7f7d256",
+  "entire_trace": {
+    "exact_names": 199,
+    "observed_names": 203,
+    "known_training_bytes": 313044,
+    "mapped_training_bytes": 310244,
+    "unknown_size_names": 3
+  },
+  "pre_first_frame": {
+    "exact_names": 158,
+    "observed_names": 162,
+    "known_training_bytes": 294416,
+    "mapped_training_bytes": 291616,
+    "unknown_size_names": 3
+  },
+  "function_rank_count": 199,
+  "excluded_marker_count": 4,
+  "excluded_verified_inline_only_count": 4,
+  "exact_ET_REL_ELF_Map_binding": 199,
+  "unique_same_TU": 197,
+  "included_training_TU_UNKNOWN": 2
+}

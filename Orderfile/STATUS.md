@@ -21,7 +21,8 @@
 | Phase 3.3a · 技术总结与产品指南 | 已独立评审，正式结项 `PASS_WITH_OPEN_ISSUES` | [总结](research/phase3/PHASE3_SUMMARY.md) · [应用指南](research/phase3/LLVM_ORDERFILE_APPLICATION_GUIDE.md) · [研究路线](research/phase3/LLVM_ENHANCEMENT_ROADMAP.md) |
 | Phase 3.3b · Startup-constrained Layout | 独立评审 `PASS_WITH_OPEN_ISSUES`，H1 通过冻结的离线门禁 | [报告](research/phase3/STARTUP_CONSTRAINED_LAYOUT_REPORT.md) · [指标 TSV](research/phase3/HYBRID_LAYOUT_COMPARISON.tsv) · [模型](research/phase3/OFFLINE_LAYOUT_MODEL_VALIDATION.md) |
 | Phase 3.3c · H1 Real Link Validation | 三次真实链接确定性一致，4,564 节命中模型，CRT、ABI、unwind 和 142 帧 QEMU oracle 通过 | [报告](research/phase3/H1_REAL_LINK_REPORT.md) · [对照](research/phase3/H1_REAL_LINK_COMPARISON.tsv) · [模型误差](research/phase3/MODEL_PREDICTION_ERROR.md) |
-| Unified Orderfile Workflow v0.1 | 真实双采集路径的 2×2 生成器对照完成，八次 Release 链接及 568 帧 I420 通过，产品启用 HOLD | [PoC](UNIFIED_WORKFLOW_POC_REPORT.md) · [CLI](workflow/README.md) · [指标](WORKFLOW_COMPARISON.tsv) |
+| 历史 Unified Orderfile Workflow v0.1 | 真实双采集路径的 2×2 生成器对照完成，八次 Release 链接及 568 帧 I420 通过，产品启用 HOLD | [PoC](UNIFIED_WORKFLOW_POC_REPORT.md) · [CLI](workflow/README.md) · [指标](WORKFLOW_COMPARISON.tsv) |
+| FFmpeg LLVM Orderfile Workflow | 已通过新鲜源码构建与采集、199 名生成、E0/E1 字节回归和 426 帧 QEMU Oracle | [复现](workflow/README.md) · [结果](workflow/REPORT.md) |
 | 后续阶段 | H2、F0、BP Replay、实机 A/B HOLD，后续实验独立授权 | [产品数据](research/phase1/WEBENGINE_DATA_REQUEST.md) · [恢复后实机计划](research/phase3/PHASE3_L3_EXECUTION_PLAN.md) |
 
 FFmpeg 8.0.1 ARMv7l 的 87 条有效边中，A2 较 A1 的加权距离降低 77.63%。E1 保持 E0 的 39/4（4 KiB/64 KiB）固定启动 VA 和文件页，较 E0 的全图加权距离降低 81.78%，较 A2 高 15.55%。四组 ABI、有效 unwind 和 QEMU 逐帧像素对照通过。 [四组 TSV](research/phase3/E1_LAYOUT_COMPARISON.tsv)

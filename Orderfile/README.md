@@ -2,7 +2,7 @@
 
 本目录归档 LLVM/LLD 22.1.8、ARMv7l Thumb-2 与 AArch64 的布局设计、Validator v0 和受控实验。公开证据覆盖 Phase 1–3.3c。当前状态和准入门禁见[项目状态](STATUS.md)。
 
-Unified Orderfile Workflow v0.1 已完成 LLVM Temporal 与 Chromium-style 双生成器 PoC。 [工作流 CLI](workflow/README.md) · [PoC 报告](UNIFIED_WORKFLOW_POC_REPORT.md) · [真实链接对照](WORKFLOW_COMPARISON.tsv)
+当前交付为 FFmpeg LLVM-only Orderfile Workflow，从源码增量构建、新采集到实际 Release 链接。 [一键入口](workflow/README.md) · [实际名单](workflow/ffmpeg.order) · [A1/A2/E0/E1 对照](workflow/LLVM_ORDERFILE_COMPARISON.tsv)
 
 ## 独立 Review 入口
 

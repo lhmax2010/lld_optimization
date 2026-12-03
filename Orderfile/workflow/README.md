@@ -1,39 +1,31 @@
-# Unified Orderfile Workflow v0.1
+# FFmpeg LLVM Orderfile Workflow PoC
 
-Python 3.11+ 标准库，LLVM 22.1.8。路径以本目录为起点。 [设计](../UNIFIED_WORKFLOW_DESIGN.md) · [Chromium 实现与对照](../GOOGLE_ORDERFILE_COMPARISON.md) · [PoC 结论](../UNIFIED_WORKFLOW_POC_REPORT.md)
+在保留的 FFmpeg 8.0.1 ARMv7l H.264 构建中，从源码重编 93 个 Temporal C TU，运行训练并生成新 profraw。随后用 LLVM 22.1.8 直接 merge/order，校验完整符号名与 TU，生成 `ffmpeg.order`。Release 链接复用锁定的 AutoFDO 对象。 [实际名单](ffmpeg.order) · [A1/A2/E0/E1 对照](LLVM_ORDERFILE_COMPARISON.tsv) · [结果](REPORT.md)
 
-## 检查 CLI 与公开复跑
+## 一键运行
 
-```bash
-python3 -B workflow.py --help
-bash replay.sh --public
-```
-
-公开复跑用 PATH 中的 LLVM 22.1.8 llvm-profdata。也可导入 Phase 3.2a ARM SDK 的 TEMPORAL_SDK 环境变量，通过 QEMU 使用同版工具。它从公开的两份真实投影重生成四份名单，并逐字节比较已归档结果。公开环境会跳过依赖内置 symbol table 的原 ARM ELF 测试。单独测试 Chromium 后端不需要 LLVM。 [自动报告](evidence/MEASURED.md) · [验证记录](evidence/test-results.json)
+从本目录复制配置模板，填入 Phase 3 保留原件的绝对路径。使用 Python 3.11+、QEMU ARM user-mode、strace 和匹配的 Tizen Clang/Compiler-RT 22.1.8 SDK。链接器和工具哈希由 G0 核查。
 
 ```bash
-python3 -B workflow.py generate --backend chromium --trace evidence/matrix/T.json --out /tmp/temporal-cluster.order
-python3 -B workflow.py strategy cdsort
-python3 -B workflow.py strategy h1
+cp llvm/inputs.env.example inputs.env
+bash run.sh inputs.env
 ```
 
-- `adapt-temporal` 接受 `llvm-profdata show --binary-ids --temporal-profile-traces` 文本及场景顺序。
-- `adapt-offsets` 使用 `--format tizen|chromium`、`--elf`、`--elf-sha256` 和一个或多个 `--recording scene:run:phase:path`。上游格式默认使用 `linker_script_start_of_text`。原始 phase、业务 marker 派生 phase、未解析项分别保留。单纯已有名单可用 `adapt-orderfile`。
-- `matrix-inputs` 将两路 profile 投影至共同精确 Release 名字。也可对已证明的 `symbol_lists` 直接使用 `generate`。LLVM adapter 生成的 proftext/profdata 仅用于 Offline BP。它使用占位 counter，不能作编译 PGO 输入。
-- `strategy orderfile --order FILE [--cdsort]` 输出 LLD 参数。H1 输出锁定 FFmpeg E1 用的现有名单及 CDSort 参数。生产构建请由调用方验证实际消费目标。 `validate --manifest FILE --out DIR` 委托原 Validator v0。
-
-## 受控全流程复现
-
-需获准使用原 FFmpeg 最小训练树、Tizen recorder、匹配 ARM SDK、冻结 Release 构建树/对象及公开 FATE 样本。为下列环境变量准备路径，然后运行 **`bash replay.sh`**。命令先核对原 Timeline profile，再执行已授权的最小 capture 增量构建、转换、四路生成、固定 Release 重链接和报告。实验复用旧空暂存路径以保持 LLD 参数可比。
-
-| 环境变量 | 原件 |
+| 配置 | 输入 |
 |---|---|
-| ALIGNED_TRAINING | Phase 3.2b-1R 工作目录，含 build、collection、rebuild-receipt.json |
-| TEMPORAL_SDK | Phase 3.2a 隔离 ARM SDK，含 sysroot 和 resource |
-| TIZEN_RECORDER | G0 锁定的 Tizen `tizen_src/orderfile/orderfile_instrumentation.cc` |
-| RETAINED_EVIDENCE | 原 Phase 3 evidence 根，含完整 G0 与 Release 输入收据 |
+| TEMPORAL_BASELINE | 3.2b-1 原训练目录，含源码链接、已配置 H.264 构建、编译日志及 FATE 输入/launcher |
+| TEMPORAL_SDK | 3.2a 原 ARMv7l SDK 的 sysroot 和 resource directory |
+| RELEASE_EVIDENCE | 原 FFmpeg Phase 3 evidence，含 Release 对象/工具锁及 A1、A2 回执 |
 | E1_BASELINE | 原 E1 三次链接的保留目录 |
-| HELD_OUT | 公共 CABAC 样本目录，训练排除 |
-| DECODE_RELEASE | 已归档 SHA 的 ARM oracle launcher |
+| HELD_OUT_COLLECTION | 公共 CABAC 样本目录，用于 Release 功能 oracle |
+| DECODE_RELEASE | 原 Phase 3 ARM 逐帧校验 launcher |
 
-[采集/链接预算和门禁](evidence/g0.json) · [自动化 TSV](../WORKFLOW_COMPARISON.tsv) · [原 Vendor 许可](vendor/chromium/LICENSE)
+命令在 fresh scratch 完成训练、profile 和 Release 输出。A1、E0、E1 各新链接一次。A2 从同一冻结闭包的历史 ELF/Map 核对后纳入 TSV。每个训练场景的两份独立 raw profile 留在输出的 `collection/`，对应 metadata 写入 `evidence/{AUD,SVA}-scenario.json`。模板中的路径需要有受控原件，公开仓库提供脚本和哈希。
+
+E0 使用 `-Wl,--symbol-ordering-file=ffmpeg.order`，CDSort OFF。E1 同用新名单并启用 `-Wl,--call-graph-profile-sort=cdsort`。原 Phase 3 的 ASM 产物及 libavutil 沿用，H1 保留在历史结果。 [G0](llvm/g0.json) · [H1 历史结论](../research/phase3/H1_REAL_LINK_REPORT.md)
+
+仅复核公开产物和归档测试结果时运行：
+
+```bash
+python3 -B llvm/check.py
+```

@@ -1,0 +1,57 @@
+{
+  "cases": {
+    "AUD1": {
+      "frames": 100,
+      "markers": [
+        1,
+        157,
+        183,
+        200
+      ],
+      "output_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "raw_sha256": "f6983c958307e87c1c0c1e35d43904001c982809297bee714d3a37f786f9de15",
+      "trace_length": 200
+    },
+    "AUD2": {
+      "frames": 100,
+      "markers": [
+        1,
+        157,
+        183,
+        200
+      ],
+      "output_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "raw_sha256": "f6983c958307e87c1c0c1e35d43904001c982809297bee714d3a37f786f9de15",
+      "trace_length": 200
+    },
+    "SVA1": {
+      "frames": 17,
+      "markers": [
+        1,
+        164,
+        168,
+        185
+      ],
+      "output_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+      "raw_sha256": "c3cecd962c7d8bfa447f8c6df076cb561fa2fc385933d12deaee713ae63ea531",
+      "trace_length": 185
+    },
+    "SVA2": {
+      "frames": 17,
+      "markers": [
+        1,
+        164,
+        168,
+        185
+      ],
+      "output_sha256": "3b6775898e4c03011c78a7d19a43e75c46dc119f547032025d5a90c40698e842",
+      "raw_sha256": "c3cecd962c7d8bfa447f8c6df076cb561fa2fc385933d12deaee713ae63ea531",
+      "trace_length": 185
+    }
+  },
+  "dso_build_id": "8702949d5a090f22f6171e218ba019e5c7f7d256",
+  "indexed_profile_sha256": "711da50cdd6d05660622e6469d0c63a1fa5c9ff5272c3aa8433b3e825af9aae8",
+  "orderfile_sha256": "99b2c0465bab8a1448ab9fdd2fd3de5c1b87ab0a8222ec47492259f9d3d83c97",
+  "scope": "single-thread decoder",
+  "status": "PASS"
+}

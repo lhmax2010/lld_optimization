@@ -1,0 +1,33 @@
+{
+  "sample": "AUD_MW_E.264",
+  "build_id": "8702949d5a090f22f6171e218ba019e5c7f7d256",
+  "capture_mode": "single-thread LLVM Temporal",
+  "profiles": [
+    {
+      "raw_profile": "AUD1.profraw",
+      "frames": 100,
+      "markers": [
+        1,
+        157,
+        183,
+        200
+      ],
+      "output_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "raw_sha256": "f6983c958307e87c1c0c1e35d43904001c982809297bee714d3a37f786f9de15",
+      "trace_length": 200
+    },
+    {
+      "raw_profile": "AUD2.profraw",
+      "frames": 100,
+      "markers": [
+        1,
+        157,
+        183,
+        200
+      ],
+      "output_sha256": "a5d096e05a6dc569db8915c3f75930207d0ff9161db2895bfd01fcf6bf0cfbcd",
+      "raw_sha256": "f6983c958307e87c1c0c1e35d43904001c982809297bee714d3a37f786f9de15",
+      "trace_length": 200
+    }
+  ]
+}
