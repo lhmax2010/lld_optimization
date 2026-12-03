@@ -1,0 +1,82 @@
+[
+  {
+    "path": "experiments/relr_expansion/nsjail/baseline/link-argv.json",
+    "sha256": "6be4fce26f9ccaa8333f36cc6a4713740b7b466d9aaddd5710ea2b48f5aaa92f",
+    "bytes": 4603
+  },
+  {
+    "path": "experiments/relr_expansion/nsjail/baseline/tool-identities.json",
+    "sha256": "bc573aa5f50434feb2dfc33476d4254811904c4b55e15c138e485f0cae9ec76f",
+    "bytes": 500
+  },
+  {
+    "path": "experiments/relr_expansion/nsjail/baseline/object-identities.json",
+    "sha256": "c8163c98f9ef0bec062076dae9672f13c0068079a5aef2f91d193368b9109f13",
+    "bytes": 5573
+  },
+  {
+    "path": "experiments/relr_expansion/nsjail/baseline/installed-packages.txt",
+    "sha256": "817d0b6c7d50032b7dbba388ddb25c4c30fd538ac8b872931f626368f2d99aaa",
+    "bytes": 3403
+  },
+  {
+    "path": "experiments/relr_expansion/nsjail/baseline/source-manifest.json",
+    "sha256": "5bb8a2dc23c488ff0ec361bf7445d66d769e45812cbf920d7afe13c20acd2fd6",
+    "bytes": 6596
+  },
+  {
+    "path": "experiments/relr_expansion/nsjail/baseline/build.conf",
+    "sha256": "4f9f17e1e3aa7d97b4018c7925491502882c3c1b767735e7b8bb3df1b9d4d489",
+    "bytes": 15739
+  },
+  {
+    "path": "experiments/relr_expansion/nsjail/baseline/rpm-showrc.txt",
+    "sha256": "0ddd314d26fd62d7fcbef7df8715310ee00d5bcab8db4db5d5febd1e4a9d1809",
+    "bytes": 40034
+  },
+  {
+    "path": "experiments/relr_expansion/nsjail/baseline/saved-build-files.json",
+    "sha256": "1489d3599e3de16b5e0b6697283e394688f7049c7b9742f040361e4ed9aef8a7",
+    "bytes": 277
+  },
+  {
+    "path": "experiments/relr_expansion/lwe/baseline/link-argv.json",
+    "sha256": "c534b43cef9b0cbf59fe44b8f674b58df9015e2065f0431dd7ea163bb0a1812d",
+    "bytes": 149871
+  },
+  {
+    "path": "experiments/relr_expansion/lwe/baseline/tool-identities.json",
+    "sha256": "bc573aa5f50434feb2dfc33476d4254811904c4b55e15c138e485f0cae9ec76f",
+    "bytes": 500
+  },
+  {
+    "path": "experiments/relr_expansion/lwe/baseline/object-identities.json",
+    "sha256": "2349f92af2b1a3360ad5cf8a34ccf63f1306846caf98562110749448bdf32716",
+    "bytes": 979421
+  },
+  {
+    "path": "experiments/relr_expansion/lwe/baseline/installed-packages.txt",
+    "sha256": "ce343a9df26a05d64baf0efb44bc5e4129c91e433728b608e848a35ff58df651",
+    "bytes": 13838
+  },
+  {
+    "path": "experiments/relr_expansion/lwe/baseline/source-manifest.json",
+    "sha256": "95e527972913fb549198d7950a8448d69bd3aa15d6d5381dafcfef3eb96b1992",
+    "bytes": 320
+  },
+  {
+    "path": "experiments/relr_expansion/lwe/baseline/build.conf",
+    "sha256": "4f9f17e1e3aa7d97b4018c7925491502882c3c1b767735e7b8bb3df1b9d4d489",
+    "bytes": 15739
+  },
+  {
+    "path": "experiments/relr_expansion/lwe/baseline/rpm-showrc.txt",
+    "sha256": "3005552910560483e9f9b7c75a2e8b8772c5600edcc031994913a46a9ec63e8e",
+    "bytes": 51846
+  },
+  {
+    "path": "experiments/relr_expansion/lwe/baseline/saved-build-files.json",
+    "sha256": "c357513243da20e064acbfd40b60e5ed3cd35adea9a5b4d601bd18c2f6fe19b8",
+    "bytes": 2918
+  }
+]

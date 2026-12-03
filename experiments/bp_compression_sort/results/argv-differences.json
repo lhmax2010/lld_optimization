@@ -1,0 +1,38 @@
+[
+  {
+    "package": "nsjail",
+    "mode": "function",
+    "only_effective_link_option_added": "--bp-compression-sort=function",
+    "passed": true
+  },
+  {
+    "package": "nsjail",
+    "mode": "data",
+    "only_effective_link_option_added": "--bp-compression-sort=data",
+    "passed": true
+  },
+  {
+    "package": "nsjail",
+    "mode": "both",
+    "only_effective_link_option_added": "--bp-compression-sort=both",
+    "passed": true
+  },
+  {
+    "package": "lwe",
+    "mode": "function",
+    "only_effective_link_option_added": "--bp-compression-sort=function",
+    "passed": true
+  },
+  {
+    "package": "lwe",
+    "mode": "data",
+    "only_effective_link_option_added": "--bp-compression-sort=data",
+    "passed": true
+  },
+  {
+    "package": "lwe",
+    "mode": "both",
+    "only_effective_link_option_added": "--bp-compression-sort=both",
+    "passed": true
+  }
+]

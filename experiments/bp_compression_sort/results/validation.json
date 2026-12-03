@@ -1,0 +1,194 @@
+{
+  "nsjail": {
+    "none": {
+      "symbols_equal": true,
+      "needed_equal": true,
+      "versions_equal": true,
+      "soname_equal": true,
+      "security_equal": true,
+      "initialization_order_equal": true,
+      "arm_attributes_equal": true,
+      "relative_and_other_relocation_semantics_equal": true,
+      "relocation_types": {
+        "23": 8633,
+        "21": 19,
+        "2": 104,
+        "19": 1,
+        "22": 213
+      },
+      "relocation_count": 8970,
+      "format_issues": [],
+      "input_sections": 282,
+      "repeated_output_hashes": [
+        "fe3290f3a3d6ce44ab827612d306144e3ae0644e886d5bbfd00b722b3975c3a0"
+      ]
+    },
+    "function": {
+      "symbols_equal": true,
+      "needed_equal": true,
+      "versions_equal": true,
+      "soname_equal": true,
+      "security_equal": true,
+      "initialization_order_equal": true,
+      "arm_attributes_equal": true,
+      "relative_and_other_relocation_semantics_equal": true,
+      "relocation_types": {
+        "23": 8633,
+        "21": 19,
+        "2": 104,
+        "19": 1,
+        "22": 213
+      },
+      "relocation_count": 8970,
+      "format_issues": [],
+      "input_sections": 282,
+      "repeated_output_hashes": [
+        "b24f548c83030ef8ca4d925ac765b3ae4d0882eae027ad49ff6ad11f49c61b0a"
+      ]
+    },
+    "data": {
+      "symbols_equal": true,
+      "needed_equal": true,
+      "versions_equal": true,
+      "soname_equal": true,
+      "security_equal": true,
+      "initialization_order_equal": true,
+      "arm_attributes_equal": true,
+      "relative_and_other_relocation_semantics_equal": true,
+      "relocation_types": {
+        "23": 8633,
+        "21": 19,
+        "2": 104,
+        "19": 1,
+        "22": 213
+      },
+      "relocation_count": 8970,
+      "format_issues": [],
+      "input_sections": 282,
+      "repeated_output_hashes": [
+        "f62bea64d9f96d28cccb486d851706bcdbbe114fb3c45dbc8293087da23d0a6f"
+      ]
+    },
+    "both": {
+      "symbols_equal": true,
+      "needed_equal": true,
+      "versions_equal": true,
+      "soname_equal": true,
+      "security_equal": true,
+      "initialization_order_equal": true,
+      "arm_attributes_equal": true,
+      "relative_and_other_relocation_semantics_equal": true,
+      "relocation_types": {
+        "23": 8633,
+        "21": 19,
+        "2": 104,
+        "19": 1,
+        "22": 213
+      },
+      "relocation_count": 8970,
+      "format_issues": [],
+      "input_sections": 282,
+      "repeated_output_hashes": [
+        "ab97683780da8914d03b28f720dc9144a6b6e04f62bc4b241f90c6a3d7ad14ee"
+      ]
+    }
+  },
+  "lwe": {
+    "none": {
+      "symbols_equal": true,
+      "needed_equal": true,
+      "versions_equal": true,
+      "soname_equal": true,
+      "security_equal": true,
+      "initialization_order_equal": true,
+      "arm_attributes_equal": true,
+      "relative_and_other_relocation_semantics_equal": true,
+      "relocation_types": {
+        "23": 154515,
+        "17": 341,
+        "21": 153,
+        "2": 1451,
+        "18": 29,
+        "22": 1999
+      },
+      "relocation_count": 158488,
+      "format_issues": [],
+      "input_sections": 64864,
+      "repeated_output_hashes": [
+        "d790783c4f098ff6f881be14252bc5ed7fe0b1b6a7aa49404fd8ee30eadc9d29"
+      ]
+    },
+    "function": {
+      "symbols_equal": true,
+      "needed_equal": true,
+      "versions_equal": true,
+      "soname_equal": true,
+      "security_equal": true,
+      "initialization_order_equal": true,
+      "arm_attributes_equal": true,
+      "relative_and_other_relocation_semantics_equal": true,
+      "relocation_types": {
+        "23": 154515,
+        "17": 341,
+        "21": 153,
+        "2": 1451,
+        "18": 29,
+        "22": 1999
+      },
+      "relocation_count": 158488,
+      "format_issues": [],
+      "input_sections": 64864,
+      "repeated_output_hashes": [
+        "1928385a2fd391d04d1f9d8b55914366000d4ad3feb6f1601dffe08c564e3def"
+      ]
+    },
+    "data": {
+      "symbols_equal": true,
+      "needed_equal": true,
+      "versions_equal": true,
+      "soname_equal": true,
+      "security_equal": true,
+      "initialization_order_equal": true,
+      "arm_attributes_equal": true,
+      "relative_and_other_relocation_semantics_equal": true,
+      "relocation_types": {
+        "23": 154515,
+        "17": 341,
+        "21": 153,
+        "2": 1451,
+        "18": 29,
+        "22": 1999
+      },
+      "relocation_count": 158488,
+      "format_issues": [],
+      "input_sections": 64864,
+      "repeated_output_hashes": [
+        "f2d824f85642790d6d22bc86f8e0ad5cd79482f3daf4ee9f9d5d1c2deded151d"
+      ]
+    },
+    "both": {
+      "symbols_equal": true,
+      "needed_equal": true,
+      "versions_equal": true,
+      "soname_equal": true,
+      "security_equal": true,
+      "initialization_order_equal": true,
+      "arm_attributes_equal": true,
+      "relative_and_other_relocation_semantics_equal": true,
+      "relocation_types": {
+        "23": 154515,
+        "17": 341,
+        "21": 153,
+        "2": 1451,
+        "18": 29,
+        "22": 1999
+      },
+      "relocation_count": 158488,
+      "format_issues": [],
+      "input_sections": 64864,
+      "repeated_output_hashes": [
+        "d80e88f3fdcffae5e1588c5e79e0b00cad55c61d141db5a6cf88b02fcb58425b"
+      ]
+    }
+  }
+}

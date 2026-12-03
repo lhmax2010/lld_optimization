@@ -1,0 +1,29 @@
+{
+  "utc_time": "2026-12-02 12:49:54 UTC",
+  "authorized_endpoint": "192.168.108.13:26101",
+  "host_command_1": [
+    "timeout",
+    "8",
+    "sdb",
+    "devices"
+  ],
+  "host_command_1_output": "List of devices attached \n192.168.108.26:26101\tdevice    \trpi4\n",
+  "host_command_1_exit": 0,
+  "host_command_2": [
+    "timeout",
+    "8",
+    "sdb",
+    "connect",
+    "192.168.108.13:26101"
+  ],
+  "host_command_2_output": "error: failed to connect to remote target '192.168.108.13'\n",
+  "host_command_2_exit": 0,
+  "interpretation": "SDB connect printed an error despite process exit 0; target not usable. 192.168.108.26 was not read or contacted by this task.",
+  "target_read_commands_executed": 0,
+  "proc_snapshots": 0,
+  "device_identity": "UNKNOWN",
+  "image_version": "UNKNOWN",
+  "idle_state": "UNKNOWN",
+  "other_session_activity": "UNKNOWN",
+  "status": "BLOCKED"
+}

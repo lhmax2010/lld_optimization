@@ -1,0 +1,92 @@
+{
+  "nsjail:function": {
+    "points_checked": 380,
+    "unwind_descriptor_differences": 0,
+    "examples": [],
+    "scope": "input executable section start/end points; not every instruction nor a runtime unwinder test"
+  },
+  "nsjail:data": {
+    "points_checked": 380,
+    "unwind_descriptor_differences": 0,
+    "examples": [],
+    "scope": "input executable section start/end points; not every instruction nor a runtime unwinder test"
+  },
+  "nsjail:both": {
+    "points_checked": 380,
+    "unwind_descriptor_differences": 0,
+    "examples": [],
+    "scope": "input executable section start/end points; not every instruction nor a runtime unwinder test"
+  },
+  "lwe:function": {
+    "points_checked": 64050,
+    "unwind_descriptor_differences": 2,
+    "examples": [
+      {
+        "point": [
+          "<internal>:(.text.thunk)",
+          5147
+        ],
+        "baseline": [
+          "COMPACT",
+          2159063216
+        ],
+        "candidate": [
+          "CANTUNWIND"
+        ]
+      },
+      {
+        "point": [
+          "<internal>:(.text.thunk)",
+          0
+        ],
+        "baseline": [
+          "COMPACT",
+          2159063216
+        ],
+        "candidate": [
+          "CANTUNWIND"
+        ]
+      }
+    ],
+    "scope": "input executable section start/end points; not every instruction nor a runtime unwinder test"
+  },
+  "lwe:data": {
+    "points_checked": 64050,
+    "unwind_descriptor_differences": 0,
+    "examples": [],
+    "scope": "input executable section start/end points; not every instruction nor a runtime unwinder test"
+  },
+  "lwe:both": {
+    "points_checked": 64050,
+    "unwind_descriptor_differences": 2,
+    "examples": [
+      {
+        "point": [
+          "<internal>:(.text.thunk)",
+          5147
+        ],
+        "baseline": [
+          "COMPACT",
+          2159063216
+        ],
+        "candidate": [
+          "CANTUNWIND"
+        ]
+      },
+      {
+        "point": [
+          "<internal>:(.text.thunk)",
+          0
+        ],
+        "baseline": [
+          "COMPACT",
+          2159063216
+        ],
+        "candidate": [
+          "CANTUNWIND"
+        ]
+      }
+    ],
+    "scope": "input executable section start/end points; not every instruction nor a runtime unwinder test"
+  }
+}

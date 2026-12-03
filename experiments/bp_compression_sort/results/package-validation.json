@@ -1,0 +1,44 @@
+[
+  {
+    "package": "nsjail",
+    "mode": "function",
+    "only_payload_entry_changed": "./usr/bin/nsjail",
+    "metadata_equal": true,
+    "payload_members": 9
+  },
+  {
+    "package": "nsjail",
+    "mode": "data",
+    "only_payload_entry_changed": "./usr/bin/nsjail",
+    "metadata_equal": true,
+    "payload_members": 9
+  },
+  {
+    "package": "nsjail",
+    "mode": "both",
+    "only_payload_entry_changed": "./usr/bin/nsjail",
+    "metadata_equal": true,
+    "payload_members": 9
+  },
+  {
+    "package": "lwe",
+    "mode": "function",
+    "only_payload_entry_changed": "./usr/lib/lwe/common/liblightweight-web-engine.common-impl.so",
+    "metadata_equal": true,
+    "payload_members": 24
+  },
+  {
+    "package": "lwe",
+    "mode": "data",
+    "only_payload_entry_changed": "./usr/lib/lwe/common/liblightweight-web-engine.common-impl.so",
+    "metadata_equal": true,
+    "payload_members": 24
+  },
+  {
+    "package": "lwe",
+    "mode": "both",
+    "only_payload_entry_changed": "./usr/lib/lwe/common/liblightweight-web-engine.common-impl.so",
+    "metadata_equal": true,
+    "payload_members": 24
+  }
+]

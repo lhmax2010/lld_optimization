@@ -1,0 +1,132 @@
+[
+  {
+    "component": "geocoding",
+    "elf": "experiments/relr_libgeocoding/candidate_ab/artifacts/baseline/libgeocoding.so.7.0",
+    "map": "experiments/relr_libgeocoding/candidate_ab/analysis/baseline-input-map-normalized.json",
+    "relative_targets": 387286,
+    "target_pages_observed": 381,
+    "target_input_sections": 545,
+    "target_input_section_bytes": 1550896,
+    "byte_density_floor_pages": 379,
+    "section_intact_floor_pages": 379,
+    "section_intact_max_savable_pages": 2,
+    "synthetic_target_section_bytes": 0,
+    "unmapped_targets": {},
+    "per_output": {
+      ".fini_array": {
+        "target_bearing_input_sections": 1,
+        "total_input_section_bytes": 4,
+        "lower_pages_if_packed_intact": 1,
+        "targets_mapped": 1
+      },
+      ".init_array": {
+        "target_bearing_input_sections": 1,
+        "total_input_section_bytes": 4,
+        "lower_pages_if_packed_intact": 1,
+        "targets_mapped": 1
+      },
+      ".data.rel.ro": {
+        "target_bearing_input_sections": 272,
+        "total_input_section_bytes": 5280,
+        "lower_pages_if_packed_intact": 2,
+        "targets_mapped": 882
+      },
+      ".data": {
+        "target_bearing_input_sections": 271,
+        "total_input_section_bytes": 1545608,
+        "lower_pages_if_packed_intact": 378,
+        "targets_mapped": 386402
+      }
+    }
+  },
+  {
+    "component": "lwe",
+    "elf": "experiments/relr_expansion/lwe/baseline/unstripped/out_tizen/build_29810086/unified_common/release/lib/liblightweight-web-engine.common-impl.so",
+    "map": "experiments/relr_expansion/lwe/analysis/baseline-map-normalized.json",
+    "relative_targets": 154515,
+    "target_pages_observed": 163,
+    "target_input_sections": 3127,
+    "target_input_section_bytes": 654472,
+    "byte_density_floor_pages": 151,
+    "section_intact_floor_pages": 162,
+    "section_intact_max_savable_pages": 1,
+    "synthetic_target_section_bytes": 5404,
+    "unmapped_targets": {
+      ".got": 516
+    },
+    "per_output": {
+      ".tdata": {
+        "target_bearing_input_sections": 4,
+        "total_input_section_bytes": 16,
+        "lower_pages_if_packed_intact": 1,
+        "targets_mapped": 4
+      },
+      ".fini_array": {
+        "target_bearing_input_sections": 1,
+        "total_input_section_bytes": 4,
+        "lower_pages_if_packed_intact": 1,
+        "targets_mapped": 1
+      },
+      ".init_array": {
+        "target_bearing_input_sections": 1044,
+        "total_input_section_bytes": 4176,
+        "lower_pages_if_packed_intact": 2,
+        "targets_mapped": 1044
+      },
+      ".data.rel.ro": {
+        "target_bearing_input_sections": 2067,
+        "total_input_section_bytes": 649680,
+        "lower_pages_if_packed_intact": 159,
+        "targets_mapped": 152807
+      },
+      ".data": {
+        "target_bearing_input_sections": 11,
+        "total_input_section_bytes": 596,
+        "lower_pages_if_packed_intact": 1,
+        "targets_mapped": 143
+      }
+    }
+  },
+  {
+    "component": "nsjail",
+    "elf": "experiments/relr_expansion/nsjail/baseline/unstripped/nsjail",
+    "map": "experiments/relr_expansion/nsjail/analysis/baseline-map-normalized.json",
+    "relative_targets": 8633,
+    "target_pages_observed": 33,
+    "target_input_sections": 51,
+    "target_input_section_bytes": 129388,
+    "byte_density_floor_pages": 9,
+    "section_intact_floor_pages": 32,
+    "section_intact_max_savable_pages": 1,
+    "synthetic_target_section_bytes": 156,
+    "unmapped_targets": {
+      ".got": 19
+    },
+    "per_output": {
+      ".fini_array": {
+        "target_bearing_input_sections": 1,
+        "total_input_section_bytes": 4,
+        "lower_pages_if_packed_intact": 1,
+        "targets_mapped": 1
+      },
+      ".init_array": {
+        "target_bearing_input_sections": 3,
+        "total_input_section_bytes": 12,
+        "lower_pages_if_packed_intact": 1,
+        "targets_mapped": 3
+      },
+      ".data.rel.ro": {
+        "target_bearing_input_sections": 16,
+        "total_input_section_bytes": 123792,
+        "lower_pages_if_packed_intact": 31,
+        "targets_mapped": 8376
+      },
+      ".data": {
+        "target_bearing_input_sections": 31,
+        "total_input_section_bytes": 5580,
+        "lower_pages_if_packed_intact": 2,
+        "targets_mapped": 234
+      }
+    }
+  }
+]

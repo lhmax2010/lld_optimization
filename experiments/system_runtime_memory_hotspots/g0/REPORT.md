@@ -1,0 +1,9 @@
+# G0 系统内存采集准入结果：BLOCKED
+
+2026-12-02 04:49（America/Los_Angeles）；UTC 12:49:54。目标设备仍按已授权的 `192.168.108.13:26101` 处理。
+
+`timeout 8 sdb devices` 仅列出 `192.168.108.26:26101 device rpi4`；`timeout 8 sdb connect 192.168.108.13:26101` 输出 `error: failed to connect to remote target '192.168.108.13'`。后一命令虽然返回码为 0，但输出明确表示连接失败，因此不能按成功处理。原始观察保存于 [admission.json](admission.json)。
+
+`.26` 可能是另一设备或同设备改址；未核对身份前不能假定其受本次授权覆盖。本轮没有对 `.26` 执行任何 `/proc` 读取，没有在目标设备采集 meminfo/smaps/maps/status/swaps。设备 boot ID、镜像版本、空闲状态、其他 Session 是否在使用均 UNKNOWN。按用户约束停止采集。
+
+恢复所需最小条件：确认授权设备当前 SDB 地址，目标连接可用，核对 boot ID/镜像身份并确认当时空闲。只读三次采集只能在上述条件满足后进行；之前的静态 TOP 10 不改称“真实内存热点 TOP 30”。
