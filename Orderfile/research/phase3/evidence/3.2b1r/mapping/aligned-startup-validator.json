@@ -1,0 +1,87 @@
+{
+  "identity": {
+    "argv_output_path_binding": "UNKNOWN",
+    "build_id": "9d619e93c73f382f526b1ba153cdb5095dcd080a",
+    "debuginfo_checks": [],
+    "elf_class": 32,
+    "elf_type": 3,
+    "evidence": "DIRECT",
+    "machine": 40,
+    "symbol_source": "elf .symtab"
+  },
+  "inputs": {
+    "elf": "6676d6ca20920307293c4f14985867e6a8d7cfbcd6acf028905db17ad2412120",
+    "map": "e587f1ecc377e5d772197173f1fe83d837f8c4d2e375aff1dbae1301673168ee",
+    "orderfile": "645b15010fbab3bb9c0827b7ddda3185bd6992f97b68f8154a3880d8072f8009"
+  },
+  "isd_compliance": {
+    "address_ties": 0,
+    "comparable": 0,
+    "cross_isd_pairs": 0,
+    "groups": [],
+    "inversion_rate": null,
+    "inversions": 0,
+    "rank_ties": 0,
+    "ranked_sections": [],
+    "source": "DERIVED",
+    "status": "UNKNOWN",
+    "unknown_isd_sections": 0,
+    "unmapped_or_ambiguous_entries": 158
+  },
+  "page_footprint": {
+    "executable_load": {
+      "evidence": "DERIVED",
+      "file_mapping_complete": true,
+      "sizes": {
+        "4096": {
+          "file_pages": 826,
+          "known_file_pages": 826,
+          "va_pages": 826
+        },
+        "65536": {
+          "file_pages": 53,
+          "known_file_pages": 53,
+          "va_pages": 53
+        }
+      },
+      "virtual_bytes": 3377328
+    },
+    "matched_functions": {
+      "evidence": "DERIVED",
+      "file_mapping_complete": true,
+      "lower_bound": true,
+      "scope": "unique final exact function ranges with known nonzero size",
+      "sizes": {
+        "4096": {
+          "file_pages": 84,
+          "known_file_pages": 84,
+          "va_pages": 84
+        },
+        "65536": {
+          "file_pages": 20,
+          "known_file_pages": 20,
+          "va_pages": 20
+        }
+      },
+      "virtual_bytes": 156428
+    }
+  },
+  "summary": {
+    "M": 158,
+    "N": 162,
+    "O": 0,
+    "U": 162,
+    "blank": 0,
+    "comment": 0,
+    "duplicate": 0,
+    "effective_evidence": "UNKNOWN",
+    "effective_lower_bound": 0.0,
+    "matches": {
+      "EXACT_UNIQUE": 158,
+      "NOT_IN_FINAL_SYMTAB": 4
+    },
+    "raw_exact": 0.9753086419753086,
+    "raw_lines": 162,
+    "unresolved": 1.0
+  }
+}

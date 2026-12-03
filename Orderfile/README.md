@@ -14,6 +14,7 @@
 | 复核 ARMv7l PMU 缺失及恢复准入 | [根因证据](research/phase3/PMU_ROOT_CAUSE_ANALYSIS.md) · [恢复计划](research/phase3/PMU_RECOVERY_PLAN.md) |
 | 复验 ARM32 Temporal Runtime | [Phase 3.2a 报告](research/phase3/PHASE3_2A_TEMPORAL_RUNTIME_REPORT.md) · [夹具与复验命令](research/phase3/evidence/3.2a/REPLAY.md) |
 | 复验 FFmpeg Temporal profile 和 Release 名字覆盖 | [Phase 3.2b-1 报告](research/phase3/PHASE3_2B1_REPORT.md) · [指标](research/phase3/TEMPORAL_PROFILE_METRICS.tsv) · [复验命令](research/phase3/evidence/3.2b1/REPLAY.md) |
+| 复核 Temporal 与 AutoFDO 的内部函数身份 | [3.2b-1R 报告](research/phase3/IDENTITY_COMPATIBILITY_REPORT.md) · [对照 TSV](research/phase3/IDENTITY_COMPATIBILITY_COMPARISON.tsv) |
 | 核对公开材料完整性 | [公开范围、目录与校验](PUBLIC_ARCHIVE.md) |
 
 ## 归档流程

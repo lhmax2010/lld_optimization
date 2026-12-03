@@ -1,0 +1,51 @@
++ readelf -Wdn @WORK@/build/libavcodec/libavcodec.so.62
++ for case in AUD1 AUD2 SVA1 SVA2
++ case "$case" in
++ sample=AUD_MW_E.264
++ test '!' -e AUD1.profraw
++ LLVM_PROFILE_FILE=AUD1.profraw
++ timeout 45 qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot -E LD_LIBRARY_PATH=@WORK@/build/libavcodec:@WORK@/build/libavutil ./decode_poc AUD_MW_E.264 AUD1.yuv 1
++ cmp AUD_MW_E.264.yuv AUD1.yuv
++ test -s AUD1.profraw
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids AUD1.profraw
++ for case in AUD1 AUD2 SVA1 SVA2
++ case "$case" in
++ sample=AUD_MW_E.264
++ test '!' -e AUD2.profraw
++ LLVM_PROFILE_FILE=AUD2.profraw
++ timeout 45 qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot -E LD_LIBRARY_PATH=@WORK@/build/libavcodec:@WORK@/build/libavutil ./decode_poc AUD_MW_E.264 AUD2.yuv 1
++ cmp AUD_MW_E.264.yuv AUD2.yuv
++ test -s AUD2.profraw
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids AUD2.profraw
++ for case in AUD1 AUD2 SVA1 SVA2
++ case "$case" in
++ sample=SVA_BA1_B.264
++ test '!' -e SVA1.profraw
++ LLVM_PROFILE_FILE=SVA1.profraw
++ timeout 45 qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot -E LD_LIBRARY_PATH=@WORK@/build/libavcodec:@WORK@/build/libavutil ./decode_poc SVA_BA1_B.264 SVA1.yuv 1
++ cmp SVA_BA1_B.264.yuv SVA1.yuv
++ test -s SVA1.profraw
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids SVA1.profraw
++ for case in AUD1 AUD2 SVA1 SVA2
++ case "$case" in
++ sample=SVA_BA1_B.264
++ test '!' -e SVA2.profraw
++ LLVM_PROFILE_FILE=SVA2.profraw
++ timeout 45 qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot -E LD_LIBRARY_PATH=@WORK@/build/libavcodec:@WORK@/build/libavutil ./decode_poc SVA_BA1_B.264 SVA2.yuv 1
++ cmp SVA_BA1_B.264.yuv SVA2.yuv
++ test -s SVA2.profraw
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids SVA2.profraw
++ for group in canonical repeat
++ case "$group" in
++ cases=(AUD1.profraw SVA1.profraw)
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata merge --num-threads=1 --temporal-profile-trace-reservoir-size=8 --temporal-profile-max-trace-length=4096 AUD1.profraw SVA1.profraw -o canonical.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids canonical.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata order canonical.profdata -o canonical.order
++ for group in canonical repeat
++ case "$group" in
++ cases=(AUD2.profraw SVA2.profraw)
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata merge --num-threads=1 --temporal-profile-trace-reservoir-size=8 --temporal-profile-max-trace-length=4096 AUD2.profraw SVA2.profraw -o repeat.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata show --temporal-profile-traces --binary-ids repeat.profdata
++ qemu-arm-static -cpu cortex-a15 -L @SDK@/sysroot @SDK@/sysroot/usr/bin/llvm-profdata order repeat.profdata -o repeat.order
++ cmp canonical.profdata repeat.profdata
++ cmp canonical.order repeat.order

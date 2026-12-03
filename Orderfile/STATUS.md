@@ -15,6 +15,7 @@
 | Phase 3.1 L3.1 · PMU 根因 | 启动内核缺少 A72 PMUv3 驱动，正式 A/B HOLD | [根因证据](research/phase3/PMU_ROOT_CAUSE_ANALYSIS.md) · [恢复和独立准入](research/phase3/PMU_RECOVERY_PLAN.md) |
 | Phase 3.2a · ARM32 Temporal Runtime | T0–T3 通过，ARMv7l QEMU 的真实 profraw、merge/show/order 可复现 | [功能验收](research/phase3/PHASE3_2A_TEMPORAL_RUNTIME_REPORT.md) · [试验回执](research/phase3/evidence/3.2a/run/results.json) |
 | Phase 3.2b-1 · FFmpeg Temporal PoC | QEMU 真 profile 与解码验证通过，Release 身份门禁未达标，E0/E1/F0 HOLD | [阶段报告](research/phase3/PHASE3_2B1_REPORT.md) · [映射](research/phase3/FUNCTION_IDENTITY_MAPPING.md) |
+| Phase 3.2b-1R · Function Identity Compatibility | 名称与已知字节门禁通过，E0 CONDITIONAL GO，E1 待 E0 实验通过，F0 HOLD | [验收报告](research/phase3/IDENTITY_COMPATIBILITY_REPORT.md) · [对照](research/phase3/IDENTITY_COMPATIBILITY_COMPARISON.tsv) |
 | 后续阶段 | 待单独授权 | [计划](research/phase2/PHASE3_EXECUTION_PLAN.md) |
 
 Phase 3.1 固定 FFmpeg 8.0.1 ARMv7l AutoFDO 对象，仅切换 CDSort。87 条同域节对的加权中点距离下降 77.63%，固定热点页覆盖由 31/6 变为 26/3（4 KiB/64 KiB）。.text、thunk 数量和体积不变。运行期收益为 UNKNOWN。

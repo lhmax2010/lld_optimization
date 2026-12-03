@@ -1,0 +1,27 @@
+{
+  "classes": {
+    "EXACT_UNIQUE": 123,
+    "UNMATCHED": 80,
+    "markers": 4,
+    "object_exact_ambiguous": 0,
+    "object_exact_hit": 123,
+    "object_only_exact": 0,
+    "object_root_ambiguous": 0,
+    "object_root_hit": 123,
+    "object_root_only": 0,
+    "root_ambiguous": 0,
+    "root_hit": 123,
+    "root_unique": 123,
+    "same_tu": 120
+  },
+  "known_instrumented_bytes_union": 284088,
+  "known_instrumented_functions_n": 161,
+  "next_step": "Layout effect, BP membership and unresolved cross-build lineage remain UNKNOWN.",
+  "non_marker_identities": 203,
+  "order_profile_identities": 207,
+  "release_objects_hash_checked": 363,
+  "release_text_bytes": 3372792,
+  "same_tu_instrumented_bytes_union": 224820,
+  "same_tu_release_bytes_union": 120632,
+  "unknown_instrumented_function_size_n": 42
+}

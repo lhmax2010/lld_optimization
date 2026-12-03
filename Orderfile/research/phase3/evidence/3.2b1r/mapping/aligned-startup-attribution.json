@@ -1,0 +1,13 @@
+{
+  "detail_counts": {
+    "EXACT_WITHOUT_UNIQUE_TU_BINDING": 23,
+    "RELEASE_INLINE_INSTANCE": 4,
+    "UNIQUE_SAME_TU": 135,
+    "UNKNOWN_TRAINING_SIZE": 22
+  },
+  "known_training_bytes_union": 277896,
+  "non_marker_scope": 162,
+  "release_text_bytes": 3372792,
+  "unique_source_release_bytes_union": 144176,
+  "unique_source_training_bytes_union": 274320
+}

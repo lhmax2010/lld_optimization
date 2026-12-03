@@ -1,0 +1,4 @@
+src/libavcodec/h2645_sei.c:242:9: warning: unused label 'unsupported_provider_code' [-Wunused-label]
+  242 |         unsupported_provider_code:
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.

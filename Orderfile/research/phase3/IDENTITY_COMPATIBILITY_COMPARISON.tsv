@@ -1,0 +1,5 @@
+variant	scope	non_marker_count	unique_exact	exact_pct	root_any	root_unique	root_ambiguous	root_only	absent_name	inline_instance_evidence	unique_same_tu	exact_source_binding_unknown	training_size_unknown	known_training_bytes_union	same_tu_training_bytes_union	known_training_byte_coverage_pct	same_tu_release_bytes_union	release_text_bytes	name_gate_90	known_byte_gate_90
+base	canonical	203	123	60.59	123	123	0	0	80	0	120	3	42	284088	224820	79.14	120632	3372792	HOLD	HOLD
+aligned	canonical	203	199	98.03	199	198	1	0	4	4	155	44	42	284088	279492	98.38	147404	3372792	PASS	PASS
+base	startup	162	110	67.90	110	110	0	0	52	0	108	2	22	277896	221608	79.74	118520	3372792	HOLD	HOLD
+aligned	startup	162	158	97.53	158	157	1	0	4	4	135	23	22	277896	274320	98.71	144176	3372792	PASS	PASS

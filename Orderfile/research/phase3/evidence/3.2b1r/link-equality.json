@@ -1,0 +1,8 @@
+{
+  "crt_lld_and_profile_library": "same pinned SDK and existing package archive",
+  "expanded_lld_argv_equal": true,
+  "training_enabled_changes": [
+    "-funique-internal-linkage-names",
+    "-fmacro-prefix-map=src/="
+  ]
+}
