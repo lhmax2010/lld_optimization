@@ -1,13 +1,12 @@
-# v0.3 联合生成状态
+# v0.3 真实资产准入
 
-**准备验收 PASS_WITH_OPEN_ISSUES。真实资产完整性 PASS，真实名单 BLOCKED，交付 0/15。** 以 Generation `88b9981575f0ac1a28301295c30bac574d59ed00` 和共享提交 `f58bb869a6024fca5d92a901462e51fe119f8e5c` 为准。20 份原始 Entry TSV 与 JSONL 逐条核对通过；70 份 C_U 原始 profraw 完成 Build ID 校验，三库真实 profdata merge 字节复现。 [资产准入报告](admission/JOINT_ASSET_ADMISSION_REPORT.md)
+**真实资产 PARTIAL_PASS · 生成 0/15 · 正式实验 HOLD。** 已完成 Review 整改及真实只读复核。C_E/C_A 的 1,236 个观察训练身份通过 ELF／DWARF／TU 门禁。C_U 70 份 profraw 和 256 个带前缀的 IRPGO 身份通过 Profile／CU 核验。C_E 15 个和 C_U 45 个 Release 内联候选保持待验证。 [实测准入](admission/REAL_ASSET_ADMISSION_REPORT.md) · [训练覆盖](admission/TRAINING_IDENTITY_COVERAGE.tsv)
 
-| 范围 | 当前状态 | 等待输入或决定 |
-|---|---|---|
-| J3/J5 · C_E | BLOCKED，0/6 | 原训练 ET_REL、Map、TU，或独立评审批准的训练身份替代证据；原 A-DEF Map。 |
-| J4/J6 · C_A | BLOCKED，0/6 | 原训练 ET_REL、Map、TU，或独立评审批准的训练身份替代证据；原 A-DEF Map。 |
-| J7 · C_U | BLOCKED，0/3 | C_U 和 A-DEF 原 Map、完整 Temporal 身份和排除证据；原生 Profile 已到账并核验。 |
-| A-DEF | 部分通过 | 三库链接器、response、成员及 ELF/Debug 哈希通过；缺输入节到最终 ELF 的 Map 证明。 |
-| Joint G0 | BLOCKED | 两组 Generator 共用身份投影锁、名单重复哈希、各臂实际 CDSort、双方联合门禁与授权。 |
+| 优先级 | 当前状态 | 下一项 |
+| --- | --- | --- |
+| J4/J6 · C_A | BLOCKED，0/6 | A-DEF 三库参考 Map 和部署等价回执。 |
+| J3/J5 · C_E | BLOCKED，0/6 | A-DEF 参考证据及 15 个 inline-only 证明。 |
+| J7 · C_U | BLOCKED，0/3 | 同一 A-DEF 参考证据、C_U Map、45 个 inline-only 证明及两项训练内联到独立 Release 定义。 |
+| 联合实验 | HOLD | 与 AutoFDO 对齐 J1/J2/J8 投影、CDSort 及预登记统计并批准 G0。 |
 
-公开归档保留可复算的诊断哈希、统计和阻断清单。v0.1/v0.2 冻结产物保持原样。 [Joint G0 草案](admission/JOINT_G0_DRAFT.md) · [名单交付清单](admission/ORDERFILE_DELIVERY_MANIFEST.tsv)
+[当前名单清单](admission/J3_J7_ORDERFILE_DELIVERY.tsv) · [Joint G0 草案](admission/JOINT_G0_DRAFT.json) · [历史共享收据](admission/ASSET_ADMISSION.json)

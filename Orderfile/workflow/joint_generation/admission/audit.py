@@ -113,7 +113,8 @@ def entry_sources(repo, parser, files, work, images):
                 for seq, (bid, pc) in enumerate(trace["records"]):
                     label, provider = modules[bid]
                     event = provider.entry_event(seq, pc)
-                    j = next(exported)
+                    j = next(exported, None)
+                    require(j is not None, "JSONL missing a raw Entry event")
                     require((j["collector"], j["run"], j["process_ref"], j["pid"], j["scenario"],
                              j["dso_build_id"], j["load_bias"], j["first_entry_index"], j["return_pc_elf_relative"]) ==
                             (role, index, row["process_ref"], None, "BBB-720p-cold-60-frames",

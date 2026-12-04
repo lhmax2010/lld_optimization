@@ -1,0 +1,39 @@
+{
+  "asset_admission": "PARTIAL_PASS",
+  "asset_integrity": "PASS",
+  "autofdo_shared_assets": "f58bb869a6024fca5d92a901462e51fe119f8e5c",
+  "evaluation_scenarios": "M6_PREREGISTERED",
+  "generation_baseline": "88b9981575f0ac1a28301295c30bac574d59ed00",
+  "generation_order": [
+    "J4",
+    "J6",
+    "J3",
+    "J5",
+    "J7"
+  ],
+  "joint_experiment": "HOLD",
+  "orderfiles_generated": 0,
+  "orders_expected": 15,
+  "pending": [
+    "A_DEF_REFERENCE_MAP_ELF_EQUIVALENCE_PER_DSO",
+    "C_U_MAP_OR_APPROVED_EQUIVALENT",
+    "RELEASE_INLINE_ONLY_PROOF_C_E_15_C_U_45",
+    "C_U_TRAINING_INLINE_TO_RELEASE_OUTLINE_2",
+    "J1_J2_J8_PROJECTION_COORDINATION_AND_JOINT_G0_APPROVAL"
+  ],
+  "pmu": "SEPARATE_DEVICE_ADMISSION_REQUIRED",
+  "release_admission": "BLOCKED",
+  "required_release": "A-DEF",
+  "required_release_dsos": [
+    "libavcodec",
+    "libavformat",
+    "libavutil"
+  ],
+  "schema": "joint-g0-draft-v1",
+  "training": {
+    "C_A": "VERIFIED_DEBUG_ELF_DWARF_TU",
+    "C_E": "VERIFIED_DEBUG_ELF_DWARF_TU",
+    "C_U": "NATIVE_PROFILE_PASS_TU_PREFIX_PASS_MAP_BLOCKED"
+  },
+  "training_scenario": "BBB-720p-cold-60-frames"
+}

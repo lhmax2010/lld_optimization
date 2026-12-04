@@ -83,21 +83,25 @@ def m6_parser(repo):
     return module
 
 
-def providers(base, config):
+def providers(base, config, *, allow_training_dwarf=False):
     require(set(config["providers"]) == set(DSOS), "three DSO providers required")
     result = {}
     for dso, saved in config["providers"].items():
         objects = {}
-        for row in saved["objects"]:
+        use_dwarf = allow_training_dwarf and saved.get("identity_evidence") == "VERIFIED_DEBUG_ELF_DWARF_TU"
+        for row in saved.get("objects", []):
             label = row["map_object"]
             tu = row["tu"]
             require(label not in objects and isinstance(tu, str) and tu not in MISSING and
                     not Path(tu).is_absolute() and ".." not in Path(tu).parts,
                     f"{dso}: duplicate object label or missing canonical TU")
             objects[label] = (artifact(base, row), row["sha256"], tu)
-        require(objects, f"{dso}: ET_REL closure absent")
+        require(objects or use_dwarf, f"{dso}: ET_REL closure absent")
+        require(not use_dwarf or saved.get("symbols") and saved.get("source_roots"), f"{dso}: missing DWARF evidence")
         result[dso] = {"build_id": build_id(saved["build_id"]), "elf": artifact(base, saved["elf"]),
-                       "map": artifact(base, saved["map"]), "objects": objects,
+                       "map": None if use_dwarf else artifact(base, saved["map"]), "objects": objects,
+                       "mode": "VERIFIED_DEBUG_ELF_DWARF_TU" if use_dwarf else "ET_REL_MAP_ELF_TU",
+                       "source_roots": saved.get("source_roots", []),
                        "symbols": artifact(base, saved["symbols"]) if "symbols" in saved else None}
     require(len({item["build_id"] for item in result.values()}) == len(DSOS), "provider Build IDs overlap")
     return result

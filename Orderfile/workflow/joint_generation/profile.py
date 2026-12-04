@@ -16,6 +16,14 @@ class Profdata:
         tool = artifact(base, self.receipt)
         launcher = settings.get("launcher")
         self.probe = [str(tool)]
+        loader = settings.get("host_loader")
+        require(not (loader and launcher), "profile tool has two launchers")
+        if loader:
+            linker = artifact(base, loader["tool"])
+            require(linker.name == "ld-linux-x86-64.so.2", "wrong pinned host profile loader")
+            lib = (base/loader["library_path"]).resolve(strict=True)
+            require(lib.is_dir(), "missing host profile library directory")
+            self.probe = [str(linker), "--library-path", str(lib), str(tool)]
         if launcher:
             qemu = artifact(base, launcher["tool"])
             require(qemu.name in ("qemu-arm", "qemu-arm-static") and launcher["cpu"] == "cortex-a15",
@@ -32,10 +40,15 @@ class Profdata:
     def show(self, path):
         return parse_show(self.run("show", "--temporal-profile-traces", "--binary-ids", path))
 
-    def merge(self, inputs, output, traces, *, text=False):
+    def merge(self, inputs, output, traces, *, text=False, frozen_options=None):
         require(traces and all(names for _, names in traces), "empty merge traces")
         args = ["--num-threads=1", f"--temporal-profile-trace-reservoir-size={len(traces)}",
                 f"--temporal-profile-max-trace-length={max(len(names) for _, names in traces)}"]
+        if frozen_options is not None:
+            require(not text and frozen_options == ["--num-threads=1",
+                    f"--temporal-profile-trace-reservoir-size={len(traces)}",
+                    "--temporal-profile-max-trace-length=1000000"], "unsupported native merge lock")
+            args = frozen_options
         if text:
             args.append("--text")
         self.run("merge", *args, *inputs, "-o", output)
@@ -97,7 +110,7 @@ def guid(name):
 
 def synthetic_bp(profdata, traces, work):
     namespace = sorted({name for _, seq in traces for name in seq})
-    require(all(re.fullmatch(r"[^#;:,/\s]+", name) is not None for name in namespace),
+    require(all(re.fullmatch(r"[^#:,\s]+", name) is not None for name in namespace),
             "synthetic carrier name cannot be represented losslessly")
     require(len({guid(name) for name in namespace}) == len(namespace), "LLVM GUID collision in one DSO")
     lines = [":ir", ":temporal_prof_traces", str(len(traces)), str(len(traces))]

@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 import json
 import re
 
-from shared import DSOS, M6_COMMIT, artifact, build_id, require, token
+from shared import DSOS, FIXTURE, M6_COMMIT, artifact, build_id, require, token
 
 SCHEMA = "joint-trace-v1"
 ENTRY = "ENTRY_FIRST_OBSERVED_RETURN_PC"
@@ -74,10 +74,14 @@ def entry_traces(parser, images, runs, base, family, classification):
         require(raw not in used_files, "source file reused across process runs")
         used_files.add(raw)
         if run["format"] == "JOINT_TRACE_JSONL":
+            require(classification == FIXTURE, "REAL requires fixed raw Entry TSV; JSONL is a cross-check")
             out.extend(import_entry_jsonl(raw, run, family, images, executables))
             continue
         require(run["format"] == "M6_ENTRY_TSV", "unsupported Entry input format")
         captured = parser.entry_trace(raw)
+        if classification != FIXTURE:
+            require(captured["version"] == 2 and captured["late"] == 0 and
+                    len(captured["records"]) == run["expected_records"], "REAL Entry footer or record count drift")
         sent = {build_id(identity) for identity in run.get("non_target_build_ids", [])}
         require(not sent.intersection(by_id), "target provider declared as non-target")
         events, outside = defaultdict(list), Counter()
@@ -88,6 +92,8 @@ def entry_traces(parser, images, runs, base, family, classification):
                 continue
             dso = by_id[identity]
             events[dso].append(executables[dso].entry_event(seq, pc))
+        if classification != FIXTURE:
+            require(set(outside) == sent, "REAL Entry provider is missing")
         for dso in DSOS:
             require(events[dso], f"{run['id']}/{dso}: no captured Entry observations")
             row = trace_header(run, family, dso, images[dso], "M6_ENTRY", ENTRY)
@@ -96,7 +102,8 @@ def entry_traces(parser, images, runs, base, family, classification):
                                          "late": captured["late"] if captured["late"] is not None else "NOT_RECORDED"},
                         "provenance": {"input_sha256": run["input"]["sha256"], "m6_commit": M6_COMMIT,
                                        "source_format": f"M6_ENTRY_V{captured['version']}",
-                                       "non_target_observations_by_build_id": dict(outside)},
+                                       "non_target_observations_by_build_id": dict(outside),
+                                       "asset_member": run.get("asset_member", "NOT_RECORDED")},
                         "events": events[dso]})
     require(out, "Entry process runs have not been provided")
     return out

@@ -1,0 +1,183 @@
+{
+  "entry": {
+    "C_A": {
+      "declared_experiment_weight": 1,
+      "identity_projection": "DIAGNOSTIC_ONLY",
+      "jsonl_field_crosscheck": "EXACT_SEQUENCE_PROVIDER_ADDRESSES_AND_ELF_CANDIDATES",
+      "late_callbacks": 0,
+      "observations": 8720,
+      "ordered_run_provider_trace_sha256": "84e7ff70828afb70c6c3c35b762d295ec66fdbc08e0bdb2b488ca2a30f4b835e",
+      "provider_observations": {
+        "ffmpeg": 1440,
+        "libavcodec": 2650,
+        "libavfilter": 1050,
+        "libavformat": 1710,
+        "libavutil": 1850,
+        "libswresample": 10,
+        "libswscale": 10
+      },
+      "raw_entry_hashes": [
+        "ce00ad58257ffffec9db4d27191fd05f74e52e70322713b777530002d18f5552",
+        "01adcfb9e39daa0af40c5c81e74c00910234c19981ca693472a02ee499d7ab8b",
+        "070d015b05c4702e5d8cb94b8b08ae9fc7916676c21ae2d0dba1eb7528d56c15",
+        "6a6d175080e5dbd444e34e11a4e4bcf98e3bcb59392f6f69ddb2de4f9faa6d5c",
+        "50be04fa1b566a3a014b5079f51960dcdf5751da1ec726977df8c6629e93d52e",
+        "d171ff3e04e8ae6d23848a8b090379d08ca3e3a2150433d2b8946d97cac2f379",
+        "cafccb82789aae0ccb19fdeecadf465449b4e3d42b62818397dec58cfdbdba28",
+        "4a317535793d42f99de0e934ec4bd8057f45abbd23f6f5363ed4acbd8c6b7878",
+        "9b2d6b60eb46c288a3fc5c7318484942688206b7dbd12b00dc60ee1f4312eda1",
+        "cd2ba4a3b7a40f35d08d758f9da048985819b3e17b6fa0e4f121d0fdfbd0a03f"
+      ],
+      "runs": 10
+    },
+    "C_E": {
+      "declared_experiment_weight": 1,
+      "identity_projection": "DIAGNOSTIC_ONLY",
+      "jsonl_field_crosscheck": "EXACT_SEQUENCE_PROVIDER_ADDRESSES_AND_ELF_CANDIDATES",
+      "late_callbacks": 0,
+      "observations": 8770,
+      "ordered_run_provider_trace_sha256": "78c27904e7cf7b963f8d6bb4558b40c7908f827d5bdda5e73a657827bcc759f8",
+      "provider_observations": {
+        "ffmpeg": 1540,
+        "libavcodec": 2550,
+        "libavfilter": 1060,
+        "libavformat": 1760,
+        "libavutil": 1840,
+        "libswresample": 10,
+        "libswscale": 10
+      },
+      "raw_entry_hashes": [
+        "c01eea9b3ecdfd69bbd901bc67c6c63667f9df9f1d283a3a9dd5dd8aa31c01ca",
+        "f0fc8cc9b807788f22642d599cfc437f27bd1f7e16a44bdb88e7a88deebff924",
+        "1ff11e9d30657daba949ffa27c9adb5d514612e71bbe6a54dabc4ec08aa57c81",
+        "7684182a5d757de9385258bb796462085c0db5078940260fb76c125c632f3c3c",
+        "f6795e96894a29d32d3a8b3084061993822224d679f6dd01b464564f16553ba3",
+        "0f9869f74eedaee704ac72ddcae52c92b385d5634505af6e2b316bbeb73fe8a9",
+        "7c2b6da4b9caaf9ea24f04695e653ab96d38017ce2c6e1be3ffe9dccb4803e79",
+        "d647b9bbef66e925f3d17093254d1a34fbff3e1d2fd221ca40bfb8f111fc9026",
+        "d5c84cef62d0a67476ce061c29dd851b6153bd3cc56d4278ca800dd458a51d0b",
+        "505dd33490f0576bbfee94009ef14dac835f558d91ffe070111946a8811f2bfa"
+      ],
+      "runs": 10
+    }
+  },
+  "inline": {
+    "avcodec": {
+      "C_E": {
+        "has_exact_name_inline_candidate": 9,
+        "has_same_tu_inline_candidate": 9,
+        "missing_release_outline": 9,
+        "no_verified_training_tu": 0,
+        "status": "BLOCKED_RELEASE_MAP",
+        "validator_inline_only_receipts": 0
+      },
+      "C_U": {
+        "has_exact_name_inline_candidate": 13,
+        "has_same_tu_inline_candidate": 13,
+        "missing_release_outline": 13,
+        "no_verified_training_tu": 0,
+        "status": "BLOCKED_RELEASE_MAP",
+        "validator_inline_only_receipts": 0
+      }
+    },
+    "avformat": {
+      "C_E": {
+        "has_exact_name_inline_candidate": 5,
+        "has_same_tu_inline_candidate": 5,
+        "missing_release_outline": 5,
+        "no_verified_training_tu": 0,
+        "status": "BLOCKED_RELEASE_MAP",
+        "validator_inline_only_receipts": 0
+      },
+      "C_U": {
+        "has_exact_name_inline_candidate": 22,
+        "has_same_tu_inline_candidate": 22,
+        "missing_release_outline": 22,
+        "no_verified_training_tu": 0,
+        "status": "BLOCKED_RELEASE_MAP",
+        "validator_inline_only_receipts": 0
+      }
+    },
+    "avutil": {
+      "C_E": {
+        "has_exact_name_inline_candidate": 1,
+        "has_same_tu_inline_candidate": 1,
+        "missing_release_outline": 1,
+        "no_verified_training_tu": 0,
+        "status": "BLOCKED_RELEASE_MAP",
+        "validator_inline_only_receipts": 0
+      },
+      "C_U": {
+        "has_exact_name_inline_candidate": 10,
+        "has_same_tu_inline_candidate": 10,
+        "missing_release_outline": 10,
+        "no_verified_training_tu": 0,
+        "status": "BLOCKED_RELEASE_MAP",
+        "validator_inline_only_receipts": 0
+      }
+    }
+  },
+  "orderfiles_generated": 0,
+  "release": "BLOCKED",
+  "temporal": {
+    "providers_per_run": 7,
+    "raw_profiles": 70,
+    "reads": "LLVM_22.1.8",
+    "targets": {
+      "avcodec": {
+        "byte_replay": "PASS",
+        "merged_sha256": "7c6ef0ec04c55a0336dea16545752e790ea90107aeaa99bfc0b86b0fd775f0e3",
+        "observations": 2570,
+        "raw_profiles": 10,
+        "weights": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "avformat": {
+        "byte_replay": "PASS",
+        "merged_sha256": "ce59dd567816701d771d7d296f10eafe4ac0d60175df5248a3a96e4f70437247",
+        "observations": 1960,
+        "raw_profiles": 10,
+        "weights": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "avutil": {
+        "byte_replay": "PASS",
+        "merged_sha256": "25341d0f47371d5e10633bccad66a2864349ffe8f0f6f7167c2ef4d9131c6587",
+        "observations": 1950,
+        "raw_profiles": 10,
+        "weights": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  }
+}
