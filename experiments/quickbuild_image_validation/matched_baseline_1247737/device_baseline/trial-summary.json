@@ -1,0 +1,50 @@
+{
+  "geocoding_perf_n": 3,
+  "geocoding_memory_n": 3,
+  "lwe_perf_n": 3,
+  "lwe_memory_n": 3,
+  "lwe_n": 3,
+  "nsjail_help_n": 3,
+  "geocoding_load_us": [
+    14243.739999984,
+    14142.630000038,
+    14217.667000025
+  ],
+  "geocoding_load_us_median": 14217.667000025,
+  "geocoding_target_pss_kib": [
+    4576,
+    4576,
+    4576
+  ],
+  "geocoding_target_private_dirty_kib": [
+    1524,
+    1524,
+    1524
+  ],
+  "lwe_load_us": [
+    177107.77800005,
+    177458.426000044,
+    178091.79599999
+  ],
+  "lwe_target_pss_kib": [
+    4036,
+    4036,
+    4036
+  ],
+  "lwe_target_private_dirty_kib": [
+    672,
+    672,
+    672
+  ],
+  "lwe_loader_process_real_s": [
+    0.199181,
+    0.226091,
+    0.199578
+  ],
+  "lwe_aslr_biases": [
+    "b63e0000",
+    "b645f000",
+    "b6417000"
+  ],
+  "nsjail_basic_namespace_exit": "PASS"
+}

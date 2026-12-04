@@ -1,0 +1,5 @@
+capture_set,path,mapped_processes_max,pss_kib_median,rss_kib_median,private_dirty_kib_median,shared_clean_kib_median,code_rss_kib_median,swap_pss_kib_median
+g0,/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so,3,428,1096,84,520,388,0
+g0,/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so,3,90,288,0,216,204,0
+g0_stable,/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so,3,428,1096,84,520,388,0
+g0_stable,/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so,3,90,288,0,216,204,0

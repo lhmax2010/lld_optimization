@@ -1,0 +1,145 @@
+{
+  "note": "Raw smaps and process lists retained locally; hashes identify evidence without publishing private process metadata.",
+  "files": [
+    {
+      "path": "g0/snapshot-1.txt.gz",
+      "bytes": 754555,
+      "sha256": "6088919a26e9c6abe2f1d16a2b76288ea182965bca9c78ce9fb2c329c9ad7d52"
+    },
+    {
+      "path": "g0/snapshot-2.txt.gz",
+      "bytes": 753379,
+      "sha256": "0512ca0b9a0b758ea0ebc9f6ee327f246bcc2e08a32c8117312327409eaad562"
+    },
+    {
+      "path": "g0/snapshot-3.txt.gz",
+      "bytes": 753201,
+      "sha256": "2768465249d098b3c6aa91ba1efe8715010e5cdb725114f66229f18d55eddea8"
+    },
+    {
+      "path": "g0_stable/snapshot-1.txt.gz",
+      "bytes": 756896,
+      "sha256": "24d0fb7f63206bd56828b2c5089db6b967f76ae01fa5d975170eeb0ec4f380da"
+    },
+    {
+      "path": "g0_stable/snapshot-2.txt.gz",
+      "bytes": 757035,
+      "sha256": "6caff4e69037e052cf56c5aa940f3aa4d24809c0833ab07edbbc9446d5c5831d"
+    },
+    {
+      "path": "g0_stable/snapshot-3.txt.gz",
+      "bytes": 754745,
+      "sha256": "1c86b83f6c1945e66f87170a2926e1087b2a23b1bf12ee8489c8aa2115e3dffa"
+    },
+    {
+      "path": "geocoding-memory-00.local.txt",
+      "bytes": 203561,
+      "sha256": "a86894b89bb5d6fb1b2179a51e6eebfd9e648a9730f13d33c26cced3e9c2dc6e"
+    },
+    {
+      "path": "geocoding-memory-01.local.txt",
+      "bytes": 203559,
+      "sha256": "ca46f4c80855c0a698db0fd70438c3e90b1fc013dae6d0e801ea6601be3f904e"
+    },
+    {
+      "path": "geocoding-memory-02.local.txt",
+      "bytes": 203561,
+      "sha256": "947b0bb111e01056a9a6dcd7f9c57ec76f32d49c7794727119b8b89f90b20f4f"
+    },
+    {
+      "path": "geocoding-perf-00.local.txt",
+      "bytes": 38477,
+      "sha256": "cdd9fe2ac43ead211a7ec2b65e8268c61de091045b6582e87f21693568ed6b92"
+    },
+    {
+      "path": "geocoding-perf-01.local.txt",
+      "bytes": 38477,
+      "sha256": "7c322599249a6735c28b2765edfd83fe443e3fd7d22235837b56f4a2ef3a3d8d"
+    },
+    {
+      "path": "geocoding-perf-02.local.txt",
+      "bytes": 38479,
+      "sha256": "f55708c6eaf62556103b2b60ce17dfc41d0359c16aa5da6b65e03ff7ff0c4704"
+    },
+    {
+      "path": "lwe-loader-00.local.txt",
+      "bytes": 671,
+      "sha256": "fae699171f31c2d09ee0a53e231e2ca5af0fe0bfc72a80a4dbd1ba4ab09f9c7e"
+    },
+    {
+      "path": "lwe-loader-01.local.txt",
+      "bytes": 671,
+      "sha256": "bc150d36330d2fa9780011e8e516c39538b5c4d43e04d7d6478a84536dffff1e"
+    },
+    {
+      "path": "lwe-loader-02.local.txt",
+      "bytes": 671,
+      "sha256": "d2d439acd310ee1d7c289785452313ede497eb74d8b8ec56f90768306bb121e5"
+    },
+    {
+      "path": "lwe-loader-smoke.local.txt",
+      "bytes": 423,
+      "sha256": "ecb34686ff3b151bff4fe846ad5238d93f7b46dab08c524991d29d8704937950"
+    },
+    {
+      "path": "lwe-memory-00.local.txt",
+      "bytes": 546110,
+      "sha256": "fbba5193c757ee7bfbdf6ccbd9d6cc1e4de8642f6449eb6738528341be2a346d"
+    },
+    {
+      "path": "lwe-memory-01.local.txt",
+      "bytes": 546111,
+      "sha256": "2e7f2ae241087459c238388841569c47aff9c61e6910595cb83c233f7a15b2b3"
+    },
+    {
+      "path": "lwe-memory-02.local.txt",
+      "bytes": 546111,
+      "sha256": "bf98bc436454371d768b2fa53ee7ffb47d33e8af9d4848c20bfb0530e8661def"
+    },
+    {
+      "path": "lwe-perf-00.local.txt",
+      "bytes": 69743,
+      "sha256": "e157e63a1c41ab305b39da98b94b635d3118dcfda3a40cb7b6eadee3fb2d7129"
+    },
+    {
+      "path": "lwe-perf-01.local.txt",
+      "bytes": 69743,
+      "sha256": "e16096c38d109c3d475ac31b1e4ed3c140495a79e37689af468c98042fae9518"
+    },
+    {
+      "path": "lwe-perf-02.local.txt",
+      "bytes": 69743,
+      "sha256": "59d8724aaa2655fbea850554f34d07b17c373e138a2a32bf1e81cb5165cce674"
+    },
+    {
+      "path": "nsjail-basic.local.txt",
+      "bytes": 1025,
+      "sha256": "4b6ff397e98b55e7c823e8caa13be643d95288df9e02edaac01aed54ac7005a4"
+    },
+    {
+      "path": "nsjail-help-00.local.txt",
+      "bytes": 11456,
+      "sha256": "e8e52f8a00bda81b5ac2c2217d37493c27c5bc20420a291cb2dc69aa2198b3a6"
+    },
+    {
+      "path": "nsjail-help-01.local.txt",
+      "bytes": 11449,
+      "sha256": "432e1b8ef9c004acace5b9158edda48da3ce5e572256357976d3f9bec2584977"
+    },
+    {
+      "path": "nsjail-help-02.local.txt",
+      "bytes": 11449,
+      "sha256": "6c084b5a6ffb5405fd94de1ce9476dac699c2b3294dace9753f86beab223eb4d"
+    },
+    {
+      "path": "postcheck-raw.local.txt",
+      "bytes": 10466,
+      "sha256": "046ff4b6b016957e6f6437f27abcfec425c330eca17036add7b57951c8ed8700"
+    },
+    {
+      "path": "target-hashes-raw.local.txt",
+      "bytes": 578,
+      "sha256": "a01b390e89670f5fc2ead5f30db1102ba0ab25b7a4d24c4060a0ec6ac8a4045b"
+    }
+  ]
+}

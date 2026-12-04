@@ -1,0 +1,4 @@
+kind,trial,raw_file,exit_code,real_s,user_s,system_s,max_rss_kib,major_faults,minor_faults
+nsjail-help,nsjail-help-00.local,nsjail-help-00.local.txt,0,0.132067,0.017038,0.034254,5376,31,1845
+nsjail-help,nsjail-help-01.local,nsjail-help-01.local.txt,0,0.038965,0.005719,0.032997,5376,0,1876
+nsjail-help,nsjail-help-02.local,nsjail-help-02.local.txt,0,0.038905,0.038913,0.0,5376,0,1876
