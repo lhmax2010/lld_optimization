@@ -1,0 +1,51 @@
+[
+  {
+    "name": "arm-mc",
+    "argv": [
+      "/lib64/ld-linux-x86-64.so.2",
+      "--library-path",
+      "/home/linhao/lss/LLD_Optimization/experiments/safe_icf_ehabi_image_audit/scratch/toolchain/emul/usr/lib64",
+      "/home/linhao/lss/LLD_Optimization/experiments/safe_icf_ehabi_image_audit/scratch/toolchain/emul/usr/bin/llvm-mc",
+      "-filetype=obj",
+      "-triple=armv7a-none-linux-gnueabi",
+      "/home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/source/lld/test/ELF/arm-icf-ehabi-descriptors.s",
+      "-o",
+      "/home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "arm-link",
+    "argv": [
+      "/lib64/ld-linux-x86-64.so.2",
+      "--library-path",
+      "/home/linhao/lss/LLD_Optimization/experiments/safe_icf_ehabi_image_audit/scratch/toolchain/emul/usr/lib64",
+      "/home/linhao/lss/LLD_Optimization/experiments/safe_icf_ehabi_image_audit/scratch/toolchain/emul/usr/bin/ld.lld",
+      "-shared",
+      "--icf=safe",
+      "--print-icf-sections",
+      "/home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o",
+      "-o",
+      "/home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.so"
+    ],
+    "returncode": 0,
+    "stdout": "selected section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.cant_a)\n  removing identical section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.cant_b)\n  removing identical section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.inline_a)\n  removing identical section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.inline_b)\n  removing identical section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.different)\nselected section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.extab_a)\n  removing identical section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.extab_b)\n  removing identical section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.personality)\n",
+    "stderr": ""
+  },
+  {
+    "name": "arm-unwind",
+    "argv": [
+      "/lib64/ld-linux-x86-64.so.2",
+      "--library-path",
+      "/home/linhao/lss/LLD_Optimization/experiments/safe_icf_ehabi_image_audit/scratch/toolchain/emul/usr/lib64",
+      "/home/linhao/lss/LLD_Optimization/experiments/safe_icf_ehabi_image_audit/scratch/toolchain/emul/usr/bin/llvm-readelf",
+      "--unwind",
+      "/home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.so"
+    ],
+    "returncode": 0,
+    "stdout": "UnwindInformation {\n  UnwindIndexTable {\n    SectionIndex: 5\n    SectionName: .ARM.exidx\n    SectionOffset: 0x19C\n    Entries [\n      Entry {\n        FunctionAddress: 0x101CC\n        FunctionName: cant_a\n        Model: CantUnwind\n      }\n      Entry {\n        FunctionAddress: 0x101D4\n        FunctionName: extab_a\n        ExceptionHandlingTable: .ARM.extab\n        TableEntryAddress: 0x1B4\n        Model: Generic\n        PersonalityRoutineAddress: 0x101D4\n        PersonalityRoutineName: extab_a\n      }\n      Entry {\n        FunctionAddress: 0x101D8\n        Model: CantUnwind\n      }\n    ]\n  }\n}\n",
+    "stderr": ""
+  }
+]

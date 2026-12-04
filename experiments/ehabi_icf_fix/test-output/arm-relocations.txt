@@ -1,0 +1,41 @@
+
+Relocation section '.rel.ARM.exidx.text.cant_a' at offset 0x268 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000000  0000012a R_ARM_PREL31           00000000   .text.cant_a
+
+Relocation section '.rel.ARM.exidx.text.cant_b' at offset 0x270 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000000  0000032a R_ARM_PREL31           00000000   .text.cant_b
+
+Relocation section '.rel.ARM.exidx.text.inline_a' at offset 0x278 contains 2 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000000  00001500 R_ARM_NONE             00000000   __aeabi_unwind_cpp_pr0
+00000000  0000052a R_ARM_PREL31           00000000   .text.inline_a
+
+Relocation section '.rel.ARM.exidx.text.inline_b' at offset 0x288 contains 2 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000000  00001500 R_ARM_NONE             00000000   __aeabi_unwind_cpp_pr0
+00000000  0000072a R_ARM_PREL31           00000000   .text.inline_b
+
+Relocation section '.rel.ARM.exidx.text.different' at offset 0x298 contains 2 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000000  00001500 R_ARM_NONE             00000000   __aeabi_unwind_cpp_pr0
+00000000  0000092a R_ARM_PREL31           00000000   .text.different
+
+Relocation section '.rel.ARM.extab.text.extab_a' at offset 0x2a8 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000000  0000192a R_ARM_PREL31           00000000   __gxx_personality_v0
+
+Relocation section '.rel.ARM.exidx.text.extab_a' at offset 0x2b0 contains 2 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000000  00000b2a R_ARM_PREL31           00000000   .text.extab_a
+00000004  00000d2a R_ARM_PREL31           00000000   .ARM.extab.text.extab_a
+
+Relocation section '.rel.ARM.extab.text.extab_b' at offset 0x2c0 contains 1 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000000  0000192a R_ARM_PREL31           00000000   __gxx_personality_v0
+
+Relocation section '.rel.ARM.exidx.text.extab_b' at offset 0x2c8 contains 2 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000000  00000e2a R_ARM_PREL31           00000000   .text.extab_b
+00000004  0000102a R_ARM_PREL31           00000000   .ARM.extab.text.extab_b

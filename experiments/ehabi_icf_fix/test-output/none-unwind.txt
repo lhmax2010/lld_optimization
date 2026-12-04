@@ -1,0 +1,77 @@
+UnwindInformation {
+  UnwindIndexTable {
+    SectionIndex: 5
+    SectionName: .ARM.exidx
+    SectionOffset: 0x19C
+    Entries [
+      Entry {
+        FunctionAddress: 0x101FC
+        FunctionName: cant_a
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x10204
+        FunctionName: cant_b
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x1020C
+        FunctionName: inline_a
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x00 ; pop {lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x10214
+        FunctionName: inline_b
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x00 ; pop {lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1021C
+        FunctionName: different
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x10224
+        FunctionName: extab_a
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x1E4
+        Model: Generic
+        PersonalityRoutineAddress: 0x1022C
+        PersonalityRoutineName: __gxx_personality_v0
+      }
+      Entry {
+        FunctionAddress: 0x10228
+        FunctionName: extab_b
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x1F0
+        Model: Generic
+        PersonalityRoutineAddress: 0x1022C
+        PersonalityRoutineName: __gxx_personality_v0
+      }
+      Entry {
+        FunctionAddress: 0x1022C
+        FunctionName: __gxx_personality_v0
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x10230
+        Model: CantUnwind
+      }
+    ]
+  }
+}

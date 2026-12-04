@@ -1,0 +1,8 @@
+selected section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.cant_a)
+  removing identical section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.cant_b)
+  removing identical section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.inline_a)
+  removing identical section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.inline_b)
+  removing identical section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.different)
+selected section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.extab_a)
+  removing identical section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.extab_b)
+  removing identical section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.personality)

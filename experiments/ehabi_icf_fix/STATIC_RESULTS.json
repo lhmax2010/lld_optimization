@@ -1,0 +1,43 @@
+{
+  "scope": "static linking only; no ARM program executed",
+  "source_base_commit": "96bcbbe63379f1cb45e1c08f3ff7aa98abcb6a90",
+  "patched_lld_build": "NOT_RUN",
+  "lit_FileCheck": "NOT_RUN (FileCheck and configured lit build unavailable)",
+  "arm_assembler": "PASS",
+  "arm_prepatch_link": "PASS",
+  "arm_prepatch_incorrectly_folded_text_sections": [
+    ".text.inline_a",
+    ".text.inline_b",
+    ".text.different",
+    ".text.extab_b"
+  ],
+  "arm_no_icf_unwind_functions": [
+    "cant_a",
+    "cant_b",
+    "inline_a",
+    "inline_b",
+    "different",
+    "extab_a",
+    "extab_b"
+  ],
+  "arm_safe_prepatch_unwind_functions": [
+    "cant_a",
+    "extab_a"
+  ],
+  "x86_assembler": "PASS",
+  "x86_prepatch_icf_fold": "PASS",
+  "hashes": {
+    "arm-ehabi-icf-correctness.patch": "85c398dc01c954127dc410232b5f4f061046d1f8e727c59e552548293193e635",
+    "lit/arm-icf-ehabi-descriptors.s": "a1cb574c6b1943e7df637133a556cb283c49a9816406650dec9275520c94e259",
+    "lit/icf-ehabi-non-arm.s": "31d1e783bfd1ac2b8b631e5a3be579c2fd0f535f1150538455787fa32b14aeca",
+    "test-output/arm.o": "70da28bca03a78ffd7f0473761c072cb64bca0422600833055d7ec4d2c1bf8b2",
+    "test-output/arm-link.stdout": "2e3b16618872d1f86404eb25295adebf0f38d23be3c626884fdd930a1e949dff",
+    "test-output/arm-relocations.txt": "1629388a9c70ea0d75e06e117d82bdac557e349a2431669f7b12b88d82593aae",
+    "test-output/none-unwind.txt": "ea0a49e8bbe05f8391ef8f4a960b07a8a68f7a287482f81200118fb670863dca",
+    "test-output/safe-unwind.txt": "2e1f82169557091a7670c38d84a732d215ac5024e14df8b73c78605dee249d6a",
+    "test-output/x86.o": "7da3d441a2cf5a443c01061991698cf9385e136a04e7ab4450ca23584da69fac",
+    "test-output/x86-link.stdout": "ec3325dbff0dbb2c2efad85ef086ebc753154612edbe0c1427bf644289b9f33a",
+    "/home/linhao/lss/LLD_Optimization/experiments/safe_icf_ehabi_image_audit/scratch/toolchain/emul/usr/bin/ld.lld": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405",
+    "/home/linhao/lss/LLD_Optimization/experiments/safe_icf_ehabi_image_audit/scratch/toolchain/emul/usr/bin/llvm-mc": "2b37c14fe29fe2cadac1372829d54b70f6cc3005de25cbe70fde004bcafbc9d6"
+  }
+}

@@ -1,0 +1,27 @@
+UnwindInformation {
+  UnwindIndexTable {
+    SectionIndex: 5
+    SectionName: .ARM.exidx
+    SectionOffset: 0x19C
+    Entries [
+      Entry {
+        FunctionAddress: 0x101CC
+        FunctionName: cant_a
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x101D4
+        FunctionName: extab_a
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x1B4
+        Model: Generic
+        PersonalityRoutineAddress: 0x101D4
+        PersonalityRoutineName: extab_a
+      }
+      Entry {
+        FunctionAddress: 0x101D8
+        Model: CantUnwind
+      }
+    ]
+  }
+}
