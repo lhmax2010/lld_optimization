@@ -53,6 +53,8 @@ CoreCLR/CLR JIT 的 `.text` 静态大小在配对镜像中不变，但本轮代�
 
 geocoding 目标库映射 PSS/RSS −2976 KiB、LWE −1132 KiB，和两库 RELR 重定位表显著缩小的静态方向一致；这是**该探针独立进程内目标映射的实测差值**，可作为 RELR 的局部效果证据。不能外推为系统 PSS。geocoding 代码 RSS 8→12 KiB、LWE 1856→1932 KiB；Private Dirty 均不变。整探针 PSS 8107→5121 KiB（geocoding）和 12148→11332 KiB（LWE），后者还有其他依赖驻留变化，不能把整进程差值全部归给目标库。PT_GNU_RELRO 重叠 VMA 的 geocoding/LWE Private Dirty 亦保持 1524/672 KiB；该 VMA 指标只是 RELRO 成本的上界代理。
 
+两镜像的这两个包源码版本相同，静态配对中 `.text`、`.rodata` 等主要节大小一致，动态重定位表按 RELR 预期变化；因此目标文件映射差值有较强的 RELR 解释力。不过 Base 构建环境存在已登记差异，且页面驻留受进程状态影响，**这仍不是严格单变量因果证明**。
+
 ## 功能、安全与中断
 
 - LWE 既有 `loader_smoke` 在 Candidate 上连续三次 `dlopen/dlclose`，缺库/缺符号错误路径符合预期；geocoding 探针加载并检查已有符号。号码解析、地理编码、LWE UI/JS/渲染/网络/媒体实际业务 **NOT_TESTED**。
