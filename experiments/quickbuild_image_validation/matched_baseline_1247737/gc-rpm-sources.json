@@ -1,0 +1,47 @@
+[
+  {
+    "package": "libphonenumber",
+    "baseline_url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261203.094314/repos/standard/packages/armv7l/libphonenumber-7.0.6-1.armv7l.rpm",
+    "baseline_sha256": "8d97818eac47a2a7e9f9da1d81b654e758218b8fcd24373cdd0586a1bbfa503b",
+    "gc_sha256": "3be846f365f1a189598ef00c493db2f722353c3fd698fe5ffd6402f5e39b6463",
+    "source_rpm_equal": true,
+    "nevr_equal": true,
+    "rpm_delta_bytes": -44
+  },
+  {
+    "package": "nsjail",
+    "baseline_url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261203.094314/repos/standard/packages/armv7l/nsjail-3.0.20210707-0.armv7l.rpm",
+    "baseline_sha256": "378a2e78afd203a30e0b14c3923d2112a7f6a50bb5d454e24f348a4fb22784c1",
+    "gc_sha256": "86e60fc35c4dd78b71bb4984cafcb209b0dfbe1d8f5504938cb716f6ed68c33f",
+    "source_rpm_equal": true,
+    "nevr_equal": true,
+    "rpm_delta_bytes": 40
+  },
+  {
+    "package": "lightweight-web-engine-profile_common",
+    "baseline_url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261203.094314/repos/standard/packages/armv7l/lightweight-web-engine-profile_common-1.6.0-1.armv7l.rpm",
+    "baseline_sha256": "cf31f75b141b699156e2ff6646f069f3b4ab200d74020ca011edefd26c4c9eb6",
+    "gc_sha256": "f95cb51ee4a21230ac924d8d52fadeaf14c0184db88c737b87f9fdb03da8105c",
+    "source_rpm_equal": true,
+    "nevr_equal": true,
+    "rpm_delta_bytes": -1356
+  },
+  {
+    "package": "enlightenment",
+    "baseline_url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261203.094314/repos/standard/packages/armv7l/enlightenment-0.20.0-tz11_5.1.1.armv7l.rpm",
+    "baseline_sha256": "d6e21f721d556e881b00ba45a2a08ee85dc16f03a978183d75f2576e268e492b",
+    "gc_sha256": "bea87efeb423c4c7cc3d0de6c6bfdf571747b09b07ea69a247189d472effbbb8",
+    "source_rpm_equal": true,
+    "nevr_equal": true,
+    "rpm_delta_bytes": -316
+  },
+  {
+    "package": "libgrpc",
+    "baseline_url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261203.094314/repos/standard/packages/armv7l/libgrpc-1.76.0-0.armv7l.rpm",
+    "baseline_sha256": "a262f852ebe336d18c6237862238005aa5b1558f79d49339bcc143e3d25d3139",
+    "gc_sha256": "9846184d02df921432ede75b6248bdd0f53998f12cd1289f523109b710571c2b",
+    "source_rpm_equal": true,
+    "nevr_equal": true,
+    "rpm_delta_bytes": 4560
+  }
+]

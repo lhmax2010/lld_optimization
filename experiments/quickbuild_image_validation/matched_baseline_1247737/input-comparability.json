@@ -1,0 +1,216 @@
+{
+  "icf": {
+    "unified_project_count": 1028,
+    "unified_revision_differences": {},
+    "base_project_count": 251,
+    "base_revision_differences": {
+      "platform/upstream/llvm": [
+        "2c661e1c3976c8108987e05049af5cafd665a18d",
+        "96bcbbe63379f1cb45e1c08f3ff7aa98abcb6a90"
+      ]
+    },
+    "image_package_count": 1250,
+    "image_manifest_differences": {},
+    "normalized_image_recipe_equal": true,
+    "tool_rpm": {
+      "clang-accel-x86_64-armv7l.armv7l": [
+        {
+          "nevr": "0.4-2.3",
+          "sha256": "adc1576c12bdd864eaed4a9fb0453c6fed3815bbbc5bb17a54d01b813f75af02",
+          "source": "qemu-accel-0.4-2.3.src.rpm"
+        },
+        {
+          "nevr": "0.4-2.3",
+          "sha256": "832aaf018dbfdc79ec6019ae349899fa6223c8cac690d1695ce1c2d0215ff2c7",
+          "source": "qemu-accel-0.4-2.3.src.rpm"
+        }
+      ],
+      "clang.aarch64": [
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "2a7925b1667f4ce3e169e18e2f4fb7e81d803fab6a31655423d387ab66956bd4",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        },
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "436cd0dfa43d6a84125d5cffc424b920dd58296d4ceeb698579ddf885cf6c3b2",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        }
+      ],
+      "clang.armv7l": [
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "785da829ff4aa17b7e90bfdf33313124144762bbc65ee9132164da5fe46dca84",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        },
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "7593139d46a0bc69f99cca438fb0241c4c5470de11b65dfbef95ca0eb095747e",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        }
+      ],
+      "clang.x86_64": [
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "4a3eb8c477b23ad5f8c0f0ae9975ab73eaf79e8222b0efe0f6180a8affe1973a",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        },
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "940134fadf66d7a42dddfdfec3f3c449a9c339d21d450c3f89c7f710acfbecec",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        }
+      ],
+      "llvm.aarch64": [
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "51eb406c2ab0d9a60f7c4f1b73b60f93a62cd4100a8d145eb962d15bf65b9d32",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        },
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "02d672ff2b223e10a36cb5cc0e2db62a9a18ff75c0688408ce1644d6ea3362ab",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        }
+      ],
+      "llvm.armv7l": [
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "a49a2446894e985dfb72af3e1e78e1e6a2df95cc2f1213792543733d5cf1f22f",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        },
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "7b77fa1b7a27a10438755025265983836d41e9357b761039256f25e6ed8e3389",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        }
+      ],
+      "llvm.x86_64": [
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "9e3e657ddaf221b677ef565408e540df3316e64e52065db03cd685bedee041a3",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        },
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "863e5fed0d6211dc26879c1c6dba0fa61ef5fa5754b3aad343d2129003481916",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        }
+      ]
+    },
+    "candidate_paths": {
+      "u": "experiments/quickbuild_image_validation/p0/raw/icf-unified-source-manifest.xml",
+      "b": "experiments/quickbuild_image_validation/p0/raw/icf-base-source-manifest.xml",
+      "pkg": "experiments/quickbuild_image_validation/p0/raw/icf-images_tizen-headed-armv7l.packages",
+      "ks": "experiments/quickbuild_image_validation/p0/raw/icf-images_tizen-headed-armv7l.ks",
+      "baseprimary": "experiments/quickbuild_image_validation/p0/raw/icf-base-primary.xml.gz"
+    }
+  },
+  "relr": {
+    "unified_project_count": 1028,
+    "unified_revision_differences": {},
+    "base_project_count": 251,
+    "base_revision_differences": {
+      "platform/upstream/llvm": [
+        "2c661e1c3976c8108987e05049af5cafd665a18d",
+        "3bf2e511e562a4b434ebe0cfffc84fb694c897f5"
+      ]
+    },
+    "image_package_count": 1250,
+    "image_manifest_differences": {},
+    "normalized_image_recipe_equal": true,
+    "tool_rpm": {
+      "clang-accel-x86_64-armv7l.armv7l": [
+        {
+          "nevr": "0.4-2.3",
+          "sha256": "adc1576c12bdd864eaed4a9fb0453c6fed3815bbbc5bb17a54d01b813f75af02",
+          "source": "qemu-accel-0.4-2.3.src.rpm"
+        },
+        {
+          "nevr": "0.4-2.3",
+          "sha256": "1bcbc53a614d2f12830937827fe97a5d3de2817ae8b7bae0f2faeddc21421e18",
+          "source": "qemu-accel-0.4-2.3.src.rpm"
+        }
+      ],
+      "clang.aarch64": [
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "2a7925b1667f4ce3e169e18e2f4fb7e81d803fab6a31655423d387ab66956bd4",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        },
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "9475b328ef6320e05bdc290a9828d8ae1f14744a3f2d3141e8e9c3b667b12655",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        }
+      ],
+      "clang.armv7l": [
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "785da829ff4aa17b7e90bfdf33313124144762bbc65ee9132164da5fe46dca84",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        },
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "151928cff8e089a98508c0511432fce90fa8451a04a110c67fde80083d170c4d",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        }
+      ],
+      "clang.x86_64": [
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "4a3eb8c477b23ad5f8c0f0ae9975ab73eaf79e8222b0efe0f6180a8affe1973a",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        },
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "6baf916b68bd84ea12e51c776ab37df567c86ceb238a8a59e221c3f3b7ffd225",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        }
+      ],
+      "llvm.aarch64": [
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "51eb406c2ab0d9a60f7c4f1b73b60f93a62cd4100a8d145eb962d15bf65b9d32",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        },
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "ec8d9743aa4afe71a1d203f09e26c9b6f16499618c81591a4544d04c775ad3c3",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        }
+      ],
+      "llvm.armv7l": [
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "a49a2446894e985dfb72af3e1e78e1e6a2df95cc2f1213792543733d5cf1f22f",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        },
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "0f2ee2e5b0d86e5301a53746fdbed559a3ce10b215e37ae4eeb99f24cb16d9bd",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        }
+      ],
+      "llvm.x86_64": [
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "9e3e657ddaf221b677ef565408e540df3316e64e52065db03cd685bedee041a3",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        },
+        {
+          "nevr": "22.1.8-3.1",
+          "sha256": "08408eb6e27f2d110f1ab270dedd89335a78f9aac01bdda79e1f1cf91b812b7e",
+          "source": "llvm-22.1.8-3.1.src.rpm"
+        }
+      ]
+    },
+    "candidate_paths": {
+      "u": "experiments/guarded_relr_image_validation/1245047/raw/candidate-builddata_manifest_tizen-unified-toolchain_20261201.090353_standard.xml",
+      "b": "experiments/guarded_relr_image_validation/1245047/raw/base-builddata_manifest_tizen-base-toolchain_20261201.012629_standard.xml",
+      "pkg": "experiments/guarded_relr_image_validation/1245047/raw/candidate-images_standard_tizen-headed-armv7l_tizen-unified-toolchain_20261201.090353_tizen-headed-armv7l.packages",
+      "ks": "experiments/guarded_relr_image_validation/1245047/raw/candidate-images_standard_tizen-headed-armv7l_tizen-unified-toolchain_20261201.090353_tizen-headed-armv7l.ks",
+      "baseprimary": "experiments/guarded_relr_image_validation/1245047/raw/base-primary.xml.gz"
+    }
+  }
+}

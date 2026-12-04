@@ -1,0 +1,176 @@
+[
+  {
+    "path": "raw/baseline-SHA256SUMS",
+    "bytes": 873,
+    "sha256": "540ffaf0165e1ab52d63010e8cedebe9522b73b90a1db8b1100186dab5ace07e",
+    "publication": "local_only"
+  },
+  {
+    "path": "raw/baseline-packages",
+    "bytes": 137729,
+    "sha256": "9251e5253beffeef1d8124f420f2bc29a18b022bd6353dff6c5f915b8bee70d7",
+    "publication": "local_only"
+  },
+  {
+    "path": "raw/baseline-ks",
+    "bytes": 12009,
+    "sha256": "fcb08ba42d6d9ca3b791c99051ee6357d700ae2d5ea7c7259c8ba9889d653741",
+    "publication": "local_only"
+  },
+  {
+    "path": "raw/baseline-unified-source-manifest.xml",
+    "bytes": 148805,
+    "sha256": "7f232b127ca414369cc2b2f584c0468631144dc31a1a38d811036aca28f894a7",
+    "publication": "local_only"
+  },
+  {
+    "path": "raw/baseline-base-source-manifest.xml",
+    "bytes": 34216,
+    "sha256": "4a8eb7ac9210b1070d6343b993e22807f9e82a4edff73981670c536b7934117f",
+    "publication": "local_only"
+  },
+  {
+    "path": "raw/baseline-base-primary.xml.gz",
+    "bytes": 360255,
+    "sha256": "90443aa7a5ef4901a3f004b8adcbac2055f8a5183bfe82c247afd8993054e992",
+    "publication": "local_only"
+  },
+  {
+    "path": "raw/baseline-unified-primary.xml.gz",
+    "bytes": 1592316,
+    "sha256": "891b5f908fb6e5cc431a0e8ba4e345e769257a17ac6f96062bf819cbc3ec0b76",
+    "publication": "local_only"
+  },
+  {
+    "path": "raw/baseline-debug-repomd.xml",
+    "bytes": 3562,
+    "sha256": "3b12ff4d5562514ade4b23419e1bf95583e24ae89ffda13d4fb419b5b043df4d",
+    "publication": "local_only"
+  },
+  {
+    "path": "raw/baseline-debug-primary.xml.gz",
+    "bytes": 759747,
+    "sha256": "6c7539e2480852f2d5ec9474d24a7fdc888c6496af40bf7df8dcd534518696f7",
+    "publication": "local_only"
+  },
+  {
+    "path": "raw/baseline-lwe-debuginfo.rpm",
+    "bytes": 30247840,
+    "sha256": "2826442c6881f3eba0a8d1fee9a5497acb79b84f6c70d22fdc29f0ad32d3e150",
+    "publication": "local_only"
+  },
+  {
+    "path": "downloads/tizen-unified-toolchain_20261203.094314_tizen-headed-armv7l.tar.gz",
+    "bytes": 576876279,
+    "sha256": "3a47ea9c7ea05c3f9756ecd265694996a04cc52e23e269c1f0ff93f46c536207",
+    "publication": "local_only"
+  },
+  {
+    "path": "baseline-elf-details.json.gz",
+    "bytes": 2304756,
+    "sha256": "ee3048a8180688ad9af457535e8e46a9492db9a569055dc08253414b61fb5c85",
+    "publication": "local_only"
+  },
+  {
+    "path": "baseline-rootfs-inventory.json.gz",
+    "bytes": 232781,
+    "sha256": "b6990480bb92a1d9a868629f6bca313ae807aab50c0bff98c73088225e91d1b4",
+    "publication": "local_only"
+  },
+  {
+    "path": "baseline-elf-inventory.csv",
+    "bytes": 993175,
+    "sha256": "3442deb42e1c82d65f8e2120532e7cf4577cd4133c001a22d2c072d4a94a2340",
+    "publication": "github"
+  },
+  {
+    "path": "final-comparison-summary.json",
+    "bytes": 4362,
+    "sha256": "897a379b73cb39b6a67d042966bcc33876f296a752310751791e565ebca5394b",
+    "publication": "github"
+  },
+  {
+    "path": "input-comparability.json",
+    "bytes": 7910,
+    "sha256": "118372462881608ee7c0fbe4cddf445ef79da80f002ab8e0abfc01c4ecbc970d",
+    "publication": "github"
+  },
+  {
+    "path": "matched-focus-relocation-semantics.json",
+    "bytes": 7022,
+    "sha256": "6c76d45fa577ad6df19a9e5ba15cabdeb0f770d98e80694244e20c4aa0febe85",
+    "publication": "github"
+  },
+  {
+    "path": "icf-lwe-fold-summary.json",
+    "bytes": 648,
+    "sha256": "2df5b7cf43e558fff97af2b0857a7fdd2a5b8b52ebcf95e2b96b1b77a1740432",
+    "publication": "github"
+  },
+  {
+    "path": "icf-relro-page-pairs.csv",
+    "bytes": 822097,
+    "sha256": "fa0f35e2ab2a4530bf17c6f314d783a5eb1883f882592005c7cb6f7eb8912476",
+    "publication": "github"
+  },
+  {
+    "path": "gc-rpm-elf-pairs.csv",
+    "bytes": 11140,
+    "sha256": "c84d7da5ffc1b4683b7a3b4a9748a254bfbf9ce4525a8cce4f52f6a1cc237612",
+    "publication": "github"
+  },
+  {
+    "path": "gc-rpm-sources.json",
+    "bytes": 2508,
+    "sha256": "1fa4f035e98ad0d9cc91b5fcf91eaa4f1ce71246f78fc1db7506d0ce79b13d5e",
+    "publication": "github"
+  },
+  {
+    "path": "derived-summary.json",
+    "bytes": 750,
+    "sha256": "de2728a3b99c6c3e89aebf788f43182b19f1ae540a0af7ca9b95976497e6f4ed",
+    "publication": "github"
+  },
+  {
+    "path": "g0-exposure-top30.csv",
+    "bytes": 5786,
+    "sha256": "e23b26eb0856750d6d1ff0397c976e625646ebe653f31899d6d22ee0ff2b9896",
+    "publication": "github"
+  },
+  {
+    "path": "icf-elf-pairs.csv",
+    "bytes": 1228444,
+    "sha256": "c71370610346edaf1ea44f97e562f2bbca86d0a64ca84e681d29ddc63fade8fd",
+    "publication": "github"
+  },
+  {
+    "path": "relr-elf-pairs.csv",
+    "bytes": 1244432,
+    "sha256": "1d0e77bc6b9547288b466fc916214496711c2b67a0373dd7f4117625bde6bec6",
+    "publication": "github"
+  },
+  {
+    "path": "icf-rpm-pairs.csv",
+    "bytes": 94218,
+    "sha256": "cdd28888697b84aadfd13d0d5d90dbdcc9298e8002a4a0477b57585812fed748",
+    "publication": "github"
+  },
+  {
+    "path": "relr-rpm-pairs.csv",
+    "bytes": 94069,
+    "sha256": "8482204efd10f1f1055509f4d8c9150ed6f34cc0d7f8d87509abd77304233cad",
+    "publication": "github"
+  },
+  {
+    "path": "pt-load-page-pairs.csv",
+    "bytes": 1253690,
+    "sha256": "6a6f53f1c9d3f78462bb51a87ceea78cc9261f76cb4a604472f2755880583b94",
+    "publication": "github"
+  },
+  {
+    "path": "icf-lwe-folded-symbol-groups.csv",
+    "bytes": 729122,
+    "sha256": "ba9a8898742979a80b098721f9f8f1f8985667f245ce495c6e49859bdbd93f93",
+    "publication": "github"
+  }
+]

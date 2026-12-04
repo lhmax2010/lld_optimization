@@ -1,0 +1,41 @@
+{
+  "elf_count": 2838,
+  "errors": [],
+  "partitions": [
+    {
+      "name": "system-data.img",
+      "size": 69959680,
+      "sha256": "366e34a62ab912bb6e032793017bd2b861178f79d51711a07c0eff4359629d66",
+      "ext4_block_size": 4096
+    },
+    {
+      "name": "user.img",
+      "size": 524288000,
+      "sha256": "f2b221df5f1472ea713befd0a0c75c7ac96601ca9a3e95e22da42d9730f19c71",
+      "raw_ELF_magic_count": 0,
+      "scope": "raw scan only; not filesystem traversal"
+    },
+    {
+      "name": "rootfs.img",
+      "size": 1332543488,
+      "sha256": "5fd26cb6344603ad62b297c86cf3f1b31b45ee51373d1d31c3b5a86ec09517c6",
+      "ext4_block_size": 4096
+    },
+    {
+      "name": "ramdisk-recovery.img",
+      "size": 13295317,
+      "sha256": "795d5b609ab1659e4eb61135201f011804bc8b6d357b621e9f6358358d431665",
+      "raw_ELF_magic_count": 0,
+      "scope": "raw scan only; not filesystem traversal"
+    },
+    {
+      "name": "ramdisk.img",
+      "size": 7783012,
+      "sha256": "29be6150fbcc98c71be0d7596844c2c0e4f5838cff1fa5f4a20a614c9132a0bd",
+      "raw_ELF_magic_count": 0,
+      "scope": "raw scan only; not filesystem traversal"
+    }
+  ],
+  "hardlink_aliases": 761,
+  "relr_count": 0
+}

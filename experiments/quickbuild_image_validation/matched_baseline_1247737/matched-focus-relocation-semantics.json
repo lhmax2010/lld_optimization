@@ -1,0 +1,302 @@
+[
+  {
+    "path": "/usr/lib/libgeocoding.so.7.0",
+    "baseline_sha256": "c905e693aff1fcdadd89f3657c5ddaa7bdbe46bb945b3a1d590aa60f4d88f0ef",
+    "candidate_sha256": "5b042fedccf728e4548df2ec8196857b9cc02de243e252ff832aaf5e7b96a7c4",
+    "relative_count_equal": true,
+    "relative_section_offset_addend_semantics_equal": true,
+    "only_baseline_semantics": 0,
+    "only_candidate_semantics": 0,
+    "baseline_only_examples": [],
+    "candidate_only_examples": [],
+    "baseline_semantic_sha256": "5058fef09d9d4ca837c0e818a5cdd8bc6381b4d17a188dd72edad8cf9e05106a",
+    "candidate_semantic_sha256": "5058fef09d9d4ca837c0e818a5cdd8bc6381b4d17a188dd72edad8cf9e05106a",
+    "baseline_issues": [],
+    "candidate_issues": [],
+    "nonrelative_semantics_equal": true,
+    "readelf_decoded_relr_offsets_equal": true,
+    "status": "PASS"
+  },
+  {
+    "path": "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so",
+    "baseline_sha256": "82fc3cd6ba1f7b2dbf40b35fba072b61a4a6734039dc1f663ae5fd5121aec391",
+    "candidate_sha256": "9a0a2097a62f4b167fbb35d29b25c4c1565e9315f50d1d100e33024aca2998cd",
+    "relative_count_equal": true,
+    "relative_section_offset_addend_semantics_equal": false,
+    "only_baseline_semantics": 1180,
+    "only_candidate_semantics": 1180,
+    "baseline_only_examples": [
+      [
+        [
+          [
+            ".data",
+            12
+          ],
+          [
+            ".rodata",
+            175922
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            ".data",
+            16
+          ],
+          [
+            ".rodata",
+            283525
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            ".data",
+            20
+          ],
+          [
+            ".rodata",
+            211572
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            ".data",
+            32
+          ],
+          [
+            ".rodata",
+            373646
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            ".data",
+            36
+          ],
+          [
+            ".rodata",
+            319128
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            ".data",
+            40
+          ],
+          [
+            ".rodata",
+            418321
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            ".data",
+            44
+          ],
+          [
+            ".rodata",
+            418325
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            ".data",
+            48
+          ],
+          [
+            ".rodata",
+            319132
+          ]
+        ],
+        1
+      ]
+    ],
+    "candidate_only_examples": [
+      [
+        [
+          [
+            ".data",
+            12
+          ],
+          [
+            ".rodata",
+            176958
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            ".data",
+            16
+          ],
+          [
+            ".rodata",
+            286524
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            ".data",
+            20
+          ],
+          [
+            ".rodata",
+            213205
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            ".data",
+            32
+          ],
+          [
+            ".rodata",
+            373973
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            ".data",
+            36
+          ],
+          [
+            ".rodata",
+            320488
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            ".data",
+            40
+          ],
+          [
+            ".rodata",
+            416288
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            ".data",
+            44
+          ],
+          [
+            ".rodata",
+            416292
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            ".data",
+            48
+          ],
+          [
+            ".rodata",
+            320492
+          ]
+        ],
+        1
+      ]
+    ],
+    "baseline_semantic_sha256": "d2b2b8b0c9b22664ec335ff9609dea94ea630e53eb0bdf802ee60b60e1f2fe52",
+    "candidate_semantic_sha256": "672b8622c59c747ba8da38fa9cc8db3a09fcfbee8bd796458731c8edb95a4639",
+    "baseline_issues": [],
+    "candidate_issues": [],
+    "nonrelative_semantics_equal": true,
+    "readelf_decoded_relr_offsets_equal": true,
+    "status": "NOT_VERIFIED"
+  },
+  {
+    "path": "/usr/lib/libgrpc.so.51.0.0",
+    "baseline_sha256": "6c7ab6b2e6d4b4244c7e8fac3928dbb68e8855785cd098f94997f87e1cf0fd60",
+    "candidate_sha256": "ba436bc2fd9c152083748773397271f854a390737d3bf981bbcc982501385141",
+    "relative_count_equal": true,
+    "relative_section_offset_addend_semantics_equal": true,
+    "only_baseline_semantics": 0,
+    "only_candidate_semantics": 0,
+    "baseline_only_examples": [],
+    "candidate_only_examples": [],
+    "baseline_semantic_sha256": "3f4db59edb07b4be5ab41e6daf3dfeaba8f56e8374190d12e4206a6f55509434",
+    "candidate_semantic_sha256": "3f4db59edb07b4be5ab41e6daf3dfeaba8f56e8374190d12e4206a6f55509434",
+    "baseline_issues": [],
+    "candidate_issues": [],
+    "nonrelative_semantics_equal": true,
+    "readelf_decoded_relr_offsets_equal": true,
+    "status": "PASS"
+  },
+  {
+    "path": "/usr/lib/libinference-engine-tflite.so",
+    "baseline_sha256": "dd3e3e693d32b23afb14f40f3acdb88659ddaf2223ddcd31d800c6f8c4da1062",
+    "candidate_sha256": "831d3d501d9188b590c86bebc45b485ea13e2a53ef7d3d390d27b3805df52281",
+    "relative_count_equal": true,
+    "relative_section_offset_addend_semantics_equal": true,
+    "only_baseline_semantics": 0,
+    "only_candidate_semantics": 0,
+    "baseline_only_examples": [],
+    "candidate_only_examples": [],
+    "baseline_semantic_sha256": "7216649ed2b68993c1c7882ebba9ac19deb27fb6e545e33d4d512515ef013f25",
+    "candidate_semantic_sha256": "7216649ed2b68993c1c7882ebba9ac19deb27fb6e545e33d4d512515ef013f25",
+    "baseline_issues": [],
+    "candidate_issues": [],
+    "nonrelative_semantics_equal": true,
+    "readelf_decoded_relr_offsets_equal": true,
+    "status": "PASS"
+  },
+  {
+    "path": "/usr/bin/nsjail",
+    "baseline_sha256": "c6dbd544343088f9a578432fc0e54e779ecfdeb87b8a2aa36f30a8777178da25",
+    "candidate_sha256": "c6dbd544343088f9a578432fc0e54e779ecfdeb87b8a2aa36f30a8777178da25",
+    "relative_count_equal": true,
+    "relative_section_offset_addend_semantics_equal": true,
+    "only_baseline_semantics": 0,
+    "only_candidate_semantics": 0,
+    "baseline_only_examples": [],
+    "candidate_only_examples": [],
+    "baseline_semantic_sha256": "ad7873d2a9bde12f6926423307f53c27ece11461a838042b0530ff642b584ea1",
+    "candidate_semantic_sha256": "ad7873d2a9bde12f6926423307f53c27ece11461a838042b0530ff642b584ea1",
+    "baseline_issues": [],
+    "candidate_issues": [],
+    "nonrelative_semantics_equal": true,
+    "readelf_decoded_relr_offsets_equal": true,
+    "status": "PASS"
+  }
+]

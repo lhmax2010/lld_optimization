@@ -1,0 +1,149 @@
+{
+  "baseline": {
+    "elf_count": 2838,
+    "elf_bytes": 636332664,
+    "dynamic_relocation_bytes": 24602240,
+    "ordinary_relative": 2303748,
+    "decoded_relr_targets": 0,
+    "relr_elf_count": 0,
+    "pt_load_filesz_sum": 626581450,
+    "sections": {
+      ".text": 370476258,
+      ".rodata": 101037770,
+      ".data": 4743146,
+      ".bss": 55772513,
+      ".dynsym": 13662208,
+      ".dynstr": 50476937,
+      ".rel.dyn": 20897352,
+      ".rela.dyn": 0,
+      ".relr.dyn": 0,
+      ".rel.plt": 3704888,
+      ".data.rel.ro": 12041332
+    },
+    "relr_format_issues": [],
+    "partitions": {
+      "system-data.img": 69959680,
+      "user.img": 524288000,
+      "rootfs.img": 1332543488,
+      "ramdisk-recovery.img": 13295317,
+      "ramdisk.img": 7783012
+    },
+    "download_bytes": 576876279,
+    "download_sha256": "3a47ea9c7ea05c3f9756ecd265694996a04cc52e23e269c1f0ff93f46c536207",
+    "rpm_count": 1250,
+    "rpm_total_bytes": 426358696,
+    "pt_load_file_pages_4k": 161314,
+    "pt_load_mem_pages_4k": 175330,
+    "relro_pages_4k": 5979
+  },
+  "icf": {
+    "elf_count": 2838,
+    "elf_bytes": 630762876,
+    "dynamic_relocation_bytes": 24559288,
+    "ordinary_relative": 2298928,
+    "decoded_relr_targets": 0,
+    "relr_elf_count": 0,
+    "pt_load_filesz_sum": 621011670,
+    "sections": {
+      ".text": 367862374,
+      ".rodata": 100967114,
+      ".data": 4743146,
+      ".bss": 55772513,
+      ".dynsym": 13662208,
+      ".dynstr": 50476937,
+      ".rel.dyn": 20854400,
+      ".rela.dyn": 0,
+      ".relr.dyn": 0,
+      ".rel.plt": 3704888,
+      ".data.rel.ro": 12017664
+    },
+    "relr_format_issues": [],
+    "partitions": {
+      "system-data.img": 69939200,
+      "user.img": 524288000,
+      "rootfs.img": 1327030272,
+      "ramdisk-recovery.img": 13278336,
+      "ramdisk.img": 7782342
+    },
+    "download_bytes": 577336146,
+    "download_sha256": "643362c7a9939a2c9a32516f1223e22bf802b2feb638ea52c6871d682ddb8223",
+    "rpm_count": 1250,
+    "rpm_total_bytes": 425781504,
+    "pt_load_file_pages_4k": 159954,
+    "pt_load_mem_pages_4k": 173962,
+    "relro_pages_4k": 5968,
+    "comparison_to_baseline": {
+      "pair_status": {
+        "SAME_PACKAGE_SOURCE_VERSION_BASE_ENV_DIFFERS": 2838
+      },
+      "same_elf_hash": 1983,
+      "changed_rpm_version": 0,
+      "changed_rpm_hash": 897,
+      "abi_issue_count": 0,
+      "abi_issues": [],
+      "security_regression_count": 0,
+      "security_regressions": [],
+      "relative_target_count_conserved": false,
+      "per_elf_relative_targets_conserved": 2816,
+      "same_path_count": 2838,
+      "new_relr_paths": 0,
+      "rpm_total_bytes_baseline": 426358696,
+      "rpm_total_bytes_candidate": 425781504
+    }
+  },
+  "relr": {
+    "elf_count": 2838,
+    "elf_bytes": 629548824,
+    "dynamic_relocation_bytes": 17683784,
+    "ordinary_relative": 1415395,
+    "decoded_relr_targets": 888353,
+    "relr_elf_count": 1329,
+    "pt_load_filesz_sum": 619729554,
+    "sections": {
+      ".text": 370476258,
+      ".rodata": 101037770,
+      ".data": 4743146,
+      ".bss": 55772513,
+      ".dynsym": 13662208,
+      ".dynstr": 50500859,
+      ".rel.dyn": 13790528,
+      ".rela.dyn": 0,
+      ".relr.dyn": 188368,
+      ".rel.plt": 3704888,
+      ".data.rel.ro": 12041332
+    },
+    "relr_format_issues": [],
+    "partitions": {
+      "system-data.img": 70090752,
+      "user.img": 524288000,
+      "rootfs.img": 1325830144,
+      "ramdisk-recovery.img": 13277415,
+      "ramdisk.img": 7782897
+    },
+    "download_bytes": 576994220,
+    "download_sha256": "834bfeea2ba42f26e15bd573282b0861dce05a77c804dd91f6c0397f3bb968a6",
+    "rpm_count": 1250,
+    "rpm_total_bytes": 426113623,
+    "pt_load_file_pages_4k": 159653,
+    "pt_load_mem_pages_4k": 173665,
+    "relro_pages_4k": 5973,
+    "comparison_to_baseline": {
+      "pair_status": {
+        "SAME_PACKAGE_SOURCE_VERSION_BASE_ENV_DIFFERS": 2838
+      },
+      "same_elf_hash": 1496,
+      "changed_rpm_version": 0,
+      "changed_rpm_hash": 897,
+      "abi_issue_count": 0,
+      "abi_issues": [],
+      "security_regression_count": 0,
+      "security_regressions": [],
+      "relative_target_count_conserved": true,
+      "per_elf_relative_targets_conserved": 2838,
+      "same_path_count": 2838,
+      "new_relr_paths": 1329,
+      "rpm_total_bytes_baseline": 426358696,
+      "rpm_total_bytes_candidate": 426113623
+    }
+  }
+}

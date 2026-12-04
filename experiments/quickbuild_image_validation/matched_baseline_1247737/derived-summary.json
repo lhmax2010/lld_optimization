@@ -1,0 +1,26 @@
+{
+  "relr_new_elf_count": 1329,
+  "relr_new_elf_delta_bytes": -6783840,
+  "relr_new_elf_table_delta_bytes": -6918456,
+  "relr_changed_without_new_relr_count": 13,
+  "relr_changed_without_new_relr_delta_bytes": 0,
+  "relr_changed_without_new_relr_paths": [
+    "/usr/bin/asp-manager",
+    "/usr/bin/dns-sd",
+    "/usr/bin/openvpn",
+    "/usr/bin/stc_ipt_test",
+    "/usr/bin/stc_test",
+    "/usr/bin/unzip",
+    "/usr/bin/wae_initializer",
+    "/usr/bin/wifi_mgr_tool",
+    "/usr/lib/libchromium-ewk.so",
+    "/usr/lib/libcrypto.so.1.1",
+    "/usr/lib/libcrypto.so.3",
+    "/usr/sbin/mdnsd",
+    "/usr/sbin/named"
+  ],
+  "icf_changed_elf_count": 855,
+  "icf_text_reduced_elf_count": 561,
+  "icf_text_increased_elf_count": 0,
+  "g0_top30_paired": 30
+}

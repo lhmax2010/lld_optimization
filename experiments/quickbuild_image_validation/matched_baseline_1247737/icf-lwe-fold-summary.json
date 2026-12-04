@@ -1,0 +1,21 @@
+{
+  "baseline_unique_function_names": 32054,
+  "candidate_unique_function_names": 32054,
+  "names_unique_in_both": 31407,
+  "new_shared_address_groups": 994,
+  "names_in_new_shared_groups": 6863,
+  "debuglink": {
+    "baseline": {
+      "name": "liblightweight-web-engine.common-impl.so.debug",
+      "crc32": "1abae3a6",
+      "verified": true
+    },
+    "icf": {
+      "name": "liblightweight-web-engine.common-impl.so.debug",
+      "crc32": "c0307ecd",
+      "verified": true
+    }
+  },
+  "sample_dso": "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so",
+  "scope": "symbol-address evidence for one DSO; exact bytes folded UNKNOWN"
+}
