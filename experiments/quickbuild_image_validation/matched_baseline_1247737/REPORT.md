@@ -14,7 +14,7 @@
 | 镜像配方 | ARMv7l headed | 规范化 snapshot/date 后相同 | 规范化 snapshot/date 后相同 | 匹配 |
 | LLVM 构建依赖/宏 | 131 个依赖槽；同 `clang-accel-x86_64-armv7l-0.4-2.2` | 0 依赖槽差异、规范化 flags 相同 | 同左 | LLVM 构建输入证据匹配 |
 
-原始配置/源码差异见 [input-comparability.json](input-comparability.json) 及既有 [Parent Base precheck](../p0/chromium_relr_gap/parent-base-precheck.json)。Baseline QuickBuild 使用的 Profile URL 是 `20261201.022643`，Candidate 是 `20261127.023012`；**Profile URL 不同**，尽管发布源码 manifest、镜像配方和安装包清单匹配。Base 仓库有 746/1,704 个 RPM 归档哈希不同；ICF 还有 5 个 x86_64/noarch NEVR 差异，目标镜像安装清单没有这些差异。发布的 accelerator RPM 版本同为 `0.4-2.3`，归档 SHA 不同；LLVM 编译日志中的实际 accelerator 依赖版本均为 `0.4-2.2`。不能仅因同 NEVR 证明所有下游构建环境逐字节一致。镜像各有 897 个不同哈希的 RPM、353 个完全相同的 RPM；这既包含预期重链，也可能包含构建元数据差异。
+原始配置/源码差异见 [input-comparability.json](input-comparability.json)、[可比性矩阵](COMPARABILITY_MATRIX.md) 及既有 [Parent Base precheck](../p0/chromium_relr_gap/parent-base-precheck.json)。Baseline QuickBuild 使用的 Profile URL 是 `20261201.022643`，Candidate 是 `20261127.023012`；**Profile URL 不同**，尽管发布源码 manifest、镜像配方和安装包清单匹配。Base 仓库有 746/1,704 个 RPM 归档哈希不同；ICF 还有 5 个 x86_64/noarch NEVR 差异，目标镜像安装清单没有这些差异。发布的 accelerator RPM 版本同为 `0.4-2.3`，归档 SHA 不同；LLVM 编译日志中的实际 accelerator 依赖版本均为 `0.4-2.2`。不能仅因同 NEVR 证明所有下游构建环境逐字节一致。镜像各有 897 个不同哈希的 RPM、353 个完全相同的 RPM；这既包含预期重链，也可能包含构建元数据差异。
 
 **可比性判定：匹配源码/镜像配方/安装包 cohort 可用于最终静态配对；严格全镜像单变量、尤其下载包压缩体积的因果归因仍为 INCONCLUSIVE。** RELR 的 13 个未新增 RELR 但 ELF 哈希改变的文件体积净差为 0；清单见 [derived-summary.json](derived-summary.json)。它们说明同配置下仍存在非目标二进制漂移，不能声称所有哈希差异均由优化造成。旧 Baseline 1246357 不再用于本报告的数值基准。
 
