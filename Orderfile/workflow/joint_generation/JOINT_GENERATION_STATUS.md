@@ -1,15 +1,13 @@
-# v0.3 联合准备状态
+# v0.3 联合生成状态
 
-**准备验收 PASS_WITH_OPEN_ISSUES，真实 J3–J7 BLOCKED。** 完成固定 M6 源码审查、Trace/Manifest、Entry Adapter、Google 与 LLVM Offline BP、原生 Temporal 入口及三库精确绑定。当前只执行离线夹具和历史回归，v0.2 冻结结果未变。 [资产索引](SHARED_ASSET_INDEX.json) · [测试范围](README.md)
-
-七项 `SYNTHETIC_TEST_FIXTURE` 测试通过。固定 M6 解析器、实际 LLVM 22.1.8、同输入 J3/J5 与 J4/J6、三库 J7 夹具、M6 TSV/JSONL 重放与诊断失败分支均已离线复核。v0.1 和 v0.2 的公开归档检查通过。
+**准备验收 PASS_WITH_OPEN_ISSUES。真实资产完整性 PASS，真实名单 BLOCKED，交付 0/15。** 以 Generation `88b9981575f0ac1a28301295c30bac574d59ed00` 和共享提交 `f58bb869a6024fca5d92a901462e51fe119f8e5c` 为准。20 份原始 Entry TSV 与 JSONL 逐条核对通过；70 份 C_U 原始 profraw 完成 Build ID 校验，三库真实 profdata merge 字节复现。 [资产准入报告](admission/JOINT_ASSET_ADMISSION_REPORT.md)
 
 | 范围 | 当前状态 | 等待输入或决定 |
 |---|---|---|
-| J3/J5 | 夹具通过，真实 BLOCKED | 非 AutoFDO Entry 的完整逐进程序列及配置清单。 |
-| J4/J6 | 夹具通过，真实 BLOCKED | AutoFDO Entry 的完整逐进程序列、编译 Profile 哈希及配置清单。 |
-| J7 | 夹具通过，真实 BLOCKED | 三库 M6 Temporal 构建、原始 profraw/profdata 和每条 trace 的来源。夹具不能提供生产链路证明。 |
-| Release 绑定 | 夹具通过，真实 BLOCKED | 共用 Release 与各采集配置的三库 ELF、Map、ET_REL、TU/内联证据及确切 LLD/CGProfile/CDSort 回执。 |
-| 联合实验 | 等待联合 G0 与正式授权 | 锁定共同输入、语义、覆盖率、统计方案。AutoFDO 侧负责实际重链接、板测及统计。 |
+| J3/J5 · C_E | BLOCKED，0/6 | 原训练 ET_REL、Map、TU，或独立评审批准的训练身份替代证据；原 A-DEF Map。 |
+| J4/J6 · C_A | BLOCKED，0/6 | 原训练 ET_REL、Map、TU，或独立评审批准的训练身份替代证据；原 A-DEF Map。 |
+| J7 · C_U | BLOCKED，0/3 | C_U 和 A-DEF 原 Map、完整 Temporal 身份和排除证据；原生 Profile 已到账并核验。 |
+| A-DEF | 部分通过 | 三库链接器、response、成员及 ELF/Debug 哈希通过；缺输入节到最终 ELF 的 Map 证明。 |
+| Joint G0 | BLOCKED | 两组 Generator 共用身份投影锁、名单重复哈希、各臂实际 CDSort、双方联合门禁与授权。 |
 
-没有生成真实 J3–J7 名单或采用历史名单替代。LLVM、AutoFDO 仓库及 v0.1/v0.2 工作流文件保持原样。 [共同准入清单](JOINT_POC_GENERATION_PLAN.md)
+公开归档保留可复算的诊断哈希、统计和阻断清单。v0.1/v0.2 冻结产物保持原样。 [Joint G0 草案](admission/JOINT_G0_DRAFT.md) · [名单交付清单](admission/ORDERFILE_DELIVERY_MANIFEST.tsv)

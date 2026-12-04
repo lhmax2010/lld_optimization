@@ -1,0 +1,10 @@
+training	dso	identities	observations	ELF_EXACT_NAME	ELF_EXACT_ALIAS_EXTENT	TRAINING_ONLY_EXACT_NAME	AMBIGUOUS	UNRESOLVED	RELEASE_NAME_WITHOUT_TRAINING_OUTLINE	UNMATCHED_NO_OUTLINE	LLVM_ENDPOINT_DIAGNOSTIC	inline_observations_from_shared_jsonl	verified_release_inline_only	unknown_training_size_identities	known_training_bytes	matched_known_training_bytes	admitted_strict	diagnostic_known_byte_coverage_pct
+C_E	avcodec	255	2550	246	0	9	0	0	0	0	0	0	0	0	234772	228676	0	97.4034
+C_E	avformat	176	1760	171	0	5	0	0	0	0	0	0	0	0	105416	101100	0	95.9057
+C_E	avutil	184	1840	183	0	1	0	0	0	0	0	0	0	0	39820	39664	0	99.6082
+C_A	avcodec	265	2650	265	0	0	0	0	0	0	0	0	0	0	249122	249122	0	100.0000
+C_A	avformat	171	1710	171	0	0	0	0	0	0	0	0	0	0	106512	106512	0	100.0000
+C_A	avutil	185	1850	185	0	0	0	0	0	0	0	0	0	0	44572	44572	0	100.0000
+C_U	avcodec	257	2570	242	0	10	0	0	2	3	0	0	0	5	423548	414720	0	97.9157
+C_U	avformat	196	1960	174	0	17	0	0	0	5	0	0	0	5	215068	202624	0	94.2139
+C_U	avutil	195	1950	185	0	5	0	0	0	5	0	0	0	5	82880	81572	0	98.4218
