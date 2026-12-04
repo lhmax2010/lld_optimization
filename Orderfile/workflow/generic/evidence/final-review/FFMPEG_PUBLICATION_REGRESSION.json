@@ -1,0 +1,118 @@
+{
+  "input_selection": "FROZEN_STANDALONE_INPUTS",
+  "profile_sha256": "cd1d54b5f56379a44e71edcbad4fa3a577362fb6c5a559f05f97ce9b7495492b",
+  "raw_sha256": [
+    "7a3e7e15a7c8bc2c70c4bee4746658ff2b8aa066e63ed01682149ab1a4e023b8",
+    "13f7b8c10f1b0f69fb56d4483ecb7c95a5e7caa493d2a46e831575df4b3c52f5"
+  ],
+  "release_build_id": "b35fb549ecbeb77bb1f6c5b23000cecabe6ad3ad",
+  "release_closure_sha256": "8b88f37b105125dc19323a6b4823bf9ecf5eaa15d2ba0a905316d0c9cbaaf569",
+  "status": "PASS",
+  "strategies": {
+    "google": {
+      "coverage": {
+        "categories": {
+          "INCLUDED": 205,
+          "RELEASE_INLINE_ONLY_VERIFIED": 7
+        },
+        "identity_match_pct": 96.69811320754717,
+        "known_training_byte_coverage_pct": 99.34686475369442,
+        "known_training_union_bytes": 152189,
+        "observed_identities": 212,
+        "original_outline_match_count": 205,
+        "selected_identities": 205,
+        "selected_training_union_bytes": 151195,
+        "sortable_identity_count": 205,
+        "sortable_identity_coverage_pct": 100.0,
+        "verified_inline_exclusions": 7
+      },
+      "functional_oracle": {
+        "held-out": {
+          "bytes": 1290240,
+          "frames": 30,
+          "i420_sha256": "83b52eb5c72d9a4018bcd8456f7ff1d3abf43282b8d55d016a74977dea9d7aab"
+        },
+        "training-a": {
+          "bytes": 552960,
+          "frames": 24,
+          "i420_sha256": "f71e755c64742d94bed449078022d6a68fe1e490dfc096cb0872e9707e579dbc"
+        },
+        "training-b": {
+          "bytes": 663552,
+          "frames": 18,
+          "i420_sha256": "dadee3001c9231b2bffa9648c5946bbba776c7b87ecd65d0a60a32ef3d2ae948"
+        }
+      },
+      "orders": {
+        "native.order": {
+          "matches_frozen_generation": true,
+          "sha256": "0d641933a6fbd6b5bfae5642ba8100355707eb7cee2ed3d60ec62ee62434889e"
+        },
+        "release.order": {
+          "matches_frozen_generation": true,
+          "sha256": "73f506e2f431bb09f49ed4a649cbc4892debd01cb18660a820226641f8f8afc7"
+        }
+      },
+      "placed_ranks": 205,
+      "publication": {
+        "dependency_lock_sha256": "d53e59ac1bbc5170a8760bbb7c97081c97a761cccf13878aab37c3b6cf26f656",
+        "generation_id": "a7276845483f4c97b4f52ae25e18a083",
+        "generation_sha256": "df593aae4d709c36bc7e2839abfd16cb24901e5b52b3d402d39d9f6ca3431f63",
+        "state": "PUBLISHED"
+      }
+    },
+    "llvm-bp": {
+      "coverage": {
+        "categories": {
+          "INCLUDED": 205,
+          "RELEASE_INLINE_ONLY_VERIFIED": 7
+        },
+        "identity_match_pct": 96.69811320754717,
+        "known_training_byte_coverage_pct": 99.34686475369442,
+        "known_training_union_bytes": 152189,
+        "observed_identities": 212,
+        "original_outline_match_count": 205,
+        "selected_identities": 205,
+        "selected_training_union_bytes": 151195,
+        "sortable_identity_count": 205,
+        "sortable_identity_coverage_pct": 100.0,
+        "verified_inline_exclusions": 7
+      },
+      "functional_oracle": {
+        "held-out": {
+          "bytes": 1290240,
+          "frames": 30,
+          "i420_sha256": "83b52eb5c72d9a4018bcd8456f7ff1d3abf43282b8d55d016a74977dea9d7aab"
+        },
+        "training-a": {
+          "bytes": 552960,
+          "frames": 24,
+          "i420_sha256": "f71e755c64742d94bed449078022d6a68fe1e490dfc096cb0872e9707e579dbc"
+        },
+        "training-b": {
+          "bytes": 663552,
+          "frames": 18,
+          "i420_sha256": "dadee3001c9231b2bffa9648c5946bbba776c7b87ecd65d0a60a32ef3d2ae948"
+        }
+      },
+      "orders": {
+        "native.order": {
+          "matches_frozen_generation": true,
+          "sha256": "4dd2792b3c96f9997957f9d4252509e55ae6e995e02f5583edb5a0afcd1be831"
+        },
+        "release.order": {
+          "matches_frozen_generation": true,
+          "sha256": "de82761e81d1eda0b9de82e098fc6092207df283704dbac9624992fa82cbb3de"
+        }
+      },
+      "placed_ranks": 205,
+      "publication": {
+        "dependency_lock_sha256": "bb7dd599f655849ce55c40a05a25fe2fcba4c1c2f999e2f85f04d053f7323210",
+        "generation_id": "9fb70e746d61489d9676220d76044791",
+        "generation_sha256": "2fce99684a7126d49e0ec1c41d10b168427ed7bf827fb66cabc570153ca4168b",
+        "state": "PUBLISHED"
+      }
+    }
+  },
+  "training_build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f"
+}

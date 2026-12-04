@@ -3,7 +3,9 @@
 import argparse
 import csv
 import fcntl
+from hashlib import sha256
 from importlib.util import find_spec
+import json
 from pathlib import Path
 import re
 import shutil
@@ -23,6 +25,7 @@ SCHEMA = "generic-orderfile-manifest-v2"
 HERE = Path(__file__).resolve().parent
 ORDER_FILES = ("native.order", "release.order", "identity.tsv", "coverage.json", "identity-proofs.json",
                "dependency-lock.json")
+PHASE_ERRORS = (KeyError, ValueError, OSError, tarfile.TarError)
 
 
 def dso_filename(name):
@@ -75,16 +78,31 @@ class Inputs:
                     for role, build in (("training", self.training), ("release", self.release))}}
 
 
+def published_generation(out):
+    register = out/"active.json"
+    need(register.is_file(), "Generation publication record is missing; regenerate")
+    publication = read(register)
+    need(publication.get("state") == "PUBLISHED", "Generation is not PUBLISHED; regenerate")
+    payload = (out/"generation/generation.json").read_bytes()
+    need(sha256(payload).hexdigest() == publication["generation_sha256"],
+         "Generation receipt differs from its publication record; regenerate")
+    receipt = json.loads(payload)
+    need(receipt["status"] == "PASS" and receipt["generation_id"] == publication["generation_id"],
+         "Generation ID or status differs from its publication record; regenerate")
+    need(receipt["dependency_lock_sha256"] == publication["dependency_lock_sha256"],
+         "Dependency lock differs from its Generation publication record; regenerate")
+    return receipt, publication["generation_sha256"]
+
+
 def verify_generation(out, data, lock):
     folder = out/"generation"
-    receipt = read(folder/"generation.json")
-    need(receipt["status"] == "PASS" and receipt["generation_id"] == read(out/"active.json")["generation_id"]
-         and receipt["inputs"] == data.evidence(), "stale Generation or manifest; regenerate")
+    receipt, generation_sha = published_generation(out)
+    need(receipt["inputs"] == data.evidence(), "stale Generation or manifest; regenerate")
     locked = folder/"dependency-lock.json"
     need(read(locked) == lock and receipt["dependency_lock_sha256"] == sha(locked),
          "stale dependency lock; regenerate")
     need({file: sha(folder/file) for file in ORDER_FILES} == receipt["outputs"], "Generation output changed")
-    return receipt, sha(folder/"generation.json")
+    return receipt, generation_sha
 
 
 def make_generation(out, data, token, lock):
@@ -128,8 +146,11 @@ def make_generation(out, data, token, lock):
                                           "repeat": {"native_sha256": sha(repeated), "release_sha256": hashes["release.order"],
                                                      "independent_runs": 2},
                                           "outputs": hashes, "coverage": coverage})
+        generation_sha = sha(folder/"generation.json")
         publish(folder, out/"generation", "generation.json")
-    print(f"Generated {out/'generation/release.order'} | {len(release)}/{len(ranked)} | SHA256 {hashes['release.order']}")
+    write(out/"active.json", {"generation_id": token, "state": "PUBLISHED", "generation_sha256": generation_sha,
+                             "dependency_lock_sha256": hashes["dependency-lock.json"]})
+    return f"Generated {out/'generation/release.order'} | {len(release)}/{len(ranked)} | SHA256 {hashes['release.order']}"
 
 
 def make_replay(out, data, token, lock):
@@ -202,18 +223,25 @@ def main():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             token = uuid4().hex
             if args.phase == "generate":
-                write(out/"active.json", {"generation_id": token})
+                register = out/"active.json"
+                write(register, {"generation_id": token, "state": "STARTED"})
+                try:
+                    data = Inputs(args.manifest.resolve())
+                    message = make_generation(out, data, token, dependency_lock(data))
+                except PHASE_ERRORS:
+                    write(register, {"generation_id": token, "state": "FAILED"})
+                    raise
+                print(message)
             elif args.phase == "replay":
                 write(out/"attempt.json", {"attempt_id": token, "state": "STARTED"})
-            data = Inputs(args.manifest.resolve())
-            lock = dependency_lock(data)
-            if args.phase == "generate":
-                make_generation(out, data, token, lock)
-            elif args.phase == "replay":
-                make_replay(out, data, token, lock)
+                published_generation(out)
+                data = Inputs(args.manifest.resolve())
+                make_replay(out, data, token, dependency_lock(data))
             else:
-                verify_replay(out, data, lock)
-    except (KeyError, ValueError, OSError, tarfile.TarError) as exc:
+                published_generation(out)
+                data = Inputs(args.manifest.resolve())
+                verify_replay(out, data, dependency_lock(data))
+    except PHASE_ERRORS as exc:
         parser.exit(1, f"BLOCKED: {exc}\n")
 
 

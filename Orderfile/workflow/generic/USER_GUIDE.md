@@ -66,12 +66,13 @@ python3 -B "$scope/core.py" verify --manifest "$JOB" --out "$OUT"
 | `generation/identity.tsv`、`coverage.json` | 排除类别、身份覆盖、已知训练代码字节并集覆盖。 |
 | `generation/generation.json` | 策略、Profile 来源、两次独立生成的 SHA256 和 Generation ID。 |
 | `generation/dependency-lock.json`、`identity-proofs.json` | 公共阶段消费的完整本地依赖锁、逐身份正向证明。 |
+| `active.json` | Generation 发布记录，`PUBLISHED` 时固定 Generation ID、完整回执和依赖锁的 SHA256。 |
 | `replay/baseline/`、`replay/ordered/` | 两次链接的实际 ELF、Map；根目录有链接和布局回执。 |
 | `rejection.json` | 身份门禁失败时的诊断，按阶段返回非零。 |
 
 生成先处理整个训练身份序列，再执行 Release 投影。默认任何缺失都阻塞。v2 只接受逐身份正向证明。整类排除和仅凭缺少名字的排除均会阻塞。错误 TU、定位不明、同名多范围及共享地址歧义仍会阻塞。链接后从 ELF 与 Map 核对同一可执行输出节内的实物顺序，以及动态 ABI 和依赖签名。
 
-切换策略或重新生成后须重放链接，即使名单字节相同。两个阶段在完整检查后原子发布。失败阶段保留的先前目录带旧 Generation 或 link attempt，`verify` 会拒绝。验证后的结果供调用方自己的功能测试消费。
+切换策略或重新生成后须重放链接，即使名单字节相同。`generate` 先写入 `STARTED` 使旧 Generation 失效，完成目录发布后再原子写入 `PUBLISHED`。失败写入 `FAILED`，在两次发布之间中断保留 `STARTED`。`replay` 与 `verify` 都从原发布记录核对完整回执 SHA256。旧格式工作目录需要用原受管输入重新 `generate` 和 `replay`，可直接复用已保留且匹配的 Profile。验证后的结果供调用方自己的功能测试消费。
 
 Google 使用冻结 upstream 和总排序适配器。等长 cluster 按内部符号序列字典序决胜，原有邻居权重、合并目标及 cluster 内部顺序沿用。BP 和 Google 均在独立进程重算。Dependency Lock 同时固定 Python、LLVM、LLD、实际 readelf、传递 reader 与受管输入。若工具或依赖内容或路径变化，按新锁重新生成及重放。Source/Map 路径和进程回执含本机信息，公开分享时仅发布脱敏回执。
 
@@ -97,6 +98,8 @@ python3 -B "$scope/test_core.py" --demo "$PWD/demo-run" --other-demo "$PWD/demo-
 ~~~bash
 python3 -B "$scope/test_p1.py" --demo "$DEMO" --other "$RENAMED" --ffmpeg "$FFMPEG_PARITY" --out "$P1_TEST_OUTPUT"
 python3 -B "$scope/test_determinism.py" --manifest "demo-google=$DEMO/google.json" --out "$DETERMINISM_OUTPUT"
+python3 -B "$scope/test_publication.py" --manifest "$DEMO/google.json" --out "$PUBLICATION_TEST_OUTPUT"
+python3 -B "$scope/test_training_inline.py" --llvm-dir "$LLVM_ROOT" --out "$TRAINING_INLINE_TEST_OUTPUT"
 ~~~
 
-[独立复审整改记录](P1_REMEDIATION.md)
+真实 Training-inline 样例需要 `pyelftools==0.32`，会编译两个小型 TU、采集两份真实 profraw 并运行两种策略和功能 oracle。各 `--out` 目录须尚未创建。 [独立复审整改记录](P1_REMEDIATION.md) · [最终定点整改](FINAL_P1_REMEDIATION.md)

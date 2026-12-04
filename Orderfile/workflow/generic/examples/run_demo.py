@@ -50,7 +50,7 @@ def collect_runs(driver, dso, scenarios, raw_root, profdata, build_id, *, launch
     return receipt, records
 
 
-def build_demo(work, llvm, name, roots):
+def build_demo(work, llvm, name, roots, *, training_inline=False):
     name = dso_filename(name)
     work.mkdir(parents=True)
     paths = [work/value for value in roots]
@@ -61,7 +61,8 @@ def build_demo(work, llvm, name, roots):
         path.mkdir(parents=True)
     inputs = ["east.c", "west.c"]
     for fn in (*inputs, "driver.c"):
-        shutil.copyfile(HERE/fn, source/fn)
+        original = HERE/"training_inline_east.c" if training_inline and fn == "east.c" else HERE/fn
+        shutil.copyfile(original, source/fn)
     clang, lld, profdata = (llvm/"bin"/key for key in ("clang", "ld.lld", "llvm-profdata"))
     driver = work/"oracle"
     command([clang, "--no-default-config", source/"driver.c", "-o", driver, "-ldl"])
@@ -70,11 +71,12 @@ def build_demo(work, llvm, name, roots):
     for role, objdir in (("training", train), ("release", release)):
         objects = []
         trace_flags = ["-fprofile-generate", "-ftemporal-profile"] if role == "training" else []
+        inline_flags = ["-DTRAIN", "-mllvm", "-disable-preinline"] if training_inline and role == "training" else []
         for fn in inputs:
             src = source/fn
             obj, deps = objdir/(src.stem+".o"), objdir/(src.stem+".d")
             command([clang, "--no-default-config", "-O2", "-g", "-fPIC", "-ffunction-sections",
-                     "-funique-internal-linkage-names", *trace_flags,
+                     "-funique-internal-linkage-names", *trace_flags, *inline_flags,
                      "-MMD", "-MF", deps, "-MT", obj, "-c", src, "-o", obj])
             objects.append({"map_label": str(obj) if role == "training" else str(obj).lstrip("/"),
                             "object": descriptor(obj), "tu": {"id": fn, "cwd": str(objdir),
@@ -111,6 +113,8 @@ def build_demo(work, llvm, name, roots):
     write(index, index_map(collection, native_index, profiles))
     manifest = {"schema": SCHEMA, "dso_name": name,
                 "tools": {"llvm_profdata": descriptor(profdata), "lld": descriptor(lld)}, **records}
+    if training_inline:
+        manifest["identity_proofs"] = {"training_root": str(source), "release_root": str(source)}
     results = {}
     for strategy, encoding in (("llvm-bp", "profraw"), ("google", "profdata")):
         profile = {"format": encoding, "collection": descriptor(collection)}

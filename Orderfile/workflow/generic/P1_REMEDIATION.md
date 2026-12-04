@@ -1,5 +1,7 @@
 # Generic Orderfile Core v1.1 Phase 1 P1 整改回执
 
+> 后续定向复审发现发布回执仍可被重新重放认可，该项已按单独补丁处理。本文件保留初次整改的记录。 [最终定点整改](FINAL_P1_REMEDIATION.md)
+
 复审基线为 `4d6ab732fe8376877713094831f7f2c95cbbe833`。四项 P1 均已整改并通过本轮回归，等待 Claude Code 针对性复审。Phase 2 保持 HOLD。
 
 | 事项 | 整改及验收证据 |

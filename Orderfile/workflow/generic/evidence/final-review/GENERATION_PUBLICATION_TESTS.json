@@ -1,0 +1,157 @@
+{
+  "checks": {
+    "failed_generation_replay": {
+      "exit": 1,
+      "matched_error": "Generation is not PUBLISHED"
+    },
+    "failed_generation_verify": {
+      "exit": 1,
+      "matched_error": "Generation is not PUBLISHED"
+    },
+    "generation_declared_failure": {
+      "exit": 1,
+      "matched_error": "unknown manifest schema"
+    },
+    "generator_id_replay": {
+      "exit": 1,
+      "matched_error": "Generation receipt differs from its publication record"
+    },
+    "generator_id_verify": {
+      "exit": 1,
+      "matched_error": "Generation receipt differs from its publication record"
+    },
+    "initial_generate": {
+      "exit": 0,
+      "matched_error": null
+    },
+    "initial_replay": {
+      "exit": 0,
+      "matched_error": null
+    },
+    "initial_verify": {
+      "exit": 0,
+      "matched_error": null
+    },
+    "interrupt_after_directory_publish": {
+      "exit": 73,
+      "matched_error": null
+    },
+    "interrupted_publication_replay": {
+      "exit": 1,
+      "matched_error": "Generation is not PUBLISHED"
+    },
+    "interrupted_publication_verify": {
+      "exit": 1,
+      "matched_error": "Generation is not PUBLISHED"
+    },
+    "interrupted_stale_published_record_replay": {
+      "exit": 1,
+      "matched_error": "Generation receipt differs from its publication record"
+    },
+    "interrupted_stale_published_record_verify": {
+      "exit": 1,
+      "matched_error": "Generation receipt differs from its publication record"
+    },
+    "legacy_publication_record_replay": {
+      "exit": 1,
+      "matched_error": "Generation is not PUBLISHED"
+    },
+    "legacy_publication_record_verify": {
+      "exit": 1,
+      "matched_error": "Generation is not PUBLISHED"
+    },
+    "other_receipt_field_replay": {
+      "exit": 1,
+      "matched_error": "Generation receipt differs from its publication record"
+    },
+    "other_receipt_field_verify": {
+      "exit": 1,
+      "matched_error": "Generation receipt differs from its publication record"
+    },
+    "publication_failed_replay": {
+      "exit": 1,
+      "matched_error": "Generation is not PUBLISHED"
+    },
+    "publication_failed_verify": {
+      "exit": 1,
+      "matched_error": "Generation is not PUBLISHED"
+    },
+    "publication_id_replay": {
+      "exit": 1,
+      "matched_error": "Generation ID or status differs"
+    },
+    "publication_id_verify": {
+      "exit": 1,
+      "matched_error": "Generation ID or status differs"
+    },
+    "publication_lock_replay": {
+      "exit": 1,
+      "matched_error": "Dependency lock differs"
+    },
+    "publication_lock_verify": {
+      "exit": 1,
+      "matched_error": "Dependency lock differs"
+    },
+    "publication_started_replay": {
+      "exit": 1,
+      "matched_error": "Generation is not PUBLISHED"
+    },
+    "publication_started_verify": {
+      "exit": 1,
+      "matched_error": "Generation is not PUBLISHED"
+    },
+    "receipt_byte_change_replay": {
+      "exit": 1,
+      "matched_error": "Generation receipt differs from its publication record"
+    },
+    "receipt_byte_change_verify": {
+      "exit": 1,
+      "matched_error": "Generation receipt differs from its publication record"
+    },
+    "recover_after_failure_generate": {
+      "exit": 0,
+      "matched_error": null
+    },
+    "recover_after_failure_replay": {
+      "exit": 0,
+      "matched_error": null
+    },
+    "recover_after_failure_verify": {
+      "exit": 0,
+      "matched_error": null
+    },
+    "regenerate_new_replay": {
+      "exit": 0,
+      "matched_error": null
+    },
+    "regenerate_new_verify": {
+      "exit": 0,
+      "matched_error": null
+    },
+    "regenerate_rejects_old_replay": {
+      "exit": 1,
+      "matched_error": "stale replay"
+    },
+    "regenerate_valid": {
+      "exit": 0,
+      "matched_error": null
+    },
+    "restored_replay": {
+      "exit": 0,
+      "matched_error": null
+    },
+    "restored_verify": {
+      "exit": 0,
+      "matched_error": null
+    },
+    "scenario_replay": {
+      "exit": 1,
+      "matched_error": "Generation receipt differs from its publication record"
+    },
+    "scenario_verify": {
+      "exit": 1,
+      "matched_error": "Generation receipt differs from its publication record"
+    }
+  },
+  "status": "PASS"
+}

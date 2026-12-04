@@ -1,0 +1,172 @@
+{
+  "input_kind": "REAL_TEMPORAL",
+  "negative_checks": {
+    "ambiguous_release_outline": {
+      "category": "AMBIGUOUS_EXACT_SYMBOL",
+      "exit": 1
+    },
+    "wrong_caller_extent": {
+      "category": "NO_TRAINING_OUTLINE",
+      "exit": 1
+    },
+    "wrong_inline_extent": {
+      "category": "NO_TRAINING_OUTLINE",
+      "exit": 1
+    },
+    "wrong_inline_origin": {
+      "category": "NO_TRAINING_OUTLINE",
+      "exit": 1
+    },
+    "wrong_release_tu": {
+      "category": "NO_TRAINING_OUTLINE",
+      "exit": 1
+    }
+  },
+  "proof": {
+    "instances": [
+      {
+        "caller": "east_route",
+        "caller_ranges": [
+          [
+            18336,
+            18389
+          ]
+        ],
+        "caller_tu": "east.c",
+        "die": 93,
+        "instance_tu": "east.c",
+        "linkage_evidence": "DWARF_LINKAGE_NAME",
+        "name": "_ZL9transformi.__uniq.278926779759334142354194797691878395609",
+        "origin_dies": [
+          47
+        ],
+        "ranges": [
+          [
+            18358,
+            18383
+          ]
+        ],
+        "tu": "east.c"
+      }
+    ],
+    "linkage_name": "_ZL9transformi.__uniq.278926779759334142354194797691878395609",
+    "logical_tu": "east.c",
+    "release_build_id": "9ceb9f8daaec5b8401f2cc42d1c589fa7881ca11",
+    "release_elf_sha256": "85f692ba3e6c8f24ebbac11fe83ec80f5aac4219b881b3f2704f99a1761ce6a7",
+    "release_map_sha256": "2ff4781b99b2a5db4ecb6453e91e876d0bc29623907b41dd84ab4960dc15fe18",
+    "training_build_id": "850fa554760c08a966be56a259cd4dc2433a9122",
+    "training_dies": [
+      {
+        "die": 47,
+        "instance_tu": "east.c",
+        "linkage_evidence": "DWARF_LINKAGE_NAME",
+        "name": "_ZL9transformi.__uniq.278926779759334142354194797691878395609",
+        "origin_dies": [
+          47
+        ],
+        "ranges": [],
+        "tu": "east.c"
+      }
+    ],
+    "training_elf_sha256": "67d8f8091131a4e0fd8d4124cc544647d6fe433a41941f1257af81b9af09cd87",
+    "training_map_sha256": "a604e8558a60387c40744e5132fbf4a6694a9bf71818df7517f4c14d8f158906",
+    "verdict": "TRAINING_INLINE_TO_RELEASE_OUTLINE_VERIFIED"
+  },
+  "raw_profile_sha256": [
+    "2dd507a7f758d72241dcba1c368da6f8038e57ec60408ad0dc62d5233665ac19",
+    "066f147f9e5ea0b7b4e59eecc439f6480869111f3f40c95eef1464fc82987467"
+  ],
+  "review_origin": {
+    "review_commit": "554a0fab8d090d58075af149f6a34a4d6a2c849f",
+    "review_input_raw_profile_sha256": [
+      "f9f25995b817c54c1102e3311d4436f3f6890f0e0ec118988cb45a289c10efd1",
+      "2178fa5a8a44d89cedf41aa297f00911539c35402209232c455e4056103b6637"
+    ],
+    "review_log_sha256": "77edb27325296ff0dc24aea12f89dd614722880d7a03b0ac317ab0ad8c637c1f",
+    "review_report_sha256": "50c4519a045af2f128b376ba98394e6789a9374fff28dd07191463bb3094c179",
+    "review_source_sha256": {
+      "driver.c": "91a25ec6a915aec803fb7653803dbf05d08d8e18f894593a7439e3f9536bd843",
+      "east.c": "b0eb0b574674e5886fd9dff90d65afafed53089bda5a228bbe22ea262148671d",
+      "west.c": "1c397781c02ef03d6054c97264ec1af07e9ccddceed5ff10393803c0ad6502b3"
+    },
+    "source_relation": "BYTE_IDENTICAL_TO_REVIEW_FIXTURE",
+    "test_result_relation": "NEW_ISOLATED_REAL_TEMPORAL_REPRODUCTION"
+  },
+  "status": "PASS",
+  "strategies": {
+    "google": {
+      "candidate_elf_sha256": "67bdb27b85ed2fcf6832e752d2f73c74818ddd6cf8b3f31b839766db1d364ba5",
+      "candidate_map_sha256": "e6db3a038db781202174f94c0cb4ac4ad1843a82884c1ba7b89ab300bb6fad8f",
+      "coverage": {
+        "categories": {
+          "INCLUDED": 5,
+          "TRAINING_INLINE_TO_RELEASE_OUTLINE_VERIFIED": 1
+        },
+        "identity_match_pct": 100.0,
+        "known_training_byte_coverage_pct": 100.0,
+        "known_training_union_bytes": 178,
+        "observed_identities": 6,
+        "original_outline_match_count": 5,
+        "selected_identities": 6,
+        "selected_training_union_bytes": 178,
+        "sortable_identity_count": 6,
+        "sortable_identity_coverage_pct": 100.0,
+        "verified_inline_exclusions": 0
+      },
+      "native_order_sha256": "f4d1bdb89f5b4cb523e8e89a8cca4e55213744877cfb96d8c2e31b757beb227d",
+      "oracle": {
+        "baseline": {
+          "held-out": "46 34",
+          "train-east": "19",
+          "train-west": "36"
+        },
+        "ordered": {
+          "held-out": "46 34",
+          "train-east": "19",
+          "train-west": "36"
+        }
+      },
+      "placed_ranks": 6,
+      "profile_sha256": "d825366d78672fd7547ae78023e38f18a2fa0c67ac33a548ffd0389536fcb5b3",
+      "release_order_sha256": "a25295ff6be797df0b2037745a2091870a0ab161402928662650611f7ea4f595",
+      "trace_sequence_sha256": "e6e603ffc18a5d162cd79310e6e8fa61179d4be4ea3288d5029d09b7608d950e"
+    },
+    "llvm-bp": {
+      "candidate_elf_sha256": "d2186c471c6e90a1d6013d1e97605176bdf6794b8b3c6180abce48a16b5f2894",
+      "candidate_map_sha256": "65e63ce5f9f9a519d7beff75a6635037faf3e02aa73f60b22ddf32dd8ccba934",
+      "coverage": {
+        "categories": {
+          "INCLUDED": 5,
+          "TRAINING_INLINE_TO_RELEASE_OUTLINE_VERIFIED": 1
+        },
+        "identity_match_pct": 100.0,
+        "known_training_byte_coverage_pct": 100.0,
+        "known_training_union_bytes": 178,
+        "observed_identities": 6,
+        "original_outline_match_count": 5,
+        "selected_identities": 6,
+        "selected_training_union_bytes": 178,
+        "sortable_identity_count": 6,
+        "sortable_identity_coverage_pct": 100.0,
+        "verified_inline_exclusions": 0
+      },
+      "native_order_sha256": "daaba10f03584f5815acf652d39c9ab2394c97b4e35b459b2fd813f9f54fc8d1",
+      "oracle": {
+        "baseline": {
+          "held-out": "46 34",
+          "train-east": "19",
+          "train-west": "36"
+        },
+        "ordered": {
+          "held-out": "46 34",
+          "train-east": "19",
+          "train-west": "36"
+        }
+      },
+      "placed_ranks": 6,
+      "profile_sha256": "d825366d78672fd7547ae78023e38f18a2fa0c67ac33a548ffd0389536fcb5b3",
+      "release_order_sha256": "a32b424ef00528b0802d9eaf47e1dd1e0f389f734ef3035203d5e000f960f4ea",
+      "trace_sequence_sha256": "e6e603ffc18a5d162cd79310e6e8fa61179d4be4ea3288d5029d09b7608d950e"
+    }
+  }
+}

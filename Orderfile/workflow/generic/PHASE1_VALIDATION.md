@@ -1,6 +1,6 @@
 # Generic Orderfile Generation Core v1.1 · Phase 1 验证
 
-> 下文记录 Phase 1 初始验证及原始实验。四项 P1 已完成整改和回归，结果另行归档，Phase 2 继续 HOLD。 [P1 整改](P1_REMEDIATION.md)
+> 下文记录 Phase 1 初始验证及原始实验。剩余的 P1-3 回执完整性问题已完成定点整改和回归，等待最终独立确认。Phase 2 继续 HOLD。 [P1 整改](P1_REMEDIATION.md) · [最终定点整改](FINAL_P1_REMEDIATION.md)
 
 **PASS，停在 Phase 1，等待独立 Review。** 基线为 Standalone `29c0414f78dafceeaa00bbe2048be5bc23ba99db`，指南版 `30b2e571e881ceec32876ac61616a12fc97cfb82`。在独立 Git worktree 中开发，实验前检查共享主机负载、内存和磁盘。仅串行构建小型测试 DSO，复用留存 FFmpeg Profile 和 Release 闭包。 [中文指南](USER_GUIDE.md) · [Manifest 模板](MANIFEST.example.json)
 
