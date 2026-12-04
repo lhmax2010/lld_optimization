@@ -1,0 +1,53 @@
+{
+  "device": "192.168.108.25:26101",
+  "identity": {
+    "hashes": {
+      "/opt/usr/home/owner/media/lld-baseline-1247737-2c/pilot_probe": "0de539f0d07a32c57dd6956fb4c71547dc1ca1499e268271baddad69f74be6d1",
+      "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so": "82fc3cd6ba1f7b2dbf40b35fba072b61a4a6734039dc1f663ae5fd5121aec391"
+    },
+    "boot_id": "c6597071-4fc0-435e-96ac-4be533c325ea",
+    "hardware_identity_sha256": "cacc8d80707ac1a4d2ae4394fe7f9ff313de5364455156ae61a19ee62530c3e2",
+    "display": "HDMI-A-1 connected/enabled; fb0 4096x2160"
+  },
+  "trials": [
+    {
+      "trial": "lwe-memory-00.local",
+      "mode": "memory",
+      "status": {
+        "child": 3676,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 678.954
+      }
+    },
+    {
+      "trial": "lwe-memory-01.local",
+      "mode": "memory",
+      "status": {
+        "child": 3720,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 329.721
+      }
+    },
+    {
+      "trial": "lwe-memory-02.local",
+      "mode": "memory",
+      "status": {
+        "child": 3753,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 336.376
+      }
+    }
+  ]
+}

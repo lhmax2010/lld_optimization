@@ -1,0 +1,31 @@
+phase,metric,n,values_kib,median_kib,min_kib,max_kib
+A1 Baseline,target_mapping_pss_kib,3,4036/4036/4036,4036,4036,4036
+A1 Baseline,target_mapping_rss_kib,3,4036/4036/4036,4036,4036,4036
+A1 Baseline,code_mapping_rss_kib,3,1856/1856/1856,1856,1856,1856
+A1 Baseline,code_mapping_pss_kib,3,1856/1856/1856,1856,1856,1856
+A1 Baseline,target_private_dirty_kib,3,672/672/672,672,672,672
+A1 Baseline,target_swap_pss_kib,3,0/0/0,0,0,0
+RELR,target_mapping_pss_kib,3,2904/2904/2904,2904,2904,2904
+RELR,target_mapping_rss_kib,3,2904/2904/2904,2904,2904,2904
+RELR,code_mapping_rss_kib,3,1932/1932/1932,1932,1932,1932
+RELR,code_mapping_pss_kib,3,1932/1932/1932,1932,1932,1932
+RELR,target_private_dirty_kib,3,672/672/672,672,672,672
+RELR,target_swap_pss_kib,3,0/0/0,0,0,0
+A2 Baseline,target_mapping_pss_kib,3,4036/4036/4036,4036,4036,4036
+A2 Baseline,target_mapping_rss_kib,3,4036/4036/4036,4036,4036,4036
+A2 Baseline,code_mapping_rss_kib,3,1856/1856/1856,1856,1856,1856
+A2 Baseline,code_mapping_pss_kib,3,1856/1856/1856,1856,1856,1856
+A2 Baseline,target_private_dirty_kib,3,672/672/672,672,672,672
+A2 Baseline,target_swap_pss_kib,3,0/0/0,0,0,0
+Safe ICF,target_mapping_pss_kib,3,3932/3932/3932,3932,3932,3932
+Safe ICF,target_mapping_rss_kib,3,3932/3932/3932,3932,3932,3932
+Safe ICF,code_mapping_rss_kib,3,1804/1804/1804,1804,1804,1804
+Safe ICF,code_mapping_pss_kib,3,1804/1804/1804,1804,1804,1804
+Safe ICF,target_private_dirty_kib,3,656/656/656,656,656,656
+Safe ICF,target_swap_pss_kib,3,0/0/0,0,0,0
+A3 Baseline,target_mapping_pss_kib,3,4036/4036/4036,4036,4036,4036
+A3 Baseline,target_mapping_rss_kib,3,4036/4036/4036,4036,4036,4036
+A3 Baseline,code_mapping_rss_kib,3,1856/1856/1856,1856,1856,1856
+A3 Baseline,code_mapping_pss_kib,3,1856/1856/1856,1856,1856,1856
+A3 Baseline,target_private_dirty_kib,3,672/672/672,672,672,672
+A3 Baseline,target_swap_pss_kib,3,0/0/0,0,0,0

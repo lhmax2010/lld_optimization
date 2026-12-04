@@ -1,0 +1,6 @@
+phase,image,stable_cohort_pss_median_kib,private_dirty_median_kib,memavailable_median_kib,security_service,interpretation
+A1 Baseline,1247737,214861,172564,7081608,NOT_RECORDED,Display connected but active DRM mode not fully captured
+RELR,1245047,213811,174176,6878928,FAILED,Exploratory only; system change not attributable
+A2 Baseline,1247737,212029,172024,6916584,SUCCESS,Same Baseline drift exceeds A1 to RELR PSS change
+Safe ICF,1246356,212057,172256,6881140,FAILED,Exploratory only; system change not attributable
+A3 Baseline,1247737,NOT_MEASURED,NOT_MEASURED,NOT_MEASURED,SUCCESS,LWE memory only; no system idle capture authorized
