@@ -1,0 +1,14 @@
+{
+  "approval_checklist": "PUBLICATION_CHECKLIST.md",
+  "candidate_status": "LOCAL_PUBLIC_SCOPE_CANDIDATE",
+  "experiment_data_public_release": "PENDING_EXPLICIT_FINAL_PUBLIC_APPROVAL",
+  "github_commit_sha": null,
+  "github_status": "NOT_PUBLISHED",
+  "intended_ref": "refs/heads/hq/arm32-dual-workflow",
+  "intended_remote": "https://github.com/lhmax2010/lld_optimization.git",
+  "intranet_acceptance_status": "PENDING_MANUAL_EXECUTION",
+  "snapshot": "HQ_GITHUB_DELIVERY_FREEZE",
+  "source_public_redistribution": "PENDING_EXPLICIT_AUTHORIZATION",
+  "status_recorded_at_freeze": true,
+  "version": "v1.1.0-arm32-dual-poc.2"
+}

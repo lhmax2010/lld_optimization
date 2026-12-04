@@ -1,0 +1,141 @@
+{
+  "components": [
+    {
+      "component": "arm32_demo",
+      "files": [
+        "packages/orderfile-demo/packaging/orderfile-demo.spec",
+        "packages/orderfile-demo/src/driver.c",
+        "packages/orderfile-demo/src/east.c",
+        "packages/orderfile-demo/src/west.c"
+      ],
+      "license_or_proposal": "Existing LicenseRef-Approval-Pending; BSD-3-Clause proposed",
+      "status": "PENDING_RIGHTS_HOLDER_APPROVAL"
+    },
+    {
+      "component": "native_benchmark",
+      "files": [
+        "benchmark/build-harness.sh",
+        "packages/orderfile-bench/frame-clock.c",
+        "packages/orderfile-bench/measure.c",
+        "packages/orderfile-bench/packaging/orderfile-bench.spec"
+      ],
+      "license_or_proposal": "Existing LicenseRef-Approval-Pending; BSD-3-Clause proposed for standalone code",
+      "status": "PENDING_RIGHTS_HOLDER_APPROVAL"
+    },
+    {
+      "component": "benchmark_and_layout_scripts",
+      "files": [
+        "benchmark/attribute-thunks.py",
+        "benchmark/dual-h264.py",
+        "benchmark/physical-analysis.py",
+        "benchmark/physical-device.py",
+        "benchmark/static-summary.py",
+        "experiments/full-comparison/board.py",
+        "experiments/performance-sprint/direct.py"
+      ],
+      "license_or_proposal": "BSD-3-Clause proposed",
+      "status": "PENDING_RIGHTS_HOLDER_APPROVAL"
+    },
+    {
+      "component": "ffmpeg_integration",
+      "files": [
+        "experiments/performance-sprint/build-layout.sh",
+        "experiments/performance-sprint/orderfile-layout.spec",
+        "packages/ffmpeg/packaging/entry-recorder.c",
+        "packages/ffmpeg/packaging/ffmpeg.spec",
+        "packages/ffmpeg/packaging/startup-phase.patch"
+      ],
+      "license_or_proposal": "Upstream-compatible LGPL-2.1-or-later review for integrated additions; packaging grant pending",
+      "status": "PENDING_RIGHTS_HOLDER_APPROVAL"
+    },
+    {
+      "component": "collectors_build_and_profile_tooling",
+      "files": [
+        "experiments/full-comparison/collect_workflow.py",
+        "experiments/full-comparison/flow.py",
+        "experiments/full-comparison/verify.py",
+        "experiments/full-comparison/workflow-lane.sh",
+        "experiments/performance-sprint/check-layout.py",
+        "workflow/arm-workflow.py",
+        "workflow/gbs-build.sh",
+        "workflow/generic/arm_gate.py",
+        "workflow/generic/capture.py",
+        "workflow/generic/core.py",
+        "workflow/generic/dependencies.py",
+        "workflow/generic/dwarf_adapter.py",
+        "workflow/generic/google_adapter.py",
+        "workflow/generic/identity.py",
+        "workflow/generic/inline_proofs.py",
+        "workflow/generic/provenance.py",
+        "workflow/generic/replay.py",
+        "workflow/generic/temporal.py"
+      ],
+      "license_or_proposal": "BSD-3-Clause proposed for standalone code",
+      "status": "PENDING_RIGHTS_HOLDER_APPROVAL"
+    },
+    {
+      "component": "project_elf_map_dwarf_validators",
+      "files": [
+        "workflow/vendor/dwarf/dwarf_identity.py",
+        "workflow/vendor/validator/elf.py",
+        "workflow/vendor/validator/layout.py"
+      ],
+      "license_or_proposal": "BSD-3-Clause proposed, subject to confirming inherited-source rights",
+      "status": "PENDING_RIGHTS_HOLDER_APPROVAL"
+    },
+    {
+      "component": "tests_examples_and_docs",
+      "files": [
+        "CLINE_SR_TASK.md",
+        "EFL_ADAPTATION.md",
+        "GOOGLE_VS_OUR_WORKFLOW.md",
+        "INDEPENDENT_ACCEPTANCE.md",
+        "INTRANET_EXECUTION_GUIDE.md",
+        "LOCAL_VALIDATION.md",
+        "PERFORMANCE_EVIDENCE_SCOPE.md",
+        "POC_REPORT.md",
+        "PUBLICATION_CHECKLIST.md",
+        "README.md",
+        "RELEASE_NOTES.md",
+        "SOURCE_REDISTRIBUTION.md",
+        "THIRD_PARTY_NOTICES.md",
+        "WEBENGINE_INTEGRATION_PLAN.md",
+        "benchmark/MEASUREMENT_SCOPE.md",
+        "fixtures/GENERATE_LOCALLY.md",
+        "tests/COLLECTION.example.json",
+        "tests/INDEX.example.json",
+        "tests/manifest.example.json",
+        "tests/test_arm_contract.py",
+        "tests/test_physical_benchmark.py",
+        "workflow/gbs.conf.example"
+      ],
+      "license_or_proposal": "Rights holder to approve the documentation and example terms",
+      "status": "PENDING_RIGHTS_HOLDER_APPROVAL"
+    },
+    {
+      "component": "chromium",
+      "files": [
+        "workflow/vendor/chromium/LICENSE",
+        "workflow/vendor/chromium/cluster.py"
+      ],
+      "license_or_proposal": "Bundled BSD-style license",
+      "status": "THIRD_PARTY_NOTICE_VERIFIED"
+    },
+    {
+      "component": "pyelftools_construct",
+      "files": [
+        "third_party/pyelftools/CONSTRUCT_LICENSE",
+        "third_party/pyelftools/LICENSE",
+        "third_party/pyelftools/pyelftools-0.32-py3-none-any.whl"
+      ],
+      "license_or_proposal": "Upstream pyelftools public-domain notice and bundled Construct MIT notice",
+      "status": "THIRD_PARTY_NOTICE_VERIFIED"
+    }
+  ],
+  "notes": "Project provenance was examined. The available development records do not establish the legal rights holder or a redistribution grant.",
+  "packages_unchanged": {
+    "benchmark": "LicenseRef-Approval-Pending",
+    "demo": "LicenseRef-Approval-Pending"
+  },
+  "status": "PENDING_EXPLICIT_AUTHORIZATION"
+}

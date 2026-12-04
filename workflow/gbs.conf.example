@@ -1,0 +1,16 @@
+# Select approved Tizen repositories containing the matching ARMv7l toolchain.
+# Set new absolute local paths before use.
+[general]
+profile = profile.tizen_armv7l
+tmpdir = /path/to/isolated/gbs-temp
+buildroot = /path/to/isolated/gbs-root
+
+[profile.tizen_armv7l]
+buildconf = /path/to/approved/tizen-project-build.conf
+repos = repo.base, repo.unified
+
+[repo.base]
+url = https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/reference/repos/standard/packages/
+
+[repo.unified]
+url = https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Unified-Toolchain/reference/repos/standard/packages/

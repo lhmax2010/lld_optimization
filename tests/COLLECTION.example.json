@@ -1,0 +1,29 @@
+{
+  "schema": "generic-temporal-collection-v1",
+  "source": "EXTERNAL_DECLARED",
+  "collection_id": "example-capture-session",
+  "build_id": "0000000000000000000000000000000000000000",
+  "records": [
+    {
+      "collection_id": "example-capture-session",
+      "run_id": "run-1",
+      "process_instance": "external-process-ref-1",
+      "scenario": "scenario-1",
+      "build_id": "0000000000000000000000000000000000000000",
+      "raw_profile_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "raw_trace_index": 0,
+      "trace_sequence_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "weight": 1,
+      "raw": {
+        "path": "one.profraw",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "origin_evidence": [
+        {
+          "path": "retained-capture-receipt.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    }
+  ]
+}

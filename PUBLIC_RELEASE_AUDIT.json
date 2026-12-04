@@ -1,0 +1,36 @@
+{
+  "additional_cost_rows": "TWO_WORKFLOW_AGGREGATES_ONLY",
+  "aggregate_rows_checked": {
+    "h264_cost": 43,
+    "h264_cost_supplement": 11,
+    "h264_performance": 96,
+    "mpeg2_performance": 30,
+    "mpeg2_release_layout": 4
+  },
+  "candidate_workflow_validation": "EXISTING_GBS_AND_DEVICE_VALIDATION_INHERITED_OFFLINE_CHECKS_ONLY_FOR_PUBLIC_SCOPE",
+  "delivery_figures": [
+    "WORKFLOW_ARCHITECTURE.svg",
+    "BENCHMARK_COMPARISON.svg"
+  ],
+  "fallback_media_validation": "PASS_534_I420_FRAMES_PER_FROZEN_ARM_AND_TWO_TRAINING_FILES_BYTE_IDENTICAL",
+  "frozen_previous_candidate_preserved": true,
+  "frozen_reference_retained": true,
+  "frozen_tracked_files_checked": 216,
+  "h264_report_rows_cross_checked_with_intervals": 16,
+  "historical_performance_data": "SUMMARY_ONLY_WITH_VERIFIED_AGGREGATE_TABLES",
+  "intentional_exact_old_aggregate_matches_sha256": {
+    "evidence/summary/MPEG2_PERFORMANCE_COMPARISON.tsv": "b1f7564ea8a6e09ff01bde5b38458380da23bf0fe53c36a66c775390b2b45f0e",
+    "evidence/summary/MPEG2_RELEASE_LAYOUT.tsv": "24750be4ae4b3bf3278f019f031fab2b0f07a274a91ec517e4a5c89e72fdd956",
+    "evidence/summary/PERFORMANCE_COMPARISON.tsv": "e3a2b5268dc7a7d46526226606e31eb51bd70af2e76b338fcf9142af48b00c47",
+    "evidence/summary/WORKFLOW_COST_COMPARISON.tsv": "81ae9a021a7ea1b748f9b025aec8e84f60bbf6c998114ae28d7aee3771c657c9"
+  },
+  "internal_five_arm_board_files_excluded": 10,
+  "internal_five_arm_raw_records_preserved_locally_and_excluded": 150,
+  "internal_raw_board_and_evidence_copy_search": "PASS_PATH_EXCLUSION_HASH_AND_EXACT_RAW_ROW_SCAN",
+  "old_release_source_files_retained_byte_identical": 53,
+  "private_evidence_hash_comparison_count": 111,
+  "publication_gate": "PENDING_EXPLICIT_SOURCE_AND_FINAL_DATA_APPROVAL",
+  "scope_scan": "PASS_PRIVATE_REFERENCE_AND_EXACT_RAW_ROW_SCANS",
+  "snapshot": "HQ_GITHUB_DELIVERY_FREEZE",
+  "version": "v1.1.0-arm32-dual-poc.2"
+}

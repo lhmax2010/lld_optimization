@@ -1,0 +1,20 @@
+{
+  "chromium": "Pinned BSD-style source and notice verified",
+  "externally_supplied": [
+    "FFmpeg source archive",
+    "LLVM and Compiler-RT",
+    "Tizen GBS and target SDK dependencies"
+  ],
+  "ffmpeg": "Source archive obtained separately. Verified FFmpeg 8.0.1 source digest and dry-run applicability of the included phase patch. The target decoder file retains its upstream LGPL notice.",
+  "project_source_redistribution": "PENDING_EXPLICIT_AUTHORIZATION",
+  "pyelftools_construct": "Wheel public-domain notice and separately bundled Construct MIT notice verified",
+  "sha256": {
+    "third_party/pyelftools/CONSTRUCT_LICENSE": "f8d0c347a0dcc6ebe1671640dfae8d2411b6ded892e06a6764f8208b218b2af4",
+    "third_party/pyelftools/LICENSE": "ae18bf4cb82f92af7547259177bc28bc48e4fc732518bcedfe690226288d3445",
+    "third_party/pyelftools/pyelftools-0.32-py3-none-any.whl": "013df952a006db5e138b1edf6d8a68ecc50630adbd0d83a2d41e7f846163d738",
+    "workflow/vendor/chromium/LICENSE": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b",
+    "workflow/vendor/chromium/cluster.py": "fdc8620a709c8e84c7fbfb827fe4247b64a640d19a4dc83b9e08e20c8b640db3"
+  },
+  "status": "BUNDLED_NOTICES_VERIFIED",
+  "wheel_payload_records_verified": 59
+}

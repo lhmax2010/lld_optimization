@@ -1,0 +1,59 @@
+{
+  "fixture_examples": {
+    "files": [
+      "tests/COLLECTION.example.json",
+      "tests/INDEX.example.json",
+      "tests/manifest.example.json"
+    ],
+    "status": "NO_MEASURED_DATA"
+  },
+  "internal_history": {
+    "scope": "All historical raw observations, per-run benchmark receipts and detailed archives, measurements, orders and profiles.",
+    "status": "EXCLUDED"
+  },
+  "other_generated_assets": {
+    "origin": "Candidate hash manifests and tool or audit receipts",
+    "scope": [
+      "FILE_WHITELIST.txt",
+      "SHA256SUMS",
+      "fixtures/SHA256SUMS",
+      "PUBLIC_RELEASE_AUDIT.json",
+      "PUBLICATION_STATUS.json",
+      "RELEASE_MANIFEST.json",
+      "THIRD_PARTY_VERIFICATION.json",
+      "SOURCE_AUTHORIZATION.json",
+      "DATA_AUTHORIZATION.json",
+      "WORKFLOW_ARCHITECTURE.svg"
+    ],
+    "status": "PENDING_CONFIRMATION_FOR_PUBLIC_BUNDLE"
+  },
+  "performance_summaries": {
+    "files": [
+      "BENCHMARK_COMPARISON.svg",
+      "GOOGLE_VS_OUR_WORKFLOW.md",
+      "LOCAL_VALIDATION.md",
+      "POC_REPORT.md",
+      "evidence/summary/H264_COST_SCOPE_SUPPLEMENT.tsv",
+      "evidence/summary/MPEG2_PERFORMANCE_COMPARISON.tsv",
+      "evidence/summary/MPEG2_RELEASE_LAYOUT.tsv",
+      "evidence/summary/PERFORMANCE_COMPARISON.tsv",
+      "evidence/summary/WORKFLOW_COST_COMPARISON.tsv"
+    ],
+    "publication_status": "FINAL_EXACT_SNAPSHOT_AWAITING_DATA_OWNER_CONFIRMATION",
+    "status": "APPROVED_SUMMARY_SCOPE_PER_RELEASE_DIRECTION"
+  },
+  "status": "PENDING_EXPLICIT_FINAL_PUBLIC_APPROVAL",
+  "synthetic_media": {
+    "fallback": "fixtures/GENERATE_LOCALLY.md",
+    "files": {
+      "fixtures/dev-long.h264": "ff20e870e8eed8f9b56bfb4cb5d0c53732276e6ac21deb79ffaf345df41c6c79",
+      "fixtures/dev-start.h264": "df358db90815be8de76de1a5b673eb1834e238c014e585c990cafc2e92e522f4",
+      "fixtures/final-long.h264": "5829eaab34d98f1724788c2662c6158fe3924e99cea05c8b74030f145cb18e2b",
+      "fixtures/final-start.h264": "b56828e8141c1f9d8d1d7becc739c7dc0b3bac87380f2288b551023800b84843",
+      "fixtures/train-a.h264": "7bc7d95da9b0d07949bd90bbca261eeb43cdbf9075937a7fd67db15b8a4ab55c",
+      "fixtures/train-b.h264": "140938ca6b5aff2ae9a18d73ff0ae2a4ce28f81f9898ba216fe98e635bf71b30"
+    },
+    "origin": "Programmatically generated test-pattern footage encoded using host FFmpeg/libx264",
+    "status": "PENDING_CONFIRMATION_FOR_PUBLIC_BUNDLE"
+  }
+}

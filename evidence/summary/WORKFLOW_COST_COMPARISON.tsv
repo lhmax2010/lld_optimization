@@ -1,0 +1,44 @@
+stage	metric	unit	G	N0	measurement_scope
+training_build	elapsed	s	135.72	138.99	GBS wrapper inclusive of cache/root/package work. The two builds overlapped.
+training_build	user_cpu	s	96.37	104.9	GBS wrapper inclusive of cache/root/package work. The two builds overlapped.
+training_build	system_cpu	s	15.26	15.66	GBS wrapper inclusive of cache/root/package work. The two builds overlapped.
+training_build	peak_rss	KiB	395260.0	500976.0	GBS wrapper inclusive of cache/root/package work. The two builds overlapped.
+training_build	text_bytes	B	915756	1705668	instrumented libavcodec
+training_build	elf_bytes	B	6805684	9454736	instrumented libavcodec
+collection	qemu_wall_seconds_median	s	0.095	0.115	Four TRAIN QEMU runs each, excluding loader/oracle pass. Uninstrumented baseline 0.09.
+collection	qemu_user_seconds_median	s	0.09	0.115	Four TRAIN QEMU runs each, excluding loader/oracle pass. Uninstrumented baseline 0.09.
+collection	qemu_system_seconds_median	s	0.01	0.01	Four TRAIN QEMU runs each, excluding loader/oracle pass. Uninstrumented baseline 0.0.
+collection	qemu_peak_rss_kib_median	KiB	24708.0	25724.0	Four TRAIN QEMU runs each, excluding loader/oracle pass. Uninstrumented baseline 24726.0.
+collection	raw_profile_sum	B	24380	1132192	four real profiles
+identity	observed_identities	count	320	325	complete per-collector scope
+identity	selected_identities	count	320	313	complete per-collector scope
+identity	verified_inline_exclusions	count	0	12	complete per-collector scope
+identity	sortable_identity_coverage_pct	%	100.0	100.0	complete per-collector scope
+identity	known_training_byte_coverage_pct	%	100.0	99.6631068609767	complete per-collector scope
+collection	reported_drops	count	0	NOT_EXPOSED_BY_TEMPORAL	No unverified drop-rate assertion for N.
+processing_and_generation	elapsed	s	2.79	9.55	Raw processing, generation and exact publication. N includes full and prefix profiles plus the bounded candidate batch.
+processing_and_generation	user_cpu	s	1.84	8.28	Raw processing, generation and exact publication. N includes full and prefix profiles plus the bounded candidate batch.
+processing_and_generation	system_cpu	s	0.48	0.57	Raw processing, generation and exact publication. N includes full and prefix profiles plus the bounded candidate batch.
+processing_and_generation	peak_rss	KiB	74920.0	335532.0	Raw processing, generation and exact publication. N includes full and prefix profiles plus the bounded candidate batch.
+processing	entry_parsing	s	0.0005281270132400095	NOT_APPLICABLE	parse retained raw dump
+processing	entry_symbolization	s	0.4097572610480711	NOT_APPLICABLE	disassembly, ELF/Map range and TU resolver
+processing	raw_to_verified_trace	s	0.41073444101493806	0.06591632397612557	N includes raw inspection, full merge and marker prefix extraction/merge
+identity	ranked_release_code_bytes	B	215140	214400	same uninstrumented Release, de-overlapped ranges
+generation	native.order_bytes	B	24139	21652	full native or projected list bytes
+generation	release.order_bytes	B	17150	16563	full native or projected list bytes
+release_replay	GBS_elapsed	s	249.65	187.66	individual GBS replay wrapper; each lane also recreated the frozen Baseline
+release_replay	user_cpu	s	43.72	43.97	individual GBS replay wrapper; each lane also recreated the frozen Baseline
+release_replay	system_cpu	s	7.35	7.05	individual GBS replay wrapper; each lane also recreated the frozen Baseline
+release_replay	peak_rss	KiB	151616.0	151508.0	individual GBS replay wrapper; each lane also recreated the frozen Baseline
+release_replay	baseline_ns	ns	64624938	329994821	actual GBS linker invocation. Reproducer I/O only on candidate link.
+release_replay	candidate_ns_with_reproducer	ns	51403663	84266749	actual GBS linker invocation. Reproducer I/O only on candidate link.
+release_layout	text_bytes	B	899636	899604	same sealed Release
+release_layout	elf_bytes	B	6719152	6719152	same sealed Release
+release_layout	ranked_pages_4096	count	53	53	respective full legal ranked sets
+release_layout	DEV_pages_4096	count	54	54	fixed DEV phase Release outline set
+release_layout	ranked_pages_65536	count	4	4	respective full legal ranked sets
+release_layout	DEV_pages_65536	count	5	5	fixed DEV phase Release outline set
+release_layout	codec_only_rpm_bytes	B	1547616	1547156	same replay packaging
+release_layout	thunks_count	count	15	15	validated native map
+release_layout	thunks_bytes	B	180	180	validated native map
+generation	fixed_trace_dual_process_median	s	0.09777682097046636	0.024520007020328194	Four interleaved repeats per lane. Two independent generator invocations each; excludes parsing, projection and linking.

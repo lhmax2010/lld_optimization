@@ -1,0 +1,12 @@
+stage	metric	unit	baseline	G	N0	measurement_scope
+training_build	gbs_pre_rpmprep	s	NOT_APPLICABLE	80	79	Build clock start to %prep, includes initialization / dependency preparation; not a standalone initialization timer
+training_build	prep_and_configure_to_make	s	NOT_APPLICABLE	16	17	%prep to first make log timestamp, coarse seconds
+training_build	make_compile_and_link	s	NOT_APPLICABLE	13	16	First make line to next shell step, coarse seconds; includes compiler and linker
+collection	four_timed_train_runs_sum	s	NOT_APPLICABLE	0.37	0.46	QEMU wall times for recording runs, excludes separate oracle and host setup
+workflow	observed_segment_sum	s	NOT_APPLICABLE	388.53000000000003	336.66	Sum of retained cold GBS Training, four timed captures, publication and GBS Release replay; excludes gaps, setup outside wrappers and oracle. N includes native candidates; no measured full wall clock
+generator_only	wall_median_four_runs	s	NOT_APPLICABLE	0.04	0.0	One generator process per sample on already prepared inputs; four interleaved rounds, output hash matched
+generator_only	user_cpu_median_four_runs	s	NOT_APPLICABLE	0.03	0.0	One generator process per sample on already prepared inputs; four interleaved rounds, output hash matched
+generator_only	system_cpu_median_four_runs	s	NOT_APPLICABLE	0.0	0.0	One generator process per sample on already prepared inputs; four interleaved rounds, output hash matched
+generator_only	peak_rss_median_four_runs	KiB	NOT_APPLICABLE	22394.0	7240.0	One generator process per sample on already prepared inputs; four interleaved rounds, output hash matched
+release_layout	deployed_rpm	B	3651672	1547616	1547156	Deployed Baseline is the full FFmpeg RPM. G and N0 are codec-only solutions. Digests checked against the original artifact manifest.
+release_layout	codec_only_replay_rpm	B	1542344-1542840	1547616	1547156	Baseline range covers the two independent G and N0 replay wrappers. Baseline and candidates in this row are codec-only.

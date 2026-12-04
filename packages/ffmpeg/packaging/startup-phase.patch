@@ -1,0 +1,40 @@
+--- a/fftools/ffmpeg_dec.c
++++ b/fftools/ffmpeg_dec.c
+@@ -36,6 +36,8 @@
+ 
+ #include "ffmpeg.h"
+ 
++void av_orderfile_first_frame_marker(void);
++
+ typedef struct DecoderPriv {
+     Decoder             dec;
+ 
+@@ -749,6 +751,8 @@
+ 
+         update_benchmark(NULL);
+         ret = avcodec_receive_frame(dec, frame);
++        if (ret == 0)
++            av_orderfile_first_frame_marker();
+         update_benchmark("decode_%s %s", type_desc, dp->parent_name);
+ 
+         if (ret == AVERROR(EAGAIN)) {
+--- a/libavcodec/Makefile
++++ b/libavcodec/Makefile
+@@ -1414,3 +1414,6 @@
+ $(SUBDIR)qdm2.o: $(SUBDIR)qdm2_tables.h
+ $(SUBDIR)sinewin.o: $(SUBDIR)sinewin_tables.h
+ endif
++
++# Orderfile Training-only phase marker.
++OBJS += orderfile_phase_marker.o
+--- /dev/null
++++ b/libavcodec/orderfile_phase_marker.c
+@@ -0,0 +1,8 @@
++/* First successful decoder receive in the Orderfile Training CLI. */
++void av_orderfile_first_frame_marker(void);
++
++__attribute__((noinline))
++void av_orderfile_first_frame_marker(void)
++{
++    __asm__ volatile ("" ::: "memory");
++}
