@@ -1,0 +1,58 @@
+{
+  "layout": {
+    "baseline": {
+      "build_id": "b35fb549ecbeb77bb1f6c5b23000cecabe6ad3ad",
+      "elf_bytes": 2934216,
+      "section_bytes": {
+        ".eh_frame": 38060,
+        ".eh_frame_hdr": 5596,
+        ".text": 463791
+      },
+      "sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac"
+    },
+    "baseline_already_matches": false,
+    "candidate_ordered_functions": 205,
+    "dynamic_abi_equal": true,
+    "functions_with_changed_address": 205,
+    "orderfile": {
+      "build_id": "f41e0b74332f6d9f28b1e106a119c089177c2179",
+      "elf_bytes": 2934264,
+      "section_bytes": {
+        ".eh_frame": 38060,
+        ".eh_frame_hdr": 5596,
+        ".text": 463839
+      },
+      "sha256": "13f30f9516a266b5a6e53ecdce102ef2699f46feb6e1a4d206036bc2fa3adfad"
+    },
+    "ranked_function_virtual_pages": {
+      "baseline": {
+        "4096": 49,
+        "65536": 8
+      },
+      "orderfile": {
+        "4096": 26,
+        "65536": 2
+      }
+    },
+    "requested_functions": 205
+  },
+  "oracle": {
+    "held-out": {
+      "bytes": 1290240,
+      "frames": 30,
+      "i420_sha256": "83b52eb5c72d9a4018bcd8456f7ff1d3abf43282b8d55d016a74977dea9d7aab"
+    },
+    "training-a": {
+      "bytes": 552960,
+      "frames": 24,
+      "i420_sha256": "f71e755c64742d94bed449078022d6a68fe1e490dfc096cb0872e9707e579dbc"
+    },
+    "training-b": {
+      "bytes": 663552,
+      "frames": 18,
+      "i420_sha256": "dadee3001c9231b2bffa9648c5946bbba776c7b87ecd65d0a60a32ef3d2ae948"
+    }
+  },
+  "runtime_performance": "NOT_MEASURED",
+  "status": "PASS"
+}

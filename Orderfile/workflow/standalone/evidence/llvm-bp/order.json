@@ -1,0 +1,15 @@
+{
+  "baseline_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+  "exclusion_and_match_counts": {
+    "INCLUDED": 205,
+    "NO_RELEASE_OUTLINE": 4,
+    "NO_TRAINING_OUTLINE": 3
+  },
+  "matched_pct": 96.69811320754717,
+  "native_count": 212,
+  "native_sha256": "4dd2792b3c96f9997957f9d4252509e55ae6e995e02f5583edb5a0afcd1be831",
+  "order_sha256": "de82761e81d1eda0b9de82e098fc6092207df283704dbac9624992fa82cbb3de",
+  "profile_sha256": "cd1d54b5f56379a44e71edcbad4fa3a577362fb6c5a559f05f97ce9b7495492b",
+  "release_count": 205,
+  "strategy": "llvm-bp"
+}

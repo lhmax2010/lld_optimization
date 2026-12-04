@@ -1,5 +1,7 @@
 # Orderfile 与 LLVM 代码布局研究
 
+从零运行 FFmpeg 8.0.1 x86_64 的 LLVM Orderfile 流程，可按阶段执行，支持 LLVM BP 与 Google Clustering。 [Standalone 中文指南](workflow/standalone/USER_GUIDE.md) · [实测结果](workflow/standalone/VALIDATION.md)
+
 本目录归档 LLVM/LLD 22.1.8、ARMv7l Thumb-2 与 AArch64 的布局设计、Validator v0 和受控实验。公开证据覆盖 Phase 1–3.3c。当前状态和准入门禁见[项目状态](STATUS.md)。
 
 FFmpeg LLVM Orderfile Generation Workflow v0.1 已冻结，验收为 `PASS_WITH_OPEN_ISSUES`。纯 Orderfile 缩小启动页覆盖，CDSort 降低加权调用距离。E1 保留启动页收益，调用距离低于 A1、高于只启用 CDSort 的 A2。以上为静态布局结果，实机性能为 `UNKNOWN`。 [复现入口](workflow/README.md) · [实际名单](workflow/ffmpeg.order) · [量化对照](workflow/LLVM_ORDERFILE_COMPARISON.tsv) · [v0.2 TODO](workflow/V0.2_TODO.md)

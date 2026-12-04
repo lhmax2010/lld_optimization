@@ -1,0 +1,133 @@
+{
+  "baseline_link": {
+    "elf": {
+      "build_id": "b35fb549ecbeb77bb1f6c5b23000cecabe6ad3ad",
+      "elf_bytes": 2934216,
+      "section_bytes": {
+        ".eh_frame": 38060,
+        ".eh_frame_hdr": 5596,
+        ".text": 463791
+      },
+      "sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac"
+    },
+    "elf_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+    "linker_sha256": "a37ea59e863b4c1fd95ead6a905f7ddb461f7d90d4f30d2d76bcbb2ae9588b1d",
+    "map_sha256": "6f18a11e59234b023ccce41b47e85f356a90e039c1de1ecf1d83b3f6e1aca3e7",
+    "order_sha256": null,
+    "response_sha256": "6286009022f4500324539ab1606f0d8d693543a5dcb57eebaf549f67f8365816"
+  },
+  "builds": {
+    "release": {
+      "codec": {
+        "build_id": "b35fb549ecbeb77bb1f6c5b23000cecabe6ad3ad",
+        "elf_bytes": 2934216,
+        "section_bytes": {
+          ".eh_frame": 38060,
+          ".eh_frame_hdr": 5596,
+          ".text": 463791
+        },
+        "sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac"
+      },
+      "codec_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+      "kind": "release",
+      "link_evidence_sha256": "8b88f37b105125dc19323a6b4823bf9ecf5eaa15d2ba0a905316d0c9cbaaf569"
+    },
+    "training": {
+      "codec": {
+        "build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+        "elf_bytes": 4331520,
+        "section_bytes": {
+          ".eh_frame": 48324,
+          ".eh_frame_hdr": 6524,
+          ".text": 965714
+        },
+        "sha256": "5cd155ba9a444d39b0f6ba343c7d43dd7d6f23b289f98ba785abcba07463003a"
+      },
+      "codec_sha256": "5cd155ba9a444d39b0f6ba343c7d43dd7d6f23b289f98ba785abcba07463003a",
+      "kind": "training",
+      "link_evidence_sha256": "009454694eaec92faaac3917d48c892eda9f9965a2dd925e6bd58c026ea586d0"
+    }
+  },
+  "host": "Ubuntu 24.04.5 LTS x86_64",
+  "jobs": 12,
+  "llvm_bp_order_and_summary_repeat": "BYTE_IDENTICAL",
+  "media": {
+    "held-out": {
+      "frames": 30,
+      "height": 128,
+      "sha256": "08ae45a15e4a033916981da9bc062df263f2ccbd59a039844ccd5fc3d4ec216a",
+      "width": 224
+    },
+    "training-a": {
+      "frames": 24,
+      "height": 96,
+      "sha256": "e815e2ad31b84d29e6477bc65081ce9d931e85ad5951a25fe18f2bdee3a11e9b",
+      "width": 160
+    },
+    "training-b": {
+      "frames": 18,
+      "height": 128,
+      "sha256": "9fbe357dc01b26d79fc348ab6d1f12da99b6dd59d62792a261422aed96f27cea",
+      "width": 192
+    }
+  },
+  "merged": {
+    "build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+    "options": [
+      "--num-threads=1",
+      "--temporal-profile-trace-reservoir-size=2",
+      "--temporal-profile-max-trace-length=212"
+    ],
+    "sha256": "cd1d54b5f56379a44e71edcbad4fa3a577362fb6c5a559f05f97ce9b7495492b",
+    "trace_lengths": [
+      212,
+      212
+    ]
+  },
+  "one_command_exit_status": 0,
+  "original_release_equals_baseline_replay": true,
+  "raw": {
+    "profiles": [
+      {
+        "build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+        "media_sha256": "e815e2ad31b84d29e6477bc65081ce9d931e85ad5951a25fe18f2bdee3a11e9b",
+        "run": 1,
+        "scenario": "training-a",
+        "sha256": "7a3e7e15a7c8bc2c70c4bee4746658ff2b8aa066e63ed01682149ab1a4e023b8",
+        "trace_length": 212
+      },
+      {
+        "build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+        "media_sha256": "9fbe357dc01b26d79fc348ab6d1f12da99b6dd59d62792a261422aed96f27cea",
+        "run": 2,
+        "scenario": "training-b",
+        "sha256": "13f7b8c10f1b0f69fb56d4483ecb7c95a5e7caa493d2a46e831575df4b3c52f5",
+        "trace_length": 212
+      }
+    ],
+    "target_build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f"
+  },
+  "source_and_tools": {
+    "compiler_rt_sha256": "4b911f55aa698268737a471300a30b8ca34a0c3d6e164110bb8fb464d029dc4f",
+    "llvm_tool_sha256": {
+      "clang": "31a40dc31f3c15a47aa119aa148f339bf363d8f61202ddbdacbd3f24b71ba113",
+      "ld.lld": "a37ea59e863b4c1fd95ead6a905f7ddb461f7d90d4f30d2d76bcbb2ae9588b1d",
+      "llvm-ar": "8d5e04cec1f1533928290a7986be9412df6d1faa60ab7e475ec4322ca8e1d1eb",
+      "llvm-nm": "3f2d9af2cd8640a62796191afe29fca84530a2ecdd1b1995f34e1ee235d9ec88",
+      "llvm-profdata": "6c01285b1300829f46d0cb4bcb304b1fbac23c32ad138044d61a7a016b66ea8c",
+      "llvm-ranlib": "8d5e04cec1f1533928290a7986be9412df6d1faa60ab7e475ec4322ca8e1d1eb"
+    },
+    "llvm_versions": {
+      "clang": "clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+      "ld.lld": "LLD 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1) (compatible with GNU linkers)",
+      "llvm-ar": "LLVM version 22.1.8",
+      "llvm-nm": "LLVM version 22.1.8",
+      "llvm-profdata": "LLVM version 22.1.8",
+      "llvm-ranlib": "LLVM version 22.1.8"
+    },
+    "source_sha256": "05ee0b03119b45c0bdb4df654b96802e909e0a752f72e4fe3794f487229e5a41",
+    "source_url": "https://ffmpeg.org/releases/ffmpeg-8.0.1.tar.xz",
+    "target": "x86_64-unknown-linux-gnu",
+    "version": "8.0.1"
+  }
+}

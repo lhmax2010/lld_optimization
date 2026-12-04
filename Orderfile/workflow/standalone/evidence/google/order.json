@@ -1,0 +1,15 @@
+{
+  "baseline_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+  "exclusion_and_match_counts": {
+    "INCLUDED": 205,
+    "NO_RELEASE_OUTLINE": 4,
+    "NO_TRAINING_OUTLINE": 3
+  },
+  "matched_pct": 96.69811320754717,
+  "native_count": 212,
+  "native_sha256": "0d641933a6fbd6b5bfae5642ba8100355707eb7cee2ed3d60ec62ee62434889e",
+  "order_sha256": "73f506e2f431bb09f49ed4a649cbc4892debd01cb18660a820226641f8f8afc7",
+  "profile_sha256": "cd1d54b5f56379a44e71edcbad4fa3a577362fb6c5a559f05f97ce9b7495492b",
+  "release_count": 205,
+  "strategy": "google"
+}
