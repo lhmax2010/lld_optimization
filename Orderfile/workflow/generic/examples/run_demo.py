@@ -7,10 +7,12 @@ import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from uuid import uuid4
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from core import SCHEMA, dso_filename
+from capture import COLLECTION, DIRECT, FIELDS, OBSERVATION, index_map, process_start, record
 from identity import image
 from provenance import command, descriptor, need, read, sha, write
 from replay import link, unpack
@@ -23,6 +25,29 @@ SCENARIOS = (("train-east", "east", 4, "19"), ("train-west", "west", 7, "36"),
 def phase(stage, manifest, out):
     return command([sys.executable, "-B", HERE.parent/"core.py", stage, "--manifest", manifest,
                     "--out", out]).stdout.strip()
+
+
+def collect_runs(driver, dso, scenarios, raw_root, profdata, build_id, *, launcher=()):
+    raw_root.mkdir()
+    token = uuid4().hex
+    records = []
+    for index, (label, route, number, expected) in enumerate(scenarios, 1):
+        env = {k:v for k,v in os.environ.items() if k not in ("LD_PRELOAD", "LD_LIBRARY_PATH", "LD_AUDIT", "LD_DEBUG")}
+        env["LLVM_PROFILE_FILE"] = str(raw_root/f"{label}-%b-%p.profraw")
+        with subprocess.Popen([*launcher, driver, dso, route, str(number)], env=env, stdout=subprocess.PIPE, text=True) as proc:
+            ticks = process_start(proc.pid)
+            stdout, _ = proc.communicate()
+            need(proc.returncode == 0 and stdout.strip() == expected, "training functional expectation failed")
+        path, = raw_root.glob(f"{label}-*-{proc.pid}.profraw")
+        row = record(profdata, path, build_id, token, str(index), f"{proc.pid}:{ticks}", label)
+        obs = raw_root/f"{label}.observation.json"
+        write(obs, {"schema": OBSERVATION, "record": {k: row[k] for k in FIELDS},
+                    "pid": proc.pid, "start_ticks": ticks, "raw_name": path.name})
+        records.append({**row, "observation": descriptor(obs)})
+    receipt = raw_root/"collection.json"
+    write(receipt, {"schema": COLLECTION, "source": DIRECT, "collection_id": token,
+                    "build_id": build_id, "records": records})
+    return receipt, records
 
 
 def build_demo(work, llvm, name, roots):
@@ -70,34 +95,28 @@ def build_demo(work, llvm, name, roots):
                 shutil.copyfile(temp/"baseline/link.map", map_path)
         records[role] = {"elf": descriptor(target), "map": descriptor(map_path), "build_id": bid, "objects": objects}
     records["release"]["closure"] = descriptor(closure)
-    raw_root = work/"raw"
-    raw_root.mkdir()
-    profiles, weights = [], []
-    for index, (label, route, number, expected) in enumerate(SCENARIOS[:2], 1):
-        env = {k:v for k,v in os.environ.items() if k not in ("LD_PRELOAD", "LD_LIBRARY_PATH", "LD_AUDIT", "LD_DEBUG")}
-        env["LLVM_PROFILE_FILE"] = str(raw_root/f"{label}-%b-%p.profraw")
-        proc = subprocess.Popen([driver, train/name, route, str(number)], env=env, stdout=subprocess.PIPE, text=True)
-        stdout, _ = proc.communicate()
-        need(proc.returncode == 0 and stdout.strip() == expected, "training functional expectation failed")
-        path, = raw_root.glob(f"{label}-*.profraw")
-        origins = [{"run": str(index), "scenario": label, "process": str(proc.pid)}]
-        profiles.append({"artifact": descriptor(path), "traces": origins})
-        ids, traces = traces_from_show(command([profdata, "show", "--binary-ids", "--temporal-profile-traces", path]).stdout)
-        need(ids == [records["training"]["build_id"]] and len(traces) == 1, "training Profile provider differs")
-        weights.append(traces[0])
-    need(weights[0][1] != weights[1][1], "training routes did not yield distinct traces")
+    collection, profiles = collect_runs(driver, train/name, SCENARIOS[:2], work/"raw", profdata,
+                                        records["training"]["build_id"])
+    need(len({p["trace_sequence_sha256"] for p in profiles}) == 2, "training routes did not yield distinct traces")
+    lengths = []
+    for row in profiles:
+        _, traces = traces_from_show(command([profdata, "show", "--binary-ids", "--temporal-profile-traces",
+                                              row["raw"]["path"]]).stdout)
+        lengths.append(len(traces[0][1]))
     native_index = work/"native.profdata"
     command([profdata, "merge", "--num-threads=1", "--temporal-profile-trace-reservoir-size=2",
-             f"--temporal-profile-max-trace-length={max(len(names) for _, names in weights)}",
-             *(row["artifact"]["path"] for row in profiles), "-o", native_index])
+             f"--temporal-profile-max-trace-length={max(lengths)}",
+             *(row["raw"]["path"] for row in profiles), "-o", native_index])
+    index = work/"indexed-traces.json"
+    write(index, index_map(collection, native_index, profiles))
     manifest = {"schema": SCHEMA, "dso_name": name,
                 "tools": {"llvm_profdata": descriptor(profdata), "lld": descriptor(lld)}, **records}
     results = {}
     for strategy, encoding in (("llvm-bp", "profraw"), ("google", "profdata")):
-        rows = profiles if encoding == "profraw" else [{"artifact": descriptor(native_index),
-                                                         "traces": [p["traces"][0] for p in profiles]}]
-        job = {**manifest, "strategy": strategy, "profile": {"collector": "LLVM_TEMPORAL_RUNTIME",
-                                                             "format": encoding, "inputs": rows}}
+        profile = {"format": encoding, "collection": descriptor(collection)}
+        if encoding == "profdata":
+            profile.update(indexed=descriptor(native_index), index=descriptor(index))
+        job = {**manifest, "strategy": strategy, "profile": profile}
         config, out = work/f"{strategy}.json", work/strategy
         write(config, job)
         for stage in ("generate", "replay", "verify"):
@@ -122,7 +141,7 @@ def build_demo(work, llvm, name, roots):
                               "training_objects_directory": roots[1], "release_objects_directory": roots[2],
                               "training_build_id": records["training"]["build_id"],
                               "release_build_id": records["release"]["build_id"],
-                              "raw_sha256": [p["artifact"]["sha256"] for p in profiles],
+                              "raw_sha256": [p["raw_profile_sha256"] for p in profiles],
                               "tool_hashes": {key: record["sha256"] for key, record in manifest["tools"].items()},
                               "strategies": results, "runtime_performance": "NOT_MEASURED"})
 

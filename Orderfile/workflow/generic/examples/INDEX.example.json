@@ -1,0 +1,19 @@
+{
+  "schema": "generic-temporal-index-v1",
+  "collection_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "indexed_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "traces": [
+    {
+      "collection_id": "example-capture-session",
+      "run_id": "run-1",
+      "process_instance": "external-process-ref-1",
+      "scenario": "scenario-1",
+      "build_id": "0000000000000000000000000000000000000000",
+      "raw_profile_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "raw_trace_index": 0,
+      "trace_sequence_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "weight": 1,
+      "trace_index": 0
+    }
+  ]
+}

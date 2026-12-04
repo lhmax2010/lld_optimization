@@ -1,6 +1,6 @@
 # Generic Orderfile Generation Core v1.1 · Phase 1
 
-入口服务于一个任意命名的 x86_64 用户态 ELF DSO。调用方负责构建、场景、原始采集、TU 证据及功能 oracle。Core 负责读取真实 LLVM Temporal、统一生成、精确投影、LLD 重放和验证。
+入口服务于一个任意命名的 x86_64 用户态 ELF DSO。正式输入使用 v2 Manifest。调用方负责构建、场景、原始采集、TU 证据及功能 oracle。Core 负责读取真实 LLVM Temporal、统一生成、精确投影、LLD 重放和验证。
 
 ## 在本机运行原创双 TU 示例
 
@@ -35,7 +35,7 @@ readelf -n "$REF_ELF"
 sha256sum "$REF_ELF" "$REF_MAP" "$RELEASE_CLOSURE"
 ~~~
 
-3. 用真实负载运行 Training DSO。每个独立进程可用 `LLVM_PROFILE_FILE='profiles/run-N-%b-%p.profraw'` 区分。记录场景、轮次、进程引用及文件 SHA。用下列命令确认每份 profile 的唯一 Build ID 对应 Training ELF，且 trace 非空。Core 拒绝截断或缺失边界。
+3. 用真实负载运行 Training DSO，保留每次采集进程及原始文件。例如 `LLVM_PROFILE_FILE='profiles/run-N-%b-%p.profraw'`。直接采集示例在启动进程时记录 PID 与内核 start ticks，在进程退出后记录真实文件名、原始 SHA、Build ID、序列 SHA 及权重。结合 collection/run/scenario，这些字段组成逐进程 observation 及 collection 回执。既有外部输入用 `EXTERNAL_DECLARED`，附留存日志或采集清单的 SHA。该路径不会从文件名推测缺失的进程启动信息，也不能确认两个字节相同的文件来自独立采集。参见示例中的收据写法。 [Collection 模板](examples/COLLECTION.example.json)
 
 ~~~bash
 "$LLVM_ROOT/bin/llvm-profdata" show --binary-ids --temporal-profile-traces "$RAW"
@@ -43,9 +43,11 @@ readelf -n "$TRAINING_ELF"
 sha256sum "$RAW"
 ~~~
 
-4. 按模板填写输入，替换全部占位 SHA 和 Build ID。相对路径从 manifest 所在目录解析。每条 `map_label` 必须原样取自 Map 的对象名；此字段在 Release 还必须对应 LLD 归档根目录中的同一成员。`tu.source` 和 `tu.depfile` 带 SHA；依赖文件的第一条规则要明确记录对象和主 TU。带来源前缀的 IRPGO 名还要解析到该主文件。Core 检查已登记对象的源证据和两侧 TU ID／源文件 SHA。 [Manifest 模板](MANIFEST.example.json)
+4. 按模板填写输入。相对路径从拥有引用的 manifest 或 collection 所在目录解析。每条 `map_label` 原样取自 Map，Release 标签也须对应 LLD 归档的同一成员。`tu.source` 和 `tu.depfile` 带 SHA；依赖文件第一条规则要明确记录对象和主 TU。带来源前缀的 IRPGO 名还要解析到该主文件。 [Manifest 模板](MANIFEST.example.json)
 
-`profile.format=profraw` 接收有序原始文件列表，每份一条独立 trace。使用 `profdata` 时只提供一份真实 indexed 文件，并按原存储顺序为其中每条 trace 填写来源。元数据用于保留调用方的采集声明、轮次和上下文，二进制内容核验覆盖 Build ID、权重、边界与序列。已合并且没有真实来源记录的文件需要补齐采集回执。Google 只接受单位权重，固定 `size_map=None`。
+`profraw` 使用 collection 回执中的顺序。若使用 `profdata`，在 `profile` 增加 `indexed` 与 `index` 两个带 SHA 的 artifact。Index 记录实际 trace index、collection SHA、原始采集绑定、序列 SHA 和权重。Core 重新读取全部真实 raw，以固定参数重合并，并检查 indexed 的字节完全一致。原始文件或来源无法恢复的 indexed 输入需要补齐证据才能运行正式流程。调用方仍须确保采集证据真实，文件和 Build ID 不能单独认证发生过的物理进程。 [Index 模板](examples/INDEX.example.json)
+
+需要验证缺独立定义时，安装 `pyelftools==0.32`，按需设置 `identity_proofs.training_root` 和 `release_root` 为原 DWARF 源路径根。Core 会结合 IRPGO、主 TU、inline origin、实例与调用者的 ET_REL／Map／ELF，逐条确定已证明的内联排除或可排序定义。无法证明的身份阻塞。只有明确匹配的冻结历史工作区才提供可选 `identity_proofs.reference` 比对实际重新计算的 DIE 和范围。
 
 ~~~bash
 export JOB="$PWD/orderfile-manifest.json"
@@ -62,13 +64,16 @@ python3 -B "$scope/core.py" verify --manifest "$JOB" --out "$OUT"
 | `generation/native.order` | 完整训练身份顺序。 |
 | `generation/release.order` | 供 LLD 使用的精确 Release 符号。 |
 | `generation/identity.tsv`、`coverage.json` | 排除类别、身份覆盖、已知训练代码字节并集覆盖。 |
-| `generation/generation.json` | 策略、工具和 Core 哈希、Profile 来源、输出 SHA256 和 Generation ID。 |
+| `generation/generation.json` | 策略、Profile 来源、两次独立生成的 SHA256 和 Generation ID。 |
+| `generation/dependency-lock.json`、`identity-proofs.json` | 公共阶段消费的完整本地依赖锁、逐身份正向证明。 |
 | `replay/baseline/`、`replay/ordered/` | 两次链接的实际 ELF、Map；根目录有链接和布局回执。 |
 | `rejection.json` | 身份门禁失败时的诊断，按阶段返回非零。 |
 
-生成先处理整个训练身份序列，再执行 Release 投影。默认任何缺失都阻塞。调用方可明确允许缺独立范围的 `NO_TRAINING_OUTLINE` 或 `NO_RELEASE_OUTLINE`，并保留统计，消除原因仍待证。错误 TU、定位不明、同名多范围及共享地址歧义仍会阻塞。链接后从 ELF 与 Map 核对同一可执行输出节内的实物顺序，以及动态 ABI 和依赖签名。
+生成先处理整个训练身份序列，再执行 Release 投影。默认任何缺失都阻塞。v2 只接受逐身份正向证明。整类排除和仅凭缺少名字的排除均会阻塞。错误 TU、定位不明、同名多范围及共享地址歧义仍会阻塞。链接后从 ELF 与 Map 核对同一可执行输出节内的实物顺序，以及动态 ABI 和依赖签名。
 
 切换策略或重新生成后须重放链接，即使名单字节相同。两个阶段在完整检查后原子发布。失败阶段保留的先前目录带旧 Generation 或 link attempt，`verify` 会拒绝。验证后的结果供调用方自己的功能测试消费。
+
+Google 使用冻结 upstream 和总排序适配器。等长 cluster 按内部符号序列字典序决胜，原有邻居权重、合并目标及 cluster 内部顺序沿用。BP 和 Google 均在独立进程重算。Dependency Lock 同时固定 Python、LLVM、LLD、实际 readelf、传递 reader 与受管输入。若工具或依赖内容或路径变化，按新锁重新生成及重放。Source/Map 路径和进程回执含本机信息，公开分享时仅发布脱敏回执。
 
 ## Phase 1 边界
 
@@ -76,10 +81,22 @@ python3 -B "$scope/core.py" verify --manifest "$JOB" --out "$OUT"
 
 ## 复算与旧入口的 FFmpeg 一致性
 
-持有固定 v1.0 的完整本地工作目录时，可重新读取真实 Profile 并运行两个入口做字节级比较。脚本同时使用 FFmpeg 的实际动态库加载日志及留存 I420 输出哈希进行差分。没有留存原件时，可以按冻结指南构建和采集新的 v1.0 工作目录，再加 `--new-inputs` 以同一新 Profile 比较两个生成入口。工作目录都需要保留完整链接、编译及功能回执。
+持有固定 v1.0 的完整本地工作目录并安装 pyelftools 时，可重新读取真实 Profile 并运行两个入口做字节级比较。脚本同时使用 FFmpeg 的实际动态库加载日志及留存 I420 输出哈希进行差分。没有留存原件时，可以按冻结指南构建和采集新的 v1.0 工作目录，再加 `--new-inputs` 以同一新 Profile 比较两个生成入口。工作目录都需要保留完整链接、编译及功能回执。
 
 ~~~bash
 python3 -B "$scope/examples/compare_ffmpeg.py" --standalone-work "$STANDALONE_WORK" --out "$PWD/ffmpeg-parity"
 python3 -B "$scope/test_core.py" -v
 python3 -B "$scope/test_core.py" --demo "$PWD/demo-run" --other-demo "$PWD/demo-renamed" --out "$PWD/negative"
 ~~~
+
+
+## P1 回归
+
+下面的测试使用已生成的真实样例和保留资产。`test_p1.py` 的相同 raw 字节正例用 `setarch` 为两个测试进程关闭 ASLR，保留真实 PID/start ticks；其余测试沿用正常采集设置。
+
+~~~bash
+python3 -B "$scope/test_p1.py" --demo "$DEMO" --other "$RENAMED" --ffmpeg "$FFMPEG_PARITY" --out "$P1_TEST_OUTPUT"
+python3 -B "$scope/test_determinism.py" --manifest "demo-google=$DEMO/google.json" --out "$DETERMINISM_OUTPUT"
+~~~
+
+[独立复审整改记录](P1_REMEDIATION.md)

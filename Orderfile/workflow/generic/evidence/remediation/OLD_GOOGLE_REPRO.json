@@ -1,0 +1,42 @@
+{
+  "commit": "4d6ab732fe8376877713094831f7f2c95cbbe833",
+  "input": "original two-TU indexed Temporal",
+  "outer_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "variants": [
+    {
+      "count": 13,
+      "native_sha256": "7195e2c8593bde192dcf27b561163665a845bda11dd8094d51c436688e47719f",
+      "release_sha256": "689912c77b72d134edde9bba92ba28af4c7804fb208311d86f178c26f8b2bd94"
+    },
+    {
+      "count": 11,
+      "native_sha256": "80e41ba67e897a33e9eb787bc1cfb136feadfe3727aedbeeb5ebfba8110fdc8d",
+      "release_sha256": "d46f7ea6803e2bdc2909c0274ab6207f4a662a9c16c9e49682f9475b2fdecf66"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "schema": "generic-orderfile-manifest-v1",
+  "schema": "generic-orderfile-manifest-v2",
   "dso_name": "libexample.so",
   "strategy": "llvm-bp",
   "tools": {
@@ -81,36 +81,10 @@
     }
   },
   "profile": {
-    "collector": "LLVM_TEMPORAL_RUNTIME",
     "format": "profraw",
-    "inputs": [
-      {
-        "artifact": {
-          "path": "profiles/run1.profraw",
-          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
-        },
-        "traces": [
-          {
-            "run": "run-1",
-            "scenario": "scenario-1",
-            "process": "process-ref-1"
-          }
-        ]
-      },
-      {
-        "artifact": {
-          "path": "profiles/run2.profraw",
-          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
-        },
-        "traces": [
-          {
-            "run": "run-2",
-            "scenario": "scenario-2",
-            "process": "process-ref-2"
-          }
-        ]
-      }
-    ]
-  },
-  "permitted_exclusions": []
+    "collection": {
+      "path": "profiles/collection.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  }
 }

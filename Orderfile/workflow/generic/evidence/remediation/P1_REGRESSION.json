@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "archived_inline_claim_must_match_live_ranges": "PASS",
+    "category_exclusion_obsolete": "PASS",
+    "copied_raw_with_invented_label": "PASS",
+    "dependency_fixture_generate": "PASS",
+    "dependency_fixture_replay": "PASS",
+    "dependency_replay_recovers": "PASS",
+    "dependency_verify_recovers": "PASS",
+    "duplicate_observation_receipt": "PASS",
+    "duplicate_process_instance": "PASS",
+    "external_copy_cannot_attest_independent_run": "PASS",
+    "indexed_trace_label_swap": "PASS",
+    "other_buildid_rejected": "PASS",
+    "partial_training_symtab_does_not_drop_release_outline": "PASS",
+    "real_identical_bytes_distinct_observations": "PASS",
+    "reject_drift_cluster.py": "PASS",
+    "reject_drift_elf.py": "PASS",
+    "reject_drift_layout.py": "PASS",
+    "reject_replaced_tool_path": "PASS",
+    "reject_same_path_version_different_tool_sha": "PASS",
+    "replay_rejects_adapter_drift": "PASS",
+    "tool_identity_restored": "PASS",
+    "wrapper_tool_generate": "PASS",
+    "wrapper_tool_replay": "PASS"
+  },
+  "identical_bytes_observation_hashes": [
+    "1f578409be6f14092fd9ce4214cae2b1360c0e9a027c96fa0f753e07a4c78e32",
+    "87a593e4645d9efff86415a76fe8b3c4b1f66a83f9b7cb451fd7875bb1c6ffd4"
+  ],
+  "real_equal_raw_sha256": "d37faed78fca9dc5edcc93d109a64661293a0a03c969f26a2f1ee9cdfed59fa1",
+  "status": "PASS"
+}

@@ -1,0 +1,907 @@
+{
+  "cases": {
+    "dual-tu-fresh-llvm-bp": {
+      "generation": {
+        "coverage": {
+          "categories": {
+            "INCLUDED": 6
+          },
+          "identity_match_pct": 100.0,
+          "known_training_byte_coverage_pct": 100.0,
+          "known_training_union_bytes": 192,
+          "observed_identities": 6,
+          "original_outline_match_count": 6,
+          "selected_identities": 6,
+          "selected_training_union_bytes": 192,
+          "sortable_identity_count": 6,
+          "sortable_identity_coverage_pct": 100.0,
+          "verified_inline_exclusions": 0
+        },
+        "dependency_lock_sha256": "ed18d9b66f9bec8a6b6f27b8f47866db0415391185f593851976494ffbdcafe4",
+        "dso_name": "libroutecraft.so",
+        "generation_id": "72fccacae3444eac9de9397f9ca42967",
+        "generator": {
+          "generator_id": "llvm-profdata-22.1.8-order",
+          "method": "llvm-bp",
+          "tool_sha256": "6c01285b1300829f46d0cb4bcb304b1fbac23c32ad138044d61a7a016b66ea8c"
+        },
+        "inputs": {
+          "closure_sha256": "cc53dab44fbc19de354c5ed0a002d1150fb46474b03e148d8decd07ca75ef137",
+          "manifest_sha256": "d58d88db532d2d64575d2c262b2c46b383a6a413c0afcd6f0e5c3c8024fdb636",
+          "release": {
+            "build_id": "7cad35bb0cbf9f80315a4c4468a27f96026c9ffb",
+            "elf_sha256": "089e9c73b1e80746c3f19875a6063ba3cc346193bc72e07f0894c42edfbcafc9",
+            "map_sha256": "53df3cd416f8cfe5d3b0aa1d021f4dbe98f51d58dbe561929a8c03087936f9b8"
+          },
+          "strategy": "llvm-bp",
+          "training": {
+            "build_id": "d165304b622537db0f284971bfbc66bd3f0a82e2",
+            "elf_sha256": "b203f0e3d8e0dd0c0d8c4fbdb5a42f4d9802d78b053e3571a03e8e46af83fbc5",
+            "map_sha256": "4155a2b23b016b9a708a4b9ae264848bc8d70906cacf3f2a43c457435a8351bd"
+          }
+        },
+        "outputs": {
+          "coverage.json": "2e7bf6638492eb1cb09d5f1a4eb5bb883ae8192f2567aadd1aa2a72ff8b76f6d",
+          "dependency-lock.json": "ed18d9b66f9bec8a6b6f27b8f47866db0415391185f593851976494ffbdcafe4",
+          "identity-proofs.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "identity.tsv": "5bda928fdd0d5df5ee030072255e4012eece59caa8f5975b6716681578407b41",
+          "native.order": "42fbeab4c8a3ee87d78b782c5b14b8be928e590898fd3ba12bf0f2847492a8a2",
+          "release.order": "5fe34575f0d4dc5f9d323bcdb59eae65823f6d7194b816e7c38b5fc245dde14f"
+        },
+        "profile": {
+          "format": "profraw",
+          "merge_options": [
+            "--num-threads=1",
+            "--temporal-profile-trace-reservoir-size=2",
+            "--temporal-profile-max-trace-length=3"
+          ],
+          "profile_sha256": "ddb3cddc3f35c23ac839120bde73daed90fc45e2aba8c7959bfba90bce18dfc5",
+          "source": "COLLECTOR_OBSERVED",
+          "trace_sequence_sha256": "aebfc504bef7ede4c91bdecdd573409c0009f5f0ad009674f7a79f0f50dc2a43",
+          "traces": [
+            {
+              "build_id": "d165304b622537db0f284971bfbc66bd3f0a82e2",
+              "collection_id": "58d5cf9f1ec84e42bf4d42e617737bd7",
+              "length": 3,
+              "process_instance_sha256": "bd2140fcc91fb3e5ccfbfce1bb9cce455d8bc9eea52dea942fc3e0f9e1772134",
+              "raw_profile_sha256": "73f05fc1574e3e16b31a0458b5d31ce91c634304dd335d9ed509d29812524b1f",
+              "raw_trace_index": 0,
+              "run_id": "1",
+              "scenario": "train-east",
+              "trace_index": 0,
+              "trace_sequence_sha256": "a6a0555bd787f710c1e7d6ce1190fc467b12e14dead6b8fae739d384e2e00002",
+              "weight": 1
+            },
+            {
+              "build_id": "d165304b622537db0f284971bfbc66bd3f0a82e2",
+              "collection_id": "58d5cf9f1ec84e42bf4d42e617737bd7",
+              "length": 3,
+              "process_instance_sha256": "27d64092e36ecce5507bf9e8925ac82730fc1881318339ea8d8a30c0c48676ba",
+              "raw_profile_sha256": "027f4d5eecd607521cd7151fccce7ffd7b6c96a8fcc72908849881e024b90820",
+              "raw_trace_index": 0,
+              "run_id": "2",
+              "scenario": "train-west",
+              "trace_index": 1,
+              "trace_sequence_sha256": "bb45cb986e5a2449ea262c01e9277ee94100bc50cb28018999aeb4a1583dc831",
+              "weight": 1
+            }
+          ]
+        },
+        "repeat": {
+          "independent_runs": 2,
+          "native_sha256": "42fbeab4c8a3ee87d78b782c5b14b8be928e590898fd3ba12bf0f2847492a8a2",
+          "release_sha256": "5fe34575f0d4dc5f9d323bcdb59eae65823f6d7194b816e7c38b5fc245dde14f"
+        },
+        "response_sha256": "d5fe30dcfe9e7cabc5761ae9fc27e8cfbe059f2b46d8a5461b80225f8bb0a1d8",
+        "status": "PASS",
+        "tools": {
+          "lld": {
+            "path_sha256": "1cfe608884c06a614652ebd81c07d3d8fee2772d417913ac4309286ffb9319e1",
+            "resolved_path_sha256": "9c3c4857a39da5ff5fab89487bac1fdff4f1e909ec8c6c5b13a93261f7a8061c",
+            "sha256": "a37ea59e863b4c1fd95ead6a905f7ddb461f7d90d4f30d2d76bcbb2ae9588b1d",
+            "version": "LLD 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1) (compatible with GNU linkers)"
+          },
+          "llvm_profdata": {
+            "path_sha256": "213773f99dbc150206a8c6e50fafdeca64a8767bc375be28381ccd7c6d54efc9",
+            "resolved_path_sha256": "213773f99dbc150206a8c6e50fafdeca64a8767bc375be28381ccd7c6d54efc9",
+            "sha256": "6c01285b1300829f46d0cb4bcb304b1fbac23c32ad138044d61a7a016b66ea8c",
+            "version": "LLVM (http://llvm.org/):\n  LLVM version 22.1.8\n  Optimized build."
+          },
+          "python": {
+            "path_sha256": "31f2aee4e71d21fbe5cf8b01ff0e069b9275f58929596ceb00d14d90e3e16cd6",
+            "resolved_path_sha256": "f0d7a494a3f776233427cb85a7e198c7cf4913b50a203c6febc678cc4f5bf265",
+            "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+            "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+          },
+          "readelf": {
+            "path_sha256": "7a7a265f134067847de93586a016adee943a0a84afc95fbd3fb69a7999debc79",
+            "resolved_path_sha256": "c93c385b3e81c7e434315c3be332f6490eece8da0b2257fd7d17f4a547b980b5",
+            "sha256": "b48f244581a13e9dc20f2a4760a3e4236e9752e251553b6b33e566809fd469c9",
+            "version": "GNU readelf (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty."
+          }
+        }
+      },
+      "replay": {
+        "attempt_id": "c9e25f1fc2a441c0a1c771c422b00f7f",
+        "baseline": {
+          "build_id": "7cad35bb0cbf9f80315a4c4468a27f96026c9ffb",
+          "elf_sha256": "089e9c73b1e80746c3f19875a6063ba3cc346193bc72e07f0894c42edfbcafc9",
+          "exec_sections": {
+            ".fini": [
+              5892,
+              13
+            ],
+            ".init": [
+              5864,
+              27
+            ],
+            ".plt": [
+              5920,
+              32
+            ],
+            ".text": [
+              5584,
+              279
+            ]
+          },
+          "map_sha256": "53df3cd416f8cfe5d3b0aa1d021f4dbe98f51d58dbe561929a8c03087936f9b8",
+          "response_sha256": "d5fe30dcfe9e7cabc5761ae9fc27e8cfbe059f2b46d8a5461b80225f8bb0a1d8",
+          "used_order_sha256": null
+        },
+        "dependency_lock_sha256": "ed18d9b66f9bec8a6b6f27b8f47866db0415391185f593851976494ffbdcafe4",
+        "generation_sha256": "530870d142b39512b871aceecaf6ff48afa286416e5980c5111a6c7c91a3b02b",
+        "layout_sha256": "9cc7ce27081ad14e918c4d82b9c457582f378716c7fc9ed81e9e0106937fdfcc",
+        "ordered": {
+          "build_id": "af73df0280f00546203f78c1952742e7962b2ac9",
+          "elf_sha256": "238bee3dbb83707d82a76f80809c2636c162691c1919b8e7dcdce80e44d2094a",
+          "exec_sections": {
+            ".fini": [
+              5896,
+              13
+            ],
+            ".init": [
+              5868,
+              27
+            ],
+            ".plt": [
+              5920,
+              32
+            ],
+            ".text": [
+              5584,
+              284
+            ]
+          },
+          "map_sha256": "7241ef3cf9c0e9bc3c98c204e72597459a952402b3581e1c6ffc7863c6cd4841",
+          "response_sha256": "d5fe30dcfe9e7cabc5761ae9fc27e8cfbe059f2b46d8a5461b80225f8bb0a1d8",
+          "used_order_sha256": "5fe34575f0d4dc5f9d323bcdb59eae65823f6d7194b816e7c38b5fc245dde14f"
+        }
+      }
+    },
+    "dual-tu-original-google": {
+      "generation": {
+        "coverage": {
+          "categories": {
+            "INCLUDED": 6
+          },
+          "identity_match_pct": 100.0,
+          "known_training_byte_coverage_pct": 100.0,
+          "known_training_union_bytes": 192,
+          "observed_identities": 6,
+          "original_outline_match_count": 6,
+          "selected_identities": 6,
+          "selected_training_union_bytes": 192,
+          "sortable_identity_count": 6,
+          "sortable_identity_coverage_pct": 100.0,
+          "verified_inline_exclusions": 0
+        },
+        "dependency_lock_sha256": "c35bef719c003a6257272ccc6e5846338fca085d1bee58aa369bc163383937f2",
+        "dso_name": "libroutecraft.so",
+        "generation_id": "3bcf51709ca744feae32b92cc6af2103",
+        "generator": {
+          "adapter_sha256": "9cdabaf94f8113a067c4b33158f4e0b5b39c55384176322872936280eb552890",
+          "generator_id": "chromium-cluster-v1+lexical-cluster-tie-v1",
+          "license_sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b",
+          "method": "google",
+          "size_map": null,
+          "upstream_sha256": "fdc8620a709c8e84c7fbfb827fe4247b64a640d19a4dc83b9e08e20c8b640db3"
+        },
+        "inputs": {
+          "closure_sha256": "04e54e8f44571a7cf6c981334de40f37b4ccfb310a30bdf89990f8feee7fbfd7",
+          "manifest_sha256": "79447b8b66ea798a4eca9b7d92b3e9d31a317130cf14cd75263daafe75a6ffc1",
+          "release": {
+            "build_id": "6ee4745b401dd5c40c2c974b0c9d76a12c890e31",
+            "elf_sha256": "17849721cf4ba9450a9b9cc97d57d494ea1c21a2c6cc3f9aaee41411d06f87fb",
+            "map_sha256": "6edd03aed551a80c2063e4e29d3aed37e38c894c2c1a4b8531917a29af8a4dd0"
+          },
+          "strategy": "google",
+          "training": {
+            "build_id": "f9950ce2195b4c4c471e459b97a3572aa59dafdc",
+            "elf_sha256": "88f78e5e6f3f03147cf76c54a5b70f1b15ecf1c037b7190b4a8db3a09096b363",
+            "map_sha256": "9895db200615caeaf7601ca723e4a2b4a641e19d141f7859104405e50bc39712"
+          }
+        },
+        "outputs": {
+          "coverage.json": "2e7bf6638492eb1cb09d5f1a4eb5bb883ae8192f2567aadd1aa2a72ff8b76f6d",
+          "dependency-lock.json": "c35bef719c003a6257272ccc6e5846338fca085d1bee58aa369bc163383937f2",
+          "identity-proofs.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "identity.tsv": "0f80ede119df9dc17b12f78ce71b40f57acfb2bbe5a9b10cedf941756a332a3a",
+          "native.order": "80e41ba67e897a33e9eb787bc1cfb136feadfe3727aedbeeb5ebfba8110fdc8d",
+          "release.order": "d46f7ea6803e2bdc2909c0274ab6207f4a662a9c16c9e49682f9475b2fdecf66"
+        },
+        "profile": {
+          "format": "profdata",
+          "merge_options": [
+            "--num-threads=1",
+            "--temporal-profile-trace-reservoir-size=2",
+            "--temporal-profile-max-trace-length=3"
+          ],
+          "profile_sha256": "1d5805467901553572e909ec40488bc8ceac414313e4421a923a9158f3fce961",
+          "source": "EXTERNAL_DECLARED",
+          "trace_sequence_sha256": "6c86a4587ed6f4622ea97f22d65e8295b484f3b22f810f04d3739ab11d7349be",
+          "traces": [
+            {
+              "build_id": "f9950ce2195b4c4c471e459b97a3572aa59dafdc",
+              "collection_id": "retained-demo-22b433be5cc126e49d3d20480e8a6a95097c4ec7aa0865d140af75c7f838e83e",
+              "length": 3,
+              "process_instance_sha256": "e6c4aea5f810245e1e14bf24062c8906703618bc682c492555d4774852828f5d",
+              "raw_profile_sha256": "df07cb8b1ebe4d737f0848b00a0b5b5e02a4b1ef17ba98d272f2b73ca8c3bfd6",
+              "raw_trace_index": 0,
+              "run_id": "1",
+              "scenario": "train-east",
+              "trace_index": 0,
+              "trace_sequence_sha256": "a7909726ffca56cfb37d14a3b377066bcf381801c638fecd12a31ee1717b5ae7",
+              "weight": 1
+            },
+            {
+              "build_id": "f9950ce2195b4c4c471e459b97a3572aa59dafdc",
+              "collection_id": "retained-demo-22b433be5cc126e49d3d20480e8a6a95097c4ec7aa0865d140af75c7f838e83e",
+              "length": 3,
+              "process_instance_sha256": "2d083898c0efd5a0607c532f5177e7bafbfc840a7a2ca21e40e6c9260a24cb28",
+              "raw_profile_sha256": "e007e944ea7646fcdf84c6f64879cf6f1f912a262cacd0f6a0177a845fc0676f",
+              "raw_trace_index": 0,
+              "run_id": "2",
+              "scenario": "train-west",
+              "trace_index": 1,
+              "trace_sequence_sha256": "97e3d95bf7cd3111b307b835d60fc56b0a7ca50feba762357f8ce1abd8f20799",
+              "weight": 1
+            }
+          ]
+        },
+        "repeat": {
+          "independent_runs": 2,
+          "native_sha256": "80e41ba67e897a33e9eb787bc1cfb136feadfe3727aedbeeb5ebfba8110fdc8d",
+          "release_sha256": "d46f7ea6803e2bdc2909c0274ab6207f4a662a9c16c9e49682f9475b2fdecf66"
+        },
+        "response_sha256": "4951e3ce7aee95b147664691f6a9f35d1e18fdfd53e819280bf76df3eb126108",
+        "status": "PASS",
+        "tools": {
+          "lld": {
+            "path_sha256": "1cfe608884c06a614652ebd81c07d3d8fee2772d417913ac4309286ffb9319e1",
+            "resolved_path_sha256": "9c3c4857a39da5ff5fab89487bac1fdff4f1e909ec8c6c5b13a93261f7a8061c",
+            "sha256": "a37ea59e863b4c1fd95ead6a905f7ddb461f7d90d4f30d2d76bcbb2ae9588b1d",
+            "version": "LLD 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1) (compatible with GNU linkers)"
+          },
+          "llvm_profdata": {
+            "path_sha256": "213773f99dbc150206a8c6e50fafdeca64a8767bc375be28381ccd7c6d54efc9",
+            "resolved_path_sha256": "213773f99dbc150206a8c6e50fafdeca64a8767bc375be28381ccd7c6d54efc9",
+            "sha256": "6c01285b1300829f46d0cb4bcb304b1fbac23c32ad138044d61a7a016b66ea8c",
+            "version": "LLVM (http://llvm.org/):\n  LLVM version 22.1.8\n  Optimized build."
+          },
+          "python": {
+            "path_sha256": "31f2aee4e71d21fbe5cf8b01ff0e069b9275f58929596ceb00d14d90e3e16cd6",
+            "resolved_path_sha256": "f0d7a494a3f776233427cb85a7e198c7cf4913b50a203c6febc678cc4f5bf265",
+            "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+            "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+          },
+          "readelf": {
+            "path_sha256": "7a7a265f134067847de93586a016adee943a0a84afc95fbd3fb69a7999debc79",
+            "resolved_path_sha256": "c93c385b3e81c7e434315c3be332f6490eece8da0b2257fd7d17f4a547b980b5",
+            "sha256": "b48f244581a13e9dc20f2a4760a3e4236e9752e251553b6b33e566809fd469c9",
+            "version": "GNU readelf (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty."
+          }
+        }
+      },
+      "replay": {
+        "attempt_id": "f06ee13f5f96431ba93858475068830d",
+        "baseline": {
+          "build_id": "6ee4745b401dd5c40c2c974b0c9d76a12c890e31",
+          "elf_sha256": "17849721cf4ba9450a9b9cc97d57d494ea1c21a2c6cc3f9aaee41411d06f87fb",
+          "exec_sections": {
+            ".fini": [
+              5892,
+              13
+            ],
+            ".init": [
+              5864,
+              27
+            ],
+            ".plt": [
+              5920,
+              32
+            ],
+            ".text": [
+              5584,
+              279
+            ]
+          },
+          "map_sha256": "6edd03aed551a80c2063e4e29d3aed37e38c894c2c1a4b8531917a29af8a4dd0",
+          "response_sha256": "4951e3ce7aee95b147664691f6a9f35d1e18fdfd53e819280bf76df3eb126108",
+          "used_order_sha256": null
+        },
+        "dependency_lock_sha256": "c35bef719c003a6257272ccc6e5846338fca085d1bee58aa369bc163383937f2",
+        "generation_sha256": "f20f62281e82dd224f13722b6bd322cbe8ac0ce842dd7aff0c81da0639b82552",
+        "layout_sha256": "d450d58269009916d2d881fcf3056de585427043e4904b3d34f3d19caafba71d",
+        "ordered": {
+          "build_id": "6d2ac48678ba7ae825ef956e3976386da86452fb",
+          "elf_sha256": "b0d535adc2a06c515ae4be19afe0683829cf64873ded735d92f3d9747ed902e1",
+          "exec_sections": {
+            ".fini": [
+              5896,
+              13
+            ],
+            ".init": [
+              5868,
+              27
+            ],
+            ".plt": [
+              5920,
+              32
+            ],
+            ".text": [
+              5584,
+              284
+            ]
+          },
+          "map_sha256": "3bd864f8db0e6d8e038e76b8bb9436de8731ec994551b668707460df4f4cbfb4",
+          "response_sha256": "4951e3ce7aee95b147664691f6a9f35d1e18fdfd53e819280bf76df3eb126108",
+          "used_order_sha256": "d46f7ea6803e2bdc2909c0274ab6207f4a662a9c16c9e49682f9475b2fdecf66"
+        }
+      }
+    },
+    "dual-tu-renamed-google": {
+      "generation": {
+        "coverage": {
+          "categories": {
+            "INCLUDED": 6
+          },
+          "identity_match_pct": 100.0,
+          "known_training_byte_coverage_pct": 100.0,
+          "known_training_union_bytes": 192,
+          "observed_identities": 6,
+          "original_outline_match_count": 6,
+          "selected_identities": 6,
+          "selected_training_union_bytes": 192,
+          "sortable_identity_count": 6,
+          "sortable_identity_coverage_pct": 100.0,
+          "verified_inline_exclusions": 0
+        },
+        "dependency_lock_sha256": "c38b2c949817913a5fe48ac51fd007a3571c6b2600136de2f9430941293ba60c",
+        "dso_name": "survey-release.bin",
+        "generation_id": "4cd4786351bb4346b48f394a5070fe10",
+        "generator": {
+          "adapter_sha256": "9cdabaf94f8113a067c4b33158f4e0b5b39c55384176322872936280eb552890",
+          "generator_id": "chromium-cluster-v1+lexical-cluster-tie-v1",
+          "license_sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b",
+          "method": "google",
+          "size_map": null,
+          "upstream_sha256": "fdc8620a709c8e84c7fbfb827fe4247b64a640d19a4dc83b9e08e20c8b640db3"
+        },
+        "inputs": {
+          "closure_sha256": "fb4d1d000e1642386dd9a232a839e6fe48756bad817c66050bbd56941129fdd8",
+          "manifest_sha256": "f78293fb25a3a4841d139a2604a056901a3c8642d1955c95736852502789db0c",
+          "release": {
+            "build_id": "3ef66b1ba8c643813c801223d7fa5ab96de7d45d",
+            "elf_sha256": "04251802fc541b060e453e3234834f2a0c43b3ac19b6b4313a2ea0b0f7b70a21",
+            "map_sha256": "e0a5c22b2bd1073c06494dba6bec80f061ab3b9ba7b47b19a1b2359b2a4a0ca4"
+          },
+          "strategy": "google",
+          "training": {
+            "build_id": "d232f778962f4ffa65c655349dd57772e5d42319",
+            "elf_sha256": "3f33edf14d992ed4e67f74bc2f9c8f0cbf0b8dc950770d8c1ca4c0b0bd7a80fe",
+            "map_sha256": "d2d89c3a70ecb62ee0b46eff0c9cbf46328fc2a6b2983cd7be41a8626eb6ff9f"
+          }
+        },
+        "outputs": {
+          "coverage.json": "2e7bf6638492eb1cb09d5f1a4eb5bb883ae8192f2567aadd1aa2a72ff8b76f6d",
+          "dependency-lock.json": "c38b2c949817913a5fe48ac51fd007a3571c6b2600136de2f9430941293ba60c",
+          "identity-proofs.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "identity.tsv": "54026493d9672b0b463193ce0aa4da0b5d26132104e6f6e7b8c555b39a9a3db7",
+          "native.order": "6300dd5d4ee17f0f1db7a6821e1d9f10931b9e61e2baa43e55cc9cd706d808bf",
+          "release.order": "301ff105ff3fe4d98398c6d80f99050d4356c0e1b66f16f18a195c9d62b1e611"
+        },
+        "profile": {
+          "format": "profdata",
+          "merge_options": [
+            "--num-threads=1",
+            "--temporal-profile-trace-reservoir-size=2",
+            "--temporal-profile-max-trace-length=3"
+          ],
+          "profile_sha256": "3193c0545b8a010c67ff189263ec67805e72fb7bd19c60ce462cc5a394890f95",
+          "source": "EXTERNAL_DECLARED",
+          "trace_sequence_sha256": "ff03cf1767ad6205816815ab33eba0205008fe8e1fa60a3661c12798fefe8345",
+          "traces": [
+            {
+              "build_id": "d232f778962f4ffa65c655349dd57772e5d42319",
+              "collection_id": "retained-demo-6f4a4093febaa2366e20462d2723ea6c6bed1986a88fdc0db317f8f09e65e6a8",
+              "length": 3,
+              "process_instance_sha256": "0cd94ad0fa7ff406a5de1d41c846e16d8f17e6a53ec603c46a30e8844ad89780",
+              "raw_profile_sha256": "66a8cf801a11ef2b37efe6434189c1c4ad24451557ee779b0546b09ab353aae1",
+              "raw_trace_index": 0,
+              "run_id": "1",
+              "scenario": "train-east",
+              "trace_index": 0,
+              "trace_sequence_sha256": "62c894e44ee3914abad7f49a3f3aa784347102089612134c522197b5985f73c5",
+              "weight": 1
+            },
+            {
+              "build_id": "d232f778962f4ffa65c655349dd57772e5d42319",
+              "collection_id": "retained-demo-6f4a4093febaa2366e20462d2723ea6c6bed1986a88fdc0db317f8f09e65e6a8",
+              "length": 3,
+              "process_instance_sha256": "0721dda8140697f0b47733582ff9e954d8a05879752ad9c1c7b1d17855eabebc",
+              "raw_profile_sha256": "99f8490e862e09ec0cec08c3e3b52a155f8aa1098c66a3a13c02685544ab6efe",
+              "raw_trace_index": 0,
+              "run_id": "2",
+              "scenario": "train-west",
+              "trace_index": 1,
+              "trace_sequence_sha256": "82fba0e0ffdfce9139418c328e50e510d83c4ace25f965ba6eb314906bbc6c1a",
+              "weight": 1
+            }
+          ]
+        },
+        "repeat": {
+          "independent_runs": 2,
+          "native_sha256": "6300dd5d4ee17f0f1db7a6821e1d9f10931b9e61e2baa43e55cc9cd706d808bf",
+          "release_sha256": "301ff105ff3fe4d98398c6d80f99050d4356c0e1b66f16f18a195c9d62b1e611"
+        },
+        "response_sha256": "fca4ab47d5ee7eb4da800f36bec19dc215d863bd2f7d3d163cb8eb57b1990b34",
+        "status": "PASS",
+        "tools": {
+          "lld": {
+            "path_sha256": "1cfe608884c06a614652ebd81c07d3d8fee2772d417913ac4309286ffb9319e1",
+            "resolved_path_sha256": "9c3c4857a39da5ff5fab89487bac1fdff4f1e909ec8c6c5b13a93261f7a8061c",
+            "sha256": "a37ea59e863b4c1fd95ead6a905f7ddb461f7d90d4f30d2d76bcbb2ae9588b1d",
+            "version": "LLD 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1) (compatible with GNU linkers)"
+          },
+          "llvm_profdata": {
+            "path_sha256": "213773f99dbc150206a8c6e50fafdeca64a8767bc375be28381ccd7c6d54efc9",
+            "resolved_path_sha256": "213773f99dbc150206a8c6e50fafdeca64a8767bc375be28381ccd7c6d54efc9",
+            "sha256": "6c01285b1300829f46d0cb4bcb304b1fbac23c32ad138044d61a7a016b66ea8c",
+            "version": "LLVM (http://llvm.org/):\n  LLVM version 22.1.8\n  Optimized build."
+          },
+          "python": {
+            "path_sha256": "31f2aee4e71d21fbe5cf8b01ff0e069b9275f58929596ceb00d14d90e3e16cd6",
+            "resolved_path_sha256": "f0d7a494a3f776233427cb85a7e198c7cf4913b50a203c6febc678cc4f5bf265",
+            "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+            "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+          },
+          "readelf": {
+            "path_sha256": "7a7a265f134067847de93586a016adee943a0a84afc95fbd3fb69a7999debc79",
+            "resolved_path_sha256": "c93c385b3e81c7e434315c3be332f6490eece8da0b2257fd7d17f4a547b980b5",
+            "sha256": "b48f244581a13e9dc20f2a4760a3e4236e9752e251553b6b33e566809fd469c9",
+            "version": "GNU readelf (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty."
+          }
+        }
+      },
+      "replay": {
+        "attempt_id": "8b38e8e70dd046e59268965a32ce366e",
+        "baseline": {
+          "build_id": "3ef66b1ba8c643813c801223d7fa5ab96de7d45d",
+          "elf_sha256": "04251802fc541b060e453e3234834f2a0c43b3ac19b6b4313a2ea0b0f7b70a21",
+          "exec_sections": {
+            ".fini": [
+              5892,
+              13
+            ],
+            ".init": [
+              5864,
+              27
+            ],
+            ".plt": [
+              5920,
+              32
+            ],
+            ".text": [
+              5584,
+              279
+            ]
+          },
+          "map_sha256": "e0a5c22b2bd1073c06494dba6bec80f061ab3b9ba7b47b19a1b2359b2a4a0ca4",
+          "response_sha256": "fca4ab47d5ee7eb4da800f36bec19dc215d863bd2f7d3d163cb8eb57b1990b34",
+          "used_order_sha256": null
+        },
+        "dependency_lock_sha256": "c38b2c949817913a5fe48ac51fd007a3571c6b2600136de2f9430941293ba60c",
+        "generation_sha256": "e09828dd493e9d9596d86a1d4c4959d62518eb3b99ef3139e14fdd004e61f50a",
+        "layout_sha256": "161245c8a3ecf999ce08dabd3f066ef88e31e274d20c162b25ec240239a0ae70",
+        "ordered": {
+          "build_id": "b2c3b87afa9f6361e4ac6c56672c95ac0b0449a9",
+          "elf_sha256": "06736c4fba89e8959b8d46f19732a2c75c82272c89193f4590d8968c6ea10076",
+          "exec_sections": {
+            ".fini": [
+              5896,
+              13
+            ],
+            ".init": [
+              5868,
+              27
+            ],
+            ".plt": [
+              5920,
+              32
+            ],
+            ".text": [
+              5584,
+              284
+            ]
+          },
+          "map_sha256": "2b4e51f86e24e773b2089e2907c65e93769c047177a9ecc95822f118055e517f",
+          "response_sha256": "fca4ab47d5ee7eb4da800f36bec19dc215d863bd2f7d3d163cb8eb57b1990b34",
+          "used_order_sha256": "301ff105ff3fe4d98398c6d80f99050d4356c0e1b66f16f18a195c9d62b1e611"
+        }
+      }
+    },
+    "ffmpeg-google": {
+      "generation": {
+        "coverage": {
+          "categories": {
+            "INCLUDED": 205,
+            "RELEASE_INLINE_ONLY_VERIFIED": 7
+          },
+          "identity_match_pct": 96.69811320754717,
+          "known_training_byte_coverage_pct": 99.34686475369442,
+          "known_training_union_bytes": 152189,
+          "observed_identities": 212,
+          "original_outline_match_count": 205,
+          "selected_identities": 205,
+          "selected_training_union_bytes": 151195,
+          "sortable_identity_count": 205,
+          "sortable_identity_coverage_pct": 100.0,
+          "verified_inline_exclusions": 7
+        },
+        "dependency_lock_sha256": "f2d773087b64f419fba5d821a440bc58f6159c5835409e33f87e93af6eaf8509",
+        "dso_name": "libavcodec.so.62",
+        "generation_id": "a3cb241852f944ea80a32ed1733836b6",
+        "generator": {
+          "adapter_sha256": "9cdabaf94f8113a067c4b33158f4e0b5b39c55384176322872936280eb552890",
+          "generator_id": "chromium-cluster-v1+lexical-cluster-tie-v1",
+          "license_sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b",
+          "method": "google",
+          "size_map": null,
+          "upstream_sha256": "fdc8620a709c8e84c7fbfb827fe4247b64a640d19a4dc83b9e08e20c8b640db3"
+        },
+        "inputs": {
+          "closure_sha256": "8b88f37b105125dc19323a6b4823bf9ecf5eaa15d2ba0a905316d0c9cbaaf569",
+          "manifest_sha256": "ec6786841779fcc08388a3b64547315fe38ecca9c8491d281042c4bf2a48ad8a",
+          "release": {
+            "build_id": "b35fb549ecbeb77bb1f6c5b23000cecabe6ad3ad",
+            "elf_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+            "map_sha256": "6f18a11e59234b023ccce41b47e85f356a90e039c1de1ecf1d83b3f6e1aca3e7"
+          },
+          "strategy": "google",
+          "training": {
+            "build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+            "elf_sha256": "5cd155ba9a444d39b0f6ba343c7d43dd7d6f23b289f98ba785abcba07463003a",
+            "map_sha256": "009454694eaec92faaac3917d48c892eda9f9965a2dd925e6bd58c026ea586d0"
+          }
+        },
+        "outputs": {
+          "coverage.json": "f47cff9d36a089258ecd306beec217085adab6d3b603c27e8580dc6f78746f68",
+          "dependency-lock.json": "f2d773087b64f419fba5d821a440bc58f6159c5835409e33f87e93af6eaf8509",
+          "identity-proofs.json": "4c144fa683592e90f59f86c9805ec03b513eba3c4f36c9d057c485a37a13a032",
+          "identity.tsv": "94c8cc190690be3e6a6cb988da6d46fbbd28ca5492d6f99588cd60e65d407afb",
+          "native.order": "0d641933a6fbd6b5bfae5642ba8100355707eb7cee2ed3d60ec62ee62434889e",
+          "release.order": "73f506e2f431bb09f49ed4a649cbc4892debd01cb18660a820226641f8f8afc7"
+        },
+        "profile": {
+          "format": "profdata",
+          "merge_options": [
+            "--num-threads=1",
+            "--temporal-profile-trace-reservoir-size=2",
+            "--temporal-profile-max-trace-length=212"
+          ],
+          "profile_sha256": "cd1d54b5f56379a44e71edcbad4fa3a577362fb6c5a559f05f97ce9b7495492b",
+          "source": "EXTERNAL_DECLARED",
+          "trace_sequence_sha256": "e765d0bbd4d5d862ae9fe1685794b75c01e0c0e90058280f0f37265c1484e7cb",
+          "traces": [
+            {
+              "build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+              "collection_id": "standalone-retained-b0d9dbf552fcd951ab759570263b521f8baaf8184f86d1f8610a3f957840ccb7",
+              "length": 212,
+              "process_instance_sha256": "df40a6cb99c3b26b29a52418a744ca69939e8c9303665255d9dd0e071b85cc53",
+              "raw_profile_sha256": "7a3e7e15a7c8bc2c70c4bee4746658ff2b8aa066e63ed01682149ab1a4e023b8",
+              "raw_trace_index": 0,
+              "run_id": "1",
+              "scenario": "training-a",
+              "trace_index": 0,
+              "trace_sequence_sha256": "a7d378a9d639139e92f39357706740738583c6f4340f5d4e2b7b68fe24a50481",
+              "weight": 1
+            },
+            {
+              "build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+              "collection_id": "standalone-retained-b0d9dbf552fcd951ab759570263b521f8baaf8184f86d1f8610a3f957840ccb7",
+              "length": 212,
+              "process_instance_sha256": "01a7ec93e64b94859a75da96e0635464e31bdf66acaae77ae3ce79519b070245",
+              "raw_profile_sha256": "13f7b8c10f1b0f69fb56d4483ecb7c95a5e7caa493d2a46e831575df4b3c52f5",
+              "raw_trace_index": 0,
+              "run_id": "2",
+              "scenario": "training-b",
+              "trace_index": 1,
+              "trace_sequence_sha256": "7d49a9fd5f053edf1424e3510ec81ec4d1f5e81856a56026d283ad65ae0f841e",
+              "weight": 1
+            }
+          ]
+        },
+        "repeat": {
+          "independent_runs": 2,
+          "native_sha256": "0d641933a6fbd6b5bfae5642ba8100355707eb7cee2ed3d60ec62ee62434889e",
+          "release_sha256": "73f506e2f431bb09f49ed4a649cbc4892debd01cb18660a820226641f8f8afc7"
+        },
+        "response_sha256": "6286009022f4500324539ab1606f0d8d693543a5dcb57eebaf549f67f8365816",
+        "status": "PASS",
+        "tools": {
+          "lld": {
+            "path_sha256": "1cfe608884c06a614652ebd81c07d3d8fee2772d417913ac4309286ffb9319e1",
+            "resolved_path_sha256": "9c3c4857a39da5ff5fab89487bac1fdff4f1e909ec8c6c5b13a93261f7a8061c",
+            "sha256": "a37ea59e863b4c1fd95ead6a905f7ddb461f7d90d4f30d2d76bcbb2ae9588b1d",
+            "version": "LLD 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1) (compatible with GNU linkers)"
+          },
+          "llvm_profdata": {
+            "path_sha256": "213773f99dbc150206a8c6e50fafdeca64a8767bc375be28381ccd7c6d54efc9",
+            "resolved_path_sha256": "213773f99dbc150206a8c6e50fafdeca64a8767bc375be28381ccd7c6d54efc9",
+            "sha256": "6c01285b1300829f46d0cb4bcb304b1fbac23c32ad138044d61a7a016b66ea8c",
+            "version": "LLVM (http://llvm.org/):\n  LLVM version 22.1.8\n  Optimized build."
+          },
+          "python": {
+            "path_sha256": "31f2aee4e71d21fbe5cf8b01ff0e069b9275f58929596ceb00d14d90e3e16cd6",
+            "resolved_path_sha256": "f0d7a494a3f776233427cb85a7e198c7cf4913b50a203c6febc678cc4f5bf265",
+            "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+            "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+          },
+          "readelf": {
+            "path_sha256": "7a7a265f134067847de93586a016adee943a0a84afc95fbd3fb69a7999debc79",
+            "resolved_path_sha256": "c93c385b3e81c7e434315c3be332f6490eece8da0b2257fd7d17f4a547b980b5",
+            "sha256": "b48f244581a13e9dc20f2a4760a3e4236e9752e251553b6b33e566809fd469c9",
+            "version": "GNU readelf (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty."
+          }
+        }
+      },
+      "replay": {
+        "attempt_id": "27e2640ea9f84ba49ea9a57e0a42709f",
+        "baseline": {
+          "build_id": "b35fb549ecbeb77bb1f6c5b23000cecabe6ad3ad",
+          "elf_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+          "exec_sections": {
+            ".fini": [
+              674076,
+              13
+            ],
+            ".init": [
+              674048,
+              27
+            ],
+            ".plt": [
+              674096,
+              2816
+            ],
+            ".text": [
+              210256,
+              463791
+            ]
+          },
+          "map_sha256": "6f18a11e59234b023ccce41b47e85f356a90e039c1de1ecf1d83b3f6e1aca3e7",
+          "response_sha256": "6286009022f4500324539ab1606f0d8d693543a5dcb57eebaf549f67f8365816",
+          "used_order_sha256": null
+        },
+        "dependency_lock_sha256": "f2d773087b64f419fba5d821a440bc58f6159c5835409e33f87e93af6eaf8509",
+        "generation_sha256": "ba893eafe6aec8f9b7588a455b6fdd97fc4faae196de2fed49b0e93ce45b2c71",
+        "layout_sha256": "972c3362fc93202f0cc0c9415d5e1f035e4beaa540066c800298376cd9425cb0",
+        "ordered": {
+          "build_id": "44eadc8f820b73480317a652f7b2a9343112c09e",
+          "elf_sha256": "d4a07ab5de171480ccdc0c21755c5dab22d7c1b56e2a70c27bdd05dc47b22f5d",
+          "exec_sections": {
+            ".fini": [
+              674124,
+              13
+            ],
+            ".init": [
+              674096,
+              27
+            ],
+            ".plt": [
+              674144,
+              2816
+            ],
+            ".text": [
+              210256,
+              463839
+            ]
+          },
+          "map_sha256": "6d4541cff9ec9b172f8187f3832cc20f87b7fca5092d265c4d6c0062f88547f9",
+          "response_sha256": "6286009022f4500324539ab1606f0d8d693543a5dcb57eebaf549f67f8365816",
+          "used_order_sha256": "73f506e2f431bb09f49ed4a649cbc4892debd01cb18660a820226641f8f8afc7"
+        }
+      }
+    },
+    "ffmpeg-llvm-bp": {
+      "generation": {
+        "coverage": {
+          "categories": {
+            "INCLUDED": 205,
+            "RELEASE_INLINE_ONLY_VERIFIED": 7
+          },
+          "identity_match_pct": 96.69811320754717,
+          "known_training_byte_coverage_pct": 99.34686475369442,
+          "known_training_union_bytes": 152189,
+          "observed_identities": 212,
+          "original_outline_match_count": 205,
+          "selected_identities": 205,
+          "selected_training_union_bytes": 151195,
+          "sortable_identity_count": 205,
+          "sortable_identity_coverage_pct": 100.0,
+          "verified_inline_exclusions": 7
+        },
+        "dependency_lock_sha256": "d7980b748075fa7634ffce88bc4996dd69f5dd4a15d7251c8b41aae4b10cb19c",
+        "dso_name": "libavcodec.so.62",
+        "generation_id": "978aa74896a64699a230f2d9e79a465d",
+        "generator": {
+          "generator_id": "llvm-profdata-22.1.8-order",
+          "method": "llvm-bp",
+          "tool_sha256": "6c01285b1300829f46d0cb4bcb304b1fbac23c32ad138044d61a7a016b66ea8c"
+        },
+        "inputs": {
+          "closure_sha256": "8b88f37b105125dc19323a6b4823bf9ecf5eaa15d2ba0a905316d0c9cbaaf569",
+          "manifest_sha256": "51f39007d468072ce0cacc97858f54204480ae977ddc458e691828017ca3d755",
+          "release": {
+            "build_id": "b35fb549ecbeb77bb1f6c5b23000cecabe6ad3ad",
+            "elf_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+            "map_sha256": "6f18a11e59234b023ccce41b47e85f356a90e039c1de1ecf1d83b3f6e1aca3e7"
+          },
+          "strategy": "llvm-bp",
+          "training": {
+            "build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+            "elf_sha256": "5cd155ba9a444d39b0f6ba343c7d43dd7d6f23b289f98ba785abcba07463003a",
+            "map_sha256": "009454694eaec92faaac3917d48c892eda9f9965a2dd925e6bd58c026ea586d0"
+          }
+        },
+        "outputs": {
+          "coverage.json": "f47cff9d36a089258ecd306beec217085adab6d3b603c27e8580dc6f78746f68",
+          "dependency-lock.json": "d7980b748075fa7634ffce88bc4996dd69f5dd4a15d7251c8b41aae4b10cb19c",
+          "identity-proofs.json": "4c144fa683592e90f59f86c9805ec03b513eba3c4f36c9d057c485a37a13a032",
+          "identity.tsv": "f89f9ff1213e102b6d6225ed657d8c7b5ef8f4b06d2317964eeee926335ae8d1",
+          "native.order": "4dd2792b3c96f9997957f9d4252509e55ae6e995e02f5583edb5a0afcd1be831",
+          "release.order": "de82761e81d1eda0b9de82e098fc6092207df283704dbac9624992fa82cbb3de"
+        },
+        "profile": {
+          "format": "profraw",
+          "merge_options": [
+            "--num-threads=1",
+            "--temporal-profile-trace-reservoir-size=2",
+            "--temporal-profile-max-trace-length=212"
+          ],
+          "profile_sha256": "cd1d54b5f56379a44e71edcbad4fa3a577362fb6c5a559f05f97ce9b7495492b",
+          "source": "EXTERNAL_DECLARED",
+          "trace_sequence_sha256": "e765d0bbd4d5d862ae9fe1685794b75c01e0c0e90058280f0f37265c1484e7cb",
+          "traces": [
+            {
+              "build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+              "collection_id": "standalone-retained-b0d9dbf552fcd951ab759570263b521f8baaf8184f86d1f8610a3f957840ccb7",
+              "length": 212,
+              "process_instance_sha256": "df40a6cb99c3b26b29a52418a744ca69939e8c9303665255d9dd0e071b85cc53",
+              "raw_profile_sha256": "7a3e7e15a7c8bc2c70c4bee4746658ff2b8aa066e63ed01682149ab1a4e023b8",
+              "raw_trace_index": 0,
+              "run_id": "1",
+              "scenario": "training-a",
+              "trace_index": 0,
+              "trace_sequence_sha256": "a7d378a9d639139e92f39357706740738583c6f4340f5d4e2b7b68fe24a50481",
+              "weight": 1
+            },
+            {
+              "build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+              "collection_id": "standalone-retained-b0d9dbf552fcd951ab759570263b521f8baaf8184f86d1f8610a3f957840ccb7",
+              "length": 212,
+              "process_instance_sha256": "01a7ec93e64b94859a75da96e0635464e31bdf66acaae77ae3ce79519b070245",
+              "raw_profile_sha256": "13f7b8c10f1b0f69fb56d4483ecb7c95a5e7caa493d2a46e831575df4b3c52f5",
+              "raw_trace_index": 0,
+              "run_id": "2",
+              "scenario": "training-b",
+              "trace_index": 1,
+              "trace_sequence_sha256": "7d49a9fd5f053edf1424e3510ec81ec4d1f5e81856a56026d283ad65ae0f841e",
+              "weight": 1
+            }
+          ]
+        },
+        "repeat": {
+          "independent_runs": 2,
+          "native_sha256": "4dd2792b3c96f9997957f9d4252509e55ae6e995e02f5583edb5a0afcd1be831",
+          "release_sha256": "de82761e81d1eda0b9de82e098fc6092207df283704dbac9624992fa82cbb3de"
+        },
+        "response_sha256": "6286009022f4500324539ab1606f0d8d693543a5dcb57eebaf549f67f8365816",
+        "status": "PASS",
+        "tools": {
+          "lld": {
+            "path_sha256": "1cfe608884c06a614652ebd81c07d3d8fee2772d417913ac4309286ffb9319e1",
+            "resolved_path_sha256": "9c3c4857a39da5ff5fab89487bac1fdff4f1e909ec8c6c5b13a93261f7a8061c",
+            "sha256": "a37ea59e863b4c1fd95ead6a905f7ddb461f7d90d4f30d2d76bcbb2ae9588b1d",
+            "version": "LLD 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1) (compatible with GNU linkers)"
+          },
+          "llvm_profdata": {
+            "path_sha256": "213773f99dbc150206a8c6e50fafdeca64a8767bc375be28381ccd7c6d54efc9",
+            "resolved_path_sha256": "213773f99dbc150206a8c6e50fafdeca64a8767bc375be28381ccd7c6d54efc9",
+            "sha256": "6c01285b1300829f46d0cb4bcb304b1fbac23c32ad138044d61a7a016b66ea8c",
+            "version": "LLVM (http://llvm.org/):\n  LLVM version 22.1.8\n  Optimized build."
+          },
+          "python": {
+            "path_sha256": "31f2aee4e71d21fbe5cf8b01ff0e069b9275f58929596ceb00d14d90e3e16cd6",
+            "resolved_path_sha256": "f0d7a494a3f776233427cb85a7e198c7cf4913b50a203c6febc678cc4f5bf265",
+            "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+            "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+          },
+          "readelf": {
+            "path_sha256": "7a7a265f134067847de93586a016adee943a0a84afc95fbd3fb69a7999debc79",
+            "resolved_path_sha256": "c93c385b3e81c7e434315c3be332f6490eece8da0b2257fd7d17f4a547b980b5",
+            "sha256": "b48f244581a13e9dc20f2a4760a3e4236e9752e251553b6b33e566809fd469c9",
+            "version": "GNU readelf (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty."
+          }
+        }
+      },
+      "replay": {
+        "attempt_id": "e0cbe433c1a746eb826d62bae39b77aa",
+        "baseline": {
+          "build_id": "b35fb549ecbeb77bb1f6c5b23000cecabe6ad3ad",
+          "elf_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+          "exec_sections": {
+            ".fini": [
+              674076,
+              13
+            ],
+            ".init": [
+              674048,
+              27
+            ],
+            ".plt": [
+              674096,
+              2816
+            ],
+            ".text": [
+              210256,
+              463791
+            ]
+          },
+          "map_sha256": "6f18a11e59234b023ccce41b47e85f356a90e039c1de1ecf1d83b3f6e1aca3e7",
+          "response_sha256": "6286009022f4500324539ab1606f0d8d693543a5dcb57eebaf549f67f8365816",
+          "used_order_sha256": null
+        },
+        "dependency_lock_sha256": "d7980b748075fa7634ffce88bc4996dd69f5dd4a15d7251c8b41aae4b10cb19c",
+        "generation_sha256": "e5bee3ab249167996d657645c7b90b6c99289c4d3141f3b41df7279fc9138036",
+        "layout_sha256": "6e237625a7265420238d5c9b2863e6c6e4c6dfc4ec1bab00a7cde6ca60136dcb",
+        "ordered": {
+          "build_id": "f41e0b74332f6d9f28b1e106a119c089177c2179",
+          "elf_sha256": "13f30f9516a266b5a6e53ecdce102ef2699f46feb6e1a4d206036bc2fa3adfad",
+          "exec_sections": {
+            ".fini": [
+              674124,
+              13
+            ],
+            ".init": [
+              674096,
+              27
+            ],
+            ".plt": [
+              674144,
+              2816
+            ],
+            ".text": [
+              210256,
+              463839
+            ]
+          },
+          "map_sha256": "21be66ad62e86e67810f670ad5e3b6002781b49e542a53fec36afb8c770ae398",
+          "response_sha256": "6286009022f4500324539ab1606f0d8d693543a5dcb57eebaf549f67f8365816",
+          "used_order_sha256": "de82761e81d1eda0b9de82e098fc6092207df283704dbac9624992fa82cbb3de"
+        }
+      }
+    }
+  },
+  "redaction": "Process-instance strings and local paths replaced with SHA256.",
+  "schema": "generic-orderfile-receipt-public-v1"
+}

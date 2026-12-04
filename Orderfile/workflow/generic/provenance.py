@@ -43,11 +43,13 @@ def descriptor(path):
     return {"path": str(path.absolute()), "sha256": sha(path)}
 
 
-def command(argv, *, cwd=None):
+def command(argv, *, cwd=None, input_text=None, seed=None):
     blocked = {"LD_PRELOAD", "LD_LIBRARY_PATH", "LD_AUDIT", "LD_DEBUG", "LLVM_PROFILE_FILE"}
     env = {k: v for k, v in os.environ.items() if k not in blocked}
     env["LC_ALL"] = "C"
-    result = subprocess.run([str(a) for a in argv], cwd=cwd, env=env, text=True, capture_output=True)
+    if seed is not None:
+        env["PYTHONHASHSEED"] = str(seed)
+    result = subprocess.run([str(a) for a in argv], cwd=cwd, env=env, text=True, input=input_text, capture_output=True)
     need(result.returncode == 0, f"{Path(argv[0]).name} exit {result.returncode}: {result.stderr.strip()}")
     return result
 

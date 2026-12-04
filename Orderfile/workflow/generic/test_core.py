@@ -72,8 +72,15 @@ def integrations(demo, other, out):
             source=job["release"]["objects"][1]["tu"]["source"]), "TU dependency evidence")
         mutation("wrong_map", lambda job: job["release"].update(map=job["training"]["map"]),
                  "Map does not contain")
-        mutation("duplicate_profile_path", lambda job: job["profile"]["inputs"][1].update(
-            artifact=job["profile"]["inputs"][0]["artifact"]), "repeated path")
+        def duplicate_path(job):
+            collection = read(Path(job["profile"]["collection"]["path"]))
+            collection["records"][1]["raw"] = collection["records"][0]["raw"]
+            collection["records"][1]["raw_profile_sha256"] = collection["records"][0]["raw_profile_sha256"]
+            duplicate = folder/"duplicate.json"
+            write(duplicate, collection)
+            job["profile"]["collection"] = descriptor(duplicate)
+
+        mutation("duplicate_profile_path", duplicate_path, "duplicate acquisition raw")
 
         copied = folder/"stale"
         shutil.copytree(demo/"llvm-bp", copied)

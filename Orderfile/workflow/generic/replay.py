@@ -53,8 +53,8 @@ def link(tool, root, folder, name, order=None):
             "exec_sections": sections}
 
 
-def abi(elf):
-    text = command(["readelf", "--wide", "--dyn-syms", "--dynamic", elf]).stdout
+def abi(elf, readelf):
+    text = command([readelf, "--wide", "--dyn-syms", "--dynamic", elf]).stdout
     entries = sorted((size, typ, bind, visibility, "UND" if sec == "UND" else "DEF", name)
                      for size, typ, bind, visibility, sec, name in SYMBOL.findall(text) if name)
     need(entries and "Dynamic section" in text, "cannot read the ELF dynamic ABI")
@@ -81,10 +81,10 @@ def places(folder, name, order):
     return spans
 
 
-def layout(root, name, order):
+def layout(root, name, order, readelf):
     base, variant = root/"baseline", root/"ordered"
-    abi_ref = abi(base/name)
-    need(abi_ref == abi(variant/name), "dynamic ABI or dependency signature changed")
+    abi_ref = abi(base/name, readelf)
+    need(abi_ref == abi(variant/name, readelf), "dynamic ABI or dependency signature changed")
     before, after = places(base, name, order), places(variant, name, order)
     by_section = defaultdict(list)
     for (original, _, _), (placed, address, _) in zip(before, after, strict=True):

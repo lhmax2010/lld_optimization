@@ -1,0 +1,150 @@
+{
+  "dso": "libroutecraft.so",
+  "raw_sha256": [
+    "73f05fc1574e3e16b31a0458b5d31ce91c634304dd335d9ed509d29812524b1f",
+    "027f4d5eecd607521cd7151fccce7ffd7b6c96a8fcc72908849881e024b90820"
+  ],
+  "release_build_id": "7cad35bb0cbf9f80315a4c4468a27f96026c9ffb",
+  "release_objects_directory": "production-units",
+  "runtime_performance": "NOT_MEASURED",
+  "source_directory": "language",
+  "status": "PASS",
+  "strategies": {
+    "google": {
+      "coverage": {
+        "categories": {
+          "INCLUDED": 6
+        },
+        "identity_match_pct": 100.0,
+        "known_training_byte_coverage_pct": 100.0,
+        "known_training_union_bytes": 192,
+        "observed_identities": 6,
+        "original_outline_match_count": 6,
+        "selected_identities": 6,
+        "selected_training_union_bytes": 192,
+        "sortable_identity_count": 6,
+        "sortable_identity_coverage_pct": 100.0,
+        "verified_inline_exclusions": 0
+      },
+      "layout": {
+        "abi_sha256": "dde59c97be134c2faca4a12dd24e799a4e3e8b5cfe33703dd61cad51155072b0",
+        "addresses_changed": 6,
+        "counts_by_output_section": {
+          ".text": 6
+        },
+        "elf_sha256": {
+          "baseline": "089e9c73b1e80746c3f19875a6063ba3cc346193bc72e07f0894c42edfbcafc9",
+          "ordered": "238bee3dbb83707d82a76f80809c2636c162691c1919b8e7dcdce80e44d2094a"
+        },
+        "map_sha256": {
+          "baseline": "53df3cd416f8cfe5d3b0aa1d021f4dbe98f51d58dbe561929a8c03087936f9b8",
+          "ordered": "7241ef3cf9c0e9bc3c98c204e72597459a952402b3581e1c6ffc7863c6cd4841"
+        },
+        "placed_ranks": 6,
+        "ranked_virtual_pages": {
+          "baseline": {
+            "4096": 1,
+            "65536": 1
+          },
+          "ordered": {
+            "4096": 1,
+            "65536": 1
+          }
+        }
+      },
+      "oracle": {
+        "baseline": {
+          "held-out": "46 34",
+          "train-east": "19",
+          "train-west": "36"
+        },
+        "ordered": {
+          "held-out": "46 34",
+          "train-east": "19",
+          "train-west": "36"
+        }
+      },
+      "outputs": {
+        "coverage.json": "2e7bf6638492eb1cb09d5f1a4eb5bb883ae8192f2567aadd1aa2a72ff8b76f6d",
+        "dependency-lock.json": "6a1f6395e213949e0bda73d820c1fe4d9cff5b319072f4d965a105189919a5da",
+        "identity-proofs.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "identity.tsv": "5bda928fdd0d5df5ee030072255e4012eece59caa8f5975b6716681578407b41",
+        "native.order": "e8c1155b9948420bd413ddfc3d9cf890ce18a90f0973717e02f9485e8334f655",
+        "release.order": "5fe34575f0d4dc5f9d323bcdb59eae65823f6d7194b816e7c38b5fc245dde14f"
+      },
+      "profile_sha256": "ddb3cddc3f35c23ac839120bde73daed90fc45e2aba8c7959bfba90bce18dfc5",
+      "trace_sequence_sha256": "aebfc504bef7ede4c91bdecdd573409c0009f5f0ad009674f7a79f0f50dc2a43"
+    },
+    "llvm-bp": {
+      "coverage": {
+        "categories": {
+          "INCLUDED": 6
+        },
+        "identity_match_pct": 100.0,
+        "known_training_byte_coverage_pct": 100.0,
+        "known_training_union_bytes": 192,
+        "observed_identities": 6,
+        "original_outline_match_count": 6,
+        "selected_identities": 6,
+        "selected_training_union_bytes": 192,
+        "sortable_identity_count": 6,
+        "sortable_identity_coverage_pct": 100.0,
+        "verified_inline_exclusions": 0
+      },
+      "layout": {
+        "abi_sha256": "dde59c97be134c2faca4a12dd24e799a4e3e8b5cfe33703dd61cad51155072b0",
+        "addresses_changed": 6,
+        "counts_by_output_section": {
+          ".text": 6
+        },
+        "elf_sha256": {
+          "baseline": "089e9c73b1e80746c3f19875a6063ba3cc346193bc72e07f0894c42edfbcafc9",
+          "ordered": "238bee3dbb83707d82a76f80809c2636c162691c1919b8e7dcdce80e44d2094a"
+        },
+        "map_sha256": {
+          "baseline": "53df3cd416f8cfe5d3b0aa1d021f4dbe98f51d58dbe561929a8c03087936f9b8",
+          "ordered": "7241ef3cf9c0e9bc3c98c204e72597459a952402b3581e1c6ffc7863c6cd4841"
+        },
+        "placed_ranks": 6,
+        "ranked_virtual_pages": {
+          "baseline": {
+            "4096": 1,
+            "65536": 1
+          },
+          "ordered": {
+            "4096": 1,
+            "65536": 1
+          }
+        }
+      },
+      "oracle": {
+        "baseline": {
+          "held-out": "46 34",
+          "train-east": "19",
+          "train-west": "36"
+        },
+        "ordered": {
+          "held-out": "46 34",
+          "train-east": "19",
+          "train-west": "36"
+        }
+      },
+      "outputs": {
+        "coverage.json": "2e7bf6638492eb1cb09d5f1a4eb5bb883ae8192f2567aadd1aa2a72ff8b76f6d",
+        "dependency-lock.json": "ed18d9b66f9bec8a6b6f27b8f47866db0415391185f593851976494ffbdcafe4",
+        "identity-proofs.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "identity.tsv": "5bda928fdd0d5df5ee030072255e4012eece59caa8f5975b6716681578407b41",
+        "native.order": "42fbeab4c8a3ee87d78b782c5b14b8be928e590898fd3ba12bf0f2847492a8a2",
+        "release.order": "5fe34575f0d4dc5f9d323bcdb59eae65823f6d7194b816e7c38b5fc245dde14f"
+      },
+      "profile_sha256": "ddb3cddc3f35c23ac839120bde73daed90fc45e2aba8c7959bfba90bce18dfc5",
+      "trace_sequence_sha256": "aebfc504bef7ede4c91bdecdd573409c0009f5f0ad009674f7a79f0f50dc2a43"
+    }
+  },
+  "tool_hashes": {
+    "lld": "a37ea59e863b4c1fd95ead6a905f7ddb461f7d90d4f30d2d76bcbb2ae9588b1d",
+    "llvm_profdata": "6c01285b1300829f46d0cb4bcb304b1fbac23c32ad138044d61a7a016b66ea8c"
+  },
+  "training_build_id": "d165304b622537db0f284971bfbc66bd3f0a82e2",
+  "training_objects_directory": "instrumented-units"
+}

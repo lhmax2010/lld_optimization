@@ -1,0 +1,150 @@
+{
+  "dso": "survey-release.bin",
+  "raw_sha256": [
+    "9973078e33c1181ee3a72bf0b9d95555c5365898995fb2e6ba8d995d2d785ee8",
+    "a22b8eed2a494135e7ba91067242cde0b350d1df92a4b3a91411b9f8dec1853c"
+  ],
+  "release_build_id": "195cb1a96beb81019c2c8574ad8ffce0d4cd7fc2",
+  "release_objects_directory": "obj/deploy",
+  "runtime_performance": "NOT_MEASURED",
+  "source_directory": "revised-source",
+  "status": "PASS",
+  "strategies": {
+    "google": {
+      "coverage": {
+        "categories": {
+          "INCLUDED": 6
+        },
+        "identity_match_pct": 100.0,
+        "known_training_byte_coverage_pct": 100.0,
+        "known_training_union_bytes": 192,
+        "observed_identities": 6,
+        "original_outline_match_count": 6,
+        "selected_identities": 6,
+        "selected_training_union_bytes": 192,
+        "sortable_identity_count": 6,
+        "sortable_identity_coverage_pct": 100.0,
+        "verified_inline_exclusions": 0
+      },
+      "layout": {
+        "abi_sha256": "b5c76ea636a65a9b255a5184dfb2bb817d0f7116d5b9fd383ea4583e29d001fd",
+        "addresses_changed": 6,
+        "counts_by_output_section": {
+          ".text": 6
+        },
+        "elf_sha256": {
+          "baseline": "3c3100114f4dfd38b61bde5bb62f4fac5e7c6f980b2b0dfb3dd22a99f625acdd",
+          "ordered": "849b87b9b2b26a5af2aee3c06f130a8643c0446600af9815b71a27d972876e5d"
+        },
+        "map_sha256": {
+          "baseline": "b0032bfa82f66cff81c20dd48c38297dfc5aaaf1548e05fc158cda775885d05f",
+          "ordered": "8c1dc7824cd35e636ead58080c94a179f9629d417affc0a521dcf8548c0bc75f"
+        },
+        "placed_ranks": 6,
+        "ranked_virtual_pages": {
+          "baseline": {
+            "4096": 1,
+            "65536": 1
+          },
+          "ordered": {
+            "4096": 1,
+            "65536": 1
+          }
+        }
+      },
+      "oracle": {
+        "baseline": {
+          "held-out": "46 34",
+          "train-east": "19",
+          "train-west": "36"
+        },
+        "ordered": {
+          "held-out": "46 34",
+          "train-east": "19",
+          "train-west": "36"
+        }
+      },
+      "outputs": {
+        "coverage.json": "2e7bf6638492eb1cb09d5f1a4eb5bb883ae8192f2567aadd1aa2a72ff8b76f6d",
+        "dependency-lock.json": "867819709c837ff6a1ece2309bfb4ce244174349dcc85aba2d690a99b0a8bfcf",
+        "identity-proofs.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "identity.tsv": "0706847fbdff2b0241384b0a12eea67e9b2ef3ccbdd7ea78c98449aef3eb4404",
+        "native.order": "243159ded393da19ea7ece2041a450873df82241e673b46c7691ee95cdab52df",
+        "release.order": "fe94c374748e690fc5d408e0dbfd07444de0b2a86d9b30d31cfa0780b209a516"
+      },
+      "profile_sha256": "9787368bf19b2ea81783095c14148f1d023228828c4a36291d2e0268d436b794",
+      "trace_sequence_sha256": "92f12d5bf7b0f268ede686223103dde0ec0dd91c053a751920b2a53f4399ef52"
+    },
+    "llvm-bp": {
+      "coverage": {
+        "categories": {
+          "INCLUDED": 6
+        },
+        "identity_match_pct": 100.0,
+        "known_training_byte_coverage_pct": 100.0,
+        "known_training_union_bytes": 192,
+        "observed_identities": 6,
+        "original_outline_match_count": 6,
+        "selected_identities": 6,
+        "selected_training_union_bytes": 192,
+        "sortable_identity_count": 6,
+        "sortable_identity_coverage_pct": 100.0,
+        "verified_inline_exclusions": 0
+      },
+      "layout": {
+        "abi_sha256": "b5c76ea636a65a9b255a5184dfb2bb817d0f7116d5b9fd383ea4583e29d001fd",
+        "addresses_changed": 6,
+        "counts_by_output_section": {
+          ".text": 6
+        },
+        "elf_sha256": {
+          "baseline": "3c3100114f4dfd38b61bde5bb62f4fac5e7c6f980b2b0dfb3dd22a99f625acdd",
+          "ordered": "d7326163615bba2fdd51c258cc68b984ace85d87977b060b7128b4cf7a1e5550"
+        },
+        "map_sha256": {
+          "baseline": "b0032bfa82f66cff81c20dd48c38297dfc5aaaf1548e05fc158cda775885d05f",
+          "ordered": "08f4fe955338d14379993e5cb3b4fea58156a7806175bd48427882fa1d6f2d7f"
+        },
+        "placed_ranks": 6,
+        "ranked_virtual_pages": {
+          "baseline": {
+            "4096": 1,
+            "65536": 1
+          },
+          "ordered": {
+            "4096": 1,
+            "65536": 1
+          }
+        }
+      },
+      "oracle": {
+        "baseline": {
+          "held-out": "46 34",
+          "train-east": "19",
+          "train-west": "36"
+        },
+        "ordered": {
+          "held-out": "46 34",
+          "train-east": "19",
+          "train-west": "36"
+        }
+      },
+      "outputs": {
+        "coverage.json": "2e7bf6638492eb1cb09d5f1a4eb5bb883ae8192f2567aadd1aa2a72ff8b76f6d",
+        "dependency-lock.json": "911428cb2133c8264adec6a6a5ac18639c7fb93817748b5282e5455aca91a161",
+        "identity-proofs.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "identity.tsv": "44457200c0b6da5d11f9792b08710c313f455d135d619bfcd017a369f0028b0b",
+        "native.order": "dac16ebab30ff7ca2ba43469077de3821497e31ec61dbf170a8a9fd8365b90b8",
+        "release.order": "259aa0f52745edb9683953f7288207f090f7955864b0caaf37c687395c10f38c"
+      },
+      "profile_sha256": "9787368bf19b2ea81783095c14148f1d023228828c4a36291d2e0268d436b794",
+      "trace_sequence_sha256": "92f12d5bf7b0f268ede686223103dde0ec0dd91c053a751920b2a53f4399ef52"
+    }
+  },
+  "tool_hashes": {
+    "lld": "a37ea59e863b4c1fd95ead6a905f7ddb461f7d90d4f30d2d76bcbb2ae9588b1d",
+    "llvm_profdata": "6c01285b1300829f46d0cb4bcb304b1fbac23c32ad138044d61a7a016b66ea8c"
+  },
+  "training_build_id": "30c8b83a23b30237eee29bb857b0c4a3829c9d23",
+  "training_objects_directory": "obj/probe"
+}

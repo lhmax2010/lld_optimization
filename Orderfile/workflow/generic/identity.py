@@ -22,16 +22,17 @@ def image(path, kind):
         elf.data.close()
 
 
-def functions(path, names):
+def functions(path, names, *, include_unsized=False):
     elf = ELF(path)
     try:
         values = defaultdict(set)
         for symbol in elf.symbols(wanted=names) or []:
-            if (symbol.type == 2 and symbol.size and 0 < symbol.section < len(elf.sections)
+            if ((symbol.type == 2 or include_unsized and symbol.type == 0)
+                    and (symbol.size or include_unsized) and 0 < symbol.section < len(elf.sections)
                     and elf.sections[symbol.section].flags & 4):
                 sec = elf.sections[symbol.section]
                 start = elf.code_address(symbol)
-                if sec.address <= start and start + symbol.size <= sec.address + sec.size:
+                if sec.address <= start < sec.address + sec.size and start + symbol.size <= sec.address + sec.size:
                     values[symbol.name].add((sec.name, start, symbol.size))
         return values
     finally:
@@ -58,14 +59,17 @@ def build(root, data):
     elf, link_map = (artifact(root, data[key]) for key in ("elf", "map"))
     bid, sections = image(elf, 3)
     need(bid and bid == data["build_id"], "ELF Build ID differs from manifest")
-    objects = {}
+    objects, files = {}, {"elf": elf, "map": link_map}
     for row in data["objects"]:
         label, path = row["map_label"], artifact(root, row["object"])
         image(path, 1)
         need(label and label not in objects, "duplicate or missing Map object label")
+        i = len(objects)
+        files.update({f"object:{i}": path, f"source:{i}": artifact(root, row["tu"]["source"]),
+                      f"depfile:{i}": artifact(root, row["tu"]["depfile"])})
         objects[label] = {"path": path, "sha256": row["object"]["sha256"], "tu": checked_tu(root, path, row["tu"])}
     need(objects, "no ET_REL input objects")
-    return {"elf": elf, "map": link_map, "build_id": bid, "sections": sections, "objects": objects}
+    return {"elf": elf, "map": link_map, "build_id": bid, "sections": sections, "objects": objects, "files": files}
 
 
 def owned_rows(record):
@@ -93,15 +97,16 @@ def owned_functions(record, names):
                     end = row.address + offset
                     if section == sec and offset + size <= row.size and (row.output, end, size) in final[name]:
                         cwd, source, tu = obj["tu"]
-                        verified[name].add((cwd, source, tu, label, row.output, end, size))
+                        verified[name].add((cwd, source, tu, label, row.output, end, size, row.input))
     return final, verified
 
 
-def project(order, training, release):
+def project(order, training, release, proofs=None):
     """Project only after the generator has ranked the complete training identities."""
     plain = {full.rsplit(";", 1)[-1] for full in order}
     training_elf, train = owned_functions(training, plain)
     release_elf, base = owned_functions(release, plain)
+    proofs = proofs or {}
     output, rows, counts = [], [], Counter()
     known, selected = set(), set()
     assigned, sites = set(), set()
@@ -133,13 +138,20 @@ def project(order, training, release):
                     status = "DUPLICATE_RELEASE_RANK"
                 elif next(iter(r))[4:6] in sites:
                     status = "ALIAS_OR_SHARED_ADDRESS"
+        proof = proofs.get(full)
+        if proof and status in ("NO_TRAINING_OUTLINE", "NO_RELEASE_OUTLINE"):
+            status, tu = proof["verdict"], proof["logical_tu"]
+            if status == "TRAINING_INLINE_TO_RELEASE_OUTLINE_VERIFIED":
+                if name in assigned or next(iter(r))[4:6] in sites:
+                    status = "ALIAS_OR_SHARED_ADDRESS"
+        included = status in ("INCLUDED", "TRAINING_INLINE_TO_RELEASE_OUTLINE_VERIFIED")
         if len(training_elf[name]) == 1:
             _, start, size = next(iter(training_elf[name]))
             span = (start, start+size)
             known.add(span)
-            if status == "INCLUDED":
+            if included:
                 selected.add(span)
-        if status == "INCLUDED":
+        if included:
             output.append(name)
             assigned.add(name)
             sites.add(next(iter(r))[4:6])
@@ -147,7 +159,11 @@ def project(order, training, release):
         counts[status] += 1
     known_bytes = sum(b-a for a, b in combine_ranges(known))
     selected_bytes = sum(b-a for a, b in combine_ranges(selected))
-    coverage = {"observed_identities": len(order), "selected_identities": len(output),
+    excluded = counts.get("RELEASE_INLINE_ONLY_VERIFIED", 0)
+    sortable = len(order)-excluded
+    coverage = {"verified_inline_exclusions": excluded, "sortable_identity_count": sortable,
+                "sortable_identity_coverage_pct": 100*len(output)/sortable if sortable else None,
+                "observed_identities": len(order), "selected_identities": len(output),
                 "identity_match_pct": 100*len(output)/len(order),
                 "known_training_union_bytes": known_bytes, "selected_training_union_bytes": selected_bytes,
                 "known_training_byte_coverage_pct": 100*selected_bytes/known_bytes if known_bytes else None,

@@ -9,6 +9,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from core import SCHEMA
+from capture import COLLECTION, EXTERNAL, index_map, record
 from identity import image, parse_map
 from provenance import command, descriptor, need, read, sha, write
 
@@ -57,7 +58,7 @@ def ffmpeg_oracle(plan, source, replay):
     return reference
 
 
-def compare(source, out, fresh):
+def compare(source, out, allow_new_inputs):
     sys.path.insert(0, str(STANDALONE))
     from check_freeze import RetainedInputs
 
@@ -78,7 +79,7 @@ def compare(source, out, fresh):
          and sha(baseline/DSO) == baselink["elf_sha256"] and sha(baseline/"link.map") == baselink["map_sha256"]
          and sha(release/"codec-repro.tar") == read(release/"build.json")["link_evidence_sha256"],
          "local Standalone receipts differ from their artifacts")
-    if not fresh:
+    if not allow_new_inputs:
         need(frozen["merged"]["sha256"] == sha(pinned)
              and frozen["baseline_link"]["elf_sha256"] == sha(baseline/DSO)
              and frozen["baseline_link"]["map_sha256"] == sha(baseline/"link.map")
@@ -89,16 +90,26 @@ def compare(source, out, fresh):
             "training": side(training, src, training/"libavcodec"/DSO, training/"codec.map"),
             "release": {**side(release, src, baseline/DSO, baseline/"link.map"),
                         "closure": descriptor(release/"codec-repro.tar")},
-            "permitted_exclusions": ["NO_TRAINING_OUTLINE", "NO_RELEASE_OUTLINE"]}
-    histories = []
+            "identity_proofs": {"training_root": str(training), "release_root": str(release)}}
+    if not allow_new_inputs:
+        plan["identity_proofs"]["reference"] = descriptor(STANDALONE/"evidence/freeze/INLINE_ONLY_PROOF.json")
+    capture_receipt = raw_dir/"manifest.json"
+    collection_id = "standalone-retained-"+sha(capture_receipt)
     inputs = []
-    for row in read(raw_dir/"manifest.json")["profiles"]:
+    for row in read(capture_receipt)["profiles"]:
         raw = raw_dir/row["path"]
         need(sha(raw) == row["sha256"], "retained raw differs from its collection lock")
-        origin = {"run": str(row["run"]), "scenario": row["scenario"],
-                  "process": raw.stem.rsplit("-", 1)[1]}
-        histories.append(origin)
-        inputs.append({"artifact": descriptor(raw), "traces": [origin]})
+        existing_name_pid = raw.stem.rsplit("-", 1)[1]
+        need(existing_name_pid.isdecimal(), "retained runtime filename has no process ID")
+        capture = record(llvm/"bin/llvm-profdata", raw, row["build_id"], collection_id, str(row["run"]),
+                         "runtime-filename-pid:"+existing_name_pid, row["scenario"])
+        inputs.append({**capture, "origin_evidence": [descriptor(capture_receipt),
+                       descriptor(source/"logs"/f"collect-{row['scenario']}.log")]})
+    collection = out/"collection.json"
+    write(collection, {"schema": COLLECTION, "source": EXTERNAL, "collection_id": collection_id,
+                       "build_id": plan["training"]["build_id"], "records": inputs})
+    index = out/"index.json"
+    write(index, index_map(collection, pinned, inputs))
     v1 = out/"fresh-standalone"
     v1.mkdir()
     shutil.copyfile(source/"workspace.json", v1/"workspace.json")
@@ -113,35 +124,42 @@ def compare(source, out, fresh):
     result = {}
     for method in ("llvm-bp", "google"):
         config, work = out/f"{method}.json", out/f"generic-{method}"
-        profile = {"collector": "LLVM_TEMPORAL_RUNTIME", "format": "profraw", "inputs": inputs}
+        profile = {"format": "profraw", "collection": descriptor(collection)}
         if method == "google":
-            profile.update(format="profdata", inputs=[{"artifact": descriptor(pinned), "traces": histories}])
+            profile.update(format="profdata", indexed=descriptor(pinned), index=descriptor(index))
         write(config, {**plan, "strategy": method, "profile": profile})
         for step in ("generate", "replay", "verify"):
             print(command([sys.executable, "-B", HERE.parent/"core.py", step, "--manifest", config, "--out", work]).stdout.strip())
-        fresh = work/"generation"
+        generated = work/"generation"
         standalone = out/f"standalone-{method}"
-        for generic, original in (("native.order", "libavcodec.native.order"), ("release.order", "libavcodec.order")):
-            need((fresh/generic).read_bytes() == (standalone/original).read_bytes(), "fresh Generation parity differs")
-        need((fresh/"identity.tsv").read_text().splitlines()[1:] ==
-             (standalone/"identity.tsv").read_text().splitlines()[1:], "identity rows differ from freshly generated Standalone")
-        generation = read(fresh/"generation.json")
+        parity = {key: "BYTE_IDENTICAL" if (generated/generic).read_bytes() == (standalone/original).read_bytes()
+                  else "STABLE_TIE_BREAK_DIFFERS"
+                  for key, generic, original in (("native_order", "native.order", "libavcodec.native.order"),
+                                                ("release_order", "release.order", "libavcodec.order"))}
+        need(method != "llvm-bp" or set(parity.values()) == {"BYTE_IDENTICAL"}, "LLVM BP parity differs")
+        old_identity = {tuple(line.split("\t")[:2]) for line in (standalone/"identity.tsv").read_text().splitlines()[1:]
+                        if line.split("\t")[2] == "INCLUDED"}
+        new_identity = {tuple(line.split("\t")[:2]) for line in (generated/"identity.tsv").read_text().splitlines()[1:]
+                        if line.split("\t")[2] == "INCLUDED"}
+        need(old_identity == new_identity, "original exact-outline bindings differ")
+        generation = read(generated/"generation.json")
         old_receipt = read(standalone/"manifest.json")
         need(generation["profile"]["profile_sha256"] == old_receipt["profile_sha256"], "merged Profile bytes differ")
         oracle = ffmpeg_oracle(old, source, work/"replay")
-        result[method] = {"function_oracle": oracle, "native_order": "BYTE_IDENTICAL", "release_order": "BYTE_IDENTICAL",
-                          "identity_rows": "BYTE_IDENTICAL", "output_sha256": generation["outputs"],
+        result[method] = {"function_oracle": oracle, **parity, "identity_outline_set": "EXACT",
+                          "output_sha256": generation["outputs"], "capture": generation["profile"],
+                          "generator": generation["generator"], "repeat": generation["repeat"],
                           "standalone_manifest_sha256": sha(standalone/"manifest.json"),
-                          "generic_manifest_sha256": sha(fresh/"generation.json"),
+                          "generic_manifest_sha256": sha(generated/"generation.json"),
                           "coverage": generation["coverage"], "layout": read(work/"replay/layout.json"),
                           "trace_sequence_sha256": generation["profile"]["trace_sequence_sha256"]}
     write(out/"receipt.json", {"status": "PASS", "modes": result, "profile_sha256": sha(pinned),
-                              "raw_sha256": [row["artifact"]["sha256"] for row in inputs],
+                              "raw_sha256": [row["raw_profile_sha256"] for row in inputs],
                               "release_closure_sha256": plan["release"]["closure"]["sha256"],
                               "training_build_id": plan["training"]["build_id"],
                               "release_build_id": plan["release"]["build_id"],
                               "standalone_baseline": "29c0414f78dafceeaa00bbe2048be5bc23ba99db",
-                              "input_selection": "NEW_STANDALONE_INPUTS" if fresh else "FROZEN_STANDALONE_INPUTS",
+                              "input_selection": "NEW_STANDALONE_INPUTS" if allow_new_inputs else "FROZEN_STANDALONE_INPUTS",
                               "function_test": "PASS_LOADED_CODEC_AND_EXISTING_I420_ORACLE"})
 
 
