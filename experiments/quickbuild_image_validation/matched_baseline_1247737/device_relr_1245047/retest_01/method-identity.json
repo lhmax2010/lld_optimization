@@ -1,0 +1,15 @@
+{
+  "g0_capture_sha256": "7cee6bd6034386bb4d5d92b2ccb289558484db8dfef177bb576905113eec4c77",
+  "g0_analyze_sha256": "e3d732737a5266dce7965186dc55263235da9bf0663680ff5387da3ecca23fed",
+  "g0_exact_baseline_script_match": true,
+  "g0_wait_between_snapshots_s": 8,
+  "g0_idle_preflight_wait_s": 5,
+  "probe_tool_sha256": "0de539f0d07a32c57dd6956fb4c71547dc1ca1499e268271baddad69f74be6d1",
+  "probe_timeout_s": 25,
+  "probe_child_deadline_s": 15,
+  "probe_child_kill_escalation_s": 2,
+  "performance_trials_per_component": 3,
+  "memory_trials_per_component": 3,
+  "performance_and_memory_separate": true,
+  "retest_additional_guard": "boot ID, hardware identity digest, HDMI state and virtual size before and after each probe; outside timed child workload"
+}

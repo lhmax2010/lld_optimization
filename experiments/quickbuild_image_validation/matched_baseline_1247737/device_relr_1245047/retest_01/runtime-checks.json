@@ -1,0 +1,18 @@
+{
+  "probe_trials_passed": 12,
+  "probe_child_reaped_and_absent": true,
+  "performance_major_faults_all_zero": true,
+  "lwe_loader_rounds_passed": 3,
+  "lwe_expected_error_path_passed": true,
+  "nsjail_help_exit_code": 0,
+  "nsjail_basic_exit_code": 0,
+  "nsjail_basic_child_pids_left": 0,
+  "g0_first_set": "INVALID_FOR_STABLE_COHORT: homescreen renderD128 maps/smaps drift in snapshot 2",
+  "g0_repeat_set": "VALID: 49 matched stable processes",
+  "root_off_final_uid": 5001,
+  "postcheck_test_processes_seen": 0,
+  "preexisting_boot_service_failure": "privilege-checker-integrity.service: /opt/dbspace/.policy.db restore failed",
+  "baseline_service_status": "UNKNOWN",
+  "new_test_window_journal_error": "none observed in warning log; boot warnings remain",
+  "security_no_regression": "BLOCKED"
+}

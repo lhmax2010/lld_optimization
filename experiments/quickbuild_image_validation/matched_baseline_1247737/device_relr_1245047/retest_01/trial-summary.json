@@ -1,0 +1,37 @@
+{
+  "geocoding_perf_n": 3,
+  "geocoding_memory_n": 3,
+  "lwe_perf_n": 3,
+  "lwe_memory_n": 3,
+  "geocoding_load_us": [
+    10220.871000001,
+    11074.370000188,
+    10344.945000043
+  ],
+  "geocoding_load_us_median": 10344.945000043,
+  "geocoding_target_pss_kib": [
+    1600,
+    1600,
+    1600
+  ],
+  "geocoding_target_private_dirty_kib": [
+    1524,
+    1524,
+    1524
+  ],
+  "lwe_load_us": [
+    171445.574000018,
+    172392.758999877,
+    173378.574000026
+  ],
+  "lwe_target_pss_kib": [
+    2904,
+    2904,
+    2904
+  ],
+  "lwe_target_private_dirty_kib": [
+    672,
+    672,
+    672
+  ]
+}

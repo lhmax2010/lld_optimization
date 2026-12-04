@@ -1,0 +1,16 @@
+{
+  "device": "192.168.108.25:26101",
+  "build_id": "tizen-unified-toolchain_20261201.090353",
+  "boot_id": "407f250e-39c5-45c3-b249-b9e365753a56",
+  "hardware_identity_sha256": "cacc8d80707ac1a4d2ae4394fe7f9ff313de5364455156ae61a19ee62530c3e2",
+  "arch": "armv7l",
+  "kernel": "6.12.80-arm-rpi4-v7l",
+  "page_size": 4096,
+  "hdmi": "connected/enabled",
+  "fb0_virtual_size": "3840x2160",
+  "refresh_rate": "UNKNOWN: connected Baseline did not record",
+  "pre_post_identity_same": true,
+  "device_elf_hashes_matched_previous_candidate_record": true,
+  "probe_hash_matched_baseline": true,
+  "uid_restored": 5001
+}

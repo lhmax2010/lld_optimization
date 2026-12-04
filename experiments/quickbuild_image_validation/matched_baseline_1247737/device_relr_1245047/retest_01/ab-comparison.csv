@@ -1,0 +1,46 @@
+group,metric,unit,baseline_raw,candidate_raw,baseline_median,candidate_median,delta,change_pct,baseline_range,candidate_range,interpretation
+idle,stable_cohort_processes,count,49;49;49,49;49;49,49,49,0,0.000,49..49,49..49,identity-matched cohort; system causal attribution blocked
+idle,cohort_pss_kib,KiB,214647;214861;215165,213631;213811;214111,214861,213811,-1050,-0.489,214647..215165,213631..214111,descriptive only; UI workload and security-service baseline not established
+idle,cohort_private_dirty_kib,KiB,172348;172564;172868,173996;174176;174476,172564,174176,1612,0.934,172348..172868,173996..174476,descriptive only; UI workload and security-service baseline not established
+idle,cohort_shared_clean_kib,KiB,155652;155652;155652,153232;153232;153232,155652,153232,-2420,-1.555,155652..155652,153232..153232,descriptive only; UI workload and security-service baseline not established
+idle,cohort_code_rss_kib,KiB,150076;150076;150076,148200;148200;148200,150076,148200,-1876,-1.250,150076..150076,148200..148200,descriptive only; UI workload and security-service baseline not established
+idle,cohort_swap_pss_kib,KiB,704;704;704,724;724;724,704,724,20,2.841,704..704,724..724,descriptive only; UI workload and security-service baseline not established
+idle,mem_available_kib,KiB,7084536;7081608;7077356,6878928;6888500;6817332,7081608,6878928,-202680,-2.862,7077356..7084536,6817332..6888500,descriptive only; includes cache and kernel/GPU effects
+idle_coreclr,mapped_processes,count,3;3;3,3;3;3,3,3,0,0.000,3..3,3..3,mapped file observation; code residency and startup state may differ
+idle_coreclr,pss_kib,KiB,1184;1184;1184,335;335;335,1184,335,-849,-71.706,1184..1184,335..335,mapped file observation; code residency and startup state may differ
+idle_coreclr,rss_kib,KiB,1852;1852;1852,828;828;828,1852,828,-1024,-55.292,1852..1852,828..828,mapped file observation; code residency and startup state may differ
+idle_coreclr,private_dirty_kib,KiB,84;84;84,76;76;76,84,76,-8,-9.524,84..84,76..76,mapped file observation; code residency and startup state may differ
+idle_coreclr,shared_clean_kib,KiB,520;520;520,276;276;276,520,276,-244,-46.923,520..520,276..276,mapped file observation; code residency and startup state may differ
+idle_coreclr,code_rss_kib,KiB,1124;1124;1124,228;228;228,1124,228,-896,-79.715,1124..1124,228..228,mapped file observation; code residency and startup state may differ
+idle_coreclr,swap_pss_kib,KiB,0;0;0,0;0;0,0,0,0,UNKNOWN,0..0,0..0,mapped file observation; code residency and startup state may differ
+idle_clrjit,mapped_processes,count,3;3;3,3;3;3,3,3,0,0.000,3..3,3..3,mapped file observation; code residency and startup state may differ
+idle_clrjit,pss_kib,KiB,1214;1214;1214,111;111;111,1214,111,-1103,-90.857,1214..1214,111..111,mapped file observation; code residency and startup state may differ
+idle_clrjit,rss_kib,KiB,1416;1416;1416,348;348;348,1416,348,-1068,-75.424,1416..1416,348..348,mapped file observation; code residency and startup state may differ
+idle_clrjit,private_dirty_kib,KiB,0;0;0,0;0;0,0,0,0,UNKNOWN,0..0,0..0,mapped file observation; code residency and startup state may differ
+idle_clrjit,shared_clean_kib,KiB,224;224;224,276;276;276,224,276,52,23.214,224..224,276..276,mapped file observation; code residency and startup state may differ
+idle_clrjit,code_rss_kib,KiB,1240;1240;1240,264;264;264,1240,264,-976,-78.710,1240..1240,264..264,mapped file observation; code residency and startup state may differ
+idle_clrjit,swap_pss_kib,KiB,0;0;0,0;0;0,0,0,0,UNKNOWN,0..0,0..0,mapped file observation; code residency and startup state may differ
+load_geocoding,load_us,µs,15013.981;15265.407;14657.87,10220.871;11074.37;10344.945,15013.981,10344.945,-4669.036,-31.098,14657.87..15265.407,10220.871..11074.37,three target-resident trials; zero major faults on both sides
+load_geocoding,loader_cpu_us,µs,15047;15292;14687,10248;11051;10316,15047,10316,-4731,-31.441,14687..15292,10248..11051,three target-resident trials; zero major faults on both sides
+load_geocoding,minor_faults,count,1543;1543;1543,799;799;799,1543,799,-744,-48.218,1543..1543,799..799,three target-resident trials; zero major faults on both sides
+load_geocoding,major_faults,count,0;0;0,0;0;0,0,0,0,UNKNOWN,0..0,0..0,three target-resident trials; zero major faults on both sides
+memory_geocoding,process_pss_kib,KiB,8107;8107;8107,5130;5121;5121,8107,5121,-2986,-36.832,8107..8107,5121..5130,separate memory process; target mapping is the local RELR exposure
+memory_geocoding,process_rss_kib,KiB,9452;9452;9452,6480;6480;6480,9452,6480,-2972,-31.443,9452..9452,6480..6480,separate memory process; target mapping is the local RELR exposure
+memory_geocoding,process_private_dirty_kib,KiB,3320;3320;3320,3320;3320;3320,3320,3320,0,0.000,3320..3320,3320..3320,separate memory process; target mapping is the local RELR exposure
+memory_geocoding,process_swap_pss_kib,KiB,0;0;0,0;0;0,0,0,0,UNKNOWN,0..0,0..0,separate memory process; target mapping is the local RELR exposure
+memory_geocoding,geocoding_pss_kib,KiB,4576;4576;4576,1600;1600;1600,4576,1600,-2976,-65.035,4576..4576,1600..1600,separate memory process; target mapping is the local RELR exposure
+memory_geocoding,geocoding_rss_kib,KiB,4576;4576;4576,1600;1600;1600,4576,1600,-2976,-65.035,4576..4576,1600..1600,separate memory process; target mapping is the local RELR exposure
+memory_geocoding,geocoding_private_dirty_kib,KiB,1524;1524;1524,1524;1524;1524,1524,1524,0,0.000,1524..1524,1524..1524,separate memory process; target mapping is the local RELR exposure
+memory_geocoding,geocoding_code_rss_kib,KiB,8;8;8,12;12;12,8,12,4,50.000,8..8,12..12,separate memory process; target mapping is the local RELR exposure
+load_lwe,load_us,µs,176631.741;177040.574;178196.185,171445.574;172392.759;173378.574,177040.574,172392.759,-4647.815,-2.625,176631.741..178196.185,171445.574..173378.574,three target-resident trials; zero major faults on both sides
+load_lwe,loader_cpu_us,µs,174008;175434;176532,169792;170587;171684,175434,170587,-4847,-2.763,174008..176532,169792..171684,three target-resident trials; zero major faults on both sides
+load_lwe,minor_faults,count,3888;3888;3888,3563;3563;3563,3888,3563,-325,-8.359,3888..3888,3563..3563,three target-resident trials; zero major faults on both sides
+load_lwe,major_faults,count,0;0;0,0;0;0,0,0,0,UNKNOWN,0..0,0..0,three target-resident trials; zero major faults on both sides
+memory_lwe,process_pss_kib,KiB,12273;12148;11581,11250;11250;11250,12148,11250,-898,-7.392,11581..12273,11250..11250,separate memory process; target mapping is the local RELR exposure
+memory_lwe,process_rss_kib,KiB,15024;15024;15024,13684;13684;13684,15024,13684,-1340,-8.919,15024..15024,13684..13684,separate memory process; target mapping is the local RELR exposure
+memory_lwe,process_private_dirty_kib,KiB,3240;3240;3240,3260;3260;3260,3240,3260,20,0.617,3240..3240,3260..3260,separate memory process; target mapping is the local RELR exposure
+memory_lwe,process_swap_pss_kib,KiB,0;0;0,0;0;0,0,0,0,UNKNOWN,0..0,0..0,separate memory process; target mapping is the local RELR exposure
+memory_lwe,lwe_pss_kib,KiB,4036;4036;4036,2904;2904;2904,4036,2904,-1132,-28.048,4036..4036,2904..2904,separate memory process; target mapping is the local RELR exposure
+memory_lwe,lwe_rss_kib,KiB,4036;4036;4036,2904;2904;2904,4036,2904,-1132,-28.048,4036..4036,2904..2904,separate memory process; target mapping is the local RELR exposure
+memory_lwe,lwe_private_dirty_kib,KiB,672;672;672,672;672;672,672,672,0,0.000,672..672,672..672,separate memory process; target mapping is the local RELR exposure
+memory_lwe,lwe_code_rss_kib,KiB,1856;1856;1856,1932;1932;1932,1856,1932,76,4.095,1856..1856,1932..1932,separate memory process; target mapping is the local RELR exposure

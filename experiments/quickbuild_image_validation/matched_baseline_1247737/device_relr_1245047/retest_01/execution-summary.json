@@ -1,0 +1,171 @@
+{
+  "device": "192.168.108.25:26101",
+  "identity": {
+    "hashes": {
+      "/opt/usr/home/owner/media/lld-baseline-1247737-2c/pilot_probe": "0de539f0d07a32c57dd6956fb4c71547dc1ca1499e268271baddad69f74be6d1",
+      "/usr/lib/libgeocoding.so.7.0": "5b042fedccf728e4548df2ec8196857b9cc02de243e252ff832aaf5e7b96a7c4",
+      "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so": "9a0a2097a62f4b167fbb35d29b25c4c1565e9315f50d1d100e33024aca2998cd"
+    },
+    "boot_id": "407f250e-39c5-45c3-b249-b9e365753a56",
+    "hardware_identity_sha256": "cacc8d80707ac1a4d2ae4394fe7f9ff313de5364455156ae61a19ee62530c3e2",
+    "display": "HDMI-A-1 connected/enabled; fb0 3840x2160"
+  },
+  "trials": [
+    {
+      "trial": "geocoding-perf-00.local",
+      "mode": "perf",
+      "status": {
+        "child": 22049,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 70.758
+      }
+    },
+    {
+      "trial": "geocoding-perf-01.local",
+      "mode": "perf",
+      "status": {
+        "child": 22082,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 80.954
+      }
+    },
+    {
+      "trial": "geocoding-perf-02.local",
+      "mode": "perf",
+      "status": {
+        "child": 22126,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 65.628
+      }
+    },
+    {
+      "trial": "lwe-perf-00.local",
+      "mode": "perf",
+      "status": {
+        "child": 22183,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 214.087
+      }
+    },
+    {
+      "trial": "lwe-perf-01.local",
+      "mode": "perf",
+      "status": {
+        "child": 22217,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 223.26
+      }
+    },
+    {
+      "trial": "lwe-perf-02.local",
+      "mode": "perf",
+      "status": {
+        "child": 22261,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 224.622
+      }
+    },
+    {
+      "trial": "geocoding-memory-00.local",
+      "mode": "memory",
+      "status": {
+        "child": 22307,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 110.374
+      }
+    },
+    {
+      "trial": "geocoding-memory-01.local",
+      "mode": "memory",
+      "status": {
+        "child": 22351,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 111.89
+      }
+    },
+    {
+      "trial": "geocoding-memory-02.local",
+      "mode": "memory",
+      "status": {
+        "child": 22392,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 103.917
+      }
+    },
+    {
+      "trial": "lwe-memory-00.local",
+      "mode": "memory",
+      "status": {
+        "child": 22441,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 335.397
+      }
+    },
+    {
+      "trial": "lwe-memory-01.local",
+      "mode": "memory",
+      "status": {
+        "child": 22485,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 336.901
+      }
+    },
+    {
+      "trial": "lwe-memory-02.local",
+      "mode": "memory",
+      "status": {
+        "child": 22518,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 341.209
+      }
+    }
+  ]
+}

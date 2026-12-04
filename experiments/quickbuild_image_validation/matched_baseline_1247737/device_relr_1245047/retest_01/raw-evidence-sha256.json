@@ -1,0 +1,135 @@
+{
+  "note": "Full raw device evidence remains inside workspace. Public GitHub commit includes selected derived CSV/JSON and hashes only.",
+  "files": [
+    {
+      "path": "g0/snapshot-1.txt.gz",
+      "bytes": 759053,
+      "sha256": "91a7df9a15f5c27689de0972d8eeed8d1a77094f7208c9a44d140f3ff371fb15"
+    },
+    {
+      "path": "g0/snapshot-2.txt.gz",
+      "bytes": 756524,
+      "sha256": "ca20c86c76147006d35f6d8c9aa11656b06359371b342c3d15d35f910bffc60a"
+    },
+    {
+      "path": "g0/snapshot-3.txt.gz",
+      "bytes": 756706,
+      "sha256": "b8f9a09d2da4cedc657065c3b058b044192a2db7afe84e0c348d58d68b12a92c"
+    },
+    {
+      "path": "g0_repeat/snapshot-1.txt.gz",
+      "bytes": 757121,
+      "sha256": "ebf5e4d5c5825c7fc0b1b3426cb95a952deb652f3701acd091430dfc5a19ff68"
+    },
+    {
+      "path": "g0_repeat/snapshot-2.txt.gz",
+      "bytes": 757495,
+      "sha256": "68f36c0a925c369965803c6ba1e8ce1e62b83059e679e2f247faf6d03f64dbde"
+    },
+    {
+      "path": "g0_repeat/snapshot-3.txt.gz",
+      "bytes": 757329,
+      "sha256": "b15c27b251d5429c75ac685ed0921221d7ea2189197dfbb12f19fab18aeb1b25"
+    },
+    {
+      "path": "geocoding-memory-00.local.local.txt",
+      "bytes": 197447,
+      "sha256": "d44101e42a443d2c6ebd9318fbbd45d93632bacb19d61906995afccf3e2b1b3e"
+    },
+    {
+      "path": "geocoding-memory-01.local.local.txt",
+      "bytes": 197446,
+      "sha256": "ddcf4f074ae21b3ceb5b44253ec7c573511d69b67bd0fc5fad372975e9f0ff01"
+    },
+    {
+      "path": "geocoding-memory-02.local.local.txt",
+      "bytes": 197447,
+      "sha256": "9d252df54a1f2054a15564ef2caa2b58ee2608b30724775ae5e7faa588b62bf4"
+    },
+    {
+      "path": "geocoding-perf-00.local.local.txt",
+      "bytes": 37667,
+      "sha256": "06c1393da4c0022bbeaf86cf0ec6f7f3a20f1d95d2d399e432bf6a050bfbdaa6"
+    },
+    {
+      "path": "geocoding-perf-01.local.local.txt",
+      "bytes": 37666,
+      "sha256": "f375b3426e8d4e624351d31eb335e60cab0fbee64ccaba78f57685ce320bb494"
+    },
+    {
+      "path": "geocoding-perf-02.local.local.txt",
+      "bytes": 37667,
+      "sha256": "2061656e4429ef72b009ffc0d6846ef0b8126a5951359affc5a92a0afc300708"
+    },
+    {
+      "path": "journal-warnings-root.local.txt",
+      "bytes": 4747,
+      "sha256": "6d1964ade4f681a6438ba34f8005efbcbcad4a93c47289abe557f82483312443"
+    },
+    {
+      "path": "lwe-loader-smoke.local.txt",
+      "bytes": 425,
+      "sha256": "e76e17d222f1e02dd8ec3fad2467b2485d2d44970308289603d22379eb5af8b5"
+    },
+    {
+      "path": "lwe-memory-00.local.local.txt",
+      "bytes": 527915,
+      "sha256": "451ac21332fea436a9f153509628d5016010c15d3d50720801e158a5a976b7df"
+    },
+    {
+      "path": "lwe-memory-01.local.local.txt",
+      "bytes": 527915,
+      "sha256": "56680734625c4f4ba88288efd6c3f57fc61250142804a80c2878be63e76bf266"
+    },
+    {
+      "path": "lwe-memory-02.local.local.txt",
+      "bytes": 527915,
+      "sha256": "a48b4175fbe0323e6f1487a115e4f1c6540230832c7b88d928d4d154c1121ca8"
+    },
+    {
+      "path": "lwe-perf-00.local.local.txt",
+      "bytes": 68420,
+      "sha256": "bb7009169f1c66f9c1853e0a746db6e3bafe79c2d8f7967a3f46b8edf4503b6a"
+    },
+    {
+      "path": "lwe-perf-01.local.local.txt",
+      "bytes": 68418,
+      "sha256": "ade436822010baed33f61f61e86dd5d388c021853003bed2d0413a7024937784"
+    },
+    {
+      "path": "lwe-perf-02.local.local.txt",
+      "bytes": 68421,
+      "sha256": "1fb52546954e6a11a3b1347de58cf9bc9b1c664d5600754de62f3b28c8ad32bb"
+    },
+    {
+      "path": "nsjail-basic.local.txt",
+      "bytes": 1027,
+      "sha256": "c5f97a5723a7346a665eabdbec5a94a2d538d5d3c85106712d1c219e7a4fcdd6"
+    },
+    {
+      "path": "nsjail-help.local.txt",
+      "bytes": 11452,
+      "sha256": "ba8e66e86c8f4afe72c6088e091ba3ea2a7a16851a0f3e6f39b751997e485eb9"
+    },
+    {
+      "path": "postcheck-raw.local.txt",
+      "bytes": 11339,
+      "sha256": "47b9526ed01fcd95d93a23b1504e163ffde58b19208249fab0e9e831a20e61f6"
+    },
+    {
+      "path": "preflight-raw.local.txt",
+      "bytes": 2471,
+      "sha256": "984894a57aedf05db0627f6ec62ca2265cacf553219250fd77b360314339d69a"
+    },
+    {
+      "path": "root-off-after-journal.local.txt",
+      "bytes": 36,
+      "sha256": "6667042b629240d444116555b8f98368ba464e672980623c2dbdb02741c0089d"
+    },
+    {
+      "path": "security-service-journal.local.txt",
+      "bytes": 2587,
+      "sha256": "f1168607115f48f2da9573995cd0b706d8188a3ea6259d147e878bdbb70cfe0b"
+    }
+  ]
+}
