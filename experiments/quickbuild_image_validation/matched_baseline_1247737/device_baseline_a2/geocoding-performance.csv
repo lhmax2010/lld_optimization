@@ -1,0 +1,4 @@
+phase,trial,pid,load_us,loader_user_us,loader_system_us,loader_cpu_us,minor_faults,major_faults,load_bias,target_path,target_file_pages,cached_pages_before,supervisor_wall_ms,exit_code,raw_file
+performance,geocoding-perf-00.local.local,8223,25990.203999982,9046.0,16994.0,26040.0,1543,0,0xb5e70000,/usr/lib/libgeocoding.so.7.0,1645,1645,206.392,0,geocoding-perf-00.local.local.txt
+performance,geocoding-perf-01.local.local,8267,15491.537000003,0.0,15485.0,15485.0,1543,0,0xb5e80000,/usr/lib/libgeocoding.so.7.0,1645,1645,79.917,0,geocoding-perf-01.local.local.txt
+performance,geocoding-perf-02.local.local,8311,14798.203999987,1768.0,13030.0,14798.0,1543,0,0xb5db0000,/usr/lib/libgeocoding.so.7.0,1645,1645,81.542,0,geocoding-perf-02.local.local.txt

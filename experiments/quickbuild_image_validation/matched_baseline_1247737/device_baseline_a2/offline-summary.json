@@ -1,0 +1,129 @@
+{
+  "idle_medians": {
+    "A1": {
+      "pss_kib": 214861,
+      "private_dirty_kib": 172564,
+      "shared_clean_kib": 155652,
+      "code_rss_kib": 150076,
+      "swap_pss_kib": 704,
+      "mem_available_kib": 7081608
+    },
+    "RELR": {
+      "pss_kib": 213811,
+      "private_dirty_kib": 174176,
+      "shared_clean_kib": 153232,
+      "code_rss_kib": 148200,
+      "swap_pss_kib": 724,
+      "mem_available_kib": 6878928
+    },
+    "A2": {
+      "pss_kib": 212029,
+      "private_dirty_kib": 172024,
+      "shared_clean_kib": 141496,
+      "code_rss_kib": 138008,
+      "swap_pss_kib": 712,
+      "mem_available_kib": 6916584
+    }
+  },
+  "target_pss": {
+    "A1": {
+      "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so": 1184,
+      "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so": 1214,
+      "/usr/apps/org.tizen.homescreen/lib/libapp.so": 5040,
+      "/usr/apps/org.tizen.homescreen/lib/libflutter_engine.so": 2708
+    },
+    "RELR": {
+      "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so": 335,
+      "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so": 111,
+      "/usr/apps/org.tizen.homescreen/lib/libapp.so": 5488,
+      "/usr/apps/org.tizen.homescreen/lib/libflutter_engine.so": 2620
+    },
+    "A2": {
+      "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so": 364,
+      "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so": 126,
+      "/usr/apps/org.tizen.homescreen/lib/libapp.so": 5532,
+      "/usr/apps/org.tizen.homescreen/lib/libflutter_engine.so": 2596
+    }
+  },
+  "meminfo_medians": {
+    "A1": {
+      "MemTotal": 8117400,
+      "MemFree": 7008080,
+      "MemAvailable": 7081608,
+      "Buffers": 6404,
+      "Cached": 578808,
+      "SwapCached": 0,
+      "Active": 245608,
+      "Inactive": 70836,
+      "Active(anon)": 132820,
+      "Inactive(anon)": 48392,
+      "Active(file)": 112788,
+      "Inactive(file)": 22444,
+      "AnonPages": 176712,
+      "Mapped": 38776,
+      "Shmem": 450008,
+      "KReclaimable": 10584,
+      "Slab": 49844,
+      "SReclaimable": 10584,
+      "SUnreclaim": 39260,
+      "KernelStack": 3264,
+      "PageTables": 5928,
+      "CmaTotal": 327680,
+      "CmaFree": 82788,
+      "SwapFree": 3246188
+    },
+    "RELR": {
+      "MemTotal": 8117404,
+      "MemFree": 6829416,
+      "MemAvailable": 6878928,
+      "Buffers": 4584,
+      "Cached": 748852,
+      "SwapCached": 0,
+      "Active": 229980,
+      "Inactive": 63880,
+      "Active(anon)": 166256,
+      "Inactive(anon)": 16672,
+      "Active(file)": 63724,
+      "Inactive(file)": 47208,
+      "AnonPages": 178708,
+      "Mapped": 36056,
+      "Shmem": 642536,
+      "KReclaimable": 11280,
+      "Slab": 51696,
+      "SReclaimable": 11280,
+      "SUnreclaim": 40456,
+      "KernelStack": 3272,
+      "PageTables": 5756,
+      "CmaTotal": 327680,
+      "CmaFree": 72672,
+      "SwapFree": 3246192
+    },
+    "A2": {
+      "MemTotal": 8117404,
+      "MemFree": 6884940,
+      "MemAvailable": 6916584,
+      "Buffers": 4512,
+      "Cached": 691988,
+      "SwapCached": 0,
+      "Active": 211800,
+      "Inactive": 63396,
+      "Active(anon)": 166972,
+      "Inactive(anon)": 13556,
+      "Active(file)": 45048,
+      "Inactive(file)": 49840,
+      "AnonPages": 176808,
+      "Mapped": 36168,
+      "Shmem": 602960,
+      "KReclaimable": 10532,
+      "Slab": 50396,
+      "SReclaimable": 10532,
+      "SUnreclaim": 39864,
+      "KernelStack": 3368,
+      "PageTables": 5812,
+      "CmaTotal": 327680,
+      "CmaFree": 73816,
+      "SwapFree": 3246192
+    }
+  },
+  "cohort_differences": []
+}

@@ -1,0 +1,22 @@
+{
+  "device": "192.168.108.25:26101",
+  "boot_id": "7e7acab5-9693-4dce-ad22-ac20d69b3d9e",
+  "image": "tizen-unified-toolchain_20261203.094314",
+  "hardware_identity_sha256": "cacc8d80707ac1a4d2ae4394fe7f9ff313de5364455156ae61a19ee62530c3e2",
+  "g0_capture_sha256": "7cee6bd6034386bb4d5d92b2ccb289558484db8dfef177bb576905113eec4c77",
+  "g0_analyze_sha256": "e3d732737a5266dce7965186dc55263235da9bf0663680ff5387da3ecca23fed",
+  "probe_sha256": "0de539f0d07a32c57dd6956fb4c71547dc1ca1499e268271baddad69f74be6d1",
+  "lwe_loader_smoke_sha256": "849b512da440ed9bcff9e21bb794ec211bb23b74d435351a73bb7faa4a5df44e",
+  "display": "HDMI-A-1 connected/enabled; fb0 4096x2160; active DRM framebuffer 4096x2160",
+  "sampling": "G0 same capture/analyze as A1/RELR; 3 idle snapshots; each probe 3 independent processes; performance and smaps memory separate",
+  "limits": "probe child 15s, SIGKILL escalation 2s, 256 MiB RLIMIT_AS; outer timeout -k 2 25; nsjail outer 10s, inner 5s",
+  "device_elf_sha256": {
+    "/usr/lib/ld-linux.so.3": "d7039e125c02fc92c2432474ff50c9f5eb487be08bda8013035677b8803bfe63",
+    "/usr/lib/libc.so.6": "c81b7a9460550c3715e6ffdfd490b1afdb43fa7a4a12244fd1c9833c00d9fe97",
+    "/usr/lib/libgeocoding.so.7.0": "c905e693aff1fcdadd89f3657c5ddaa7bdbe46bb945b3a1d590aa60f4d88f0ef",
+    "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so": "82fc3cd6ba1f7b2dbf40b35fba072b61a4a6734039dc1f663ae5fd5121aec391",
+    "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so": "2ccfe0b365c1a703bc03e91a823215ede939baaa0d80274a0c8ffccb28618c0c",
+    "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so": "9f01cd9578c0e4ac3d44565eb06ae3328d749255b5c78e88ec6b4bf7635d6f65",
+    "/usr/bin/nsjail": "c6dbd544343088f9a578432fc0e54e779ecfdeb87b8a2aa36f30a8777178da25"
+  }
+}

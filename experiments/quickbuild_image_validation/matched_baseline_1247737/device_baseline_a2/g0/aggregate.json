@@ -1,0 +1,102 @@
+{
+  "snapshots": [
+    {
+      "snapshot": 1,
+      "proc_entries": 214,
+      "valid_userspace_processes": 50,
+      "exclusions": {
+        "kernel_or_empty_maps": 163,
+        "missing_or_failed_proc_read": 1
+      },
+      "file_mappings": 13135,
+      "mem_available_kib": 6916584,
+      "mem_total_kib": 8117404,
+      "swap_used_kib": 768,
+      "process_aggregate": {
+        "pss_kib": 211578,
+        "private_dirty_kib": 173024,
+        "shared_clean_kib": 142472,
+        "code_rss_kib": 138904,
+        "swap_pss_kib": 712
+      },
+      "swaps": [
+        "Filename\t\t\t\tType\t\tSize\t\tUsed\t\tPriority",
+        "/dev/zram0                              partition\t3246960\t\t768\t\t0"
+      ],
+      "stable_cohort_processes": 49,
+      "stable_cohort_aggregate": {
+        "pss_kib": 211189,
+        "private_dirty_kib": 172840,
+        "shared_clean_kib": 141436,
+        "code_rss_kib": 137940,
+        "swap_pss_kib": 712
+      }
+    },
+    {
+      "snapshot": 2,
+      "proc_entries": 214,
+      "valid_userspace_processes": 50,
+      "exclusions": {
+        "kernel_or_empty_maps": 158,
+        "missing_or_failed_proc_read": 6
+      },
+      "file_mappings": 13135,
+      "mem_available_kib": 6963896,
+      "mem_total_kib": 8117404,
+      "swap_used_kib": 768,
+      "process_aggregate": {
+        "pss_kib": 212421,
+        "private_dirty_kib": 172000,
+        "shared_clean_kib": 142532,
+        "code_rss_kib": 138972,
+        "swap_pss_kib": 712
+      },
+      "swaps": [
+        "Filename\t\t\t\tType\t\tSize\t\tUsed\t\tPriority",
+        "/dev/zram0                              partition\t3246960\t\t768\t\t0"
+      ],
+      "stable_cohort_processes": 49,
+      "stable_cohort_aggregate": {
+        "pss_kib": 212029,
+        "private_dirty_kib": 171812,
+        "shared_clean_kib": 141496,
+        "code_rss_kib": 138008,
+        "swap_pss_kib": 712
+      }
+    },
+    {
+      "snapshot": 3,
+      "proc_entries": 204,
+      "valid_userspace_processes": 50,
+      "exclusions": {
+        "kernel_or_empty_maps": 150,
+        "missing_or_failed_proc_read": 4
+      },
+      "file_mappings": 13131,
+      "mem_available_kib": 6904428,
+      "mem_total_kib": 8117404,
+      "swap_used_kib": 768,
+      "process_aggregate": {
+        "pss_kib": 212625,
+        "private_dirty_kib": 172212,
+        "shared_clean_kib": 142524,
+        "code_rss_kib": 138956,
+        "swap_pss_kib": 712
+      },
+      "swaps": [
+        "Filename\t\t\t\tType\t\tSize\t\tUsed\t\tPriority",
+        "/dev/zram0                              partition\t3246960\t\t768\t\t0"
+      ],
+      "stable_cohort_processes": 49,
+      "stable_cohort_aggregate": {
+        "pss_kib": 212242,
+        "private_dirty_kib": 172024,
+        "shared_clean_kib": 141496,
+        "code_rss_kib": 138008,
+        "swap_pss_kib": 712
+      }
+    }
+  ],
+  "stable_file_mappings": 698,
+  "total_unique_file_paths": 651
+}
