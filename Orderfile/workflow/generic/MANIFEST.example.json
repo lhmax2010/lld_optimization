@@ -1,0 +1,116 @@
+{
+  "schema": "generic-orderfile-manifest-v1",
+  "dso_name": "libexample.so",
+  "strategy": "llvm-bp",
+  "tools": {
+    "llvm_profdata": {
+      "path": "/opt/llvm-22.1.8/bin/llvm-profdata",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "lld": {
+      "path": "/opt/llvm-22.1.8/bin/ld.lld",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "training": {
+    "elf": {
+      "path": "training/libexample.so",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "map": {
+      "path": "training/link.map",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "build_id": "0000000000000000000000000000000000000000",
+    "objects": [
+      {
+        "map_label": "training/example.o",
+        "object": {
+          "path": "training/example.o",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "tu": {
+          "id": "example.c",
+          "cwd": ".",
+          "source": {
+            "path": "src/example.c",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "depfile": {
+            "path": "training/example.d",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    ]
+  },
+  "release": {
+    "elf": {
+      "path": "release/libexample.so",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "map": {
+      "path": "release/link.map",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "build_id": "0000000000000000000000000000000000000000",
+    "objects": [
+      {
+        "map_label": "release/example.o",
+        "object": {
+          "path": "release/example.o",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "tu": {
+          "id": "example.c",
+          "cwd": ".",
+          "source": {
+            "path": "src/example.c",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "depfile": {
+            "path": "release/example.d",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    ],
+    "closure": {
+      "path": "release/reproduction.tar",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "profile": {
+    "collector": "LLVM_TEMPORAL_RUNTIME",
+    "format": "profraw",
+    "inputs": [
+      {
+        "artifact": {
+          "path": "profiles/run1.profraw",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "traces": [
+          {
+            "run": "run-1",
+            "scenario": "scenario-1",
+            "process": "process-ref-1"
+          }
+        ]
+      },
+      {
+        "artifact": {
+          "path": "profiles/run2.profraw",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "traces": [
+          {
+            "run": "run-2",
+            "scenario": "scenario-2",
+            "process": "process-ref-2"
+          }
+        ]
+      }
+    ]
+  },
+  "permitted_exclusions": []
+}

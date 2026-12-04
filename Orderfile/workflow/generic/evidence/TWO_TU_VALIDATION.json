@@ -1,0 +1,316 @@
+{
+  "normal": {
+    "common_core_source_sha256": {
+      "core.py": "c2c23e91077664c1819fd1449d89e610820297b4c123af2271c1a405af3065c0",
+      "identity.py": "6aef4850b0297357c44ec3b754bd1ee8d9fd9f26c101ea22b0f56b629f4acfff",
+      "provenance.py": "366f7ca3b0ca4c743ac074415542ed501316ed0f0cdb486186fc277b8eb3d5fa",
+      "replay.py": "a71b19bbdc0a3f14accb3b4b92fbd07a66af1ecd5010d88cdb01560545b82575",
+      "temporal.py": "048b3a03a1abe642f6638b8a1905f142b866a1575dbe517dd446538fb0a3bb38"
+    },
+    "dso": "libroutecraft.so",
+    "raw_sha256": [
+      "df07cb8b1ebe4d737f0848b00a0b5b5e02a4b1ef17ba98d272f2b73ca8c3bfd6",
+      "e007e944ea7646fcdf84c6f64879cf6f1f912a262cacd0f6a0177a845fc0676f"
+    ],
+    "release_build_id": "6ee4745b401dd5c40c2c974b0c9d76a12c890e31",
+    "release_objects_directory": "production-units",
+    "runtime_performance": "NOT_MEASURED",
+    "source_directory": "language",
+    "status": "PASS",
+    "strategies": {
+      "google": {
+        "archived_release_order": "two-tu-google.order",
+        "coverage": {
+          "categories": {
+            "INCLUDED": 6
+          },
+          "identity_match_pct": 100.0,
+          "known_training_byte_coverage_pct": 100.0,
+          "known_training_union_bytes": 192,
+          "observed_identities": 6,
+          "selected_identities": 6,
+          "selected_training_union_bytes": 192
+        },
+        "generation_profile_format": "profdata",
+        "layout": {
+          "abi_sha256": "dde59c97be134c2faca4a12dd24e799a4e3e8b5cfe33703dd61cad51155072b0",
+          "addresses_changed": 6,
+          "counts_by_output_section": {
+            ".text": 6
+          },
+          "elf_sha256": {
+            "baseline": "17849721cf4ba9450a9b9cc97d57d494ea1c21a2c6cc3f9aaee41411d06f87fb",
+            "ordered": "b5b95a9eb6b8cc57b8aac8bede072878945ada800428ece5e74689d4586081cb"
+          },
+          "map_sha256": {
+            "baseline": "6edd03aed551a80c2063e4e29d3aed37e38c894c2c1a4b8531917a29af8a4dd0",
+            "ordered": "825a8e87738e8297adb1a297c9ebb4138fce83d7a78214dd018ca571ec9c9e5d"
+          },
+          "placed_ranks": 6,
+          "ranked_virtual_pages": {
+            "baseline": {
+              "4096": 1,
+              "65536": 1
+            },
+            "ordered": {
+              "4096": 1,
+              "65536": 1
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "held-out": "46 34",
+            "train-east": "19",
+            "train-west": "36"
+          },
+          "ordered": {
+            "held-out": "46 34",
+            "train-east": "19",
+            "train-west": "36"
+          }
+        },
+        "ordered_process_trace_lengths": [
+          3,
+          3
+        ],
+        "outputs": {
+          "coverage.json": "79aee3564e4a3be562be6baa9b1738fe26d7c54d6519fc4f5de1500d3e28b09c",
+          "identity.tsv": "fe3fecb5785545aea2a753556001e1fe501c9854a1abafb39dbd916e7d1be468",
+          "native.order": "7195e2c8593bde192dcf27b561163665a845bda11dd8094d51c436688e47719f",
+          "release.order": "689912c77b72d134edde9bba92ba28af4c7804fb208311d86f178c26f8b2bd94"
+        },
+        "profile_sha256": "1d5805467901553572e909ec40488bc8ceac414313e4421a923a9158f3fce961",
+        "trace_sequence_sha256": "6c86a4587ed6f4622ea97f22d65e8295b484f3b22f810f04d3739ab11d7349be"
+      },
+      "llvm-bp": {
+        "archived_release_order": "two-tu-llvm-bp.order",
+        "coverage": {
+          "categories": {
+            "INCLUDED": 6
+          },
+          "identity_match_pct": 100.0,
+          "known_training_byte_coverage_pct": 100.0,
+          "known_training_union_bytes": 192,
+          "observed_identities": 6,
+          "selected_identities": 6,
+          "selected_training_union_bytes": 192
+        },
+        "generation_profile_format": "profraw",
+        "layout": {
+          "abi_sha256": "dde59c97be134c2faca4a12dd24e799a4e3e8b5cfe33703dd61cad51155072b0",
+          "addresses_changed": 6,
+          "counts_by_output_section": {
+            ".text": 6
+          },
+          "elf_sha256": {
+            "baseline": "17849721cf4ba9450a9b9cc97d57d494ea1c21a2c6cc3f9aaee41411d06f87fb",
+            "ordered": "b0d535adc2a06c515ae4be19afe0683829cf64873ded735d92f3d9747ed902e1"
+          },
+          "map_sha256": {
+            "baseline": "6edd03aed551a80c2063e4e29d3aed37e38c894c2c1a4b8531917a29af8a4dd0",
+            "ordered": "3bd864f8db0e6d8e038e76b8bb9436de8731ec994551b668707460df4f4cbfb4"
+          },
+          "placed_ranks": 6,
+          "ranked_virtual_pages": {
+            "baseline": {
+              "4096": 1,
+              "65536": 1
+            },
+            "ordered": {
+              "4096": 1,
+              "65536": 1
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "held-out": "46 34",
+            "train-east": "19",
+            "train-west": "36"
+          },
+          "ordered": {
+            "held-out": "46 34",
+            "train-east": "19",
+            "train-west": "36"
+          }
+        },
+        "ordered_process_trace_lengths": [
+          3,
+          3
+        ],
+        "outputs": {
+          "coverage.json": "79aee3564e4a3be562be6baa9b1738fe26d7c54d6519fc4f5de1500d3e28b09c",
+          "identity.tsv": "0f80ede119df9dc17b12f78ce71b40f57acfb2bbe5a9b10cedf941756a332a3a",
+          "native.order": "a2eb464789c84132965d2fb82af429cebaa3f989fb6b20235781e2ebc703e598",
+          "release.order": "d46f7ea6803e2bdc2909c0274ab6207f4a662a9c16c9e49682f9475b2fdecf66"
+        },
+        "profile_sha256": "1d5805467901553572e909ec40488bc8ceac414313e4421a923a9158f3fce961",
+        "trace_sequence_sha256": "6c86a4587ed6f4622ea97f22d65e8295b484f3b22f810f04d3739ab11d7349be"
+      }
+    },
+    "tool_hashes": {
+      "lld": "a37ea59e863b4c1fd95ead6a905f7ddb461f7d90d4f30d2d76bcbb2ae9588b1d",
+      "llvm_profdata": "6c01285b1300829f46d0cb4bcb304b1fbac23c32ad138044d61a7a016b66ea8c"
+    },
+    "training_build_id": "f9950ce2195b4c4c471e459b97a3572aa59dafdc",
+    "training_objects_directory": "instrumented-units"
+  },
+  "renamed": {
+    "common_core_source_sha256": {
+      "core.py": "c2c23e91077664c1819fd1449d89e610820297b4c123af2271c1a405af3065c0",
+      "identity.py": "6aef4850b0297357c44ec3b754bd1ee8d9fd9f26c101ea22b0f56b629f4acfff",
+      "provenance.py": "366f7ca3b0ca4c743ac074415542ed501316ed0f0cdb486186fc277b8eb3d5fa",
+      "replay.py": "a71b19bbdc0a3f14accb3b4b92fbd07a66af1ecd5010d88cdb01560545b82575",
+      "temporal.py": "048b3a03a1abe642f6638b8a1905f142b866a1575dbe517dd446538fb0a3bb38"
+    },
+    "dso": "survey-release.bin",
+    "raw_sha256": [
+      "66a8cf801a11ef2b37efe6434189c1c4ad24451557ee779b0546b09ab353aae1",
+      "99f8490e862e09ec0cec08c3e3b52a155f8aa1098c66a3a13c02685544ab6efe"
+    ],
+    "release_build_id": "3ef66b1ba8c643813c801223d7fa5ab96de7d45d",
+    "release_objects_directory": "obj/deploy",
+    "runtime_performance": "NOT_MEASURED",
+    "source_directory": "revised-source",
+    "status": "PASS",
+    "strategies": {
+      "google": {
+        "archived_release_order": "renamed-google.order",
+        "coverage": {
+          "categories": {
+            "INCLUDED": 6
+          },
+          "identity_match_pct": 100.0,
+          "known_training_byte_coverage_pct": 100.0,
+          "known_training_union_bytes": 192,
+          "observed_identities": 6,
+          "selected_identities": 6,
+          "selected_training_union_bytes": 192
+        },
+        "generation_profile_format": "profdata",
+        "layout": {
+          "abi_sha256": "b5c76ea636a65a9b255a5184dfb2bb817d0f7116d5b9fd383ea4583e29d001fd",
+          "addresses_changed": 6,
+          "counts_by_output_section": {
+            ".text": 6
+          },
+          "elf_sha256": {
+            "baseline": "04251802fc541b060e453e3234834f2a0c43b3ac19b6b4313a2ea0b0f7b70a21",
+            "ordered": "06736c4fba89e8959b8d46f19732a2c75c82272c89193f4590d8968c6ea10076"
+          },
+          "map_sha256": {
+            "baseline": "e0a5c22b2bd1073c06494dba6bec80f061ab3b9ba7b47b19a1b2359b2a4a0ca4",
+            "ordered": "2b4e51f86e24e773b2089e2907c65e93769c047177a9ecc95822f118055e517f"
+          },
+          "placed_ranks": 6,
+          "ranked_virtual_pages": {
+            "baseline": {
+              "4096": 1,
+              "65536": 1
+            },
+            "ordered": {
+              "4096": 1,
+              "65536": 1
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "held-out": "46 34",
+            "train-east": "19",
+            "train-west": "36"
+          },
+          "ordered": {
+            "held-out": "46 34",
+            "train-east": "19",
+            "train-west": "36"
+          }
+        },
+        "ordered_process_trace_lengths": [
+          3,
+          3
+        ],
+        "outputs": {
+          "coverage.json": "79aee3564e4a3be562be6baa9b1738fe26d7c54d6519fc4f5de1500d3e28b09c",
+          "identity.tsv": "54026493d9672b0b463193ce0aa4da0b5d26132104e6f6e7b8c555b39a9a3db7",
+          "native.order": "6300dd5d4ee17f0f1db7a6821e1d9f10931b9e61e2baa43e55cc9cd706d808bf",
+          "release.order": "301ff105ff3fe4d98398c6d80f99050d4356c0e1b66f16f18a195c9d62b1e611"
+        },
+        "profile_sha256": "3193c0545b8a010c67ff189263ec67805e72fb7bd19c60ce462cc5a394890f95",
+        "trace_sequence_sha256": "ff03cf1767ad6205816815ab33eba0205008fe8e1fa60a3661c12798fefe8345"
+      },
+      "llvm-bp": {
+        "archived_release_order": "renamed-llvm-bp.order",
+        "coverage": {
+          "categories": {
+            "INCLUDED": 6
+          },
+          "identity_match_pct": 100.0,
+          "known_training_byte_coverage_pct": 100.0,
+          "known_training_union_bytes": 192,
+          "observed_identities": 6,
+          "selected_identities": 6,
+          "selected_training_union_bytes": 192
+        },
+        "generation_profile_format": "profraw",
+        "layout": {
+          "abi_sha256": "b5c76ea636a65a9b255a5184dfb2bb817d0f7116d5b9fd383ea4583e29d001fd",
+          "addresses_changed": 6,
+          "counts_by_output_section": {
+            ".text": 6
+          },
+          "elf_sha256": {
+            "baseline": "04251802fc541b060e453e3234834f2a0c43b3ac19b6b4313a2ea0b0f7b70a21",
+            "ordered": "06736c4fba89e8959b8d46f19732a2c75c82272c89193f4590d8968c6ea10076"
+          },
+          "map_sha256": {
+            "baseline": "e0a5c22b2bd1073c06494dba6bec80f061ab3b9ba7b47b19a1b2359b2a4a0ca4",
+            "ordered": "2b4e51f86e24e773b2089e2907c65e93769c047177a9ecc95822f118055e517f"
+          },
+          "placed_ranks": 6,
+          "ranked_virtual_pages": {
+            "baseline": {
+              "4096": 1,
+              "65536": 1
+            },
+            "ordered": {
+              "4096": 1,
+              "65536": 1
+            }
+          }
+        },
+        "oracle": {
+          "baseline": {
+            "held-out": "46 34",
+            "train-east": "19",
+            "train-west": "36"
+          },
+          "ordered": {
+            "held-out": "46 34",
+            "train-east": "19",
+            "train-west": "36"
+          }
+        },
+        "ordered_process_trace_lengths": [
+          3,
+          3
+        ],
+        "outputs": {
+          "coverage.json": "79aee3564e4a3be562be6baa9b1738fe26d7c54d6519fc4f5de1500d3e28b09c",
+          "identity.tsv": "54026493d9672b0b463193ce0aa4da0b5d26132104e6f6e7b8c555b39a9a3db7",
+          "native.order": "313e95ef227ad8d496c4f82f7544e03db1195db52cf71a4167a7afccd221868b",
+          "release.order": "301ff105ff3fe4d98398c6d80f99050d4356c0e1b66f16f18a195c9d62b1e611"
+        },
+        "profile_sha256": "3193c0545b8a010c67ff189263ec67805e72fb7bd19c60ce462cc5a394890f95",
+        "trace_sequence_sha256": "ff03cf1767ad6205816815ab33eba0205008fe8e1fa60a3661c12798fefe8345"
+      }
+    },
+    "tool_hashes": {
+      "lld": "a37ea59e863b4c1fd95ead6a905f7ddb461f7d90d4f30d2d76bcbb2ae9588b1d",
+      "llvm_profdata": "6c01285b1300829f46d0cb4bcb304b1fbac23c32ad138044d61a7a016b66ea8c"
+    },
+    "training_build_id": "d232f778962f4ffa65c655349dd57772e5d42319",
+    "training_objects_directory": "obj/probe"
+  }
+}

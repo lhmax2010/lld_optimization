@@ -1,0 +1,22 @@
+{
+  "retained_real_dso_checks": {
+    "changed_candidate_elf": "PASS",
+    "changed_release_order": "PASS",
+    "duplicate_profile_path": "PASS",
+    "regenerate_same_bytes": "PASS",
+    "replay_recovery": "PASS",
+    "stale_candidate_after_regeneration": "PASS",
+    "valid_existing_replay": "PASS",
+    "verify_recovery": "PASS",
+    "wrong_elf_build_id": "PASS",
+    "wrong_logical_tu": "PASS",
+    "wrong_map": "PASS",
+    "wrong_profile_provider": "PASS",
+    "wrong_tu_source": "PASS"
+  },
+  "status": "PASS",
+  "synthetic_unit_checks": {
+    "same_name_distinct_function_ranges": "PASS",
+    "two_names_sharing_one_address": "PASS"
+  }
+}
