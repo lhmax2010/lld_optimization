@@ -1,0 +1,16 @@
+{
+  "google_replayed_elf_matches_historical_record": true,
+  "historical_published_files_byte_identical": 11,
+  "local_baseline_bp_elf_map_and_i420": "MATCH",
+  "media_files": 3,
+  "merged_profile": "MATCH",
+  "new_collection_or_build": false,
+  "original_profiles": 2,
+  "original_tar_and_llvm_tool_hashes": "MATCH",
+  "retained_original_map_sha256": {
+    "baseline": "6f18a11e59234b023ccce41b47e85f356a90e039c1de1ecf1d83b3f6e1aca3e7",
+    "orderfile": "21be66ad62e86e67810f670ad5e3b6002781b49e542a53fec36afb8c770ae398"
+  },
+  "review_baseline_commit": "c76b00bb094120355581401b819e56c7935333b1",
+  "status": "PASS"
+}

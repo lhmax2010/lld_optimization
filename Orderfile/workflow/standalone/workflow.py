@@ -2,6 +2,10 @@
 """Native FFmpeg Orderfile from upstream sources and LLVM 22.1.8."""
 import argparse
 from collections import Counter
+from contextlib import contextmanager
+import ctypes
+import fcntl
+import hashlib
 import csv
 import json
 import os
@@ -9,10 +13,12 @@ from pathlib import Path
 import platform
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 import tarfile
 from tempfile import TemporaryDirectory
+from uuid import uuid4
 
 from evidence import (abi_signature, bind_order, elf_summary, file_sha, layout_report,
                       need, native_traces, order_names, write_json)
@@ -52,6 +58,30 @@ def extract(archive, dest):
         stream.extractall(dest, filter="data")
 
 
+def publish_tree(staged, dest):
+    """Publish a complete tree atomically on Linux, including replacement."""
+    if not dest.exists():
+        staged.rename(dest)
+        return
+    # Exchange leaves the previous tree in the temporary directory for scoped cleanup.
+    rename = ctypes.CDLL(None, use_errno=True).renameat2
+    rename.argtypes = (ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint)
+    if rename(-100, os.fsencode(staged), -100, os.fsencode(dest), 2):
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error), str(dest))
+
+
+def hash_json(data):
+    return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def response_hash(closure):
+    with tarfile.open(closure) as archive:
+        members = [entry for entry in archive.getmembers() if entry.isfile() and Path(entry.name).name == "response.txt"]
+        need(len(members) == 1, "closure must contain exactly one response.txt")
+        return hashlib.sha256(archive.extractfile(members[0]).read()).hexdigest()
+
+
 def read(path):
     need(path.is_file(), f"missing prerequisite {path}")
     return json.loads(path.read_text())
@@ -74,6 +104,9 @@ class Workflow:
         self.baseline = self.root/"results/baseline"
         self.candidate = self.root/"results/orderfile"
         self.logs = self.root/"logs"
+        self.summary = self.root/"results/summary.json"
+        self.active_generation = self.root/"active-generation.json"
+        self.link_attempt = self.root/"results/link-attempt.json"
         self.state = self.root/"workspace.json"
         self.env = local_environment()
         self.config = read(self.state) if self.state.exists() else None
@@ -87,12 +120,7 @@ class Workflow:
     def prepare(self):
         need(platform.machine() == "x86_64" and sys.platform == "linux", "requires Linux x86_64")
         need(self.options.llvm_dir or self.config, "prepare requires --llvm-dir")
-        if self.config:
-            if self.options.llvm_dir:
-                need(str(self.options.llvm_dir.resolve()) == self.config["llvm_dir"], "use a new work dir for a different LLVM")
-            need((self.src/"VERSION").read_text().strip() == VERSION, "source tree missing or wrong")
-            print(f"Source ready {self.src}")
-            return
+        need(not self.config, "prepare already completed; run the next explicit stage or use a new work dir")
         self.root.mkdir(parents=True, exist_ok=True)
         llvm = self.options.llvm_dir.resolve()
         versions, hashes = {}, {}
@@ -131,23 +159,31 @@ class Workflow:
             self.src.parent.mkdir(exist_ok=True)
             need(not self.src.exists(), f"source exists without workspace receipt: {self.src}")
             source.rename(self.src)
+        rt_sha = file_sha(runtime)
+        reference = read(HERE/"evidence/RUN_RECEIPT.json")["source_and_tools"]
+        ref_check = {name: "MATCH" if hashes[name] == reference["llvm_tool_sha256"][name] else "DIFFERENT"
+                     for name in TOOLS}
+        ref_check["compiler_rt_profile_archive"] = "MATCH" if rt_sha == reference["compiler_rt_sha256"] else "DIFFERENT"
         self.config = {"version": VERSION, "source_url": SOURCE_URL, "source_sha256": SOURCE_SHA,
+                       "reference_tool_hash_comparison": ref_check,
                        "llvm_dir": str(llvm), "llvm_versions": versions, "llvm_tool_sha256": hashes, "target": target,
-                       "compiler_rt_sha256": file_sha(runtime)}
+                       "compiler_rt_sha256": rt_sha}
         write_json(self.state, self.config)
         print(f"Source ready {self.src}\nFFmpeg SHA256 {SOURCE_SHA}\nLLVM {LLVM} ({target})")
+        print(f"Reference tool hashes {json.dumps(ref_check, sort_keys=True)}")
 
     def build_path(self, kind):
         return self.root/"build"/kind
 
     def build(self, kind):
         work = self.build_path(kind)
-        if (work/"build.json").exists():
-            receipt = read(work/"build.json")
-            need(file_sha(work/"libavcodec"/CODEC) == receipt["codec_sha256"], f"{kind} ELF changed")
-            print(f"{kind} build ready {work}")
-            return
-        work.mkdir(parents=True, exist_ok=True)
+        need(not (work/"build.json").exists(), f"{kind} build already completed; run the next explicit stage")
+        work.parent.mkdir(parents=True, exist_ok=True)
+        if work.exists():
+            previous = work.with_name(f".{kind}-incomplete-{uuid4().hex}")
+            work.rename(previous)
+            print(f"Preserved incomplete build {previous}")
+        work.mkdir()
         # Training and Release share the exact compiler options, apart from profile instrumentation.
         cc = self.tool("clang")
         ldflags = f"--ld-path={self.tool('ld.lld')} -Wl,--build-id=sha1,--icf=none,--call-graph-profile-sort=none"
@@ -177,15 +213,25 @@ class Workflow:
         evidence = work/("codec.map" if kind == "training" else "codec-repro.tar")
         need(evidence.is_file(), f"{kind} codec link evidence missing")
         if kind == "release":
-            replay = work/"frozen"
-            need(not replay.exists(), f"replay already exists: {replay}")
-            extract(evidence, replay)
-            root, = [p.parent for p in replay.rglob("response.txt")]
-            receipt = self.link("baseline", root)
-            need(receipt["elf_sha256"] == file_sha(codec), "baseline replay differs from the original Release build")
+            self.baseline.parent.mkdir(parents=True, exist_ok=True)
+            with TemporaryDirectory(dir=self.baseline.parent, prefix=".baseline-") as stage, self.replay(evidence) as root:
+                folder = Path(stage)/"bundle"
+                receipt = self.link(folder, root)
+                need(receipt["elf_sha256"] == file_sha(codec), "baseline replay differs from the original Release build")
+                write_json(folder/"link.json", receipt)
+                publish_tree(folder, self.baseline)
         write_json(work/"build.json", {"kind": kind, "codec_sha256": file_sha(codec), "codec": elf,
                                        "link_evidence_sha256": file_sha(evidence)})
         print(f"{kind} build ready {work}\n{CODEC} Build ID {elf['build_id']}")
+
+    @contextmanager
+    def replay(self, closure):
+        with TemporaryDirectory(dir=self.baseline.parent, prefix=".replay-") as scratch:
+            dest = Path(scratch)
+            extract(closure, dest)
+            roots = [path.parent for path in dest.rglob("response.txt")]
+            need(len(roots) == 1, "closure must contain exactly one response.txt")
+            yield roots[0]
 
     def host_env(self, kind, override=None):
         work = self.build_path(kind)
@@ -283,23 +329,83 @@ class Workflow:
             paths.append(path)
         options = ["--num-threads=1", f"--temporal-profile-trace-reservoir-size={len(traces)}",
                    f"--temporal-profile-max-trace-length={max(len(names) for _, names in traces)}"]
-        target = self.merged/"libavcodec.profdata"
-        self.profile("merge", *options, *paths, "-o", target)
-        ids, merged = native_traces(self.profile("show", "--binary-ids", "--temporal-profile-traces", target))
-        need(ids == [raw["target_build_id"]] and traces == merged, "merge changed trace sequence or Build ID")
-        write_json(self.merged/"manifest.json", {"build_id": ids[0], "sha256": file_sha(target), "inputs": rows,
-                                                 "options": options, "trace_lengths": [len(x[1]) for x in merged]})
-        print(f"Merged {len(traces)} traces into {target}")
+        with TemporaryDirectory(dir=self.merged.parent, prefix=".merge-") as scratch:
+            staged = Path(scratch)/"bundle"
+            staged.mkdir()
+            target = staged/"libavcodec.profdata"
+            self.profile("merge", *options, *paths, "-o", target)
+            ids, merged = native_traces(self.profile("show", "--binary-ids", "--temporal-profile-traces", target))
+            need(ids == [raw["target_build_id"]] and traces == merged, "merge changed trace sequence or Build ID")
+            write_json(staged/"manifest.json", {"build_id": ids[0], "sha256": file_sha(target), "inputs": rows,
+                                                "options": options, "trace_lengths": [len(x[1]) for x in merged]})
+            publish_tree(staged, self.merged)
+        print(f"Merged {len(traces)} traces into {self.merged/'libavcodec.profdata'}")
+
+    def input_evidence(self):
+        profile = self.merged/"libavcodec.profdata"
+        profile_path = self.merged/"manifest.json"
+        merged = read(profile_path)
+        need(file_sha(profile) == merged["sha256"], "merged profile SHA changed")
+        release_path = self.build_path("release")/"build.json"
+        release = read(release_path)
+        closure = release_path.parent/"codec-repro.tar"
+        need(file_sha(closure) == release["link_evidence_sha256"], "frozen Release closure changed")
+        baseline_path = self.baseline/"link.json"
+        baseline = read(baseline_path)
+        need(file_sha(self.baseline/CODEC) == baseline["elf_sha256"] == release["codec_sha256"],
+             "baseline ELF changed")
+        need(file_sha(self.baseline/"link.map") == baseline["map_sha256"], "baseline Map changed")
+        response = response_hash(closure)
+        need(response == baseline["response_sha256"], "baseline response differs from closure")
+        linker = file_sha(self.tool("ld.lld"))
+        need(linker == baseline["linker_sha256"] == self.config["llvm_tool_sha256"]["ld.lld"], "LLD changed")
+        return {
+            "profile_sha256": merged["sha256"], "profile_manifest_sha256": file_sha(profile_path),
+            "baseline_sha256": baseline["elf_sha256"], "baseline_map_sha256": baseline["map_sha256"],
+            "baseline_link_receipt_sha256": file_sha(baseline_path),
+            "release_build_receipt_sha256": file_sha(release_path), "closure_sha256": release["link_evidence_sha256"],
+            "linker_sha256": linker, "response_sha256": response,
+        }
+
+    def generation_evidence(self):
+        path = self.order_dir/"manifest.json"
+        generated = read(path)
+        active = read(self.active_generation)
+        need(generated["strategy"] in ("llvm-bp", "google")
+             and active == {key: generated[key] for key in ("generation_id", "strategy")},
+             "no published order for the current Generation")
+        if self.options.strategy is not None:
+            need(self.options.strategy == generated["strategy"], "requested strategy differs from current Generation")
+        values = {**self.input_evidence(), **active,
+                  "native_sha256": file_sha(self.order_dir/"libavcodec.native.order"),
+                  "order_sha256": file_sha(self.order_dir/"libavcodec.order"),
+                  "identity_sha256": file_sha(self.order_dir/"identity.tsv")}
+        for key, value in values.items():
+            need(generated.get(key) == value, f"Generation evidence changed: {key}")
+        return {**values, "generation_manifest_sha256": file_sha(path),
+                "active_generation_sha256": file_sha(self.active_generation)}
 
     def generate(self):
-        receipt = read(self.merged/"manifest.json")
+        self.summary.unlink(missing_ok=True)
+        active = {"generation_id": uuid4().hex, "strategy": self.options.strategy or "llvm-bp"}
+        write_json(self.active_generation, active)
+        inputs = self.input_evidence()
+        with TemporaryDirectory(dir=self.root, prefix=".generate-") as scratch:
+            report = self.generate_orders(Path(scratch)/"bundle", active, inputs)
+        print(f"Native order {self.order_dir/'libavcodec.native.order'} ({report['native_count']} functions, SHA256 {report['native_sha256']})")
+        print(f"LLD order {self.order_dir/'libavcodec.order'} ({report['release_count']} functions, SHA256 {report['order_sha256']})")
+        print(f"Exact match {report['release_count']}/{report['native_count']} ({report['matched_pct']:.2f}%)")
+        counts = report["exclusion_and_match_counts"]
+        print("Exclusions " + json.dumps({k:v for k,v in counts.items() if k != "INCLUDED"}, sort_keys=True))
+
+    def generate_orders(self, folder, active, inputs):
         merged = self.merged/"libavcodec.profdata"
-        need(file_sha(merged) == receipt["sha256"], "merged profile SHA changed")
+        receipt = read(self.merged/"manifest.json")
         ids, traces = native_traces(self.profile("show", "--binary-ids", "--temporal-profile-traces", merged))
         need(ids == [receipt["build_id"]], "merged profile Build ID changed")
-        self.order_dir.mkdir(exist_ok=True)
-        native = self.order_dir/"libavcodec.native.order"
-        if self.options.strategy == "llvm-bp":
+        folder.mkdir()
+        native = folder/"libavcodec.native.order"
+        if active["strategy"] == "llvm-bp":
             self.profile("order", merged, "-o", native)
             names = order_names(native.read_text())
         else:
@@ -314,37 +420,40 @@ class Workflow:
         training_elf = training/"libavcodec"/CODEC
         need(elf_summary(training_elf)["build_id"] == ids[0], "training ELF differs from profile provider")
         baseline = self.baseline/CODEC
-        need(file_sha(baseline) == read(self.baseline/"link.json")["elf_sha256"], "baseline ELF changed")
-        ranked, rows = bind_order(names, self.src, training, self.build_path("release"), training_elf,
-                                  training/"codec.map", baseline, self.baseline/"link.map")
+        release = self.build_path("release")
+        need(file_sha(training/"codec.map") == read(training/"build.json")["link_evidence_sha256"], "training Map changed")
+        with self.replay(release/"codec-repro.tar") as root:
+            need(file_sha(root/"response.txt") == inputs["response_sha256"], "Release response differs from baseline")
+            ranked, rows = bind_order(names, self.src, training, release, training_elf, training/"codec.map",
+                                      baseline, self.baseline/"link.map", replay_root=root)
         need(ranked, "no exact Training-to-Release bindings")
-        dest = self.order_dir/"libavcodec.order"
+        dest = folder/"libavcodec.order"
         dest.write_text("\n".join(ranked)+"\n")
-        with (self.order_dir/"identity.tsv").open("w", newline="") as log:
+        with (folder/"identity.tsv").open("w", newline="") as log:
             writer = csv.writer(log, delimiter="\t", lineterminator="\n")
             writer.writerow(("profile_identity", "exact_symbol", "status", "tu"))
             writer.writerows(rows)
         counts = dict(sorted(Counter(row[2] for row in rows).items()))
         matched = counts["INCLUDED"]
-        report = {"strategy": self.options.strategy, "native_sha256": file_sha(native), "order_sha256": file_sha(dest),
+        report = {**inputs, **active, "native_sha256": file_sha(native), "order_sha256": file_sha(dest),
+                  "identity_sha256": file_sha(folder/"identity.tsv"),
                   "native_count": len(names), "release_count": len(ranked), "matched_pct": 100*matched/len(names),
-                  "exclusion_and_match_counts": counts, "profile_sha256": file_sha(merged),
-                  "baseline_sha256": file_sha(baseline)}
-        write_json(self.order_dir/"manifest.json", report)
-        print(f"Native order {native} ({len(names)} functions, SHA256 {report['native_sha256']})")
-        print(f"LLD order {dest} ({len(ranked)} functions, SHA256 {report['order_sha256']})")
-        print(f"Exact match {matched}/{len(names)} ({report['matched_pct']:.2f}%)")
-        print("Exclusions " + json.dumps({k:v for k,v in counts.items() if k != "INCLUDED"}, sort_keys=True))
+                  "exclusion_and_match_counts": counts}
+        write_json(folder/"manifest.json", report)
+        need(self.input_evidence() == inputs, "input evidence changed while generating")
+        publish_tree(folder, self.order_dir)
+        return report
 
-    def link(self, variant, root, order=None):
-        folder = self.baseline if variant == "baseline" else self.candidate
+    def link(self, folder, root, order=None):
         folder.mkdir(parents=True, exist_ok=True)
         codec, link_map = folder/CODEC, folder/"link.map"
         flags = []
+        used_order_sha = None
         if order:
             local_order = root/"libavcodec.order"
             need(not local_order.exists(), "captured Release input unexpectedly contains an Orderfile")
             local_order.write_bytes(order.read_bytes())
+            used_order_sha = file_sha(local_order)
             flags.append(f"--symbol-ordering-file={local_order.name}")
         response = root/"response.txt"
         argv = [self.tool("ld.lld"), "@response.txt", "--no-demangle", "-o", codec, "-Map", link_map, *flags]
@@ -355,38 +464,85 @@ class Workflow:
         if not (folder/"libavcodec.so").exists():
             (folder/"libavcodec.so").symlink_to(CODEC)
         receipt = {"response_sha256": file_sha(response), "linker_sha256": self.config["llvm_tool_sha256"]["ld.lld"],
-                   "elf_sha256": file_sha(codec), "map_sha256": file_sha(link_map), "order_sha256": file_sha(order) if order else None,
+                   "elf_sha256": file_sha(codec), "map_sha256": file_sha(link_map), "order_sha256": used_order_sha,
                    "elf": elf_summary(codec)}
-        write_json(folder/"link.json", receipt)
         return receipt
 
     def relink(self):
+        self.summary.unlink(missing_ok=True)
+        attempt = uuid4().hex
+        write_json(self.link_attempt, {"attempt_id": attempt, "status": "STARTED"})
+        generated = self.generation_evidence()
         order = self.order_dir/"libavcodec.order"
-        generated = read(self.order_dir/"manifest.json")
-        need(file_sha(order) == generated["order_sha256"], "Orderfile changed after identity validation")
-        built = self.build_path("release")
-        release = read(built/"build.json")
-        closure = built/"codec-repro.tar"
-        need(file_sha(closure) == release["link_evidence_sha256"], "frozen Release closure changed")
-        need(file_sha(self.tool("ld.lld")) == self.config["llvm_tool_sha256"]["ld.lld"], "LLD changed since prepare")
-        prior = read(self.baseline/"link.json")
-        need(file_sha(self.baseline/CODEC) == generated["baseline_sha256"] == prior["elf_sha256"],
-             "baseline changed after generating the order")
-        with TemporaryDirectory(dir=built, prefix=".replay-") as scratch:
-            extract(closure, Path(scratch))
-            root, = [p.parent for p in Path(scratch).rglob("response.txt")]
-            need(file_sha(root/"response.txt") == prior["response_sha256"], "candidate response differs from baseline")
-            current = self.link("orderfile", root, order)
-        baseline, candidate = self.baseline/CODEC, self.candidate/CODEC
-        need(abi_signature(baseline) == abi_signature(candidate), "dynamic ABI or DSO dependency signatures differ")
-        comparison = layout_report(order.read_text().splitlines(), self.baseline, self.candidate, CODEC)
-        write_json(self.candidate/"layout.json", comparison)
-        print(f"Candidate {candidate}\nBuild ID {current['elf']['build_id']}\n"
+        closure = self.build_path("release")/"codec-repro.tar"
+        with TemporaryDirectory(dir=self.candidate.parent, prefix=".candidate-") as work, self.replay(closure) as root:
+            folder = Path(work)/"bundle"
+            need(file_sha(root/"response.txt") == generated["response_sha256"], "candidate response differs from baseline")
+            try:
+                current = self.link(folder, root, order)
+                self.publish_candidate(folder, current, generated, attempt)
+            except (ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
+                write_json(self.link_attempt, {"attempt_id": attempt, "status": "FAILED"})
+                if (folder/"link.log").is_file():
+                    self.logs.mkdir(parents=True, exist_ok=True)
+                    log = self.logs/f"relink-failed-{attempt}.log"
+                    shutil.copyfile(folder/"link.log", log)
+                    raise ValueError(f"relink did not publish a candidate; see {log}: {exc}") from exc
+                raise
+        write_json(self.link_attempt, {"attempt_id": attempt, "status": "PUBLISHED"})
+        comparison = read(self.candidate/"layout.json")
+        print(f"Candidate {self.candidate/CODEC}\nBuild ID {current['elf']['build_id']}\n"
               f"Observed {comparison['candidate_ordered_functions']} placed ranks; linked ABI signatures equal")
 
+    def publish_candidate(self, folder, current, generated, attempt):
+        need(current["order_sha256"] == generated["order_sha256"], "Orderfile changed during link")
+        comparison = self.check_layout(folder, current["elf_sha256"])
+        write_json(folder/"layout.json", comparison)
+        need(self.generation_evidence() == generated, "Generation changed during relink")
+        write_json(folder/"link.json", {**current, "generation": generated, "attempt_id": attempt,
+                                        "layout_sha256": file_sha(folder/"layout.json")})
+        publish_tree(folder, self.candidate)
+
+    def check_layout(self, folder, elf_sha):
+        candidate = folder/CODEC
+        need(file_sha(candidate) == elf_sha, "candidate ELF changed after link")
+        baseline_abi = abi_signature(self.baseline/CODEC)
+        need(baseline_abi == abi_signature(candidate), "dynamic ABI or DSO dependency signatures differ")
+        report = layout_report((self.order_dir/"libavcodec.order").read_text().splitlines(),
+                               self.baseline, folder, CODEC)
+        return {**report, "abi_signature_sha256": hash_json(baseline_abi)}
+
+    def candidate_evidence(self, generated):
+        path = self.candidate/"link.json"
+        record = read(path)
+        attempt = read(self.link_attempt)
+        need(attempt["status"] == "PUBLISHED" and record.get("generation") == generated
+             and record.get("attempt_id") == attempt["attempt_id"],
+             "candidate is from a historical Generation or link attempt; run relink")
+        for key in ("order_sha256", "linker_sha256", "response_sha256"):
+            need(record[key] == generated[key], f"candidate link {key} differs")
+        need(file_sha(self.candidate/"link.map") == record["map_sha256"], "candidate Map changed")
+        layout = self.candidate/"layout.json"
+        need(file_sha(layout) == record["layout_sha256"], "candidate layout receipt changed")
+        comparison = read(layout)
+        need(comparison == self.check_layout(self.candidate, record["elf_sha256"])
+             and comparison["orderfile"] == record["elf"],
+             "candidate layout or ABI differs from the current ELF and Map")
+        return comparison, {**generated, "candidate_sha256": record["elf_sha256"],
+                            "candidate_map_sha256": record["map_sha256"],
+                            "candidate_link_receipt_sha256": file_sha(path),
+                            "layout_sha256": record["layout_sha256"], "abi_signature_sha256": comparison["abi_signature_sha256"],
+                            "link_attempt_sha256": file_sha(self.link_attempt), "link_attempt_id": attempt["attempt_id"]}
+
     def verify(self):
+        self.summary.unlink(missing_ok=True)
+        generated = self.generation_evidence()
+        comparison, evidence = self.candidate_evidence(generated)
+        media_path = self.root/"media/manifest.json"
+        media_hash = file_sha(media_path)
         clips = self.media()
-        comparison = read(self.candidate/"layout.json")
+        executable = self.build_path("release")/"ffmpeg"
+        executable_hash = file_sha(executable)
         rows = {}
         for label, folder in (("baseline", self.baseline), ("orderfile", self.candidate)):
             receipt = read(folder/"link.json")
@@ -406,8 +562,16 @@ class Workflow:
             write_json(folder/"oracle.json", {"codec": receipt["elf"], "loaded_codec_verified": True, "clips": results})
             rows[label] = results
         need(rows["baseline"] == rows["orderfile"], "candidate output differs from baseline")
-        write_json(self.root/"results/summary.json", {"status": "PASS", "oracle": rows["baseline"],
-                                                     "layout": comparison, "runtime_performance": "NOT_MEASURED"})
+        need(self.generation_evidence() == generated and file_sha(media_path) == media_hash and self.media() == clips
+             and file_sha(executable) == executable_hash,
+             "Generation or media changed during verification")
+        need(self.candidate_evidence(generated) == (comparison, evidence), "candidate changed during verification")
+        write_json(self.summary, {"status": "PASS", "strategy": generated["strategy"],
+                                  "evidence": {**evidence, "media_manifest_sha256": media_hash,
+                                               "release_ffmpeg_sha256": executable_hash,
+                                               "baseline_oracle_sha256": file_sha(self.baseline/"oracle.json"),
+                                               "candidate_oracle_sha256": file_sha(self.candidate/"oracle.json")},
+                                  "oracle": rows["baseline"], "layout": comparison, "runtime_performance": "NOT_MEASURED"})
         print(f"PASS: both loaded DSOs verified; {sum(row['frames'] for row in rows['baseline'].values())} I420 frames byte-identical")
         print(f"Summary {self.root/'results/summary.json'}")
 
@@ -427,7 +591,8 @@ def main():
     cli.add_argument("--llvm-dir", type=Path, help="LLVM 22.1.8 install root (required for first prepare)")
     cli.add_argument("--source-tar", type=Path, help="optional verified upstream FFmpeg archive")
     cli.add_argument("--jobs", type=int, default=6)
-    cli.add_argument("--strategy", choices=("llvm-bp", "google"), default="llvm-bp")
+    cli.add_argument("--strategy", choices=("llvm-bp", "google"),
+                     help="default llvm-bp for generation; otherwise verify the selected strategy when given")
     args = cli.parse_args()
     try:
         need(args.jobs > 0, "--jobs must be positive")
@@ -436,9 +601,13 @@ def main():
                 need(re.fullmatch(r"[/A-Za-z0-9_.+\-]+", str(path.resolve())),
                      "work and LLVM paths must use portable ASCII filename characters")
         plan = Workflow(args)
-        for stage in STAGES if args.stage == "run" else (args.stage,):
-            plan.run(stage)
-    except (ValueError, OSError, subprocess.SubprocessError, tarfile.TarError) as exc:
+        plan.root.mkdir(parents=True, exist_ok=True)
+        with (plan.root/".workflow.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            plan.config = read(plan.state) if plan.state.exists() else None
+            for stage in STAGES if args.stage == "run" else (args.stage,):
+                plan.run(stage)
+    except (ValueError, KeyError, OSError, subprocess.SubprocessError, tarfile.TarError) as exc:
         cli.exit(1, f"ERROR: {exc}\n")
 
 

@@ -39,7 +39,8 @@ def elf_summary(path):
     try:
         need(elf.machine == 62 and elf.is_64 and elf.type == 3, "expected native x86_64 ELF DSO")
         sizes = {sec.name: sec.size for sec in elf.sections if sec.name in (".text", ".eh_frame", ".eh_frame_hdr")}
-        return {"build_id": elf.build_id, "sha256": file_sha(path), "elf_bytes": path.stat().st_size,
+        return {"text_address": next(sec.address for sec in elf.sections if sec.name == ".text"),
+                "build_id": elf.build_id, "sha256": file_sha(path), "elf_bytes": path.stat().st_size,
                 "section_bytes": sizes}
     finally:
         elf.data.close()
@@ -138,11 +139,10 @@ def rank_locations(src, work, binary, link_map, names, *, replay_root=None):
     return final, candidates
 
 
-def bind_order(order, source, training, release, training_elf, training_map, release_elf, release_map):
-    replay, = [path.parent for path in (release/"frozen").rglob("response.txt")]
+def bind_order(order, source, training, release, training_elf, training_map, release_elf, release_map, *, replay_root):
     names = {full.rsplit(";", 1)[-1] for full in order}
     train, proved_train = rank_locations(source, training, training_elf, training_map, names)
-    base, proved_base = rank_locations(source, release, release_elf, release_map, names, replay_root=replay)
+    base, proved_base = rank_locations(source, release, release_elf, release_map, names, replay_root=replay_root)
     output, rows = [], []
     for full in order:
         prefix, _, name = full.rpartition(";")
@@ -184,33 +184,56 @@ def abi_signature(path):
     return signatures, sorted((k, v.strip()) for k, v in dynamic if k in ABI_DYNAMIC)
 
 
-def layout_report(order, baseline, candidate, codec):
-    def read_positions(folder):
-        funcs = functions(folder/codec, set(order))
-        map_names = defaultdict(set)
-        for row in codec_map(folder/"link.map"):
-            for name, addr, _ in row.symbols:
-                map_names[name].add(addr)
-        result = []
-        for name in order:
-            spans = {(addr, size) for sec, addr, size in funcs[name] if sec == ".text"}
-            need(len(spans) == 1 and next(iter(spans))[0] in map_names[name],
-                 f"Map/ELF placement not uniquely evidenced for {name}")
-            result.append(next(iter(spans)))
-        return result
+def ranked_ranges(folder, codec, order):
+    funcs = functions(folder/codec, set(order))
+    map_names = defaultdict(set)
+    for row in codec_map(folder/"link.map"):
+        for name, addr, _ in row.symbols:
+            map_names[name].add(addr)
+    result = []
+    for name in order:
+        spans = {(addr, size) for sec, addr, size in funcs[name] if sec == ".text"}
+        need(len(spans) == 1 and next(iter(spans))[0] in map_names[name],
+             f"Map/ELF placement not uniquely evidenced for {name}")
+        result.append(next(iter(spans)))
+    return result
 
-    lo, hi = read_positions(baseline), read_positions(candidate)
+
+def page_count(spans, page, shift=0):
+    return len({number for addr, size in spans
+                for number in range((addr+shift)//page, (addr+shift+size-1)//page+1)})
+
+
+def page_sensitivity(spans):
+    union = []
+    for lo, hi in sorted((addr, addr+size) for addr, size in spans):
+        if union and lo <= union[-1][1]:
+            union[-1][1] = max(hi, union[-1][1])
+        else:
+            union.append([lo, hi])
+    size = sum(hi-lo for lo, hi in union)
+    result = {"ranked_code_union_bytes": size, "step_bytes": 16, "pages": {}}
+    for page in (4096, 65536):
+        distribution = defaultdict(int)
+        for shift in range(0, page, 16):
+            distribution[page_count(spans, page, shift)] += 1
+        result["pages"][str(page)] = {"original_link_pages": page_count(spans, page),
+                                       "lower_bound_pages": (size+page-1)//page,
+                                       "shift_min_pages": min(distribution), "shift_max_pages": max(distribution),
+                                       "shift_distribution": dict(sorted(distribution.items()))}
+    return result
+
+
+def layout_report(order, baseline, candidate, codec):
+    lo, hi = ranked_ranges(baseline, codec, order), ranked_ranges(candidate, codec, order)
     before, after = [a for a, _ in lo], [a for a, _ in hi]
     need(after == sorted(set(after)), "candidate linked order differs from the requested LLD ranks")
-
-    def pages(spans, page):
-        return len({i for addr, size in spans for i in range(addr//page, 1+(addr+size-1)//page)})
 
     return {"requested_functions": len(order), "candidate_ordered_functions": len(after),
             "functions_with_changed_address": sum(a != b for a, b in zip(before, after, strict=True)),
             "baseline_already_matches": before == sorted(set(before)),
             "ranked_function_virtual_pages": {
-                "baseline": {str(p): pages(lo, p) for p in (4096, 65536)},
-                "orderfile": {str(p): pages(hi, p) for p in (4096, 65536)}},
+                "baseline": {str(p): page_count(lo, p) for p in (4096, 65536)},
+                "orderfile": {str(p): page_count(hi, p) for p in (4096, 65536)}},
             "baseline": elf_summary(baseline/codec), "orderfile": elf_summary(candidate/codec),
             "dynamic_abi_equal": True}

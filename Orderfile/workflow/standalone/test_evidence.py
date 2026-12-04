@@ -30,9 +30,8 @@ class EvidenceTests(unittest.TestCase):
         for identity, end, expected in (("src/one.c;same", proved, "INCLUDED"),
                                         ("src/one.c;same", other, "RELEASE_TU_MISMATCH"),
                                         ("src/two.c;same", proved, "IRPGO_NAMESPACE_MISMATCH")):
-            with patch.object(Path, "rglob", return_value=[work/"response.txt"]), \
-                    patch("evidence.rank_locations", side_effect=[(symbols, proved), (symbols, end)]):
-                output, rows = bind_order([identity], source, work, work, None, None, None, None)
+            with patch("evidence.rank_locations", side_effect=[(symbols, proved), (symbols, end)]):
+                output, rows = bind_order([identity], source, work, work, None, None, None, None, replay_root=work)
             self.assertEqual(rows[0][2], expected)
             self.assertEqual(bool(output), expected == "INCLUDED")
 

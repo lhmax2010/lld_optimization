@@ -1,4 +1,4 @@
-# 从零复现 FFmpeg libavcodec Orderfile
+# 从零复现 FFmpeg libavcodec Orderfile · Standalone v1.0
 
 本入口面向 Ubuntu 24.04 x86_64。它下载并核验 FFmpeg 8.0.1 上游源码，使用你指定的本机 LLVM 22.1.8。输入视频由本次构建的 FFmpeg 生成。Release 仅对 `libavcodec.so.62` 应用 Orderfile。两个产物使用同一份 LLD reproduction archive、相同链接参数和同一套依赖库。用于学习和验证布局的 FFmpeg 配置只启用所需的 MPEG-2、I420 和测试滤镜，默认用 C 路径，关闭 NASM 汇编、ICF 和 CDSort。
 
@@ -11,6 +11,9 @@ sudo apt update
 sudo apt install --yes git build-essential binutils python3 pkg-config curl ca-certificates xz-utils
 git clone https://github.com/lhmax2010/lld_optimization.git
 cd lld_optimization
+freeze_commit=$(git log -1 --format=%H --diff-filter=A -- Orderfile/workflow/standalone/FREEZE_OPEN_ISSUES.md)
+test -n "$freeze_commit"
+git checkout --detach "$freeze_commit"
 ~~~
 
 准备一个带 `bin/clang`、`bin/ld.lld`、`bin/llvm-profdata`、`bin/llvm-ar`、`bin/llvm-nm`、`bin/llvm-ranlib` 和 Linux x86_64 compiler-rt profile runtime 的 LLVM 22.1.8 安装目录。已有指定工具链时，将 `LLVM_ROOT` 指向该目录。官方二进制包可按下列命令安装到用户目录，下载前为包及解压后的内容留出空间。 [LLVM 22.1.8 发布页](https://github.com/llvm/llvm-project/releases/tag/llvmorg-22.1.8)
@@ -37,7 +40,7 @@ export OF_WORK="$PWD/Orderfile/workflow/standalone/.local-run"
 ./Orderfile/workflow/standalone/workflow.sh prepare --work-dir "$OF_WORK" --llvm-dir "$LLVM_ROOT"
 ~~~
 
-预期打印源码的绝对路径、FFmpeg SHA256 和 LLVM target。源码位于 `source/ffmpeg-8.0.1/`，`workspace.json` 记录工具及 runtime 哈希。已有同一上游 tarball 时，可以加 `--source-tar /path/to/ffmpeg-8.0.1.tar.xz`，SHA 仍须通过。源码固定 SHA 来自本次验过上游发布签名的 tarball。 [FFmpeg 发布与签名说明](https://ffmpeg.org/download.html#releases)
+预期打印源码绝对路径、FFmpeg SHA256、LLVM target，以及用户工具与参考 SHA 的逐项 MATCH／DIFFERENT。源码位于 `source/ffmpeg-8.0.1/`，`workspace.json` 记录工具及 runtime 哈希。已有同一上游 tarball 时，可以加 `--source-tar /path/to/ffmpeg-8.0.1.tar.xz`，SHA 仍须通过。源码固定 SHA 来自本次验过上游发布签名的 tarball。 [FFmpeg 发布与签名说明](https://ffmpeg.org/download.html#releases)
 
 ## 3. Training Build 与视频生成
 
@@ -55,7 +58,7 @@ export OF_WORK="$PWD/Orderfile/workflow/standalone/.local-run"
 ./Orderfile/workflow/standalone/workflow.sh merge --work-dir "$OF_WORK"
 ~~~
 
-预期 `profiles/raw/manifest.json` 记录两个独立解码进程及各自的原始文件 SHA。原始文件位于 `profiles/raw/by-build-id/<GNU Build ID>/`。`profiles/merged/libavcodec.profdata` 只合并 Training codec Build ID 的 raw 文件。每个进程有一条 Temporal trace，合并后检查顺序、权重及独立边界。
+训练的 `-threads 1` 控制 codec 线程，FFmpeg CLI 仍可能使用其他线程。预期 `profiles/raw/manifest.json` 记录两个独立解码进程及各自的原始文件 SHA。原始文件位于 `profiles/raw/by-build-id/<GNU Build ID>/`。`profiles/merged/libavcodec.profdata` 只合并 Training codec Build ID 的 raw 文件。每个进程有一条 Temporal trace，合并后检查顺序、权重及独立边界。
 
 ## 5. Release Build 与名单生成
 
@@ -85,7 +88,7 @@ export OF_WORK="$PWD/Orderfile/workflow/standalone/.local-run"
 cat "$OF_WORK/results/summary.json"
 ~~~
 
-预期 `results/orderfile/` 下出现 `libavcodec.so.62`、Map、LLD 日志、布局数据及 ABI 比较。LLD argv 新增 `--symbol-ordering-file=libavcodec.order`（名单按原字节复制到本次 LLD reproduction 根）；链接后通过 ELF 和 Map 核对名单排名。验证使用同一 Release `ffmpeg`，逐组读取动态加载日志并核实装入的库路径和 ELF 哈希，比较两段训练视频及留出视频的全量 I420 字节。通过时打印 `PASS` 和 72 帧。页数是被排名函数覆盖的静态虚拟页。实机或主机运行性能尚未测量。
+预期 `results/orderfile/` 下出现 `libavcodec.so.62`、Map、LLD 日志、布局数据及 ABI 比较。LLD argv 新增 `--symbol-ordering-file=libavcodec.order`（名单按原字节复制到本次 LLD reproduction 根）；链接后通过 ELF 和 Map 核对名单排名。验证使用同一 Release `ffmpeg`，核实实际 codec 加载路径与 ELF 哈希，对两段训练视频和留出视频进行 I420 基线差分。通过时打印 `PASS` 和 72 帧。页数是相应链接实例中 205 个排名函数覆盖的静态虚拟页，受地址对齐影响。运行性能尚未测量。 [实测和边界](VALIDATION.md)
 
 ## 一键执行与恢复
 
@@ -95,4 +98,6 @@ cat "$OF_WORK/results/summary.json"
 ./Orderfile/workflow/standalone/workflow.sh run --work-dir "$OF_WORK" --llvm-dir "$LLVM_ROOT" --jobs 6 --strategy llvm-bp
 ~~~
 
-各子命令可独立执行。发生失败时，查看错误指向的 `logs/*.log`、`results/*/link.log` 或 Loader 日志，修复后从失败阶段继续。采集阶段拒绝覆盖已完成的原始运行；重新采集或换工具链请用新目录。切换生成策略可复用已完成的合并 Profile 和 Release 构建，再依次执行 `generate`、`relink`、`verify`。
+各子命令可独立执行。失败后查看 `logs/*.log`、候选的 `link.log` 或 Loader 日志，从失败阶段继续。已完成的 prepare/build/collect 会提示使用下一条显式命令。构建重试会保留失败工作目录为 `build/.*-incomplete-*`。重新采集或换工具链使用新目录。
+
+切换或重新生成名单后，必须再次执行 `relink` 和 `verify`，即使名单字节相同。Relink 在 Linux 同一文件系统的临时目录中完成全部链接与布局/ABI 门禁，再原子发布。失败尝试可能保留上一份完整候选目录供追踪，当前验证会检查 Generation 和 link attempt，并拒绝历史候选。验证成功的 `results/summary.json` 写入策略、当前输入和输出的 SHA256；改动任一受管文件后重新走相关阶段。可用 `verify --strategy google` 显式指定预期策略。

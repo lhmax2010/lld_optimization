@@ -1,0 +1,773 @@
+{
+  "exclusions": [
+    {
+      "historical_classification": "NO_TRAINING_OUTLINE",
+      "profile_identity": "src/libavcodec/codec_par.c;_ZL22codec_parameters_resetP17AVCodecParameters.__uniq.15035625177989785457345090658090145592",
+      "proof": {
+        "dso": "libavcodec",
+        "independent_definition": "NO_EXACT_EXECUTABLE_SYMBOL_OR_MAP_BOUND_ET_REL_RANK",
+        "instances": [
+          {
+            "caller": "avcodec_parameters_alloc",
+            "caller_map_section": "libavcodec/codec_par.o:(.text.avcodec_parameters_alloc)",
+            "caller_ranges": [
+              [
+                222784,
+                222973
+              ]
+            ],
+            "caller_tu": "src/libavcodec/codec_par.c",
+            "die": 81830,
+            "instance_tu": "src/libavcodec/codec_par.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL22codec_parameters_resetP17AVCodecParameters.__uniq.15035625177989785457345090658090145592",
+            "origin_dies": [
+              81094
+            ],
+            "ranges": [
+              [
+                222804,
+                222971
+              ]
+            ],
+            "tu": "src/libavcodec/codec_par.c"
+          },
+          {
+            "caller": "avcodec_parameters_free",
+            "caller_map_section": "libavcodec/codec_par.o:(.text.avcodec_parameters_free)",
+            "caller_ranges": [
+              [
+                222976,
+                223190
+              ]
+            ],
+            "caller_tu": "src/libavcodec/codec_par.c",
+            "die": 82001,
+            "instance_tu": "src/libavcodec/codec_par.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL22codec_parameters_resetP17AVCodecParameters.__uniq.15035625177989785457345090658090145592",
+            "origin_dies": [
+              81094
+            ],
+            "ranges": [
+              [
+                222995,
+                223167
+              ]
+            ],
+            "tu": "src/libavcodec/codec_par.c"
+          },
+          {
+            "caller": "avcodec_parameters_copy",
+            "caller_map_section": "libavcodec/codec_par.o:(.text.avcodec_parameters_copy)",
+            "caller_ranges": [
+              [
+                223200,
+                223710
+              ]
+            ],
+            "caller_tu": "src/libavcodec/codec_par.c",
+            "die": 82228,
+            "instance_tu": "src/libavcodec/codec_par.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL22codec_parameters_resetP17AVCodecParameters.__uniq.15035625177989785457345090658090145592",
+            "origin_dies": [
+              81094
+            ],
+            "ranges": [
+              [
+                223220,
+                223409
+              ]
+            ],
+            "tu": "src/libavcodec/codec_par.c"
+          },
+          {
+            "caller": "avcodec_parameters_from_context",
+            "caller_map_section": "libavcodec/codec_par.o:(.text.avcodec_parameters_from_context)",
+            "caller_ranges": [
+              [
+                223712,
+                224433
+              ]
+            ],
+            "caller_tu": "src/libavcodec/codec_par.c",
+            "die": 82573,
+            "instance_tu": "src/libavcodec/codec_par.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL22codec_parameters_resetP17AVCodecParameters.__uniq.15035625177989785457345090658090145592",
+            "origin_dies": [
+              81094
+            ],
+            "ranges": [
+              [
+                223729,
+                223910
+              ]
+            ],
+            "tu": "src/libavcodec/codec_par.c"
+          }
+        ],
+        "linkage_name": "_ZL22codec_parameters_resetP17AVCodecParameters.__uniq.15035625177989785457345090658090145592",
+        "origin_tu": "src/libavcodec/codec_par.c",
+        "release_build_id": "b35fb549ecbeb77bb1f6c5b23000cecabe6ad3ad",
+        "release_debug_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+        "release_elf_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+        "release_map_sha256": "6f18a11e59234b023ccce41b47e85f356a90e039c1de1ecf1d83b3f6e1aca3e7",
+        "schema": "validator-inline-only-v1",
+        "training_build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+        "verdict": "VERIFIED_INLINE_ONLY"
+      },
+      "status": "RELEASE_INLINE_ONLY_VERIFIED"
+    },
+    {
+      "historical_classification": "NO_RELEASE_OUTLINE",
+      "profile_identity": "src/libavcodec/codec_par.c;_ZL31codec_parameters_copy_side_dataPP16AVPacketSideDataPiPKS_i.__uniq.15035625177989785457345090658090145592",
+      "proof": {
+        "dso": "libavcodec",
+        "independent_definition": "NO_EXACT_EXECUTABLE_SYMBOL_OR_MAP_BOUND_ET_REL_RANK",
+        "instances": [
+          {
+            "caller": "avcodec_parameters_copy",
+            "caller_map_section": "libavcodec/codec_par.o:(.text.avcodec_parameters_copy)",
+            "caller_ranges": [
+              [
+                223200,
+                223710
+              ]
+            ],
+            "caller_tu": "src/libavcodec/codec_par.c",
+            "die": 82248,
+            "instance_tu": "src/libavcodec/codec_par.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL31codec_parameters_copy_side_dataPP16AVPacketSideDataPiPKS_i.__uniq.15035625177989785457345090658090145592",
+            "origin_dies": [
+              82075
+            ],
+            "ranges": [
+              [
+                223539,
+                223544
+              ],
+              [
+                223553,
+                223664
+              ]
+            ],
+            "tu": "src/libavcodec/codec_par.c"
+          },
+          {
+            "caller": "avcodec_parameters_from_context",
+            "caller_map_section": "libavcodec/codec_par.o:(.text.avcodec_parameters_from_context)",
+            "caller_ranges": [
+              [
+                223712,
+                224433
+              ]
+            ],
+            "caller_tu": "src/libavcodec/codec_par.c",
+            "die": 82593,
+            "instance_tu": "src/libavcodec/codec_par.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL31codec_parameters_copy_side_dataPP16AVPacketSideDataPiPKS_i.__uniq.15035625177989785457345090658090145592",
+            "origin_dies": [
+              82075
+            ],
+            "ranges": [
+              [
+                224276,
+                224285
+              ],
+              [
+                224292,
+                224409
+              ]
+            ],
+            "tu": "src/libavcodec/codec_par.c"
+          },
+          {
+            "caller": "avcodec_parameters_to_context",
+            "caller_map_section": "libavcodec/codec_par.o:(.text.avcodec_parameters_to_context)",
+            "caller_ranges": [
+              [
+                224448,
+                224993
+              ]
+            ],
+            "caller_tu": "src/libavcodec/codec_par.c",
+            "die": 82841,
+            "instance_tu": "src/libavcodec/codec_par.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL31codec_parameters_copy_side_dataPP16AVPacketSideDataPiPKS_i.__uniq.15035625177989785457345090658090145592",
+            "origin_dies": [
+              82075
+            ],
+            "ranges": [
+              [
+                224842,
+                224851
+              ],
+              [
+                224855,
+                224969
+              ]
+            ],
+            "tu": "src/libavcodec/codec_par.c"
+          }
+        ],
+        "linkage_name": "_ZL31codec_parameters_copy_side_dataPP16AVPacketSideDataPiPKS_i.__uniq.15035625177989785457345090658090145592",
+        "origin_tu": "src/libavcodec/codec_par.c",
+        "release_build_id": "b35fb549ecbeb77bb1f6c5b23000cecabe6ad3ad",
+        "release_debug_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+        "release_elf_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+        "release_map_sha256": "6f18a11e59234b023ccce41b47e85f356a90e039c1de1ecf1d83b3f6e1aca3e7",
+        "schema": "validator-inline-only-v1",
+        "training_build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+        "verdict": "VERIFIED_INLINE_ONLY"
+      },
+      "status": "RELEASE_INLINE_ONLY_VERIFIED"
+    },
+    {
+      "historical_classification": "NO_RELEASE_OUTLINE",
+      "profile_identity": "src/libavcodec/vlc.c;_ZL15vlc_common_initP3VLCiiPP7VLCcodei.__uniq.86702780207410302689573928943570104967",
+      "proof": {
+        "dso": "libavcodec",
+        "independent_definition": "NO_EXACT_EXECUTABLE_SYMBOL_OR_MAP_BOUND_ET_REL_RANK",
+        "instances": [
+          {
+            "caller": "ff_vlc_init_sparse",
+            "caller_map_section": "libavcodec/vlc.o:(.text.ff_vlc_init_sparse)",
+            "caller_ranges": [
+              [
+                648944,
+                650749
+              ]
+            ],
+            "caller_tu": "src/libavcodec/vlc.c",
+            "die": 778284,
+            "instance_tu": "src/libavcodec/vlc.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL15vlc_common_initP3VLCiiPP7VLCcodei.__uniq.86702780207410302689573928943570104967",
+            "origin_dies": [
+              777698
+            ],
+            "ranges": [
+              [
+                648976,
+                649088
+              ],
+              [
+                650706,
+                650737
+              ]
+            ],
+            "tu": "src/libavcodec/vlc.c"
+          },
+          {
+            "caller": "ff_vlc_init_from_lengths",
+            "caller_map_section": "libavcodec/vlc.o:(.text.ff_vlc_init_from_lengths)",
+            "caller_ranges": [
+              [
+                650928,
+                651493
+              ]
+            ],
+            "caller_tu": "src/libavcodec/vlc.c",
+            "die": 780014,
+            "instance_tu": "src/libavcodec/vlc.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL15vlc_common_initP3VLCiiPP7VLCcodei.__uniq.86702780207410302689573928943570104967",
+            "origin_dies": [
+              777698
+            ],
+            "ranges": [
+              [
+                650973,
+                651084
+              ],
+              [
+                651450,
+                651493
+              ]
+            ],
+            "tu": "src/libavcodec/vlc.c"
+          },
+          {
+            "caller": "ff_vlc_init_multi_from_lengths",
+            "caller_map_section": "libavcodec/vlc.o:(.text.ff_vlc_init_multi_from_lengths)",
+            "caller_ranges": [
+              [
+                652032,
+                653771
+              ]
+            ],
+            "caller_tu": "src/libavcodec/vlc.c",
+            "die": 781516,
+            "instance_tu": "src/libavcodec/vlc.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL15vlc_common_initP3VLCiiPP7VLCcodei.__uniq.86702780207410302689573928943570104967",
+            "origin_dies": [
+              777698
+            ],
+            "ranges": [
+              [
+                652094,
+                652182
+              ],
+              [
+                653695,
+                653726
+              ]
+            ],
+            "tu": "src/libavcodec/vlc.c"
+          }
+        ],
+        "linkage_name": "_ZL15vlc_common_initP3VLCiiPP7VLCcodei.__uniq.86702780207410302689573928943570104967",
+        "origin_tu": "src/libavcodec/vlc.c",
+        "release_build_id": "b35fb549ecbeb77bb1f6c5b23000cecabe6ad3ad",
+        "release_debug_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+        "release_elf_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+        "release_map_sha256": "6f18a11e59234b023ccce41b47e85f356a90e039c1de1ecf1d83b3f6e1aca3e7",
+        "schema": "validator-inline-only-v1",
+        "training_build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+        "verdict": "VERIFIED_INLINE_ONLY"
+      },
+      "status": "RELEASE_INLINE_ONLY_VERIFIED"
+    },
+    {
+      "historical_classification": "NO_RELEASE_OUTLINE",
+      "profile_identity": "src/libavcodec/packet.c;_ZL20packet_side_data_addPP16AVPacketSideDataPi20AVPacketSideDataTypePvm.__uniq.324196537224622345264077328433106073387",
+      "proof": {
+        "dso": "libavcodec",
+        "independent_definition": "NO_EXACT_EXECUTABLE_SYMBOL_OR_MAP_BOUND_ET_REL_RANK",
+        "instances": [
+          {
+            "caller": "av_packet_side_data_add",
+            "caller_map_section": "libavcodec/packet.o:(.text.av_packet_side_data_add)",
+            "caller_ranges": [
+              [
+                597280,
+                597453
+              ]
+            ],
+            "caller_tu": "src/libavcodec/packet.c",
+            "die": 646410,
+            "instance_tu": "src/libavcodec/packet.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL20packet_side_data_addPP16AVPacketSideDataPi20AVPacketSideDataTypePvm.__uniq.324196537224622345264077328433106073387",
+            "origin_dies": [
+              646229
+            ],
+            "ranges": [
+              [
+                597305,
+                597438
+              ]
+            ],
+            "tu": "src/libavcodec/packet.c"
+          },
+          {
+            "caller": "av_packet_side_data_new",
+            "caller_map_section": "libavcodec/packet.o:(.text.av_packet_side_data_new)",
+            "caller_ranges": [
+              [
+                597456,
+                597710
+              ]
+            ],
+            "caller_tu": "src/libavcodec/packet.c",
+            "die": 646630,
+            "instance_tu": "src/libavcodec/packet.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL20packet_side_data_addPP16AVPacketSideDataPi20AVPacketSideDataTypePvm.__uniq.324196537224622345264077328433106073387",
+            "origin_dies": [
+              646229
+            ],
+            "ranges": [
+              [
+                597538,
+                597660
+              ],
+              [
+                597674,
+                597695
+              ]
+            ],
+            "tu": "src/libavcodec/packet.c"
+          }
+        ],
+        "linkage_name": "_ZL20packet_side_data_addPP16AVPacketSideDataPi20AVPacketSideDataTypePvm.__uniq.324196537224622345264077328433106073387",
+        "origin_tu": "src/libavcodec/packet.c",
+        "release_build_id": "b35fb549ecbeb77bb1f6c5b23000cecabe6ad3ad",
+        "release_debug_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+        "release_elf_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+        "release_map_sha256": "6f18a11e59234b023ccce41b47e85f356a90e039c1de1ecf1d83b3f6e1aca3e7",
+        "schema": "validator-inline-only-v1",
+        "training_build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+        "verdict": "VERIFIED_INLINE_ONLY"
+      },
+      "status": "RELEASE_INLINE_ONLY_VERIFIED"
+    },
+    {
+      "historical_classification": "NO_TRAINING_OUTLINE",
+      "profile_identity": "src/libavcodec/mpegpicture.c;_ZL20set_workpic_from_picP14MPVWorkPicturePK10MPVPicture.__uniq.181518222023756343849263440446663306455",
+      "proof": {
+        "dso": "libavcodec",
+        "independent_definition": "NO_EXACT_EXECUTABLE_SYMBOL_OR_MAP_BOUND_ET_REL_RANK",
+        "instances": [
+          {
+            "caller": "ff_mpv_workpic_from_pic",
+            "caller_map_section": "libavcodec/mpegpicture.o:(.text.ff_mpv_workpic_from_pic)",
+            "caller_ranges": [
+              [
+                478496,
+                478676
+              ]
+            ],
+            "caller_tu": "src/libavcodec/mpegpicture.c",
+            "die": 452574,
+            "instance_tu": "src/libavcodec/mpegpicture.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL20set_workpic_from_picP14MPVWorkPicturePK10MPVPicture.__uniq.181518222023756343849263440446663306455",
+            "origin_dies": [
+              451994
+            ],
+            "ranges": [
+              [
+                478523,
+                478628
+              ]
+            ],
+            "tu": "src/libavcodec/mpegpicture.c"
+          },
+          {
+            "caller": "ff_mpv_alloc_pic_accessories",
+            "caller_map_section": "libavcodec/mpegpicture.o:(.text.ff_mpv_alloc_pic_accessories)",
+            "caller_ranges": [
+              [
+                479136,
+                479581
+              ]
+            ],
+            "caller_tu": "src/libavcodec/mpegpicture.c",
+            "die": 453360,
+            "instance_tu": "src/libavcodec/mpegpicture.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL20set_workpic_from_picP14MPVWorkPicturePK10MPVPicture.__uniq.181518222023756343849263440446663306455",
+            "origin_dies": [
+              451994
+            ],
+            "ranges": [
+              [
+                479428,
+                479540
+              ]
+            ],
+            "tu": "src/libavcodec/mpegpicture.c"
+          }
+        ],
+        "linkage_name": "_ZL20set_workpic_from_picP14MPVWorkPicturePK10MPVPicture.__uniq.181518222023756343849263440446663306455",
+        "origin_tu": "src/libavcodec/mpegpicture.c",
+        "release_build_id": "b35fb549ecbeb77bb1f6c5b23000cecabe6ad3ad",
+        "release_debug_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+        "release_elf_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+        "release_map_sha256": "6f18a11e59234b023ccce41b47e85f356a90e039c1de1ecf1d83b3f6e1aca3e7",
+        "schema": "validator-inline-only-v1",
+        "training_build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+        "verdict": "VERIFIED_INLINE_ONLY"
+      },
+      "status": "RELEASE_INLINE_ONLY_VERIFIED"
+    },
+    {
+      "historical_classification": "NO_TRAINING_OUTLINE",
+      "profile_identity": "src/libavcodec/decode.c;_ZL14side_data_prefPK14AVCodecContextPPP15AVFrameSideDataPi19AVFrameSideDataType.__uniq.97404817467435041202624370172628827614",
+      "proof": {
+        "dso": "libavcodec",
+        "independent_definition": "NO_EXACT_EXECUTABLE_SYMBOL_OR_MAP_BOUND_ET_REL_RANK",
+        "instances": [
+          {
+            "caller": "ff_frame_new_side_data",
+            "caller_map_section": "libavcodec/decode.o:(.text.ff_frame_new_side_data)",
+            "caller_ranges": [
+              [
+                236768,
+                236914
+              ]
+            ],
+            "caller_tu": "src/libavcodec/decode.c",
+            "die": 111941,
+            "instance_tu": "src/libavcodec/decode.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL14side_data_prefPK14AVCodecContextPPP15AVFrameSideDataPi19AVFrameSideDataType.__uniq.97404817467435041202624370172628827614",
+            "origin_dies": [
+              111739
+            ],
+            "ranges": [
+              [
+                236789,
+                236829
+              ],
+              [
+                236861,
+                236869
+              ]
+            ],
+            "tu": "src/libavcodec/decode.c"
+          },
+          {
+            "caller": "ff_frame_new_side_data_from_buf_ext",
+            "caller_map_section": "libavcodec/decode.o:(.text.ff_frame_new_side_data_from_buf_ext)",
+            "caller_ranges": [
+              [
+                236928,
+                237061
+              ]
+            ],
+            "caller_tu": "src/libavcodec/decode.c",
+            "die": 112203,
+            "instance_tu": "src/libavcodec/decode.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL14side_data_prefPK14AVCodecContextPPP15AVFrameSideDataPi19AVFrameSideDataType.__uniq.97404817467435041202624370172628827614",
+            "origin_dies": [
+              111739
+            ],
+            "ranges": [
+              [
+                236951,
+                237001
+              ]
+            ],
+            "tu": "src/libavcodec/decode.c"
+          },
+          {
+            "caller": "ff_frame_new_side_data_from_buf",
+            "caller_map_section": "libavcodec/decode.o:(.text.ff_frame_new_side_data_from_buf)",
+            "caller_ranges": [
+              [
+                237072,
+                237219
+              ]
+            ],
+            "caller_tu": "src/libavcodec/decode.c",
+            "die": 112618,
+            "instance_tu": "src/libavcodec/decode.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL14side_data_prefPK14AVCodecContextPPP15AVFrameSideDataPi19AVFrameSideDataType.__uniq.97404817467435041202624370172628827614",
+            "origin_dies": [
+              111739
+            ],
+            "ranges": [
+              [
+                237103,
+                237159
+              ]
+            ],
+            "tu": "src/libavcodec/decode.c"
+          },
+          {
+            "caller": "ff_decode_mastering_display_new_ext",
+            "caller_map_section": "libavcodec/decode.o:(.text.ff_decode_mastering_display_new_ext)",
+            "caller_ranges": [
+              [
+                237232,
+                237445
+              ]
+            ],
+            "caller_tu": "src/libavcodec/decode.c",
+            "die": 112891,
+            "instance_tu": "src/libavcodec/decode.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL14side_data_prefPK14AVCodecContextPPP15AVFrameSideDataPi19AVFrameSideDataType.__uniq.97404817467435041202624370172628827614",
+            "origin_dies": [
+              111739
+            ],
+            "ranges": [
+              [
+                237252,
+                237303
+              ]
+            ],
+            "tu": "src/libavcodec/decode.c"
+          },
+          {
+            "caller": "ff_decode_mastering_display_new",
+            "caller_map_section": "libavcodec/decode.o:(.text.ff_decode_mastering_display_new)",
+            "caller_ranges": [
+              [
+                237456,
+                237574
+              ]
+            ],
+            "caller_tu": "src/libavcodec/decode.c",
+            "die": 113348,
+            "instance_tu": "src/libavcodec/decode.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL14side_data_prefPK14AVCodecContextPPP15AVFrameSideDataPi19AVFrameSideDataType.__uniq.97404817467435041202624370172628827614",
+            "origin_dies": [
+              111739
+            ],
+            "ranges": [
+              [
+                237467,
+                237509
+              ],
+              [
+                237523,
+                237533
+              ]
+            ],
+            "tu": "src/libavcodec/decode.c"
+          },
+          {
+            "caller": "ff_decode_content_light_new_ext",
+            "caller_map_section": "libavcodec/decode.o:(.text.ff_decode_content_light_new_ext)",
+            "caller_ranges": [
+              [
+                237584,
+                237797
+              ]
+            ],
+            "caller_tu": "src/libavcodec/decode.c",
+            "die": 113590,
+            "instance_tu": "src/libavcodec/decode.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL14side_data_prefPK14AVCodecContextPPP15AVFrameSideDataPi19AVFrameSideDataType.__uniq.97404817467435041202624370172628827614",
+            "origin_dies": [
+              111739
+            ],
+            "ranges": [
+              [
+                237604,
+                237655
+              ]
+            ],
+            "tu": "src/libavcodec/decode.c"
+          },
+          {
+            "caller": "ff_decode_content_light_new",
+            "caller_map_section": "libavcodec/decode.o:(.text.ff_decode_content_light_new)",
+            "caller_ranges": [
+              [
+                237808,
+                237926
+              ]
+            ],
+            "caller_tu": "src/libavcodec/decode.c",
+            "die": 113925,
+            "instance_tu": "src/libavcodec/decode.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL14side_data_prefPK14AVCodecContextPPP15AVFrameSideDataPi19AVFrameSideDataType.__uniq.97404817467435041202624370172628827614",
+            "origin_dies": [
+              111739
+            ],
+            "ranges": [
+              [
+                237819,
+                237861
+              ],
+              [
+                237875,
+                237885
+              ]
+            ],
+            "tu": "src/libavcodec/decode.c"
+          }
+        ],
+        "linkage_name": "_ZL14side_data_prefPK14AVCodecContextPPP15AVFrameSideDataPi19AVFrameSideDataType.__uniq.97404817467435041202624370172628827614",
+        "origin_tu": "src/libavcodec/decode.c",
+        "release_build_id": "b35fb549ecbeb77bb1f6c5b23000cecabe6ad3ad",
+        "release_debug_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+        "release_elf_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+        "release_map_sha256": "6f18a11e59234b023ccce41b47e85f356a90e039c1de1ecf1d83b3f6e1aca3e7",
+        "schema": "validator-inline-only-v1",
+        "training_build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+        "verdict": "VERIFIED_INLINE_ONLY"
+      },
+      "status": "RELEASE_INLINE_ONLY_VERIFIED"
+    },
+    {
+      "historical_classification": "NO_RELEASE_OUTLINE",
+      "profile_identity": "src/libavcodec/mpeg12dec.c;_ZL28mpeg12_execute_slice_threadsP14AVCodecContextP12Mpeg1Context.__uniq.154968513216139094771362223243150765662",
+      "proof": {
+        "dso": "libavcodec",
+        "independent_definition": "NO_EXACT_EXECUTABLE_SYMBOL_OR_MAP_BOUND_ET_REL_RANK",
+        "instances": [
+          {
+            "caller": "_ZL13decode_chunksP14AVCodecContextP7AVFramePiPKhi.__uniq.154968513216139094771362223243150765662",
+            "caller_map_section": "libavcodec/mpeg12dec.o:(.text._ZL13decode_chunksP14AVCodecContextP7AVFramePiPKhi.__uniq.154968513216139094771362223243150765662)",
+            "caller_ranges": [
+              [
+                422480,
+                432622
+              ]
+            ],
+            "caller_tu": "src/libavcodec/mpeg12dec.c",
+            "die": 360317,
+            "instance_tu": "src/libavcodec/mpeg12dec.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL28mpeg12_execute_slice_threadsP14AVCodecContextP12Mpeg1Context.__uniq.154968513216139094771362223243150765662",
+            "origin_dies": [
+              371755
+            ],
+            "ranges": [
+              [
+                422580,
+                422713
+              ],
+              [
+                432060,
+                432072
+              ]
+            ],
+            "tu": "src/libavcodec/mpeg12dec.c"
+          },
+          {
+            "caller": "_ZL13decode_chunksP14AVCodecContextP7AVFramePiPKhi.__uniq.154968513216139094771362223243150765662",
+            "caller_map_section": "libavcodec/mpeg12dec.o:(.text._ZL13decode_chunksP14AVCodecContextP7AVFramePiPKhi.__uniq.154968513216139094771362223243150765662)",
+            "caller_ranges": [
+              [
+                422480,
+                432622
+              ]
+            ],
+            "caller_tu": "src/libavcodec/mpeg12dec.c",
+            "die": 367132,
+            "instance_tu": "src/libavcodec/mpeg12dec.c",
+            "linkage_evidence": "DWARF_LINKAGE_NAME",
+            "name": "_ZL28mpeg12_execute_slice_threadsP14AVCodecContextP12Mpeg1Context.__uniq.154968513216139094771362223243150765662",
+            "origin_dies": [
+              371755
+            ],
+            "ranges": [
+              [
+                423886,
+                424016
+              ],
+              [
+                429161,
+                429173
+              ]
+            ],
+            "tu": "src/libavcodec/mpeg12dec.c"
+          }
+        ],
+        "linkage_name": "_ZL28mpeg12_execute_slice_threadsP14AVCodecContextP12Mpeg1Context.__uniq.154968513216139094771362223243150765662",
+        "origin_tu": "src/libavcodec/mpeg12dec.c",
+        "release_build_id": "b35fb549ecbeb77bb1f6c5b23000cecabe6ad3ad",
+        "release_debug_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+        "release_elf_sha256": "ce6b0ea8572266416dc636cf76ff3f23c32c0dc6231b81dd1645bf4466feb2ac",
+        "release_map_sha256": "6f18a11e59234b023ccce41b47e85f356a90e039c1de1ecf1d83b3f6e1aca3e7",
+        "schema": "validator-inline-only-v1",
+        "training_build_id": "556bb55500e9c15beef1f0401e0f776e1a75095f",
+        "verdict": "VERIFIED_INLINE_ONLY"
+      },
+      "status": "RELEASE_INLINE_ONLY_VERIFIED"
+    }
+  ],
+  "historical_match": "205/212",
+  "release_closure_sha256": "8b88f37b105125dc19323a6b4823bf9ecf5eaa15d2ba0a905316d0c9cbaaf569",
+  "release_inline_only_proven": 7,
+  "sortable_identity_coverage": "205/205",
+  "source": "FROZEN_ELF_DWARF_AND_RELEASE_ET_REL_MAP",
+  "training_elf_sha256": "5cd155ba9a444d39b0f6ba343c7d43dd7d6f23b289f98ba785abcba07463003a"
+}
