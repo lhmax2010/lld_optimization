@@ -1,0 +1,4 @@
+path,mapped_processes,rss_kib,pss_kib,private_dirty_kib,shared_clean_kib,swap_pss_kib,code_rss_kib,relro_vma_pss_kib,relro_vma_private_dirty_kib
+/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so,3,652,289,84,72,0,72,246,84
+/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so,3,72,21,0,0,0,0,21,0
+/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so,0,0,0,0,0,0,0,0,0

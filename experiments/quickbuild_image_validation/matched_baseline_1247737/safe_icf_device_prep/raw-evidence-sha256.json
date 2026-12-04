@@ -1,0 +1,115 @@
+{
+  "scope": "only .25; raw retained in workspace",
+  "files": [
+    {
+      "path": "boot.local.txt",
+      "bytes": 38,
+      "sha256": "638751ed85c96a3bab4bef2bfe5a8c6c759390939359ab393ed2a757e5d43147"
+    },
+    {
+      "path": "build.local.txt",
+      "bytes": 864,
+      "sha256": "8dcb05de9fe51ba47edebf7984ae0c810cc8ddb411614ae056079d92e1fdaae4"
+    },
+    {
+      "path": "display_processes.local.txt",
+      "bytes": 104,
+      "sha256": "b1797f2af23d8c3328e1d3a42b91f27b40195d6af9c432e5c8f35f04557bb0e2"
+    },
+    {
+      "path": "drm_dir.local.txt",
+      "bytes": 70,
+      "sha256": "12c520d2f77c678f9d50a1431a842bb579adcce4107f34427cbb30a12cac28ee"
+    },
+    {
+      "path": "drm_state.local.txt",
+      "bytes": 17058,
+      "sha256": "d603cb96c79ab9f1f490f76e2f3136692632f6675dff3ec92ca1a79d30b1d0f4"
+    },
+    {
+      "path": "drm_sysfs.local.txt",
+      "bytes": 577,
+      "sha256": "1e03f75c8081f1829fbb605b260b505525f750f7074c1230dfe2aba112e6677e"
+    },
+    {
+      "path": "final-identity.local.txt",
+      "bytes": 204,
+      "sha256": "e2073f25efdd9c979d7eba3a9a0879448938d0740e45e6d90dae8c2feb9bea21"
+    },
+    {
+      "path": "kernel.local.txt",
+      "bytes": 94,
+      "sha256": "92388676543b0b9050e6c3c42ad763023eb57bdd3678fdfdae4fdefd49ca62e3"
+    },
+    {
+      "path": "procs.local.txt",
+      "bytes": 6590,
+      "sha256": "14cf16e09cb93af60e391adfa7fd0ab41c4d79b85d9365a45618692d669fe41b"
+    },
+    {
+      "path": "root_procs.local.txt",
+      "bytes": 11392,
+      "sha256": "22b43746a4d89f34d182a5de87aaf97c128494bdf73fcc0eadc44949f1696578"
+    },
+    {
+      "path": "sdb-root-off-maps.local.txt",
+      "bytes": 36,
+      "sha256": "6667042b629240d444116555b8f98368ba464e672980623c2dbdb02741c0089d"
+    },
+    {
+      "path": "sdb-root-off.local.txt",
+      "bytes": 36,
+      "sha256": "6667042b629240d444116555b8f98368ba464e672980623c2dbdb02741c0089d"
+    },
+    {
+      "path": "sdb-root-on-maps.local.txt",
+      "bytes": 32,
+      "sha256": "525daa895e41827b8cef29d3387114916a532c2624880a49c1614e6c987b6477"
+    },
+    {
+      "path": "sdb-root-on.local.txt",
+      "bytes": 32,
+      "sha256": "525daa895e41827b8cef29d3387114916a532c2624880a49c1614e6c987b6477"
+    },
+    {
+      "path": "service.local.txt",
+      "bytes": 110,
+      "sha256": "ac825ec5426fe38f02454d29aee2f95905bb9fca1f40c0893a61508a94522140"
+    },
+    {
+      "path": "service_journal.local.txt",
+      "bytes": 2879,
+      "sha256": "ffdd6fb56412393ce2011b51810b65511800b1244f608982592852cf3b74400f"
+    },
+    {
+      "path": "target-941.local.txt",
+      "bytes": 465995,
+      "sha256": "25a7379d7b0d83c67417fe463c8ab51ff3715975bc247186d3725928c1cc62f5"
+    },
+    {
+      "path": "target-997.local.txt",
+      "bytes": 840945,
+      "sha256": "c47d11e596d3ad1aa7a5bdd5e25f27673cafacbb763e0c25c016c388b74b0a6d"
+    },
+    {
+      "path": "target-998.local.txt",
+      "bytes": 1091800,
+      "sha256": "328b0f4698e4d5565a3466f3ffb3906020ab99d418d529d1cb21f228e9719b76"
+    },
+    {
+      "path": "target-pids.local.txt",
+      "bytes": 48,
+      "sha256": "8a335a3e55a11631cf0e4104bd1bcc60235e9903455982c6192b9eed6d102eb4"
+    },
+    {
+      "path": "tools.local.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "uid.local.txt",
+      "bytes": 6,
+      "sha256": "699cdbdfe62cebeb35f83c9fd47fccf4935a6a48098497032fa84c734220c1f7"
+    }
+  ]
+}

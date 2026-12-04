@@ -1,0 +1,7 @@
+boot_id,pid,starttime,path,vma_count,file_ids,rss_kib,relro_vma_rss_kib,pss_kib,relro_vma_pss_kib,private_dirty_kib,relro_vma_private_dirty_kib,private_clean_kib,relro_vma_private_clean_kib,shared_clean_kib,relro_vma_shared_clean_kib,shared_dirty_kib,relro_vma_shared_dirty_kib,swap_pss_kib,relro_vma_swap_pss_kib,code_rss_kib,relro_vma_count
+9521563c-cf21-4874-b276-2ff91def5439,941,1859,/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so,9,b3:02:1965,192,188,81,80,24,24,0,0,0,0,168,164,0,0,0,2
+9521563c-cf21-4874-b276-2ff91def5439,941,1859,/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so,7,b3:02:1964,24,24,7,7,0,0,0,0,0,0,24,24,0,0,0,2
+9521563c-cf21-4874-b276-2ff91def5439,997,2075,/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so,9,b3:02:1965,228,188,101,82,28,28,0,0,36,0,164,160,0,0,36,2
+9521563c-cf21-4874-b276-2ff91def5439,997,2075,/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so,7,b3:02:1964,24,24,7,7,0,0,0,0,0,0,24,24,0,0,0,2
+9521563c-cf21-4874-b276-2ff91def5439,998,2076,/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so,9,b3:02:1965,232,188,107,84,32,32,4,0,36,0,160,156,0,0,36,2
+9521563c-cf21-4874-b276-2ff91def5439,998,2076,/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so,7,b3:02:1964,24,24,7,7,0,0,0,0,0,0,24,24,0,0,0,2

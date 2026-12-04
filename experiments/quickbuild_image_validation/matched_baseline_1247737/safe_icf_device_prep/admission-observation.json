@@ -1,0 +1,34 @@
+{
+  "device": "192.168.108.25:26101",
+  "build_id": "tizen-unified-toolchain_20261203.094314",
+  "boot_id": "9521563c-cf21-4874-b276-2ff91def5439",
+  "sdb_uid_initial": "5001",
+  "sdb_uid_final": "5001",
+  "hdmi": "HDMI-A-1 connected/enabled",
+  "active_crtc": "pixelvalve-2",
+  "active_mode": "4096x2160@30",
+  "fb0_virtual_size": "4096,2160",
+  "edid_sha256": "a00f89e53ce058b857a4e6f693de191513ae83617750deadfd6d0da894197f1c",
+  "ui_processes_seen": [
+    "enlightenment",
+    "org.tizen.homescreen runner",
+    "SystemUI.dll",
+    "dotnet-hydra-loader"
+  ],
+  "ui_pixels_verified": false,
+  "security_service": {
+    "active_state": "failed",
+    "result": "exit-code",
+    "exec_main_status": 1
+  },
+  "mapped_process_count": {
+    "libcoreclr.so": 3,
+    "libclrjit.so": 3,
+    "lwe_common_impl": 0
+  },
+  "formal_icf_ab_admission": "BLOCKED",
+  "reason": [
+    "Baseline security service failed",
+    "display mode/UI equivalence with prior A1/RELR unproved"
+  ]
+}

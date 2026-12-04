@@ -1,0 +1,32 @@
+{
+  "drm_state": {
+    "rc": 0,
+    "bytes": 17058,
+    "stderr_bytes": 0
+  },
+  "drm_dir": {
+    "rc": 0,
+    "bytes": 70,
+    "stderr_bytes": 0
+  },
+  "service_journal": {
+    "rc": 0,
+    "bytes": 2879,
+    "stderr_bytes": 0
+  },
+  "root_procs": {
+    "rc": 0,
+    "bytes": 11392,
+    "stderr_bytes": 0
+  },
+  "display_processes": {
+    "rc": 0,
+    "bytes": 104,
+    "stderr_bytes": 0
+  },
+  "restore": {
+    "root_off_rc": 0,
+    "uid_rc": 0,
+    "uid": "5001"
+  }
+}
