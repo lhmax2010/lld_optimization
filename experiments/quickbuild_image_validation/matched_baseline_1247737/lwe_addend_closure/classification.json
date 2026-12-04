@@ -1,0 +1,40 @@
+{
+  "baseline_sha256": "82fc3cd6ba1f7b2dbf40b35fba072b61a4a6734039dc1f663ae5fd5121aec391",
+  "candidate_sha256": "9a0a2097a62f4b167fbb35d29b25c4c1565e9315f50d1d100e33024aca2998cd",
+  "baseline_debuglink_crc32": "1abae3a6",
+  "baseline_debuglink_verified": true,
+  "relative_target_count": 156948,
+  "target_locations_equal": true,
+  "shifted_addend_count": 1180,
+  "shifted_target_sections": {
+    ".data": 130,
+    ".data.rel.ro": 1050
+  },
+  "shifted_addend_section_pairs": {
+    "('.rodata', '.rodata')": 1180
+  },
+  "shifted_nul_strings_equal": 1180,
+  "all_rodata_pointer_count": 4568,
+  "all_rodata_nul_strings_equal": 4568,
+  "all_rodata_without_nul": 0,
+  "rodata_old_unique_addresses": 4462,
+  "rodata_new_unique_addresses": 4462,
+  "rodata_one_to_many": 0,
+  "rodata_many_to_one": 0,
+  "shifted_with_object_owner": 425,
+  "baseline_rodata_flags": 50,
+  "candidate_rodata_flags": 50,
+  "baseline_rodata_sha256": "da160db0d03749e2d382906d2da5a95acfc6a92f17b0e406a51fe1a14488b6d0",
+  "candidate_rodata_sha256": "0a5e753020c61eaa4ecd32b50b25a27fff8c573ca294fb068f07d06d300e944f",
+  "baseline_rodata_size": 578464,
+  "candidate_rodata_size": 578464,
+  "rodata_nul_segment_count_baseline": 27322,
+  "rodata_nul_segment_count_candidate": 27322,
+  "rodata_unmatched_segments_each_side": 323,
+  "rodata_unmatched_baseline_segments_with_build_token": 323,
+  "rodata_unmatched_candidate_segments_with_build_token": 323,
+  "rodata_multiset_equal_after_build_token_normalization": true,
+  "baseline_relocation_issues": [],
+  "candidate_relocation_issues": [],
+  "static_string_addend_status": "PASS"
+}

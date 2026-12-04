@@ -1,0 +1,44 @@
+[
+  {
+    "path": "experiments/quickbuild_image_validation/matched_baseline_1247737/samples/baseline/17477-liblightweight-web-engine.common-impl.so",
+    "bytes": 10282224,
+    "sha256": "82fc3cd6ba1f7b2dbf40b35fba072b61a4a6734039dc1f663ae5fd5121aec391",
+    "publication": "local_only"
+  },
+  {
+    "path": "experiments/guarded_relr_image_validation/1245047/samples/candidate/17477-liblightweight-web-engine.common-impl.so",
+    "bytes": 9048336,
+    "sha256": "9a0a2097a62f4b167fbb35d29b25c4c1565e9315f50d1d100e33024aca2998cd",
+    "publication": "local_only"
+  },
+  {
+    "path": "experiments/quickbuild_image_validation/matched_baseline_1247737/debug_extract/usr/lib/debug/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so.debug",
+    "bytes": 182724336,
+    "sha256": "5a055604e44cf91f3b5363cb78fc9a6bff3a0c1ac244ff20e53357d85d8332e8",
+    "publication": "local_only"
+  },
+  {
+    "path": "experiments/quickbuild_image_validation/matched_baseline_1247737/matched-focus-relocation-semantics.json",
+    "bytes": 7022,
+    "sha256": "6c76d45fa577ad6df19a9e5ba15cabdeb0f770d98e80694244e20c4aa0febe85",
+    "publication": "github"
+  },
+  {
+    "path": "experiments/quickbuild_image_validation/matched_baseline_1247737/lwe_addend_closure/analyze.py",
+    "bytes": 8213,
+    "sha256": "97532aae3a12ef782d4fc3ae08a3d43f9df1196c83510a6164557764e99d3396",
+    "publication": "github"
+  },
+  {
+    "path": "experiments/quickbuild_image_validation/matched_baseline_1247737/lwe_addend_closure/classification.json",
+    "bytes": 1599,
+    "sha256": "19b6c9b770543a2dfaba6f7d205493a209eca46175bca3b352900f4d87bf40dd",
+    "publication": "github"
+  },
+  {
+    "path": "experiments/quickbuild_image_validation/matched_baseline_1247737/lwe_addend_closure/shifted-addends.csv",
+    "bytes": 225058,
+    "sha256": "fcfa49d43abcac4996a38dccabdf075c8fbb34bc12a7bfc9f7dfbe429a6d129a",
+    "publication": "github"
+  }
+]
