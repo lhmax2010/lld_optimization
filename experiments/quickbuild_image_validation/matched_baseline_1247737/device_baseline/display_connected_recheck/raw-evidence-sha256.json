@@ -1,0 +1,105 @@
+{
+  "note": "Raw smaps, process lists and probe logs are retained in the workspace; selected summaries are published.",
+  "files": [
+    {
+      "path": "display-preflight.local.txt",
+      "bytes": 11071,
+      "sha256": "aea01fde7cd69b65e846ce28301cd676fb468eb1503ee8f4802b1c156f5d7f3f"
+    },
+    {
+      "path": "display-state.local.txt",
+      "bytes": 37,
+      "sha256": "ee60ef53c982adb3b4fbb3ceb3db9f9539b2bcd1931767c3f4bae625c718a0be"
+    },
+    {
+      "path": "g0/snapshot-1.txt.gz",
+      "bytes": 760844,
+      "sha256": "85ab2cf42e187513c89ee2197a46382a2acccbc109c99e8a6281276ed4415c8d"
+    },
+    {
+      "path": "g0/snapshot-2.txt.gz",
+      "bytes": 761360,
+      "sha256": "b1ee45853a24e77654bc848c2120164fa9d183936977a3f6f75381551d72ee00"
+    },
+    {
+      "path": "g0/snapshot-3.txt.gz",
+      "bytes": 761414,
+      "sha256": "3dbdaa9f88da2bae15ab56b9437aae8975e7d30c33e6b83bffd4e6edd53e492e"
+    },
+    {
+      "path": "geocoding-memory-00.local.local.txt",
+      "bytes": 197455,
+      "sha256": "b1063fb6d1744b2f16a988961c399b99ce79be48297c054e6656948603b3c231"
+    },
+    {
+      "path": "geocoding-memory-01.local.local.txt",
+      "bytes": 197451,
+      "sha256": "65fec4abe443ea738e02a0f0b38e8bfa1eba9484aba2fc81225149c30426aba6"
+    },
+    {
+      "path": "geocoding-memory-02.local.local.txt",
+      "bytes": 197447,
+      "sha256": "17555de221b528325a1b07e13592bd563d168dcab5ccfa696783f980f76ee98f"
+    },
+    {
+      "path": "geocoding-perf-00.local.local.txt",
+      "bytes": 37670,
+      "sha256": "b26a0e9c15ca196f8f535e6c21ef150577e93c75783822731091a07e8c76d811"
+    },
+    {
+      "path": "geocoding-perf-01.local.local.txt",
+      "bytes": 37669,
+      "sha256": "d32291d20697cec1b8eca2ac1875260f4c657e66e67a2718a746696290224027"
+    },
+    {
+      "path": "geocoding-perf-02.local.local.txt",
+      "bytes": 37672,
+      "sha256": "4a90821124bf3da1213bfb82c1967331a1ab526752390985d6d6f4a9390165d9"
+    },
+    {
+      "path": "lwe-memory-00.local.local.txt",
+      "bytes": 529417,
+      "sha256": "2daaa7ac5456f4f5202d5e1c914761364a813a0df75973119cfa454372f25142"
+    },
+    {
+      "path": "lwe-memory-01.local.local.txt",
+      "bytes": 529417,
+      "sha256": "a0b0c34e0d00ee82008ab85f58ae8d9dd6442d2bd5376a20ceb3737330d8ca08"
+    },
+    {
+      "path": "lwe-memory-02.local.local.txt",
+      "bytes": 529417,
+      "sha256": "950faa97ee34b8e83ec4bac76ff05381471c8a54d2ccf44ca519ad853be37676"
+    },
+    {
+      "path": "lwe-perf-00.local.local.txt",
+      "bytes": 68502,
+      "sha256": "7a6decc105c1e82a1d466e2d3db8cf1c3532f28bf186389c230475f7d82e3d21"
+    },
+    {
+      "path": "lwe-perf-01.local.local.txt",
+      "bytes": 68501,
+      "sha256": "e9e5756bed5788af21585b09e0fe73879244606272eabf72b1efe0c17eb7e4a7"
+    },
+    {
+      "path": "lwe-perf-02.local.local.txt",
+      "bytes": 68502,
+      "sha256": "fd127f326fd041e074194adac16618a1f3319037edbf87c03b621c21213b0b34"
+    },
+    {
+      "path": "nsjail-basic.local.txt",
+      "bytes": 1027,
+      "sha256": "7a8fe547b79fa38010d888568f0241e4511080b5cc3ae764b9f1acddbe6080c6"
+    },
+    {
+      "path": "nsjail-help.local.txt",
+      "bytes": 11451,
+      "sha256": "fa0e6ed365ea4b6e78f08fe5d32c87ccaf04e86a9de17f8ef3fad13b1f44e6f0"
+    },
+    {
+      "path": "postcheck.local.txt",
+      "bytes": 10792,
+      "sha256": "f56f1456ed92b02d9f4c56831b250da1383746fe2b2addddfc734dd5bc0d1778"
+    }
+  ]
+}

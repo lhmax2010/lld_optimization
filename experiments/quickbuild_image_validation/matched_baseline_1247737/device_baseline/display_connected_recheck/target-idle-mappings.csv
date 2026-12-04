@@ -1,0 +1,6 @@
+path,mapped_processes_max,pss_kib_median,rss_kib_median,private_dirty_kib_median,shared_clean_kib_median,code_rss_kib_median,swap_pss_kib_median
+/usr/apps/org.tizen.homescreen/lib/libapp.so,1,5040,5040,4,0,2832,0
+/usr/apps/org.tizen.homescreen/lib/libflutter_engine.so,1,2708,2708,208,0,2500,0
+/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so,3,1214,1416,0,224,1240,0
+/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so,3,1184,1852,84,520,1124,0
+/usr/bin/enlightenment,1,984,988,28,8,600,0

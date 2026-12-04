@@ -2,6 +2,8 @@
 
 **状态：BASELINE_CAPTURED；完整业务功能 NOT_TESTED；RELR / ICF A/B NOT_TESTED。** 本报告只描述 2026-12-03（America/Los_Angeles）在专用设备 `192.168.108.25:26101` 的 Baseline。没有连接 `.13`，没有刷机、替换系统库或修改系统安全配置。此前 `.13` 的 G0 仅用于热点选取，不参与本机 A/B 基线或噪声估计。
 
+> **2026-12-03 显示器条件补充：**用户确认首次采集时 RPi4 未连接显示器。首次采集未记录 DRM connector 状态；虽然原始进程证据显示 homescreen 和 enlightenment 在运行，不能据此证明图形输出工作负载与接显示器时相同。因此下文 Idle 系统内存及图形相关数据只代表当时的**未接显示器条件**，不可直接作为接显示器后 RELR/ICF 真机 A/B 的匹配 Baseline。随后 `.25` 恢复连接且仍为 QB 1247737；已在 HDMI `connected/enabled` 条件下重新采集三轮 Idle 和 geocoding/LWE 独立加载、内存数据。新的接显示器 Baseline 见 [复测报告](display_connected_recheck/REPORT.md)。原始首次数据保留不变。
+
 ## 身份与边界
 
 | 项目 | 实测 |

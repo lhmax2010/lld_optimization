@@ -2,6 +2,10 @@
 
 设备只允许 `192.168.108.25:26101`。所有新脚本默认且校验该序列号，执行前须核对 `sdb devices`、`check_identity.py` 的镜像/loader/libc/页大小，并确认没有其他实验进程。禁止对 `.13` 发起连接。用户负责手动刷机；本计划不执行部署。性能和内存采样在不同探针进程中运行，不把内存探针的加载时间纳入性能结果。
 
+**显示器条件修正：**首次 Baseline 未连接显示器且未留存 connector 状态。后续接显示器的 Baseline/Candidate A/B，须先只读记录 `/sys/class/drm/*/status`、显示服务身份与空闲状态，并在两张镜像使用相同分辨率/显示连接条件。若条件改变，重新采集 Baseline 的三轮 Idle 与独立加载基线；首次数据仅可作为未接显示器的参考。LWE 图形业务仍需已核实的功能入口。
+
+接显示器的 Baseline 已按此要求在 `display_connected_recheck/` 完成初步复测；候选端仍须核实相同 HDMI、虚拟尺寸和镜像身份。实际 UI 内容尚无自动化 oracle。
+
 ## 固定工具和载荷
 
 - `pilot_probe` 原文件：`experiments/relr_device_pilot/execution-01/pilot_probe`；SHA-256 `0de539f0d07a32c57dd6956fb4c71547dc1ca1499e268271baddad69f74be6d1`。

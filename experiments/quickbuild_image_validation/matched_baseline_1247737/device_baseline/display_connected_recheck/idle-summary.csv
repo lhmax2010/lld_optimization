@@ -1,0 +1,4 @@
+snapshot,valid_userspace_processes,stable_cohort_processes,mem_available_kib,swap_used_kib,pss_kib,private_dirty_kib,shared_clean_kib,code_rss_kib,swap_pss_kib
+1,50,49,7084536,768,214647,172348,155652,150076,704
+2,49,49,7081608,768,214861,172564,155652,150076,704
+3,50,49,7077356,768,215165,172868,155652,150076,704
