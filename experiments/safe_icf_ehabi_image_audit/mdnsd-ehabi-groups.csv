@@ -1,0 +1,7 @@
+icf_address,members,distinct_unwind_signatures,kinds,status,sample_symbols
+0x282a9,15,1,CANTUNWIND=15,SAME,DNSProxyInit | DNSProxyTerminate | RecordUpdatedNiceLabel | dso_transport_init | mDNSPlatformDynDNSHostNameStatusChanged | mDNSPlatformLock | mDNSPlatformSendKeepalive | mDNSPlatformSendRawPacket | mDNSPlatformSendWakeupPacket | mDNSPlatformSetAllowSleep | mDNSPlatformSetLocalAddressCacheEntry | mDN
+0x28e2d,10,1,CANTUNWIND=10,SAME,DNSServiceAddRecord | DNSServiceCreateConnection | DNSServiceEnumerateDomains | DNSServiceReconfirmRecord | DNSServiceRegisterRecord | DNSServiceRemoveRecord | DNSServiceUpdateRecord | mDNSPlatformGetPrimaryInterface | mDNSPlatformStoreOwnerOptRecord | mDNSPlatformTLSSetupCerts
+0x29c31,9,1,CANTUNWIND=9,SAME,DNSServiceProcessResult | DNSServiceRefSockFD | mDNSPlatformClearSPSData | mDNSPlatformGetPID | mDNSPlatformGetRemoteMacAddr | mDNSPlatformInterfaceIsD2D | mDNSPlatformRetrieveTCPInfo | mDNSPlatformStoreSPSMACAddr | mDNSPlatformTimeInit
+0x29cb3,2,1,CANTUNWIND=2,SAME,mDNSPlatformValidQuestionForInterface | mDNSPlatformValidRecordForInterface
+0x4b205,2,1,CANTUNWIND=2,SAME,DomainNameBytesLength | DomainNameLengthLimit
+0x58655,2,1,CANTUNWIND=2,SAME,InitLinkedList | InitLinkedOffsetList

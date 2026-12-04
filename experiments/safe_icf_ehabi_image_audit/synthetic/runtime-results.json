@@ -1,0 +1,41 @@
+{
+  "runs": [
+    {
+      "mode": "none",
+      "argv": [
+        "/usr/bin/qemu-arm-static",
+        "-L",
+        "/home/linhao/lss/LLD_Optimization/experiments/safe_icf_ehabi_image_audit/synthetic/sysroot",
+        "/home/linhao/lss/LLD_Optimization/experiments/safe_icf_ehabi_image_audit/synthetic/none-nosig"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "executable_sha256": "0772a99a699570087e5c44db22e62571916a9a1bb0ed8361b99f3ce3e345fe6c"
+    },
+    {
+      "mode": "safe",
+      "argv": [
+        "/usr/bin/qemu-arm-static",
+        "-L",
+        "/home/linhao/lss/LLD_Optimization/experiments/safe_icf_ehabi_image_audit/synthetic/sysroot",
+        "/home/linhao/lss/LLD_Optimization/experiments/safe_icf_ehabi_image_audit/synthetic/safe-nosig"
+      ],
+      "exit_code": -6,
+      "stdout": "",
+      "stderr": "terminate called after throwing an instance of 'int'\n",
+      "executable_sha256": "b96564bb950d5a393535be08a7e84a8f847882afc2f13ed4b0c036c4a99956f8"
+    }
+  ],
+  "qemu_sha256": "cdfc34eccbfd6d46bca8983713845aa04bfb9c5505abb6e6ae6ea85bed6ef22e",
+  "qemu_version": "qemu-arm version 5.2.0",
+  "clang22_sha256": "796d9c4650490199a50af32f3f1d56aa5e37f5516b6c6f959d4995dcd016325f",
+  "lld22_sha256": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405",
+  "runtime_libraries_sha256": {
+    "ld-linux.so.3": "d7039e125c02fc92c2432474ff50c9f5eb487be08bda8013035677b8803bfe63",
+    "libc.so.6": "c81b7a9460550c3715e6ffdfd490b1afdb43fa7a4a12244fd1c9833c00d9fe97",
+    "libgcc_s.so.1": "09b5d58eec3e8ebc9fe071f67b5e1570fbb4aaa08740e7ee9a3de11da3faa93c",
+    "libstdc++.so.6.0.33": "62835d31fabe691427fc24b1cd3d19fcf8615192eeea038d0333542896ecd973",
+    "libm.so.6": "d4a4eaa9b92e7cb85fc19339ec213aafe76d1ee4e278fe7926ba1212b6c03abf"
+  }
+}

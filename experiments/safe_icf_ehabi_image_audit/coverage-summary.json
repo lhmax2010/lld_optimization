@@ -1,0 +1,34 @@
+{
+  "all_elf_pairs": 2838,
+  "baseline_structure": {
+    "STRUCTURE_PASS": 855
+  },
+  "candidate_structure": {
+    "STRUCTURE_PASS": 855
+  },
+  "extracted_elf_hashes_verified": 1710,
+  "lwe_mixed_signature_extra_code_proxy_bytes": 878,
+  "lwe_old_audit_classifications": {
+    "SURVIVOR_UNWINDABLE": 10,
+    "UNWIND_LOST_LEAF": 22,
+    "UNWIND_LOST_WITH_CALLS": 3
+  },
+  "lwe_old_audit_groups": 994,
+  "lwe_old_audit_mixed_unwind_groups": 35,
+  "lwe_skip_any_unwindable_fold_code_proxy_bytes": 292874,
+  "non_lwe_observed_groups": 6,
+  "non_lwe_pairs_with_observed_new_shared_addresses": 1,
+  "same_text_pairs": 2277,
+  "same_text_pairs_with_smaller_exidx": 3,
+  "same_text_pairs_with_smaller_extab": 270,
+  "selected_changed_pairs": 855,
+  "selected_same_text_changed_hash": 294,
+  "selected_text_shrink": 561,
+  "symbol_sources": {
+    "DYNSYM": 850,
+    "NO_SYMBOL_TABLE": 4,
+    "SYMTAB": 1
+  },
+  "text_shrink_pairs": 561,
+  "total_observed_text_delta_bytes": -2613884
+}

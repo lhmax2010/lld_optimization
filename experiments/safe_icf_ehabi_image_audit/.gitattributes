@@ -1,0 +1,2 @@
+# Preserve the imported original CRLF evidence byte-for-byte.
+evidence/lwe-existing/*.csv binary

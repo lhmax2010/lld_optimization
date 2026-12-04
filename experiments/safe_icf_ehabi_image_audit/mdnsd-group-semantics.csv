@@ -1,0 +1,7 @@
+path,group,members,baseline_kinds,candidate_unwind_word,classification
+/usr/sbin/mdnsd,0x282a9,15,CANTUNWIND=15,0x1,EQUIVALENT_CANTUNWIND
+/usr/sbin/mdnsd,0x28e2d,10,CANTUNWIND=10,0x1,EQUIVALENT_CANTUNWIND
+/usr/sbin/mdnsd,0x29c31,9,CANTUNWIND=9,0x1,EQUIVALENT_CANTUNWIND
+/usr/sbin/mdnsd,0x29cb3,2,CANTUNWIND=2,0x1,EQUIVALENT_CANTUNWIND
+/usr/sbin/mdnsd,0x4b205,2,CANTUNWIND=2,0x1,EQUIVALENT_CANTUNWIND
+/usr/sbin/mdnsd,0x58655,2,CANTUNWIND=2,0x1,EQUIVALENT_CANTUNWIND
