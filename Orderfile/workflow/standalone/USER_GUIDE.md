@@ -11,9 +11,7 @@ sudo apt update
 sudo apt install --yes git build-essential binutils python3 pkg-config curl ca-certificates xz-utils
 git clone https://github.com/lhmax2010/lld_optimization.git
 cd lld_optimization
-freeze_commit=$(git log -1 --format=%H --diff-filter=A -- Orderfile/workflow/standalone/FREEZE_OPEN_ISSUES.md)
-test -n "$freeze_commit"
-git checkout --detach "$freeze_commit"
+git checkout --detach 29c0414f78dafceeaa00bbe2048be5bc23ba99db
 ~~~
 
 准备一个带 `bin/clang`、`bin/ld.lld`、`bin/llvm-profdata`、`bin/llvm-ar`、`bin/llvm-nm`、`bin/llvm-ranlib` 和 Linux x86_64 compiler-rt profile runtime 的 LLVM 22.1.8 安装目录。已有指定工具链时，将 `LLVM_ROOT` 指向该目录。官方二进制包可按下列命令安装到用户目录，下载前为包及解压后的内容留出空间。 [LLVM 22.1.8 发布页](https://github.com/llvm/llvm-project/releases/tag/llvmorg-22.1.8)
