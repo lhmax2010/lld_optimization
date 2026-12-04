@@ -67,7 +67,7 @@ LWE loader_smoke 在候选上完成 3 次 dlopen/dlclose、缺符号和缺库错
 | 完整业务、EHABI、长期稳定性 | NOT_TESTED |
 | 产品级 Safe ICF No-Regression | BLOCKED |
 
-**建议：**保留 Safe ICF 作为后续产品验证候选，优先建立服务正常且 UI/工作负载固定的 Baseline 和 ICF 配对，再复测 LWE 的代码驻留与 RELRO 私有页并完成真实业务、异常展开及安全门禁；CoreCLR/JIT 应有可固定执行量的业务场景。当前不启用产品推广，不将本次 ELF/代码节缩小直接称为整机内存收益。设备测试已结束，请用户手动刷回 Baseline；Codex 不执行刷机。
+**建议：**保留 Safe ICF 作为后续产品验证候选，优先建立服务正常且 UI/工作负载固定的 Baseline 和 ICF 配对，再复测 LWE 的代码驻留与 RELRO 私有页并完成真实业务、异常展开及安全门禁；CoreCLR/JIT 应有可固定执行量的业务场景。当前不启用产品推广，不将本次 ELF/代码节缩小直接称为整机内存收益。设备测试已结束，请用户手动刷回 Baseline；Codex 不执行刷机。Baseline 1247737 的本地归档为 /home/linhao/lss/LLD_Optimization/experiments/quickbuild_image_validation/matched_baseline_1247737/downloads/tizen-unified-toolchain_20261203.094314_tizen-headed-armv7l.tar.gz，本轮重核 SHA-256 为 3a47ea9c7ea05c3f9756ecd265694996a04cc52e23e269c1f0ff93f46c536207。
 
 ## 证据与方法
 
