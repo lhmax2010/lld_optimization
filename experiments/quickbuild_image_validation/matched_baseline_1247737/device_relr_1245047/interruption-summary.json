@@ -1,0 +1,11 @@
+{
+  "pretest_boot_id": "407f250e-39c5-45c3-b249-b9e365753a56",
+  "posttest_boot_id": "d1bc7999-a072-4ab0-8ec2-f1f973123038",
+  "pretest_display": "HDMI-A-1 connected/enabled; fb0 3840x2160",
+  "posttest_display": "HDMI-A-1 disconnected/disabled; fb0 1024x768",
+  "posttest_uid": 5001,
+  "posttest_failed_service": "privilege-checker-integrity.service",
+  "cause": "UNKNOWN",
+  "test_processes_seen_after_reconnect": 0,
+  "interpretation": "Stop device operations; formal A/B and system causal attribution BLOCKED."
+}

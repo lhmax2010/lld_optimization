@@ -1,0 +1,166 @@
+{
+  "device": "192.168.108.25:26101",
+  "hashes": {
+    "/opt/usr/home/owner/media/lld-baseline-1247737-2c/pilot_probe": "0de539f0d07a32c57dd6956fb4c71547dc1ca1499e268271baddad69f74be6d1",
+    "/usr/lib/libgeocoding.so.7.0": "5b042fedccf728e4548df2ec8196857b9cc02de243e252ff832aaf5e7b96a7c4",
+    "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so": "9a0a2097a62f4b167fbb35d29b25c4c1565e9315f50d1d100e33024aca2998cd"
+  },
+  "trials": [
+    {
+      "trial": "geocoding-perf-00.local",
+      "mode": "perf",
+      "status": {
+        "child": 8049,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 207.544
+      }
+    },
+    {
+      "trial": "geocoding-perf-01.local",
+      "mode": "perf",
+      "status": {
+        "child": 8056,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 63.434
+      }
+    },
+    {
+      "trial": "geocoding-perf-02.local",
+      "mode": "perf",
+      "status": {
+        "child": 8063,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 66.891
+      }
+    },
+    {
+      "trial": "lwe-perf-00.local",
+      "mode": "perf",
+      "status": {
+        "child": 8078,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 670.578
+      }
+    },
+    {
+      "trial": "lwe-perf-01.local",
+      "mode": "perf",
+      "status": {
+        "child": 8085,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 226.129
+      }
+    },
+    {
+      "trial": "lwe-perf-02.local",
+      "mode": "perf",
+      "status": {
+        "child": 8103,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 221.627
+      }
+    },
+    {
+      "trial": "geocoding-memory-00.local",
+      "mode": "memory",
+      "status": {
+        "child": 8118,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 108.054
+      }
+    },
+    {
+      "trial": "geocoding-memory-01.local",
+      "mode": "memory",
+      "status": {
+        "child": 8125,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 109.893
+      }
+    },
+    {
+      "trial": "geocoding-memory-02.local",
+      "mode": "memory",
+      "status": {
+        "child": 8132,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 109.626
+      }
+    },
+    {
+      "trial": "lwe-memory-00.local",
+      "mode": "memory",
+      "status": {
+        "child": 8147,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 330.132
+      }
+    },
+    {
+      "trial": "lwe-memory-01.local",
+      "mode": "memory",
+      "status": {
+        "child": 8154,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 330.295
+      }
+    },
+    {
+      "trial": "lwe-memory-02.local",
+      "mode": "memory",
+      "status": {
+        "child": 8172,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 335.699
+      }
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "note": "Raw device process lists/smaps/probe logs and pulled ELFs stay in workspace; publish selected derived evidence and hashes only.",
+  "files": [
+    {
+      "path": "g0/snapshot-1.txt.gz",
+      "bytes": 757438,
+      "sha256": "900a15ab4a7ebe61ae7e6b26d6da74a245e3096acf5198ee19367e7d785ab594"
+    },
+    {
+      "path": "g0/snapshot-2.txt.gz",
+      "bytes": 756686,
+      "sha256": "d5c084a7987369823bf2ae390112828245add9bb132de213fd3ede9fc1f812e9"
+    },
+    {
+      "path": "g0/snapshot-3.txt.gz",
+      "bytes": 755524,
+      "sha256": "a4fd9768cbb964a56340b08912894dbf41d529879f735600650ba79d2d692270"
+    },
+    {
+      "path": "geocoding-memory-00.local.local.txt",
+      "bytes": 197416,
+      "sha256": "dcd3a6d3285c6832f32fae9c8b8970a61c6620bd08340098c9318242c4461785"
+    },
+    {
+      "path": "geocoding-memory-01.local.local.txt",
+      "bytes": 197417,
+      "sha256": "9b0016122a795b7067d20b5507c7fe078cb102e935c37880a66a95e8d5d48946"
+    },
+    {
+      "path": "geocoding-memory-02.local.local.txt",
+      "bytes": 197417,
+      "sha256": "cd30cdb07674d67d86d9e8658753482c285b900fc9a0e6055f13026b7f4d74b1"
+    },
+    {
+      "path": "geocoding-perf-00.local.local.txt",
+      "bytes": 37641,
+      "sha256": "64567a857e49a7333ec27ea5f0565855a426ea048bb4cac67364446ff1657879"
+    },
+    {
+      "path": "geocoding-perf-01.local.local.txt",
+      "bytes": 37639,
+      "sha256": "81a8340d6778dae2ec96e842a0650ae1ae0f4cfd1c0575cfe6cf0ec147c007d2"
+    },
+    {
+      "path": "geocoding-perf-02.local.local.txt",
+      "bytes": 37638,
+      "sha256": "9be579cee764333bfcaa7e82b8e7257143f7f3c293bf847e15c1c021b2a51684"
+    },
+    {
+      "path": "identity-raw.local.txt",
+      "bytes": 1756,
+      "sha256": "e0358a8752881dbd66a54825d9f9b2341555233b4f1da08e2b143bc3fece6e95"
+    },
+    {
+      "path": "journal-warnings-root.local.txt",
+      "bytes": 104,
+      "sha256": "0e8aa323bf52a589ee199464436c195231239f9b4a43aca7f9f6146f7fe3c188"
+    },
+    {
+      "path": "lwe-loader-smoke.local.txt",
+      "bytes": 425,
+      "sha256": "d0cb28d94a5d12417e4e1ba3b474af7e2a0113040a2f20db54e98ffe9afe31e8"
+    },
+    {
+      "path": "lwe-memory-00.local.local.txt",
+      "bytes": 527885,
+      "sha256": "6bbbc65a45d7164ecb7a97091e0dd68ae26313f509337fd40fe5ae3a3312f2dc"
+    },
+    {
+      "path": "lwe-memory-01.local.local.txt",
+      "bytes": 527885,
+      "sha256": "230ce4ba3530c0a6429bc0ff873c1f5d8ccf37ea4c66ddd5cecaa1d3765e0b06"
+    },
+    {
+      "path": "lwe-memory-02.local.local.txt",
+      "bytes": 527885,
+      "sha256": "5aa56cfb94c07190710158e2e61b70dd4511aac9cef8dae87d5529f1311022f6"
+    },
+    {
+      "path": "lwe-perf-00.local.local.txt",
+      "bytes": 68394,
+      "sha256": "6864e6b3d88c7608d62e8a56fde4adbcecf9eba3927a0c29b53e7e118f50f7d3"
+    },
+    {
+      "path": "lwe-perf-01.local.local.txt",
+      "bytes": 68391,
+      "sha256": "1458fe38627defdf16dc0895c04b78c941fd17844289b39b34b48bc119dd9aad"
+    },
+    {
+      "path": "lwe-perf-02.local.local.txt",
+      "bytes": 68391,
+      "sha256": "83f99f8d6e06412c2740c114da6b05407be38f4f3789e143847e240a9ef311b7"
+    },
+    {
+      "path": "lwe-perf-03.local.local.txt",
+      "bytes": 68389,
+      "sha256": "91163b8239c41e555eb59da49fe5b92d4436e26ce137bb68c0f6c6b2ccd8b8c6"
+    },
+    {
+      "path": "nsjail-basic.local.txt",
+      "bytes": 1026,
+      "sha256": "4e647001a05426277741e30eb3bbcaf7f731699db693c28aaded39ae35984004"
+    },
+    {
+      "path": "nsjail-help.local.txt",
+      "bytes": 11458,
+      "sha256": "a417c12c9059953a5a77934d8064378fcd7769f241bae093910cb386f6e7b355"
+    },
+    {
+      "path": "postcheck-raw.local.txt",
+      "bytes": 12329,
+      "sha256": "09db104a39b91619aa1d76d7e882f2c02ea72190530f93a34caae1ded82c99cc"
+    },
+    {
+      "path": "private-dir-preflight.local.txt",
+      "bytes": 227,
+      "sha256": "323af00abcc1eb34c8834bceb15c6c07d2b3d4602507ccb8bb9b196ec9f2f667"
+    },
+    {
+      "path": "probe-hashes-raw.local.txt",
+      "bytes": 203,
+      "sha256": "389c1bf144d1830ef58cc7bab853039d7ffa8661e3a80fed10ecc0490fc1a304"
+    },
+    {
+      "path": "probe-upload-raw.local.txt",
+      "bytes": 478,
+      "sha256": "107f7b6c49326fd8c4f6f8bd26a2dbc30dc3c619cdb12dc084a878d82017f6ab"
+    },
+    {
+      "path": "pulled/libclrjit.so",
+      "bytes": 1602288,
+      "sha256": "39dea506e26708d79570d073779f940a711da1dc2961f8bc63450651c5b858d4"
+    },
+    {
+      "path": "pulled/libclrjit.so.dynamic.local.txt",
+      "bytes": 2194,
+      "sha256": "afbf69c56118c9782860bb1dbca36dcf261d398d12d612ad012da6140ce35a25"
+    },
+    {
+      "path": "pulled/libclrjit.so.versions.local.txt",
+      "bytes": 7526,
+      "sha256": "38399b87acd6b0cd9b5ec978cab26cc6548a7c6a1f399258f65226c89a5e66b4"
+    },
+    {
+      "path": "pulled/libcoreclr.so",
+      "bytes": 4556716,
+      "sha256": "1f9e16ac32a246a2400fbaee4b7d3186d32589e183c85287a8e5c31d777dd294"
+    },
+    {
+      "path": "pulled/libcoreclr.so.dynamic.local.txt",
+      "bytes": 2200,
+      "sha256": "448ad21ba432b08673da7b411fbb4c7738d8ec30d979d585576cb49fc85d840e"
+    },
+    {
+      "path": "pulled/libcoreclr.so.versions.local.txt",
+      "bytes": 8911,
+      "sha256": "f865224b15f0d812534993edea687ca75642579badd586e17d2001f9f35fbc42"
+    },
+    {
+      "path": "pulled/libgeocoding.so.7.0",
+      "bytes": 3685960,
+      "sha256": "5b042fedccf728e4548df2ec8196857b9cc02de243e252ff832aaf5e7b96a7c4"
+    },
+    {
+      "path": "pulled/libgeocoding.so.7.0.dynamic.local.txt",
+      "bytes": 1784,
+      "sha256": "206484c52cd077bba56fdbaa3751cd6fbc02e358d2f8617292b2657d7e5ef8a1"
+    },
+    {
+      "path": "pulled/libgeocoding.so.7.0.versions.local.txt",
+      "bytes": 3894,
+      "sha256": "22e955e665e7a4e2d20b087d340c84b0199af2aa39a803c4cf108ea83f141c66"
+    },
+    {
+      "path": "pulled/liblightweight-web-engine.common-impl.so",
+      "bytes": 9048336,
+      "sha256": "9a0a2097a62f4b167fbb35d29b25c4c1565e9315f50d1d100e33024aca2998cd"
+    },
+    {
+      "path": "pulled/liblightweight-web-engine.common-impl.so.dynamic.local.txt",
+      "bytes": 4008,
+      "sha256": "67ba5d5ad4b546d160614119d262d7f4ef78d452943402276fa9f85da036f619"
+    },
+    {
+      "path": "pulled/liblightweight-web-engine.common-impl.so.versions.local.txt",
+      "bytes": 54640,
+      "sha256": "547761980473516c104dcb31f0d8498ed0727bd7c650c3690a38bd646f543c55"
+    }
+  ]
+}

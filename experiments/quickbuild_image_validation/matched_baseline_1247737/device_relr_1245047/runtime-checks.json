@@ -1,0 +1,16 @@
+{
+  "initial_probe_trials_passed": 12,
+  "supplemental_lwe_warm_trial_passed": true,
+  "lwe_loader_rounds_passed": 3,
+  "lwe_missing_library_expected_error": true,
+  "nsjail_help_exit_code": 0,
+  "nsjail_basic_exit_code": 0,
+  "nsjail_basic_child_pids_left": 0,
+  "pre_reboot_journal_warning_entries": 0,
+  "pre_reboot_journal_window": "2026-12-04 11:20..11:32 KST",
+  "g0_root_restored_uid": 5001,
+  "post_reboot_uid": 5001,
+  "post_reboot_test_processes_seen": 0,
+  "post_reboot_failed_service": "privilege-checker-integrity.service",
+  "stability_result": "BLOCKED"
+}

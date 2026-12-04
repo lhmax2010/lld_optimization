@@ -1,0 +1,102 @@
+{
+  "device": "192.168.108.25:26101",
+  "build_id": "tizen-unified-toolchain_20261201.090353",
+  "arch": "armv7l",
+  "kernel": "6.12.80-arm-rpi4-v7l",
+  "page_size": 4096,
+  "pretest_boot_id": "407f250e-39c5-45c3-b249-b9e365753a56",
+  "display_pretest": "HDMI-A-1 connected/enabled; fb0 3840x2160",
+  "refresh_rate": "UNKNOWN: Baseline did not record refresh rate",
+  "files": [
+    {
+      "path": "/usr/lib/ld-linux.so.3",
+      "device_sha256": "d7039e125c02fc92c2432474ff50c9f5eb487be08bda8013035677b8803bfe63",
+      "candidate_inventory_match": true,
+      "relr": false,
+      "abi_relr_need": false,
+      "dt_relr": {},
+      "decoded_relr_targets": 0,
+      "relr_format_status": "NOT_APPLICABLE"
+    },
+    {
+      "path": "/usr/lib/libc.so.6",
+      "device_sha256": "c81b7a9460550c3715e6ffdfd490b1afdb43fa7a4a12244fd1c9833c00d9fe97",
+      "candidate_inventory_match": true,
+      "relr": false,
+      "abi_relr_need": false,
+      "dt_relr": {},
+      "decoded_relr_targets": 0,
+      "relr_format_status": "NOT_APPLICABLE"
+    },
+    {
+      "path": "/usr/lib/libgeocoding.so.7.0",
+      "device_sha256": "5b042fedccf728e4548df2ec8196857b9cc02de243e252ff832aaf5e7b96a7c4",
+      "candidate_inventory_match": true,
+      "relr": true,
+      "abi_relr_need": true,
+      "dt_relr": {
+        "36": 13920,
+        "35": 50040,
+        "37": 4
+      },
+      "decoded_relr_targets": 387286,
+      "relr_format_status": "PASS",
+      "pulled_exact_elf_readelf_verified": true
+    },
+    {
+      "path": "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so",
+      "device_sha256": "9a0a2097a62f4b167fbb35d29b25c4c1565e9315f50d1d100e33024aca2998cd",
+      "candidate_inventory_match": true,
+      "relr": true,
+      "abi_relr_need": true,
+      "dt_relr": {
+        "36": 242224,
+        "35": 21596,
+        "37": 4
+      },
+      "decoded_relr_targets": 156948,
+      "relr_format_status": "PASS",
+      "pulled_exact_elf_readelf_verified": true
+    },
+    {
+      "path": "/usr/bin/nsjail",
+      "device_sha256": "c6dbd544343088f9a578432fc0e54e779ecfdeb87b8a2aa36f30a8777178da25",
+      "candidate_inventory_match": true,
+      "relr": false,
+      "abi_relr_need": false,
+      "dt_relr": {},
+      "decoded_relr_targets": 0,
+      "relr_format_status": "NOT_APPLICABLE"
+    },
+    {
+      "path": "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so",
+      "device_sha256": "1f9e16ac32a246a2400fbaee4b7d3186d32589e183c85287a8e5c31d777dd294",
+      "candidate_inventory_match": true,
+      "relr": true,
+      "abi_relr_need": true,
+      "dt_relr": {
+        "36": 13588,
+        "35": 5388,
+        "37": 4
+      },
+      "decoded_relr_targets": 20535,
+      "relr_format_status": "PASS",
+      "pulled_exact_elf_readelf_verified": true
+    },
+    {
+      "path": "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so",
+      "device_sha256": "39dea506e26708d79570d073779f940a711da1dc2961f8bc63450651c5b858d4",
+      "candidate_inventory_match": true,
+      "relr": true,
+      "abi_relr_need": true,
+      "dt_relr": {
+        "36": 10204,
+        "35": 464,
+        "37": 4
+      },
+      "decoded_relr_targets": 2383,
+      "relr_format_status": "PASS",
+      "pulled_exact_elf_readelf_verified": true
+    }
+  ]
+}
