@@ -1,0 +1,20 @@
+{
+  "lwe_perf_n": 3,
+  "lwe_memory_n": 3,
+  "lwe_load_us": [
+    509032.445000003,
+    176046.833000044,
+    176557.258999992
+  ],
+  "lwe_load_us_median": 176557.258999992,
+  "lwe_target_pss_kib": [
+    3932,
+    3932,
+    3932
+  ],
+  "lwe_target_private_dirty_kib": [
+    656,
+    656,
+    656
+  ]
+}

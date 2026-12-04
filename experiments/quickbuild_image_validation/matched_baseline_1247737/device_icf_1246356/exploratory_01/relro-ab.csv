@@ -1,0 +1,10 @@
+path,scenario,metric,unit,baseline,icf,delta,change_pct,proxy_only
+/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so,idle,rss_kib,KiB,564,552,-12,-2.128,True
+/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so,idle,pss_kib,KiB,246,242,-4,-1.626,True
+/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so,idle,private_dirty_kib,KiB,84,88,4,4.762,True
+/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so,idle,rss_kib,KiB,72,72,0,0.0,True
+/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so,idle,pss_kib,KiB,21,21,0,0.0,True
+/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so,idle,private_dirty_kib,KiB,0,0,0,,True
+/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so,lwe_memory,rss_kib,KiB,672,656,-16,-2.381,True
+/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so,lwe_memory,pss_kib,KiB,672,656,-16,-2.381,True
+/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so,lwe_memory,private_dirty_kib,KiB,672,656,-16,-2.381,True

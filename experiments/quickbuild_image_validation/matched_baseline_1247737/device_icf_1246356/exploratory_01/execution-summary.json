@@ -1,0 +1,92 @@
+{
+  "device": "192.168.108.25:26101",
+  "identity": {
+    "hashes": {
+      "/opt/usr/home/owner/media/lld-baseline-1247737-2c/pilot_probe": "0de539f0d07a32c57dd6956fb4c71547dc1ca1499e268271baddad69f74be6d1",
+      "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so": "71a689f40848f6a5d3d3c9f6ceee315e25d8a47a2ad392aca2aeaec6c9df9dce"
+    },
+    "boot_id": "81316fe3-9e0f-496a-9cd3-9825f20b2499",
+    "hardware_identity_sha256": "cacc8d80707ac1a4d2ae4394fe7f9ff313de5364455156ae61a19ee62530c3e2",
+    "display": "HDMI-A-1 connected/enabled; fb0 4096x2160"
+  },
+  "trials": [
+    {
+      "trial": "lwe-perf-00.local",
+      "mode": "perf",
+      "status": {
+        "child": 12581,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 567.175
+      }
+    },
+    {
+      "trial": "lwe-perf-01.local",
+      "mode": "perf",
+      "status": {
+        "child": 12625,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 222.156
+      }
+    },
+    {
+      "trial": "lwe-perf-02.local",
+      "mode": "perf",
+      "status": {
+        "child": 12658,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 226.259
+      }
+    },
+    {
+      "trial": "lwe-memory-00.local",
+      "mode": "memory",
+      "status": {
+        "child": 12715,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 342.071
+      }
+    },
+    {
+      "trial": "lwe-memory-01.local",
+      "mode": "memory",
+      "status": {
+        "child": 12748,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 333.733
+      }
+    },
+    {
+      "trial": "lwe-memory-02.local",
+      "mode": "memory",
+      "status": {
+        "child": 12792,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "reaped": true,
+        "pid_absent": true,
+        "wall_ms": 341.874
+      }
+    }
+  ]
+}

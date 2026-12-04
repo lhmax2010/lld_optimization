@@ -1,0 +1,27 @@
+{
+  "root_on_rc": 0,
+  "drm_state": {
+    "rc": 0,
+    "bytes": 17057
+  },
+  "root_procs": {
+    "rc": 0,
+    "bytes": 12695
+  },
+  "service_journal": {
+    "rc": 0,
+    "bytes": 3378
+  },
+  "failed_units": {
+    "rc": 0,
+    "bytes": 134
+  },
+  "error_journal": {
+    "rc": 0,
+    "bytes": 1533
+  },
+  "restore": {
+    "root_off_rc": 0,
+    "uid": "5001"
+  }
+}

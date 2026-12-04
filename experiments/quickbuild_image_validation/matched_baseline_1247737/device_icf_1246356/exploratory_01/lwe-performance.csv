@@ -1,0 +1,4 @@
+phase,trial,pid,load_us,loader_user_us,loader_system_us,loader_cpu_us,minor_faults,major_faults,load_bias,target_path,target_file_pages,cached_pages_before,supervisor_wall_ms,exit_code,raw_file
+performance,lwe-perf-00.local.local,12581,509032.445000003,193601.0,121577.0,315178.0,3783,83,0xb629d000,/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so,2328,2328,567.175,0,lwe-perf-00.local.local.txt
+performance,lwe-perf-01.local.local,12625,176046.833000044,118974.0,55575.0,174549.0,3866,0,0xb6262000,/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so,2328,2328,222.156,0,lwe-perf-01.local.local.txt
+performance,lwe-perf-02.local.local,12658,176557.258999992,120158.0,54615.0,174773.0,3866,0,0xb6226000,/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so,2328,2328,226.259,0,lwe-perf-02.local.local.txt

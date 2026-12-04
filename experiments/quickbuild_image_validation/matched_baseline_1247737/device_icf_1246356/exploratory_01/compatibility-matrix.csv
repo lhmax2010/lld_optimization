@@ -1,0 +1,15 @@
+check,status,scope,evidence,limitation
+DEVICE_IMAGE_IDENTITY,PASS,.25 headed ARMv7l QB1246356,identity.local.txt;elf_hashes.local.txt,only current boot
+DRM_MODE,PASS,HDMI-A-1 4096x2160 at 30 Hz,display.local.txt;drm_state.local.txt,A2 active refresh and UI pixels not recorded
+UI_PROCESS_STATE,PASS,enlightenment homescreen SystemUI running,root_procs.local.txt,actual rendered pixels UNKNOWN
+STATIC_ABI_AND_HARDENING,PASS,matched image ELF comparison,matched_baseline_1247737/REPORT.md,static only
+LWE_LIMITED_LOADER,PASS,3 independent probe loads and loader_smoke,lwe-performance.csv;execution-summary.json;lwe-loader-smoke.local.txt,not full UI JS network media
+LWE_ERROR_PATHS,PASS,missing library and symbol loader paths,lwe-loader-smoke.local.txt,limited loader errors only
+NSJAIL_BASIC_NAMESPACE,PASS,bounded namespace positive,nsjail-basic.local.txt,seccomp cgroup Smack positive/negative NOT_TESTED
+SECURITY_SERVICE_NO_REGRESSION,BLOCKED,privilege-checker-integrity.service failed,service_journal.local.txt;safe_icf_device_prep/REPORT.md,current Baseline boot also failed; direct cause UNKNOWN
+LOADER_CRASH_OOM,PASS,no new error journal entries during test,error_journal.local.txt;post_error_journal.local.txt,short test window only
+CORECLR_JIT_FUNCTIONAL,NOT_TESTED,business oracle unavailable,root_procs.local.txt,Idle mapping only
+LWE_FULL_BUSINESS,NOT_TESTED,UI JS render network media oracle unavailable,run_exploratory_lwe.py,limited dlopen cannot substitute
+EHABI_EXCEPTION_UNWIND,NOT_TESTED,verified on-device exception oracle unavailable,none,static ELF checks do not prove runtime unwind
+SYSTEM_PSS_NO_REGRESSION,INCONCLUSIVE,three stable 49-process snapshots,idle-ab-raw.csv,only exploratory cross-image sample
+FORMAL_PRODUCT_NO_REGRESSION,BLOCKED,security and full function gates absent,REPORT.md,not approved for rollout

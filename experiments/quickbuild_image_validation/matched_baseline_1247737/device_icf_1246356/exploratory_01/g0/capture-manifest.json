@@ -1,0 +1,29 @@
+[
+  {
+    "index": 1,
+    "file": "snapshot-1.txt.gz",
+    "compressed_bytes": 760615,
+    "raw_bytes": 13902781,
+    "sha256": "9c690a73516e5d0dfe8b1b5ae7940f93b4f2c5976dc6fdb0db83161d6a03ae36",
+    "elapsed_s": 16.844,
+    "missing_file_reads": 335
+  },
+  {
+    "index": 2,
+    "file": "snapshot-2.txt.gz",
+    "compressed_bytes": 760635,
+    "raw_bytes": 13905495,
+    "sha256": "bc58d9ff717efb2941bda30bfeebe26d2aa0b310034072f5dac59cbede54bdfa",
+    "elapsed_s": 16.675,
+    "missing_file_reads": 333
+  },
+  {
+    "index": 3,
+    "file": "snapshot-3.txt.gz",
+    "compressed_bytes": 760616,
+    "raw_bytes": 13912072,
+    "sha256": "e578db65369f047064060db903b1746b3c5b783a0f7ff72101d25f00dba13ec6",
+    "elapsed_s": 16.849,
+    "missing_file_reads": 333
+  }
+]

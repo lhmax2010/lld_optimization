@@ -1,0 +1,15 @@
+{
+  "device": "192.168.108.25:26101",
+  "image": "tizen-unified-toolchain_20261202.093331",
+  "boot_id": "81316fe3-9e0f-496a-9cd3-9825f20b2499",
+  "g0_capture_sha256": "7cee6bd6034386bb4d5d92b2ccb289558484db8dfef177bb576905113eec4c77",
+  "g0_analyze_sha256": "e3d732737a5266dce7965186dc55263235da9bf0663680ff5387da3ecca23fed",
+  "pilot_probe_sha256": "0de539f0d07a32c57dd6956fb4c71547dc1ca1499e268271baddad69f74be6d1",
+  "loader_smoke_sha256": "849b512da440ed9bcff9e21bb794ec211bb23b74d435351a73bb7faa4a5df44e",
+  "display": "HDMI-A-1 connected/enabled, EDID a00f89e53ce058b857a4e6f693de191513ae83617750deadfd6d0da894197f1c, active mode 4096x2160@30",
+  "first_g0": "invalid stable cohort due homescreen maps/smaps drift; retained",
+  "used_g0": "g0_repeat, stable 49 process cohort",
+  "lwe_trials": "3 independent performance + 3 independent memory; same absolute paths and probe limits as A2; target mincore resident before timed dlopen",
+  "security": "privilege-checker-integrity.service failed before tests; same failure pattern recorded on current Baseline boot; no security PASS",
+  "sdb_final_uid": "5001"
+}

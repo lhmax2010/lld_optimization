@@ -1,0 +1,211 @@
+{
+  "device": "192.168.108.25:26101",
+  "raw_stays_local": true,
+  "files": [
+    {
+      "path": "display.local.txt",
+      "bytes": 133,
+      "sha256": "d737fff7ad1c28e762d3c98d584e678504edbf6e4f40a5eec11a18d5ad2ac83b"
+    },
+    {
+      "path": "drm_state.local.txt",
+      "bytes": 17057,
+      "sha256": "8e4b26d94d4787644534b468c6c30723c1b13f98ac0c122fde540815ca62b669"
+    },
+    {
+      "path": "elf_hashes.local.txt",
+      "bytes": 658,
+      "sha256": "ee9ed3090d6a54e0e7cc4e153c52a472277da2e51f13f1c427503cad9c3adc42"
+    },
+    {
+      "path": "error_journal.local.txt",
+      "bytes": 1533,
+      "sha256": "28c8b86c66407d88a2452a70472d7cb1724ec378ae3f0afc66e52e0571de65e1"
+    },
+    {
+      "path": "failed_units.local.txt",
+      "bytes": 134,
+      "sha256": "190ba06c97417e6da4ebda0264b03dda006b1cd04b91a4dbc9b0fdd31bb36a80"
+    },
+    {
+      "path": "g0/preflight-ps.local.txt",
+      "bytes": 15154,
+      "sha256": "6306ee0861d3382b6d772ce7fbe25041aff04c839175dfb6009289f1dbd2129f"
+    },
+    {
+      "path": "g0/snapshot-1.stderr.local.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "g0/snapshot-1.txt.gz",
+      "bytes": 760615,
+      "sha256": "9c690a73516e5d0dfe8b1b5ae7940f93b4f2c5976dc6fdb0db83161d6a03ae36"
+    },
+    {
+      "path": "g0/snapshot-2.stderr.local.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "g0/snapshot-2.txt.gz",
+      "bytes": 760635,
+      "sha256": "bc58d9ff717efb2941bda30bfeebe26d2aa0b310034072f5dac59cbede54bdfa"
+    },
+    {
+      "path": "g0/snapshot-3.stderr.local.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "g0/snapshot-3.txt.gz",
+      "bytes": 760616,
+      "sha256": "e578db65369f047064060db903b1746b3c5b783a0f7ff72101d25f00dba13ec6"
+    },
+    {
+      "path": "g0_repeat/preflight-ps.local.txt",
+      "bytes": 13812,
+      "sha256": "ef7e07db8c98858a81d13af6282cccb33067d4192bd7102de5ff39a8687a30c1"
+    },
+    {
+      "path": "g0_repeat/snapshot-1.stderr.local.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "g0_repeat/snapshot-1.txt.gz",
+      "bytes": 758886,
+      "sha256": "945e87191734e4803151e4c3043558e198ed0b0d15f787074d00b7b393875ab5"
+    },
+    {
+      "path": "g0_repeat/snapshot-2.stderr.local.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "g0_repeat/snapshot-2.txt.gz",
+      "bytes": 759156,
+      "sha256": "5104114eca17e9eb5c08b1a9b3b08811bfc17bf73414dafb2c9e91e940eaecd8"
+    },
+    {
+      "path": "g0_repeat/snapshot-3.stderr.local.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "g0_repeat/snapshot-3.txt.gz",
+      "bytes": 761872,
+      "sha256": "0c043c3c081e804c855f5e45b8763b4f837b0363f77054aec0377571d71d721e"
+    },
+    {
+      "path": "identity.local.txt",
+      "bytes": 973,
+      "sha256": "1d2faf3180fce8bd206f3aa6d844aee673e4e6ac83fa6876159ddc39c7078fad"
+    },
+    {
+      "path": "idle.local.txt",
+      "bytes": 172,
+      "sha256": "de5cfb9e19a98bd9585328c70a0d3e54f48b45ee3c8e223e9ff10fc852603cb7"
+    },
+    {
+      "path": "lwe-loader-smoke.local.txt",
+      "bytes": 425,
+      "sha256": "ad5ddf2c6da2ca8dbfe30a1fe230f46af73cc5e2161994200bfcf6642f97b1dd"
+    },
+    {
+      "path": "lwe-memory-00.local.local.txt",
+      "bytes": 527986,
+      "sha256": "37b510eb2e97e792cdcf63fdac6f964e24fb415deeb230f84373365b36c9c0dd"
+    },
+    {
+      "path": "lwe-memory-01.local.local.txt",
+      "bytes": 527988,
+      "sha256": "5893b3aa6ff560f60d2aa1efdb317ae5b1b26b99bc9dda7c7e52120896abf069"
+    },
+    {
+      "path": "lwe-memory-02.local.local.txt",
+      "bytes": 527987,
+      "sha256": "43c3219af86316d8b018f09cf1c731b67e8b0738f3f3385c34b18961df41974b"
+    },
+    {
+      "path": "lwe-perf-00.local.local.txt",
+      "bytes": 68465,
+      "sha256": "a0abff24ad485f266d70e0ea36ba4c02a3181894c719ea2ea01116996aa91750"
+    },
+    {
+      "path": "lwe-perf-01.local.local.txt",
+      "bytes": 68460,
+      "sha256": "49d650fcb71eb01ea6f5cc71143bef024ccf27c73a7f54bb0505ada935e4dfda"
+    },
+    {
+      "path": "lwe-perf-02.local.local.txt",
+      "bytes": 68460,
+      "sha256": "e551da57b304eecb23055e36509bedca47c8c3c9b38a9d785cef5ba122e59d05"
+    },
+    {
+      "path": "nsjail-basic.local.txt",
+      "bytes": 1027,
+      "sha256": "3ae567790021c63c4a0ae091e94a7a1201661c5ad07f018c61e77f4656df2a3d"
+    },
+    {
+      "path": "nsjail-help.local.txt",
+      "bytes": 11205,
+      "sha256": "9efa21107782d80e4421aaf266aabdb15d13cbb9ba1f03724043751547be9948"
+    },
+    {
+      "path": "post_error_journal.local.txt",
+      "bytes": 1533,
+      "sha256": "788527ddc62104eb003a1fa93e9089f08d2eac8e0dd683274763061a56871455"
+    },
+    {
+      "path": "post_failed_units.local.txt",
+      "bytes": 134,
+      "sha256": "190ba06c97417e6da4ebda0264b03dda006b1cd04b91a4dbc9b0fdd31bb36a80"
+    },
+    {
+      "path": "post_identity.local.txt",
+      "bytes": 992,
+      "sha256": "1b72906931dfb2358c10db903ce179a20cf7ac8912611e3d9279f854e3597b20"
+    },
+    {
+      "path": "post_processes.local.txt",
+      "bytes": 11612,
+      "sha256": "1c92da61548b2dce51083812439fd06e31329e0d5ebc876cb63f97e37284e391"
+    },
+    {
+      "path": "root-off-postcheck.local.txt",
+      "bytes": 36,
+      "sha256": "6667042b629240d444116555b8f98368ba464e672980623c2dbdb02741c0089d"
+    },
+    {
+      "path": "root-off-preflight.local.txt",
+      "bytes": 36,
+      "sha256": "6667042b629240d444116555b8f98368ba464e672980623c2dbdb02741c0089d"
+    },
+    {
+      "path": "root-on-postcheck.local.txt",
+      "bytes": 32,
+      "sha256": "525daa895e41827b8cef29d3387114916a532c2624880a49c1614e6c987b6477"
+    },
+    {
+      "path": "root-on-preflight.local.txt",
+      "bytes": 32,
+      "sha256": "525daa895e41827b8cef29d3387114916a532c2624880a49c1614e6c987b6477"
+    },
+    {
+      "path": "root_procs.local.txt",
+      "bytes": 12695,
+      "sha256": "af8054d608ce30fdb10264a92b83e5a4d8d49882f395c2dfddca4f38d331d05f"
+    },
+    {
+      "path": "service.local.txt",
+      "bytes": 110,
+      "sha256": "ac825ec5426fe38f02454d29aee2f95905bb9fca1f40c0893a61508a94522140"
+    },
+    {
+      "path": "service_journal.local.txt",
+      "bytes": 3378,
+      "sha256": "3ce9befc4f35624b1ed6497445e75e09252fca5935d6632be320f60e065f9151"
+    }
+  ]
+}
