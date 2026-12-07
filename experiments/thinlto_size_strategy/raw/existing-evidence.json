@@ -1,0 +1,119 @@
+{
+  "libphonenumber": {
+    "compile": {
+      "build_log_sha256": "31b4b162c69f4b82f7974caec77efc8c5b21afcadbd18af78e98521688cf8883",
+      "example_line": {
+        "-Os": 178
+      },
+      "logged_compile_commands": {
+        "-Os": 108
+      }
+    },
+    "graphs": {
+      "libgeocoding-diagnostic": {
+        "modules": 5,
+        "note": "Summary graph edges show possible calls/references, not actual imports or inlining.",
+        "sha256": "fcc5623fc3dd36ea93dbede4249c81ec2e9bd4d89764aa37ee2422ac55117045",
+        "summary_edges": {
+          "cross_module_call": 18,
+          "cross_module_ref": 2,
+          "same_module_call": 75,
+          "same_module_ref": 45234
+        }
+      },
+      "libphonenumber-diagnostic": {
+        "modules": 23,
+        "note": "Summary graph edges show possible calls/references, not actual imports or inlining.",
+        "sha256": "f0eda4cd54bd392d70c198c0fb82e074af7c90a4c55b3747089f11318ce4f7ff",
+        "summary_edges": {
+          "cross_module_call": 435,
+          "cross_module_ref": 53,
+          "same_module_call": 1123,
+          "same_module_ref": 1443
+        }
+      }
+    },
+    "main_exports": {
+      "binding": {
+        "WEAK": 315
+      },
+      "export_diff_sha256": "76dce48cfad9fe40459f6b272737263158b0e9c4846edc44a9f7474191617249",
+      "lost_symbols": 315,
+      "lost_with_resolution": 315,
+      "lost_with_visible_to_regular_obj_flag_x": 0,
+      "lost_without_visible_to_regular_obj_flag_x": 315,
+      "resolution_sha256": "62eee0a623f7d258d7a18610f0dc9fbd8dd6e53f5c1d5fd1610eadb08abb3f45",
+      "unmatched_lost_symbols": 0
+    }
+  },
+  "lwe": {
+    "common_impl_exports": {
+      "binding": {
+        "WEAK": 695
+      },
+      "export_diff_sha256": "3eef9c40c16204d620c5f427c2ab7cf8a766f534555c0642ebe06929e518833c",
+      "lost_symbols": 695,
+      "lost_with_resolution": 695,
+      "lost_with_visible_to_regular_obj_flag_x": 0,
+      "lost_without_visible_to_regular_obj_flag_x": 695,
+      "resolution_sha256": "2b51f3c485a31e8738fcd0ee3010eaeee4618ece75770b20ec2b127a5b620c39",
+      "unmatched_lost_symbols": 0
+    },
+    "compile": {
+      "build_log_sha256": "0e8a111c3616bb54d08ab2f9ada6d52f960f1a9cb4d1f963bcb69a6b01b7ecae",
+      "example_line": {},
+      "logged_compile_commands": {},
+      "main_engine_ninja_commands": {
+        "-Os": 1391
+      },
+      "main_engine_ninja_commands_sha256": "a2370c385d7592fed39183cdb67a6129c5ae21e2ae953967a5005868d900ae9f"
+    },
+    "graphs": {
+      "lwe-common-diagnostic.so": {
+        "modules": 1044,
+        "note": "Summary graph edges show possible calls/references, not actual imports or inlining.",
+        "sha256": "9e9c66e43e1ba6a5e3e78197d62b8e65c53897fae5088142f8d9dfb2356d99f1",
+        "summary_edges": {
+          "cross_module_call": 31781,
+          "cross_module_ref": 10026,
+          "same_module_call": 31064,
+          "same_module_ref": 187657
+        }
+      },
+      "lwe-tv-diagnostic.so": {
+        "modules": 1036,
+        "note": "Summary graph edges show possible calls/references, not actual imports or inlining.",
+        "sha256": "2a6d337a1120d4a2e8b6e21d66b30228ec4ba6ca1e9395958fd0b0a9f80d0768",
+        "summary_edges": {
+          "cross_module_call": 31357,
+          "cross_module_ref": 9987,
+          "same_module_call": 30707,
+          "same_module_ref": 184495
+        }
+      }
+    },
+    "tv_impl_exports": {
+      "binding": {
+        "WEAK": 715
+      },
+      "export_diff_sha256": "3eef9c40c16204d620c5f427c2ab7cf8a766f534555c0642ebe06929e518833c",
+      "lost_symbols": 715,
+      "lost_with_resolution": 715,
+      "lost_with_visible_to_regular_obj_flag_x": 0,
+      "lost_without_visible_to_regular_obj_flag_x": 715,
+      "resolution_sha256": "c3b0dbbeebb3818544e585063159976bdd7fe09c2ffdee3ca7b4ee8fe617282a",
+      "unmatched_lost_symbols": 0
+    }
+  },
+  "nsjail": {
+    "compile": {
+      "build_log_sha256": "cb6b0a394fc2990f9d0eedad45d66bd8771c5c0f80cccc44040d69b3834313e2",
+      "example_line": {
+        "-O2": 269
+      },
+      "logged_compile_commands": {
+        "-O2": 20
+      }
+    }
+  }
+}

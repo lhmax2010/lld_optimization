@@ -1,0 +1,14 @@
+{
+  "source_root": "experiments/ehabi_icf_fix/source",
+  "files": {
+    "lld/ELF/Driver.cpp": "8d8532f71ec26c945cd8e56cdad12251e640d02cc5ffa4d1fe0230c4091a14fc",
+    "lld/ELF/LTO.cpp": "f1df8426e17107823714a5f7f04e3c464fdeec198465f35749ea5c615463a420",
+    "lld/ELF/InputFiles.cpp": "466a2d21419817aca622a4fd058d54943e04dd6691640bcbea0ad8b18a92f74a",
+    "lld/ELF/Symbols.cpp": "2b673d4d4f3ad4f514ca0abf2abf31149631f948ded4f559f8726d40e446fed0",
+    "lld/Common/Args.cpp": "7cdd7dc15b79111ce25620cbe5e2fd036552d731b644d2f4ca99e303b768d1c3",
+    "llvm/lib/LTO/LTO.cpp": "23c45b4cc13e71983debc7d216bef491867afbcf49dfd0f80a2d6f7207ad8565",
+    "llvm/lib/LTO/LTOBackend.cpp": "4a6438bc0529ed4df64d89f0f920cd44afe41972ffe4deeaf4f8d81af1b0ff0a",
+    "llvm/lib/Transforms/IPO/FunctionImport.cpp": "59e53b43deafe11f4ea0a2830c370105f4f9c3280ebfb532230876c2b77168a7",
+    "llvm/lib/Passes/PassBuilderPipelines.cpp": "6af4a16444ac71a5fb66b120c411a8bc203a3a32d06d5f2929f44548cc41d623"
+  }
+}

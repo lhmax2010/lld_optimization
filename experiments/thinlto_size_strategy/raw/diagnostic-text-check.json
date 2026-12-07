@@ -1,0 +1,26 @@
+{
+  "libphonenumber": [
+    {
+      "path": "experiments/thinlto_platform/libphonenumber/thinlto/rpmbuild/OTHER/libphonenumber-diagnostic",
+      "text_bytes": 113120,
+      "sha256": "907f84478d1b2c66ef7319e44884f22c7070888d3d13e7e3e132062edb03cb3d"
+    },
+    {
+      "path": "experiments/thinlto_size_strategy/diagnostic/libphonenumber-diagnostic",
+      "text_bytes": 113120,
+      "sha256": "907f84478d1b2c66ef7319e44884f22c7070888d3d13e7e3e132062edb03cb3d"
+    }
+  ],
+  "lwe_common": [
+    {
+      "path": "experiments/thinlto_platform/lwe/thinlto/rpmbuild/OTHER/lwe-common-diagnostic.so",
+      "text_bytes": 6465192,
+      "sha256": "2afec6ae07d3f7766a0e9e4c452702e330405bc4838ccafb06393c77f0f94e3f"
+    },
+    {
+      "path": "experiments/thinlto_size_strategy/diagnostic-lwe/lwe-common-diagnostic.so",
+      "text_bytes": 6465192,
+      "sha256": "2afec6ae07d3f7766a0e9e4c452702e330405bc4838ccafb06393c77f0f94e3f"
+    }
+  ]
+}
