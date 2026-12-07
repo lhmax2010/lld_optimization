@@ -17,16 +17,6 @@
       "sha256": "0ddeb6d5596c22a649267adbbada15eefb42e7a589e750793248c30967ca2f37"
     },
     {
-      "path": "__pycache__/audit_qb_thinlto.cpython-312.pyc",
-      "bytes": 22206,
-      "sha256": "cb57389ed8c8b17549c096fd7fd3ee1bfba6b2711f296f5feb742094f34f0370"
-    },
-    {
-      "path": "__pycache__/scan_archive.cpython-312.pyc",
-      "bytes": 5281,
-      "sha256": "14fd19986c4302a8180fd2e8474f5279ba51c0d207d03403e917055ee1bf5cb7"
-    },
-    {
       "path": "archive-audit/delivered-archives.csv",
       "bytes": 654617,
       "sha256": "c5d7003dd148b325c462148fb21d074f44dee5554858518992c93c96e0e22afc"
