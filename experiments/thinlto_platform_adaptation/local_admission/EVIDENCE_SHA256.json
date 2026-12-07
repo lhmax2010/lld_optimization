@@ -8,13 +8,13 @@
     },
     {
       "path": "REPORT.md",
-      "bytes": 9829,
-      "sha256": "ab121035fcc740769ea1c72351d12324e26b64ce0e4399720b5a5768cab80b12"
+      "bytes": 10097,
+      "sha256": "077c6588c98eaecfce387437c1af3ca0357e52ab6c5893bd52d7064ea856c4c9"
     },
     {
       "path": "TEST_RESULTS.log",
-      "bytes": 649,
-      "sha256": "0ddeb6d5596c22a649267adbbada15eefb42e7a589e750793248c30967ca2f37"
+      "bytes": 760,
+      "sha256": "eccc475fbd8c7bf06728f74e36246fed3cb1b54ac511a06071dabe3a486f2eb0"
     },
     {
       "path": "archive-audit/delivered-archives.csv",
@@ -427,9 +427,14 @@
       "sha256": "bdd290a476fb96a88eca4dd8b048935a4225670e8f7be414dc0cd472498f0b17"
     },
     {
+      "path": "stage_optout.py",
+      "bytes": 2608,
+      "sha256": "47d17e09f76a507e0d01171347bf24a5ab08abd606b097e524f8354472063dec"
+    },
+    {
       "path": "test_local.py",
-      "bytes": 4794,
-      "sha256": "ddfe093aa4f4a1c1b9d37206ddaa2e545e86b66b430b23755867486a99ab8ebc"
+      "bytes": 5899,
+      "sha256": "730542e0ed56ef8068d9b444221df08191ecb510bec8f81f71e39db2a996fb00"
     }
   ]
 }

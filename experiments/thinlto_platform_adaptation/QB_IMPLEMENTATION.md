@@ -4,6 +4,8 @@ Status: **draft, do not launch**. This is a configuration handoff, not a QuickBu
 
 **2026-12-07 local admission update:** `local_admission/REPORT.md` contains the real Meson libdrm probe, current Base/Unified public archive inventory, source-pinned `OPT_OUT_CONFIG.csv`, three current-source spec opt-out patches, and a QB evidence classifier with passing local tests. `LOCAL_READINESS=BLOCKED` because remaining public archive/source opt-outs have not been materialized. `QB_READINESS=BLOCKED` until the configuration owner confirms the QB route and selected rebuild set passes these gates.
 
+For a selected unpatched source RPM, run `python3 local_admission/stage_optout.py SOURCE_RPM LOCAL_SPEC OUT.patch`; it verifies the exact VCS from `OPT_OUT_CONFIG.csv` and writes a one-line spec patch. Apply and review it in the source owner's workflow. This generator does not download specs or change upstream repositories.
+
 ## Change units
 
 1. Apply `config-draft/base-support.patch` to pinned `scm/meta/qb` master in a review branch. It is default off and changes only the Clang macro path. The GCC macro stays native. It exports `NM=llvm-nm` only during active Clang ThinLTO `%build`/`%install` expansion.

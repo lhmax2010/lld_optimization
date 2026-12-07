@@ -4,9 +4,11 @@ import csv
 import json
 from pathlib import Path
 import unittest
+import tempfile
 
 from audit_qb_thinlto import audit_case, trace_commands
 from scan_archive import inspect
+from stage_optout import stage
 
 HERE = Path(__file__).resolve().parent
 
@@ -58,6 +60,21 @@ class AdmissionTests(unittest.TestCase):
         disabled = (HERE / "optout_specs/spec-optout-parse.log").read_text()
         self.assertIn("-flto=thin", enabled)
         self.assertNotIn("-flto=thin", disabled)
+
+    def test_vcs_pinned_optout_patch_generator(self):
+        with tempfile.TemporaryDirectory(dir=HERE) as tmp:
+            for name, srpm in (("lightweight-web-engine", "lightweight-web-engine-1.6.0-1.src.rpm"),
+                               ("libphonenumber", "libphonenumber-7.0.6-1.src.rpm"),
+                               ("tpk-backend", "tpk-backend-1.11.6-1.src.rpm")):
+                target = Path(tmp) / f"{name}.patch"
+                stage(srpm, HERE / "optout_specs/original" / f"{name}.spec", target)
+                reference = HERE / "optout_specs/patches" / f"{name}-thinlto-optout.patch"
+                self.assertEqual(target.read_bytes(), reference.read_bytes())
+            bad = Path(tmp) / "bad.spec"
+            bad.write_text((HERE / "optout_specs/original/libphonenumber.spec").read_text().replace(
+                "platform/upstream/libphonenumber#", "platform/upstream/libphonenumber#bad"))
+            with self.assertRaises(ValueError):
+                stage("libphonenumber-7.0.6-1.src.rpm", bad, Path(tmp) / "bad.patch")
 
     def test_qb_classifier_and_fail_closed_missing_trace(self):
         result = json.loads((HERE / "qb-audit/selftest-result.json").read_text())
