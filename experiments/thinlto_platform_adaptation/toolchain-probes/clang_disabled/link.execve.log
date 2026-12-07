@@ -1,0 +1,26 @@
+718514 execve("/usr/bin/bwrap", ["bwrap", "--die-with-parent", "--unshare-user", "--uid", "0", "--gid", "0", "--unshare-net", "--unshare-pid", "--ro-bind", "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0", "/", "--tmpfs", "/tmp", "--bind", "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/toolchain-probes/clang_disabled", "/tmp/probe", "--proc", "/proc", "--dev", "/dev", "--setenv", "HOME", "/home/abuild", "/usr/bin/armv7l-tizen-linux-gnueabi-clang", "-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096", "-Wl,--gc-sections", "-shared", "/tmp/probe/probe.o", "-o", "/tmp/probe/probe.so"], 0x7ffec5302aa8 /* 93 vars */) = 0
+718516 execve("/usr/bin/armv7l-tizen-linux-gnueabi-clang", ["/usr/bin/armv7l-tizen-linux-gnueabi-clang", "-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096", "-Wl,--gc-sections", "-shared", "/tmp/probe/probe.o", "-o", "/tmp/probe/probe.so"], 0x7fff488cea38 /* 93 vars */) = 0
+718516 execve("/emul//usr/bin/clang-22", ["/usr/bin/armv7l-tizen-linux-gnueabi-clang", "-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096", "-Wl,--gc-sections", "-shared", "/tmp/probe/probe.o", "-o", "/tmp/probe/probe.so"], 0x7ffc8403e398 /* 93 vars */) = 0
+718517 execve("/usr/bin/ld.lld", ["/usr/bin/ld.lld", "-EL", "-X", "--hash-style=gnu", "--eh-frame-hdr", "-m", "armelf_linux_eabi", "-shared", "-o", "/tmp/probe/probe.so", "/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/crti.o", "/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/crtbeginS.o", "-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0", "-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../armv7l-tizen-linux-gnueabi/lib/../lib", "-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib", "-L/lib/../lib", "-L/usr/lib", "-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../armv7l-tizen-linux-gnueabi/lib", "-L/lib", "-L/usr/lib", "-z", "nostart-stop-gc", "-z", "relro", "--as-needed", "-O1", "--hash-style=gnu", "-z", "max-page-size=4096", "--gc-sections", "/tmp/probe/probe.o", "-lgcc", "--as-needed", "-lgcc_s", "--no-as-needed", "-lc", "-lgcc", "--as-needed", "-lgcc_s", "--no-as-needed", "/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/crtendS.o", "/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/crtn.o"], 0x7ffd11159768 /* 93 vars */) = 0
+718517 execve("/emul//usr/bin/lld", ["/usr/bin/ld.lld", "-EL", "-X", "--hash-style=gnu", "--eh-frame-hdr", "-m", "armelf_linux_eabi", "-shared", "-o", "/tmp/probe/probe.so", "/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/crti.o", "/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/crtbeginS.o", "-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0", "-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../armv7l-tizen-linux-gnueabi/lib/../lib", "-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib", "-L/lib/../lib", "-L/usr/lib", "-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../armv7l-tizen-linux-gnueabi/lib", "-L/lib", "-L/usr/lib", "-z", "nostart-stop-gc", "-z", "relro", "--as-needed", "-O1", "--hash-style=gnu", "-z", "max-page-size=4096", "--gc-sections", "/tmp/probe/probe.o", "-lgcc", "--as-needed", "-lgcc_s", "--no-as-needed", "-lc", "-lgcc", "--as-needed", "-lgcc_s", "--no-as-needed", "/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/crtendS.o", "/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/crtn.o"], 0x7ffc8393ce60 /* 93 vars */) = 0
+718533 +++ exited with 0 +++
+718532 +++ exited with 0 +++
+718531 +++ exited with 0 +++
+718530 +++ exited with 0 +++
+718529 +++ exited with 0 +++
+718528 +++ exited with 0 +++
+718527 +++ exited with 0 +++
+718526 +++ exited with 0 +++
+718525 +++ exited with 0 +++
+718523 +++ exited with 0 +++
+718522 +++ exited with 0 +++
+718521 +++ exited with 0 +++
+718520 +++ exited with 0 +++
+718519 +++ exited with 0 +++
+718518 +++ exited with 0 +++
+718524 +++ exited with 0 +++
+718517 +++ exited with 0 +++
+718516 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3, si_uid=0, si_status=0, si_utime=0, si_stime=1 /* 0.01 s */} ---
+718516 +++ exited with 0 +++
+718515 +++ exited with 0 +++
+718514 +++ exited with 0 +++

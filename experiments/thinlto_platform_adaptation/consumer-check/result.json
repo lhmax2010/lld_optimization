@@ -1,0 +1,329 @@
+{
+  "C3": {
+    "libphonenumber": {
+      "C3_disallowed": [],
+      "types": {
+        "FUNC": 323,
+        "VTABLE": 9
+      }
+    },
+    "lwe": {
+      "C3_disallowed": [
+        "_ZZNKSt7__cxx1112regex_traitsIcE16lookup_classnameIPKcEENS1_10_RegexMaskET_S6_bE12__classnamesB5cxx11"
+      ],
+      "types": {
+        "FUNC": 883,
+        "OTHER_OBJECT": 1,
+        "VTABLE": 7
+      }
+    }
+  },
+  "image_rootfs_sha256": "5fd26cb6344603ad62b297c86cf3f1b31b45ee51373d1d31c3b5a86ec09517c6",
+  "inventory_sha256": "ee3048a8180688ad9af457535e8e46a9492db9a569055dc08253414b61fb5c85",
+  "scope": "C1 complete for direct DT_NEEDED consumers in this image; C2 sampled only. SDK, runtime dlsym, plugins and other images remain UNKNOWN.",
+  "selected_elf_count": 6,
+  "targets": {
+    "/usr/lib/libgeocoding.so.7.0": {
+      "direct": {
+        "consumers": [
+          "/usr/lib/libphonenumber-utils-geocoding.so"
+        ],
+        "soname": "libgeocoding.so.7"
+      },
+      "direct_C1_hits": [],
+      "lost_export_count": 17,
+      "selected_consumer_checks": {
+        "/usr/bin/contacts-service-ipcd": {
+          "bytes": 974276,
+          "rodata_bytes": 200464,
+          "rodata_string_hits": [],
+          "sha256": "e5c40c01587c77ac53112d1f9bbc1201589788eaf8f05fe1425a46fcad45da5b",
+          "undefined_hits": []
+        },
+        "/usr/lib/libphonenumber-utils-geocoding.so": {
+          "bytes": 5952,
+          "rodata_bytes": 233,
+          "rodata_string_hits": [],
+          "sha256": "59d64d26bc450094838e1446a745ee6d9f6202599662e578261020dd01332760",
+          "undefined_hits": []
+        },
+        "/usr/lib/libphonenumber-utils.so.0.2.11": {
+          "bytes": 25944,
+          "rodata_bytes": 4327,
+          "rodata_string_hits": [],
+          "sha256": "8bb4f337a77f00e9a63c70a0781c3a65e3fb524571eb820220cb09cdd1c2167e",
+          "undefined_hits": []
+        },
+        "/usr/lib/lwe/common/liblightweight-web-engine.common.so": {
+          "bytes": 81116,
+          "rodata_bytes": 8526,
+          "rodata_string_hits": [],
+          "sha256": "45457ead0ada514c79a53b60ae2313c92a57564f701162a4fb416a1cee93f502",
+          "undefined_hits": []
+        }
+      }
+    },
+    "/usr/lib/libphonenumber.so.7.0": {
+      "direct": {
+        "consumers": [
+          "/usr/bin/phonenumber-utils-daemon"
+        ],
+        "soname": "libphonenumber.so.7"
+      },
+      "direct_C1_hits": [],
+      "lost_export_count": 315,
+      "selected_consumer_checks": {
+        "/usr/bin/contacts-service-ipcd": {
+          "bytes": 974276,
+          "rodata_bytes": 200464,
+          "rodata_string_hits": [],
+          "sha256": "e5c40c01587c77ac53112d1f9bbc1201589788eaf8f05fe1425a46fcad45da5b",
+          "undefined_hits": []
+        },
+        "/usr/bin/phonenumber-utils-daemon": {
+          "bytes": 54728,
+          "rodata_bytes": 11944,
+          "rodata_string_hits": [],
+          "sha256": "ce1c45a505a39bda58c890a9a8d6bcbc4344b08d293d8f349c68068011f20319",
+          "undefined_hits": []
+        },
+        "/usr/lib/libphonenumber-utils.so.0.2.11": {
+          "bytes": 25944,
+          "rodata_bytes": 4327,
+          "rodata_string_hits": [],
+          "sha256": "8bb4f337a77f00e9a63c70a0781c3a65e3fb524571eb820220cb09cdd1c2167e",
+          "undefined_hits": []
+        },
+        "/usr/lib/lwe/common/liblightweight-web-engine.common.so": {
+          "bytes": 81116,
+          "rodata_bytes": 8526,
+          "rodata_string_hits": [],
+          "sha256": "45457ead0ada514c79a53b60ae2313c92a57564f701162a4fb416a1cee93f502",
+          "undefined_hits": []
+        }
+      }
+    },
+    "/usr/lib/lwe/common/libclipper.so": {
+      "direct": {
+        "consumers": [
+          "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so"
+        ],
+        "soname": "libclipper.so"
+      },
+      "direct_C1_hits": [],
+      "lost_export_count": 6,
+      "selected_consumer_checks": {
+        "/usr/bin/contacts-service-ipcd": {
+          "bytes": 974276,
+          "rodata_bytes": 200464,
+          "rodata_string_hits": [],
+          "sha256": "e5c40c01587c77ac53112d1f9bbc1201589788eaf8f05fe1425a46fcad45da5b",
+          "undefined_hits": []
+        },
+        "/usr/lib/libphonenumber-utils.so.0.2.11": {
+          "bytes": 25944,
+          "rodata_bytes": 4327,
+          "rodata_string_hits": [],
+          "sha256": "8bb4f337a77f00e9a63c70a0781c3a65e3fb524571eb820220cb09cdd1c2167e",
+          "undefined_hits": []
+        },
+        "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so": {
+          "bytes": 10282224,
+          "rodata_bytes": 578464,
+          "rodata_string_hits": [],
+          "sha256": "82fc3cd6ba1f7b2dbf40b35fba072b61a4a6734039dc1f663ae5fd5121aec391",
+          "undefined_hits": []
+        },
+        "/usr/lib/lwe/common/liblightweight-web-engine.common.so": {
+          "bytes": 81116,
+          "rodata_bytes": 8526,
+          "rodata_string_hits": [],
+          "sha256": "45457ead0ada514c79a53b60ae2313c92a57564f701162a4fb416a1cee93f502",
+          "undefined_hits": []
+        }
+      }
+    },
+    "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so": {
+      "direct": {
+        "consumers": [],
+        "soname": "liblightweight-web-engine.common-impl.so"
+      },
+      "direct_C1_hits": [],
+      "lost_export_count": 695,
+      "selected_consumer_checks": {
+        "/usr/bin/contacts-service-ipcd": {
+          "bytes": 974276,
+          "rodata_bytes": 200464,
+          "rodata_string_hits": [],
+          "sha256": "e5c40c01587c77ac53112d1f9bbc1201589788eaf8f05fe1425a46fcad45da5b",
+          "undefined_hits": []
+        },
+        "/usr/lib/libphonenumber-utils.so.0.2.11": {
+          "bytes": 25944,
+          "rodata_bytes": 4327,
+          "rodata_string_hits": [],
+          "sha256": "8bb4f337a77f00e9a63c70a0781c3a65e3fb524571eb820220cb09cdd1c2167e",
+          "undefined_hits": []
+        },
+        "/usr/lib/lwe/common/liblightweight-web-engine.common.so": {
+          "bytes": 81116,
+          "rodata_bytes": 8526,
+          "rodata_string_hits": [],
+          "sha256": "45457ead0ada514c79a53b60ae2313c92a57564f701162a4fb416a1cee93f502",
+          "undefined_hits": []
+        }
+      }
+    },
+    "/usr/lib/lwe/common/liblightweight-web-engine.common.so": {
+      "direct": {
+        "consumers": [],
+        "soname": "liblightweight-web-engine.so.1"
+      },
+      "direct_C1_hits": [],
+      "lost_export_count": 51,
+      "selected_consumer_checks": {
+        "/usr/bin/contacts-service-ipcd": {
+          "bytes": 974276,
+          "rodata_bytes": 200464,
+          "rodata_string_hits": [],
+          "sha256": "e5c40c01587c77ac53112d1f9bbc1201589788eaf8f05fe1425a46fcad45da5b",
+          "undefined_hits": []
+        },
+        "/usr/lib/libphonenumber-utils.so.0.2.11": {
+          "bytes": 25944,
+          "rodata_bytes": 4327,
+          "rodata_string_hits": [],
+          "sha256": "8bb4f337a77f00e9a63c70a0781c3a65e3fb524571eb820220cb09cdd1c2167e",
+          "undefined_hits": []
+        },
+        "/usr/lib/lwe/common/liblightweight-web-engine.common.so": {
+          "bytes": 81116,
+          "rodata_bytes": 8526,
+          "rodata_string_hits": [],
+          "sha256": "45457ead0ada514c79a53b60ae2313c92a57564f701162a4fb416a1cee93f502",
+          "undefined_hits": []
+        }
+      }
+    },
+    "/usr/lib/lwe/common/libmp4parse.so": {
+      "direct": {
+        "consumers": [
+          "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so"
+        ],
+        "soname": "libmp4parse.so"
+      },
+      "direct_C1_hits": [],
+      "lost_export_count": 124,
+      "selected_consumer_checks": {
+        "/usr/bin/contacts-service-ipcd": {
+          "bytes": 974276,
+          "rodata_bytes": 200464,
+          "rodata_string_hits": [],
+          "sha256": "e5c40c01587c77ac53112d1f9bbc1201589788eaf8f05fe1425a46fcad45da5b",
+          "undefined_hits": []
+        },
+        "/usr/lib/libphonenumber-utils.so.0.2.11": {
+          "bytes": 25944,
+          "rodata_bytes": 4327,
+          "rodata_string_hits": [],
+          "sha256": "8bb4f337a77f00e9a63c70a0781c3a65e3fb524571eb820220cb09cdd1c2167e",
+          "undefined_hits": []
+        },
+        "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so": {
+          "bytes": 10282224,
+          "rodata_bytes": 578464,
+          "rodata_string_hits": [],
+          "sha256": "82fc3cd6ba1f7b2dbf40b35fba072b61a4a6734039dc1f663ae5fd5121aec391",
+          "undefined_hits": []
+        },
+        "/usr/lib/lwe/common/liblightweight-web-engine.common.so": {
+          "bytes": 81116,
+          "rodata_bytes": 8526,
+          "rodata_string_hits": [],
+          "sha256": "45457ead0ada514c79a53b60ae2313c92a57564f701162a4fb416a1cee93f502",
+          "undefined_hits": []
+        }
+      }
+    },
+    "/usr/lib/lwe/common/libskia_matrix.so": {
+      "direct": {
+        "consumers": [
+          "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so"
+        ],
+        "soname": "libskia_matrix.so"
+      },
+      "direct_C1_hits": [],
+      "lost_export_count": 3,
+      "selected_consumer_checks": {
+        "/usr/bin/contacts-service-ipcd": {
+          "bytes": 974276,
+          "rodata_bytes": 200464,
+          "rodata_string_hits": [],
+          "sha256": "e5c40c01587c77ac53112d1f9bbc1201589788eaf8f05fe1425a46fcad45da5b",
+          "undefined_hits": []
+        },
+        "/usr/lib/libphonenumber-utils.so.0.2.11": {
+          "bytes": 25944,
+          "rodata_bytes": 4327,
+          "rodata_string_hits": [],
+          "sha256": "8bb4f337a77f00e9a63c70a0781c3a65e3fb524571eb820220cb09cdd1c2167e",
+          "undefined_hits": []
+        },
+        "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so": {
+          "bytes": 10282224,
+          "rodata_bytes": 578464,
+          "rodata_string_hits": [],
+          "sha256": "82fc3cd6ba1f7b2dbf40b35fba072b61a4a6734039dc1f663ae5fd5121aec391",
+          "undefined_hits": []
+        },
+        "/usr/lib/lwe/common/liblightweight-web-engine.common.so": {
+          "bytes": 81116,
+          "rodata_bytes": 8526,
+          "rodata_string_hits": [],
+          "sha256": "45457ead0ada514c79a53b60ae2313c92a57564f701162a4fb416a1cee93f502",
+          "undefined_hits": []
+        }
+      }
+    },
+    "/usr/lib/lwe/common/libwebm.so": {
+      "direct": {
+        "consumers": [
+          "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so"
+        ],
+        "soname": "libwebm.so"
+      },
+      "direct_C1_hits": [],
+      "lost_export_count": 12,
+      "selected_consumer_checks": {
+        "/usr/bin/contacts-service-ipcd": {
+          "bytes": 974276,
+          "rodata_bytes": 200464,
+          "rodata_string_hits": [],
+          "sha256": "e5c40c01587c77ac53112d1f9bbc1201589788eaf8f05fe1425a46fcad45da5b",
+          "undefined_hits": []
+        },
+        "/usr/lib/libphonenumber-utils.so.0.2.11": {
+          "bytes": 25944,
+          "rodata_bytes": 4327,
+          "rodata_string_hits": [],
+          "sha256": "8bb4f337a77f00e9a63c70a0781c3a65e3fb524571eb820220cb09cdd1c2167e",
+          "undefined_hits": []
+        },
+        "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so": {
+          "bytes": 10282224,
+          "rodata_bytes": 578464,
+          "rodata_string_hits": [],
+          "sha256": "82fc3cd6ba1f7b2dbf40b35fba072b61a4a6734039dc1f663ae5fd5121aec391",
+          "undefined_hits": []
+        },
+        "/usr/lib/lwe/common/liblightweight-web-engine.common.so": {
+          "bytes": 81116,
+          "rodata_bytes": 8526,
+          "rodata_string_hits": [],
+          "sha256": "45457ead0ada514c79a53b60ae2313c92a57564f701162a4fb416a1cee93f502",
+          "undefined_hits": []
+        }
+      }
+    }
+  }
+}

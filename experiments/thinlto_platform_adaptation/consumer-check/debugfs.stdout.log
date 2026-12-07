@@ -1,0 +1,6 @@
+debugfs: dump /usr/bin/contacts-service-ipcd /home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/consumer-check/extracted/usr__bin__contacts-service-ipcd
+debugfs: dump /usr/bin/phonenumber-utils-daemon /home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/consumer-check/extracted/usr__bin__phonenumber-utils-daemon
+debugfs: dump /usr/lib/libphonenumber-utils-geocoding.so /home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/consumer-check/extracted/usr__lib__libphonenumber-utils-geocoding.so
+debugfs: dump /usr/lib/libphonenumber-utils.so.0.2.11 /home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/consumer-check/extracted/usr__lib__libphonenumber-utils.so.0.2.11
+debugfs: dump /usr/lib/lwe/common/liblightweight-web-engine.common-impl.so /home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/consumer-check/extracted/usr__lib__lwe__common__liblightweight-web-engine.common-impl.so
+debugfs: dump /usr/lib/lwe/common/liblightweight-web-engine.common.so /home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/consumer-check/extracted/usr__lib__lwe__common__liblightweight-web-engine.common.so

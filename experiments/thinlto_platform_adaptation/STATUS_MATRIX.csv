@@ -1,0 +1,18 @@
+item,status,evidence,limit
+CURRENT_MASTER_IDENTITY,PASS,config-draft/identity.json,Checked at eee2734cef71868814e6e8e625a2118a56e428cc; recheck before review
+BASE_DEFAULT_OFF,PASS,macro-eval/matrix.json,GBS RPM macro evaluation only
+UNIFIED_ARMV7L_SWITCH,PASS,config-draft/unified-experiment.patch,OBS/QB project config parser not exercised
+PACKAGE_LTO_DISABLE,PASS,macro-eval/matrix.json;toolchain-probes/summary.json,Needs actual package build integration
+EXPLICIT_FNO_LTO,PASS,toolchain-probes/summary.json,Later fno-lto tested on synthetic input only
+GCC_ISOLATION,PASS,macro-eval/matrix.json;toolchain-probes/summary.json,Synthetic GCC link uses GNU linker
+CLANG_THINLTO_LINK,PASS,toolchain-probes/summary.json,Small ARM shared library only
+NM_LLVM,PASS,macro-eval/matrix.json;compat-precheck/summary.json,Only build/install macro and synthetic libtool checked
+LIBTOOL_PRECHECK,PASS,compat-precheck/summary.json,Synthetic only
+MESON_PRECHECK,BLOCKED,compat-precheck/summary.json,Meson absent in existing root; no installation performed
+PUBLIC_STATIC_ARCHIVE,FAIL,compat-precheck/summary.json,GNU nm/strip emit format errors with exit 0; no real RPM delivery tested
+LIBPHONENUMBER_DIRECT_CONSUMERS,INCONCLUSIVE,consumer-check/result.json,No direct undefined hits in same-version image; source identity and runtime lookup not proven
+LWE_DIRECT_CONSUMERS,INCONCLUSIVE,consumer-check/result.json,Image LWE 1.6.0 versus ThinLTO experiment 1.5.11
+LWE_WEAK_OBJECT_EXCEPTION,FAIL,consumer-check/c3-object-exception.json,One weak OBJECT lost from experimental export set; ABI contract unresolved
+STRICT_ABI,FAIL,experiments/thinlto_platform/REPORT.md,Previously observed weak dynamic export changes persist
+QB_META_BRANCH_ROUTE,BLOCKED,existing QB log BUILD_META_BRANCH,Permission and overlay handling not confirmed
+EXPERIMENT_QB_READINESS,BLOCKED,REPORT.md,No QB started; optouts archive and ABI gates unresolved

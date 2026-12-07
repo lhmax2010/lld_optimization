@@ -1,0 +1,12 @@
+{
+  "elf_path": "experiments/thinlto_platform/lwe/baseline/rpmbuild/BUILD/lightweight-web-engine-1.5.11/out_tizen/build_29810086/unified_common/release/lib/liblightweight-web-engine.common-impl.so",
+  "elf_sha256": "53657aee112eb585d38b3bfc29ab72918a95765c1419804d78efbabc208f786b",
+  "symbol": "_ZZNKSt7__cxx1112regex_traitsIcE16lookup_classnameIPKcEENS1_10_RegexMaskET_S6_bE12__classnamesB5cxx11",
+  "readelf_symbol_lines": [
+    "1883: 00918d50   120 OBJECT  WEAK   DEFAULT   21 _ZZNKSt7__cxx1112regex_traitsIcE16lookup_classnameIPKcEENS1_10_RegexMaskET_S6_bE12__classnamesB5cxx11",
+    "107256: 00918d50   120 OBJECT  WEAK   DEFAULT   21 _ZZNKSt7__cxx1112regex_traitsIcE16lookup_classnameIPKcEENS1_10_RegexMaskET_S6_bE12__classnamesB5cxx11"
+  ],
+  "section_21": [
+    "[21] .data.rel.ro      PROGBITS        008fbe00 8f9e00 09eca4 00  WA  0   0  8"
+  ]
+}

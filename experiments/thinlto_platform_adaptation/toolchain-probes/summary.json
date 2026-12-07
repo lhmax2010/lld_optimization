@@ -1,0 +1,70 @@
+{
+  "clang_enabled": {
+    "compile_exit": 0,
+    "link_exit": 0,
+    "objects": {
+      "probe.o": {
+        "bytes": 3780,
+        "sha256": "62d496052c951ce09d33fbb967cf3a41560542c977ad95e89df1b5868294e144",
+        "file": "LLVM IR bitcode"
+      },
+      "probe.so": {
+        "bytes": 6652,
+        "sha256": "cf6e4351d35c3dd51d3935dbb188a2879a0c6cf36d16ad7b6a430d5ca8f907f7",
+        "file": "ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, with debug_info, not stripped"
+      }
+    },
+    "ld_lld_execve": true
+  },
+  "clang_disabled": {
+    "compile_exit": 0,
+    "link_exit": 0,
+    "objects": {
+      "probe.o": {
+        "bytes": 2496,
+        "sha256": "3aac8783d2296c42bb7febdee5ddee40a076bda7acedceb240fc714f9f087f22",
+        "file": "ELF 32-bit LSB relocatable, ARM, EABI5 version 1 (SYSV), with debug_info, not stripped"
+      },
+      "probe.so": {
+        "bytes": 6644,
+        "sha256": "ebf35d000324f6c7c49d34343e1ae5d5d27fadb3cccf3bda88cfe33369e819d0",
+        "file": "ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, with debug_info, not stripped"
+      }
+    },
+    "ld_lld_execve": true
+  },
+  "clang_explicit_fno_lto": {
+    "compile_exit": 0,
+    "link_exit": 0,
+    "objects": {
+      "probe.o": {
+        "bytes": 2516,
+        "sha256": "a49d729e0f6b1c98a36915b9c584f7a7fd50f1c29e1fd9d8c07dc60dd717b77e",
+        "file": "ELF 32-bit LSB relocatable, ARM, EABI5 version 1 (SYSV), with debug_info, not stripped"
+      },
+      "probe.so": {
+        "bytes": 6664,
+        "sha256": "b2f8318aaa5955c8bbf3af6222661b4d2fb0783107474d47c35e73d4e0c8c9e3",
+        "file": "ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, with debug_info, not stripped"
+      }
+    },
+    "ld_lld_execve": true
+  },
+  "gcc_isolated": {
+    "compile_exit": 0,
+    "link_exit": 0,
+    "objects": {
+      "probe.o": {
+        "bytes": 2796,
+        "sha256": "1d84b43c451baf9e1b06e0d07471de9e17f310358a8f2d07627d0107c4078c47",
+        "file": "ELF 32-bit LSB relocatable, ARM, EABI5 version 1 (SYSV), with debug_info, not stripped"
+      },
+      "probe.so": {
+        "bytes": 13560,
+        "sha256": "df048128ac8953034b4f98e482d57777b4f2dff5f731d80d97e6183db68c6b7a",
+        "file": "ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=ea301e0cd7825fc40dde5c6dd958a3b7fc7e9d7a, with debug_info, not stripped"
+      }
+    },
+    "ld_lld_execve": false
+  }
+}

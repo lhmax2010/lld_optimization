@@ -1,0 +1,14 @@
+{
+  "libtool_compile_exit": 0,
+  "libtool_link_exit": 0,
+  "libtool_shared_exists": true,
+  "libtool_object_format": "LLVM IR bitcode",
+  "archive_create_exit": 0,
+  "llvm_nm_exit": 0,
+  "gnu_nm_exit": 0,
+  "gnu_strip_exit": 0,
+  "gnu_nm_format_error": true,
+  "gnu_strip_format_error": true,
+  "meson_binary_present_in_root": false,
+  "scope": "Synthetic probes only; no real libtool/Meson/static-devel RPM was rebuilt."
+}
