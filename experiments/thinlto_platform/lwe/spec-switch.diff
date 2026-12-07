@@ -1,0 +1,155 @@
+--- original/lightweight-web-engine.spec
++++ experiment/lightweight-web-engine.spec
+@@ -528,6 +528,12 @@
+ CFLAGS="$CFLAGS -fno-lto "
+ CXXFLAGS="$CXXFLAGS -fno-lto "
+ %endif
++export LDFLAGS="$LDFLAGS -Wl,--thinlto-jobs=1"
++%if 0%{?thinlto_experiment}
++export CFLAGS="$CFLAGS -flto=thin"
++export CXXFLAGS="$CXXFLAGS -flto=thin"
++export LDFLAGS="$LDFLAGS -flto=thin"
++%endif
+ 
+ ##############################################
+ # Disable userfaultfd write-protect VDB on prod_tv
+@@ -580,22 +586,22 @@
+   -DTIZEN_RW_APP_DIR='%{TZ_SYS_RW_APP}' -DTIZEN_DATA_DIR='%{_datadir}' \
+   -DASAN='%{asan}' %{features_config} %{?extra_cmake_options} \
+   -G Ninja
+-ninja -C %{out_tizen} starfish.shared_library
+-ninja -C %{out_tizen} starfish.executable
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.executable
+ 
+ %if "%{?enable_sharedworker}" == "1"
+-ninja -C %{out_tizen} starfish_api.sharedworker.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish_api.sharedworker.shared_library
+ %endif
+ %if "%{?enable_serviceworker}" == "1"
+-ninja -C %{out_tizen} starfish_api.serviceworker.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish_api.serviceworker.shared_library
+ %endif
+ 
+ %if "%{?build_uwe_tpk}" == "1"
+-ninja -C %{out_tizen} starfish.uwe.tpk
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.uwe.tpk
+ %endif
+ 
+ %if "%{?build_shell_tpk}" == "1"
+-ninja -C %{out_tizen} starfish.executable.tpk
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.executable.tpk
+ %endif
+ 
+ %endif
+@@ -630,29 +636,29 @@
+ %endif
+ %endif
+ 
+-ninja -C %{out_tizen} starfish.shared_library
+-ninja -C %{out_tizen} starfish_api.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish_api.shared_library
+ %if "%{?disable_shell}" == "0"
+-ninja -C %{out_tizen} starfish.executable
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.executable
+ %endif
+ 
+ %if "%{?enable_sharedworker}" == "1"
+-ninja -C %{out_tizen} starfish_api.sharedworker.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish_api.sharedworker.shared_library
+ %endif
+ %if "%{?enable_serviceworker}" == "1"
+-ninja -C %{out_tizen} starfish_api.serviceworker.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish_api.serviceworker.shared_library
+ %endif
+ 
+ %if "%{?build_uwe_tpk}" == "1"
+-ninja -C %{out_tizen} starfish.uwe.tpk
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.uwe.tpk
+ %endif
+ 
+ %if "%{?build_shell_tpk}" == "1"
+-ninja -C %{out_tizen} starfish.executable.tpk
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.executable.tpk
+ %endif
+ 
+ %if "%{?enable_test}" == "1"
+-ninja -C %{out_tizen} install_pixel_test_dep
++ninja -j1 -d keeprsp -C %{out_tizen} install_pixel_test_dep
+ %endif
+ 
+ %endif # "%{rpm}" == "prod_tv"
+@@ -673,23 +679,23 @@
+   -DTIZEN_RW_APP_DIR='%{TZ_SYS_RW_APP}' -DTIZEN_DATA_DIR='%{_datadir}' \
+   -DASAN='%{asan}' %{features_config} %{?extra_cmake_options} \
+   -G Ninja
+-ninja -C %{out_tizen} starfish.shared_library
+-ninja -C %{out_tizen} starfish_api.shared_library
+-ninja -C %{out_tizen} starfish.executable
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish_api.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.executable
+ 
+ %if "%{?enable_sharedworker}" == "1"
+-ninja -C %{out_tizen} starfish_api.sharedworker.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish_api.sharedworker.shared_library
+ %endif
+ %if "%{?enable_serviceworker}" == "1"
+-ninja -C %{out_tizen} starfish_api.serviceworker.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish_api.serviceworker.shared_library
+ %endif
+ 
+ %if "%{?build_uwe_tpk}" == "1"
+-ninja -C %{out_tizen} starfish.uwe.tpk
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.uwe.tpk
+ %endif
+ 
+ %if "%{?build_shell_tpk}" == "1"
+-ninja -C %{out_tizen} starfish.executable.tpk
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.executable.tpk
+ %endif
+ 
+ %endif
+@@ -708,23 +714,23 @@
+   -DENABLE_DYNAMIC_LOADER='%{enable_dynamic_loader}' -DENABLE_A11Y_TOUCH=1 \
+   -DASAN='%{asan}' %{features_config} %{?extra_cmake_options} \
+   -G Ninja
+-ninja -C %{out_tizen} starfish.shared_library
+-ninja -C %{out_tizen} starfish_api.shared_library
+-ninja -C %{out_tizen} starfish.executable
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish_api.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.executable
+ 
+ %if "%{?enable_sharedworker}" == "1"
+-ninja -C %{out_tizen} starfish_api.sharedworker.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish_api.sharedworker.shared_library
+ %endif
+ %if "%{?enable_serviceworker}" == "1"
+-ninja -C %{out_tizen} starfish_api.serviceworker.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish_api.serviceworker.shared_library
+ %endif
+ 
+ %if "%{?build_uwe_tpk}" == "1"
+-ninja -C %{out_tizen} starfish.uwe.tpk
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.uwe.tpk
+ %endif
+ 
+ %if "%{?build_shell_tpk}" == "1"
+-ninja -C %{out_tizen} starfish.executable.tpk
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.executable.tpk
+ %endif
+ 
+ %endif
+@@ -740,8 +746,8 @@
+   -DTARGETNAME=lightweight-web-engine.flutter -DTIZEN_RW_APP_DIR='%{TZ_SYS_RW_APP}' -DTIZEN_DATA_DIR='%{_datadir}' \
+   -DASAN='%{asan}' %{features_config} %{?extra_cmake_options} \
+   -G Ninja
+-ninja -C %{out_tizen} starfish.shared_library
+-ninja -C %{out_tizen} starfish_api.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish.shared_library
++ninja -j1 -d keeprsp -C %{out_tizen} starfish_api.shared_library
+ %endif
+ 
+ ##############################################

@@ -1,0 +1,10 @@
+{
+  "archive": "experiments/thinlto_platform/lwe/thinlto/rpmbuild/BUILD/lightweight-web-engine-1.5.11/out_tizen/build_29810086/unified_common/release/lib/libescargot.a",
+  "archive_sha256": "b6c859fab81b5218b10f7578f41c5ac912a2f2edfb398f86e4d0299ca9acb21c",
+  "member": "EscargotPublic.cpp.obj",
+  "member_sha256": "264a3669773d3bbf03cfabfb261f00f5f6c85f13359cf791d71d8af540f9e846",
+  "member_magic_hex": "7f454c46",
+  "elf_class": 1,
+  "elf_data": 1,
+  "elf_machine": 40
+}

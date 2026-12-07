@@ -1,0 +1,20 @@
+{
+  "source_root": "/home/linhao/lss/LLD_Optimization/experiments/build_env_recovery/attempt-02/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0",
+  "original_spec_sha256": "57e6770044e021ab63d47d7696b143545b7942be3198ced813e7c942c6c6cdef",
+  "modified_spec_sha256": "b0ecb955ac0f8113adbe2a7f5ef22462ea304e14760a320952582c1e5aab964e",
+  "files": {
+    "0002-replace-libprotobuf9-with-libprotobuf-lite9.patch": "fa798177ee7bbf8627b04992dc57fb3e0f42dc3eec10070ec73ff9faf8109bb1",
+    "0003-temporary-fix-GCC-6-cannot-convert-x-to-y.patch": "afb2e8eda4e0015a54eb5af68cd39416fa8f35ac685aee4ecc390040a7bdc9ae",
+    "0004-replace-deprecated-readdir_r-to-readdir.patch": "d2de7774a4441508e41cdd9919999e1e89e4a267a70cf92dd83f7da0436f94cd",
+    "0005-updated-upload-common.patch": "6a95f8909478315b6ba516e6cdda325d850738e99211653e7f4b3bd48c0efd93",
+    "0006-Tizen-6.0-Enable-build-with-GCC-9.2.patch": "dc3a32263d094946166812fc73f278b7390082fa69d8faf6c338fe891d2b5be6",
+    "0007-Fixed-AVAS-vulnerabilites.patch": "09ebda591eb978467ee3aa4891e8176561f0b584c687b5c58dffefa360812c3c",
+    "0008-Fixed-AVAS-vulnerabilites.patch": "9a355957a45bb111c6734acad5124b242fec9f8614444c9ecef4a2c69f007bf8",
+    "0009-resolved-CVE-2021-29425.patch": "3a828c915bb3bfec69b0efac2cc738340f41653eafd134e98fcc139e12f00a34",
+    "0010-Fix-unnecessary-Boost-library-linking-in-Clang.patch": "f6ea39cfbe607a9362229e1ec6eef16dc6ade28ee60e2c5426ea021f8f5796f7",
+    "0011-libphonenumber-resolve-protobuf-dependencies-with-Cl.patch": "6ed4e754374239cf5c3e8adc297da3dbb10a50e1c5bb5b699e85f02a0893bc07",
+    "d823902-to-cdd0911.diff": "20d75241155eee4a86e01a397d529dc63b8d21dc6a199df940cca1bc314757ad",
+    "libphonenumber-7.0.6.tgz": "bb5453cd44838123d314c7755016a35594bf7d58eb6b8b817eb9cdcdac4e3830",
+    "libphonenumber.spec": "b0ecb955ac0f8113adbe2a7f5ef22462ea304e14760a320952582c1e5aab964e"
+  }
+}

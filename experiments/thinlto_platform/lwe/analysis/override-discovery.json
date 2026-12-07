@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "object_exists": true,
+    "object_sha256": "afd049ce156310ca70fe54b72dde17c3ebf5e9df818b894e22e0d53887279209",
+    "object_magic_hex": "7f454c46",
+    "lto_flag_order": [
+      "-flto",
+      "-fno-lto"
+    ]
+  },
+  "invalid_late_fno_lto": {
+    "object_exists": true,
+    "object_sha256": "4efd93d943f9fb4e0fc72287e5edaa7debd1f4310aa107df72fbe93edf845203",
+    "object_magic_hex": "7f454c46",
+    "lto_flag_order": [
+      "-flto=thin",
+      "-flto",
+      "-flto=thin",
+      "-fno-lto"
+    ]
+  },
+  "corrected_thinlto": {
+    "object_exists": true,
+    "object_sha256": "b505b3f564ecb7b24b084eb88247b6d6df125a3e63950fcb8c607d5fa00798a4",
+    "object_magic_hex": "4243c0de",
+    "lto_flag_order": [
+      "-flto=thin",
+      "-flto",
+      "-flto=thin"
+    ]
+  }
+}

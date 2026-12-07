@@ -1,0 +1,18 @@
+--- a/build/config.cmake
++++ b/build/config.cmake
+@@ -527,7 +527,6 @@
+     ${LWE_CXXFLAGS_ASAN}
+     ${LWE_CXXFLAGS_COVERAGE}
+     ${CXXFLAGS_FROM_ENV}
+-    ${LWE_CXXFLAGS_FORCE_NOLTO} # Please keep it at the end of the list
+ )
+ 
+ SET (LDFLAGS_FROM_ENV $ENV{LDFLAGS})
+@@ -560,7 +559,6 @@
+     ${LDFLAGS_FROM_ENV}
+     ${LWE_LDFLAGS_COVERAGE}
+     ${LWE_LDFLAGS_CLANG}    
+-    ${LWE_LDFLAGS_FORCE_NOLTO} # Please keep it at the end of the list
+ )
+ #######################################################
+ # PACKAGES

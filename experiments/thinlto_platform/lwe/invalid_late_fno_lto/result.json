@@ -1,0 +1,10 @@
+{
+  "package": "lwe",
+  "side": "thinlto",
+  "exit_code": -15,
+  "elapsed_seconds": 310.9278119140072,
+  "peak_process_tree_rss_sum_bytes": 1790603264,
+  "peak_process_count": 55,
+  "rss_note": "0.1 s process-tree sample; shared RSS counted once per process, so this is an upper-bound process sum, not cgroup memory. Short peaks can be missed.",
+  "rpm": []
+}

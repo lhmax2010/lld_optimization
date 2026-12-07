@@ -1,0 +1,80 @@
+[
+  {
+    "profile": "tv",
+    "target": "starfish.shared_library",
+    "baseline_count": 1728,
+    "thinlto_count": 1728,
+    "only_lto_toggle_diff": true,
+    "baseline_thinlto_lines": 0,
+    "candidate_thinlto_lines": 1716,
+    "baseline_no_lto_lines": 1633,
+    "candidate_no_lto_lines": 242,
+    "unexpected_diff_first": [],
+    "baseline_file": "lwe/baseline/ninja-tv-starfish.shared_library.commands.txt",
+    "candidate_file": "lwe/thinlto/ninja-tv-starfish.shared_library.commands.txt",
+    "baseline_sha256": "d94421c1c5aa261b7ca90b19178a47c958b540bebbe6302097e0e93cac2e0106",
+    "candidate_sha256": "6f7d867def9a53849cc6f36ed6fe3401a9e82f025e65866803761a8002849dfc"
+  },
+  {
+    "profile": "tv",
+    "target": "starfish.executable",
+    "baseline_count": 1757,
+    "thinlto_count": 1757,
+    "only_lto_toggle_diff": true,
+    "baseline_thinlto_lines": 0,
+    "candidate_thinlto_lines": 1744,
+    "baseline_no_lto_lines": 1661,
+    "candidate_no_lto_lines": 243,
+    "unexpected_diff_first": [],
+    "baseline_file": "lwe/baseline/ninja-tv-starfish.executable.commands.txt",
+    "candidate_file": "lwe/thinlto/ninja-tv-starfish.executable.commands.txt",
+    "baseline_sha256": "a63e25877f6c526da837f89fac95bb44564942337c4d163f29aaf6ba02bf2d84",
+    "candidate_sha256": "92fb75142b10a1e4390f2e2188b11770d8580d6d5db6a634a06a955d4a61bfe2"
+  },
+  {
+    "profile": "common",
+    "target": "starfish.shared_library",
+    "baseline_count": 1728,
+    "thinlto_count": 1728,
+    "only_lto_toggle_diff": true,
+    "baseline_thinlto_lines": 0,
+    "candidate_thinlto_lines": 1716,
+    "baseline_no_lto_lines": 1633,
+    "candidate_no_lto_lines": 242,
+    "unexpected_diff_first": [],
+    "baseline_file": "lwe/baseline/ninja-common-starfish.shared_library.commands.txt",
+    "candidate_file": "lwe/thinlto/ninja-common-starfish.shared_library.commands.txt",
+    "baseline_sha256": "62c3746adf1ea53f463b9ca9296e5d11282183a7ed196ebee32e604e6221ca72",
+    "candidate_sha256": "a2370c385d7592fed39183cdb67a6129c5ae21e2ae953967a5005868d900ae9f"
+  },
+  {
+    "profile": "common",
+    "target": "starfish.executable",
+    "baseline_count": 1757,
+    "thinlto_count": 1757,
+    "only_lto_toggle_diff": true,
+    "baseline_thinlto_lines": 0,
+    "candidate_thinlto_lines": 1744,
+    "baseline_no_lto_lines": 1661,
+    "candidate_no_lto_lines": 243,
+    "unexpected_diff_first": [],
+    "baseline_file": "lwe/baseline/ninja-common-starfish.executable.commands.txt",
+    "candidate_file": "lwe/thinlto/ninja-common-starfish.executable.commands.txt",
+    "baseline_sha256": "4f51961b03a56ced2d39f272e2f05dc540150b1ddcaa42618d44fcb1eaee370c",
+    "candidate_sha256": "e22ad064e2bf885d4ff3baea9adede09121059dbbc3c98439a3e6732ad336956"
+  },
+  {
+    "profile": "tv",
+    "target": "starfish.shared_library.rsp",
+    "only_lto_toggle_diff": true,
+    "baseline_sha256": "52862fe2d0d88fb01df6760b5ff08c079db3b23f8227989a05fdfe7319bd1465",
+    "candidate_sha256": "65daacbe618fd0ae9e219f6389edd25596f8b53bb4eb8658ab0c63bffd143cf7"
+  },
+  {
+    "profile": "common",
+    "target": "starfish.shared_library.rsp",
+    "only_lto_toggle_diff": true,
+    "baseline_sha256": "3211dbc4ec16d2fa400de2ddc2d60ac9639c9cb65e7718394d8eb5b02d341d48",
+    "candidate_sha256": "62b142fd72ada6cb7d76cceb808d81c43b65cc2c0401b34f50ff80bab49fd2c1"
+  }
+]

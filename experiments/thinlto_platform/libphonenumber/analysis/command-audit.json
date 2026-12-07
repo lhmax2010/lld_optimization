@@ -1,0 +1,9 @@
+{
+  "package": "libphonenumber",
+  "baseline_commands": 109,
+  "thinlto_commands": 109,
+  "candidate_lines_with_thinlto": 109,
+  "baseline_lines_with_thinlto": 0,
+  "all_commands_equal_after_removing_thinlto": true,
+  "other_differences_sample": []
+}

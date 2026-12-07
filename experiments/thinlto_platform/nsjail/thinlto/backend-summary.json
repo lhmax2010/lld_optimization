@@ -1,0 +1,182 @@
+{
+  "exit_code": 0,
+  "files": [
+    {
+      "name": "nsjail-diagnostic",
+      "bytes": 3110072
+    },
+    {
+      "name": "nsjail-diagnostic.0.0.preopt.bc",
+      "bytes": 1544
+    },
+    {
+      "name": "nsjail-diagnostic.0.2.internalize.bc",
+      "bytes": 1544
+    },
+    {
+      "name": "nsjail-diagnostic.index.bc",
+      "bytes": 37160
+    },
+    {
+      "name": "nsjail-diagnostic.index.dot",
+      "bytes": 383166
+    },
+    {
+      "name": "nsjail-diagnostic.resolution.txt",
+      "bytes": 43073
+    }
+  ],
+  "thinlto_cache": [
+    {
+      "name": "llvmcache-0888071AC41AD8700B864148A1F34AAE455F1DE4",
+      "bytes": 80288
+    },
+    {
+      "name": "llvmcache-0A6910669F601F983BD81FF45B65B59404EF5B27",
+      "bytes": 302684
+    },
+    {
+      "name": "llvmcache-320CDC71084CB22CAA0A198F7D6182F4CB53BE1C",
+      "bytes": 297696
+    },
+    {
+      "name": "llvmcache-40A4B714467455EF20377531CD5D17A767F5D8DD",
+      "bytes": 499568
+    },
+    {
+      "name": "llvmcache-47F263218396F0E0C4910832AF3BC0E86DDA1ADA",
+      "bytes": 271264
+    },
+    {
+      "name": "llvmcache-50D7FD68949E3F36A9EC34122EA05F8C4FFE26D3",
+      "bytes": 282652
+    },
+    {
+      "name": "llvmcache-6977BF58B5A1F8FAF633A5EAEE407B05C615D413",
+      "bytes": 137060
+    },
+    {
+      "name": "llvmcache-7169B0EF9A95E5255BAECE69A9682BDD4C97FEC9",
+      "bytes": 334740
+    },
+    {
+      "name": "llvmcache-7855A2BC69763927671795B469C32423EA386BD1",
+      "bytes": 167028
+    },
+    {
+      "name": "llvmcache-901C8694AF0149F3AB2B436596A87EC0B9858291",
+      "bytes": 135984
+    },
+    {
+      "name": "llvmcache-9096147ED8F67338F238E34D072846B561AFAD9D",
+      "bytes": 695344
+    },
+    {
+      "name": "llvmcache-A71524D0EDC404E654B7755C939D2DAADFC05F0E",
+      "bytes": 107056
+    },
+    {
+      "name": "llvmcache-B8475F13701736DADFF313D56FD526A079545CC2",
+      "bytes": 85348
+    },
+    {
+      "name": "llvmcache-C825C1075019B384679387AC58A57CA328576A37",
+      "bytes": 909908
+    },
+    {
+      "name": "llvmcache-DAEFA484FB0A3CB5C1D53734344D946230C6C4EA",
+      "bytes": 51108
+    },
+    {
+      "name": "llvmcache-E310D70F5F0328A60D65E4A64592EC7F0E0F96A0",
+      "bytes": 738648
+    },
+    {
+      "name": "llvmcache-E8CD247FBC5F7A2FD1EE8F5C524B2872C536D349",
+      "bytes": 151084
+    },
+    {
+      "name": "llvmcache-EBCCCF88CF44971CD91E72125E485B98F4FD9EED",
+      "bytes": 164940
+    },
+    {
+      "name": "llvmcache.timestamp",
+      "bytes": 0
+    }
+  ],
+  "index_generated": true,
+  "backend_cache_objects": [
+    {
+      "name": "llvmcache-0888071AC41AD8700B864148A1F34AAE455F1DE4",
+      "bytes": 80288
+    },
+    {
+      "name": "llvmcache-0A6910669F601F983BD81FF45B65B59404EF5B27",
+      "bytes": 302684
+    },
+    {
+      "name": "llvmcache-320CDC71084CB22CAA0A198F7D6182F4CB53BE1C",
+      "bytes": 297696
+    },
+    {
+      "name": "llvmcache-40A4B714467455EF20377531CD5D17A767F5D8DD",
+      "bytes": 499568
+    },
+    {
+      "name": "llvmcache-47F263218396F0E0C4910832AF3BC0E86DDA1ADA",
+      "bytes": 271264
+    },
+    {
+      "name": "llvmcache-50D7FD68949E3F36A9EC34122EA05F8C4FFE26D3",
+      "bytes": 282652
+    },
+    {
+      "name": "llvmcache-6977BF58B5A1F8FAF633A5EAEE407B05C615D413",
+      "bytes": 137060
+    },
+    {
+      "name": "llvmcache-7169B0EF9A95E5255BAECE69A9682BDD4C97FEC9",
+      "bytes": 334740
+    },
+    {
+      "name": "llvmcache-7855A2BC69763927671795B469C32423EA386BD1",
+      "bytes": 167028
+    },
+    {
+      "name": "llvmcache-901C8694AF0149F3AB2B436596A87EC0B9858291",
+      "bytes": 135984
+    },
+    {
+      "name": "llvmcache-9096147ED8F67338F238E34D072846B561AFAD9D",
+      "bytes": 695344
+    },
+    {
+      "name": "llvmcache-A71524D0EDC404E654B7755C939D2DAADFC05F0E",
+      "bytes": 107056
+    },
+    {
+      "name": "llvmcache-B8475F13701736DADFF313D56FD526A079545CC2",
+      "bytes": 85348
+    },
+    {
+      "name": "llvmcache-C825C1075019B384679387AC58A57CA328576A37",
+      "bytes": 909908
+    },
+    {
+      "name": "llvmcache-DAEFA484FB0A3CB5C1D53734344D946230C6C4EA",
+      "bytes": 51108
+    },
+    {
+      "name": "llvmcache-E310D70F5F0328A60D65E4A64592EC7F0E0F96A0",
+      "bytes": 738648
+    },
+    {
+      "name": "llvmcache-E8CD247FBC5F7A2FD1EE8F5C524B2872C536D349",
+      "bytes": 151084
+    },
+    {
+      "name": "llvmcache-EBCCCF88CF44971CD91E72125E485B98F4FD9EED",
+      "bytes": 164940
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/bwrap",
+    "--die-with-parent",
+    "--unshare-user",
+    "--uid",
+    "0",
+    "--gid",
+    "0",
+    "--unshare-net",
+    "--unshare-pid",
+    "--ro-bind",
+    "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0",
+    "/",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "/usr/bin/rpm",
+    "--eval",
+    "using_lto=%{?using_lto} lto_cflags=%{?_lto_cflags}"
+  ],
+  "stdout": "using_lto= lto_cflags=\n",
+  "exit_code": 0
+}

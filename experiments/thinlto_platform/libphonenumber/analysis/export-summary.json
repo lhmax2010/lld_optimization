@@ -1,0 +1,8 @@
+{
+  "package": "libphonenumber",
+  "removed": 332,
+  "added": 2,
+  "removed_by_binding": {
+    "WEAK": 332
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source_root": "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0",
+  "original_spec_sha256": "105d0caaf7894682761d9912efee6775faff675f735ff5ea1eaaa61dd4f51bb4",
+  "modified_spec_sha256": "d5af3744224c1e820b78cb7c0c2587a5cd6aac983adba623bab047b1a15bcfbb",
+  "files": {
+    "enable-thinlto-main.patch": "27c66ae809cf3a4e0731d89eddb24d724b0d6bfff482a040ba7bcf7db254b309",
+    "lightweight-web-engine-1.5.11.tar.gz": "f2912cf443a6e4b035ecd463a6d96faa76b600db190efa86fbcf9209453a1e35",
+    "lightweight-web-engine.spec": "d5af3744224c1e820b78cb7c0c2587a5cd6aac983adba623bab047b1a15bcfbb"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "package": "libphonenumber",
+  "side": "baseline",
+  "exit_code": 0,
+  "elapsed_seconds": 94.7218118510209,
+  "peak_process_tree_rss_sum_bytes": 456589312,
+  "peak_process_count": 12,
+  "rss_note": "0.1 s process-tree sample; shared RSS counted once per process, so this is an upper-bound process sum, not cgroup memory. Short peaks can be missed.",
+  "rpm": [
+    {
+      "path": "rpmbuild/RPMS/armv7l/libphonenumber-7.0.6-1.armv7l.rpm",
+      "bytes": 784144,
+      "sha256": "96e4b33e8e4b11a97c1da11dd0d888532fa2550abe31f7d6b1dac4551e069f18"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libphonenumber-debuginfo-7.0.6-1.armv7l.rpm",
+      "bytes": 832636,
+      "sha256": "cacc67e2be580be2eb4ffc680e561c7957c2b77b5361dcd3df5186b3de9444d2"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libphonenumber-debugsource-7.0.6-1.armv7l.rpm",
+      "bytes": 1059992,
+      "sha256": "fe0de8cacbce68122919a24a1023393b9c9c5542dc8140290a11ee2f46f6db59"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libphonenumber-devel-7.0.6-1.armv7l.rpm",
+      "bytes": 61128,
+      "sha256": "fbc39342ef76e566b921319076cde850f94509d0d8ec1c1174f4365a139974c4"
+    }
+  ]
+}

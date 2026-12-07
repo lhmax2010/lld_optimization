@@ -1,0 +1,36 @@
+{
+  "package": "nsjail",
+  "side": "baseline",
+  "exit_code": 0,
+  "elapsed_seconds": 38.20314188802149,
+  "peak_process_tree_rss_sum_bytes": 238006272,
+  "peak_process_count": 12,
+  "rss_note": "0.1 s process-tree sample; shared RSS counted once per process, so this is an upper-bound process sum, not cgroup memory. Short peaks can be missed.",
+  "rpm": [
+    {
+      "path": "rpmbuild/RPMS/armv7l/nsjail-3.0.20210707-0.armv7l.rpm",
+      "bytes": 118788,
+      "sha256": "95e2c4aa40387d74c739c89068067a200be304e8bb30198dfcf29b9937700c61"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/nsjail-debuginfo-3.0.20210707-0.armv7l.rpm",
+      "bytes": 500924,
+      "sha256": "4170e22fc13eca913872ba3169008bd6f66846ff28d90fd8fa740c011509259c"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/nsjail-debugsource-3.0.20210707-0.armv7l.rpm",
+      "bytes": 83988,
+      "sha256": "a485b9c830418ab1d0c13183de7df9eea8d452d1f9a33b942e6255cd3e7e21bc"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/nsjail-test-3.0.20210707-0.armv7l.rpm",
+      "bytes": 16696,
+      "sha256": "342a8a408357d413f6d53e24edf3e4bd37e66160f1a0e6ee255d045a52f35423"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/nsjail-test-debuginfo-3.0.20210707-0.armv7l.rpm",
+      "bytes": 12656,
+      "sha256": "46e41890fa61ce27bfff62a0b6e39e3645f40428c6f1d5d37b368bab408878a4"
+    }
+  ]
+}

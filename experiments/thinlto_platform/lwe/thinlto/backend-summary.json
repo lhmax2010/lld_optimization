@@ -1,0 +1,68 @@
+{
+  "results": [
+    {
+      "target": "common",
+      "exit_code": 0,
+      "index_generated": true,
+      "files": [
+        {
+          "name": "lwe-common-diagnostic.so",
+          "bytes": 170548680
+        },
+        {
+          "name": "lwe-common-diagnostic.so.0.0.preopt.bc",
+          "bytes": 1544
+        },
+        {
+          "name": "lwe-common-diagnostic.so.0.2.internalize.bc",
+          "bytes": 1544
+        },
+        {
+          "name": "lwe-common-diagnostic.so.index.bc",
+          "bytes": 4149092
+        },
+        {
+          "name": "lwe-common-diagnostic.so.index.dot",
+          "bytes": 66405332
+        },
+        {
+          "name": "lwe-common-diagnostic.so.resolution.txt",
+          "bytes": 32261967
+        }
+      ]
+    },
+    {
+      "target": "tv",
+      "exit_code": 0,
+      "index_generated": true,
+      "files": [
+        {
+          "name": "lwe-tv-diagnostic.so",
+          "bytes": 169257884
+        },
+        {
+          "name": "lwe-tv-diagnostic.so.0.0.preopt.bc",
+          "bytes": 1544
+        },
+        {
+          "name": "lwe-tv-diagnostic.so.0.2.internalize.bc",
+          "bytes": 1544
+        },
+        {
+          "name": "lwe-tv-diagnostic.so.index.bc",
+          "bytes": 4087000
+        },
+        {
+          "name": "lwe-tv-diagnostic.so.index.dot",
+          "bytes": 65338687
+        },
+        {
+          "name": "lwe-tv-diagnostic.so.resolution.txt",
+          "bytes": 31709310
+        }
+      ]
+    }
+  ],
+  "backend_cache_object_count": 2782,
+  "backend_cache_bytes": 745243616
+}

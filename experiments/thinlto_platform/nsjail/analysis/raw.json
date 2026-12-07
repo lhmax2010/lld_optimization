@@ -1,0 +1,4660 @@
+{
+  "baseline": {
+    "nsjail-3.0.20210707-0.armv7l.rpm": {
+      "rpm_bytes": 118788,
+      "rpm_sha256": "95e2c4aa40387d74c739c89068067a200be304e8bb30198dfcf29b9937700c61",
+      "elf": {
+        "usr/bin/cgroup_remount": {
+          "bytes": 4200,
+          "sha256": "2534aff8412fa1527bcd3787b12ff492f2083b5eaa05af977a413c9a8f31c952",
+          "machine": "EM_ARM",
+          "elfclass": 32,
+          "sections": {
+            ".text": 680,
+            ".rodata": 192,
+            ".data": 4,
+            ".data.rel.ro": 0,
+            ".bss": 1,
+            ".dynsym": 240,
+            ".dynstr": 259,
+            ".rel.dyn": 72,
+            ".rela.dyn": 0,
+            ".relr.dyn": 0,
+            ".rel.plt": 88,
+            ".ARM.exidx": 16,
+            ".ARM.extab": 0
+          },
+          "segments": [
+            {
+              "type": "PT_LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 1524,
+              "memsz": 1524,
+              "flags": 4,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 1524,
+              "vaddr": 5620,
+              "filesz": 908,
+              "memsz": 908,
+              "flags": 5,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 2432,
+              "vaddr": 10624,
+              "filesz": 248,
+              "memsz": 1664,
+              "flags": 6,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 2680,
+              "vaddr": 14968,
+              "filesz": 60,
+              "memsz": 61,
+              "flags": 6,
+              "align": 4096
+            },
+            {
+              "type": "PT_GNU_RELRO",
+              "offset": 2432,
+              "vaddr": 10624,
+              "filesz": 248,
+              "memsz": 1664,
+              "flags": 4,
+              "align": 1
+            },
+            {
+              "type": "PT_GNU_STACK",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 0,
+              "memsz": 0,
+              "flags": 6,
+              "align": 0
+            }
+          ],
+          "load_filesz_sum": 2740,
+          "needed": [
+            "libc.so.6",
+            "ld-linux.so.3"
+          ],
+          "soname": null,
+          "rpath": null,
+          "runpath": null,
+          "dynamic_tags": [
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_FLAGS_1",
+            "DT_DEBUG",
+            "DT_REL",
+            "DT_RELSZ",
+            "DT_RELENT",
+            "DT_RELCOUNT",
+            "DT_JMPREL",
+            "DT_PLTRELSZ",
+            "DT_PLTGOT",
+            "DT_PLTREL",
+            "DT_SYMTAB",
+            "DT_SYMENT",
+            "DT_STRTAB",
+            "DT_STRSZ",
+            "DT_GNU_HASH",
+            "DT_INIT_ARRAY",
+            "DT_INIT_ARRAYSZ",
+            "DT_FINI_ARRAY",
+            "DT_FINI_ARRAYSZ",
+            "DT_INIT",
+            "DT_FINI",
+            "DT_VERSYM",
+            "DT_VERNEED",
+            "DT_VERNEEDNUM",
+            "DT_NULL"
+          ],
+          "dynamic_flags": {
+            "DT_FLAGS_1": 134217728
+          },
+          "relocation_types": {
+            ".rel.dyn:23": 4,
+            ".rel.dyn:21": 5,
+            ".rel.plt:22": 11
+          },
+          "exported_symbols": [],
+          "imported_symbols": [
+            [
+              "abort@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__libc_start_main@GLIBC_2.34",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__gmon_start__",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ITM_deregisterTMCloneTable",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ITM_registerTMCloneTable",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__cxa_finalize@GLIBC_2.4",
+              "FUNC",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "stat64@GLIBC_2.33",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strncmp@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "symlink@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "mount@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__stack_chk_fail@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__stack_chk_guard@GLIBC_2.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__vsnprintf_chk@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__vprintf_chk@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ]
+          ],
+          "has_textrel": false,
+          "has_gnu_relro": true,
+          "has_exec_stack": false,
+          "has_wx_load": false
+        },
+        "usr/bin/nsjail": {
+          "bytes": 411780,
+          "sha256": "c6dbd544343088f9a578432fc0e54e779ecfdeb87b8a2aa36f30a8777178da25",
+          "machine": "EM_ARM",
+          "elfclass": 32,
+          "sections": {
+            ".text": 138744,
+            ".rodata": 46456,
+            ".data": 5608,
+            ".data.rel.ro": 123792,
+            ".bss": 131544,
+            ".dynsym": 4016,
+            ".dynstr": 9328,
+            ".rel.dyn": 70056,
+            ".rela.dyn": 0,
+            ".relr.dyn": 0,
+            ".rel.plt": 1704,
+            ".ARM.exidx": 16,
+            ".ARM.extab": 0
+          },
+          "segments": [
+            {
+              "type": "PT_LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 137248,
+              "memsz": 137248,
+              "flags": 4,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 137248,
+              "vaddr": 141344,
+              "filesz": 142208,
+              "memsz": 142208,
+              "flags": 5,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 279456,
+              "vaddr": 287648,
+              "filesz": 124244,
+              "memsz": 126048,
+              "flags": 6,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 403700,
+              "vaddr": 415988,
+              "filesz": 6476,
+              "memsz": 138020,
+              "flags": 6,
+              "align": 4096
+            },
+            {
+              "type": "PT_GNU_RELRO",
+              "offset": 279456,
+              "vaddr": 287648,
+              "filesz": 124244,
+              "memsz": 126048,
+              "flags": 4,
+              "align": 1
+            },
+            {
+              "type": "PT_GNU_STACK",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 0,
+              "memsz": 0,
+              "flags": 6,
+              "align": 0
+            }
+          ],
+          "load_filesz_sum": 410176,
+          "needed": [
+            "libprotobuf.so.33.1.0",
+            "libabsl_log_internal_check_op.so.2508.0.0",
+            "libabsl_log_internal_message.so.2508.0.0",
+            "libabsl_log_internal_nullguard.so.2508.0.0",
+            "libnl-route-3.so.200",
+            "libnl-3.so.200",
+            "libstdc++.so.6",
+            "libgcc_s.so.1",
+            "libc.so.6",
+            "ld-linux.so.3"
+          ],
+          "soname": null,
+          "rpath": null,
+          "runpath": null,
+          "dynamic_tags": [
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_FLAGS_1",
+            "DT_DEBUG",
+            "DT_REL",
+            "DT_RELSZ",
+            "DT_RELENT",
+            "DT_RELCOUNT",
+            "DT_JMPREL",
+            "DT_PLTRELSZ",
+            "DT_PLTGOT",
+            "DT_PLTREL",
+            "DT_SYMTAB",
+            "DT_SYMENT",
+            "DT_STRTAB",
+            "DT_STRSZ",
+            "DT_GNU_HASH",
+            "DT_INIT_ARRAY",
+            "DT_INIT_ARRAYSZ",
+            "DT_FINI_ARRAY",
+            "DT_FINI_ARRAYSZ",
+            "DT_INIT",
+            "DT_FINI",
+            "DT_VERSYM",
+            "DT_VERNEED",
+            "DT_VERNEEDNUM",
+            "DT_NULL"
+          ],
+          "dynamic_flags": {
+            "DT_FLAGS_1": 134217728
+          },
+          "relocation_types": {
+            ".rel.dyn:23": 8633,
+            ".rel.dyn:21": 19,
+            ".rel.dyn:2": 104,
+            ".rel.dyn:19": 1,
+            ".rel.plt:22": 213
+          },
+          "exported_symbols": [
+            [
+              "_ZN6google8protobuf8internal21RuntimeAssertInBoundsEii",
+              "FUNC",
+              "WEAK",
+              "DEFAULT",
+              "15"
+            ],
+            [
+              "_ZSt19piecewise_construct",
+              "OBJECT",
+              "WEAK",
+              "DEFAULT",
+              "11"
+            ]
+          ],
+          "imported_symbols": [
+            [
+              "abort@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__libc_start_main@GLIBC_2.34",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__gmon_start__",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ITM_deregisterTMCloneTable",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ITM_registerTMCloneTable",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__cxa_finalize@GLIBC_2.4",
+              "FUNC",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strcmp@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "prctl@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcj@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZdlPvj@CXXABI_1.3.9",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__errno_location@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strlen@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__stack_chk_fail@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt20__throw_length_errorPKc@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__stack_chk_guard@GLIBC_2.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERjj@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "memcpy@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEj@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt19__throw_logic_errorPKc@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEjjPKcj@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "mkdir@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEEC1Ev@GLIBCXX_3.4.26",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_i@GLIBCXX_3.4.9",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt6localeD1Ev@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt8ios_baseD2Ev@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTTNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEEE@GLIBCXX_3.4.21",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTVNSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEEE@GLIBCXX_3.4.21",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTVSt15basic_streambufIcSt11char_traitsIcEE@GLIBCXX_3.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strtod@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt20__throw_out_of_rangePKc@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt24__throw_invalid_argumentPKc@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "rmdir@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEcj@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getenv@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strcasecmp@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getrlimit64@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__isoc23_strtoull@GLIBC_2.38",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getuid@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_Znwj@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getgid@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "geteuid@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "sysconf@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getopt_long@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__isoc23_strtol@GLIBC_2.38",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "optarg@GLIBC_2.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__isoc23_strtoul@GLIBC_2.38",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__isoc23_strtoumax@GLIBC_2.38",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "optind@GLIBC_2.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__open64_2@GLIBC_2.7",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "exit@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf2io15FileInputStreamC1Eii",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf10TextFormat6ParserC1Ev",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf10TextFormat6Parser5ParseEPNS0_2io19ZeroCopyInputStreamEPNS0_7MessageE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNK6google8protobuf7Message11DebugStringB5cxx11Ev",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf10TextFormat6ParserD1Ev",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf2io25CopyingInputStreamAdaptorD1Ev",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf2io15FileInputStream22CopyingFileInputStreamD1Ev",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__cxa_guard_acquire@CXXABI_1.3",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__cxa_atexit@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__cxa_guard_release@CXXABI_1.3",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEjjPKcj@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal17MakeCheckOpStringIxxEEPKcT_T0_S4_",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal15LogMessageFatalC1EPKciS4_",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal10LogMessage5FlushEv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal15LogMessageFatalD1Ev",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNK6google8protobuf8internal10LazyString4InitB5cxx11Ev",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal26protobuf_assumption_failedEPKcS3_i",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal21CheckOpMessageBuilderC1EPKc",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal21CheckOpMessageBuilder7ForVar2Ev",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal22MakeCheckOpValueStringERSoPKv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal21CheckOpMessageBuilder9NewStringEv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal9kCharNullE",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTTNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEE@GLIBCXX_3.4.21",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "dup2@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "setrlimit64@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "personality@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "setpriority@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "setsid@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fdopendir@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "readdir64@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__isoc23_strtoimax@GLIBC_2.38",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fcntl64@GLIBC_2.28",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "close@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "closedir@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__sched_cpualloc@GLIBC_2.7",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "memset@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__sched_cpucount@GLIBC_2.6",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__aeabi_uldivmod@GCC_3.5",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "sched_setaffinity@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__sched_cpufree@GLIBC_2.7",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "isatty@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "open64@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strerror@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "time@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getpid@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__vasprintf_chk@GLIBC_2.8",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "free@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "write@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__vsnprintf_chk@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__vdprintf_chk@GLIBC_2.8",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "wait4@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "chdir@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "mount@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "chroot@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "symlink@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "unlink@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "bcmp@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "umount2@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "statvfs64@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "access@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "stat64@GLIBC_2.33",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "nl_socket_alloc",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "nl_connect",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "rtnl_link_alloc_cache",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "nl_cache_free",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "nl_geterror",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "nl_socket_free",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getsockopt@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getpeername@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getsockname@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "inet_ntop@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "inet_pton@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "socket@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "setsockopt@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "bind@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "listen@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "accept4@GLIBC_2.10",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "ioctl@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "tcflush@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "daemon@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "sigemptyset@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "sigaction@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "setitimer@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "pause@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "poll@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "splice@GLIBC_2.5",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "kill@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "pipe@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fopen64@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "waitid@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__isoc23_sscanf@GLIBC_2.38",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "unshare@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "socketpair@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "signal@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "sigprocmask@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "clearenv@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "putenv@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "execv@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "environ@GLIBC_2.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_setjmp@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "clone@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__longjmp_chk@GLIBC_2.11",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "pipe2@GLIBC_2.9",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fork@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "execve@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt28_Rb_tree_rebalance_for_erasePSt18_Rb_tree_node_baseRS_@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "sethostname@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "setgroups@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getgrnam@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getpwnam@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "read@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strchr@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "mkdirat@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__openat64_2@GLIBC_2.7",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "pthread_once@GLIBC_2.34",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "syscall@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "gettimeofday@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__libc_current_sigrtmin@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "localtime_r@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strftime@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt8ios_baseC2Ev@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt9basic_iosIcSt11char_traitsIcEE4initEPSt15basic_streambufIcS1_E@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEEC2ERKNS_12basic_stringIcS2_S3_EESt13_Ios_Openmode@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt7getlineIcSt11char_traitsIcESaIcEERSt13basic_istreamIT_T0_ES7_RNSt7__cxx1112basic_stringIS4_S5_T1_EES4_@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTVSt9basic_iosIcSt11char_traitsIcEE@GLIBCXX_3.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTTNSt7__cxx1119basic_istringstreamIcSt11char_traitsIcESaIcEEE@GLIBCXX_3.4.21",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTVNSt7__cxx1119basic_istringstreamIcSt11char_traitsIcESaIcEEE@GLIBCXX_3.4.21",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal26fixed_address_empty_stringE",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal16InternalMetadata11DoMergeFromINS0_15UnknownFieldSetEEEvRKT_",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNK6google8protobuf8internal15TaggedStringPtr9ForceCopyEPNS0_5ArenaE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNK6google8protobuf11MessageLite22CheckHasBitConsistencyEv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal16InternalMetadata21DeleteOutOfLineHelperINS0_15UnknownFieldSetEEEvv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal14ArenaStringPtr7DestroyEv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal14ArenaStringPtr3SetIJEEEvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPNS0_5ArenaE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal17MakeCheckOpStringIPKvS4_EEPKcT_T0_S6_",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal16InternalMetadata7DoClearINS0_15UnknownFieldSetEEEvv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal10WireFormat37InternalSerializeUnknownFieldsToArrayERKNS0_15UnknownFieldSetEPhPNS0_2io19EpsCopyOutputStreamE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf2io19EpsCopyOutputStream19EnsureSpaceFallbackEPh",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf2io19EpsCopyOutputStream30WriteStringMaybeAliasedOutlineEjSt17basic_string_viewIcSt11char_traitsIcEEPh",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNK6google8protobuf7Message29MaybeComputeUnknownFieldsSizeEjPKNS0_8internal10CachedSizeE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal20RepeatedPtrFieldBase9MergeFromINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEvRKS2_PNS0_5ArenaE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNK6google8protobuf8internal15ThreadSafeArena14SpaceAllocatedEv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf2io19EpsCopyOutputStream18WriteStringOutlineEjSt17basic_string_viewIcSt11char_traitsIcEEPh",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal20RepeatedPtrFieldBase24MergeFromConcreteMessageERKS2_PNS0_5ArenaEPFPvS6_PKvE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal14ArenaStringPtr14ClearToDefaultERKNS1_10LazyStringEPNS0_5ArenaE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal14WireFormatLite20InternalWriteMessageEiRKNS0_11MessageLiteEiPhPNS0_2io19EpsCopyOutputStreamE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal14WireFormatLite9Int32SizeERKNS0_13RepeatedFieldIiEE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal17MakeCheckOpStringIbbEEPKcT_T0_S4_",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf5Arena16AllocateForArrayEj",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal10LogMessage19CopyToEncodedBufferILNS2_10StringTypeE0EEEvSt17basic_string_viewIcSt11char_traitsIcEE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "memmove@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal15ThreadSafeArena13thread_cache_E",
+              "TLS",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal10LogMessagelsIiEERS2_RKT_",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf5Arena8AllocateEj",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal20RepeatedPtrFieldBase13DestroyProtosEv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal14AddDescriptorsEPKNS1_15DescriptorTableE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf7Message18kDescriptorMethodsE",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser15GenericFallbackEPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser8FastV8S1EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser7FastBS1EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser9FastV32S1EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser9MiniParseEPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser7FastBR1EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser9FastEr0S1EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser9FastV32S2EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser7FastBS2EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser9FastEr0S2EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser8FastV8S2EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser7FastBR2EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser9FastV32R2EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser9FastV64S2EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTVN10__cxxabiv120__si_class_type_infoE@CXXABI_1.3",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTIN6google8protobuf7MessageE",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "stdout@GLIBC_2.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "qsort@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getc@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "malloc@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "vsnprintf@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "calloc@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fprintf@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "ferror@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "realloc@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fread@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strdup@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strtoull@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fopen@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "clearerr@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fclose@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__assert_fail@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "stderr@GLIBC_2.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fwrite@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fileno@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ]
+          ],
+          "has_textrel": false,
+          "has_gnu_relro": true,
+          "has_exec_stack": false,
+          "has_wx_load": false
+        }
+      }
+    },
+    "nsjail-test-3.0.20210707-0.armv7l.rpm": {
+      "rpm_bytes": 16696,
+      "rpm_sha256": "342a8a408357d413f6d53e24edf3e4bd37e66160f1a0e6ee255d045a52f35423",
+      "elf": {
+        "usr/bin/nsjail_test/jail_mem_syscall_test": {
+          "bytes": 3344,
+          "sha256": "c337aa595f8db32ed24e5935f119f5276a651dfb58b28b2a0f97ec3e44484482",
+          "machine": "EM_ARM",
+          "elfclass": 32,
+          "sections": {
+            ".text": 344,
+            ".rodata": 20,
+            ".data": 4,
+            ".data.rel.ro": 0,
+            ".bss": 1,
+            ".dynsym": 160,
+            ".dynstr": 168,
+            ".rel.dyn": 64,
+            ".rela.dyn": 0,
+            ".relr.dyn": 0,
+            ".rel.plt": 56,
+            ".ARM.exidx": 16,
+            ".ARM.extab": 0
+          },
+          "segments": [
+            {
+              "type": "PT_LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 1080,
+              "memsz": 1080,
+              "flags": 4,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 1080,
+              "vaddr": 5176,
+              "filesz": 520,
+              "memsz": 520,
+              "flags": 5,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 1600,
+              "vaddr": 9792,
+              "filesz": 236,
+              "memsz": 2496,
+              "flags": 6,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 1836,
+              "vaddr": 14124,
+              "filesz": 44,
+              "memsz": 45,
+              "flags": 6,
+              "align": 4096
+            },
+            {
+              "type": "PT_GNU_RELRO",
+              "offset": 1600,
+              "vaddr": 9792,
+              "filesz": 236,
+              "memsz": 2496,
+              "flags": 4,
+              "align": 1
+            },
+            {
+              "type": "PT_GNU_STACK",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 0,
+              "memsz": 0,
+              "flags": 6,
+              "align": 0
+            }
+          ],
+          "load_filesz_sum": 1880,
+          "needed": [
+            "libc.so.6"
+          ],
+          "soname": null,
+          "rpath": null,
+          "runpath": null,
+          "dynamic_tags": [
+            "DT_NEEDED",
+            "DT_FLAGS_1",
+            "DT_DEBUG",
+            "DT_REL",
+            "DT_RELSZ",
+            "DT_RELENT",
+            "DT_RELCOUNT",
+            "DT_JMPREL",
+            "DT_PLTRELSZ",
+            "DT_PLTGOT",
+            "DT_PLTREL",
+            "DT_SYMTAB",
+            "DT_SYMENT",
+            "DT_STRTAB",
+            "DT_STRSZ",
+            "DT_GNU_HASH",
+            "DT_INIT_ARRAY",
+            "DT_INIT_ARRAYSZ",
+            "DT_FINI_ARRAY",
+            "DT_FINI_ARRAYSZ",
+            "DT_INIT",
+            "DT_FINI",
+            "DT_VERSYM",
+            "DT_VERNEED",
+            "DT_VERNEEDNUM",
+            "DT_NULL"
+          ],
+          "dynamic_flags": {
+            "DT_FLAGS_1": 134217728
+          },
+          "relocation_types": {
+            ".rel.dyn:23": 4,
+            ".rel.dyn:21": 4,
+            ".rel.plt:22": 7
+          },
+          "exported_symbols": [],
+          "imported_symbols": [
+            [
+              "abort@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__libc_start_main@GLIBC_2.34",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__gmon_start__",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ITM_deregisterTMCloneTable",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ITM_registerTMCloneTable",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__cxa_finalize@GLIBC_2.4",
+              "FUNC",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "usleep@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getuid@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__vprintf_chk@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ]
+          ],
+          "has_textrel": false,
+          "has_gnu_relro": true,
+          "has_exec_stack": false,
+          "has_wx_load": false
+        }
+      }
+    }
+  },
+  "thinlto": {
+    "nsjail-3.0.20210707-0.armv7l.rpm": {
+      "rpm_bytes": 118692,
+      "rpm_sha256": "6f2ccb996c1d826017da0da8d55486fc29c93076e3279d0f689eb069ed90e2a0",
+      "elf": {
+        "usr/bin/cgroup_remount": {
+          "bytes": 4100,
+          "sha256": "33507c7f49a90b6e99710c4072d49df46750ef1b8a029d28452ac742efded957",
+          "machine": "EM_ARM",
+          "elfclass": 32,
+          "sections": {
+            ".text": 636,
+            ".rodata": 192,
+            ".data": 4,
+            ".data.rel.ro": 0,
+            ".bss": 1,
+            ".dynsym": 224,
+            ".dynstr": 251,
+            ".rel.dyn": 72,
+            ".rela.dyn": 0,
+            ".relr.dyn": 0,
+            ".rel.plt": 80,
+            ".ARM.exidx": 16,
+            ".ARM.extab": 0
+          },
+          "segments": [
+            {
+              "type": "PT_LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 1488,
+              "memsz": 1488,
+              "flags": 4,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 1488,
+              "vaddr": 5584,
+              "filesz": 848,
+              "memsz": 848,
+              "flags": 5,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 2336,
+              "vaddr": 10528,
+              "filesz": 248,
+              "memsz": 1760,
+              "flags": 6,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 2584,
+              "vaddr": 14872,
+              "filesz": 56,
+              "memsz": 57,
+              "flags": 6,
+              "align": 4096
+            },
+            {
+              "type": "PT_GNU_RELRO",
+              "offset": 2336,
+              "vaddr": 10528,
+              "filesz": 248,
+              "memsz": 1760,
+              "flags": 4,
+              "align": 1
+            },
+            {
+              "type": "PT_GNU_STACK",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 0,
+              "memsz": 0,
+              "flags": 6,
+              "align": 0
+            }
+          ],
+          "load_filesz_sum": 2640,
+          "needed": [
+            "libc.so.6",
+            "ld-linux.so.3"
+          ],
+          "soname": null,
+          "rpath": null,
+          "runpath": null,
+          "dynamic_tags": [
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_FLAGS_1",
+            "DT_DEBUG",
+            "DT_REL",
+            "DT_RELSZ",
+            "DT_RELENT",
+            "DT_RELCOUNT",
+            "DT_JMPREL",
+            "DT_PLTRELSZ",
+            "DT_PLTGOT",
+            "DT_PLTREL",
+            "DT_SYMTAB",
+            "DT_SYMENT",
+            "DT_STRTAB",
+            "DT_STRSZ",
+            "DT_GNU_HASH",
+            "DT_INIT_ARRAY",
+            "DT_INIT_ARRAYSZ",
+            "DT_FINI_ARRAY",
+            "DT_FINI_ARRAYSZ",
+            "DT_INIT",
+            "DT_FINI",
+            "DT_VERSYM",
+            "DT_VERNEED",
+            "DT_VERNEEDNUM",
+            "DT_NULL"
+          ],
+          "dynamic_flags": {
+            "DT_FLAGS_1": 134217728
+          },
+          "relocation_types": {
+            ".rel.dyn:23": 4,
+            ".rel.dyn:21": 5,
+            ".rel.plt:22": 10
+          },
+          "exported_symbols": [],
+          "imported_symbols": [
+            [
+              "abort@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__libc_start_main@GLIBC_2.34",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__gmon_start__",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ITM_deregisterTMCloneTable",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ITM_registerTMCloneTable",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__cxa_finalize@GLIBC_2.4",
+              "FUNC",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "mount@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "symlink@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__vsnprintf_chk@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "stat64@GLIBC_2.33",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__vprintf_chk@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__stack_chk_fail@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__stack_chk_guard@GLIBC_2.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ]
+          ],
+          "has_textrel": false,
+          "has_gnu_relro": true,
+          "has_exec_stack": false,
+          "has_wx_load": false
+        },
+        "usr/bin/nsjail": {
+          "bytes": 411064,
+          "sha256": "7e3d7e3dfd9f22b93215c91eb506d361c13c7fccb95cb1f4b3ae8df5e2dd6ca4",
+          "machine": "EM_ARM",
+          "elfclass": 32,
+          "sections": {
+            ".text": 138208,
+            ".rodata": 46419,
+            ".data": 3824,
+            ".data.rel.ro": 125572,
+            ".bss": 131544,
+            ".dynsym": 4032,
+            ".dynstr": 9339,
+            ".rel.dyn": 69912,
+            ".rela.dyn": 0,
+            ".relr.dyn": 0,
+            ".rel.plt": 1712,
+            ".ARM.exidx": 16,
+            ".ARM.extab": 0
+          },
+          "segments": [
+            {
+              "type": "PT_LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 137108,
+              "memsz": 137108,
+              "flags": 4,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 137120,
+              "vaddr": 141216,
+              "filesz": 141696,
+              "memsz": 141696,
+              "flags": 5,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 278816,
+              "vaddr": 287008,
+              "filesz": 125952,
+              "memsz": 126688,
+              "flags": 6,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 404768,
+              "vaddr": 417056,
+              "filesz": 4692,
+              "memsz": 136240,
+              "flags": 6,
+              "align": 4096
+            },
+            {
+              "type": "PT_GNU_RELRO",
+              "offset": 278816,
+              "vaddr": 287008,
+              "filesz": 125952,
+              "memsz": 126688,
+              "flags": 4,
+              "align": 1
+            },
+            {
+              "type": "PT_GNU_STACK",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 0,
+              "memsz": 0,
+              "flags": 6,
+              "align": 0
+            }
+          ],
+          "load_filesz_sum": 409448,
+          "needed": [
+            "libprotobuf.so.33.1.0",
+            "libabsl_log_internal_check_op.so.2508.0.0",
+            "libabsl_log_internal_message.so.2508.0.0",
+            "libabsl_log_internal_nullguard.so.2508.0.0",
+            "libnl-route-3.so.200",
+            "libnl-3.so.200",
+            "libstdc++.so.6",
+            "libgcc_s.so.1",
+            "libc.so.6",
+            "ld-linux.so.3"
+          ],
+          "soname": null,
+          "rpath": null,
+          "runpath": null,
+          "dynamic_tags": [
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_NEEDED",
+            "DT_FLAGS_1",
+            "DT_DEBUG",
+            "DT_REL",
+            "DT_RELSZ",
+            "DT_RELENT",
+            "DT_RELCOUNT",
+            "DT_JMPREL",
+            "DT_PLTRELSZ",
+            "DT_PLTGOT",
+            "DT_PLTREL",
+            "DT_SYMTAB",
+            "DT_SYMENT",
+            "DT_STRTAB",
+            "DT_STRSZ",
+            "DT_GNU_HASH",
+            "DT_INIT_ARRAY",
+            "DT_INIT_ARRAYSZ",
+            "DT_FINI_ARRAY",
+            "DT_FINI_ARRAYSZ",
+            "DT_INIT",
+            "DT_FINI",
+            "DT_VERSYM",
+            "DT_VERNEED",
+            "DT_VERNEEDNUM",
+            "DT_NULL"
+          ],
+          "dynamic_flags": {
+            "DT_FLAGS_1": 134217728
+          },
+          "relocation_types": {
+            ".rel.dyn:23": 8615,
+            ".rel.dyn:21": 19,
+            ".rel.dyn:2": 104,
+            ".rel.dyn:19": 1,
+            ".rel.plt:22": 214
+          },
+          "exported_symbols": [
+            [
+              "_ZN6google8protobuf8internal21RuntimeAssertInBoundsEii",
+              "FUNC",
+              "WEAK",
+              "DEFAULT",
+              "15"
+            ],
+            [
+              "_ZSt19piecewise_construct",
+              "OBJECT",
+              "WEAK",
+              "DEFAULT",
+              "11"
+            ]
+          ],
+          "imported_symbols": [
+            [
+              "abort@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__libc_start_main@GLIBC_2.34",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__gmon_start__",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ITM_deregisterTMCloneTable",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ITM_registerTMCloneTable",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__cxa_finalize@GLIBC_2.4",
+              "FUNC",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strcmp@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "prctl@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__errno_location@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt19__throw_logic_errorPKc@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strlen@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERjj@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZdlPvj@CXXABI_1.3.9",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEj@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcj@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt20__throw_length_errorPKc@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "mkdir@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEEC1Ev@GLIBCXX_3.4.26",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt9basic_iosIcSt11char_traitsIcEE4initEPSt15basic_streambufIcS1_E@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt8ios_baseC2Ev@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_i@GLIBCXX_3.4.9",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEjjPKcj@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt8ios_baseD2Ev@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt6localeD1Ev@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strtod@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt24__throw_invalid_argumentPKc@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt20__throw_out_of_rangePKc@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "rmdir@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTTNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEEE@GLIBCXX_3.4.21",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTVSt9basic_iosIcSt11char_traitsIcEE@GLIBCXX_3.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTVNSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEEE@GLIBCXX_3.4.21",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTVSt15basic_streambufIcSt11char_traitsIcEE@GLIBCXX_3.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEcj@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getenv@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strcasecmp@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getrlimit64@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__isoc23_strtoull@GLIBC_2.38",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getuid@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getgid@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_Znwj@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "geteuid@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "sysconf@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getopt_long@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__isoc23_strtoumax@GLIBC_2.38",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__isoc23_strtoul@GLIBC_2.38",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__isoc23_strtol@GLIBC_2.38",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "exit@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__open64_2@GLIBC_2.7",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "optarg@GLIBC_2.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "optind@GLIBC_2.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf2io15FileInputStreamC1Eii",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__cxa_guard_acquire@CXXABI_1.3",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__cxa_atexit@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__cxa_guard_release@CXXABI_1.3",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf10TextFormat6ParserC1Ev",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf10TextFormat6Parser5ParseEPNS0_2io19ZeroCopyInputStreamEPNS0_7MessageE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNK6google8protobuf7Message11DebugStringB5cxx11Ev",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf10TextFormat6ParserD1Ev",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNK6google8protobuf8internal10LazyString4InitB5cxx11Ev",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal15LogMessageFatalC1EPKciS4_",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal15LogMessageFatalD1Ev",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal17MakeCheckOpStringIxxEEPKcT_T0_S4_",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal10LogMessage5FlushEv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal21CheckOpMessageBuilderC1EPKc",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal22MakeCheckOpValueStringERSoPKv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal21CheckOpMessageBuilder7ForVar2Ev",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal21CheckOpMessageBuilder9NewStringEv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEjjPKcj@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal26protobuf_assumption_failedEPKcS3_i",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf2io25CopyingInputStreamAdaptorD1Ev",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf2io15FileInputStream22CopyingFileInputStreamD1Ev",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal9kCharNullE",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTTNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEE@GLIBCXX_3.4.21",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "dup2@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "setrlimit64@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "personality@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "setpriority@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "setsid@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fdopendir@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "close@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "readdir64@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "closedir@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__isoc23_strtoimax@GLIBC_2.38",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fcntl64@GLIBC_2.28",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__sched_cpualloc@GLIBC_2.7",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "sched_setaffinity@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__sched_cpufree@GLIBC_2.7",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__sched_cpucount@GLIBC_2.6",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strerror@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "time@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getpid@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "free@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "write@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "isatty@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "open64@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__vsnprintf_chk@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__vasprintf_chk@GLIBC_2.8",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__vdprintf_chk@GLIBC_2.8",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "wait4@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "chdir@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "mount@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "umount2@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "access@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "symlink@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "unlink@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "statvfs64@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "chroot@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "stat64@GLIBC_2.33",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "bcmp@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "nl_socket_alloc",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "nl_connect",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "nl_geterror",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "nl_socket_free",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "rtnl_link_alloc_cache",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "nl_cache_free",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "inet_pton@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "socket@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "setsockopt@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "bind@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "listen@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "accept4@GLIBC_2.10",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getpeername@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getsockname@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "inet_ntop@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getsockopt@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "ioctl@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "tcflush@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "daemon@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "sigemptyset@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "sigaction@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "setitimer@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "pipe@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "splice@GLIBC_2.5",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "kill@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "poll@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "pause@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fopen64@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "waitid@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "unshare@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "socketpair@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_setjmp@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "clone@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "pipe2@GLIBC_2.9",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fork@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "execve@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__isoc23_sscanf@GLIBC_2.38",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt28_Rb_tree_rebalance_for_erasePSt18_Rb_tree_node_baseRS_@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base@GLIBCXX_3.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "clearenv@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "putenv@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "execv@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "signal@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "sigprocmask@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__longjmp_chk@GLIBC_2.11",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "environ@GLIBC_2.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "sethostname@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "setgroups@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getgrnam@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getpwnam@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strchr@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "mkdirat@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "pthread_once@GLIBC_2.34",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__libc_current_sigrtmin@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "localtime_r@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strftime@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZSt7getlineIcSt11char_traitsIcESaIcEERSt13basic_istreamIT_T0_ES7_RNSt7__cxx1112basic_stringIS4_S5_T1_EES4_@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "syscall@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "read@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__read_chk@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__openat64_2@GLIBC_2.7",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "gettimeofday@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEEC2ERKNS_12basic_stringIcS2_S3_EESt13_Ios_Openmode@GLIBCXX_3.4.21",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTVNSt7__cxx1119basic_istringstreamIcSt11char_traitsIcESaIcEEE@GLIBCXX_3.4.21",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTTNSt7__cxx1119basic_istringstreamIcSt11char_traitsIcESaIcEEE@GLIBCXX_3.4.21",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser15GenericFallbackEPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser8FastV8S1EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser7FastBS1EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser9FastV32S1EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNK6google8protobuf11MessageLite22CheckHasBitConsistencyEv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal10WireFormat37InternalSerializeUnknownFieldsToArrayERKNS0_15UnknownFieldSetEPhPNS0_2io19EpsCopyOutputStreamE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNK6google8protobuf7Message29MaybeComputeUnknownFieldsSizeEjPKNS0_8internal10CachedSizeE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser9MiniParseEPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser7FastBR1EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser9FastEr0S1EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser9FastV32S2EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser7FastBS2EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser9FastEr0S2EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser8FastV8S2EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser7FastBR2EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser9FastV32R2EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal8TcParser9FastV64S2EPNS0_11MessageLiteEPKcPNS1_12ParseContextENS1_11TcFieldDataEPKNS1_16TcParseTableBaseEy",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal14ArenaStringPtr14ClearToDefaultERKNS1_10LazyStringEPNS0_5ArenaE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal14WireFormatLite20InternalWriteMessageEiRKNS0_11MessageLiteEiPhPNS0_2io19EpsCopyOutputStreamE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal14WireFormatLite9Int32SizeERKNS0_13RepeatedFieldIiEE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal14AddDescriptorsEPKNS1_15DescriptorTableE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNK6google8protobuf8internal15TaggedStringPtr9ForceCopyEPNS0_5ArenaE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal14ArenaStringPtr7DestroyEv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal16InternalMetadata21DeleteOutOfLineHelperINS0_15UnknownFieldSetEEEvv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf2io19EpsCopyOutputStream30WriteStringMaybeAliasedOutlineEjSt17basic_string_viewIcSt11char_traitsIcEEPh",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf2io19EpsCopyOutputStream19EnsureSpaceFallbackEPh",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal17MakeCheckOpStringIPKvS4_EEPKcT_T0_S6_",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal14ArenaStringPtr3SetIJEEEvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPNS0_5ArenaE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal20RepeatedPtrFieldBase9MergeFromINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEvRKS2_PNS0_5ArenaE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZNK6google8protobuf8internal15ThreadSafeArena14SpaceAllocatedEv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal17MakeCheckOpStringIbbEEPKcT_T0_S4_",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal10LogMessagelsIiEERS2_RKT_",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN4absl12lts_2025081412log_internal10LogMessage19CopyToEncodedBufferILNS2_10StringTypeE0EEEvSt17basic_string_viewIcSt11char_traitsIcEE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf5Arena16AllocateForArrayEj",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal20RepeatedPtrFieldBase24MergeFromConcreteMessageERKS2_PNS0_5ArenaEPFPvS6_PKvE",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf5Arena8AllocateEj",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal20RepeatedPtrFieldBase13DestroyProtosEv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal16InternalMetadata11DoMergeFromINS0_15UnknownFieldSetEEEvRKT_",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal16InternalMetadata7DoClearINS0_15UnknownFieldSetEEEvv",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf2io19EpsCopyOutputStream18WriteStringOutlineEjSt17basic_string_viewIcSt11char_traitsIcEEPh",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal26fixed_address_empty_stringE",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf7Message18kDescriptorMethodsE",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTVN10__cxxabiv120__si_class_type_infoE@CXXABI_1.3",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZTIN6google8protobuf7MessageE",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ZN6google8protobuf8internal15ThreadSafeArena13thread_cache_E",
+              "TLS",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "stdout@GLIBC_2.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "qsort@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getc@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "memcpy@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "malloc@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "vsnprintf@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "calloc@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fprintf@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "ferror@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "realloc@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fread@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strdup@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "strtoull@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fopen@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "clearerr@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fclose@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__assert_fail@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "stderr@GLIBC_2.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fwrite@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "fileno@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__aeabi_uldivmod@GCC_3.5",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__stack_chk_fail@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "memmove@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "memset@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__stack_chk_guard@GLIBC_2.4",
+              "OBJECT",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ]
+          ],
+          "has_textrel": false,
+          "has_gnu_relro": true,
+          "has_exec_stack": false,
+          "has_wx_load": false
+        }
+      }
+    },
+    "nsjail-test-3.0.20210707-0.armv7l.rpm": {
+      "rpm_bytes": 16700,
+      "rpm_sha256": "1162f33d6d3e8e13fc67c4ea37dadf4d248148aed096fbf44f95639435191a35",
+      "elf": {
+        "usr/bin/nsjail_test/jail_mem_syscall_test": {
+          "bytes": 3344,
+          "sha256": "1fd120cabee206a0760d85a875aed93fb2f9029df6dcda514b4c07e7d0adf7df",
+          "machine": "EM_ARM",
+          "elfclass": 32,
+          "sections": {
+            ".text": 344,
+            ".rodata": 20,
+            ".data": 4,
+            ".data.rel.ro": 0,
+            ".bss": 1,
+            ".dynsym": 160,
+            ".dynstr": 168,
+            ".rel.dyn": 64,
+            ".rela.dyn": 0,
+            ".relr.dyn": 0,
+            ".rel.plt": 56,
+            ".ARM.exidx": 16,
+            ".ARM.extab": 0
+          },
+          "segments": [
+            {
+              "type": "PT_LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 1080,
+              "memsz": 1080,
+              "flags": 4,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 1080,
+              "vaddr": 5176,
+              "filesz": 520,
+              "memsz": 520,
+              "flags": 5,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 1600,
+              "vaddr": 9792,
+              "filesz": 236,
+              "memsz": 2496,
+              "flags": 6,
+              "align": 4096
+            },
+            {
+              "type": "PT_LOAD",
+              "offset": 1836,
+              "vaddr": 14124,
+              "filesz": 44,
+              "memsz": 45,
+              "flags": 6,
+              "align": 4096
+            },
+            {
+              "type": "PT_GNU_RELRO",
+              "offset": 1600,
+              "vaddr": 9792,
+              "filesz": 236,
+              "memsz": 2496,
+              "flags": 4,
+              "align": 1
+            },
+            {
+              "type": "PT_GNU_STACK",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 0,
+              "memsz": 0,
+              "flags": 6,
+              "align": 0
+            }
+          ],
+          "load_filesz_sum": 1880,
+          "needed": [
+            "libc.so.6"
+          ],
+          "soname": null,
+          "rpath": null,
+          "runpath": null,
+          "dynamic_tags": [
+            "DT_NEEDED",
+            "DT_FLAGS_1",
+            "DT_DEBUG",
+            "DT_REL",
+            "DT_RELSZ",
+            "DT_RELENT",
+            "DT_RELCOUNT",
+            "DT_JMPREL",
+            "DT_PLTRELSZ",
+            "DT_PLTGOT",
+            "DT_PLTREL",
+            "DT_SYMTAB",
+            "DT_SYMENT",
+            "DT_STRTAB",
+            "DT_STRSZ",
+            "DT_GNU_HASH",
+            "DT_INIT_ARRAY",
+            "DT_INIT_ARRAYSZ",
+            "DT_FINI_ARRAY",
+            "DT_FINI_ARRAYSZ",
+            "DT_INIT",
+            "DT_FINI",
+            "DT_VERSYM",
+            "DT_VERNEED",
+            "DT_VERNEEDNUM",
+            "DT_NULL"
+          ],
+          "dynamic_flags": {
+            "DT_FLAGS_1": 134217728
+          },
+          "relocation_types": {
+            ".rel.dyn:23": 4,
+            ".rel.dyn:21": 4,
+            ".rel.plt:22": 7
+          },
+          "exported_symbols": [],
+          "imported_symbols": [
+            [
+              "abort@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__libc_start_main@GLIBC_2.34",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__gmon_start__",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ITM_deregisterTMCloneTable",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "_ITM_registerTMCloneTable",
+              "NOTYPE",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__cxa_finalize@GLIBC_2.4",
+              "FUNC",
+              "WEAK",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "usleep@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "getuid@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ],
+            [
+              "__vprintf_chk@GLIBC_2.4",
+              "FUNC",
+              "GLOBAL",
+              "DEFAULT",
+              "UND"
+            ]
+          ],
+          "has_textrel": false,
+          "has_gnu_relro": true,
+          "has_exec_stack": false,
+          "has_wx_load": false
+        }
+      }
+    }
+  }
+}

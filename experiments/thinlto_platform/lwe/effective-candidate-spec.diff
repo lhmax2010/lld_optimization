@@ -1,0 +1,20 @@
+--- baseline/lightweight-web-engine.spec
++++ thinlto/lightweight-web-engine.spec
+@@ -24,6 +24,7 @@
+ Group:         Development/Libraries
+ License:       LGPL-2.1+ and BSD-2-Clause and BSD-3-Clause and BSL-1.0 and MIT and ISC and Zlib and BOEHM-GC and ICU
+ Source:        %{name}-%{version}.tar.gz
++Patch9999:     enable-thinlto-main.patch
+ #ExclusiveArch: %arm
+ 
+ Requires(post): /sbin/ldconfig
+@@ -481,6 +482,9 @@
+ ##############################################
+ %prep
+ %setup -q
++%if 0%{?thinlto_experiment}
++%patch9999 -p1
++%endif
+ 
+ ##############################################
+ # Build

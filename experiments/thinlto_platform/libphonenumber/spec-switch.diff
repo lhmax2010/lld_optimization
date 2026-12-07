@@ -1,0 +1,15 @@
+--- original/libphonenumber.spec
++++ experiment/libphonenumber.spec
+@@ -77,6 +77,12 @@
+ %else
+ export LDFLAGS="-Wl,--copy-dt-needed-entries -Wl,--as-needed"
+ %endif
++export LDFLAGS="$LDFLAGS -Wl,--thinlto-jobs=1"
++%if 0%{?thinlto_experiment}
++export CFLAGS="$CFLAGS -flto=thin"
++export CXXFLAGS="$CXXFLAGS -flto=thin"
++export LDFLAGS="$LDFLAGS -flto=thin"
++%endif
+ cmake -DCMAKE_SKIP_RPATH=ON -DCMAKE_INSTALL_PREFIX=%{_prefix} -DCMAKE_INSTALL_LIBDIR=%{_libdir} cpp
+ 
+ # Parallel builds are broken and/or not supported by upstream, don't

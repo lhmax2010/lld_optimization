@@ -1,0 +1,21 @@
+--- original/nsjail.spec
++++ experiment/nsjail.spec
+@@ -148,11 +148,17 @@
+ 
+ %build
+ export CFLAGS="$CFLAGS -DTIZEN"
++export LDFLAGS="$LDFLAGS -Wl,--thinlto-jobs=1"
++%if 0%{?thinlto_experiment}
++export CFLAGS="$CFLAGS -flto=thin"
++export CXXFLAGS="$CXXFLAGS -flto=thin"
++export LDFLAGS="$LDFLAGS -flto=thin"
++%endif
+ export CXXFLAGS="$CXXFLAGS -DTIZEN"
+ %ifarch %{arm}
+ export LDFLAGS="$LDFLAGS -mthumb"
+ %endif
+-tar -xf kafel.tar.gz
++tar --no-same-owner -xf kafel.tar.gz
+ cd kafel
+ for p in %{SOURCE2001}; do
+ 	patch -p1 < $p

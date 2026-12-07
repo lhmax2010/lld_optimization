@@ -1,0 +1,46 @@
+{
+  "package": "lwe",
+  "side": "baseline",
+  "exit_code": 0,
+  "elapsed_seconds": 2206.1616043759277,
+  "peak_process_tree_rss_sum_bytes": 1766506496,
+  "peak_process_count": 55,
+  "rss_note": "0.1 s process-tree sample; shared RSS counted once per process, so this is an upper-bound process sum, not cgroup memory. Short peaks can be missed.",
+  "rpm": [
+    {
+      "path": "rpmbuild/RPMS/armv7l/lightweight-web-engine-1.5.11-1.armv7l.rpm",
+      "bytes": 7156,
+      "sha256": "0eeef1fad1e9943b0faf5e3fd9e5b2dab776d2b17ea73dbffb4fa0f9f4d37801"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/lightweight-web-engine-debugsource-1.5.11-1.armv7l.rpm",
+      "bytes": 5177732,
+      "sha256": "7097eb2d12fb76a6ae99dcf6cccc32f2dd1f8bdc2f107f90d58e8f636c5fade1"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/lightweight-web-engine-devel-1.5.11-1.armv7l.rpm",
+      "bytes": 17128,
+      "sha256": "9f7d9abe9ee276e4b2feaefd7e110b85b478690a00ce18da2021133d3b898096"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/lightweight-web-engine-profile_common-1.5.11-1.armv7l.rpm",
+      "bytes": 3466352,
+      "sha256": "4f06e765642a86b5281e6393a27435a6454331b58678acc6d9a9409fad0ac39e"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/lightweight-web-engine-profile_common-debuginfo-1.5.11-1.armv7l.rpm",
+      "bytes": 29682032,
+      "sha256": "41a76152683b98e77db83d3dcf43eaa4361289f037758e2f999dcc88884c55db"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/lightweight-web-engine-profile_tv-1.5.11-1.armv7l.rpm",
+      "bytes": 3443692,
+      "sha256": "158183d177bda8fc70e9d0087516828233309f7fb4f0545c0a7c1e1a8a1c7388"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/lightweight-web-engine-profile_tv-debuginfo-1.5.11-1.armv7l.rpm",
+      "bytes": 29466480,
+      "sha256": "ac29e35f5a33eb8f46e35488db32c3a3907c1770a32cf059c2c01713166cd4a6"
+    }
+  ]
+}

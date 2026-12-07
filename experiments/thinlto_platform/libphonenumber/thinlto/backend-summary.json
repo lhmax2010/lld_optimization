@@ -1,0 +1,68 @@
+{
+  "results": [
+    {
+      "target": "geocoding-shared",
+      "exit_code": 0,
+      "index_generated": true,
+      "files": [
+        {
+          "name": "libgeocoding-diagnostic",
+          "bytes": 7731204
+        },
+        {
+          "name": "libgeocoding-diagnostic.0.0.preopt.bc",
+          "bytes": 1544
+        },
+        {
+          "name": "libgeocoding-diagnostic.0.2.internalize.bc",
+          "bytes": 1544
+        },
+        {
+          "name": "libgeocoding-diagnostic.index.bc",
+          "bytes": 1168212
+        },
+        {
+          "name": "libgeocoding-diagnostic.index.dot",
+          "bytes": 7728604
+        },
+        {
+          "name": "libgeocoding-diagnostic.resolution.txt",
+          "bytes": 32276
+        }
+      ]
+    },
+    {
+      "target": "phonenumber-shared",
+      "exit_code": 0,
+      "index_generated": true,
+      "files": [
+        {
+          "name": "libphonenumber-diagnostic",
+          "bytes": 3734012
+        },
+        {
+          "name": "libphonenumber-diagnostic.0.0.preopt.bc",
+          "bytes": 1544
+        },
+        {
+          "name": "libphonenumber-diagnostic.0.2.internalize.bc",
+          "bytes": 1544
+        },
+        {
+          "name": "libphonenumber-diagnostic.index.bc",
+          "bytes": 44796
+        },
+        {
+          "name": "libphonenumber-diagnostic.index.dot",
+          "bytes": 713010
+        },
+        {
+          "name": "libphonenumber-diagnostic.resolution.txt",
+          "bytes": 254774
+        }
+      ]
+    }
+  ],
+  "backend_cache_object_count": 28,
+  "backend_cache_bytes": 14445128
+}
