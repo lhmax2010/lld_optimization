@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "base": {
+      "sha256": "0c9137280ca5ad0b11c70eec931d977a21a5d3bde932287a783c946ccf33d453",
+      "primary_count": 1745
+    },
+    "unified": {
+      "sha256": "c5c306a4033f4a1a1e0386926f3e3087a6935fff356cc1f3feaf3ce142ab2422",
+      "primary_count": 9446
+    }
+  },
+  "delivered_file_entries": 2770,
+  "rpm_names": 110,
+  "source_packages": 80,
+  "armv7l_or_noarch_only": true,
+  "scope": "Repository filelists identify delivery, not archive member format."
+}

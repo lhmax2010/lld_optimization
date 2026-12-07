@@ -1,0 +1,9 @@
+--- a/tpk-backend.spec
++++ b/tpk-backend.spec
+@@ -1,5 +1,6 @@
+ Name:           tpk-backend
+ VCS:            platform/core/appfw/tpk-backend#ad3fed1a9fbadad2b97fc93be7ccb3d1c198369a
++%global _lto_disable 1
+ Summary:        Application installer backend for TPK
+ Version:        1.11.6
+ Release:        1

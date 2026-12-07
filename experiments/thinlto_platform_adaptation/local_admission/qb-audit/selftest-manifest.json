@@ -1,0 +1,168 @@
+{
+  "scope": "Local self-test only: real libdrm Meson artifacts; marked synthetic failure/not-rebuilt/archive violation. Not a QB result.",
+  "expected_packages": [
+    "libdrm_meson_enabled",
+    "libdrm_meson_optout",
+    "existing_pipewire_log_only",
+    "synthetic_archive_violation",
+    "existing_explicit_fno_lto",
+    "unchanged_rpm",
+    "historical_nsjail_resource_only",
+    "synthetic_failure",
+    "missing_expected_package"
+  ],
+  "cases": [
+    {
+      "name": "libdrm_meson_enabled",
+      "rebuilt": true,
+      "build_exit": 0,
+      "lld_binary": "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/emul/usr/bin/lld",
+      "expected_lld_sha256": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405",
+      "expected_lld_execve_paths": [
+        "/usr/bin/ld.lld",
+        "/emul//usr/bin/lld"
+      ],
+      "traces": [
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build.execve.log"
+      ],
+      "object_samples": [
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/xf86drmHash.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/xf86drm.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/xf86drmRandom.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/xf86drmSL.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/xf86drmMode.c.o"
+      ],
+      "index_files": [
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.index.bc"
+      ],
+      "backend_objects": [
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmRandom.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmHash.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drm.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmSL.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmMode.c.o"
+      ],
+      "delivered_archives": [
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/archive-audit/fixtures/native.a"
+      ],
+      "elf_pair": {
+        "baseline": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/optout/build/libdrm.so.2.131.0",
+        "candidate": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0"
+      }
+    },
+    {
+      "name": "libdrm_meson_optout",
+      "rebuilt": true,
+      "build_exit": 0,
+      "lld_binary": "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/emul/usr/bin/lld",
+      "expected_lld_sha256": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405",
+      "expected_lld_execve_paths": [
+        "/usr/bin/ld.lld",
+        "/emul//usr/bin/lld"
+      ],
+      "traces": [
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/optout/build.execve.log"
+      ],
+      "object_samples": [
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/optout/build/libdrm.so.2.131.0.p/xf86drmHash.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/optout/build/libdrm.so.2.131.0.p/xf86drm.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/optout/build/libdrm.so.2.131.0.p/xf86drmRandom.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/optout/build/libdrm.so.2.131.0.p/xf86drmSL.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/optout/build/libdrm.so.2.131.0.p/xf86drmMode.c.o"
+      ],
+      "index_files": [],
+      "backend_objects": [],
+      "delivered_archives": [
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/archive-audit/fixtures/native.a"
+      ],
+      "elf_pair": {
+        "baseline": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/optout/build/libdrm.so.2.131.0",
+        "candidate": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0"
+      }
+    },
+    {
+      "name": "existing_pipewire_log_only",
+      "rebuilt": true,
+      "build_exit": 0,
+      "traces": [],
+      "object_samples": [],
+      "build_logs": [
+        "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/evidence/pipewire.buildlog.txt"
+      ],
+      "note": "Existing buildlog, no actual execve/backend artifacts supplied."
+    },
+    {
+      "name": "synthetic_archive_violation",
+      "rebuilt": true,
+      "build_exit": 0,
+      "lld_binary": "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/emul/usr/bin/lld",
+      "expected_lld_sha256": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405",
+      "expected_lld_execve_paths": [
+        "/usr/bin/ld.lld",
+        "/emul//usr/bin/lld"
+      ],
+      "traces": [
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build.execve.log"
+      ],
+      "object_samples": [
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/xf86drmHash.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/xf86drm.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/xf86drmRandom.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/xf86drmSL.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/xf86drmMode.c.o"
+      ],
+      "index_files": [
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.index.bc"
+      ],
+      "backend_objects": [
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmRandom.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmHash.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drm.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmSL.c.o",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmMode.c.o"
+      ],
+      "delivered_archives": [
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/archive-audit/fixtures/mixed.a"
+      ],
+      "elf_pair": {
+        "baseline": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/optout/build/libdrm.so.2.131.0",
+        "candidate": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/meson-libdrm/enabled/build/libdrm.so.2.131.0"
+      }
+    },
+    {
+      "name": "existing_explicit_fno_lto",
+      "rebuilt": true,
+      "build_exit": 0,
+      "lld_binary": "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/emul/usr/bin/lld",
+      "expected_lld_sha256": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405",
+      "expected_lld_execve_paths": [
+        "/usr/bin/ld.lld",
+        "/emul//usr/bin/lld"
+      ],
+      "traces": [
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/toolchain-probes/clang_explicit_fno_lto/compile.execve.log",
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/toolchain-probes/clang_explicit_fno_lto/link.execve.log"
+      ],
+      "object_samples": [
+        "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/toolchain-probes/clang_explicit_fno_lto/probe.o"
+      ]
+    },
+    {
+      "name": "unchanged_rpm",
+      "rebuilt": false
+    },
+    {
+      "name": "historical_nsjail_resource_only",
+      "rebuilt": true,
+      "build_exit": 0,
+      "resource_json": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform/nsjail/thinlto/result.json",
+      "note": "Existing package resource artifact, unrelated to this Meson probe or QB."
+    },
+    {
+      "name": "synthetic_failure",
+      "rebuilt": true,
+      "build_exit": 1,
+      "failure_log": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/qb-audit/synthetic-link-failure.log"
+    }
+  ]
+}

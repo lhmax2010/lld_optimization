@@ -1,0 +1,437 @@
+[
+  {
+    "path": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/archive-audit/package-sample/usr/lib/libupb.a",
+    "sha256": "c99f4ce3bd1f6b8092e01e676e9b6d2d2980d113ca241982587ba92b0f4b35de",
+    "bytes": 2411082,
+    "members": [
+      {
+        "name": "status.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 9208,
+        "sha256": "8d334f5d9e04477172f9cee71535ee14ddd84229369ce642c8b7a5bf5b74e1f9"
+      },
+      {
+        "name": "common.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 81084,
+        "sha256": "41fc289365af4ee85a20f7f3b119eb4cf5ee63f3f6077941abf53ea395b2aaa7"
+      },
+      {
+        "name": "decode.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 106500,
+        "sha256": "35fceddcdad675ec2919fc9dc4e081027f9db29206e899fbf07fa2d5f2afa736"
+      },
+      {
+        "name": "encode.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 60088,
+        "sha256": "fc4b815292488dcc12058ffdbd88658b6e75e9ff368890e1422b10c9761f7bdd"
+      },
+      {
+        "name": "atoi.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 5732,
+        "sha256": "c107fd9e97bae03e90ab78c44054375c09f0f1e42e2f987f51db8d74ca64365f"
+      },
+      {
+        "name": "round_trip.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 8444,
+        "sha256": "f1b784c1bdf627fc7a16b451287434aa353dc6adef3ad6fff61ccfbb1c022444"
+      },
+      {
+        "name": "strtod.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 8816,
+        "sha256": "7e92c879824e7cf14c7612e1a7185bf39b5cb69c52353f693a9aa3409a95dae0"
+      },
+      {
+        "name": "unicode.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 3740,
+        "sha256": "fb5f8e8d3f8249ca14ec0d0ce5f8771146376742403929f3f0a75919d42b7de5"
+      },
+      {
+        "name": "alloc.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 4172,
+        "sha256": "2d3d2f5d070db373ff79301b8b93861c9c257def437f51600bbb9dc22fe8d58f"
+      },
+      {
+        "name": "arena.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 45140,
+        "sha256": "bd2c3751139aa5c347b127f13d419401fe3b0c706e58d6b48972290b7c622f07"
+      },
+      {
+        "name": "accessors.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 28460,
+        "sha256": "25eccb36d36fc779b532115638478eec99221351a0a375247a944b520b143a26"
+      },
+      {
+        "name": "array.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 36952,
+        "sha256": "88a5e181cd6662a5f6bde77b957ad5f09a37afd29e939a2b89f9cf3aa3f0d973"
+      },
+      {
+        "name": "compare.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 33000,
+        "sha256": "04e59c24ba77b57e83e5be81cb6b2dc807d64943b5ac4ebd5b386c97181c076e"
+      },
+      {
+        "name": "compat.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 14320,
+        "sha256": "2626fb7e3f63ffcfa64d6f134aa66f9b6a286430f664604851f333ef9b34547e"
+      },
+      {
+        "name": "copy.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 87016,
+        "sha256": "52e254f238045a1e0589eeb31a21d8b8f4e985441ae5a398745b9ee164dc71a2"
+      },
+      {
+        "name": "compare_unknown.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 43608,
+        "sha256": "154ba61e7fe046513a36ec896a302d6577454a09458e7050616ef7b0a06526e8"
+      },
+      {
+        "name": "extension.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 16204,
+        "sha256": "cb1a44894247d7d4a40a1176a8d7d60b4f589334e1af9a35908a36e3769f8fe7"
+      },
+      {
+        "name": "iterator.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 16272,
+        "sha256": "71a247cf959ecf87d1b9c33828232f7c28ac0e36f4d609f0c13ce05d2f32320a"
+      },
+      {
+        "name": "message.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 12736,
+        "sha256": "677e3d55c2839d40be58412307b10f095f84b681f9a7d81673a2fd1e02ff3d0c"
+      },
+      {
+        "name": "map.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 38084,
+        "sha256": "fd800f080635574f06ff5bddd768e262534913539157b4984eab9cf3d9bf0f67"
+      },
+      {
+        "name": "map_sorter.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 27016,
+        "sha256": "75a9a710a360cd2772f08d37140f9588c0bac5c5e28ac004ba88fd0455a4e346"
+      },
+      {
+        "name": "merge.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 8400,
+        "sha256": "f6439642f027a3cbfe002798b9902b1062cd732357af55462e8bd761f8373c0f"
+      },
+      {
+        "name": "message.c.o",
+        "instance": 2,
+        "format": "NATIVE_ELF",
+        "bytes": 59340,
+        "sha256": "282b824c2be672a99b060c0c82c63798b239123c05347c7d97a7bbb4b9b70ece"
+      },
+      {
+        "name": "build_enum.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 23608,
+        "sha256": "87493aa325064cb739907d756f48eb800755975fe7dd1f7b317e957393b39adb"
+      },
+      {
+        "name": "decode.c.o",
+        "instance": 2,
+        "format": "NATIVE_ELF",
+        "bytes": 68924,
+        "sha256": "7e635aabdc584a4d61436b053be569549855bb2d0859db5884bf10e7b10e8207"
+      },
+      {
+        "name": "base92.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 3312,
+        "sha256": "2b73c4130990f422c8648668713db553604a9627f14550be82d567e4f367fa1f"
+      },
+      {
+        "name": "encode.c.o",
+        "instance": 2,
+        "format": "NATIVE_ELF",
+        "bytes": 29816,
+        "sha256": "de95cebaef7922c1331906018ebca732b47e017da92f4ab542143bddd1070193"
+      },
+      {
+        "name": "link.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 18276,
+        "sha256": "7fa6b9641029ada53024e42c5e41b7bb6f54cb3966dbcf0da42c0460c05dcbc3"
+      },
+      {
+        "name": "extension_registry.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 17512,
+        "sha256": "5d6a5630c2ebcedc61165546a45647d33dd9f2df0441a9cb17bfd34675b2fbd9"
+      },
+      {
+        "name": "message.c.o",
+        "instance": 3,
+        "format": "NATIVE_ELF",
+        "bytes": 5632,
+        "sha256": "4eb3d5732cca2ae3c061b6cdf5c0e693ada5f99b742b441e2021983c9a591a1d"
+      },
+      {
+        "name": "message.c.o",
+        "instance": 4,
+        "format": "NATIVE_ELF",
+        "bytes": 7456,
+        "sha256": "1aba76408987ead659dca365950aeeda43917d2685b194b25ec31ebb9f34ebc0"
+      },
+      {
+        "name": "def_pool.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 71396,
+        "sha256": "2296e77e8cab228d7328a6b877e0e71b2d9567a0b927285673ff6d1e7e515a2b"
+      },
+      {
+        "name": "def_type.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 6364,
+        "sha256": "7855548cfd3fd966b1e375f4e65a7b80263bfd529e33dfad253e9d3de15b450a"
+      },
+      {
+        "name": "desc_state.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 10136,
+        "sha256": "8ca8f8cf2e4724e86a18fb963eea107af1198ab4f30e3949b43b0083be5957b0"
+      },
+      {
+        "name": "enum_def.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 62680,
+        "sha256": "c1d48e873a94adac824a832f4d80579270ffd2f934fc8c26a55e8d3cf4e2765c"
+      },
+      {
+        "name": "enum_reserved_range.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 20780,
+        "sha256": "26c289451eaf235468967b4971d24a65fe1442d6b4d93ed694df160ffbcfcc88"
+      },
+      {
+        "name": "enum_value_def.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 37520,
+        "sha256": "60e4c345d17b727cf89208459ade9eed33db92ac63a3c00f055d4a5b8a84322f"
+      },
+      {
+        "name": "extension_range.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 29440,
+        "sha256": "b411a396f85274ab01237d395d10ee42c59031a184b9ec710eff4635a38411db"
+      },
+      {
+        "name": "field_def.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 122944,
+        "sha256": "7e082f6af56af1011c3b5ad33b95429eb1923c5604e56231d874be057302634e"
+      },
+      {
+        "name": "file_def.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 85668,
+        "sha256": "3dd00aaca63a5aa8d68261b46febea01a55ef60c69d05916f1f86342c09740e8"
+      },
+      {
+        "name": "def_builder.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 40432,
+        "sha256": "1f4d5eb0b6be614a1cac127d857ac0554aedce51639b38f714e244b2c83730f8"
+      },
+      {
+        "name": "strdup2.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 7776,
+        "sha256": "ac38a99977fc480652b698164939c85727a36ecf8473894656c21c208a7727a8"
+      },
+      {
+        "name": "message.c.o",
+        "instance": 5,
+        "format": "NATIVE_ELF",
+        "bytes": 50904,
+        "sha256": "863d95c296db33d47dc646f7310ac20ee6381f9a6636e49eb0e37d660343df29"
+      },
+      {
+        "name": "message_def.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 107464,
+        "sha256": "003c2d8dd3130cef9499e607103a2a9eb5292bb5ea60a33db2e1539cf0619cde"
+      },
+      {
+        "name": "message_reserved_range.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 20780,
+        "sha256": "c86f64e56773a279323862b39b7cca3e42ad3a09d1367f68bf4dc8da91c0870f"
+      },
+      {
+        "name": "method_def.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 33620,
+        "sha256": "41ed0fc05d44d3ef138240a14c5d6dc03d2204d12d19a4d1ef20326d7b7ba906"
+      },
+      {
+        "name": "oneof_def.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 42588,
+        "sha256": "814db8427d206fe3d5f8d29973ee08b46bb24075e4627b2f348c1190f46fdf5b"
+      },
+      {
+        "name": "service_def.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 36264,
+        "sha256": "c88db6dff64cabd490a27e0ed0fdea6edfa5cdeadc40ca72ec847d9a3dc1d99d"
+      },
+      {
+        "name": "debug_string.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 45028,
+        "sha256": "89dedefd275604aa22cd4d22cc815f3c2fdccea05da433e9c333a921afc8ed49"
+      },
+      {
+        "name": "encode.c.o",
+        "instance": 3,
+        "format": "NATIVE_ELF",
+        "bytes": 31284,
+        "sha256": "14b62b982d5061fe3f7ccdca918df4f3ba4e45b0a934902ac727c3f5f0e3d044"
+      },
+      {
+        "name": "encode.c.o",
+        "instance": 4,
+        "format": "NATIVE_ELF",
+        "bytes": 51648,
+        "sha256": "8eaf2735395f086ce2d4a9a158fab11e07a1dec27faa7bede83ac9b0a45de7fc"
+      },
+      {
+        "name": "def_to_proto.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 158872,
+        "sha256": "5ad95dcc8473255f496a3ef498d2ee8e7a5c1a7d09b88ad4356baeb1278c8b48"
+      },
+      {
+        "name": "required_fields.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 24740,
+        "sha256": "66d40577f70e95191d73879fd6082e264fb2760e7bbc7d2c8dffc50c02ddcb91"
+      },
+      {
+        "name": "byte_size.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 7352,
+        "sha256": "9883d97b8608da5d1c241f5245135d6a6e723019c8726cdb4bd12f49d35d668b"
+      },
+      {
+        "name": "decode.c.o",
+        "instance": 3,
+        "format": "NATIVE_ELF",
+        "bytes": 151468,
+        "sha256": "8b544931c6472cc40650d94cac6d0f60809ad11739bfb01226ab194873ea0ece"
+      },
+      {
+        "name": "select.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 25760,
+        "sha256": "21d6f81ab9589fe717afa4698cb749c27e4104f2f62796214b24183c57e67a40"
+      },
+      {
+        "name": "encode.c.o",
+        "instance": 5,
+        "format": "NATIVE_ELF",
+        "bytes": 88668,
+        "sha256": "fbacddcb1b82e8b4cb22bb1a13ca056643eb93ba14d7a2c8fecc83f42800559a"
+      },
+      {
+        "name": "eps_copy_input_stream.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 7048,
+        "sha256": "c62b8db2daa4c26c008f8b6a488151f6e1600d47dc1bf2d624e72f8aba7170dc"
+      },
+      {
+        "name": "decoder.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 17088,
+        "sha256": "1e1fb5d0597ab34052e39507f0f6de7e654d86d3c2fd40dcdddf083e22c25418"
+      },
+      {
+        "name": "reader.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 14740,
+        "sha256": "c10c0cb5018fa0e670acf7c1c01292d23bb5683769cd8c6660f6b6aff1586638"
+      },
+      {
+        "name": "descriptor.upb_minitable.c.o",
+        "instance": 1,
+        "format": "NATIVE_ELF",
+        "bytes": 48132,
+        "sha256": "98395b439c0c15402aa21afa088a31d711b279ec8d53a02ef4cdd99a67c180ac"
+      }
+    ],
+    "status": "NATIVE_ELF"
+  }
+]

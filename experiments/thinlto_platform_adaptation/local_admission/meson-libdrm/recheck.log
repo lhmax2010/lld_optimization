@@ -1,0 +1,53 @@
+{
+  "enabled": {
+    "setup_exit": 0,
+    "build_exit": 0,
+    "object_count": 10,
+    "bitcode_objects": [
+      "build/libdrm.so.2.131.0.p/xf86drmHash.c.o",
+      "build/libdrm.so.2.131.0.p/xf86drm.c.o",
+      "build/libdrm.so.2.131.0.p/xf86drmRandom.c.o",
+      "build/libdrm.so.2.131.0.p/xf86drmSL.c.o",
+      "build/libdrm.so.2.131.0.p/xf86drmMode.c.o"
+    ],
+    "native_objects": [
+      "build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmRandom.c.o",
+      "build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmHash.c.o",
+      "build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drm.c.o",
+      "build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmSL.c.o",
+      "build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmMode.c.o"
+    ],
+    "soname_file_exists": true,
+    "linker_execve": true,
+    "index_files": [
+      "build/libdrm.so.2.131.0.index.bc",
+      "build/meson-private/sanitycheckc.exe.index.bc"
+    ],
+    "backend_objects": [
+      "build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmRandom.c.o",
+      "build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmHash.c.o",
+      "build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drm.c.o",
+      "build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmSL.c.o",
+      "build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmMode.c.o"
+    ],
+    "elf_sha256": "44ee0711584e8b9d7a177f5e4a86c992a3e769be798e854b4d8a3da09f80c0a7"
+  },
+  "optout": {
+    "setup_exit": 0,
+    "build_exit": 0,
+    "object_count": 5,
+    "bitcode_objects": [],
+    "native_objects": [
+      "build/libdrm.so.2.131.0.p/xf86drmHash.c.o",
+      "build/libdrm.so.2.131.0.p/xf86drm.c.o",
+      "build/libdrm.so.2.131.0.p/xf86drmRandom.c.o",
+      "build/libdrm.so.2.131.0.p/xf86drmSL.c.o",
+      "build/libdrm.so.2.131.0.p/xf86drmMode.c.o"
+    ],
+    "soname_file_exists": true,
+    "linker_execve": true,
+    "index_files": [],
+    "backend_objects": [],
+    "elf_sha256": "9a938361e0d25c9fd8cbb7332c82851533d8dc513cdfcc4bcd3c75597dcbb740"
+  }
+}

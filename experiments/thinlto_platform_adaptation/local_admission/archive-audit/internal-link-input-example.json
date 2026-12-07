@@ -1,0 +1,11 @@
+{
+  "response_file": "experiments/thinlto_platform/lwe/thinlto/rpmbuild/BUILD/lightweight-web-engine-1.5.11/out_tizen/build_29810086/unified_common/release/CMakeFiles/starfish.shared_library.rsp",
+  "archive_inputs": [
+    "lib/libescargot.a",
+    "lib/libgc-lib.a",
+    "lib/liblibbf.a",
+    "lib/liblibsimdutf.a",
+    "lib/libruntime-icu-binder-static.a"
+  ],
+  "scope": "Build-tree link inputs, not automatically delivered files; compare RPM file list before classifying as public."
+}

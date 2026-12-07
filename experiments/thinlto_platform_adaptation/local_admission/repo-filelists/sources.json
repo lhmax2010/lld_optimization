@@ -1,0 +1,14 @@
+[
+  {
+    "repo": "base",
+    "url": "https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/repodata/0c9137280ca5ad0b11c70eec931d977a21a5d3bde932287a783c946ccf33d453-filelists.xml.gz",
+    "sha256": "0c9137280ca5ad0b11c70eec931d977a21a5d3bde932287a783c946ccf33d453",
+    "bytes": 1473270
+  },
+  {
+    "repo": "unified",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261203.094314/repos/standard/packages/repodata/c5c306a4033f4a1a1e0386926f3e3087a6935fff356cc1f3feaf3ce142ab2422-filelists.xml.gz",
+    "sha256": "c5c306a4033f4a1a1e0386926f3e3087a6935fff356cc1f3feaf3ce142ab2422",
+    "bytes": 5710579
+  }
+]

@@ -1,0 +1,287 @@
+{
+  "scope": "Local self-test only: real libdrm Meson artifacts; marked synthetic failure/not-rebuilt/archive violation. Not a QB result.",
+  "summary": {
+    "status_counts": {
+      "THIN_BACKEND_CONFIRMED": 2,
+      "NATIVE_ONLY": 1,
+      "UNKNOWN": 3,
+      "EXPLICIT_OPTOUT": 1,
+      "NOT_REBUILT": 1,
+      "FAILED": 1
+    },
+    "expected_packages": 9,
+    "backend_confirmed": 2,
+    "archive_violations": 1,
+    "unknown_or_missing": 3
+  },
+  "cases": [
+    {
+      "name": "libdrm_meson_enabled",
+      "status": "THIN_BACKEND_CONFIRMED",
+      "toolchain_identity": "PASS",
+      "compile_request": "THIN",
+      "link_request": "THIN",
+      "backend": "CONFIRMED",
+      "archives": "PASS",
+      "resources": "UNKNOWN",
+      "abi": "PASS_STATIC",
+      "actual_lld_sha256": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405",
+      "missing_traces": [],
+      "compile_command_count": 10,
+      "link_command_count": 2,
+      "lld_execve_paths": [
+        "/emul//usr/bin/lld",
+        "/usr/bin/ld.lld"
+      ],
+      "actual_lld_execve": true,
+      "optout_evidence": "NONE",
+      "object_formats": [
+        "BITCODE",
+        "BITCODE",
+        "BITCODE",
+        "BITCODE",
+        "BITCODE"
+      ],
+      "archive_checks": [
+        {
+          "path": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/archive-audit/fixtures/native.a",
+          "sha256": "3d31667b78cd77c83ffc9704f35e10d5f56d6e1e4beef246a3ba86d08ae88a28",
+          "bytes": 221376,
+          "members": [
+            {
+              "name": "native.o",
+              "instance": 1,
+              "format": "NATIVE_ELF",
+              "bytes": 218696,
+              "sha256": "01507f371a3f5bfec0de4294fcd3f8a3ba06268e27d35db70935777b865e692c"
+            }
+          ],
+          "status": "NATIVE_ELF"
+        }
+      ],
+      "archive_violation": false,
+      "abi_changes": {},
+      "elf_pair_sha256": {
+        "baseline": "9a938361e0d25c9fd8cbb7332c82851533d8dc513cdfcc4bcd3c75597dcbb740",
+        "candidate": "44ee0711584e8b9d7a177f5e4a86c992a3e769be798e854b4d8a3da09f80c0a7"
+      },
+      "promotion_gate": "NOT_TESTED"
+    },
+    {
+      "name": "libdrm_meson_optout",
+      "status": "NATIVE_ONLY",
+      "toolchain_identity": "PASS",
+      "compile_request": "NATIVE_OR_DISABLED",
+      "link_request": "NATIVE_OR_DISABLED",
+      "backend": "UNKNOWN",
+      "archives": "PASS",
+      "resources": "UNKNOWN",
+      "abi": "PASS_STATIC",
+      "actual_lld_sha256": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405",
+      "missing_traces": [],
+      "compile_command_count": 10,
+      "link_command_count": 2,
+      "lld_execve_paths": [
+        "/emul//usr/bin/lld",
+        "/usr/bin/ld.lld"
+      ],
+      "actual_lld_execve": true,
+      "optout_evidence": "NONE",
+      "object_formats": [
+        "NATIVE_ELF",
+        "NATIVE_ELF",
+        "NATIVE_ELF",
+        "NATIVE_ELF",
+        "NATIVE_ELF"
+      ],
+      "archive_checks": [
+        {
+          "path": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/archive-audit/fixtures/native.a",
+          "sha256": "3d31667b78cd77c83ffc9704f35e10d5f56d6e1e4beef246a3ba86d08ae88a28",
+          "bytes": 221376,
+          "members": [
+            {
+              "name": "native.o",
+              "instance": 1,
+              "format": "NATIVE_ELF",
+              "bytes": 218696,
+              "sha256": "01507f371a3f5bfec0de4294fcd3f8a3ba06268e27d35db70935777b865e692c"
+            }
+          ],
+          "status": "NATIVE_ELF"
+        }
+      ],
+      "archive_violation": false,
+      "abi_changes": {},
+      "elf_pair_sha256": {
+        "baseline": "9a938361e0d25c9fd8cbb7332c82851533d8dc513cdfcc4bcd3c75597dcbb740",
+        "candidate": "44ee0711584e8b9d7a177f5e4a86c992a3e769be798e854b4d8a3da09f80c0a7"
+      },
+      "promotion_gate": "NOT_TESTED"
+    },
+    {
+      "name": "existing_pipewire_log_only",
+      "status": "UNKNOWN",
+      "toolchain_identity": "UNKNOWN",
+      "compile_request": "UNKNOWN",
+      "link_request": "UNKNOWN",
+      "backend": "UNKNOWN",
+      "archives": "UNKNOWN",
+      "resources": "UNKNOWN",
+      "abi": "UNKNOWN",
+      "missing_build_logs": [],
+      "build_log_requests": {},
+      "missing_traces": [],
+      "compile_command_count": 0,
+      "link_command_count": 0,
+      "lld_execve_paths": [],
+      "actual_lld_execve": false,
+      "optout_evidence": "NONE",
+      "object_formats": [],
+      "archive_violation": false,
+      "promotion_gate": "NOT_TESTED"
+    },
+    {
+      "name": "synthetic_archive_violation",
+      "status": "THIN_BACKEND_CONFIRMED",
+      "toolchain_identity": "PASS",
+      "compile_request": "THIN",
+      "link_request": "THIN",
+      "backend": "CONFIRMED",
+      "archives": "FAIL",
+      "resources": "UNKNOWN",
+      "abi": "PASS_STATIC",
+      "actual_lld_sha256": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405",
+      "missing_traces": [],
+      "compile_command_count": 10,
+      "link_command_count": 2,
+      "lld_execve_paths": [
+        "/emul//usr/bin/lld",
+        "/usr/bin/ld.lld"
+      ],
+      "actual_lld_execve": true,
+      "optout_evidence": "NONE",
+      "object_formats": [
+        "BITCODE",
+        "BITCODE",
+        "BITCODE",
+        "BITCODE",
+        "BITCODE"
+      ],
+      "archive_checks": [
+        {
+          "path": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/archive-audit/fixtures/mixed.a",
+          "sha256": "568108318d5fc6a1cfb6a3714ad163227774ef7ef2956daf73289320b4d95b01",
+          "bytes": 446716,
+          "members": [
+            {
+              "name": "native.o",
+              "instance": 1,
+              "format": "NATIVE_ELF",
+              "bytes": 218696,
+              "sha256": "01507f371a3f5bfec0de4294fcd3f8a3ba06268e27d35db70935777b865e692c"
+            },
+            {
+              "name": "bitcode.o",
+              "instance": 1,
+              "format": "BITCODE",
+              "bytes": 225280,
+              "sha256": "2e5b6d739a857575f9ae4ecb914c76df09dcf4f857f59efba0bb1b529d99f9bf"
+            }
+          ],
+          "status": "MIXED"
+        }
+      ],
+      "archive_violation": true,
+      "abi_changes": {},
+      "elf_pair_sha256": {
+        "baseline": "9a938361e0d25c9fd8cbb7332c82851533d8dc513cdfcc4bcd3c75597dcbb740",
+        "candidate": "44ee0711584e8b9d7a177f5e4a86c992a3e769be798e854b4d8a3da09f80c0a7"
+      },
+      "promotion_gate": "BLOCKED"
+    },
+    {
+      "name": "existing_explicit_fno_lto",
+      "status": "EXPLICIT_OPTOUT",
+      "toolchain_identity": "PASS",
+      "compile_request": "NATIVE_OR_DISABLED",
+      "link_request": "NATIVE_OR_DISABLED",
+      "backend": "UNKNOWN",
+      "archives": "UNKNOWN",
+      "resources": "UNKNOWN",
+      "abi": "UNKNOWN",
+      "actual_lld_sha256": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405",
+      "missing_traces": [],
+      "compile_command_count": 2,
+      "link_command_count": 2,
+      "lld_execve_paths": [
+        "/emul//usr/bin/lld",
+        "/usr/bin/ld.lld"
+      ],
+      "actual_lld_execve": true,
+      "optout_evidence": "COMMAND_FNO_LTO",
+      "object_formats": [
+        "NATIVE_ELF"
+      ],
+      "archive_violation": false,
+      "promotion_gate": "NOT_TESTED"
+    },
+    {
+      "name": "unchanged_rpm",
+      "status": "NOT_REBUILT",
+      "toolchain_identity": "UNKNOWN",
+      "compile_request": "UNKNOWN",
+      "link_request": "UNKNOWN",
+      "backend": "UNKNOWN",
+      "archives": "UNKNOWN",
+      "resources": "UNKNOWN",
+      "abi": "UNKNOWN"
+    },
+    {
+      "name": "historical_nsjail_resource_only",
+      "status": "UNKNOWN",
+      "toolchain_identity": "UNKNOWN",
+      "compile_request": "UNKNOWN",
+      "link_request": "UNKNOWN",
+      "backend": "UNKNOWN",
+      "archives": "UNKNOWN",
+      "resources": "PROCESS_TREE_SUM_UPPER_BOUND",
+      "abi": "UNKNOWN",
+      "missing_traces": [],
+      "compile_command_count": 0,
+      "link_command_count": 0,
+      "lld_execve_paths": [],
+      "actual_lld_execve": false,
+      "optout_evidence": "NONE",
+      "object_formats": [],
+      "archive_violation": false,
+      "resource_source_sha256": "f44752c52a317af910011dc77c81fca89eed2ac85eed868b2160a2c8a08acef6",
+      "resource_values": {
+        "wall_seconds": 39.27209720702376,
+        "peak_process_tree_rss_sum_bytes": 243593216,
+        "note": "0.1 s process-tree sample; shared RSS counted once per process, so this is an upper-bound process sum, not cgroup memory. Short peaks can be missed."
+      },
+      "promotion_gate": "NOT_TESTED"
+    },
+    {
+      "name": "synthetic_failure",
+      "status": "FAILED",
+      "toolchain_identity": "UNKNOWN",
+      "compile_request": "UNKNOWN",
+      "link_request": "UNKNOWN",
+      "backend": "UNKNOWN",
+      "archives": "UNKNOWN",
+      "resources": "UNKNOWN",
+      "abi": "UNKNOWN",
+      "failure": {
+        "class": "LINKER",
+        "first_diagnostic": "ld.lld: error: undefined symbol: synthetic_example"
+      }
+    },
+    {
+      "name": "missing_expected_package",
+      "status": "UNKNOWN",
+      "reason": "Expected package has no evidence record"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+[
+  {
+    "path": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/archive-audit/fixtures/native.a",
+    "sha256": "3d31667b78cd77c83ffc9704f35e10d5f56d6e1e4beef246a3ba86d08ae88a28",
+    "bytes": 221376,
+    "members": [
+      {
+        "name": "native.o",
+        "format": "NATIVE_ELF",
+        "bytes": 218696,
+        "sha256": "01507f371a3f5bfec0de4294fcd3f8a3ba06268e27d35db70935777b865e692c"
+      }
+    ],
+    "status": "NATIVE_ELF"
+  },
+  {
+    "path": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/archive-audit/fixtures/bitcode.a",
+    "sha256": "23938cd881197b54d75b56f23192e4854e24ae224ae18eaac4d39e07e1b6dd7b",
+    "bytes": 225348,
+    "members": [
+      {
+        "name": "bitcode.o",
+        "format": "BITCODE",
+        "bytes": 225280,
+        "sha256": "2e5b6d739a857575f9ae4ecb914c76df09dcf4f857f59efba0bb1b529d99f9bf"
+      }
+    ],
+    "status": "BITCODE"
+  },
+  {
+    "path": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_platform_adaptation/local_admission/archive-audit/fixtures/mixed.a",
+    "sha256": "568108318d5fc6a1cfb6a3714ad163227774ef7ef2956daf73289320b4d95b01",
+    "bytes": 446716,
+    "members": [
+      {
+        "name": "native.o",
+        "format": "NATIVE_ELF",
+        "bytes": 218696,
+        "sha256": "01507f371a3f5bfec0de4294fcd3f8a3ba06268e27d35db70935777b865e692c"
+      },
+      {
+        "name": "bitcode.o",
+        "format": "BITCODE",
+        "bytes": 225280,
+        "sha256": "2e5b6d739a857575f9ae4ecb914c76df09dcf4f857f59efba0bb1b529d99f9bf"
+      }
+    ],
+    "status": "MIXED"
+  },
+  {
+    "path": "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/usr/lib/libc_nonshared.a",
+    "sha256": "416e6936cb06b425e1a20456098cf3639d36075d001afed4af6ae38e02fe506e",
+    "bytes": 33486,
+    "members": [
+      {
+        "name": "aeabi_lcsts.oS",
+        "format": "NATIVE_ELF",
+        "bytes": 10292,
+        "sha256": "a70c921e8c3f4bf8cebd61eebefd1d69e5fed54a8d186abe2a218f32aa42c876"
+      },
+      {
+        "name": "aeabi_sighandlers.oS",
+        "format": "NATIVE_ELF",
+        "bytes": 720,
+        "sha256": "411c881054631eae6f5bb5e08d1c9e993ce44a6ca602caea6f48b299312ec3e5"
+      },
+      {
+        "name": "aeabi_math.oS",
+        "format": "NATIVE_ELF",
+        "bytes": 3312,
+        "sha256": "bd174d92e4f3f6bd1e2866e6c0ca66570f6725282ba6f9543891674579acca79"
+      },
+      {
+        "name": "aeabi_read_tp.oS",
+        "format": "NATIVE_ELF",
+        "bytes": 1756,
+        "sha256": "0cdecf5f6be92b9723a36ec4bbf89b689d334c92a7482ae23ed859822f9a1e95"
+      },
+      {
+        "name": "at_quick_exit.oS",
+        "format": "NATIVE_ELF",
+        "bytes": 3912,
+        "sha256": "b17dd5ab285b9c71739e61b9cf2a43914102a33c893609360757a99fffa0c2aa"
+      },
+      {
+        "name": "atexit.oS",
+        "format": "NATIVE_ELF",
+        "bytes": 3892,
+        "sha256": "f966378df7f0e6ffe76f83f61783b14df17c47d43e3089dba02fe3d2462720fc"
+      },
+      {
+        "name": "pthread_atfork.oS",
+        "format": "NATIVE_ELF",
+        "bytes": 4856,
+        "sha256": "82e79f3568bf419d99a6f984021e15d796edd8b422d162f0f30ccf3ee8b3b823"
+      },
+      {
+        "name": "stack_chk_fail_local.oS",
+        "format": "NATIVE_ELF",
+        "bytes": 3160,
+        "sha256": "2d93a55091005b6bb07adeffe9b3bc6662a0665c65d9391332f014ac6a025a12"
+      }
+    ],
+    "status": "NATIVE_ELF"
+  }
+]

@@ -1,0 +1,445 @@
+{
+  "scope": "Curated local admission evidence; source build trees and SRPMs remain in workspace, not Git.",
+  "files": [
+    {
+      "path": "OPT_OUT_CONFIG.csv",
+      "bytes": 17069,
+      "sha256": "bcad225a85adcd8748de7a5d51a171f956440bd7cb57320e3d0ba341fdd2baeb"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 9829,
+      "sha256": "ab121035fcc740769ea1c72351d12324e26b64ce0e4399720b5a5768cab80b12"
+    },
+    {
+      "path": "TEST_RESULTS.log",
+      "bytes": 649,
+      "sha256": "0ddeb6d5596c22a649267adbbada15eefb42e7a589e750793248c30967ca2f37"
+    },
+    {
+      "path": "__pycache__/audit_qb_thinlto.cpython-312.pyc",
+      "bytes": 22206,
+      "sha256": "cb57389ed8c8b17549c096fd7fd3ee1bfba6b2711f296f5feb742094f34f0370"
+    },
+    {
+      "path": "__pycache__/scan_archive.cpython-312.pyc",
+      "bytes": 5281,
+      "sha256": "14fd19986c4302a8180fd2e8474f5279ba51c0d207d03403e917055ee1bf5cb7"
+    },
+    {
+      "path": "archive-audit/delivered-archives.csv",
+      "bytes": 654617,
+      "sha256": "c5d7003dd148b325c462148fb21d074f44dee5554858518992c93c96e0e22afc"
+    },
+    {
+      "path": "archive-audit/fixtures/bitcode.a",
+      "bytes": 225348,
+      "sha256": "23938cd881197b54d75b56f23192e4854e24ae224ae18eaac4d39e07e1b6dd7b"
+    },
+    {
+      "path": "archive-audit/fixtures/bitcode.o",
+      "bytes": 225280,
+      "sha256": "2e5b6d739a857575f9ae4ecb914c76df09dcf4f857f59efba0bb1b529d99f9bf"
+    },
+    {
+      "path": "archive-audit/fixtures/mixed.a",
+      "bytes": 446716,
+      "sha256": "568108318d5fc6a1cfb6a3714ad163227774ef7ef2956daf73289320b4d95b01"
+    },
+    {
+      "path": "archive-audit/fixtures/native.a",
+      "bytes": 221376,
+      "sha256": "3d31667b78cd77c83ffc9704f35e10d5f56d6e1e4beef246a3ba86d08ae88a28"
+    },
+    {
+      "path": "archive-audit/fixtures/native.o",
+      "bytes": 218696,
+      "sha256": "01507f371a3f5bfec0de4294fcd3f8a3ba06268e27d35db70935777b865e692c"
+    },
+    {
+      "path": "archive-audit/internal-link-input-example.json",
+      "bytes": 488,
+      "sha256": "b5162988b2b151cda6d8786276d0e535aa1a6419e67ed3599a5714da1476dd05"
+    },
+    {
+      "path": "archive-audit/package-sample/usr/lib/libupb.a",
+      "bytes": 2411082,
+      "sha256": "c99f4ce3bd1f6b8092e01e676e9b6d2d2980d113ca241982587ba92b0f4b35de"
+    },
+    {
+      "path": "archive-audit/package-sample-result.json",
+      "bytes": 13356,
+      "sha256": "c0d0acb0f8b8c9dd0cca0e5033d94316703b720d45c20ec3ade7397190e8c0d3"
+    },
+    {
+      "path": "archive-audit/run.log",
+      "bytes": 485,
+      "sha256": "069be2de0a5bcc5b46fd370235283134a8a5bb1b7b2a29b4c6897f5b89853425"
+    },
+    {
+      "path": "archive-audit/scan-results.json",
+      "bytes": 3490,
+      "sha256": "257273ad2843100c09ca0ec4cb725a680f95d202412df3b7ef7bff9dc2fc19d1"
+    },
+    {
+      "path": "archive-audit/source-packages.csv",
+      "bytes": 12657,
+      "sha256": "df7df242ad0be21ae4c8939e15aa572e166f8524696696d4dec638d3db279c64"
+    },
+    {
+      "path": "archive-audit/summary.json",
+      "bytes": 485,
+      "sha256": "069be2de0a5bcc5b46fd370235283134a8a5bb1b7b2a29b4c6897f5b89853425"
+    },
+    {
+      "path": "audit_qb_thinlto.py",
+      "bytes": 13289,
+      "sha256": "371c3ee2fcf56a1c11b42af85481c4a50629f060f9a13cb1f69f2a40a9f81ac1"
+    },
+    {
+      "path": "inventory_archives.py",
+      "bytes": 5315,
+      "sha256": "8dc24e465c10adfd6142d19ffddb01be8d00d027632c4f67875ae33f6ae2d76e"
+    },
+    {
+      "path": "inventory_legacy_lto.py",
+      "bytes": 2420,
+      "sha256": "0c3c0e77dcfe4c5ecfa122cbb5d6772c2789d1e7dfaf3b70144fe786067e1910"
+    },
+    {
+      "path": "make_optouts.py",
+      "bytes": 5831,
+      "sha256": "f8f433145a9bca88eb5df81399cfe3ceb080a1c36173c6fd854d2a58e61ef02e"
+    },
+    {
+      "path": "make_qb_selftest.py",
+      "bytes": 3856,
+      "sha256": "af5c7ef4ab3813da0b6d91febbb4f962acb2125bfe67afd235f009027abeabea"
+    },
+    {
+      "path": "meson-libdrm/enabled/build/libdrm.so.2.131.0",
+      "bytes": 246788,
+      "sha256": "44ee0711584e8b9d7a177f5e4a86c992a3e769be798e854b4d8a3da09f80c0a7"
+    },
+    {
+      "path": "meson-libdrm/enabled/build/libdrm.so.2.131.0.index.bc",
+      "bytes": 15904,
+      "sha256": "3585426528b03ff5c7d7adfbd28ef42556130956c98d736cff81d364c09fe31b"
+    },
+    {
+      "path": "meson-libdrm/enabled/build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drm.c.o",
+      "bytes": 224368,
+      "sha256": "69a8840c028393c732b482dbb86e9e43469e1b5ca4a7164636121858bde86a65"
+    },
+    {
+      "path": "meson-libdrm/enabled/build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmHash.c.o",
+      "bytes": 16868,
+      "sha256": "657fc662dc50e287ebd710ea840330b13d23740cc3d795c9d6d1986dd9a3eae1"
+    },
+    {
+      "path": "meson-libdrm/enabled/build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmMode.c.o",
+      "bytes": 111512,
+      "sha256": "6a2a16914977cbeff13fe0c85a8cc15a8fbbd2171ef0f8030f338283f39bec70"
+    },
+    {
+      "path": "meson-libdrm/enabled/build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmRandom.c.o",
+      "bytes": 8768,
+      "sha256": "0d35f695a55841c07a95eaedf3654768d72a293dccc9d9dcdbd47c00e67f9364"
+    },
+    {
+      "path": "meson-libdrm/enabled/build/libdrm.so.2.131.0.p/libdrm.so.2.131.0.lto.xf86drmSL.c.o",
+      "bytes": 22092,
+      "sha256": "950df0edd1789aa5f2cb20c12546bd917c20f47277d91edbba9ac2dddd3e1453"
+    },
+    {
+      "path": "meson-libdrm/enabled/build/libdrm.so.2.131.0.p/xf86drm.c.o",
+      "bytes": 225280,
+      "sha256": "2e5b6d739a857575f9ae4ecb914c76df09dcf4f857f59efba0bb1b529d99f9bf"
+    },
+    {
+      "path": "meson-libdrm/enabled/build/libdrm.so.2.131.0.p/xf86drmHash.c.o",
+      "bytes": 12628,
+      "sha256": "8100c882dbfc7d46bb670f676e045cce8c410ffdbe05be2cf2056ec63d549bef"
+    },
+    {
+      "path": "meson-libdrm/enabled/build/libdrm.so.2.131.0.p/xf86drmMode.c.o",
+      "bytes": 99388,
+      "sha256": "f8b34cf8165369b5fa21cb1750675deb9eaa90089e4b379cd575c1b556083c1e"
+    },
+    {
+      "path": "meson-libdrm/enabled/build/libdrm.so.2.131.0.p/xf86drmRandom.c.o",
+      "bytes": 7920,
+      "sha256": "e9f94e3062d58ac95799bb9c5f61f0bc6db4f45c47d54494fc6c640d5ef7a046"
+    },
+    {
+      "path": "meson-libdrm/enabled/build/libdrm.so.2.131.0.p/xf86drmSL.c.o",
+      "bytes": 19412,
+      "sha256": "d56ff83b4d64a1bd15b6ab242fae0675fcaa443318d704c9b3d4323f7aa7818f"
+    },
+    {
+      "path": "meson-libdrm/enabled/build.command.json",
+      "bytes": 1889,
+      "sha256": "5b1e91b2ab11217819469a414bd4f0d9f38556f92209ab1fc68e89a7c7293b83"
+    },
+    {
+      "path": "meson-libdrm/enabled/build.execve.log",
+      "bytes": 42799,
+      "sha256": "9292bf0a9e74d35cf9f329d9118d04382a02495df217569fce1ed0614c0e09ad"
+    },
+    {
+      "path": "meson-libdrm/enabled/build.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "meson-libdrm/enabled/build.stdout.log",
+      "bytes": 374,
+      "sha256": "da15d3f058dea75bc2f6bb4cd65990d887153a36576557cf39f1db3648946908"
+    },
+    {
+      "path": "meson-libdrm/enabled/setup.command.json",
+      "bytes": 2020,
+      "sha256": "e964768449e5bde39841acee21126dabf6ff3039c56bb99273e75d4b760e986a"
+    },
+    {
+      "path": "meson-libdrm/enabled/setup.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "meson-libdrm/enabled/setup.stdout.log",
+      "bytes": 3720,
+      "sha256": "4d89017d36a561327571045421e3619aa7b2714da29e2ea3d480f6aa61827376"
+    },
+    {
+      "path": "meson-libdrm/optout/build/libdrm.so.2.131.0",
+      "bytes": 240208,
+      "sha256": "9a938361e0d25c9fd8cbb7332c82851533d8dc513cdfcc4bcd3c75597dcbb740"
+    },
+    {
+      "path": "meson-libdrm/optout/build/libdrm.so.2.131.0.p/xf86drm.c.o",
+      "bytes": 218696,
+      "sha256": "01507f371a3f5bfec0de4294fcd3f8a3ba06268e27d35db70935777b865e692c"
+    },
+    {
+      "path": "meson-libdrm/optout/build/libdrm.so.2.131.0.p/xf86drmHash.c.o",
+      "bytes": 12012,
+      "sha256": "2ef039c0931982b625a61c0982057af079564859bc59fdca7ddb315982288bed"
+    },
+    {
+      "path": "meson-libdrm/optout/build/libdrm.so.2.131.0.p/xf86drmMode.c.o",
+      "bytes": 103276,
+      "sha256": "6bc4815bdcddecb88bc3130cd4c68a8f5c40bb647c537f8673f589873c932d57"
+    },
+    {
+      "path": "meson-libdrm/optout/build/libdrm.so.2.131.0.p/xf86drmRandom.c.o",
+      "bytes": 6864,
+      "sha256": "4317ecd21fe68ceb6153451e2d282264e91b11c5fd833a8879f52ccf76fabf3a"
+    },
+    {
+      "path": "meson-libdrm/optout/build/libdrm.so.2.131.0.p/xf86drmSL.c.o",
+      "bytes": 17120,
+      "sha256": "fb735c1aaecbe9a0bfe4186d2daa0bb3400320abb38290a3516463633d3d1b38"
+    },
+    {
+      "path": "meson-libdrm/optout/build.command.json",
+      "bytes": 1822,
+      "sha256": "f62b86538f4ec52ef0ba5a17b11046d3d763e61bbcb76109ec5d79b3ac6e162c"
+    },
+    {
+      "path": "meson-libdrm/optout/build.execve.log",
+      "bytes": 41721,
+      "sha256": "fe16673916c512e29b2d2934ad03884296e5ed7aa9c34944e36f37ba21d75359"
+    },
+    {
+      "path": "meson-libdrm/optout/build.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "meson-libdrm/optout/build.stdout.log",
+      "bytes": 374,
+      "sha256": "da15d3f058dea75bc2f6bb4cd65990d887153a36576557cf39f1db3648946908"
+    },
+    {
+      "path": "meson-libdrm/optout/setup.command.json",
+      "bytes": 1954,
+      "sha256": "9fc17a55fad441eed8a0bbb8f2a5b394a1a1abc6d86d9b47629276e93a2b333d"
+    },
+    {
+      "path": "meson-libdrm/optout/setup.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "meson-libdrm/optout/setup.stdout.log",
+      "bytes": 3715,
+      "sha256": "993142a53c91ab8b4622c94878516ea6b16b76bbff6fb0cd85836bd4e4cf92a3"
+    },
+    {
+      "path": "meson-libdrm/patch.log",
+      "bytes": 443,
+      "sha256": "12c0b480280874d5b193632378b93000764d24fdc609efeae6c9234a29e355e4"
+    },
+    {
+      "path": "meson-libdrm/recheck.log",
+      "bytes": 2008,
+      "sha256": "574e3517ce254fbd668391200f07840dc497d65c6f4ae9dbef4bddc59fef853c"
+    },
+    {
+      "path": "meson-libdrm/summary.json",
+      "bytes": 2008,
+      "sha256": "574e3517ce254fbd668391200f07840dc497d65c6f4ae9dbef4bddc59fef853c"
+    },
+    {
+      "path": "optout_specs/candidate/libphonenumber.spec",
+      "bytes": 3901,
+      "sha256": "57b4105675a35abbb174e9b68d0f881c75069cd4e8cdd23d856e30b187908f00"
+    },
+    {
+      "path": "optout_specs/candidate/lightweight-web-engine.spec",
+      "bytes": 36485,
+      "sha256": "f2787512ea0d13edd50e9e4adef49d892c5dd4d605f9b70d8da651dc071817af"
+    },
+    {
+      "path": "optout_specs/candidate/tpk-backend.spec",
+      "bytes": 3771,
+      "sha256": "3ac9f6ce21852595a3d0be52afefd28a76199d7ba6ea0a036efbe21ce1283fb4"
+    },
+    {
+      "path": "optout_specs/identities.json",
+      "bytes": 1037,
+      "sha256": "529551f4ad9c65921d72cb003b32d209d71168fbca95d2001b67a66ccc7a1c01"
+    },
+    {
+      "path": "optout_specs/legacy-flags.csv",
+      "bytes": 1431,
+      "sha256": "4915ca1949e68a2701b5132e19f6c5d164ab1bfe7be3045b30ea4ee07a4b878b"
+    },
+    {
+      "path": "optout_specs/legacy-index.log",
+      "bytes": 79,
+      "sha256": "7766ae6431ab26ec8cf732c5b31824dd550d251450ce1566b805e7c16de84dec"
+    },
+    {
+      "path": "optout_specs/libphonenumber.parse.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "optout_specs/libphonenumber.parse.log",
+      "bytes": 4179,
+      "sha256": "a4b75ff022f1ea5091f69454ae4fcc990a627be6368273650f1d0b8221575297"
+    },
+    {
+      "path": "optout_specs/optout-generation.log",
+      "bytes": 85,
+      "sha256": "0c5330f49a7bb7b32beea0bb55d78bc9e7f738f034f5c2efb179687316bca958"
+    },
+    {
+      "path": "optout_specs/original/libphonenumber.spec",
+      "bytes": 3878,
+      "sha256": "57e6770044e021ab63d47d7696b143545b7942be3198ced813e7c942c6c6cdef"
+    },
+    {
+      "path": "optout_specs/original/lightweight-web-engine.spec",
+      "bytes": 36462,
+      "sha256": "e8290ed3e6c99f2742ab5794935a5db89f16ff0d1ad87424e08352ffd889d869"
+    },
+    {
+      "path": "optout_specs/original/tpk-backend.spec",
+      "bytes": 3748,
+      "sha256": "7c786febcd5ff54719a413cbab74aca03997a8d2c00b60d07e14be9bd8b41b63"
+    },
+    {
+      "path": "optout_specs/patches/libphonenumber-thinlto-optout.patch",
+      "bytes": 302,
+      "sha256": "e05c036a65c1bec638b94df88dd95628c1c17dd93afde8d155b49c8ae4581858"
+    },
+    {
+      "path": "optout_specs/patches/lightweight-web-engine-thinlto-optout.patch",
+      "bytes": 338,
+      "sha256": "0329944b960c86f281911e39816bead429758fe254a3217024757a4ca6c9865f"
+    },
+    {
+      "path": "optout_specs/patches/tpk-backend-thinlto-optout.patch",
+      "bytes": 303,
+      "sha256": "499af9ed1fb7b3886a3276fc276d43640d8dfa16ca9beb4e4950eea1085bca61"
+    },
+    {
+      "path": "optout_specs/spec-enabled-parse.log",
+      "bytes": 1126,
+      "sha256": "91ee15493a68dd68464c401702c3797a4b6804d4f44bdb84527f7909ca6d8411"
+    },
+    {
+      "path": "optout_specs/spec-enabled-probe.spec",
+      "bytes": 250,
+      "sha256": "e2a53579c727e60500610d70bab9d4c85e191613a66cd4f86b12f36f6d5eed82"
+    },
+    {
+      "path": "optout_specs/spec-optout-parse.log",
+      "bytes": 1082,
+      "sha256": "3294397774ebf737447404c80eded397bee42e73f1f1afdb927ef23720023349"
+    },
+    {
+      "path": "optout_specs/spec-optout-probe.spec",
+      "bytes": 273,
+      "sha256": "8cc9b634c0239be68cfa2d9fdeccafb9e1f42638c37095af59b36a00ddde4ae5"
+    },
+    {
+      "path": "qb-audit/audit-selftest.log",
+      "bytes": 403,
+      "sha256": "d57e1d3d8e08f3daa2866a8e7a9e4e0b02b57205044177e118615d96f23f4207"
+    },
+    {
+      "path": "qb-audit/make-selftest.log",
+      "bytes": 122,
+      "sha256": "d4ac523eadf09ce7609ddb1829bd39576f9df86e13b59c9f156ec67abea8f03f"
+    },
+    {
+      "path": "qb-audit/selftest-manifest.json",
+      "bytes": 10644,
+      "sha256": "c672e144188c918d1836309f2a9f2d565539e08b159fcda6a53f84d4b9856792"
+    },
+    {
+      "path": "qb-audit/selftest-result.json",
+      "bytes": 9267,
+      "sha256": "49e38399ec32e69a2f8e00a6cf45ffd1ba6549a9f02b7d7f62dbf473a36b9d8d"
+    },
+    {
+      "path": "qb-audit/synthetic-link-failure.log",
+      "bytes": 51,
+      "sha256": "b821b7a0de91354f3fc7f8049a1df52adc7112cb5085f46176d661693206f00b"
+    },
+    {
+      "path": "repo-filelists/base-filelists.xml.gz",
+      "bytes": 1473270,
+      "sha256": "0c9137280ca5ad0b11c70eec931d977a21a5d3bde932287a783c946ccf33d453"
+    },
+    {
+      "path": "repo-filelists/sources.json",
+      "bytes": 742,
+      "sha256": "ff3cc9b2cdfc411c75d570ce5b880035f77222c0946249120d880b29dd1fe5fb"
+    },
+    {
+      "path": "repo-filelists/unified-filelists.xml.gz",
+      "bytes": 5710579,
+      "sha256": "c5c306a4033f4a1a1e0386926f3e3087a6935fff356cc1f3feaf3ce142ab2422"
+    },
+    {
+      "path": "run_meson_probe.py",
+      "bytes": 5098,
+      "sha256": "d4964df15f5267a9e184e35717bf77beacaf786456e485bc0ba92a6f1d38b98f"
+    },
+    {
+      "path": "scan_archive.py",
+      "bytes": 3238,
+      "sha256": "bdd290a476fb96a88eca4dd8b048935a4225670e8f7be414dc0cd472498f0b17"
+    },
+    {
+      "path": "test_local.py",
+      "bytes": 4794,
+      "sha256": "ddfe093aa4f4a1c1b9d37206ddaa2e545e86b66b430b23755867486a99ab8ebc"
+    }
+  ]
+}

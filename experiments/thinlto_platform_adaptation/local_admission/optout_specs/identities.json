@@ -1,0 +1,20 @@
+{
+  "lightweight-web-engine": {
+    "vcs": "platform/upstream/lightweight-web-engine#d3b1e22a50d4d20af5f4f72ff6de1b9bff980dce",
+    "reason": "ABI_WEAK_EXPORT_AND_EXISTING_FNO_LTO",
+    "original_sha256": "e8290ed3e6c99f2742ab5794935a5db89f16ff0d1ad87424e08352ffd889d869",
+    "candidate_sha256": "f2787512ea0d13edd50e9e4adef49d892c5dd4d605f9b70d8da651dc071817af"
+  },
+  "libphonenumber": {
+    "vcs": "platform/upstream/libphonenumber#378419e1848082adcdfe140a4a8a52dc437d24f3",
+    "reason": "ABI_WEAK_EXPORT",
+    "original_sha256": "57e6770044e021ab63d47d7696b143545b7942be3198ced813e7c942c6c6cdef",
+    "candidate_sha256": "57b4105675a35abbb174e9b68d0f881c75069cd4e8cdd23d856e30b187908f00"
+  },
+  "tpk-backend": {
+    "vcs": "platform/core/appfw/tpk-backend#ad3fed1a9fbadad2b97fc93be7ccb3d1c198369a",
+    "reason": "EXISTING_FULL_LTO_PRESERVE",
+    "original_sha256": "7c786febcd5ff54719a413cbab74aca03997a8d2c00b60d07e14be9bd8b41b63",
+    "candidate_sha256": "3ac9f6ce21852595a3d0be52afefd28a76199d7ba6ea0a036efbe21ce1283fb4"
+  }
+}

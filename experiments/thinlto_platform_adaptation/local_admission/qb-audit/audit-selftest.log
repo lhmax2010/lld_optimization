@@ -1,0 +1,11 @@
+{
+  "libdrm_meson_enabled": "THIN_BACKEND_CONFIRMED",
+  "libdrm_meson_optout": "NATIVE_ONLY",
+  "existing_pipewire_log_only": "UNKNOWN",
+  "synthetic_archive_violation": "THIN_BACKEND_CONFIRMED",
+  "existing_explicit_fno_lto": "EXPLICIT_OPTOUT",
+  "unchanged_rpm": "NOT_REBUILT",
+  "historical_nsjail_resource_only": "UNKNOWN",
+  "synthetic_failure": "FAILED",
+  "missing_expected_package": "UNKNOWN"
+}

@@ -8,11 +8,18 @@ GCC_ISOLATION,PASS,macro-eval/matrix.json;toolchain-probes/summary.json,Syntheti
 CLANG_THINLTO_LINK,PASS,toolchain-probes/summary.json,Small ARM shared library only
 NM_LLVM,PASS,macro-eval/matrix.json;compat-precheck/summary.json,Only build/install macro and synthetic libtool checked
 LIBTOOL_PRECHECK,PASS,compat-precheck/summary.json,Synthetic only
-MESON_PRECHECK,BLOCKED,compat-precheck/summary.json,Meson absent in existing root; no installation performed
-PUBLIC_STATIC_ARCHIVE,FAIL,compat-precheck/summary.json,GNU nm/strip emit format errors with exit 0; no real RPM delivery tested
+MESON_PRECHECK,PASS,local_admission/meson-libdrm/summary.json;local_admission/TEST_RESULTS.log,Bounded libdrm Meson target only; not full RPM
+PUBLIC_STATIC_ARCHIVE_DISCOVERY,PASS,local_admission/archive-audit/summary.json;local_admission/archive-audit/delivered-archives.csv,Filelists identify delivery; content format unknown except sampled archive
+ARCHIVE_MEMBER_CLASSIFIER,PASS,local_admission/archive-audit/scan-results.json;local_admission/archive-audit/package-sample-result.json,Native/bitcode/mixed fixture and one real protobuf archive; full repository not scanned
+PUBLIC_STATIC_ARCHIVE_PRODUCTION,BLOCKED,local_admission/OPT_OUT_CONFIG.csv,46 Unified source producers identified; source-level opt-outs for actual rebuild set not all staged
+OPTOUT_CONFIG_ENUMERATION,PASS,local_admission/OPT_OUT_CONFIG.csv,56 current Unified ARMv7l source rows pinned to repository VCS
+OPTOUT_SPEC_PATCHES,BLOCKED,local_admission/optout_specs/patches,Three source patches ready; remaining 52 unstaged plus angle current final link unverified
+QB_RESULT_ANALYZER,PASS,local_admission/qb-audit/selftest-result.json;local_admission/TEST_RESULTS.log,Nine local cases only; no live QB result
 LIBPHONENUMBER_DIRECT_CONSUMERS,INCONCLUSIVE,consumer-check/result.json,No direct undefined hits in same-version image; source identity and runtime lookup not proven
 LWE_DIRECT_CONSUMERS,INCONCLUSIVE,consumer-check/result.json,Image LWE 1.6.0 versus ThinLTO experiment 1.5.11
 LWE_WEAK_OBJECT_EXCEPTION,FAIL,consumer-check/c3-object-exception.json,One weak OBJECT lost from experimental export set; ABI contract unresolved
 STRICT_ABI,FAIL,experiments/thinlto_platform/REPORT.md,Previously observed weak dynamic export changes persist
 QB_META_BRANCH_ROUTE,BLOCKED,existing QB log BUILD_META_BRANCH,Permission and overlay handling not confirmed
 EXPERIMENT_QB_READINESS,BLOCKED,REPORT.md,No QB started; optouts archive and ABI gates unresolved
+LOCAL_READINESS,BLOCKED,local_admission/REPORT.md,Remaining source opt-outs and current link verification required
+QB_READINESS,BLOCKED,local_admission/REPORT.md;QB_IMPLEMENTATION.md,Config owner branch/overlay and rebuild set plus opt-outs remain

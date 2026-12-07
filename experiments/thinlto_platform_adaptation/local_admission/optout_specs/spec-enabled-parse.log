@@ -1,0 +1,25 @@
+Name: thinlto-macro-probe
+Version: 1
+Release: 1
+Summary: spec timing probe
+License: MIT
+%description
+Macro expansion timing probe.
+%prep
+:
+%build
+export AR=llvm-ar RANLIB=llvm-ranlib;
+export CC=armv7l-tizen-linux-gnueabi-clang CXX=armv7l-tizen-linux-gnueabi-clang++;
+test -n "1" && export NM=llvm-nm || :;
+export MAKEFLAGS+=" -k";
+
+printf 'RPM_OPTFLAGS=%s\n' '-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -flto=thin -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g'
+printf 'RPM_LDFLAGS=%s\n' '-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections -flto=thin -Wl,--thinlto-jobs=1'
+
+%install
+export AR=llvm-ar RANLIB=llvm-ranlib;
+export CC=armv7l-tizen-linux-gnueabi-clang CXX=armv7l-tizen-linux-gnueabi-clang++;
+test -n "1" && export NM=llvm-nm || :;
+
+:
+%files

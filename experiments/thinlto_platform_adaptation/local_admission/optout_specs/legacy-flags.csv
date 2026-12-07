@@ -1,0 +1,10 @@
+package,flag,command_evidence_count,historical_build,current_1247737_source_rpm,current_1247737_vcs,current_flag_status
+capi-network-tethering,-fno-lto,13,1246357,capi-network-tethering-1.2.2-1.src.rpm,platform/core/api/tethering#f7480289a6de3eea2bdae6da5db537fcb42de695,NOT_REVALIDATED
+capi-vpn-service,-fno-lto,5,1246357,NOT_IN_CURRENT_UNIFIED_ARMV7L,UNKNOWN,NOT_REVALIDATED
+cryptsetup,-fno-lto,148,1246357,cryptsetup-2.6.1-1.src.rpm,platform/upstream/cryptsetup#72b77a78d47e9ed83e7d4fa73dad31b14322e999,NOT_REVALIDATED
+esplusplayer,-fno-lto,8,1246357,esplusplayer-1.4.6-0.src.rpm,platform/core/multimedia/esplusplayer#3ffe338f7b6664883b8c987ff6b18c54ec8f5a90,NOT_REVALIDATED
+flatbuffers,-fno-lto,47,1246357,flatbuffers-24.3.25-1.src.rpm,platform/upstream/flatbuffers#748aa035ca79aef902589656326a14d0b3ce56e6,NOT_REVALIDATED
+lwnode,-fno-lto,405,1246357,lwnode-1.0.0-1.src.rpm,platform/framework/web/lwnode#4a91be6da52ba3f5667e576e6c421e53ff8defe8,NOT_REVALIDATED
+notification,-fno-lto,52,1246357,notification-0.13.0-1.src.rpm,platform/core/api/notification#0f26840cbbeb5c0cec3cc0056777ca8179823fa5,NOT_REVALIDATED
+security-manager,-fno-lto,200,1246357,security-manager-2.6.5-0.src.rpm,platform/core/security/security-manager#94df470534e9fb74d880452a1ae21325a4ff4044,NOT_REVALIDATED
+tpk-backend,-flto,45,1246357,tpk-backend-1.11.6-1.src.rpm,platform/core/appfw/tpk-backend#ad3fed1a9fbadad2b97fc93be7ccb3d1c198369a,NOT_REVALIDATED

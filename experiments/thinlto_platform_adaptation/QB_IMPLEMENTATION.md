@@ -2,6 +2,8 @@
 
 Status: **draft, do not launch**. This is a configuration handoff, not a QuickBuild result.
 
+**2026-12-07 local admission update:** `local_admission/REPORT.md` contains the real Meson libdrm probe, current Base/Unified public archive inventory, source-pinned `OPT_OUT_CONFIG.csv`, three current-source spec opt-out patches, and a QB evidence classifier with passing local tests. `LOCAL_READINESS=BLOCKED` because remaining public archive/source opt-outs have not been materialized. `QB_READINESS=BLOCKED` until the configuration owner confirms the QB route and selected rebuild set passes these gates.
+
 ## Change units
 
 1. Apply `config-draft/base-support.patch` to pinned `scm/meta/qb` master in a review branch. It is default off and changes only the Clang macro path. The GCC macro stays native. It exports `NM=llvm-nm` only during active Clang ThinLTO `%build`/`%install` expansion.
@@ -20,17 +22,19 @@ The pinned patches pass `git apply --check`, and the local 16-case RPM expansion
 | glibc, dynamic loader, toolchain runtimes and bootstrap/partial-link targets if rebuilt | Native pending dedicated owner validation | Loader/bootstrap and mixed-toolchain risk; no proof from small probes |
 | Any package using non-LLD final link or an incompatible direct-link path | Native pending investigation | ThinLTO bitcode must reach an actual compatible linker/backend |
 
-This is a policy list, not a claim that all named packages are in the future rebuild set. The eight archive-producing RPM names observed in the bounded 480-RPM LWE cache are in `compat-precheck/archive-package-candidates.csv`; a full target repository manifest is still needed before enumerating exact opt-out specs.
+This is a policy list, not a claim that all named packages are in the future rebuild set. The current Base/Unified repository filelists have now been inventoried in `local_admission/archive-audit/`. The exact Unified ARMv7l first-round source list is `local_admission/OPT_OUT_CONFIG.csv` (56 rows). Three pinned source-spec patches are ready under `local_admission/optout_specs/patches/`; 52 remaining source-spec patches are not staged and angle's current final link needs verification. Do not enable the project switch until source-level exclusions for the actual rebuild set are effective.
 
 ## Preconditions to experimental QuickBuild
 
 - Confirm a non-master `scm/meta/qb` branch or project-config override can be selected by QB and retain its input commit; **do not modify master directly**.
 - Confirm Unified ARMv7l inherits the intended Base macro revision and Tizen Clang/LLD 22.1.8; record binary paths and SHA-256 from the actual worker.
 - Materialize initial package opt-outs before activation. For public static/devel archives, enforce a post-build member-format check; reject exposed bitcode until consumers are certified with `llvm-ar`/`llvm-nm` and a documented toolchain contract.
-- Resolve Meson package propagation in a controlled build root and prove `-fno-lto` precedence for packages whose build systems append it.
+- Meson environment flag propagation and macro-derived package opt-out passed a bounded libdrm build in the existing controlled ARMv7l root. Revalidate the actual package spec and build command for each QB target; the local probe was not an RPM build.
 - Fix one experiment snapshot/rebuild list with the same source, dependency, Accelerator, macros and other optimization switches for candidate and LLD-only baseline. Exclude RELR, Safe ICF and Orderfile changes.
 - Define resource budget; `--thinlto-jobs=1` controls per-link backend concurrency but does not cap parallel packages or total memory. Keep worker and package concurrency bounded.
 
 ## Build result analysis
 
-For every rebuilt package and final link, retain source commit/SRPM hash, dependency NEVR/content identity, project-config commit, compiler/linker argv and rsp, toolchain binary hashes, bitcode/native object inventory, ThinLTO index/backend evidence, CPU/wall time and cgroup peak RSS where available. Classify each final target as `LLD_CONFIRMED`, `BITCODE_PRESENT`, `THIN_BACKEND_CONFIRMED`, `NATIVE_ONLY`, `EXPLICIT_OPTOUT`, `FAILED`, `NOT_REBUILT` or `UNKNOWN`; keep these separate from package counts. Stop on wrong linker identity, unintended LTO in GCC or excluded packages, unexpected public bitcode archive, unresolved ABI change, or reproducible compiler/linker failure. Compare only matching artifacts, including symbols/versions, SONAME, DT_NEEDED, EHABI, security properties, ELF/RPM size and build resources. QB success does not by itself approve product default enablement.
+For every rebuilt package and final link, retain source commit/SRPM hash, dependency NEVR/content identity, project-config commit, compiler/linker argv and rsp, toolchain binary hashes, bitcode/native object inventory, ThinLTO index/backend evidence, CPU/wall time and cgroup peak RSS where available. Classify each final target as `THIN_BACKEND_CONFIRMED`, `NATIVE_ONLY`, `EXPLICIT_OPTOUT`, `THIN_REQUEST_UNVERIFIED`, `FAILED`, `NOT_REBUILT` or `UNKNOWN`; keep these separate from package counts. Stop on wrong linker identity, unintended LTO in GCC or excluded packages, unexpected public bitcode archive, unresolved ABI change, or reproducible compiler/linker failure. Compare only matching artifacts, including symbols/versions, SONAME, DT_NEEDED, EHABI, security properties, ELF/RPM size and build resources. QB success does not by itself approve product default enablement.
+
+Run `python3 local_admission/audit_qb_thinlto.py MANIFEST.json OUT.json` with one evidence record per target. `local_admission/qb-audit/selftest-manifest.json` demonstrates the schema and `local_admission/qb-audit/selftest-result.json` records expected classifications. A compiler option in a build log is only a request; backend confirmation requires matching LLD binary SHA and expected `execve` linker path in the same build root, actual compile/link argv, bitcode input, ThinLTO index and native backend objects. For public archives, include every delivered `.a`/`.o` in the per-package manifest and reject bitcode/mixed member formats until the downstream contract is reviewed. Report absent packages as `UNKNOWN` or `NOT_REBUILT`, never as optimized.

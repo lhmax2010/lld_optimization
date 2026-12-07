@@ -1,0 +1,14 @@
+patching file freedreno/msm/msm_ringbuffer.c
+patching file tests/vbltest/vbltest.c
+patching file xf86drm.c
+patching file exynos/exynos_fimg2d.c
+patching file COPYING
+patching file include/drm/vigs_drm.h
+patching file meson.build
+patching file meson_options.txt
+patching file vigs/libdrm_vigs.pc.in
+patching file vigs/meson.build
+patching file vigs/vigs-symbols.txt
+patching file vigs/vigs.c
+patching file vigs/vigs.h
+patching file meson.build
