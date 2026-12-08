@@ -1,0 +1,27 @@
+--- a/left.c
++++ b/left.c
+@@ -12,9 +12,14 @@
+ 	return 3 * value + 1;
+ }
+ 
++noinline unsigned int k1_left(unsigned int value)
++{
++	return k1_local(value);
++}
++
+ static int __init k1_start(void)
+ {
+-	unsigned int left = k1_local(seed);
++	unsigned int left = k1_left(seed);
+ 	unsigned int right = k1_right(seed);
+ 
+ 	if (left != 3 * seed + 1 || right != seed + 5)
+--- a/workload.h
++++ b/workload.h
+@@ -1,5 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+ #ifndef ORDERFILE_K1_WORKLOAD_H
+ #define ORDERFILE_K1_WORKLOAD_H
++unsigned int k1_left(unsigned int value);
+ unsigned int k1_right(unsigned int value);
+ #endif

@@ -1,0 +1,12 @@
+274af1b6ee35b185e90816e535df0d24edf171fe6aa42000550d646e20356083  0002-drm-vc4-v3d-Fix-wrong-lock-protecting-filelist-in-ge.patch
+d6c2d011615ddb451fcd177e9ef2e3607ef5c6206cb5655178ba58fec4d916e2  0003-perf-build-Add-make-check-headers-target.patch
+aebe3a09efa30a5717ed257cbb0c2bcb3a6edf243b5c1f2252a5bea7cc40f529  0004-ARM-ARM64-configs-tizen_bcm2711-Enable-F2FS-compress.patch
+f31edc1dbed443cc7b861ad887a5c4b8f6e57e7fa57ac5f9f845c39698ecb6ef  0005-script-build-support-non-sudo-image-creation-and-mou.patch
+dcda344d7790e134aaa1064af172b70caec310f553beb9098f5ecd570bca1e07  0006-USB-serial-cp210x-Add-cp210x-stlink-driver-for-Smart.patch
+f3b852f060cdaee3a1fc3b48ee348ec7a7b8b39d123cec6cb490e959a6413d81  0007-USB-serial-cp210x-Fix-driver-name-collision-for-cp21.patch
+f282f36186525706f6c53f13bc1e60a65588602a8f57bcbde84255901ac6cb9f  0008-configs-packaging-modularize-defconfig-with-RT-and-L.patch
+8234af0684584ee369406a7272f5650c30411e7e3cbcfb0f354eeb5b4630d787  0009-drivers-media-pci-hailo-Port-Hailo-accelerator-drive.patch.gz
+259405cdfc3d7d730ada299801cf074433c6755a3fd1c56b522d897771ac5ea0  00d7934-to-8cdc667.diff.gz
+30c9438383f6b6763139c550e4f44f12812de2be99c107a1e3fbad30394d2628  linux-kernel-6.12.80.tar.xz
+fb0fb6cb1bb1797b22de7824aacb4e577b0dfd7da460dfe4875d1bd61e3f688d  linux-rpi.manifest
+bc39a41bdf0def353a4d5ba2ffcb6eb6eb3200b4c665db2638bd26c0a7925812  linux-rpi.spec

@@ -1,0 +1,87 @@
+--- a/lib/Makefile
++++ b/lib/Makefile
+@@ -42,6 +42,10 @@
+ 
+ lib-y	+= kobject.o klist.o
+ obj-y	+= lockref.o
++
++ifeq ($(K1_BCD_SECTIONS),1)
++CFLAGS_bcd.o += -ffunction-sections
++endif
+ 
+ obj-y += bcd.o sort.o parser.o debug_locks.o random32.o \
+ 	 bust_spinlocks.o kasprintf.o bitmap.o scatterlist.o \
+--- a/arch/arm/kernel/Makefile
++++ b/arch/arm/kernel/Makefile
+@@ -4,6 +4,9 @@
+ #
+ 
+ CPPFLAGS_vmlinux.lds := -DTEXT_OFFSET=$(TEXT_OFFSET)
++ifeq ($(K1_BCD_SECTIONS),1)
++CPPFLAGS_vmlinux.lds += -DK1_BCD_SECTIONS
++endif
+ AFLAGS_head.o        := -DTEXT_OFFSET=$(TEXT_OFFSET)
+ 
+ ifdef CONFIG_FUNCTION_TRACER
+--- a/arch/arm/include/asm/vmlinux.lds.h
++++ b/arch/arm/include/asm/vmlinux.lds.h
+@@ -93,6 +93,12 @@
+ 		*(.vfp11_veneer)                                        \
+ 		*(.v4_bx)
+ 
++#ifdef K1_BCD_SECTIONS
++#define K1_BCD_TEXT *(.text._bcd2bin .text._bin2bcd)
++#else
++#define K1_BCD_TEXT
++#endif
++
+ #define ARM_TEXT							\
+ 		IDMAP_TEXT						\
+ 		__entry_text_start = .;					\
+@@ -100,6 +106,7 @@
+ 		__entry_text_end = .;					\
+ 		IRQENTRY_TEXT						\
+ 		SOFTIRQENTRY_TEXT					\
++		K1_BCD_TEXT						\
+ 		TEXT_TEXT						\
+ 		SCHED_TEXT						\
+ 		LOCK_TEXT						\
+--- a/Makefile
++++ b/Makefile
+@@ -1175,6 +1175,14 @@
+ #   https://savannah.gnu.org/bugs/?61463
+ # For Make > 4.4, the following simple code will work:
+ #  vmlinux: private export LDFLAGS_vmlinux := $(LDFLAGS_vmlinux)
++ifneq ($(strip $(K1_ORDERFILE)),)
++ifneq ($(K1_BCD_SECTIONS),1)
++$(error K1_ORDERFILE requires K1_BCD_SECTIONS=1)
++endif
++LDFLAGS_vmlinux += --symbol-ordering-file=$(abspath $(K1_ORDERFILE))
++export K1_ORDERFILE := $(abspath $(K1_ORDERFILE))
++endif
++
+ vmlinux: private _LDFLAGS_vmlinux := $(LDFLAGS_vmlinux)
+ vmlinux: export LDFLAGS_vmlinux = $(_LDFLAGS_vmlinux)
+ vmlinux: vmlinux.o $(KBUILD_LDS) modpost
+--- a/scripts/Makefile.vmlinux
++++ b/scripts/Makefile.vmlinux
+@@ -30,7 +30,7 @@
+ 	$(if $(ARCH_POSTLINK), $(MAKE) -f $(ARCH_POSTLINK) $@, true)
+ 
+ targets += vmlinux
+-vmlinux: scripts/link-vmlinux.sh vmlinux.o $(KBUILD_LDS) FORCE
++vmlinux: scripts/link-vmlinux.sh vmlinux.o $(KBUILD_LDS) $(K1_ORDERFILE) FORCE
+ 	+$(call if_changed_dep,link_vmlinux)
+ 
+ ifdef CONFIG_BUILDTIME_TABLE_SORT
+--- a/scripts/link-vmlinux.sh
++++ b/scripts/link-vmlinux.sh
+@@ -93,7 +93,7 @@
+ 		ldflags="${ldflags} ${wl}--strip-debug"
+ 	fi
+ 
+-	if is_enabled CONFIG_VMLINUX_MAP; then
++	if is_enabled CONFIG_VMLINUX_MAP || [ "${K1_CAPTURE_MAP:-0}" = "1" ]; then
+ 		ldflags="${ldflags} ${wl}-Map=${output}.map"
+ 	fi
+ 

@@ -1,0 +1,33 @@
+{
+  "kernel_checkout": "inputs/kernel-git",
+  "common_checkout": "inputs/common-git",
+  "output": "results",
+  "gbs_root_parent": "gbs-roots",
+  "offline_repo": "inputs/approved-offline-repo",
+  "gbs": {"path": "/usr/bin/gbs", "sha256": "REPLACE_WITH_APPROVED_SHA256"},
+  "gbs_config": {"path": "inputs/gbs.conf", "sha256": "REPLACE_WITH_APPROVED_SHA256"},
+  "buildconf": {"path": "inputs/build.conf", "sha256": "REPLACE_WITH_APPROVED_SHA256"},
+  "dependency_inventory": {"path": "inputs/OFFLINE_REPO.sha256", "sha256": "REPLACE_WITH_APPROVED_SHA256"},
+  "source_rpm": {
+    "path": "inputs/rpi4-linux-kernel-6.12.80-0.src.rpm",
+    "sha256": "b67cdcac268025c6578ed59a679e204536d05c4a361d89aabc2925e3dacdb7e9"
+  },
+  "published_config": {
+    "path": "inputs/published-arm-rpi4.config",
+    "sha256": "688e66c3d0c2e31c09fb563d9905420475319787c4d6764cd7b7e210a4f6d33c"
+  },
+  "sdk_rpm": {
+    "path": "inputs/approved-offline-repo/RPMS/arm-rpi4-linux-kernel-devel-6.12.80-0.armv7l.rpm",
+    "sha256": "bd074cebe72d5c92981933fa9c696d3cc388e4a4cb42eeddfcf1261c9c4df763"
+  },
+  "guest_locks": {
+    "kernel": {"path": "inputs/kernel-guest.json", "sha256": "REPLACE_WITH_APPROVED_SHA256"},
+    "module": {"path": "inputs/module-guest.json", "sha256": "REPLACE_WITH_APPROVED_SHA256"}
+  },
+  "guest_llvm": "1",
+  "guest_sdk": "/boot/kernel/devel/kernel-devel-arm-rpi4",
+  "locks_in_order": ["REPLACE_WITH_TEAM_HEAVY_LOCK_PATH", "REPLACE_WITH_TEAM_GBS_LOCK_PATH"],
+  "jobs": 12,
+  "gbs_timeout_seconds": 14400,
+  "window_utc": {"start": "REPLACE_WITH_APPROVED_UTC_START", "end": "REPLACE_WITH_APPROVED_UTC_END"}
+}
