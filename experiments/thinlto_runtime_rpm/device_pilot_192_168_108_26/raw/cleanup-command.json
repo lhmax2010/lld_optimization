@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "sdb",
+    "-s",
+    "192.168.108.26:26101",
+    "shell",
+    "test \"$(id -u)\" = 5001 && test -d /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208 && sha256sum /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/pilot_input.tar.gz | grep -q \"^4f97db928406cf8db20ff449121e02e7226274778bf2600376eb1473834d08f6 \" && rm -r /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208 && test ! -e /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208 && echo CLEANED"
+  ],
+  "sdb_exit_code": 0
+}

@@ -1,0 +1,60 @@
+[  855.974750] bcmgenet fd580000.ethernet eth0: Link is Down
+[  856.103256] bcmgenet fd580000.ethernet eth0: Link is Down
+[  859.192364] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[  892.974558] bcmgenet fd580000.ethernet eth0: Link is Down
+[  893.111891] bcmgenet fd580000.ethernet eth0: Link is Down
+[  896.232377] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[  929.494644] bcmgenet fd580000.ethernet eth0: Link is Down
+[  929.708973] bcmgenet fd580000.ethernet eth0: Link is Down
+[  932.792299] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[  966.004577] bcmgenet fd580000.ethernet eth0: Link is Down
+[  966.210228] bcmgenet fd580000.ethernet eth0: Link is Down
+[  969.362303] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1002.964637] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1003.081071] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1006.242292] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1039.214575] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1039.330304] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1042.472480] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1075.997787] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1076.132030] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1079.282302] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1112.474688] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1112.688872] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1115.832313] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1148.964531] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1149.100344] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1152.232334] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1185.214578] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1185.334581] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1188.472388] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1221.974572] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1222.102348] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1225.192301] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1258.484600] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1258.621947] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1261.752382] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1294.964585] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1295.180073] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1298.312347] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1331.464486] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1331.600107] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1334.712372] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1367.965186] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1368.171391] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1371.272355] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1404.714581] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1404.839396] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1408.002299] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1441.244582] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1441.450651] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1444.552319] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1477.964559] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1478.093865] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1481.192317] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1514.714588] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1514.850315] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1518.002284] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1550.964594] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1551.091125] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1554.232289] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx

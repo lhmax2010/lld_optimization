@@ -1,0 +1,4 @@
+package=libwebp
+mode=timing
+loops=5
+cpu_affinity=0

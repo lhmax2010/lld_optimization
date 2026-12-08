@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "sdb",
+    "-s",
+    "192.168.108.26:26101",
+    "push",
+    "experiments/thinlto_runtime_rpm/device_pilot_192_168_108_26/pilot_input.tar.gz",
+    "/opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/pilot_input.tar.gz"
+  ],
+  "exit_code": 0
+}

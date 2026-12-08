@@ -1,0 +1,14 @@
+pulled             json-c-thinlto.err	100%	      0 B	    0KB/spulled             json-c-thinlto.err	100%	      0 B	    0KB/s
+pulled            json-c-thinlto.json	  0%	      0 B	    0KB/spulled            json-c-thinlto.json	100%	    134 B	    0KB/s
+pulled            json-c-baseline.err	100%	      0 B	    0KB/spulled            json-c-baseline.err	100%	      0 B	    0KB/s
+pulled           json-c-baseline.json	  0%	      0 B	    0KB/spulled           json-c-baseline.json	100%	    138 B	    0KB/s
+pulled             libpng-thinlto.err	100%	      0 B	    0KB/spulled             libpng-thinlto.err	100%	      0 B	    0KB/s
+pulled            libpng-thinlto.json	  0%	      0 B	    0KB/spulled            libpng-thinlto.json	100%	    154 B	    0KB/s
+pulled            libpng-baseline.err	100%	      0 B	    0KB/spulled            libpng-baseline.err	100%	      0 B	    0KB/s
+pulled           libpng-baseline.json	  0%	      0 B	    0KB/spulled           libpng-baseline.json	100%	    155 B	    0KB/s
+pulled            libwebp-thinlto.err	100%	      0 B	    0KB/spulled            libwebp-thinlto.err	100%	      0 B	    0KB/s
+pulled           libwebp-thinlto.json	  0%	      0 B	    0KB/spulled           libwebp-thinlto.json	100%	    157 B	    0KB/s
+pulled           libwebp-baseline.err	100%	      0 B	    0KB/spulled           libwebp-baseline.err	100%	      0 B	    0KB/s
+pulled          libwebp-baseline.json	  0%	      0 B	    0KB/spulled          libwebp-baseline.json	100%	    157 B	    0KB/s
+12 file(s) pulled. 0 file(s) skipped.
+/opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/results/smoke   1KB/s (895 bytes in 0.687s)

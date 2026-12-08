@@ -1,0 +1,58 @@
+Name:	bench
+Umask:	0000
+State:	S (sleeping)
+Tgid:	15779
+Ngid:	0
+Pid:	15779
+PPid:	15571
+TracerPid:	0
+Uid:	5001	5001	5001	5001
+Gid:	100	100	100	100
+FDSize:	256
+Groups:	29 44 100 201 1901 6525 10001 10002 10013 10014 10212 10501 10502 10503 10704 10705 10711 10901 10903 11103 11201 
+NStgid:	15779
+NSpid:	15779
+NSpgid:	15571
+NSsid:	15568
+Kthread:	0
+VmPeak:	    5908 kB
+VmSize:	    4880 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	    3712 kB
+VmRSS:	    3636 kB
+RssAnon:	    3016 kB
+RssFile:	     620 kB
+RssShmem:	       0 kB
+VmData:	    3000 kB
+VmStk:	     132 kB
+VmExe:	       4 kB
+VmLib:	    1692 kB
+VmPTE:	      36 kB
+VmSwap:	       0 kB
+CoreDumping:	0
+THP_enabled:	0
+untag_mask:	0xffffffff
+Threads:	1
+SigQ:	0/60729
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000000006
+SigCgt:	0000000000000000
+CapInh:	00000000002000e2
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+Seccomp_filters:	0
+Speculation_Store_Bypass:	unknown
+SpeculationIndirectBranch:	unsupported
+Cpus_allowed:	1
+Cpus_allowed_list:	0
+Mems_allowed:	1
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	2
+nonvoluntary_ctxt_switches:	6

@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "sdb",
+    "-s",
+    "192.168.108.26:26101",
+    "shell",
+    "dmesg | grep -E \"bcmgenet.*Link is (Up|Down)\" | tail -60; dmesg | grep -Ei \"(Out of memory|oom-kill|segfault|bench_(png|json|webp)|libwebp|libpng|libjson)\" | tail -40"
+  ],
+  "exit_code": 0
+}

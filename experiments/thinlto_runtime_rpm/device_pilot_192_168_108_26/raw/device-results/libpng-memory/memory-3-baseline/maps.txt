@@ -1,0 +1,35 @@
+00450000-00451000 r--p 00000000 b3:05 1401       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libpng/baseline/bench
+00460000-00461000 r-xp 00000000 b3:05 1401       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libpng/baseline/bench
+00470000-00471000 r--p 00000000 b3:05 1401       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libpng/baseline/bench
+00480000-00481000 rw-p 00000000 b3:05 1401       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libpng/baseline/bench
+01c16000-01c37000 rw-p 00000000 00:00 0          [heap]
+b6d36000-b6d50000 r-xp 00000000 b3:02 1302       /usr/lib/libgcc_s.so.1
+b6d50000-b6d51000 rw-p 00019000 b3:02 1302       /usr/lib/libgcc_s.so.1
+b6d51000-b6d9d000 r-xp 00000000 b3:02 1247       /usr/lib/libm.so.6
+b6d9d000-b6d9e000 r--p 0004c000 b3:02 1247       /usr/lib/libm.so.6
+b6d9e000-b6d9f000 rw-p 0004d000 b3:02 1247       /usr/lib/libm.so.6
+b6d9f000-b6ef8000 r-xp 00000000 b3:02 1244       /usr/lib/libc.so.6
+b6ef8000-b6efa000 r--p 00159000 b3:02 1244       /usr/lib/libc.so.6
+b6efa000-b6efb000 rw-p 0015b000 b3:02 1244       /usr/lib/libc.so.6
+b6efb000-b6f00000 rw-p 00000000 00:00 0 
+b6f00000-b6f05000 r--p 00000000 b3:02 1337       /usr/lib/libz.so.1.3.1
+b6f05000-b6f14000 ---p 00005000 b3:02 1337       /usr/lib/libz.so.1.3.1
+b6f14000-b6f1d000 r-xp 00004000 b3:02 1337       /usr/lib/libz.so.1.3.1
+b6f1d000-b6f2c000 ---p 0001d000 b3:02 1337       /usr/lib/libz.so.1.3.1
+b6f2c000-b6f2e000 r--p 0000c000 b3:02 1337       /usr/lib/libz.so.1.3.1
+b6f2e000-b6f3d000 ---p 0002e000 b3:02 1337       /usr/lib/libz.so.1.3.1
+b6f3d000-b6f3e000 rw-p 0000d000 b3:02 1337       /usr/lib/libz.so.1.3.1
+b6f42000-b6f48000 rw-p 00000000 00:00 0 
+b6f48000-b6f50000 r--p 00000000 b3:05 1404       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libpng/baseline/libs/libpng16.so.16.44.0
+b6f50000-b6f68000 r-xp 00007000 b3:05 1404       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libpng/baseline/libs/libpng16.so.16.44.0
+b6f68000-b6f69000 r--p 0001e000 b3:05 1404       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libpng/baseline/libs/libpng16.so.16.44.0
+b6f69000-b6f6b000 rw-p 0001e000 b3:05 1404       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libpng/baseline/libs/libpng16.so.16.44.0
+b6f7b000-b6f7f000 rw-p 00000000 00:00 0 
+b6f7f000-b6fab000 r-xp 00000000 b3:02 1241       /usr/lib/ld-linux.so.3
+b6fab000-b6fad000 r--p 0002c000 b3:02 1241       /usr/lib/ld-linux.so.3
+b6fad000-b6fae000 rw-p 0002e000 b3:02 1241       /usr/lib/ld-linux.so.3
+befb5000-befd6000 rw-p 00000000 00:00 0          [stack]
+befea000-befeb000 r-xp 00000000 00:00 0          [sigpage]
+befeb000-befec000 r--p 00000000 00:00 0          [vvar]
+befec000-befed000 r-xp 00000000 00:00 0          [vdso]
+ffff0000-ffff1000 r-xp 00000000 00:00 0          [vectors]

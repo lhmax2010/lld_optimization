@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "sdb",
+    "-s",
+    "192.168.108.26:26101",
+    "shell",
+    "id; date -u; grep BUILD_ID /etc/os-release; cat /proc/loadavg; cat /sys/class/thermal/thermal_zone0/temp; ps -eo pid,user,stat,comm,args | grep -E \"(bench_(png|json|webp)|run_device.sh|thinlto-rpm-pilot-a8d3ec5)\" | grep -v grep || true; dmesg 2>&1 | tail -60"
+  ],
+  "exit_code": 0
+}

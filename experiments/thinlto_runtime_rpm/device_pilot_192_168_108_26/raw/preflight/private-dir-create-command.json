@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "sdb",
+    "-s",
+    "192.168.108.26:26101",
+    "shell",
+    "grep -q 'BUILD_ID=tizen-unified-toolchain_20261203.094314_tizen-headed-armv7l' /etc/os-release && test ! -e /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208 && mkdir -m 700 /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208 && ls -ldZ /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208"
+  ],
+  "exit_code": 0
+}

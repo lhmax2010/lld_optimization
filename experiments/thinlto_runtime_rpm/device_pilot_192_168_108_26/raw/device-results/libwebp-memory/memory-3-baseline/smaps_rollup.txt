@@ -1,0 +1,23 @@
+00440000-befda000 ---p 00000000 00:00 0          [rollup]
+Rss:                1132 kB
+Pss:                 544 kB
+Pss_Dirty:           332 kB
+Pss_Anon:            332 kB
+Pss_File:            212 kB
+Pss_Shmem:             0 kB
+Shared_Clean:        612 kB
+Shared_Dirty:          0 kB
+Private_Clean:       188 kB
+Private_Dirty:       332 kB
+Referenced:         1132 kB
+Anonymous:           332 kB
+KSM:                   0 kB
+LazyFree:              0 kB
+AnonHugePages:         0 kB
+ShmemPmdMapped:        0 kB
+FilePmdMapped:         0 kB
+Shared_Hugetlb:        0 kB
+Private_Hugetlb:       0 kB
+Swap:                  0 kB
+SwapPss:               0 kB
+Locked:                0 kB

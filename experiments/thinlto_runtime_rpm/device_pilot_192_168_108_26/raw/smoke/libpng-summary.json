@@ -1,0 +1,30 @@
+[
+  {
+    "variant": "baseline",
+    "ok": true,
+    "result": {
+      "iterations": 1,
+      "wall_ns": 229906222,
+      "user_us": 219292,
+      "sys_us": 10277,
+      "minor_faults": 582,
+      "major_faults": 0,
+      "maxrss_kib": 2560,
+      "checksum": 13836883159493976963
+    }
+  },
+  {
+    "variant": "thinlto",
+    "ok": true,
+    "result": {
+      "iterations": 1,
+      "wall_ns": 230780074,
+      "user_us": 224340,
+      "sys_us": 3146,
+      "minor_faults": 585,
+      "major_faults": 0,
+      "maxrss_kib": 2560,
+      "checksum": 13836883159493976963
+    }
+  }
+]

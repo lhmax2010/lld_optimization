@@ -1,0 +1,107 @@
+{
+  "package": "libpng",
+  "scope": "exploratory real-device pilot only; no product non-regression claim",
+  "timing": {
+    "wall_ns": {
+      "baseline": {
+        "n": 20,
+        "mean": 2183752671.85,
+        "median": 2182697258.0,
+        "min": 2147241184,
+        "max": 2213160944,
+        "observed_p95": 2202020887
+      },
+      "thinlto": {
+        "n": 20,
+        "mean": 2188024044.05,
+        "median": 2184675378.0,
+        "min": 2168850832,
+        "max": 2217243498,
+        "observed_p95": 2212508314
+      },
+      "median_delta": 1978120.0,
+      "median_change_percent": 0.09062731868791306
+    },
+    "user_us": {
+      "baseline": {
+        "n": 20,
+        "mean": 2163910.4,
+        "median": 2167107.0,
+        "min": 2133866,
+        "max": 2194347,
+        "observed_p95": 2185151
+      },
+      "thinlto": {
+        "n": 20,
+        "mean": 2165792.3,
+        "median": 2165812.0,
+        "min": 2126212,
+        "max": 2198454,
+        "observed_p95": 2195365
+      },
+      "median_delta": -1295.0,
+      "median_change_percent": -0.05975708629061694
+    },
+    "sys_us": {
+      "baseline": {
+        "n": 20,
+        "mean": 16867.45,
+        "median": 13211.0,
+        "min": 0,
+        "max": 33404,
+        "observed_p95": 33128
+      },
+      "thinlto": {
+        "n": 20,
+        "mean": 20714.95,
+        "median": 16604.5,
+        "min": 3174,
+        "max": 53057,
+        "observed_p95": 40270
+      },
+      "median_delta": 3393.5,
+      "median_change_percent": 25.68692756036636
+    },
+    "minor_faults": {
+      "baseline": {
+        "n": 20,
+        "mean": 1293,
+        "median": 1293.0,
+        "min": 1293,
+        "max": 1293,
+        "observed_p95": 1293
+      },
+      "thinlto": {
+        "n": 20,
+        "mean": 1296,
+        "median": 1296.0,
+        "min": 1296,
+        "max": 1296,
+        "observed_p95": 1296
+      },
+      "median_delta": 3.0,
+      "median_change_percent": 0.23201856148491878
+    },
+    "major_faults": {
+      "baseline": {
+        "n": 20,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "observed_p95": 0
+      },
+      "thinlto": {
+        "n": 20,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "observed_p95": 0
+      },
+      "median_delta": 0.0,
+      "median_change_percent": null
+    }
+  },
+  "memory_samples": 6
+}

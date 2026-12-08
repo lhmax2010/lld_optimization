@@ -1,0 +1,4 @@
+WARNING: Your data are to be sent over an unencrypted connection and could be read by others.
+pushed             pilot_input.tar.gz	  0%	      0KB	    0KB/spushed             pilot_input.tar.gz	100%	   3821KB	    0KB/s
+1 file(s) pushed. 0 file(s) skipped.
+experiments/thinlto_runtime_rpm/device_pilot_192_168_108_26/pilot_input.tar.gz   5704KB/s (3913222 bytes in 0.669s)

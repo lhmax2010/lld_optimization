@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "sdb",
+    "-s",
+    "192.168.108.26:26101",
+    "shell",
+    "id; grep BUILD_ID /etc/os-release; test ! -e /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208 && echo PRIVATE_REMOVED; ps -eo pid,user,comm,args | grep -E \"(bench_(png|json|webp)|run_device.sh)\" | grep -v grep || true"
+  ],
+  "sdb_exit_code": 0
+}

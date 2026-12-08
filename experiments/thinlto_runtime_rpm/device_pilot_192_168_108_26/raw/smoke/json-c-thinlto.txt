@@ -1,0 +1,17 @@
+PID=14785
+{"iterations":1,"wall_ns":28751018,"user_us":28799,"sys_us":0,"minor_faults":821,"major_faults":0,"maxrss_kib":3712,"checksum":89983}
+b6e07000-b6f60000 r-xp 00000000 b3:02 1244       /usr/lib/libc.so.6
+b6f60000-b6f62000 r--p 00159000 b3:02 1244       /usr/lib/libc.so.6
+b6f62000-b6f63000 rw-p 0015b000 b3:02 1244       /usr/lib/libc.so.6
+b6f68000-b6f6d000 r--p 00000000 b3:05 1396       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/json-c/thinlto/libs/libjson-c.so.5.4.0
+b6f6d000-b6f73000 r-xp 00004000 b3:05 1396       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/json-c/thinlto/libs/libjson-c.so.5.4.0
+b6f73000-b6f74000 r--p 00009000 b3:05 1396       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/json-c/thinlto/libs/libjson-c.so.5.4.0
+b6f74000-b6f75000 rw-p 00009000 b3:05 1396       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/json-c/thinlto/libs/libjson-c.so.5.4.0
+b6f89000-b6fb5000 r-xp 00000000 b3:02 1241       /usr/lib/ld-linux.so.3
+b6fb5000-b6fb7000 r--p 0002c000 b3:02 1241       /usr/lib/ld-linux.so.3
+b6fb7000-b6fb8000 rw-p 0002e000 b3:02 1241       /usr/lib/ld-linux.so.3
+Rss:                3628 kB
+Pss:                3066 kB
+Private_Dirty:      3008 kB
+SwapPss:               0 kB
+EXIT=0

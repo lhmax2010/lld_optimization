@@ -1,0 +1,21 @@
+PID=9067
+{"iterations":1,"wall_ns":611424000,"user_us":538284,"sys_us":69407,"minor_faults":5773,"major_faults":0,"maxrss_kib":15976,"checksum":13836883159493976963}
+b6d80000-b6d81000 r--p 00000000 b3:05 1419       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/libs/libsharpyuv.so.0.1.0
+b6d81000-b6d86000 r-xp 00000000 b3:05 1419       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/libs/libsharpyuv.so.0.1.0
+b6d86000-b6d87000 r--p 00004000 b3:05 1419       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/libs/libsharpyuv.so.0.1.0
+b6d87000-b6d88000 rw-p 00004000 b3:05 1419       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/libs/libsharpyuv.so.0.1.0
+b6d8b000-b6ee4000 r-xp 00000000 b3:02 1244       /usr/lib/libc.so.6
+b6ee4000-b6ee6000 r--p 00159000 b3:02 1244       /usr/lib/libc.so.6
+b6ee6000-b6ee7000 rw-p 0015b000 b3:02 1244       /usr/lib/libc.so.6
+b6eec000-b6ef5000 r--p 00000000 b3:05 1421       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/libs/libwebp.so.7.1.9
+b6ef5000-b6f3e000 r-xp 00008000 b3:05 1421       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/libs/libwebp.so.7.1.9
+b6f3e000-b6f3f000 r--p 00050000 b3:05 1421       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/libs/libwebp.so.7.1.9
+b6f3f000-b6f40000 rw-p 00050000 b3:05 1421       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/libs/libwebp.so.7.1.9
+b6f55000-b6f81000 r-xp 00000000 b3:02 1241       /usr/lib/ld-linux.so.3
+b6f81000-b6f83000 r--p 0002c000 b3:02 1241       /usr/lib/ld-linux.so.3
+b6f83000-b6f84000 rw-p 0002e000 b3:02 1241       /usr/lib/ld-linux.so.3
+Rss:                1108 kB
+Pss:                 520 kB
+Private_Dirty:       308 kB
+SwapPss:               0 kB
+EXIT=0

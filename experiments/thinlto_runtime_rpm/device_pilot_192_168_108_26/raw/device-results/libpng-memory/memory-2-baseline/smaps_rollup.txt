@@ -1,0 +1,23 @@
+004a0000-bef97000 ---p 00000000 00:00 0          [rollup]
+Rss:                1008 kB
+Pss:                 408 kB
+Pss_Dirty:           264 kB
+Pss_Anon:            264 kB
+Pss_File:            144 kB
+Pss_Shmem:             0 kB
+Shared_Clean:        620 kB
+Shared_Dirty:          0 kB
+Private_Clean:       124 kB
+Private_Dirty:       264 kB
+Referenced:         1008 kB
+Anonymous:           264 kB
+KSM:                   0 kB
+LazyFree:              0 kB
+AnonHugePages:         0 kB
+ShmemPmdMapped:        0 kB
+FilePmdMapped:         0 kB
+Shared_Hugetlb:        0 kB
+Private_Hugetlb:       0 kB
+Swap:                  0 kB
+SwapPss:               0 kB
+Locked:                0 kB

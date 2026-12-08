@@ -1,0 +1,128 @@
+pulled              meminfo-after.txt	  0%	      0 B	    0KB/spulled              meminfo-after.txt	100%	   1204 B	    0KB/s
+pulled                  freq-10-4.txt	  0%	      0 B	    0KB/spulled                  freq-10-4.txt	100%	      8 B	    0KB/s
+pulled                  temp-10-4.txt	  0%	      0 B	    0KB/spulled                  temp-10-4.txt	100%	      6 B	    0KB/s
+pulled                  load-10-4.txt	  0%	      0 B	    0KB/spulled                  load-10-4.txt	100%	     27 B	    0KB/s
+pulled                  freq-10-3.txt	  0%	      0 B	    0KB/spulled                  freq-10-3.txt	100%	      8 B	    0KB/s
+pulled                  temp-10-3.txt	  0%	      0 B	    0KB/spulled                  temp-10-3.txt	100%	      6 B	    0KB/s
+pulled                  load-10-3.txt	  0%	      0 B	    0KB/spulled                  load-10-3.txt	100%	     27 B	    0KB/s
+pulled                  freq-10-2.txt	  0%	      0 B	    0KB/spulled                  freq-10-2.txt	100%	      8 B	    0KB/s
+pulled                  temp-10-2.txt	  0%	      0 B	    0KB/spulled                  temp-10-2.txt	100%	      6 B	    0KB/s
+pulled                  load-10-2.txt	  0%	      0 B	    0KB/spulled                  load-10-2.txt	100%	     27 B	    0KB/s
+pulled                  freq-10-1.txt	  0%	      0 B	    0KB/spulled                  freq-10-1.txt	100%	      8 B	    0KB/s
+pulled                  temp-10-1.txt	  0%	      0 B	    0KB/spulled                  temp-10-1.txt	100%	      6 B	    0KB/s
+pulled                  load-10-1.txt	  0%	      0 B	    0KB/spulled                  load-10-1.txt	100%	     27 B	    0KB/s
+pulled                   freq-9-4.txt	  0%	      0 B	    0KB/spulled                   freq-9-4.txt	100%	      8 B	    0KB/s
+pulled                   temp-9-4.txt	  0%	      0 B	    0KB/spulled                   temp-9-4.txt	100%	      6 B	    0KB/s
+pulled                   load-9-4.txt	  0%	      0 B	    0KB/spulled                   load-9-4.txt	100%	     27 B	    0KB/s
+pulled                   freq-9-3.txt	  0%	      0 B	    0KB/spulled                   freq-9-3.txt	100%	      8 B	    0KB/s
+pulled                   temp-9-3.txt	  0%	      0 B	    0KB/spulled                   temp-9-3.txt	100%	      6 B	    0KB/s
+pulled                   load-9-3.txt	  0%	      0 B	    0KB/spulled                   load-9-3.txt	100%	     27 B	    0KB/s
+pulled                   freq-9-2.txt	  0%	      0 B	    0KB/spulled                   freq-9-2.txt	100%	      8 B	    0KB/s
+pulled                   temp-9-2.txt	  0%	      0 B	    0KB/spulled                   temp-9-2.txt	100%	      6 B	    0KB/s
+pulled                   load-9-2.txt	  0%	      0 B	    0KB/spulled                   load-9-2.txt	100%	     27 B	    0KB/s
+pulled                   freq-9-1.txt	  0%	      0 B	    0KB/spulled                   freq-9-1.txt	100%	      8 B	    0KB/s
+pulled                   temp-9-1.txt	  0%	      0 B	    0KB/spulled                   temp-9-1.txt	100%	      6 B	    0KB/s
+pulled                   load-9-1.txt	  0%	      0 B	    0KB/spulled                   load-9-1.txt	100%	     27 B	    0KB/s
+pulled                   freq-8-4.txt	  0%	      0 B	    0KB/spulled                   freq-8-4.txt	100%	      8 B	    0KB/s
+pulled                   temp-8-4.txt	  0%	      0 B	    0KB/spulled                   temp-8-4.txt	100%	      6 B	    0KB/s
+pulled                   load-8-4.txt	  0%	      0 B	    0KB/spulled                   load-8-4.txt	100%	     27 B	    0KB/s
+pulled                   freq-8-3.txt	  0%	      0 B	    0KB/spulled                   freq-8-3.txt	100%	      8 B	    0KB/s
+pulled                   temp-8-3.txt	  0%	      0 B	    0KB/spulled                   temp-8-3.txt	100%	      6 B	    0KB/s
+pulled                   load-8-3.txt	  0%	      0 B	    0KB/spulled                   load-8-3.txt	100%	     27 B	    0KB/s
+pulled                   freq-8-2.txt	  0%	      0 B	    0KB/spulled                   freq-8-2.txt	100%	      8 B	    0KB/s
+pulled                   temp-8-2.txt	  0%	      0 B	    0KB/spulled                   temp-8-2.txt	100%	      6 B	    0KB/s
+pulled                   load-8-2.txt	  0%	      0 B	    0KB/spulled                   load-8-2.txt	100%	     27 B	    0KB/s
+pulled                   freq-8-1.txt	  0%	      0 B	    0KB/spulled                   freq-8-1.txt	100%	      8 B	    0KB/s
+pulled                   temp-8-1.txt	  0%	      0 B	    0KB/spulled                   temp-8-1.txt	100%	      6 B	    0KB/s
+pulled                   load-8-1.txt	  0%	      0 B	    0KB/spulled                   load-8-1.txt	100%	     27 B	    0KB/s
+pulled                   freq-7-4.txt	  0%	      0 B	    0KB/spulled                   freq-7-4.txt	100%	      8 B	    0KB/s
+pulled                   temp-7-4.txt	  0%	      0 B	    0KB/spulled                   temp-7-4.txt	100%	      6 B	    0KB/s
+pulled                   load-7-4.txt	  0%	      0 B	    0KB/spulled                   load-7-4.txt	100%	     27 B	    0KB/s
+pulled                   freq-7-3.txt	  0%	      0 B	    0KB/spulled                   freq-7-3.txt	100%	      8 B	    0KB/s
+pulled                   temp-7-3.txt	  0%	      0 B	    0KB/spulled                   temp-7-3.txt	100%	      6 B	    0KB/s
+pulled                   load-7-3.txt	  0%	      0 B	    0KB/spulled                   load-7-3.txt	100%	     27 B	    0KB/s
+pulled                   freq-7-2.txt	  0%	      0 B	    0KB/spulled                   freq-7-2.txt	100%	      8 B	    0KB/s
+pulled                   temp-7-2.txt	  0%	      0 B	    0KB/spulled                   temp-7-2.txt	100%	      6 B	    0KB/s
+pulled                   load-7-2.txt	  0%	      0 B	    0KB/spulled                   load-7-2.txt	100%	     27 B	    0KB/s
+pulled                   freq-7-1.txt	  0%	      0 B	    0KB/spulled                   freq-7-1.txt	100%	      8 B	    0KB/s
+pulled                   temp-7-1.txt	  0%	      0 B	    0KB/spulled                   temp-7-1.txt	100%	      6 B	    0KB/s
+pulled                   load-7-1.txt	  0%	      0 B	    0KB/spulled                   load-7-1.txt	100%	     27 B	    0KB/s
+pulled                   freq-6-4.txt	  0%	      0 B	    0KB/spulled                   freq-6-4.txt	100%	      8 B	    0KB/s
+pulled                   temp-6-4.txt	  0%	      0 B	    0KB/spulled                   temp-6-4.txt	100%	      6 B	    0KB/s
+pulled                   load-6-4.txt	  0%	      0 B	    0KB/spulled                   load-6-4.txt	100%	     27 B	    0KB/s
+pulled                   freq-6-3.txt	  0%	      0 B	    0KB/spulled                   freq-6-3.txt	100%	      8 B	    0KB/s
+pulled                   temp-6-3.txt	  0%	      0 B	    0KB/spulled                   temp-6-3.txt	100%	      6 B	    0KB/s
+pulled                   load-6-3.txt	  0%	      0 B	    0KB/spulled                   load-6-3.txt	100%	     27 B	    0KB/s
+pulled                   freq-6-2.txt	  0%	      0 B	    0KB/spulled                   freq-6-2.txt	100%	      8 B	    0KB/s
+pulled                   temp-6-2.txt	  0%	      0 B	    0KB/spulled                   temp-6-2.txt	100%	      6 B	    0KB/s
+pulled                   load-6-2.txt	  0%	      0 B	    0KB/spulled                   load-6-2.txt	100%	     27 B	    0KB/s
+pulled                   freq-6-1.txt	  0%	      0 B	    0KB/spulled                   freq-6-1.txt	100%	      8 B	    0KB/s
+pulled                   temp-6-1.txt	  0%	      0 B	    0KB/spulled                   temp-6-1.txt	100%	      6 B	    0KB/s
+pulled                   load-6-1.txt	  0%	      0 B	    0KB/spulled                   load-6-1.txt	100%	     27 B	    0KB/s
+pulled                   freq-5-4.txt	  0%	      0 B	    0KB/spulled                   freq-5-4.txt	100%	      8 B	    0KB/s
+pulled                   temp-5-4.txt	  0%	      0 B	    0KB/spulled                   temp-5-4.txt	100%	      6 B	    0KB/s
+pulled                   load-5-4.txt	  0%	      0 B	    0KB/spulled                   load-5-4.txt	100%	     27 B	    0KB/s
+pulled                   freq-5-3.txt	  0%	      0 B	    0KB/spulled                   freq-5-3.txt	100%	      8 B	    0KB/s
+pulled                   temp-5-3.txt	  0%	      0 B	    0KB/spulled                   temp-5-3.txt	100%	      6 B	    0KB/s
+pulled                   load-5-3.txt	  0%	      0 B	    0KB/spulled                   load-5-3.txt	100%	     27 B	    0KB/s
+pulled                   freq-5-2.txt	  0%	      0 B	    0KB/spulled                   freq-5-2.txt	100%	      8 B	    0KB/s
+pulled                   temp-5-2.txt	  0%	      0 B	    0KB/spulled                   temp-5-2.txt	100%	      6 B	    0KB/s
+pulled                   load-5-2.txt	  0%	      0 B	    0KB/spulled                   load-5-2.txt	100%	     27 B	    0KB/s
+pulled                   freq-5-1.txt	  0%	      0 B	    0KB/spulled                   freq-5-1.txt	100%	      8 B	    0KB/s
+pulled                   temp-5-1.txt	  0%	      0 B	    0KB/spulled                   temp-5-1.txt	100%	      6 B	    0KB/s
+pulled                   load-5-1.txt	  0%	      0 B	    0KB/spulled                   load-5-1.txt	100%	     27 B	    0KB/s
+pulled                   freq-4-4.txt	  0%	      0 B	    0KB/spulled                   freq-4-4.txt	100%	      8 B	    0KB/s
+pulled                   temp-4-4.txt	  0%	      0 B	    0KB/spulled                   temp-4-4.txt	100%	      6 B	    0KB/s
+pulled                   load-4-4.txt	  0%	      0 B	    0KB/spulled                   load-4-4.txt	100%	     27 B	    0KB/s
+pulled                   freq-4-3.txt	  0%	      0 B	    0KB/spulled                   freq-4-3.txt	100%	      8 B	    0KB/spulled                   freq-4-3.txt	100%	      8 B	    0KB/s
+pulled                   temp-4-3.txt	  0%	      0 B	    0KB/spulled                   temp-4-3.txt	100%	      6 B	    0KB/s
+pulled                   load-4-3.txt	  0%	      0 B	    0KB/spulled                   load-4-3.txt	100%	     27 B	    0KB/s
+pulled                   freq-4-2.txt	  0%	      0 B	    0KB/spulled                   freq-4-2.txt	100%	      8 B	    0KB/s
+pulled                   temp-4-2.txt	  0%	      0 B	    0KB/spulled                   temp-4-2.txt	100%	      6 B	    0KB/s
+pulled                   load-4-2.txt	  0%	      0 B	    0KB/spulled                   load-4-2.txt	100%	     27 B	    0KB/s
+pulled                   freq-4-1.txt	  0%	      0 B	    0KB/spulled                   freq-4-1.txt	100%	      8 B	    0KB/s
+pulled                   temp-4-1.txt	  0%	      0 B	    0KB/spulled                   temp-4-1.txt	100%	      6 B	    0KB/s
+pulled                   load-4-1.txt	  0%	      0 B	    0KB/spulled                   load-4-1.txt	100%	     27 B	    0KB/s
+pulled                   freq-3-4.txt	  0%	      0 B	    0KB/spulled                   freq-3-4.txt	100%	      8 B	    0KB/s
+pulled                   temp-3-4.txt	  0%	      0 B	    0KB/spulled                   temp-3-4.txt	100%	      6 B	    0KB/s
+pulled                   load-3-4.txt	  0%	      0 B	    0KB/spulled                   load-3-4.txt	100%	     27 B	    0KB/s
+pulled                   freq-3-3.txt	  0%	      0 B	    0KB/spulled                   freq-3-3.txt	100%	      8 B	    0KB/s
+pulled                   temp-3-3.txt	  0%	      0 B	    0KB/spulled                   temp-3-3.txt	100%	      6 B	    0KB/s
+pulled                   load-3-3.txt	  0%	      0 B	    0KB/spulled                   load-3-3.txt	100%	     27 B	    0KB/s
+pulled                   freq-3-2.txt	  0%	      0 B	    0KB/spulled                   freq-3-2.txt	100%	      8 B	    0KB/s
+pulled                   temp-3-2.txt	  0%	      0 B	    0KB/spulled                   temp-3-2.txt	100%	      6 B	    0KB/s
+pulled                   load-3-2.txt	  0%	      0 B	    0KB/spulled                   load-3-2.txt	100%	     27 B	    0KB/s
+pulled                   freq-3-1.txt	  0%	      0 B	    0KB/spulled                   freq-3-1.txt	100%	      8 B	    0KB/s
+pulled                   temp-3-1.txt	  0%	      0 B	    0KB/spulled                   temp-3-1.txt	100%	      6 B	    0KB/s
+pulled                   load-3-1.txt	  0%	      0 B	    0KB/spulled                   load-3-1.txt	100%	     27 B	    0KB/s
+pulled                   freq-2-4.txt	  0%	      0 B	    0KB/spulled                   freq-2-4.txt	100%	      8 B	    0KB/s
+pulled                   temp-2-4.txt	  0%	      0 B	    0KB/spulled                   temp-2-4.txt	100%	      6 B	    0KB/s
+pulled                   load-2-4.txt	  0%	      0 B	    0KB/spulled                   load-2-4.txt	100%	     27 B	    0KB/s
+pulled                   freq-2-3.txt	  0%	      0 B	    0KB/spulled                   freq-2-3.txt	100%	      8 B	    0KB/s
+pulled                   temp-2-3.txt	  0%	      0 B	    0KB/spulled                   temp-2-3.txt	100%	      6 B	    0KB/s
+pulled                   load-2-3.txt	  0%	      0 B	    0KB/spulled                   load-2-3.txt	100%	     27 B	    0KB/s
+pulled                   freq-2-2.txt	  0%	      0 B	    0KB/spulled                   freq-2-2.txt	100%	      8 B	    0KB/s
+pulled                   temp-2-2.txt	  0%	      0 B	    0KB/spulled                   temp-2-2.txt	100%	      6 B	    0KB/s
+pulled                   load-2-2.txt	  0%	      0 B	    0KB/spulled                   load-2-2.txt	100%	     27 B	    0KB/s
+pulled                   freq-2-1.txt	  0%	      0 B	    0KB/spulled                   freq-2-1.txt	100%	      8 B	    0KB/s
+pulled                   temp-2-1.txt	  0%	      0 B	    0KB/spulled                   temp-2-1.txt	100%	      6 B	    0KB/s
+pulled                   load-2-1.txt	  0%	      0 B	    0KB/spulled                   load-2-1.txt	100%	     27 B	    0KB/s
+pulled                   freq-1-4.txt	  0%	      0 B	    0KB/spulled                   freq-1-4.txt	100%	      8 B	    0KB/s
+pulled                   temp-1-4.txt	  0%	      0 B	    0KB/spulled                   temp-1-4.txt	100%	      6 B	    0KB/s
+pulled                   load-1-4.txt	  0%	      0 B	    0KB/spulled                   load-1-4.txt	100%	     27 B	    0KB/s
+pulled                   freq-1-3.txt	  0%	      0 B	    0KB/spulled                   freq-1-3.txt	100%	      8 B	    0KB/s
+pulled                   temp-1-3.txt	  0%	      0 B	    0KB/spulled                   temp-1-3.txt	100%	      6 B	    0KB/s
+pulled                   load-1-3.txt	  0%	      0 B	    0KB/spulled                   load-1-3.txt	100%	     27 B	    0KB/s
+pulled                   freq-1-2.txt	  0%	      0 B	    0KB/spulled                   freq-1-2.txt	100%	      8 B	    0KB/s
+pulled                   temp-1-2.txt	  0%	      0 B	    0KB/spulled                   temp-1-2.txt	100%	      6 B	    0KB/s
+pulled                   load-1-2.txt	  0%	      0 B	    0KB/spulled                   load-1-2.txt	100%	     27 B	    0KB/s
+pulled                   timing.jsonl	  0%	      0 B	    0KB/spulled                   timing.jsonl	100%	   8559 B	    0KB/s
+pulled                   freq-1-1.txt	  0%	      0 B	    0KB/spulled                   freq-1-1.txt	100%	      8 B	    0KB/s
+pulled                   temp-1-1.txt	  0%	      0 B	    0KB/spulled                   temp-1-1.txt	100%	      6 B	    0KB/s
+pulled                   load-1-1.txt	  0%	      0 B	    0KB/spulled                   load-1-1.txt	100%	     27 B	    0KB/s
+pulled                      uname.txt	  0%	      0 B	    0KB/spulled                      uname.txt	100%	     87 B	    0KB/s
+pulled             meminfo-before.txt	  0%	      0 B	    0KB/spulled             meminfo-before.txt	100%	   1204 B	    0KB/s
+pulled                    cpuinfo.txt	  0%	      0 B	    0KB/spulled                    cpuinfo.txt	100%	   1180 B	    0KB/s
+pulled         measurement-config.txt	  0%	      0 B	    0KB/spulled         measurement-config.txt	100%	     51 B	    0KB/s
+126 file(s) pulled. 0 file(s) skipped.
+/opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/results/json-c-timing   1KB/s (13925 bytes in 8.869s)

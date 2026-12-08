@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "sdb",
+    "-s",
+    "192.168.108.26:26101",
+    "pull",
+    "/opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/results/json-c-memory",
+    "/home/linhao/lss/LLD_Optimization/experiments/thinlto_runtime_rpm/device_pilot_192_168_108_26/raw/device-results/json-c-memory"
+  ],
+  "sdb_exit_code": 0,
+  "host_elapsed_seconds": 3.0071143429995573
+}

@@ -1,0 +1,4 @@
+package=json-c
+mode=timing
+loops=50
+cpu_affinity=0

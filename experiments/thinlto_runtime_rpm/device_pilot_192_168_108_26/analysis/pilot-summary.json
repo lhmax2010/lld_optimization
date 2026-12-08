@@ -1,0 +1,100 @@
+{
+  "libwebp": {
+    "timing_sample_count": {
+      "baseline": 20,
+      "thinlto": 20
+    },
+    "memory_sample_count": {
+      "baseline": 3,
+      "thinlto": 3
+    },
+    "checksum": 13844183576341229967,
+    "candidate_faster_blocks": 7,
+    "frequency_khz": {
+      "baseline": {
+        "1500000": 20
+      },
+      "thinlto": {
+        "1500000": 20
+      }
+    },
+    "temperature_mC": {
+      "baseline": {
+        "min": 44303,
+        "median": 46251.0,
+        "max": 47712
+      },
+      "thinlto": {
+        "min": 43816,
+        "median": 46251.0,
+        "max": 47225
+      }
+    }
+  },
+  "libpng": {
+    "timing_sample_count": {
+      "baseline": 20,
+      "thinlto": 20
+    },
+    "memory_sample_count": {
+      "baseline": 3,
+      "thinlto": 3
+    },
+    "checksum": 9241623078972908318,
+    "candidate_faster_blocks": 4,
+    "frequency_khz": {
+      "baseline": {
+        "1500000": 20
+      },
+      "thinlto": {
+        "1400000": 1,
+        "1500000": 19
+      }
+    },
+    "temperature_mC": {
+      "baseline": {
+        "min": 42842,
+        "median": 45033.5,
+        "max": 46738
+      },
+      "thinlto": {
+        "min": 43816,
+        "median": 45277.0,
+        "max": 46738
+      }
+    }
+  },
+  "json-c": {
+    "timing_sample_count": {
+      "baseline": 20,
+      "thinlto": 20
+    },
+    "memory_sample_count": {
+      "baseline": 3,
+      "thinlto": 3
+    },
+    "checksum": 4499150,
+    "candidate_faster_blocks": 4,
+    "frequency_khz": {
+      "baseline": {
+        "1200000": 1,
+        "1500000": 19
+      },
+      "thinlto": {
+        "1500000": 20
+      }
+    },
+    "temperature_mC": {
+      "baseline": {
+        "min": 44303,
+        "median": 45764.0,
+        "max": 47712
+      },
+      "thinlto": {
+        "min": 43816,
+        "median": 45764.0,
+        "max": 46738
+      }
+    }
+  }
+}

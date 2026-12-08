@@ -1,0 +1,65 @@
+uid=5001(owner) gid=100(users) groups=100(users),29(audio),44(video),201(display),1901(log),6525(usb_device),10001(priv_externalstorage),10002(priv_externalstorage_appdata),10013(priv_tee_client),10014(priv_peripheralio),10212(priv_platform),10501(priv_camera),10502(priv_mediastorage),10503(priv_recorder),10704(priv_internet),10705(priv_network_get),10711(priv_tethering_admin),10901(priv_email),10903(priv_message_read),11103(priv_mapservice),11201(priv_appdebugging) context=User::Shell
+Tue Dec  8 11:00:01 UTC 2026
+BUILD_ID=tizen-unified-toolchain_20261203.094314_tizen-headed-armv7l
+1.20 1.35 1.11 2/417 16875
+42355
+[ 1079.282302] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1112.474688] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1112.687922] bcmgenet fd580000.ethernet: configuring instance for external RGMII (RX delay)
+[ 1112.688872] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1115.832313] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1148.964531] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1149.098859] bcmgenet fd580000.ethernet: configuring instance for external RGMII (RX delay)
+[ 1149.100344] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1152.232334] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1185.214578] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1185.332888] bcmgenet fd580000.ethernet: configuring instance for external RGMII (RX delay)
+[ 1185.334581] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1188.472388] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1221.974572] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1222.101246] bcmgenet fd580000.ethernet: configuring instance for external RGMII (RX delay)
+[ 1222.102348] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1225.192301] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1258.484600] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1258.620922] bcmgenet fd580000.ethernet: configuring instance for external RGMII (RX delay)
+[ 1258.621947] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1261.752382] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1294.964585] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1295.178917] bcmgenet fd580000.ethernet: configuring instance for external RGMII (RX delay)
+[ 1295.180073] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1298.312347] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1331.464486] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1331.599045] bcmgenet fd580000.ethernet: configuring instance for external RGMII (RX delay)
+[ 1331.600107] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1334.712372] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1367.965186] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1368.168679] bcmgenet fd580000.ethernet: configuring instance for external RGMII (RX delay)
+[ 1368.171391] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1371.272355] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1404.714581] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1404.838363] bcmgenet fd580000.ethernet: configuring instance for external RGMII (RX delay)
+[ 1404.839396] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1408.002299] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1441.244582] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1441.449169] bcmgenet fd580000.ethernet: configuring instance for external RGMII (RX delay)
+[ 1441.450651] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1444.552319] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1477.964559] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1478.091972] bcmgenet fd580000.ethernet: configuring instance for external RGMII (RX delay)
+[ 1478.093865] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1481.192317] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1514.714588] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1514.848792] bcmgenet fd580000.ethernet: configuring instance for external RGMII (RX delay)
+[ 1514.850315] bcmgenet fd580000.ethernet eth0: Link is Down
+[ 1518.002284] bcmgenet fd580000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[ 1544.437945] kauditd_printk_skb: 143 callbacks suppressed
+[ 1544.437957] audit: type=1400 audit(1796727601.659:971): lsm=SMACK fn=smack_inode_getattr action=denied subject="User::Shell" object="System::Privileged" requested=r pid=16877 comm="ps" path="/proc/1" dev="proc" ino=75
+[ 1544.437978] audit: type=1300 audit(1796727601.659:971): arch=40000028 syscall=397 per=800000 success=no exit=-13 a0=ffffff9c a1=190ffd4 a2=800 a3=7ff items=0 ppid=16870 pid=16877 auid=4294967295 uid=5001 gid=100 euid=5001 suid=5001 fsuid=5001 egid=100 sgid=100 fsgid=100 tty=pts0 ses=4294967295 comm="ps" exe="/usr/bin/ps" subj=User::Shell key=(null)
+[ 1544.437991] audit: type=1327 audit(1796727601.659:971): proctitle=7073002D656F007069642C757365722C737461742C636F6D6D2C61726773
+[ 1544.454628] audit: type=1400 audit(1796727601.679:972): lsm=SMACK fn=smack_inode_getattr action=denied subject="User::Shell" object="System" requested=r pid=16877 comm="ps" path="/proc/270" dev="proc" ino=4805
+[ 1544.454647] audit: type=1300 audit(1796727601.679:972): arch=40000028 syscall=397 per=800000 success=no exit=-13 a0=ffffff9c a1=190ffd4 a2=800 a3=7ff items=0 ppid=16870 pid=16877 auid=4294967295 uid=5001 gid=100 euid=5001 suid=5001 fsuid=5001 egid=100 sgid=100 fsgid=100 tty=pts0 ses=4294967295 comm="ps" exe="/usr/bin/ps" subj=User::Shell key=(null)
+[ 1544.454659] audit: type=1327 audit(1796727601.679:972): proctitle=7073002D656F007069642C757365722C737461742C636F6D6D2C61726773
+[ 1544.455364] audit: type=1400 audit(1796727601.679:973): lsm=SMACK fn=smack_inode_getattr action=denied subject="User::Shell" object="System::Privileged" requested=r pid=16877 comm="ps" path="/proc/318" dev="proc" ino=4987
+[ 1544.455380] audit: type=1300 audit(1796727601.679:973): arch=40000028 syscall=397 per=800000 success=no exit=-13 a0=ffffff9c a1=190ffd4 a2=800 a3=7ff items=0 ppid=16870 pid=16877 auid=4294967295 uid=5001 gid=100 euid=5001 suid=5001 fsuid=5001 egid=100 sgid=100 fsgid=100 tty=pts0 ses=4294967295 comm="ps" exe="/usr/bin/ps" subj=User::Shell key=(null)
+[ 1544.455392] audit: type=1327 audit(1796727601.679:973): proctitle=7073002D656F007069642C757365722C737461742C636F6D6D2C61726773
+[ 1544.455850] audit: type=1400 audit(1796727601.679:974): lsm=SMACK fn=smack_inode_getattr action=denied subject="User::Shell" object="System" requested=r pid=16877 comm="ps" path="/proc/435" dev="proc" ino=5840

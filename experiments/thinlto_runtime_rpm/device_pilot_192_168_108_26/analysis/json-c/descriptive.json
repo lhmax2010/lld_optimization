@@ -1,0 +1,107 @@
+{
+  "package": "json-c",
+  "scope": "exploratory real-device pilot only; no product non-regression claim",
+  "timing": {
+    "wall_ns": {
+      "baseline": {
+        "n": 20,
+        "mean": 1192980972.5,
+        "median": 1187505768.0,
+        "min": 1165052555,
+        "max": 1247129184,
+        "observed_p95": 1244760203
+      },
+      "thinlto": {
+        "n": 20,
+        "mean": 1203593503,
+        "median": 1202446258.5,
+        "min": 1172630499,
+        "max": 1230227611,
+        "observed_p95": 1226510980
+      },
+      "median_delta": 14940490.5,
+      "median_change_percent": 1.2581404573017618
+    },
+    "user_us": {
+      "baseline": {
+        "n": 20,
+        "mean": 1180194.6,
+        "median": 1176277.0,
+        "min": 1143319,
+        "max": 1229635,
+        "observed_p95": 1225665
+      },
+      "thinlto": {
+        "n": 20,
+        "mean": 1188237,
+        "median": 1187717.5,
+        "min": 1157989,
+        "max": 1226124,
+        "observed_p95": 1214966
+      },
+      "median_delta": 11440.5,
+      "median_change_percent": 0.9726025417482447
+    },
+    "sys_us": {
+      "baseline": {
+        "n": 20,
+        "mean": 10580.25,
+        "median": 12484.0,
+        "min": 0,
+        "max": 23850,
+        "observed_p95": 23660
+      },
+      "thinlto": {
+        "n": 20,
+        "mean": 14824.05,
+        "median": 13779.0,
+        "min": 0,
+        "max": 33636,
+        "observed_p95": 33584
+      },
+      "median_delta": 1295.0,
+      "median_change_percent": 10.37327779557834
+    },
+    "minor_faults": {
+      "baseline": {
+        "n": 20,
+        "mean": 825,
+        "median": 825.0,
+        "min": 825,
+        "max": 825,
+        "observed_p95": 825
+      },
+      "thinlto": {
+        "n": 20,
+        "mean": 825,
+        "median": 825.0,
+        "min": 825,
+        "max": 825,
+        "observed_p95": 825
+      },
+      "median_delta": 0.0,
+      "median_change_percent": 0.0
+    },
+    "major_faults": {
+      "baseline": {
+        "n": 20,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "observed_p95": 0
+      },
+      "thinlto": {
+        "n": 20,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "observed_p95": 0
+      },
+      "median_delta": 0.0,
+      "median_change_percent": null
+    }
+  },
+  "memory_samples": 6
+}

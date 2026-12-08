@@ -1,0 +1,4 @@
+package=libpng
+mode=memory
+loops=10
+cpu_affinity=0

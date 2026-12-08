@@ -1,0 +1,25 @@
+00440000-00441000 r--p 00000000 b3:05 1393       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/json-c/thinlto/bench
+00450000-00451000 r-xp 00000000 b3:05 1393       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/json-c/thinlto/bench
+00460000-00461000 r--p 00000000 b3:05 1393       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/json-c/thinlto/bench
+00470000-00471000 rw-p 00000000 b3:05 1393       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/json-c/thinlto/bench
+004dc000-007ba000 rw-p 00000000 00:00 0          [heap]
+b6def000-b6e09000 r-xp 00000000 b3:02 1302       /usr/lib/libgcc_s.so.1
+b6e09000-b6e0a000 rw-p 00019000 b3:02 1302       /usr/lib/libgcc_s.so.1
+b6e0a000-b6e0c000 rw-p 00000000 00:00 0 
+b6e0c000-b6f65000 r-xp 00000000 b3:02 1244       /usr/lib/libc.so.6
+b6f65000-b6f67000 r--p 00159000 b3:02 1244       /usr/lib/libc.so.6
+b6f67000-b6f68000 rw-p 0015b000 b3:02 1244       /usr/lib/libc.so.6
+b6f68000-b6f6d000 rw-p 00000000 00:00 0 
+b6f6d000-b6f72000 r--p 00000000 b3:05 1396       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/json-c/thinlto/libs/libjson-c.so.5.4.0
+b6f72000-b6f78000 r-xp 00004000 b3:05 1396       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/json-c/thinlto/libs/libjson-c.so.5.4.0
+b6f78000-b6f79000 r--p 00009000 b3:05 1396       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/json-c/thinlto/libs/libjson-c.so.5.4.0
+b6f79000-b6f7a000 rw-p 00009000 b3:05 1396       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/json-c/thinlto/libs/libjson-c.so.5.4.0
+b6f8a000-b6f8e000 rw-p 00000000 00:00 0 
+b6f8e000-b6fba000 r-xp 00000000 b3:02 1241       /usr/lib/ld-linux.so.3
+b6fba000-b6fbc000 r--p 0002c000 b3:02 1241       /usr/lib/ld-linux.so.3
+b6fbc000-b6fbd000 rw-p 0002e000 b3:02 1241       /usr/lib/ld-linux.so.3
+bea17000-bea38000 rw-p 00000000 00:00 0          [stack]
+bea76000-bea77000 r-xp 00000000 00:00 0          [sigpage]
+bea77000-bea78000 r--p 00000000 00:00 0          [vvar]
+bea78000-bea79000 r-xp 00000000 00:00 0          [vdso]
+ffff0000-ffff1000 r-xp 00000000 00:00 0          [vectors]

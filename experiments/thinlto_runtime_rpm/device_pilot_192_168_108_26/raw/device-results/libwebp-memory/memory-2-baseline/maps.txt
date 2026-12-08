@@ -1,0 +1,38 @@
+004a0000-004a1000 r--p 00000000 b3:05 1416       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/bench
+004b0000-004b1000 r-xp 00000000 b3:05 1416       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/bench
+004c0000-004c1000 r--p 00000000 b3:05 1416       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/bench
+004d0000-004d1000 rw-p 00000000 b3:05 1416       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/bench
+00a90000-00abf000 rw-p 00000000 00:00 0          [heap]
+b6d82000-b6d86000 rw-p 00000000 00:00 0 
+b6d86000-b6d88000 r-xp 00000000 b3:02 1255       /usr/lib/libpthread.so.0
+b6d88000-b6d89000 r--p 00002000 b3:02 1255       /usr/lib/libpthread.so.0
+b6d89000-b6d8a000 rw-p 00003000 b3:02 1255       /usr/lib/libpthread.so.0
+b6d8a000-b6d8c000 rw-p 00000000 00:00 0 
+b6d8c000-b6da6000 r-xp 00000000 b3:02 1302       /usr/lib/libgcc_s.so.1
+b6da6000-b6da7000 rw-p 00019000 b3:02 1302       /usr/lib/libgcc_s.so.1
+b6da7000-b6df3000 r-xp 00000000 b3:02 1247       /usr/lib/libm.so.6
+b6df3000-b6df4000 r--p 0004c000 b3:02 1247       /usr/lib/libm.so.6
+b6df4000-b6df5000 rw-p 0004d000 b3:02 1247       /usr/lib/libm.so.6
+b6df5000-b6df6000 r--p 00000000 b3:05 1419       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/libs/libsharpyuv.so.0.1.0
+b6df6000-b6dfb000 r-xp 00000000 b3:05 1419       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/libs/libsharpyuv.so.0.1.0
+b6dfb000-b6dfc000 r--p 00004000 b3:05 1419       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/libs/libsharpyuv.so.0.1.0
+b6dfc000-b6dfd000 rw-p 00004000 b3:05 1419       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/libs/libsharpyuv.so.0.1.0
+b6dfd000-b6e00000 rw-p 00000000 00:00 0 
+b6e00000-b6f59000 r-xp 00000000 b3:02 1244       /usr/lib/libc.so.6
+b6f59000-b6f5b000 r--p 00159000 b3:02 1244       /usr/lib/libc.so.6
+b6f5b000-b6f5c000 rw-p 0015b000 b3:02 1244       /usr/lib/libc.so.6
+b6f5c000-b6f61000 rw-p 00000000 00:00 0 
+b6f61000-b6f6a000 r--p 00000000 b3:05 1421       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/libs/libwebp.so.7.1.9
+b6f6a000-b6fb3000 r-xp 00008000 b3:05 1421       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/libs/libwebp.so.7.1.9
+b6fb3000-b6fb4000 r--p 00050000 b3:05 1421       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/libs/libwebp.so.7.1.9
+b6fb4000-b6fb5000 rw-p 00050000 b3:05 1421       /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/bundles/libwebp/baseline/libs/libwebp.so.7.1.9
+b6fb5000-b6fb6000 rw-p 00000000 00:00 0 
+b6fc6000-b6fc8000 rw-p 00000000 00:00 0 
+b6fca000-b6ff6000 r-xp 00000000 b3:02 1241       /usr/lib/ld-linux.so.3
+b6ff6000-b6ff8000 r--p 0002c000 b3:02 1241       /usr/lib/ld-linux.so.3
+b6ff8000-b6ff9000 rw-p 0002e000 b3:02 1241       /usr/lib/ld-linux.so.3
+bebd6000-bebf7000 rw-p 00000000 00:00 0          [stack]
+bef5a000-bef5b000 r-xp 00000000 00:00 0          [sigpage]
+bef5b000-bef5c000 r--p 00000000 00:00 0          [vvar]
+bef5c000-bef5d000 r-xp 00000000 00:00 0          [vdso]
+ffff0000-ffff1000 r-xp 00000000 00:00 0          [vectors]

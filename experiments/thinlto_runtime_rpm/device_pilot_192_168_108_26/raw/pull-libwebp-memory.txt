@@ -1,0 +1,61 @@
+pulled              meminfo-after.txt	  0%	      0 B	    0KB/spulled              meminfo-after.txt	100%	   1204 B	    0KB/s
+pulled                      uname.txt	  0%	      0 B	    0KB/spulled                      uname.txt	100%	     87 B	    0KB/s
+pulled             meminfo-before.txt	  0%	      0 B	    0KB/spulled             meminfo-before.txt	100%	   1204 B	    0KB/s
+pulled                    cpuinfo.txt	  0%	      0 B	    0KB/spulled                    cpuinfo.txt	100%	   1180 B	    0KB/s
+pulled         measurement-config.txt	  0%	      0 B	    0KB/spulled         measurement-config.txt	100%	     51 B	    0KB/s
+pulled                    meminfo.txt	  0%	      0 B	    0KB/spulled                    meminfo.txt	100%	   1204 B	    0KB/s
+pulled                 stat-after.txt	  0%	      0 B	    0KB/spulled                 stat-after.txt	100%	    247 B	    0KB/s
+pulled                     status.txt	  0%	      0 B	    0KB/spulled                     status.txt	100%	   1218 B	    0KB/s
+pulled                       maps.txt	  0%	      0 B	    0KB/spulled                       maps.txt	100%	   3362 B	    0KB/s
+pulled                      smaps.txt	  0%	      0KB	    0KB/spulled                      smaps.txt	100%	     27KB	    0KB/s
+pulled               smaps_rollup.txt	  0%	      0 B	    0KB/spulled               smaps_rollup.txt	100%	    674 B	    0KB/s
+pulled                stat-before.txt	  0%	      0 B	    0KB/spulled                stat-before.txt	100%	    247 B	    0KB/s
+pulled                     stderr.log	100%	      0 B	    0KB/spulled                     stderr.log	100%	      0 B	    0KB/s
+pulled                    result.json	  0%	      0 B	    0KB/spulled                    result.json	100%	    160 B	    0KB/s
+pulled                    meminfo.txt	  0%	      0 B	    0KB/spulled                    meminfo.txt	100%	   1204 B	    0KB/s
+pulled                 stat-after.txt	  0%	      0 B	    0KB/spulled                 stat-after.txt	100%	    247 B	    0KB/s
+pulled                     status.txt	  0%	      0 B	    0KB/spulled                     status.txt	100%	   1219 B	    0KB/s
+pulled                       maps.txt	  0%	      0 B	    0KB/spulled                       maps.txt	100%	   3415 B	    0KB/s
+pulled                      smaps.txt	  0%	      0KB	    0KB/spulled                      smaps.txt	100%	     28KB	    0KB/s
+pulled               smaps_rollup.txt	  0%	      0 B	    0KB/spulled               smaps_rollup.txt	100%	    674 B	    0KB/s
+pulled                stat-before.txt	  0%	      0 B	    0KB/spulled                stat-before.txt	100%	    247 B	    0KB/s
+pulled                     stderr.log	100%	      0 B	    0KB/spulled                     stderr.log	100%	      0 B	    0KB/s
+pulled                    result.json	  0%	      0 B	    0KB/spulled                    result.json	100%	    160 B	    0KB/s
+pulled                    meminfo.txt	  0%	      0 B	    0KB/spulled                    meminfo.txt	100%	   1204 B	    0KB/s
+pulled                 stat-after.txt	  0%	      0 B	    0KB/spulled                 stat-after.txt	100%	    247 B	    0KB/s
+pulled                     status.txt	  0%	      0 B	    0KB/spulled                     status.txt	100%	   1219 B	    0KB/s
+pulled                       maps.txt	  0%	      0 B	    0KB/spulled                       maps.txt	100%	   3415 B	    0KB/s
+pulled                      smaps.txt	  0%	      0KB	    0KB/spulled                      smaps.txt	100%	     28KB	    0KB/s
+pulled               smaps_rollup.txt	  0%	      0 B	    0KB/spulled               smaps_rollup.txt	100%	    674 B	    0KB/s
+pulled                stat-before.txt	  0%	      0 B	    0KB/spulled                stat-before.txt	100%	    247 B	    0KB/s
+pulled                     stderr.log	100%	      0 B	    0KB/spulled                     stderr.log	100%	      0 B	    0KB/s
+pulled                    result.json	  0%	      0 B	    0KB/spulled                    result.json	100%	    160 B	    0KB/s
+pulled                    meminfo.txt	  0%	      0 B	    0KB/spulled                    meminfo.txt	100%	   1204 B	    0KB/s
+pulled                 stat-after.txt	  0%	      0 B	    0KB/spulled                 stat-after.txt	100%	    247 B	    0KB/s
+pulled                     status.txt	  0%	      0 B	    0KB/spulled                     status.txt	100%	   1219 B	    0KB/s
+pulled                       maps.txt	  0%	      0 B	    0KB/spulled                       maps.txt	100%	   3362 B	    0KB/s
+pulled                      smaps.txt	  0%	      0KB	    0KB/spulled                      smaps.txt	100%	     27KB	    0KB/s
+pulled               smaps_rollup.txt	  0%	      0 B	    0KB/spulled               smaps_rollup.txt	100%	    674 B	    0KB/s
+pulled                stat-before.txt	  0%	      0 B	    0KB/spulled                stat-before.txt	100%	    247 B	    0KB/s
+pulled                     stderr.log	100%	      0 B	    0KB/spulled                     stderr.log	100%	      0 B	    0KB/s
+pulled                    result.json	  0%	      0 B	    0KB/spulled                    result.json	100%	    160 B	    0KB/s
+pulled                    meminfo.txt	  0%	      0 B	    0KB/spulled                    meminfo.txt	100%	   1204 B	    0KB/s
+pulled                 stat-after.txt	  0%	      0 B	    0KB/spulled                 stat-after.txt	100%	    247 B	    0KB/s
+pulled                     status.txt	  0%	      0 B	    0KB/spulled                     status.txt	100%	   1219 B	    0KB/s
+pulled                       maps.txt	  0%	      0 B	    0KB/spulled                       maps.txt	100%	   3362 B	    0KB/s
+pulled                      smaps.txt	  0%	      0KB	    0KB/spulled                      smaps.txt	100%	     27KB	    0KB/s
+pulled               smaps_rollup.txt	  0%	      0 B	    0KB/spulled               smaps_rollup.txt	100%	    674 B	    0KB/s
+pulled                stat-before.txt	  0%	      0 B	    0KB/spulled                stat-before.txt	100%	    247 B	    0KB/s
+pulled                     stderr.log	100%	      0 B	    0KB/spulled                     stderr.log	100%	      0 B	    0KB/s
+pulled                    result.json	  0%	      0 B	    0KB/spulled                    result.json	100%	    159 B	    0KB/s
+pulled                    meminfo.txt	  0%	      0 B	    0KB/spulled                    meminfo.txt	100%	   1204 B	    0KB/s
+pulled                 stat-after.txt	  0%	      0 B	    0KB/spulled                 stat-after.txt	100%	    247 B	    0KB/s
+pulled                     status.txt	  0%	      0 B	    0KB/spulled                     status.txt	100%	   1219 B	    0KB/s
+pulled                       maps.txt	  0%	      0 B	    0KB/spulled                       maps.txt	100%	   3415 B	    0KB/s
+pulled                      smaps.txt	  0%	      0KB	    0KB/spulled                      smaps.txt	100%	     28KB	    0KB/s
+pulled               smaps_rollup.txt	  0%	      0 B	    0KB/spulled               smaps_rollup.txt	100%	    674 B	    0KB/s
+pulled                stat-before.txt	  0%	      0 B	    0KB/spulled                stat-before.txt	100%	    247 B	    0KB/s
+pulled                     stderr.log	100%	      0 B	    0KB/spulled                     stderr.log	100%	      0 B	    0KB/s
+pulled                    result.json	  0%	      0 B	    0KB/spulled                    result.json	100%	    160 B	    0KB/s
+59 file(s) pulled. 0 file(s) skipped.
+/opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208/results/libwebp-memory   71KB/s (216967 bytes in 2.979s)

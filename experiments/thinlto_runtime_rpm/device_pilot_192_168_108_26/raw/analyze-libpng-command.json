@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "/home/linhao/lss/LLD_Optimization/experiments/thinlto_runtime_rpm/benchmark/analyze_device.py",
+    "libpng",
+    "/home/linhao/lss/LLD_Optimization/experiments/thinlto_runtime_rpm/device_pilot_192_168_108_26/raw/device-results/libpng-timing",
+    "/home/linhao/lss/LLD_Optimization/experiments/thinlto_runtime_rpm/device_pilot_192_168_108_26/raw/device-results/libpng-memory",
+    "/home/linhao/lss/LLD_Optimization/experiments/thinlto_runtime_rpm/device_pilot_192_168_108_26/analysis/libpng"
+  ],
+  "sdb_exit_code": 0,
+  "host_elapsed_seconds": 0.031080913000550936
+}

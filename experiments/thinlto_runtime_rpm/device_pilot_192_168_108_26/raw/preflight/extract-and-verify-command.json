@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "sdb",
+    "-s",
+    "192.168.108.26:26101",
+    "shell",
+    "cd /opt/usr/home/owner/media/thinlto-rpm-pilot-a8d3ec5-20261208 && tar -xzf pilot_input.tar.gz && for p in libwebp libpng json-c; do for v in baseline thinlto; do (cd bundles/$p/$v && sha256sum -c SHA256SUMS >/dev/null) || exit 4; done; done; ls -lZ run_device.sh bundles/libwebp/baseline/bench; id"
+  ],
+  "exit_code": 0
+}

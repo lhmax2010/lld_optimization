@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "/home/linhao/lss/LLD_Optimization/experiments/thinlto_runtime_rpm/benchmark/analyze_device.py",
+    "json-c",
+    "/home/linhao/lss/LLD_Optimization/experiments/thinlto_runtime_rpm/device_pilot_192_168_108_26/raw/device-results/json-c-timing",
+    "/home/linhao/lss/LLD_Optimization/experiments/thinlto_runtime_rpm/device_pilot_192_168_108_26/raw/device-results/json-c-memory",
+    "/home/linhao/lss/LLD_Optimization/experiments/thinlto_runtime_rpm/device_pilot_192_168_108_26/analysis/json-c"
+  ],
+  "sdb_exit_code": 0,
+  "host_elapsed_seconds": 0.029613647000587662
+}

@@ -1,0 +1,3 @@
+-rwxrwxr-x 1 owner priv_mediastorage User::App::Shared  11596 Dec  8 17:26 bundles/libwebp/baseline/bench
+-rw-rw-r-- 1 owner priv_mediastorage User::App::Shared   3404 Dec  8 19:46 run_device.sh
+uid=5001(owner) gid=100(users) groups=100(users),29(audio),44(video),201(display),1901(log),6525(usb_device),10001(priv_externalstorage),10002(priv_externalstorage_appdata),10013(priv_tee_client),10014(priv_peripheralio),10212(priv_platform),10501(priv_camera),10502(priv_mediastorage),10503(priv_recorder),10704(priv_internet),10705(priv_network_get),10711(priv_tethering_admin),10901(priv_email),10903(priv_message_read),11103(priv_mapservice),11201(priv_appdebugging) context=User::Shell

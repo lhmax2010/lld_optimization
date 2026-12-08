@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "sdb",
+    "-s",
+    "192.168.108.26:26101",
+    "shell",
+    "id; cat /proc/device-tree/model; cat /etc/os-release; uname -a; getconf PAGESIZE; rpm -q glibc zlib libgcc libpng libjson libwebp; sha256sum /lib/ld-linux.so.3 /lib/libc.so.6; cat /proc/loadavg; cat /proc/meminfo; cat /proc/swaps; df -k /opt/usr/home/owner/media; command -v tar; command -v sha256sum; command -v timeout; command -v perf; ps -eo pid,user,stat,comm,args | grep -E \"(thinlto|bench_|run_device|cwebp|pngtest|json-c)\" | grep -v grep || true"
+  ],
+  "exit_code": 0
+}

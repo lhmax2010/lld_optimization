@@ -1,0 +1,2 @@
+set: bad -e
+sh: command: No such file or directory
