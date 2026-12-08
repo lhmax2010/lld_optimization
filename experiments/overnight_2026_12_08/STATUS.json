@@ -1,12 +1,15 @@
 {
   "date": "2026-12-08",
   "task_A": "BLOCKED_DEVICE_UNSTABLE",
-  "task_B": "IN_PROGRESS",
-  "task_C": "PENDING",
-  "task_D": "PENDING",
-  "task_E": "PENDING",
-  "task_F": "PENDING",
-  "task_G": "PENDING",
+  "task_B": "LOCAL_PAIRED_BUILD_PASS_OFFICIAL_SNAPSHOT_BLOCKED_RUNTIME_NOT_TESTED",
+  "task_C": "TARGETED_LIT_PASS_FULL_SUITE_TWO_INHERITED_FAILURES_PRODUCT_BLOCKED",
+  "task_D": "FORMAL_REVIEW_CONDITIONAL_GO_PRODUCT_BLOCKED",
+  "task_E": "ARM32_ELF_FEASIBLE_PACKAGE_EXPANSION_NO_GO",
+  "task_F": "CODEGEN_TEST_PASS_GLOBAL_TUNING_NO_GO",
+  "task_G": "BOUNDED_HOTSPOT_JOIN_PASS_OPTIMIZATION_NOT_VERIFIED",
   "device_test_performed": false,
-  "device_ip_accessed": "192.168.108.26"
+  "device_ip_accessed": "192.168.108.26",
+  "device_permission_changed": false,
+  "quickbuild_started": false,
+  "gerrit_submitted": false
 }
