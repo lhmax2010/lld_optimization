@@ -1,0 +1,39 @@
+ld.lld: error: relocation R_ARM_MOVW_ABS_NC cannot be used against symbol 'g'; recompile with -fPIC
+>>> defined in experiments/overnight_2026_12_08/task_e/raw/off.o
+>>> referenced by merge-local.ll
+>>>               experiments/overnight_2026_12_08/task_e/raw/off.o:(f1)
+
+ld.lld: error: relocation R_ARM_MOVT_ABS cannot be used against symbol 'g'; recompile with -fPIC
+>>> defined in experiments/overnight_2026_12_08/task_e/raw/off.o
+>>> referenced by merge-local.ll
+>>>               experiments/overnight_2026_12_08/task_e/raw/off.o:(f1)
+
+ld.lld: error: relocation R_ARM_MOVW_ABS_NC cannot be used against symbol 'g1'; recompile with -fPIC
+>>> defined in experiments/overnight_2026_12_08/task_e/raw/off.o
+>>> referenced by merge-local.ll
+>>>               experiments/overnight_2026_12_08/task_e/raw/off.o:(f1)
+
+ld.lld: error: relocation R_ARM_MOVT_ABS cannot be used against symbol 'g1'; recompile with -fPIC
+>>> defined in experiments/overnight_2026_12_08/task_e/raw/off.o
+>>> referenced by merge-local.ll
+>>>               experiments/overnight_2026_12_08/task_e/raw/off.o:(f1)
+
+ld.lld: error: relocation R_ARM_MOVW_ABS_NC cannot be used against symbol 'g'; recompile with -fPIC
+>>> defined in experiments/overnight_2026_12_08/task_e/raw/off.o
+>>> referenced by merge-local.ll
+>>>               experiments/overnight_2026_12_08/task_e/raw/off.o:(f2)
+
+ld.lld: error: relocation R_ARM_MOVT_ABS cannot be used against symbol 'g'; recompile with -fPIC
+>>> defined in experiments/overnight_2026_12_08/task_e/raw/off.o
+>>> referenced by merge-local.ll
+>>>               experiments/overnight_2026_12_08/task_e/raw/off.o:(f2)
+
+ld.lld: error: relocation R_ARM_MOVW_ABS_NC cannot be used against symbol 'g2'; recompile with -fPIC
+>>> defined in experiments/overnight_2026_12_08/task_e/raw/off.o
+>>> referenced by merge-local.ll
+>>>               experiments/overnight_2026_12_08/task_e/raw/off.o:(f2)
+
+ld.lld: error: relocation R_ARM_MOVT_ABS cannot be used against symbol 'g2'; recompile with -fPIC
+>>> defined in experiments/overnight_2026_12_08/task_e/raw/off.o
+>>> referenced by merge-local.ll
+>>>               experiments/overnight_2026_12_08/task_e/raw/off.o:(f2)
