@@ -38,7 +38,26 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def restore_deps():
+    """Recreate only the private Abseil projection from pinned official RPMs."""
+    expected = json.loads((HERE / "inputs/abseil-metadata.json").read_text())
+    if (DEPS / "usr/include/absl").is_dir() and (DEPS / "usr/lib/libabsl_base.so").exists():
+        return
+    DEPS.mkdir(parents=True, exist_ok=True)
+    for name in ("abseil-cpp", "abseil-cpp-devel"):
+        rpm = HERE / "inputs" / Path(expected[name]["location"]).name
+        assert sha(rpm) == expected[name]["sha256"], rpm
+        producer = subprocess.Popen(["/usr/bin/rpm2cpio", str(rpm)], stdout=subprocess.PIPE)
+        assert producer.stdout is not None
+        consumer = subprocess.run(["/usr/bin/cpio", "-idm", "--quiet"], cwd=DEPS,
+                                  stdin=producer.stdout, capture_output=True)
+        producer.stdout.close()
+        assert producer.wait() == 0 and consumer.returncode == 0, consumer.stderr
+    assert (DEPS / "usr/lib/libabsl_base.so").exists()
+
+
 def prepare():
+    restore_deps()
     original = (SOURCE / SPEC).read_text()
     assert original.count("%build\n") == 1
     changed = original.replace("%build\n", "%build\n" + COMMON, 1)
@@ -62,6 +81,8 @@ def prepare():
         for p in SOURCE.iterdir():
             if p.is_file():
                 shutil.copy2(p, top / "SOURCES" / p.name)
+        if not (top / "SOURCES/re2-20250812.tgz").exists():
+            shutil.copy2(HERE / "inputs/re2-20250812.tgz", top / "SOURCES/re2-20250812.tgz")
         (top / "SOURCES" / SPEC).write_text(changed)
         (top / "SPECS" / SPEC).write_text(changed)
         tmp = side / "var-tmp"
