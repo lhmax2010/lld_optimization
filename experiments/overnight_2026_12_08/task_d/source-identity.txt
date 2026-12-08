@@ -1,0 +1,9 @@
+official=2c661e1c3976c8108987e05049af5cafd665a18d 61ef5d31ca91025c414c748477bef0c64ddfa67c llvm: default to LLD in Clang toolchain projects
+guarded=3bf2e511e562a4b434ebe0cfffc84fb694c897f5 2c661e1c3976c8108987e05049af5cafd665a18d lld: default to RELR for compatible ARM DSOs
+ lld/ELF/Config.h                      |   3 +
+ lld/ELF/Driver.cpp                    |  50 ++++++++++++++++
+ lld/ELF/SyntheticSections.cpp         |  16 +++---
+ lld/ELF/SyntheticSections.h           |   1 +
+ lld/ELF/Writer.cpp                    |   6 ++
+ lld/test/ELF/tizen-arm-default-relr.s | 105 ++++++++++++++++++++++++++++++++++
+ 6 files changed, 174 insertions(+), 7 deletions(-)
