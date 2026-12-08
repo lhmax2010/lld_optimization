@@ -1,0 +1,14 @@
+{
+  "arm-bl-v6.s": {
+    "link_exit": 0,
+    "filecheck_exit": 1,
+    "disasm": "experiments/overnight_2026_12_08/task_c/raw/arm-bl-v6.s.same-config-parent.so:\tfile format elf32-littlearm\n\nDisassembly of section .text:\n\n00021008 <thumbfunc>:\n   21008:      \tbl\t0x222000 <farthumbfunc> @ imm = #2101236",
+    "filecheck_stderr": "CK-THUMB1-NEXT: 21008: f200 e800 blx 0x22100c <__ARMv5LongLdrPcThunk_farthumbfunc>\n                      ^\n<stdin>:6:22: note: scanning from here\n00021008 <thumbfunc>:\n                     ^\n<stdin>:7:2: note: possible intended match here\n 21008: bl 0x222000 <farthumbfunc> @ imm = #2101236\n ^\n\nInput file: <stdin>\nCheck file: experiments/ehabi_icf_fix/source/lld/test/ELF/arm-bl-v6.s\n\n-dump-input=help explains the following input dump.\n\nInput was:\n<<<<<<\n           1:  \n           2: experiments/overnight_2026_12_08/task_c/raw/arm-bl-v6.s.same-config-parent.so: file format elf32-littlearm \n           3:  \n           4: Disassembly of section .text: \n           5:  \n           6: 00021008 <thumbfunc>: \nnext:54'0                          X error: no match found\n           7:  21008: bl 0x222000 <farthumbfunc> @ imm = #2101236 \nnext:54'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nnext:54'1      ?                                                   possible intended match\n>>>>>>\n"
+  },
+  "arm-thunk-multipass-plt.s": {
+    "link_exit": 0,
+    "filecheck_exit": 1,
+    "disasm": "experiments/overnight_2026_12_08/task_c/raw/arm-thunk-multipass-plt.s.same-config-parent.so:\tfile format elf32-littlearm\n\nDisassembly of section .text:\n\n00300010 <__ARMv4PILongBXThunk_preemptible2>:\n  70000c:      \tandeq\tr0, r0, r0",
+    "filecheck_stderr": "4PILongBXThunk_preemptible2>:\n^\n\nInput file: <stdin>\nCheck file: experiments/ehabi_icf_fix/source/lld/test/ELF/arm-thunk-multipass-plt.s\n\n-dump-input=help explains the following input dump.\n\nInput was:\n<<<<<<\n            1:  \ncheck:52'0     X error: no match found\n            2: experiments/overnight_2026_12_08/task_c/raw/arm-thunk-multipass-plt.s.same-config-parent.so: file format elf32-littlearm \ncheck:52'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n            3:  \ncheck:52'0     ~\n            4: Disassembly of section .text: \ncheck:52'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n            5:  \ncheck:52'0     ~\n            6: 00300010 <__ARMv4PILongBXThunk_preemptible2>: \ncheck:52'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncheck:52'1     ?                                              possible intended match\n            7:  70000c: andeq r0, r0, r0 \ncheck:52'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~\n>>>>>>\n"
+  }
+}

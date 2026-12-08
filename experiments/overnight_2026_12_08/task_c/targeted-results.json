@@ -1,0 +1,36 @@
+{
+  "descriptors_safe": {
+    "link_exit": 0,
+    "equal_cantunwind_fold": true,
+    "equal_inline_fold": true,
+    "different_unwind_kept": true,
+    "extab_kept": true,
+    "unwind_parse_exit": 0,
+    "unwind_names_present": true
+  },
+  "descriptors_all": {
+    "link_exit": 0,
+    "equal_cantunwind_fold": true,
+    "equal_inline_fold": true,
+    "different_unwind_kept": true,
+    "extab_kept": true,
+    "unwind_parse_exit": 0,
+    "unwind_names_present": true
+  },
+  "start_offset_safe": {
+    "link_exit": 0,
+    "no_fold": true,
+    "unwind_parse_exit": 0,
+    "unwind_entries": 3
+  },
+  "start_offset_all": {
+    "link_exit": 0,
+    "no_fold": true,
+    "unwind_parse_exit": 0,
+    "unwind_entries": 3
+  },
+  "x86_safe": {
+    "link_exit": 0,
+    "unchanged_non_arm_fold": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "variant": "none",
+  "exit_code": 0,
+  "elapsed_seconds": 0.41883785300160525,
+  "sampled_peak_process_tree_rss_sum_bytes": 908640256,
+  "samples": 41,
+  "note": "5ms process-tree RSS sum; shared pages may be counted repeatedly, short peak may be missed"
+}

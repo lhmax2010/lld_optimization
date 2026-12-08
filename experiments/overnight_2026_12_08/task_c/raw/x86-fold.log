@@ -1,0 +1,2 @@
+selected section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/x86.o:(.text.first)
+  removing identical section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/x86.o:(.text.second)

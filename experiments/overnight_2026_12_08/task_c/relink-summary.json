@@ -1,0 +1,50 @@
+{
+  "metrics": {
+    "bytes": {
+      "parent": 188771544,
+      "corrected": 189124960,
+      "delta": 353416
+    },
+    "load_filesz_sum": {
+      "parent": 9012632,
+      "corrected": 9366048,
+      "delta": 353416
+    },
+    "removed_icf_sections": {
+      "parent": 30180,
+      "corrected": 26608,
+      "delta": -3572
+    },
+    "selected_icf_sections": {
+      "parent": 2519,
+      "corrected": 1755,
+      "delta": -764
+    },
+    ".text": {
+      "parent": 5757076,
+      "corrected": 6028208,
+      "delta": 271132
+    },
+    ".ARM.exidx": {
+      "parent": 200128,
+      "corrected": 227376,
+      "delta": 27248
+    },
+    ".ARM.extab": {
+      "parent": 357672,
+      "corrected": 357672,
+      "delta": 0
+    },
+    ".data.rel.ro": {
+      "parent": 631804,
+      "corrected": 650384,
+      "delta": 18580
+    }
+  },
+  "soname_needed_equal": true,
+  "export_signatures_equal": true,
+  "sha256": {
+    "parent": "ff3bc1783f80d2581b3dcf0143db40f52056ae6d4da21e34315eef29b915b842",
+    "corrected": "d47aff0d3b68083b9428435858f1d898424d4f3c740cf3ca4300fffa153058bd"
+  }
+}

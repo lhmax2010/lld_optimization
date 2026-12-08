@@ -1,0 +1,22 @@
+UnwindInformation {
+  UnwindIndexTable {
+    SectionIndex: 5
+    SectionName: .ARM.exidx
+    SectionOffset: 0x170
+    Entries [
+      Entry {
+        FunctionAddress: 0x1018C
+        FunctionName: offset_a
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x10190
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x10198
+        Model: CantUnwind
+      }
+    ]
+  }
+}

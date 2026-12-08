@@ -1,0 +1,8 @@
+{
+  "variant": "parent",
+  "exit_code": 0,
+  "elapsed_seconds": 0.6268549699998403,
+  "sampled_peak_process_tree_rss_sum_bytes": 901611520,
+  "samples": 63,
+  "note": "5ms process-tree RSS sum; shared pages may be counted repeatedly, short peak may be missed"
+}

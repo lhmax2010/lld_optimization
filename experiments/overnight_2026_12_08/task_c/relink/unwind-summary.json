@@ -1,0 +1,26 @@
+{
+  "none": {
+    "exit_code": 0,
+    "function_addresses": 29717,
+    "CantUnwind": 2629,
+    "Compact": 18758,
+    "Generic": 8330,
+    "sha256": "0e5a6c632430dc315ce732484522fab1ee51c2979653ced9e3a63a73f27aafb3"
+  },
+  "parent": {
+    "exit_code": 0,
+    "function_addresses": 25016,
+    "CantUnwind": 1677,
+    "Compact": 16547,
+    "Generic": 6792,
+    "sha256": "ce891f8ec7c434d04ee55b9ef4e58e6e1e90e3f87dc410e8d387cece45b73a3e"
+  },
+  "corrected": {
+    "exit_code": 0,
+    "function_addresses": 28422,
+    "CantUnwind": 1712,
+    "Compact": 18380,
+    "Generic": 8330,
+    "sha256": "9cb4c1c2ba410381a2f84e8e7319f2450a79b27e067ca2acc953703c77e37913"
+  }
+}

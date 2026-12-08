@@ -1,0 +1,15 @@
+--- a/lld/ELF/ICF.cpp
++++ b/lld/ELF/ICF.cpp
+@@ -249,7 +249,11 @@
+     }
+     if (rel.r_offset == 0 && type == R_ARM_PREL31 && !hasCodeReloc) {
+       auto *d = dyn_cast<Defined>(&exidx->file->getRelocTargetSym(rel));
+-      if (!d || d->section != s)
++      // ARM REL carries the PREL31 addend in the first word. An entry
++      // starting inside the section does not describe the same range as
++      // one starting at its beginning, even when unwind words match.
++      if (!d || d->section != s || d->value != 0 ||
++          (read32(ctx, exidx->content().data()) & 0x7fffffff) != 0)
+         return std::nullopt;
+       hasCodeReloc = true;
+     } else {

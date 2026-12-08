@@ -1,0 +1,12 @@
+{
+  "arm-bl-v6.s": {
+    "link_exit": 0,
+    "prepatch_sha256": "0984380464f2323c0511499d93113056725f1c6386699c24cf358a0a1f4c4a44",
+    "disasm": "experiments/overnight_2026_12_08/task_c/raw/arm-bl-v6.s.prepatch.so:\tfile format elf32-littlearm\n\nDisassembly of section .text:\n\n00021008 <thumbfunc>:\n   21008:      \tblx\t0x22100c <__ARMv5LongLdrPcThunk_farthumbfunc> @ imm = #2097152"
+  },
+  "arm-thunk-multipass-plt.s": {
+    "link_exit": 0,
+    "prepatch_sha256": "c91c593a2dd8d1bdf8caec20f4484c5ed95a9636e0b7dcdfca72d62c867e6fe0",
+    "disasm": "experiments/overnight_2026_12_08/task_c/raw/arm-thunk-multipass-plt.s.prepatch.so:\tfile format elf32-littlearm\n\nDisassembly of section .text:\n\n0070000c <__ARMv4PILongBXThunk_preemptible>:\n  70000c:      \tb\t0xd00040 <preemptible@plt> @ imm = #6291500"
+  }
+}

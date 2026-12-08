@@ -1,0 +1,4 @@
+selected section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.cant_a)
+  removing identical section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.cant_b)
+selected section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.inline_a)
+  removing identical section /home/linhao/lss/LLD_Optimization/experiments/ehabi_icf_fix/test-output/arm.o:(.text.inline_b)
