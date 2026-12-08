@@ -1,0 +1,5 @@
+path,device_sha256,g0_pss_kib,g0_private_dirty_kib,g0_code_rss_kib_sum,g0_mapped_processes,exact_static_identity,elf_text_bytes,dynsym_bytes,dynstr_bytes,relative_relocations
+/usr/share/chromium-efl/lib/libchromium-impl.so,a9bfe6fd60e1fa695904a22fef8fa02f9e79983424f08a715098926f3563b1ad,21840,5808,6940,1,True,86578112,84208,206401,933184
+/usr/share/chromium-efl/lib/libv8.so,fd40731beda6df0a259a447bea4ec5f0136a3006deab2ab436856c400be566cc,6892,320,4552,1,True,16019968,349584,1635429,29111
+/usr/lib/libgio-2.0.so.0.8000.5,d782f5fecec75b730cd6296041d3b57dc4e3856e2559d1c3e5a139070a4b96a8,1226,896,2324,41,False,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
+/usr/lib/libblkid.so.1.1.0,18706422e0a46b2eaca06e4178cfd217669b4eba33c69b18cfe6c58ae3b36a32,779,660,3616,45,False,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN
