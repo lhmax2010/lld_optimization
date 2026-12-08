@@ -1,0 +1,22 @@
+{
+  "abseil-cpp": {
+    "location": "armv7l/abseil-cpp-20250814.1-1.1.armv7l.rpm",
+    "sha256": "4715b7631e1770cea5700af0da912703b09b407511c3bd35c4492ef43abcb33a",
+    "version": {
+      "epoch": "0",
+      "ver": "20250814.1",
+      "rel": "1.1",
+      "vcs": "platform/upstream/abseil-cpp#9c39c516dca54c786ddc5da45a5a15acf41ef75e"
+    }
+  },
+  "abseil-cpp-devel": {
+    "location": "armv7l/abseil-cpp-devel-20250814.1-1.1.armv7l.rpm",
+    "sha256": "edc0e588241f1b058d04bac7949932140b422044c8f4b49b51b779162c9c607b",
+    "version": {
+      "epoch": "0",
+      "ver": "20250814.1",
+      "rel": "1.1",
+      "vcs": "platform/upstream/abseil-cpp#9c39c516dca54c786ddc5da45a5a15acf41ef75e"
+    }
+  }
+}

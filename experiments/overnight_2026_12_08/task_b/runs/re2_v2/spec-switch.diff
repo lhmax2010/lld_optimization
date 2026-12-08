@@ -1,0 +1,19 @@
+--- official/re2.spec
++++ paired/re2.spec
+@@ -46,7 +46,15 @@
+ cp %{SOURCE1001} .
+ 
+ %build
+-make %{?_smp_mflags} CXXFLAGS="$RPM_OPT_FLAGS -Wall -pthread" LDFLAGS="$LDFLAGS -Wl,--as-needed -Wl,-z,relro,-z,now" libdir=%{_libdir} prefix=%{_prefix}
++export CPLUS_INCLUDE_PATH="/var/tmp/deps/usr/include${CPLUS_INCLUDE_PATH:+:$CPLUS_INCLUDE_PATH}"
++export LIBRARY_PATH="/var/tmp/deps/usr/lib${LIBRARY_PATH:+:$LIBRARY_PATH}"
++export PKG_CONFIG_PATH="/var/tmp/deps/usr/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
++export LDFLAGS="$LDFLAGS -L/var/tmp/deps/usr/lib -Wl,--thinlto-jobs=1"
++RE2_LTO_FLAGS=
++%if 0%{?thinlto_experiment}
++RE2_LTO_FLAGS=-flto=thin
++%endif
++make %{?_smp_mflags} CXXFLAGS="$RPM_OPT_FLAGS -Wall -pthread $RE2_LTO_FLAGS" LDFLAGS="$LDFLAGS -Wl,--as-needed -Wl,-z,relro,-z,now $RE2_LTO_FLAGS" libdir=%{_libdir} prefix=%{_prefix}
+ 
+ %install
+ make DESTDIR=$RPM_BUILD_ROOT libdir=%{_libdir} prefix=%{_prefix} install

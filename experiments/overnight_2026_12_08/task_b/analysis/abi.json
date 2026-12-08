@@ -1,0 +1,15 @@
+{
+  "soname": true,
+  "needed": true,
+  "exported_symbols": false,
+  "has_gnu_relro": true,
+  "has_exec_stack": true,
+  "has_wx_load": true,
+  "has_textrel": true,
+  "machine": true,
+  "exported_symbols_name_type_bind_visibility_equal": true,
+  "exported_symbols_count": {
+    "baseline": 82,
+    "thinlto": 82
+  }
+}

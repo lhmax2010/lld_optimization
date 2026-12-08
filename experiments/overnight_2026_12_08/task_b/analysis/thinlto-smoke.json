@@ -1,0 +1,7 @@
+{
+  "variant": "thinlto",
+  "exit_code": 0,
+  "stdout": "matches=1000\n",
+  "stderr": "",
+  "command": "armv7l-tizen-linux-gnueabi-clang++ -std=c++17 -Os -fno-lto -I/home/abuild/rpmbuild/BUILD/re2 -I/var/tmp/deps/usr/include -L/var/tmp/lib -L/var/tmp/deps/usr/lib /var/tmp/re2_smoke.cc -lre2 -o /var/tmp/re2_smoke && LD_LIBRARY_PATH=/var/tmp/lib:/var/tmp/deps/usr/lib /usr/bin/qemu-arm-static -L / /var/tmp/re2_smoke"
+}

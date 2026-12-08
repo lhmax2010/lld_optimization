@@ -1,0 +1,5606 @@
+UnwindInformation {
+  UnwindIndexTable {
+    SectionIndex: 7
+    SectionName: .ARM.exidx
+    SectionOffset: 0x594C
+    Entries [
+      Entry {
+        FunctionAddress: 0x14E98
+        FunctionName: call_weak_fn
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x150A8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x150D2
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x151BA
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x151DC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1521C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7184
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x15310
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x71A0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x15630
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x71C4
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x15660
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x157C4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x157E2
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x71DC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x158C0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x158FA
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1596C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x71F8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x15A34
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x15AB2
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x721C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x15AC8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x15B0C
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x15C18
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x15CC4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x15D52
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x07      ; vsp = vsp + 32
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x15E1A
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x15EC0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x15EFA
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x15F46
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x15FC6
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x16054
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0x84 0x08 ; pop {r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1609C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x05      ; vsp = vsp + 24
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1612C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x08      ; vsp = vsp + 36
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x161A4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x16208
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0x84 0x08 ; pop {r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x16256
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x162A0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x05      ; vsp = vsp + 24
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x163B4
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7234
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x164C4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x164D6
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x05      ; vsp = vsp + 24
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x16660
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x16690
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x167A4
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7250
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x167F8
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x16824
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x12      ; vsp = vsp + 76
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x168E0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7268
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x16D38
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x16D6C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7298
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x16D9C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x72B0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x16F30
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x72EC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x17036
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x730C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x17148
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x07      ; vsp = vsp + 32
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1717C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7330
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x17284
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x17290
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x734C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x173E4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x173E8
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x173F0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0x84 0x08 ; pop {r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1740E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x17454
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x17476
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x17498
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7380
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x174C0
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x174F2
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7398
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1758E
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x73C8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x175D4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x175F4
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x73F0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x17688
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x176BA
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x176EC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1770C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x17714
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x17720
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0x84 0x08 ; pop {r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x17736
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x06      ; vsp = vsp + 28
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1785E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1789A
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x178BA
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x02      ; vsp = vsp + 12
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x179D2
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x179E0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x05      ; vsp = vsp + 24
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x17A50
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x04      ; vsp = vsp + 20
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x17B78
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x17B84
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x740C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x17EC8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x17FB0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x180A4
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7428
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x181DC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7458
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x181F4
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7470
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1823A
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x18260
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x18304
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7488
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x185B4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x08      ; vsp = vsp + 36
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x18678
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x05      ; vsp = vsp + 24
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x186FC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1871C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0x84 0x08 ; pop {r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x18760
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x187A6
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x187DC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x74B0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x18944
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x18988
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x74D4
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x18ACC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x74F8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x18B0C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7520
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x18CCC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x18CFA
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7554
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x18D16
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x18D60
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x18DAA
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x18DC0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x756C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x18E44
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x18E48
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x759C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x19140
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x19144
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x75E8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x19444
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x19448
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7634
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x19754
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x19758
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7688
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x19A40
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x19A44
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x76D8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x19D98
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x19D9C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7724
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1A0F4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1A0F8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7770
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1A3F0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1A3F4
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x77C0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1A6E4
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7810
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1A830
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7838
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1A8B0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7860
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1A9A4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1AA0A
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x1AA24
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x0A      ; vsp = vsp + 44
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1AB44
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1ABA0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7884
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1ABB8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x789C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1AE58
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0x84 0x08 ; pop {r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1AE9C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1AEB8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x790C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1AEFC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0x84 0x08 ; pop {r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1AF18
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1AFA6
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0x84 0x08 ; pop {r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1AFC4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B00A
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x02      ; vsp = vsp + 12
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B0A2
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B0E4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B138
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B1C2
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B20C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B27A
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7924
+        Model: Compact
+        PersonalityIndex: 1
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xC9 0x82 ; pop {d8, d9, d10}
+          0x00      ; vsp = vsp + 4
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B3A2
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B3D4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B440
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B4F4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B504
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7930
+        Model: Compact
+        PersonalityIndex: 1
+        Opcodes [
+          0x09      ; vsp = vsp + 40
+          0xC9 0x82 ; pop {d8, d9, d10}
+          0x00      ; vsp = vsp + 4
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B63C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x02      ; vsp = vsp + 12
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B6C0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x05      ; vsp = vsp + 24
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B6F0
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x1B6FC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0x84 0x08 ; pop {r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B714
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x0E      ; vsp = vsp + 60
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B854
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B874
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x05      ; vsp = vsp + 24
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B8A8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1B8DC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x793C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1B980
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7958
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1BA14
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7974
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1BACC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1BADC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1BC0C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1BC8C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1BCC0
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x1BCCC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x06      ; vsp = vsp + 28
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1BE30
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1BE68
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7994
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1BEA4
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x79AC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1BEE4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1BF28
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1BF42
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x79C4
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1BFA6
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1BFBC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x79DC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1C088
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7A00
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1C10C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1C154
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7A18
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1C21C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7A40
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1C2D0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1C2E2
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1C302
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x1C31C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1C37C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1C3B2
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1C3E8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1C448
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1C47E
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7A5C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1C532
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7A80
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1C5D8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1C5FE
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1C670
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7A9C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1C8D0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7AC0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1CBA8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7AE4
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1CEE0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1CEFA
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7B20
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1CFAC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7B3C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1D228
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7B64
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1D2C0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7B94
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1D306
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1D326
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1D360
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1D3E8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1D4DC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1D50E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1D550
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7BBC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1D7E4
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7BDC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1DD18
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1DD4E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1DD86
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1DDA6
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x04      ; vsp = vsp + 20
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1DEEE
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x1DF12
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7C64
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1DF5A
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1DF8E
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7C7C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1E034
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1E0DA
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x1E1B8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7CA0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1E2BE
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1E30C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7CEC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1E33A
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1E362
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7D04
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1E3D4
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7D24
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1E466
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x1E4A8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7D40
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1E4EC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7D58
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1E634
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7D80
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1E65C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7D98
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1E6BA
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7DB8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1E6EC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1E760
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7DD0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1E79E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1E80E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1E82C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1E85A
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7DE8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1E8CE
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x1E920
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7E00
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1EA68
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7E1C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1ECAC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1ECE2
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x06      ; vsp = vsp + 28
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1EDB8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x02      ; vsp = vsp + 12
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1EEB0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7E5C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1F0CC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1F0FC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1F12E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1F1AC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7EBC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1F2C8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7EEC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1F3B4
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x1F3F8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x02      ; vsp = vsp + 12
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1F540
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1F59C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1F5CC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7F08
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1F700
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1F740
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x02      ; vsp = vsp + 12
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1F944
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1F9BC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7F2C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1FC34
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7F50
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x1FEE4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x1FF20
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x7F78
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x20454
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2047C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x204A2
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x204B6
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8044
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x204C8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x204EE
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x204F8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x805C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x205AC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8090
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x205F2
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x20614
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x80B8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x206A8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x206DA
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2070C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x20758
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x80D4
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x207C4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x207E0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x80EC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2085C
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x208D0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8108
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x20AAC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x20AF0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x20B98
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x20C8C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x20D3C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x20DB0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x20E34
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x20E8A
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x20EB4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x20F1A
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x20F78
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8124
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x210B0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x21118
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8140
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21168
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8158
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21194
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x211AA
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x211CC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8170
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21298
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x818C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x212EA
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x81A4
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21374
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x81BC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21424
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2145C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x81D8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x214A6
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x81F8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x214F0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8210
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21584
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x215CC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8234
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2165C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8250
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21690
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8270
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x216C4
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8290
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x216F8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x82B0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21780
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x82D0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x218A0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x82FC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21938
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8318
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21960
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x21964
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8330
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21B1C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x21B64
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8354
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21B94
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x21BA2
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x21BBA
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x836C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21BCC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x21BF2
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x21C12
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8384
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21C2E
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x21C34
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x839C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21CE8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x83D0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21D2E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x21D50
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x83F8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x21DE4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x21E16
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x21E48
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x21EA8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x21EFE
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x21F26
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x21F5A
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x21FBC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2200C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8414
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x22030
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x22070
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x220A8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x220D6
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x221AC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x22200
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x842C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x22234
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2227C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8454
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2244C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x22490
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x22538
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2262C
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x22662
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x226C0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8470
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x226E0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8488
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x22768
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x84A0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x22864
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x84C4
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x228DC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x84E0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x22DE4
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8564
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x22DFC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x04      ; vsp = vsp + 20
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x22E70
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x22E8A
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x22EB8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x22EE6
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x22F14
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x22F3C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x857C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x230CC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x85B4
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x23110
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x85CC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x232D6
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x232FC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x85F0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x23390
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x860C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x23514
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0x84 0x08 ; pop {r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23530
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23560
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8650
+        Model: Compact
+        PersonalityIndex: 1
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xC9 0x82 ; pop {d8, d9, d10}
+          0x00      ; vsp = vsp + 4
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23688
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x236F2
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x237B4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23870
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23920
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23980
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23990
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x865C
+        Model: Compact
+        PersonalityIndex: 1
+        Opcodes [
+          0x05      ; vsp = vsp + 24
+          0xC9 0x82 ; pop {d8, d9, d10}
+          0x00      ; vsp = vsp + 4
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23ABC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x02      ; vsp = vsp + 12
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23B40
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23B64
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x0A      ; vsp = vsp + 44
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23C98
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23CC0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8668
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x23DA4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23E18
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23EC4
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8684
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x23EDE
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23F22
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23F6E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x23FA0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24018
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2406E
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x869C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x240DA
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24134
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x02      ; vsp = vsp + 12
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x241BA
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x04      ; vsp = vsp + 20
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24220
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24268
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x242B4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24330
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2437A
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x04      ; vsp = vsp + 20
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x243FE
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24460
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x244F4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24674
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2472C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x04      ; vsp = vsp + 20
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x247F4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2486E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2494E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x08      ; vsp = vsp + 36
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24A20
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24B3E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24BC6
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24BE8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24D94
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x02      ; vsp = vsp + 12
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24E2A
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24E70
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x02      ; vsp = vsp + 12
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24EAC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24F00
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24F88
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x24FD2
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x25040
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x250A0
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x25116
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2514C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x86B4
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x251A0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x04      ; vsp = vsp + 20
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x25428
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x25558
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x25580
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x256AE
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x25788
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x257D8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x86CC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x25A6C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x25A94
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x870C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x25D8C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x25DF8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x04      ; vsp = vsp + 20
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x26098
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x876C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x26138
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x26146
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x02      ; vsp = vsp + 12
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x26304
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x26370
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x02      ; vsp = vsp + 12
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x26570
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8788
+        Model: Compact
+        PersonalityIndex: 1
+        Opcodes [
+          0xB2 0x8D 0x01 ; vsp = vsp + 1080
+          0xC9 0x81 ; pop {d8, d9}
+          0x00      ; vsp = vsp + 4
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2682E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x26860
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8798
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x26AE0
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x26D9E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x02      ; vsp = vsp + 12
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x26E2C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x26E74
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x02      ; vsp = vsp + 12
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x26EAE
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x26EFE
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x26F7A
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x26FC4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2702E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x27070
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x270E8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2713E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x04      ; vsp = vsp + 20
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x271F8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2726E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x02      ; vsp = vsp + 12
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x272DE
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x04      ; vsp = vsp + 20
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x273B4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2744C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x02      ; vsp = vsp + 12
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x274EA
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2750C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x27590
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x27604
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x276C8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x27700
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x27744
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x87B8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x277BC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x87CC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x27AE0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8864
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x27B4A
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8878
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x27BB0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x888C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x27C00
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x88A0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x27CA0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x27CBA
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x88C0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x27CEA
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x27D04
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x88D8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x27DC0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x27DDA
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x27E00
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x88F4
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x27EEC
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x27EFA
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x27F16
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x27F24
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8910
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x27FA8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x27FC6
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2800E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0x84 0x08 ; pop {r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x28030
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8930
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x28188
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0x84 0x08 ; pop {r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x281A8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x28208
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8968
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x28308
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x28348
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8984
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x28BF0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8A10
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x28D08
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8A38
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x28EE4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x26      ; vsp = vsp + 156
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x28F84
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8A74
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2900C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8A8C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x29188
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x291F0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8AA8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x29220
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2923C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x0F      ; vsp = vsp + 64
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2931C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x29336
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x2933E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0x84 0x08 ; pop {r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x29360
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x297F0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8AC0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x29802
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x29828
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x29848
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8AD8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2985A
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x29880
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x298A0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2997C
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x29980
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x29A10
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8AF0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x29B44
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x29C44
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x29C64
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x29C7C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8B18
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x29D10
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x29D14
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8B30
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x29DE8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8B68
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x29EA4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x29ECC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8BA0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x29FC8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2A028
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8BBC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2A050
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8BD4
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2A0EC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2A10A
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8BF8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2A2C2
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0x84 0x08 ; pop {r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2A30A
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8C50
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2A33E
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8C68
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2A376
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8C80
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2A39E
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8C98
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2A402
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8CB8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2A42C
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x2A488
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8CD0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2A5D0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8CF8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2A710
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2A740
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2A76C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8D1C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2A848
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8D3C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2A8BC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8D54
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2A934
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x2A960
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8D6C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2A9D8
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x2AA04
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8D84
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2AA6E
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8DA0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2AB60
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2ABEA
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2AC02
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x04      ; vsp = vsp + 20
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2ADCE
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2ADF4
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x2AE2C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2AF02
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8DBC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2B048
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2B0BC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2B140
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x2B17E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2B1E0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2B204
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2B21E
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x2B240
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8DEC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2B284
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x2B294
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8E04
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2B33C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8E20
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2B380
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2B3B4
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8E38
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2B420
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8E54
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2B474
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8E70
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2B4AE
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x2B4BE
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2B508
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8E98
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2B54C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2B5A8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8EB0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2B608
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2B6A2
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2B6EE
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2B71C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2B72C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2B85C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2B8DC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2B910
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x06      ; vsp = vsp + 28
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2BA74
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2BAAC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2BB9C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2BC9E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2BCB4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2BD14
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2BD4C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2BDFC
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2BE22
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2BE56
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2BEA2
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2BEF2
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x03      ; vsp = vsp + 16
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2BF26
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2BF76
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2BF98
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAE      ; pop {r4, r5, r6, r7, r8, r9, r10, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2C008
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2C03E
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8EC8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2C05A
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2C086
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2C0A2
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2C0E0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8EE0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2C130
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2C1B4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2C1CA
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x2C1E8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8EF8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2C448
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2C4A8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8F64
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2C5F8
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0x84 0x08 ; pop {r7, lr}
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2C60C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8F94
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2C858
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2C872
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2C88C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2C8C2
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8FDC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2C902
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x8FFC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2C928
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2C980
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2C9B0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2CA1C
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x2CA38
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2CAE0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2CB24
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAF      ; pop {r4, r5, r6, r7, r8, r9, r10, fp, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2CB94
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x9010
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2CEB8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x9050
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2D038
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x9070
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2D138
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x07      ; vsp = vsp + 32
+          0xAC      ; pop {r4, r5, r6, r7, r8, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2D1F4
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x9090
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2D2F0
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x90B8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2D3F4
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2D410
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x90D4
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2D438
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2D440
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x90EC
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2D488
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x9104
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2D654
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2D744
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x9138
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2D92C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2D946
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2D94C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x9178
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2D994
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xB0      ; finish
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2D9A8
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x9190
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2DB34
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x91D0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2DE8C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x9234
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2DEDA
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x9254
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2DF16
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2DF30
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x2DF5E
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x926C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2E012
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x92A0
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2E058
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x08 ; pop {r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2E078
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x92C8
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2E10C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2E13E
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2E170
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x92E4
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2E340
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2E384
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAB      ; pop {r4, r5, r6, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2E42C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x00      ; vsp = vsp + 4
+          0xAD      ; pop {r4, r5, r6, r7, r8, r9, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2E520
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x9300
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2E5C4
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x931C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2E69C
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x9338
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2EA58
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x01      ; vsp = vsp + 8
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2EAF0
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x84 0x0B ; pop {r4, r5, r7, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2EB0A
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x9384
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2EB3C
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0x07      ; vsp = vsp + 32
+          0xA8      ; pop {r4, lr}
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2EB74
+        Model: Compact (Inline)
+        PersonalityIndex: 0
+        Opcodes [
+          0xAA      ; pop {r4, r5, r6, lr}
+          0xB0      ; finish
+          0xB0      ; finish
+        ]
+      }
+      Entry {
+        FunctionAddress: 0x2EBA8
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x2EBBC
+        ExceptionHandlingTable: .ARM.extab
+        TableEntryAddress: 0x939C
+        Model: Generic
+        PersonalityRoutineAddress: 0x2EEC0
+      }
+      Entry {
+        FunctionAddress: 0x2EDC4
+        FunctionName: _init
+        Model: CantUnwind
+      }
+      Entry {
+        FunctionAddress: 0x2EDD8
+        Model: CantUnwind
+      }
+    ]
+  }
+}
+EHFrameHeader {
+  Address: 0x13e88
+  Offset: 0x13e88
+  Size: 0xc
+  Corresponding Section: .eh_frame_hdr
+  Header {
+    version: 1
+    eh_frame_ptr_enc: 0x1b
+    fde_count_enc: 0x3
+    table_enc: 0x3b
+    eh_frame_ptr: 0x13e94
+    fde_count: 0
+  }
+}
+.eh_frame section at offset 0x13e94 address 0x13e94:
+  [0x13e94] CIE length=0
+    version: 0
+    augmentation: 
+    code_alignment_factor: 0
+    data_alignment_factor: 0
+    return_address_register: 0
+
+    Program:
+

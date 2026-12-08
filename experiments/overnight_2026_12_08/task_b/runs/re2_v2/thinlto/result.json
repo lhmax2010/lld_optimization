@@ -1,0 +1,24 @@
+{
+  "package": "re2",
+  "variant": "thinlto",
+  "exit_code": 0,
+  "elapsed_seconds": 28.497925661999034,
+  "peak_process_tree_rss_sum_bytes": 202571776,
+  "rpms": [
+    {
+      "path": "rpmbuild/RPMS/armv7l/libre2-20250812-1.armv7l.rpm",
+      "bytes": 900400,
+      "sha256": "4e87c1efba7eefe7adeef224d2d6453745c5abd6db2fe1011228fb9ef722de8f"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/re2-debugsource-20250812-1.armv7l.rpm",
+      "bytes": 6692,
+      "sha256": "15e843d32761dacaaa181b18facf6a35e38946aaa9f6ba1c08a2f57eaa82e05d"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/re2-devel-20250812-1.armv7l.rpm",
+      "bytes": 22272,
+      "sha256": "f38d4aa8feed6078813351df64dafccaafc8c4c2053dc56dd2a5e6f23c17212a"
+    }
+  ]
+}

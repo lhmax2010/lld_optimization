@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "exit_code": 0,
+    "lines": 5606,
+    "cant_unwind_count": 50,
+    "generic_count": 221,
+    "compact_count": 391
+  },
+  "thinlto": {
+    "exit_code": 0,
+    "lines": 3423,
+    "cant_unwind_count": 51,
+    "generic_count": 173,
+    "compact_count": 203
+  }
+}
