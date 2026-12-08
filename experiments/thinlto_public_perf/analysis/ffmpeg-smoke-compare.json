@@ -1,0 +1,56 @@
+{
+  "baseline": {
+    "ftyp": {
+      "bytes": 28,
+      "sha256": "eca37c7c34a073810c6a56f60a5c2f441296baeec0c500ed6c05e3b67e4c3a70"
+    },
+    "free": {
+      "bytes": 8,
+      "sha256": "682c8224fbe33872b9478aa45480091d833f099209d319a3f3216c7db13979ef"
+    },
+    "mdat": {
+      "bytes": 192070,
+      "sha256": "6714b0416813f0d0b1501ea6721a36f785e6f66f6befe6605e7a4fefa805b214"
+    },
+    "moov": {
+      "bytes": 3038,
+      "sha256": "55a72e6e438f9cfa23a610575549dca6e98fe1e16a6e5c7792aa37bb3234454d"
+    }
+  },
+  "thinlto": {
+    "ftyp": {
+      "bytes": 28,
+      "sha256": "eca37c7c34a073810c6a56f60a5c2f441296baeec0c500ed6c05e3b67e4c3a70"
+    },
+    "free": {
+      "bytes": 8,
+      "sha256": "682c8224fbe33872b9478aa45480091d833f099209d319a3f3216c7db13979ef"
+    },
+    "mdat": {
+      "bytes": 192070,
+      "sha256": "6714b0416813f0d0b1501ea6721a36f785e6f66f6befe6605e7a4fefa805b214"
+    },
+    "moov": {
+      "bytes": 3038,
+      "sha256": "c9778bae3c38a086efe5351713634857d9582cd53d788744907af3ff8f2b8aab"
+    }
+  },
+  "byte_diff_offsets": [
+    192128,
+    192129,
+    192132,
+    192133,
+    192244,
+    192245,
+    192248,
+    192249,
+    192380,
+    192381,
+    192384,
+    192385
+  ],
+  "decoded_wav_sha256": {
+    "baseline": "0679f24452a03cc7205512e509e09df92dd5a7bea57ef6bc320e709deb1c9230",
+    "thinlto": "0679f24452a03cc7205512e509e09df92dd5a7bea57ef6bc320e709deb1c9230"
+  }
+}

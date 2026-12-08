@@ -1,0 +1,523 @@
+From: tizenrobot <tizenrobot@noreply.tizen.org>
+Date: Thu, 1 Oct 2026 00:04:02 +0000
+Subject: Raw diff 5144b2b..8f69683
+
+Raw diff between tag '5144b2b' and
+commit '8f69683'
+---
+ ffbuild/pkgconfig_generate.sh |  2 +-
+ libavcodec/Makefile           |  1 +
+ libavcodec/codec_par.h        |  5 ++++
+ libavcodec/mpegvideo_parser.c |  3 +++
+ libavcodec/packet.c           |  3 +++
+ libavcodec/packet.h           |  3 +++
+ libavformat/Makefile          |  4 +++
+ libavformat/asfdec_f.c        | 34 ++++++++++++++++++++++++++
+ libavformat/asfdec_o.c        |  5 ++++
+ libavformat/avidec.c          | 13 ++++++++++
+ libavformat/demux.c           | 21 ++++++++++++++++
+ libavformat/matroskadec.c     | 57 +++++++++++++++++++++++++++++++++++++++++++
+ libavformat/mov.c             | 11 +++++++++
+ libavformat/movenc.c          | 34 ++++++++++++++++++++++++++
+ libavformat/utils.c           |  5 ++++
+ 15 files changed, 200 insertions(+), 1 deletion(-)
+
+diff --git a/ffbuild/pkgconfig_generate.sh b/ffbuild/pkgconfig_generate.sh
+index fc6af774..cf9f8ddf 100755
+--- a/ffbuild/pkgconfig_generate.sh
++++ b/ffbuild/pkgconfig_generate.sh
+@@ -40,7 +40,7 @@ Requires.private: $($shared && echo $requires)
+ Conflicts:
+ Libs: -L\${libdir} $rpath -l${fullname#lib} $($shared || echo $libs)
+ Libs.private: $($shared && echo $libs)
+-Cflags: -I\${includedir}
++Cflags: -I\${includedir} -DTIZEN_FEATURE_LIBAV
+ EOF
+ 
+ mkdir -p doc/examples/pc-uninstalled
+diff --git a/libavcodec/Makefile b/libavcodec/Makefile
+index fb22541f..6eff02bf 100644
+--- a/libavcodec/Makefile
++++ b/libavcodec/Makefile
+@@ -25,6 +25,7 @@ HEADERS = ac3_parser.h                                                  \
+           version_major.h                                               \
+           videotoolbox.h                                                \
+           vorbis_parser.h                                               \
++          packet_internal.h                                             \
+ 
+ OBJS = ac3_parser.o                                                     \
+        adts_parser.o                                                    \
+diff --git a/libavcodec/codec_par.h b/libavcodec/codec_par.h
+index 64b01f7e..1c730367 100644
+--- a/libavcodec/codec_par.h
++++ b/libavcodec/codec_par.h
+@@ -212,6 +212,11 @@ typedef struct AVCodecParameters {
+      * Audio only. Number of samples to skip after a discontinuity.
+      */
+     int seek_preroll;
++
++#ifdef TIZEN_FEATURE_LIBAV
++    int i_frame_number;
++    int stts_count;
++#endif /* TIZEN_FEATURE_LIBAV */
+ } AVCodecParameters;
+ 
+ /**
+diff --git a/libavcodec/mpegvideo_parser.c b/libavcodec/mpegvideo_parser.c
+index 663399a9..c07af851 100644
+--- a/libavcodec/mpegvideo_parser.c
++++ b/libavcodec/mpegvideo_parser.c
+@@ -239,6 +239,9 @@ static void mpegvideo_extract_headers(AVCodecParserContext *s,
+ 
+     if (avctx->codec_id == AV_CODEC_ID_MPEG2VIDEO && bit_rate && bit_rate != 0x3FFFF) {
+         avctx->rc_max_rate = 400LL*bit_rate;
++#ifdef __TIZEN__
++        avctx->bit_rate = 400LL*bit_rate;
++#endif
+     }
+     if (bit_rate &&
+         ((avctx->codec_id == AV_CODEC_ID_MPEG1VIDEO && bit_rate != 0x3FFFF) || vbv_delay != 0xFFFF)) {
+diff --git a/libavcodec/packet.c b/libavcodec/packet.c
+index 2d1f2829..a2211c31 100644
+--- a/libavcodec/packet.c
++++ b/libavcodec/packet.c
+@@ -48,6 +48,9 @@ void av_init_packet(AVPacket *pkt)
+     pkt->opaque               = NULL;
+     pkt->opaque_ref           = NULL;
+     pkt->time_base            = av_make_q(0, 1);
++#ifdef TIZEN_FEATURE_LIBAV
++    pkt->is_mux = 0;
++#endif /* TIZEN_FEATURE_LIBAV */
+ }
+ #endif
+ 
+diff --git a/libavcodec/packet.h b/libavcodec/packet.h
+index 55389a95..7bac8d68 100644
+--- a/libavcodec/packet.h
++++ b/libavcodec/packet.h
+@@ -570,6 +570,9 @@ typedef struct AVPacket {
+     int64_t duration;
+ 
+     int64_t pos;                            ///< byte position in stream, -1 if unknown
++#ifdef TIZEN_FEATURE_LIBAV
++    int is_mux;
++#endif /* TIZEN_FEATURE_LIBAV */
+ 
+     /**
+      * for some private data of the user
+diff --git a/libavformat/Makefile b/libavformat/Makefile
+index ab5551a7..fc4db3e0 100644
+--- a/libavformat/Makefile
++++ b/libavformat/Makefile
+@@ -5,6 +5,10 @@ HEADERS = avformat.h                                                    \
+           avio.h                                                        \
+           version.h                                                     \
+           version_major.h                                               \
++          os_support.h                                                  \
++          internal.h                                                    \
++          movenc.h                                                      \
++          movenccenc.h
+ 
+ OBJS = allformats.o         \
+        avformat.o           \
+diff --git a/libavformat/asfdec_f.c b/libavformat/asfdec_f.c
+index c9010179..aa39aa88 100644
+--- a/libavformat/asfdec_f.c
++++ b/libavformat/asfdec_f.c
+@@ -40,6 +40,10 @@
+ #include "asf.h"
+ #include "asfcrypt.h"
+ 
++#ifdef __TIZEN__
++#include <time.h>
++#endif
++
+ typedef struct ASFPayload {
+     uint8_t type;
+     uint16_t size;
+@@ -274,6 +278,31 @@ finish:
+     avio_seek(s->pb, off + len, SEEK_SET);
+ }
+ 
++#ifdef __TIZEN__
++static void asf_set_create_time(AVFormatContext *s, uint64_t create_time)
++{
++    struct tm tmbuf;
++    struct tm *tm;
++    char buf[64];
++    time_t creation_time = create_time;
++
++    // creation date is in 100 ns units from 1 Jan 1601, conversion to s
++    creation_time /= 10000000;
++    // there are 11644473600 seconds between 1 Jan 1601 and 1 Jan 1970
++    creation_time -= 11644473600;
++    tm = gmtime_r(&creation_time, &tmbuf);
++    if (tm) {
++        if (!strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", tm))
++            buf[0] = '\0';
++    } else
++        buf[0] = '\0';
++    if (buf[0]) {
++        if (av_dict_set(&s->metadata, "creation_time", buf, 0) < 0)
++            av_log(s, AV_LOG_WARNING, "av_dict_set failed.\n");
++    }
++}
++#endif
++
+ static int asf_read_file_properties(AVFormatContext *s)
+ {
+     ASFContext *asf = s->priv_data;
+@@ -282,6 +311,9 @@ static int asf_read_file_properties(AVFormatContext *s)
+     ff_get_guid(pb, &asf->hdr.guid);
+     asf->hdr.file_size   = avio_rl64(pb);
+     asf->hdr.create_time = avio_rl64(pb);
++#ifdef __TIZEN__
++    asf_set_create_time(s, asf->hdr.create_time);
++#endif
+     avio_rl64(pb);                               /* number of packets */
+     asf->hdr.play_time   = avio_rl64(pb);
+     asf->hdr.send_time   = avio_rl64(pb);
+@@ -328,8 +360,10 @@ static int asf_read_stream_properties(AVFormatContext *s, int64_t size)
+ 
+     if (!(asf->hdr.flags & 0x01)) { // if we aren't streaming...
+         int64_t fsize = avio_size(pb);
++#ifndef __TIZEN__
+         if (fsize <= 0 || (int64_t)asf->hdr.file_size <= 0 ||
+             FFABS(fsize - (int64_t)asf->hdr.file_size) < FFMIN(fsize, asf->hdr.file_size)/20)
++#endif
+             st->duration = asf->hdr.play_time /
+                        (10000000 / 1000) - start_time;
+     }
+diff --git a/libavformat/asfdec_o.c b/libavformat/asfdec_o.c
+index dd187e60..284c4025 100644
+--- a/libavformat/asfdec_o.c
++++ b/libavformat/asfdec_o.c
+@@ -1671,6 +1671,11 @@ static int asf_read_header(AVFormatContext *s)
+         }
+     }
+ 
++#ifdef __TIZEN__
++    /*Bug fix of getting metadata Fail. Get Code from libav 11.4*/
++    ff_metadata_conv(&s->metadata, NULL, ff_asf_metadata_conv);
++#endif
++
+     return 0;
+ 
+ failed:
+diff --git a/libavformat/avidec.c b/libavformat/avidec.c
+index 81a0ae31..c006a74b 100644
+--- a/libavformat/avidec.c
++++ b/libavformat/avidec.c
+@@ -1679,12 +1679,25 @@ static int avi_read_idx1(AVFormatContext *s, int size)
+         // switch to non-interleaved to get correct timestamps
+         if (last_pos == pos)
+             avi->non_interleaved = 1;
++#ifdef __TIZEN__
++        //[DF170418-00597] issue fix
++        if (last_idx != pos && len < avi->fsize) {
++            av_add_index_entry(st, pos, ast->cum_len, len, 0,
++                               (flags & AVIIF_INDEX) ? AVINDEX_KEYFRAME : 0);
++            last_idx= pos;
++        }
++        if (len < avi->fsize)
++            ast->cum_len += get_duration(ast, len);
++	  else
++            av_log(s, AV_LOG_TRACE, "invalid len : fsize=%lld i=%d len=%d \n", avi->fsize, i, len);
++#else
+         if (last_idx != pos && len) {
+             av_add_index_entry(st, pos, ast->cum_len, len, 0,
+                                (flags & AVIIF_INDEX) ? AVINDEX_KEYFRAME : 0);
+             last_idx= pos;
+         }
+         ast->cum_len += get_duration(ast, len);
++#endif
+         last_pos      = pos;
+         anykey       |= flags&AVIIF_INDEX;
+     }
+diff --git a/libavformat/demux.c b/libavformat/demux.c
+index 05272653..18e88f76 100644
+--- a/libavformat/demux.c
++++ b/libavformat/demux.c
+@@ -2969,6 +2969,26 @@ int avformat_find_stream_info(AVFormatContext *ic, AVDictionary **options)
+                     av_reduce(&st->avg_frame_rate.num, &st->avg_frame_rate.den,
+                               best_fps, 12 * 1001, INT_MAX);
+             }
++
++#ifdef __TIZEN__ //code from ffmpeg 6.0 to fix wrong fps.
++            if (!st->r_frame_rate.num) {
++                int ticks_per_frame = (sti->codec_desc &&
++                                    (sti->codec_desc->props & AV_CODEC_PROP_FIELDS)) ? 2 : 1;
++                AVRational time_base = avctx->framerate.num ? av_inv_q(av_mul_q(avctx->framerate,
++                                                                       (AVRational){ticks_per_frame, 1}))
++                                                            /* NOHEADER check added to not break existing behavior */
++                                                            : ((ic->ctx_flags & AVFMTCTX_NOHEADER) ? (AVRational){0, 1}
++                                                                                                   : st->time_base);
++                if (   time_base.den * (int64_t) st->time_base.num
++                    <= time_base.num * (uint64_t)ticks_per_frame * st->time_base.den) {
++                    av_reduce(&st->r_frame_rate.num, &st->r_frame_rate.den,
++                              time_base.den, (int64_t)time_base.num * ticks_per_frame, INT_MAX);
++                } else {
++                    st->r_frame_rate.num = st->time_base.den;
++                    st->r_frame_rate.den = st->time_base.num;
++                }
++            }
++#else
+             if (!st->r_frame_rate.num) {
+                 const AVCodecDescriptor *desc = sti->codec_desc;
+                 AVRational mul = (AVRational){ desc && (desc->props & AV_CODEC_PROP_FIELDS) ? 2 : 1, 1 };
+@@ -2981,6 +3001,7 @@ int avformat_find_stream_info(AVFormatContext *ic, AVDictionary **options)
+                     st->r_frame_rate.den = st->time_base.num;
+                 }
+             }
++#endif
+             st->codecpar->framerate = avctx->framerate;
+             if (sti->display_aspect_ratio.num && sti->display_aspect_ratio.den) {
+                 AVRational hw_ratio = { avctx->height, avctx->width };
+diff --git a/libavformat/matroskadec.c b/libavformat/matroskadec.c
+index 1e0c75c5..9585e56c 100644
+--- a/libavformat/matroskadec.c
++++ b/libavformat/matroskadec.c
+@@ -91,6 +91,12 @@
+                                          * to this many bytes of unknown data for the
+                                          * SKIP_THRESHOLD check. */
+ 
++#ifdef __TIZEN__
++#define LIMIT_ATTACHMENT_MEMORY_USE
++#define ATTACHMENT_MEMORY_MAX (5 * 1024 * 1024)
++#define FIX_CRASH_ISSUE_FOR_INVALID_FILE
++#endif
++
+ typedef enum {
+     EBML_NONE,
+     EBML_UINT,
+@@ -438,6 +444,9 @@ typedef struct MatroskaDemuxContext {
+ 
+     /* Bandwidth value for WebM DASH Manifest */
+     int bandwidth;
++#ifdef FIX_CRASH_ISSUE_FOR_INVALID_FILE
++    int is_parse_header_finish;
++#endif
+ } MatroskaDemuxContext;
+ 
+ #define CHILD_OF(parent) { .def = { .n = parent } }
+@@ -1355,6 +1364,17 @@ static int ebml_parse(MatroskaDemuxContext *matroska,
+         if ((res = ebml_read_length(matroska, pb, &length)) < 0)
+             return res;
+ 
++#ifdef FIX_CRASH_ISSUE_FOR_INVALID_FILE
++        if ((length == 0xffffffffffffffULL || length == EBML_UNKNOWN_LENGTH) &&
++            (matroska->is_parse_header_finish == 0)) {
++            av_log(matroska->ctx, AV_LOG_WARNING,
++                   "Found invalid length 0x%"PRIx64" element 0x%"PRIX32" at 0x%"PRIx64"."
++                   "Return error for invalid length\n", length, id, pos);
++            av_log(matroska->ctx, AV_LOG_ERROR, "WE DETECTED THIS CONTENT IS A TORRENT FILE!!!\n");
++            return AVERROR_INVALIDDATA;
++        }
++#endif
++
+         pos_alt += res;
+ 
+         if (matroska->num_levels > 0) {
+@@ -1485,6 +1505,26 @@ static int ebml_parse(MatroskaDemuxContext *matroska,
+         res = ebml_read_ascii(pb, length, syntax->def.s, data);
+         break;
+     case EBML_BIN:
++        #ifdef LIMIT_ATTACHMENT_MEMORY_USE
++        /* some mkv test file has huge attachment data, see defect: W0000246647,
++        this file attchment use more than 46M memory, so in some platform, for
++        example: NVT platform, its memroy is small, this situtation will cause
++        system crash, and currently, Uniplayer does not use attchment data,
++        attchment data is some metadata of matroska, so add this patch to avoid
++        this kind issue.
++        */
++        if(id == MATROSKA_ID_FILEDATA) {
++            if(length > ATTACHMENT_MEMORY_MAX) {
++                    EbmlBin *file_data = (EbmlBin*)data;
++                    file_data->size = 0;
++                    file_data->data = NULL;
++                    file_data->pos = avio_tell(pb);
++                    avio_skip(pb, length);
++                    res = 0;
++                    break;
++            }
++        }
++        #endif
+         res = ebml_read_binary(pb, length, pos_alt, data);
+         break;
+     case EBML_LEVEL1:
+@@ -3316,6 +3356,10 @@ static int matroska_read_header(AVFormatContext *s)
+     matroska->ctx = s;
+     matroska->cues_parsing_deferred = 1;
+ 
++#ifdef FIX_CRASH_ISSUE_FOR_INVALID_FILE
++    matroska->is_parse_header_finish = 0;
++#endif
++
+     /* First read the EBML header. */
+     if (ebml_parse(matroska, ebml_syntax, &ebml) || !ebml.doctype) {
+         av_log(matroska->ctx, AV_LOG_ERROR, "EBML header parsing failed\n");
+@@ -3356,6 +3400,15 @@ static int matroska_read_header(AVFormatContext *s)
+     /* The next thing is a segment. */
+     pos = avio_tell(matroska->ctx->pb);
+     res = ebml_parse(matroska, matroska_segments, matroska);
++
++#ifdef FIX_CRASH_ISSUE_FOR_INVALID_FILE
++    if (res < 0) {
++        av_log(matroska->ctx, AV_LOG_ERROR, "TORRENT FILE, WE QUIT!!!\n");
++        ebml_free(matroska_segments, matroska);
++        return AVERROR_INVALIDDATA;
++    }
++#endif
++
+     // Try resyncing until we find an EBML_STOP type element.
+     while (res != 1) {
+         res = matroska_resync(matroska, pos);
+@@ -3366,6 +3419,10 @@ static int matroska_read_header(AVFormatContext *s)
+         if (res == AVERROR(EIO)) // EOF is translated to EIO, this exists the loop on EOF
+             return res;
+     }
++#ifdef FIX_CRASH_ISSUE_FOR_INVALID_FILE
++    matroska->is_parse_header_finish = 1;
++#endif
++
+     /* Set data_offset as it might be needed later by seek_frame_generic. */
+     if (matroska->current_id == MATROSKA_ID_CLUSTER)
+         si->data_offset = avio_tell(matroska->ctx->pb) - 4;
+diff --git a/libavformat/mov.c b/libavformat/mov.c
+index b29c41a6..1f982592 100644
+--- a/libavformat/mov.c
++++ b/libavformat/mov.c
+@@ -1929,6 +1929,14 @@ static int mov_read_mvhd(MOVContext *c, AVIOContext *pb, MOVAtom atom)
+     av_log(c->fc, AV_LOG_TRACE, "time scale = %i\n", c->time_scale);
+ 
+     c->duration = (version == 1) ? avio_rb64(pb) : avio_rb32(pb); /* duration */
++
++#ifdef __TIZEN__ //code from ffmpeg 5.1.2 to fix wrong duration.
++    // set the AVFormatContext duration because the duration of individual tracks
++    // may be inaccurate
++    if (!c->trex_data)
++        c->fc->duration = av_rescale(c->duration, AV_TIME_BASE, c->time_scale);
++#endif
++
+     avio_rb32(pb); /* preferred scale */
+ 
+     avio_rb16(pb); /* preferred volume */
+@@ -5685,6 +5693,9 @@ static int mov_read_trex(MOVContext *c, AVIOContext *pb, MOVAtom atom)
+         return err;
+     }
+ 
++#ifdef __TIZEN__
++    if (c->fc->duration == 0)
++#endif
+     c->fc->duration = AV_NOPTS_VALUE; // the duration from mvhd is not representing the whole file when fragments are used.
+ 
+     trex = &c->trex_data[c->trex_count++];
+diff --git a/libavformat/movenc.c b/libavformat/movenc.c
+index efd6329d..b49afeda 100644
+--- a/libavformat/movenc.c
++++ b/libavformat/movenc.c
+@@ -136,6 +136,11 @@ static const AVClass mov_isobmff_muxer_class = {
+     .version    = LIBAVUTIL_VERSION_INT,
+ };
+ 
++#ifdef TIZEN_FEATURE_LIBAV
++#include <time.h>
++#define globalTimescale 1000
++#endif /* TIZEN_FEATURE_LIBAV */
++
+ static int get_moov_size(AVFormatContext *s);
+ static int mov_write_single_packet(AVFormatContext *s, AVPacket *pkt);
+ 
+@@ -3850,6 +3855,18 @@ static int mov_write_mdia_tag(AVFormatContext *s, AVIOContext *pb,
+     return update_size(pb, pos);
+ }
+ 
++#ifdef TIZEN_FEATURE_LIBAV
++static int64_t get_current_time(AVFormatContext *s)
++{
++    time_t timep = time(NULL);
++    if (timep == -1) {
++        av_log(s, AV_LOG_ERROR, "fatal error, time function returns error\n");
++        return 0;
++    }
++    return timep + 0x7C25B080;//1904 based
++}
++#endif /* TIZEN_FEATURE_LIBAV */
++
+ /* transformation matrix
+      |a  b  u|
+      |c  d  v|
+@@ -8133,6 +8150,10 @@ static int mov_init(AVFormatContext *s)
+                 }
+                 track->height = track->tag >> 24 == 'n' ? 486 : 576;
+             }
++#ifdef TIZEN_FEATURE_LIBAV
++            track->timescale = globalTimescale;
++            avpriv_set_pts_info(st, 64, 1, globalTimescale);
++#else /* TIZEN_FEATURE_LIBAV */
+             if (mov->video_track_timescale) {
+                 track->timescale = mov->video_track_timescale;
+                 if (mov->mode == MODE_ISM && mov->video_track_timescale != 10000000)
+@@ -8142,6 +8163,7 @@ static int mov_init(AVFormatContext *s)
+                 while(track->timescale < 10000)
+                     track->timescale *= 2;
+             }
++#endif /* TIZEN_FEATURE_LIBAV */
+             if (st->codecpar->width > 65535 || st->codecpar->height > 65535) {
+                 av_log(s, AV_LOG_ERROR, "Resolution %dx%d too large for mov/mp4\n", st->codecpar->width, st->codecpar->height);
+                 return AVERROR(EINVAL);
+@@ -8408,9 +8430,13 @@ static int mov_write_header(AVFormatContext *s)
+         mov_write_mdat_tag(pb, mov);
+     }
+ 
++#ifdef TIZEN_FEATURE_LIBAV
++    mov->time = get_current_time(s);
++#else /* TIZEN_FEATURE_LIBAV */
+     ff_parse_creation_time_metadata(s, &mov->time, 1);
+     if (mov->time)
+         mov->time += 0x7C25B080; // 1970 based -> 1904 based
++#endif /* TIZEN_FEATURE_LIBAV */
+ 
+     if (mov->chapter_track)
+         if ((ret = mov_create_chapter_track(s, mov->chapter_track)) < 0)
+@@ -8756,6 +8782,9 @@ static int avif_write_trailer(AVFormatContext *s)
+ #if CONFIG_TGP_MUXER || CONFIG_TG2_MUXER
+ static const AVCodecTag codec_3gp_tags[] = {
+     { AV_CODEC_ID_H263,     MKTAG('s','2','6','3') },
++#ifdef TIZEN_FEATURE_LIBAV
++    { AV_CODEC_ID_H263P,    MKTAG('s','2','6','3') },
++#endif /* TIZEN_FEATURE_LIBAV */
+     { AV_CODEC_ID_H264,     MKTAG('a','v','c','1') },
+     { AV_CODEC_ID_MPEG4,    MKTAG('m','p','4','v') },
+     { AV_CODEC_ID_AAC,      MKTAG('m','p','4','a') },
+@@ -8808,6 +8837,11 @@ static const AVCodecTag codec_mp4_tags[] = {
+     { AV_CODEC_ID_MPEGH_3D_AUDIO,  MKTAG('m', 'h', 'm', '1') },
+     { AV_CODEC_ID_TTML,            MOV_MP4_TTML_TAG          },
+     { AV_CODEC_ID_TTML,            MOV_ISMV_TTML_TAG         },
++#ifdef TIZEN_FEATURE_LIBAV
++    { AV_CODEC_ID_H263,            MKTAG('h', '2', '6', '3') },
++    { AV_CODEC_ID_H263,            MKTAG('s', '2', '6', '3') },
++    { AV_CODEC_ID_MJPEG,           MKTAG('j', 'p', 'e', 'g') },
++#endif
+     { AV_CODEC_ID_FFV1,            MKTAG('F', 'F', 'V', '1') },
+ 
+     /* ISO/IEC 23003-5 integer formats */
+diff --git a/libavformat/utils.c b/libavformat/utils.c
+index 8a249ad8..0ffcdf9c 100644
+--- a/libavformat/utils.c
++++ b/libavformat/utils.c
+@@ -607,9 +607,14 @@ int ff_dict_set_timestamp(AVDictionary **dict, const char *key, int64_t timestam
+     ptm = gmtime_r(&seconds, &tmbuf);
+     if (ptm) {
+         char buf[32];
++#ifdef __TIZEN__
++        if (!strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", ptm))
++            return AVERROR_EXTERNAL;
++#else
+         if (!strftime(buf, sizeof(buf), "%Y-%m-%dT%H:%M:%S", ptm))
+             return AVERROR_EXTERNAL;
+         av_strlcatf(buf, sizeof(buf), ".%06dZ", (int)(timestamp % 1000000));
++#endif
+         return av_dict_set(dict, key, buf, 0);
+     } else {
+         return AVERROR_EXTERNAL;

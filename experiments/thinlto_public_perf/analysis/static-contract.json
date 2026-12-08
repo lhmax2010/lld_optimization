@@ -1,0 +1,22 @@
+{
+  "harfbuzz": {
+    "baseline": {
+      "public_static_archives_or_objects": [],
+      "rpm_count": 4
+    },
+    "thinlto": {
+      "public_static_archives_or_objects": [],
+      "rpm_count": 4
+    }
+  },
+  "ffmpeg": {
+    "baseline": {
+      "public_static_archives_or_objects": [],
+      "rpm_count": 15
+    },
+    "thinlto": {
+      "public_static_archives_or_objects": [],
+      "rpm_count": 15
+    }
+  }
+}

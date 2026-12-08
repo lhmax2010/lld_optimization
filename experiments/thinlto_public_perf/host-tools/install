@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+mode=755
+make_dirs=0
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    -m) mode="$2"; shift 2;;
+    -d) make_dirs=1; shift;;
+    -c) shift;;
+    -p) shift;;
+    --) shift; break;;
+    -*) echo "unsupported install option: $1" >&2; exit 2;;
+    *) break;;
+  esac
+done
+if [ "$make_dirs" -eq 1 ]; then
+  for path in "$@"; do mkdir -p "$path"; chmod "$mode" "$path"; done
+  exit 0
+fi
+[ "$#" -ge 2 ] || exit 2
+last=''
+for arg in "$@"; do last="$arg"; done
+while [ "$#" -gt 1 ]; do
+  src="$1"; shift
+  if [ -d "$last" ]; then dst="$last/$(basename "$src")"; else dst="$last"; fi
+  cp -L "$src" "$dst"
+  chmod "$mode" "$dst"
+done

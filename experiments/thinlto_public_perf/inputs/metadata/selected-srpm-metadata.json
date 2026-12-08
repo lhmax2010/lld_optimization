@@ -1,0 +1,72 @@
+{
+  "cairo": {
+    "version": {
+      "epoch": "0",
+      "ver": "1.14.2",
+      "rel": "0",
+      "vcs": "platform/core/graphics/cairo#649c08f97d4bd03dd2e1e40d8a374f8dbe4598f7"
+    },
+    "location": "cairo-1.14.2-0.src.rpm",
+    "sha256": "13c3b167d0c7fc56287721f72fcdefc3e3ae221ba6946d1b9b482a1f705027fc"
+  },
+  "efl": {
+    "version": {
+      "epoch": "0",
+      "ver": "1.25.1",
+      "rel": "0",
+      "vcs": "platform/upstream/efl#515314b5cf255032969b8a0be447084550fd4302"
+    },
+    "location": "efl-1.25.1-0.src.rpm",
+    "sha256": "b96af19f4bdba855e7e44ad9083ddb8c6410727e8f0b6090969ceaa59ee36188"
+  },
+  "ffmpeg": {
+    "version": {
+      "epoch": "0",
+      "ver": "8.0.1",
+      "rel": "1",
+      "vcs": "platform/upstream/ffmpeg#5fe76358596f66e955f005094e6f34ca525ab23d"
+    },
+    "location": "ffmpeg-8.0.1-1.src.rpm",
+    "sha256": "6efc57bdb3aed380e62fe3d228b3da4d3bd9571e827482f5cd66cef4518ef5ef"
+  },
+  "freetype2": {
+    "version": {
+      "epoch": "0",
+      "ver": "2.13.2",
+      "rel": "1",
+      "vcs": "platform/upstream/freetype2#9ee2fe223551e036621b22e6b5cd964ff2750f15"
+    },
+    "location": "freetype2-2.13.2-1.src.rpm",
+    "sha256": "651b5e37992b96009e9f84545da7aa28b8c9457f36c11be69551292fed6f3ac0"
+  },
+  "grpc": {
+    "version": {
+      "epoch": "0",
+      "ver": "1.76.0",
+      "rel": "0",
+      "vcs": "platform/upstream/grpc#d9ec9f6b65fdebbc0177a97fa1d8ac3e9ea67f88"
+    },
+    "location": "grpc-1.76.0-0.src.rpm",
+    "sha256": "6ad4f039de1b26fe43847fe857fd8460ea2b9da83e0e6b22dec9af6536305139"
+  },
+  "harfbuzz": {
+    "version": {
+      "epoch": "0",
+      "ver": "8.2.2",
+      "rel": "0",
+      "vcs": "platform/upstream/harfbuzz#bf1018b3a00c7ab4e7f719a25493a4f2b66138c2"
+    },
+    "location": "harfbuzz-8.2.2-0.src.rpm",
+    "sha256": "957bc9ae1918365fd45745fd47592760c8351362345debe698a36a4b62b9db18"
+  },
+  "re2": {
+    "version": {
+      "epoch": "0",
+      "ver": "20250812",
+      "rel": "1",
+      "vcs": "platform/upstream/re2#59f54166d1ae3c6ab39d5da8bc9663b897741462"
+    },
+    "location": "re2-20250812-1.src.rpm",
+    "sha256": "1c2703b46c38d288e1eb87218a2e806729503d3373cd5f9d603f179345e56d75"
+  }
+}

@@ -1,0 +1,22 @@
+From: TizenOpenSource <tizenopensrc@samsung.com>
+Date: Fri, 19 Dec 2025 10:45:27 +0900
+Subject: Bump to 20250812
+
+Signed-off-by: TizenOpenSource <tizenopensrc@samsung.com>
+---
+ .gitignore | 6 ------
+ 1 file changed, 6 deletions(-)
+ delete mode 100644 .gitignore
+
+diff --git a/.gitignore b/.gitignore
+deleted file mode 100644
+index 56f0a31..0000000
+--- a/.gitignore
++++ /dev/null
+@@ -1,6 +0,0 @@
+-*.pyc
+-*.orig
+-core
+-obj/
+-benchlog.*
+-user.bazelrc

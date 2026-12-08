@@ -1,0 +1,86 @@
+{
+  "package": "ffmpeg",
+  "variant": "baseline",
+  "exit_code": 0,
+  "elapsed_seconds": 127.66303493799933,
+  "peak_process_tree_rss_sum_bytes": 254967808,
+  "peak_process_count": 13,
+  "rss_note": "0.1s sampled process-tree sum; shared pages double counted and short peaks may be missed",
+  "rpms": [
+    {
+      "path": "rpmbuild/RPMS/armv7l/doc-8.0.1-1.armv7l.rpm",
+      "bytes": 47076,
+      "sha256": "736a511cb30537f9b41e6ab9a51ad2fa140d07cf95fe370da5982e32cec7b23a"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/ffmpeg-debugsource-8.0.1-1.armv7l.rpm",
+      "bytes": 6688,
+      "sha256": "8ba39ff8165bced6a315547a1245c801a3844af739a41b51801f292aff1a9504"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/ffmpeg-tool-8.0.1-1.armv7l.rpm",
+      "bytes": 459780,
+      "sha256": "62bc9ddb4bac367ef51afff238a17c62f8d4949393dbfb856331c590ad947d0a"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libavcodec-8.0.1-1.armv7l.rpm",
+      "bytes": 4775856,
+      "sha256": "73ba4a562a6ab21290c7d09e7794e080b010726b009be02e01cb387c0af711fc"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libavcodec-devel-8.0.1-1.armv7l.rpm",
+      "bytes": 69088,
+      "sha256": "3c43b5fa367120a7fc1a28069126576104cc89925945597174d6dfae2cf5a898"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libavfilter-8.0.1-1.armv7l.rpm",
+      "bytes": 347396,
+      "sha256": "b684b1544e41ea80297a4014651bf6ca35b9a7105251d261e1bb3a76ce2e4635"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libavfilter-devel-8.0.1-1.armv7l.rpm",
+      "bytes": 22340,
+      "sha256": "7caf1c732f62c8e619c592a72615e1db00edefd063960e5b14884e140fc25dcc"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libavformat-8.0.1-1.armv7l.rpm",
+      "bytes": 1273880,
+      "sha256": "325ba8c11b4e0f78fc2f95cd3fec87c9eefcbda0db631e0c06b271d54ec26b91"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libavformat-devel-8.0.1-1.armv7l.rpm",
+      "bytes": 52536,
+      "sha256": "fae4b9081cfc0e76cc9a5e04c74ea9d62f6808b28d747f110477c933303f3a4c"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libavutil-8.0.1-1.armv7l.rpm",
+      "bytes": 770476,
+      "sha256": "d3ebbf445297a8eb40da8171de0e1d0b21c43d8c13be423d60593fc8dd87a53a"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libavutil-devel-8.0.1-1.armv7l.rpm",
+      "bytes": 154480,
+      "sha256": "7fb83de6cc30eb4b555f7db3b0a7bc560bd1085f4ce57e587640a2e2fea96f0b"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libswresample-8.0.1-1.armv7l.rpm",
+      "bytes": 119152,
+      "sha256": "af8cedb2ed61f1c9944d1ee53fceb0557044dd02f4ddca93b203968dc59339ff"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libswresample-devel-8.0.1-1.armv7l.rpm",
+      "bytes": 14576,
+      "sha256": "6812ddee07753d550b724275ec9a9b7fb2a6255772f6f274b81b297f07458a2b"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libswscale-8.0.1-1.armv7l.rpm",
+      "bytes": 659000,
+      "sha256": "ff771fc06a538002ca1faf6caf7577500718c2d9430cf11dcbe465f1685365a2"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libswscale-devel-8.0.1-1.armv7l.rpm",
+      "bytes": 15324,
+      "sha256": "348f01ba5a2eba6fe6a3a275e169ac5f10edc4aab271cdd9f901d6c77c696014"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "harfbuzz": {
+    "baseline": {
+      "object_counts": {
+        "bitcode": 0,
+        "elf": 149,
+        "other": 0
+      },
+      "observed_target_compiler_execve": 193,
+      "compiler_execve_with_flto_thin": 0,
+      "compiler_execve_with_Os": 187,
+      "compiler_execve_with_O2": 0,
+      "actual_lld_execve": 116,
+      "lld_sha256": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405",
+      "sample_lld_execve_prefix": "421152 execve(\"/usr/bin/ld.lld\", [\"/usr/bin/ld.lld\", \"-EL\", \"-X\", \"--hash-style=gnu\", \"--eh-frame-hdr\", \"-m\", \"armelf_linux_eabi\", \"-pie\", \"-dynamic-linker\", \"/lib/ld-linux.so.3\", \"-o\", \"a.out\", \"/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/Scrt1.o\", \"/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/crti.o\", \"/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/crtbeginS.o\", \"-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0\", \"-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../"
+    },
+    "thinlto": {
+      "object_counts": {
+        "bitcode": 149,
+        "elf": 0,
+        "other": 0
+      },
+      "observed_target_compiler_execve": 194,
+      "compiler_execve_with_flto_thin": 188,
+      "compiler_execve_with_Os": 188,
+      "compiler_execve_with_O2": 0,
+      "actual_lld_execve": 115,
+      "lld_sha256": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405",
+      "sample_lld_execve_prefix": "447010 execve(\"/usr/bin/ld.lld\", [\"/usr/bin/ld.lld\", \"-EL\", \"-X\", \"--hash-style=gnu\", \"--eh-frame-hdr\", \"-m\", \"armelf_linux_eabi\", \"-pie\", \"-dynamic-linker\", \"/lib/ld-linux.so.3\", \"-o\", \"a.out\", \"/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/Scrt1.o\", \"/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/crti.o\", \"/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/crtbeginS.o\", \"-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0\", \"-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../"
+    }
+  },
+  "ffmpeg": {
+    "baseline": {
+      "object_counts": {
+        "bitcode": 0,
+        "elf": 687,
+        "other": 0
+      },
+      "observed_target_compiler_execve": 941,
+      "compiler_execve_with_flto_thin": 0,
+      "compiler_execve_with_Os": 860,
+      "compiler_execve_with_O2": 0,
+      "actual_lld_execve": 106,
+      "lld_sha256": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405",
+      "sample_lld_execve_prefix": "485505 execve(\"/usr/bin/ld.lld\", [\"/usr/bin/ld.lld\", \"-EL\", \"-X\", \"--hash-style=gnu\", \"--eh-frame-hdr\", \"-m\", \"armelf_linux_eabi\", \"-pie\", \"-dynamic-linker\", \"/lib/ld-linux.so.3\", \"-o\", \"a.out\", \"/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/Scrt1.o\", \"/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/crti.o\", \"/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/crtbeginS.o\", \"-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0\", \"-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../"
+    },
+    "thinlto": {
+      "object_counts": {
+        "bitcode": 625,
+        "elf": 62,
+        "other": 0
+      },
+      "observed_target_compiler_execve": 941,
+      "compiler_execve_with_flto_thin": 860,
+      "compiler_execve_with_Os": 860,
+      "compiler_execve_with_O2": 0,
+      "actual_lld_execve": 106,
+      "lld_sha256": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405",
+      "sample_lld_execve_prefix": "505325 execve(\"/usr/bin/ld.lld\", [\"/usr/bin/ld.lld\", \"-EL\", \"-X\", \"--hash-style=gnu\", \"--eh-frame-hdr\", \"-m\", \"armelf_linux_eabi\", \"-pie\", \"-dynamic-linker\", \"/lib/ld-linux.so.3\", \"-o\", \"a.out\", \"/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/Scrt1.o\", \"/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/crti.o\", \"/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/crtbeginS.o\", \"-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0\", \"-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../"
+    }
+  }
+}

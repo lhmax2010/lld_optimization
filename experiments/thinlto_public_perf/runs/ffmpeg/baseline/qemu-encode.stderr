@@ -1,0 +1,22 @@
+[aist#0:0/pcm_s16le @ 0x40079ea0] Guessed Channel Layout: stereo
+Input #0, wav, from '/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/bench/pcm_12s_48k_stereo.wav':
+  Duration: 00:00:12.00, bitrate: 1536 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_s16le (native) -> aac (native))
+Output #0, mp4, to '/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/audio-smoke.m4a':
+  Metadata:
+    encoder         : Lavf62.3.100
+  Stream #0:0: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s
+    Metadata:
+      encoder         : Lavc62.11.100 aac
+size=       0KiB time=00:00:00.89 bitrate=   0.4kbits/s speed=1.79x elapsed=0:00:00.50    
+size=       0KiB time=00:00:02.11 bitrate=   0.2kbits/s speed=2.11x elapsed=0:00:01.00    
+size=       0KiB time=00:00:03.54 bitrate=   0.1kbits/s speed=2.36x elapsed=0:00:01.50    
+size=       0KiB time=00:00:05.20 bitrate=   0.1kbits/s speed= 2.6x elapsed=0:00:02.00    
+size=       0KiB time=00:00:07.14 bitrate=   0.0kbits/s speed=2.86x elapsed=0:00:02.50    
+size=       0KiB time=00:00:09.47 bitrate=   0.0kbits/s speed=3.15x elapsed=0:00:03.00    
+size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:03.50    
+[out#0/mp4 @ 0x4007a080] video:0KiB audio:188KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.604690%
+size=     191KiB time=00:00:12.00 bitrate= 130.1kbits/s speed=3.41x elapsed=0:00:03.51    
+[aac @ 0x400ce5b0] Qavg: 254.074

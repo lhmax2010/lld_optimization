@@ -1,0 +1,41 @@
+From: Minje Ahn <minje.ahn@samsung.com>
+Date: Fri, 23 Jan 2026 14:21:13 +0900
+Subject: Fix build error
+
+To fix the gst-libav build error, add the header files below:
+ - libavformat/cbs.h
+ - libavcodec/cbs.h
+
+Change-Id: I3ef3f079cea597cb1f9938bf7884379d26132a63
+Signed-off-by: Minje Ahn <minje.ahn@samsung.com>
+---
+ libavcodec/Makefile  | 1 +
+ libavformat/Makefile | 3 ++-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/libavcodec/Makefile b/libavcodec/Makefile
+index 6eff02bf..6cd83e6c 100644
+--- a/libavcodec/Makefile
++++ b/libavcodec/Makefile
+@@ -6,6 +6,7 @@ HEADERS = ac3_parser.h                                                  \
+           avcodec.h                                                     \
+           avdct.h                                                       \
+           bsf.h                                                         \
++          cbs.h                                                         \
+           codec.h                                                       \
+           codec_desc.h                                                  \
+           codec_id.h                                                    \
+diff --git a/libavformat/Makefile b/libavformat/Makefile
+index fc4db3e0..e37d303d 100644
+--- a/libavformat/Makefile
++++ b/libavformat/Makefile
+@@ -8,7 +8,8 @@ HEADERS = avformat.h                                                    \
+           os_support.h                                                  \
+           internal.h                                                    \
+           movenc.h                                                      \
+-          movenccenc.h
++          movenccenc.h                                                  \
++          cbs.h
+ 
+ OBJS = allformats.o         \
+        avformat.o           \

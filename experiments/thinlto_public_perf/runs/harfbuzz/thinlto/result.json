@@ -1,0 +1,31 @@
+{
+  "package": "harfbuzz",
+  "variant": "thinlto",
+  "exit_code": 0,
+  "elapsed_seconds": 170.401185996001,
+  "peak_process_tree_rss_sum_bytes": 626864128,
+  "peak_process_count": 19,
+  "rss_note": "0.1s sampled process-tree sum; shared pages double counted and short peaks may be missed",
+  "rpms": [
+    {
+      "path": "rpmbuild/RPMS/armv7l/harfbuzz-debugsource-8.2.2-0.armv7l.rpm",
+      "bytes": 6732,
+      "sha256": "b74d88a8b92caa74d4873adb70596ecd7f81434aa7a7de0fda32be10994898c0"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/harfbuzz-devel-8.2.2-0.armv7l.rpm",
+      "bytes": 62936,
+      "sha256": "c37c462a1cef445627c1470ca1674807e919076bec40c2f5c69b7bc7ad109bd1"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/harfbuzz-tools-8.2.2-0.armv7l.rpm",
+      "bytes": 135656,
+      "sha256": "3e6d42c222d6fdda6d7a81e756428e2d3b93917981abf206b187b75a531cf559"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libharfbuzz-8.2.2-0.armv7l.rpm",
+      "bytes": 6338700,
+      "sha256": "644dd6877c6042caf00228e7e11b3406542b35a0e9a13e1608fba1a98c818897"
+    }
+  ]
+}

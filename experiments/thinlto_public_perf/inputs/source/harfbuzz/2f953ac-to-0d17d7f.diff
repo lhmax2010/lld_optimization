@@ -1,0 +1,117 @@
+From: tizenrobot <tizenrobot@noreply.tizen.org>
+Date: Tue, 27 Feb 2024 04:50:30 +0000
+Subject: Raw diff 2f953ac..0d17d7f
+
+Raw diff between tag '2f953ac' and
+commit '0d17d7f'
+---
+ ...-header-dependencies-from-harfbuzz-header.patch | 100 +++++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+ create mode 100644 patch/remove-icu-header-dependencies-from-harfbuzz-header.patch
+
+diff --git a/patch/remove-icu-header-dependencies-from-harfbuzz-header.patch b/patch/remove-icu-header-dependencies-from-harfbuzz-header.patch
+new file mode 100644
+index 0000000..8911866
+--- /dev/null
++++ b/patch/remove-icu-header-dependencies-from-harfbuzz-header.patch
+@@ -0,0 +1,100 @@
++From c7cac7e0d3bbba4285354c90590a6e6d081fce61 Mon Sep 17 00:00:00 2001
++From: Bowon Ryu <bowon.ryu@samsung.com>
++Date: Thu, 24 Dec 2020 13:35:34 +0900
++Subject: [PATCH] remove icu header dependencies from harfbuzz header
++
++Harfbuzz header include icu header that is not Tizen public API.
++In order to remove icu header from rootstrap, icu header dependencies
++should be removed.
++
++@tizen_fix
++
++Change-Id: I94835684a7ddc193c42cc0e2565a200f13c62f8c
++Signed-off-by: Bowon Ryu <bowon.ryu@samsung.com>
++---
++ src/hb-icu.cc | 17 ++++++++++-------
++ src/hb-icu.h  |  6 ++----
++ 2 files changed, 12 insertions(+), 11 deletions(-)
++
++diff --git a/src/hb-icu.cc b/src/hb-icu.cc
++index c1dcc24..98de45f 100644
++--- a/src/hb-icu.cc
+++++ b/src/hb-icu.cc
++@@ -40,6 +40,7 @@
++ #include <unicode/ustring.h>
++ #include <unicode/utf16.h>
++ #include <unicode/uversion.h>
+++#include <unicode/uscript.h>
++ 
++ /* ICU extra semicolon, fixed since 65, https://github.com/unicode-org/icu/commit/480bec3 */
++ #if U_ICU_VERSION_MAJOR_NUM < 65 && (defined(__GNUC__) || defined(__clang__))
++@@ -72,8 +73,10 @@
++  **/
++ 
++ hb_script_t
++-hb_icu_script_to_script (UScriptCode script)
+++hb_icu_script_to_script (unsigned int numScript)
++ {
+++  UScriptCode script = (UScriptCode) numScript;
+++
++   if (unlikely (script == USCRIPT_INVALID_CODE))
++     return HB_SCRIPT_INVALID;
++ 
++@@ -90,18 +93,18 @@ hb_icu_script_to_script (UScriptCode script)
++  * Return value: the UScriptCode identifier found
++  *
++  **/
++-UScriptCode
+++unsigned int
++ hb_icu_script_from_script (hb_script_t script)
++ {
++   if (unlikely (script == HB_SCRIPT_INVALID))
++-    return USCRIPT_INVALID_CODE;
+++    return (unsigned int) USCRIPT_INVALID_CODE;
++ 
++   unsigned int numScriptCode = 1 + u_getIntPropertyMaxValue (UCHAR_SCRIPT);
++   for (unsigned int i = 0; i < numScriptCode; i++)
++-    if (unlikely (hb_icu_script_to_script ((UScriptCode) i) == script))
++-      return (UScriptCode) i;
+++    if (unlikely (hb_icu_script_to_script (i) == script))
+++      return i;
++ 
++-  return USCRIPT_UNKNOWN;
+++  return (unsigned int) USCRIPT_UNKNOWN;
++ }
++ 
++ 
++@@ -184,7 +187,7 @@ hb_icu_unicode_script (hb_unicode_funcs_t *ufuncs HB_UNUSED,
++   if (unlikely (U_FAILURE (status)))
++     return HB_SCRIPT_UNKNOWN;
++ 
++-  return hb_icu_script_to_script (scriptCode);
+++  return hb_icu_script_to_script ((unsigned int) scriptCode);
++ }
++ 
++ static hb_bool_t
++diff --git a/src/hb-icu.h b/src/hb-icu.h
++index 2db6a7b..47e718c 100644
++--- a/src/hb-icu.h
+++++ b/src/hb-icu.h
++@@ -31,15 +31,13 @@
++ 
++ #include "hb.h"
++ 
++-#include <unicode/uscript.h>
++-
++ HB_BEGIN_DECLS
++ 
++ 
++ HB_EXTERN hb_script_t
++-hb_icu_script_to_script (UScriptCode script);
+++hb_icu_script_to_script (unsigned int numScript);
++ 
++-HB_EXTERN UScriptCode
+++HB_EXTERN unsigned int
++ hb_icu_script_from_script (hb_script_t script);
++ 
++ 
++-- 
++2.7.4
++

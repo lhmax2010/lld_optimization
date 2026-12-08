@@ -1,0 +1,33 @@
+From: Dongkyun Son <dongkyun.s@samsung.com>
+Date: Tue, 9 Dec 2025 11:04:10 +0900
+Subject: fix build for clang compiler
+
+Fix compiler(CC CXX) and tools(AR RANLIB) configuration
+
+Change-Id: I6154e05fc3284dc9b1e02ecf182bbdaa371b4996
+Signed-off-by: Dongkyun Son <dongkyun.s@samsung.com>
+---
+ configure | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/configure b/configure
+index a0eed36a..01c9c5c8 100755
+--- a/configure
++++ b/configure
+@@ -4172,12 +4172,12 @@ libdir_default='${prefix}/lib'
+ mandir_default='${prefix}/share/man'
+ 
+ # toolchain
+-ar_default="ar"
+-cc_default="gcc"
++ar_default="${AR}"
++cc_default="${CC}"
+ stdc_default="c17"
+ stdcxx_default="c++11"
+-cxx_default="g++"
+-host_cc_default="gcc"
++cxx_default="${CXX}"
++host_cc_default="${CC}"
+ doxygen_default="doxygen"
+ install="install"
+ ln_s_default="ln -s -f"

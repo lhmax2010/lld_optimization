@@ -1,0 +1,114 @@
+[
+  {
+    "variant": "baseline",
+    "file": "usr/bin/hb-info",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "f5c6f9aeb10bb08929869dcacfca20ea790b68c15809b735e023e2e33c5e275c"
+  },
+  {
+    "variant": "baseline",
+    "file": "usr/bin/hb-ot-shape-closure",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "ebd27071c14e700b111800bc9ca85f997692a3a774a1e0addbe678ee6584c306"
+  },
+  {
+    "variant": "baseline",
+    "file": "usr/bin/hb-shape",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "b0575053f413d90ff18c4a48898659c2f6ac2b798f7ab1a7942fa0ea1f559da4"
+  },
+  {
+    "variant": "baseline",
+    "file": "usr/bin/hb-subset",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "4a6a9382be40ed0bae2a9569d1f1715cac36392057675d617b98723bab6a286d"
+  },
+  {
+    "variant": "baseline",
+    "file": "usr/lib/libharfbuzz-cairo.so.0.60822.0",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "ec84bd7e0cf927da917f9ca5317661104216b8ee5306fc2a128aa1c308539a03"
+  },
+  {
+    "variant": "baseline",
+    "file": "usr/lib/libharfbuzz-icu.so.0.60822.0",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "1a3813015cbe0ef00a45b5de4a8721563955483b34485f7f7f3557710afe4f23"
+  },
+  {
+    "variant": "baseline",
+    "file": "usr/lib/libharfbuzz-subset.so.0.60822.0",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "7542db9f694f1a3520583ac5c4cfd9b43d46ec929285a68378366fbb540ed677"
+  },
+  {
+    "variant": "baseline",
+    "file": "usr/lib/libharfbuzz.so.0.60822.0",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "b14b959234280a8738b0eaa4d8ceb17c203bd751f31f7ac1fbc40a14e3b5bc45"
+  },
+  {
+    "variant": "thinlto",
+    "file": "usr/bin/hb-info",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "5ba5474e57b43d912ddf0b1b627728b6d6e61b0faef28a701f4688d959e6ab83"
+  },
+  {
+    "variant": "thinlto",
+    "file": "usr/bin/hb-ot-shape-closure",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "b69ad954b59b49f86ffb60357435b6656d1822038cdbbd76dcb83c9f48d006ed"
+  },
+  {
+    "variant": "thinlto",
+    "file": "usr/bin/hb-shape",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "94db855d7637c19c4fac8f5a6bf44200325faa3a158b9041fc64ee0b5a2ab51f"
+  },
+  {
+    "variant": "thinlto",
+    "file": "usr/bin/hb-subset",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "3b7feb20da81f2c6e0c4c6fc9ec2e086a5f4e5614a342a04c71ab48dfb247319"
+  },
+  {
+    "variant": "thinlto",
+    "file": "usr/lib/libharfbuzz-cairo.so.0.60822.0",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "f7266d89c2e682d0e726aef082a3d0713f25b5850b594b322c5e7b614cd530f7"
+  },
+  {
+    "variant": "thinlto",
+    "file": "usr/lib/libharfbuzz-icu.so.0.60822.0",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "253f60702e12057a279fda655fd79e7653f118391735574f668b63004bf246aa"
+  },
+  {
+    "variant": "thinlto",
+    "file": "usr/lib/libharfbuzz-subset.so.0.60822.0",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "75cbaed260bb6bb0d5b6feaa198d23d750bd25de67f6719cd70877d5d074ef1e"
+  },
+  {
+    "variant": "thinlto",
+    "file": "usr/lib/libharfbuzz.so.0.60822.0",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "d996fe790eab2b11bc33e445f86312b226e61cde0c842aed182f82ea4c478e13"
+  }
+]

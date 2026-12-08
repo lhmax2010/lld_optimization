@@ -1,0 +1,21 @@
+{
+  "package": "ffmpeg",
+  "variant": "thinlto",
+  "root": "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0",
+  "original_spec_sha256": "1198b5b2e85de5a747306d1272abe359beeea80742fe9fd634df29449ceebe91",
+  "paired_spec_sha256": "63da403e2c624a8989e92e28cfc17ebf9cef0565bbc9db9c373aeadeb6f25f10",
+  "sources_sha256": {
+    "0002-fix-build-for-clang-compiler.patch": "fd79df4c0205b7580596d1bf81ef5a2e45a12392db07df72945eeac32b53d6bc",
+    "0003-Fix-build-error.patch": "a5687ba1c37bf476d278cfb6c2e6478e2e7fc5a1a5ba56a8014c420d44d1c7a8",
+    "5144b2b-to-8f69683.diff": "c91ddc5a4afb6c214678b7f95ce5f8c5237fadcd871ef5f6664c5f6d568f244b",
+    "ffmpeg-8.0.1.tar.gz": "b001a758eaf81362ee363f3f3d1a2349d9930b3442c31e4254d360a0d09e3571",
+    "ffmpeg-tool.manifest": "25c5b01b6492afe6951335c84043667e56499570744d5d598d355d35726edd55",
+    "ffmpeg.spec": "63da403e2c624a8989e92e28cfc17ebf9cef0565bbc9db9c373aeadeb6f25f10",
+    "libavcodec.manifest": "25c5b01b6492afe6951335c84043667e56499570744d5d598d355d35726edd55",
+    "libavfilter.manifest": "25c5b01b6492afe6951335c84043667e56499570744d5d598d355d35726edd55",
+    "libavformat.manifest": "25c5b01b6492afe6951335c84043667e56499570744d5d598d355d35726edd55",
+    "libavutil.manifest": "25c5b01b6492afe6951335c84043667e56499570744d5d598d355d35726edd55",
+    "libswresample.manifest": "d3491f6dbbffe7e65a264e6feeae83b33f7b508be9541fffe8b3a37d9234bbdd",
+    "libswscale.manifest": "25c5b01b6492afe6951335c84043667e56499570744d5d598d355d35726edd55"
+  }
+}

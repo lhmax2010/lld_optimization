@@ -1,0 +1,18 @@
+{
+  "clang": {
+    "path_in_build_root": "/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang",
+    "path_on_host": "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang",
+    "sha256": "796d9c4650490199a50af32f3f1d56aa5e37f5516b6c6f959d4995dcd016325f",
+    "version_exit": 0,
+    "version_output": "clang version 22.1.8\nTarget: armv7l-tizen-linux-gnueabi\nThread model: posix\nInstalledDir: /usr/bin\nConfiguration file: /usr/bin/clang.cfg\n",
+    "version_error": ""
+  },
+  "lld": {
+    "path_in_build_root": "/usr/bin/ld.lld",
+    "path_on_host": "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/emul/usr/bin/ld.lld",
+    "sha256": "9ecd1893b14dd19d8ffb8b582e48c1a4f1019b45019e1851e227c55b9ba57405",
+    "version_exit": 0,
+    "version_output": "LLD 22.1.8 (compatible with GNU linkers)\n",
+    "version_error": ""
+  }
+}

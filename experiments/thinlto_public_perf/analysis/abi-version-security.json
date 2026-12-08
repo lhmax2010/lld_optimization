@@ -1,0 +1,654 @@
+[
+  {
+    "package": "harfbuzz",
+    "elf": "usr/bin/hb-info",
+    "exports_versioned_equal": true,
+    "version_names_equal": true,
+    "removed_exports": [],
+    "version_names_a": [
+      "GLIBC_2.34",
+      "GLIBC_2.38",
+      "GLIBC_2.4"
+    ],
+    "version_names_b": [
+      "GLIBC_2.34",
+      "GLIBC_2.38",
+      "GLIBC_2.4"
+    ],
+    "bind_now_a": false,
+    "bind_now_b": false,
+    "textrel_a": false,
+    "textrel_b": false,
+    "needed_a": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libglib-2.0.so.0",
+      "libharfbuzz.so.0",
+      "libm.so.6"
+    ],
+    "needed_b": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libglib-2.0.so.0",
+      "libharfbuzz.so.0",
+      "libm.so.6"
+    ]
+  },
+  {
+    "package": "harfbuzz",
+    "elf": "usr/bin/hb-ot-shape-closure",
+    "exports_versioned_equal": true,
+    "version_names_equal": true,
+    "removed_exports": [],
+    "version_names_a": [
+      "GLIBC_2.34",
+      "GLIBC_2.38",
+      "GLIBC_2.4"
+    ],
+    "version_names_b": [
+      "GLIBC_2.34",
+      "GLIBC_2.38",
+      "GLIBC_2.4"
+    ],
+    "bind_now_a": false,
+    "bind_now_b": false,
+    "textrel_a": false,
+    "textrel_b": false,
+    "needed_a": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libglib-2.0.so.0",
+      "libharfbuzz.so.0",
+      "libm.so.6"
+    ],
+    "needed_b": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libglib-2.0.so.0",
+      "libharfbuzz.so.0",
+      "libm.so.6"
+    ]
+  },
+  {
+    "package": "harfbuzz",
+    "elf": "usr/bin/hb-shape",
+    "exports_versioned_equal": true,
+    "version_names_equal": true,
+    "removed_exports": [],
+    "version_names_a": [
+      "GCC_3.5",
+      "GLIBC_2.34",
+      "GLIBC_2.38",
+      "GLIBC_2.4"
+    ],
+    "version_names_b": [
+      "GCC_3.5",
+      "GLIBC_2.34",
+      "GLIBC_2.38",
+      "GLIBC_2.4"
+    ],
+    "bind_now_a": false,
+    "bind_now_b": false,
+    "textrel_a": false,
+    "textrel_b": false,
+    "needed_a": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libglib-2.0.so.0",
+      "libharfbuzz.so.0",
+      "libm.so.6"
+    ],
+    "needed_b": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libglib-2.0.so.0",
+      "libharfbuzz.so.0",
+      "libm.so.6"
+    ]
+  },
+  {
+    "package": "harfbuzz",
+    "elf": "usr/bin/hb-subset",
+    "exports_versioned_equal": true,
+    "version_names_equal": true,
+    "removed_exports": [],
+    "version_names_a": [
+      "GLIBC_2.34",
+      "GLIBC_2.38",
+      "GLIBC_2.4"
+    ],
+    "version_names_b": [
+      "GLIBC_2.34",
+      "GLIBC_2.38",
+      "GLIBC_2.4"
+    ],
+    "bind_now_a": false,
+    "bind_now_b": false,
+    "textrel_a": false,
+    "textrel_b": false,
+    "needed_a": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libglib-2.0.so.0",
+      "libharfbuzz-subset.so.0",
+      "libharfbuzz.so.0"
+    ],
+    "needed_b": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libglib-2.0.so.0",
+      "libharfbuzz-subset.so.0",
+      "libharfbuzz.so.0"
+    ]
+  },
+  {
+    "package": "harfbuzz",
+    "elf": "usr/lib/libharfbuzz-cairo.so.0.60822.0",
+    "exports_versioned_equal": true,
+    "version_names_equal": true,
+    "removed_exports": [],
+    "version_names_a": [
+      "GCC_3.5",
+      "GLIBC_2.4"
+    ],
+    "version_names_b": [
+      "GCC_3.5",
+      "GLIBC_2.4"
+    ],
+    "bind_now_a": false,
+    "bind_now_b": false,
+    "textrel_a": false,
+    "textrel_b": false,
+    "needed_a": [
+      "libc.so.6",
+      "libcairo.so.2",
+      "libgcc_s.so.1",
+      "libharfbuzz.so.0",
+      "libm.so.6"
+    ],
+    "needed_b": [
+      "libc.so.6",
+      "libcairo.so.2",
+      "libgcc_s.so.1",
+      "libharfbuzz.so.0",
+      "libm.so.6"
+    ]
+  },
+  {
+    "package": "harfbuzz",
+    "elf": "usr/lib/libharfbuzz-icu.so.0.60822.0",
+    "exports_versioned_equal": true,
+    "version_names_equal": true,
+    "removed_exports": [],
+    "version_names_a": [
+      "GCC_3.5",
+      "GLIBC_2.4"
+    ],
+    "version_names_b": [
+      "GCC_3.5",
+      "GLIBC_2.4"
+    ],
+    "bind_now_a": false,
+    "bind_now_b": false,
+    "textrel_a": false,
+    "textrel_b": false,
+    "needed_a": [
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libharfbuzz.so.0",
+      "libicuuc.so.78",
+      "libm.so.6",
+      "libstdc++.so.6"
+    ],
+    "needed_b": [
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libharfbuzz.so.0",
+      "libicuuc.so.78",
+      "libm.so.6",
+      "libstdc++.so.6"
+    ]
+  },
+  {
+    "package": "harfbuzz",
+    "elf": "usr/lib/libharfbuzz-subset.so.0.60822.0",
+    "exports_versioned_equal": true,
+    "version_names_equal": false,
+    "removed_exports": [],
+    "version_names_a": [
+      "GLIBC_2.4"
+    ],
+    "version_names_b": [
+      "GCC_3.5",
+      "GLIBC_2.4"
+    ],
+    "bind_now_a": false,
+    "bind_now_b": false,
+    "textrel_a": false,
+    "textrel_b": false,
+    "needed_a": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libharfbuzz.so.0",
+      "libm.so.6"
+    ],
+    "needed_b": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libharfbuzz.so.0",
+      "libm.so.6"
+    ]
+  },
+  {
+    "package": "harfbuzz",
+    "elf": "usr/lib/libharfbuzz.so.0.60822.0",
+    "exports_versioned_equal": true,
+    "version_names_equal": true,
+    "removed_exports": [],
+    "version_names_a": [
+      "GCC_3.5",
+      "GLIBC_2.33",
+      "GLIBC_2.35",
+      "GLIBC_2.38",
+      "GLIBC_2.4"
+    ],
+    "version_names_b": [
+      "GCC_3.5",
+      "GLIBC_2.33",
+      "GLIBC_2.35",
+      "GLIBC_2.38",
+      "GLIBC_2.4"
+    ],
+    "bind_now_a": false,
+    "bind_now_b": false,
+    "textrel_a": false,
+    "textrel_b": false,
+    "needed_a": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libfreetype.so.6",
+      "libgcc_s.so.1",
+      "libglib-2.0.so.0",
+      "libm.so.6"
+    ],
+    "needed_b": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libfreetype.so.6",
+      "libgcc_s.so.1",
+      "libglib-2.0.so.0",
+      "libm.so.6"
+    ]
+  },
+  {
+    "package": "ffmpeg",
+    "elf": "usr/bin/ffmpeg",
+    "exports_versioned_equal": true,
+    "version_names_equal": true,
+    "removed_exports": [],
+    "version_names_a": [
+      "GCC_3.5",
+      "GLIBC_2.29",
+      "GLIBC_2.34",
+      "GLIBC_2.4",
+      "GLIBC_2.7",
+      "LIBAVCODEC_62",
+      "LIBAVFILTER_11",
+      "LIBAVFORMAT_62",
+      "LIBAVUTIL_60",
+      "LIBSWRESAMPLE_6",
+      "LIBSWSCALE_9"
+    ],
+    "version_names_b": [
+      "GCC_3.5",
+      "GLIBC_2.29",
+      "GLIBC_2.34",
+      "GLIBC_2.4",
+      "GLIBC_2.7",
+      "LIBAVCODEC_62",
+      "LIBAVFILTER_11",
+      "LIBAVFORMAT_62",
+      "LIBAVUTIL_60",
+      "LIBSWRESAMPLE_6",
+      "LIBSWSCALE_9"
+    ],
+    "bind_now_a": true,
+    "bind_now_b": true,
+    "textrel_a": false,
+    "textrel_b": false,
+    "needed_a": [
+      "ld-linux.so.3",
+      "libavcodec.so.62",
+      "libavfilter.so.11",
+      "libavformat.so.62",
+      "libavutil.so.60",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0",
+      "libswresample.so.6",
+      "libswscale.so.9"
+    ],
+    "needed_b": [
+      "ld-linux.so.3",
+      "libavcodec.so.62",
+      "libavfilter.so.11",
+      "libavformat.so.62",
+      "libavutil.so.60",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0",
+      "libswresample.so.6",
+      "libswscale.so.9"
+    ]
+  },
+  {
+    "package": "ffmpeg",
+    "elf": "usr/lib/libavcodec.so.62.11.100",
+    "exports_versioned_equal": true,
+    "version_names_equal": false,
+    "removed_exports": [],
+    "version_names_a": [
+      "GCC_3.5",
+      "GLIBC_2.16",
+      "GLIBC_2.27",
+      "GLIBC_2.29",
+      "GLIBC_2.34",
+      "GLIBC_2.35",
+      "GLIBC_2.4",
+      "GLIBC_2.7",
+      "LIBAVCODEC_62",
+      "LIBAVUTIL_60",
+      "XZ_5.0",
+      "libavcodec.so.62"
+    ],
+    "version_names_b": [
+      "GCC_3.5",
+      "GLIBC_2.27",
+      "GLIBC_2.29",
+      "GLIBC_2.34",
+      "GLIBC_2.35",
+      "GLIBC_2.4",
+      "GLIBC_2.7",
+      "LIBAVCODEC_62",
+      "LIBAVUTIL_60",
+      "XZ_5.0",
+      "libavcodec.so.62"
+    ],
+    "bind_now_a": true,
+    "bind_now_b": true,
+    "textrel_a": false,
+    "textrel_b": false,
+    "needed_a": [
+      "ld-linux.so.3",
+      "libavutil.so.60",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "liblzma.so.5",
+      "libm.so.6",
+      "libpthread.so.0"
+    ],
+    "needed_b": [
+      "ld-linux.so.3",
+      "libavutil.so.60",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "liblzma.so.5",
+      "libm.so.6",
+      "libpthread.so.0"
+    ]
+  },
+  {
+    "package": "ffmpeg",
+    "elf": "usr/lib/libavfilter.so.11.4.100",
+    "exports_versioned_equal": true,
+    "version_names_equal": true,
+    "removed_exports": [],
+    "version_names_a": [
+      "GCC_3.5",
+      "GLIBC_2.29",
+      "GLIBC_2.4",
+      "LIBAVFILTER_11",
+      "LIBAVUTIL_60",
+      "LIBSWRESAMPLE_6",
+      "LIBSWSCALE_9",
+      "libavfilter.so.11"
+    ],
+    "version_names_b": [
+      "GCC_3.5",
+      "GLIBC_2.29",
+      "GLIBC_2.4",
+      "LIBAVFILTER_11",
+      "LIBAVUTIL_60",
+      "LIBSWRESAMPLE_6",
+      "LIBSWSCALE_9",
+      "libavfilter.so.11"
+    ],
+    "bind_now_a": true,
+    "bind_now_b": true,
+    "textrel_a": false,
+    "textrel_b": false,
+    "needed_a": [
+      "ld-linux.so.3",
+      "libavutil.so.60",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0",
+      "libswresample.so.6",
+      "libswscale.so.9"
+    ],
+    "needed_b": [
+      "ld-linux.so.3",
+      "libavutil.so.60",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0",
+      "libswresample.so.6",
+      "libswscale.so.9"
+    ]
+  },
+  {
+    "package": "ffmpeg",
+    "elf": "usr/lib/libavformat.so.62.3.100",
+    "exports_versioned_equal": true,
+    "version_names_equal": true,
+    "removed_exports": [],
+    "version_names_a": [
+      "GCC_3.5",
+      "GLIBC_2.33",
+      "GLIBC_2.35",
+      "GLIBC_2.4",
+      "GLIBC_2.7",
+      "LIBAVCODEC_62",
+      "LIBAVFORMAT_62",
+      "LIBAVUTIL_60",
+      "libavformat.so.62"
+    ],
+    "version_names_b": [
+      "GCC_3.5",
+      "GLIBC_2.33",
+      "GLIBC_2.35",
+      "GLIBC_2.4",
+      "GLIBC_2.7",
+      "LIBAVCODEC_62",
+      "LIBAVFORMAT_62",
+      "LIBAVUTIL_60",
+      "libavformat.so.62"
+    ],
+    "bind_now_a": true,
+    "bind_now_b": true,
+    "textrel_a": false,
+    "textrel_b": false,
+    "needed_a": [
+      "ld-linux.so.3",
+      "libavcodec.so.62",
+      "libavutil.so.60",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0"
+    ],
+    "needed_b": [
+      "ld-linux.so.3",
+      "libavcodec.so.62",
+      "libavutil.so.60",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0"
+    ]
+  },
+  {
+    "package": "ffmpeg",
+    "elf": "usr/lib/libavutil.so.60.8.100",
+    "exports_versioned_equal": true,
+    "version_names_equal": true,
+    "removed_exports": [],
+    "version_names_a": [
+      "GCC_3.5",
+      "GLIBC_2.16",
+      "GLIBC_2.17",
+      "GLIBC_2.28",
+      "GLIBC_2.29",
+      "GLIBC_2.33",
+      "GLIBC_2.34",
+      "GLIBC_2.35",
+      "GLIBC_2.38",
+      "GLIBC_2.4",
+      "GLIBC_2.6",
+      "GLIBC_2.7",
+      "LIBAVUTIL_60",
+      "libavutil.so.60"
+    ],
+    "version_names_b": [
+      "GCC_3.5",
+      "GLIBC_2.16",
+      "GLIBC_2.17",
+      "GLIBC_2.28",
+      "GLIBC_2.29",
+      "GLIBC_2.33",
+      "GLIBC_2.34",
+      "GLIBC_2.35",
+      "GLIBC_2.38",
+      "GLIBC_2.4",
+      "GLIBC_2.6",
+      "GLIBC_2.7",
+      "LIBAVUTIL_60",
+      "libavutil.so.60"
+    ],
+    "bind_now_a": true,
+    "bind_now_b": true,
+    "textrel_a": false,
+    "textrel_b": false,
+    "needed_a": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0"
+    ],
+    "needed_b": [
+      "ld-linux.so.3",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0"
+    ]
+  },
+  {
+    "package": "ffmpeg",
+    "elf": "usr/lib/libswresample.so.6.1.100",
+    "exports_versioned_equal": true,
+    "version_names_equal": true,
+    "removed_exports": [],
+    "version_names_a": [
+      "GCC_3.5",
+      "GLIBC_2.29",
+      "GLIBC_2.4",
+      "LIBAVUTIL_60",
+      "LIBSWRESAMPLE_6",
+      "libswresample.so.6"
+    ],
+    "version_names_b": [
+      "GCC_3.5",
+      "GLIBC_2.29",
+      "GLIBC_2.4",
+      "LIBAVUTIL_60",
+      "LIBSWRESAMPLE_6",
+      "libswresample.so.6"
+    ],
+    "bind_now_a": true,
+    "bind_now_b": true,
+    "textrel_a": false,
+    "textrel_b": false,
+    "needed_a": [
+      "ld-linux.so.3",
+      "libavutil.so.60",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0"
+    ],
+    "needed_b": [
+      "ld-linux.so.3",
+      "libavutil.so.60",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0"
+    ]
+  },
+  {
+    "package": "ffmpeg",
+    "elf": "usr/lib/libswscale.so.9.1.100",
+    "exports_versioned_equal": true,
+    "version_names_equal": true,
+    "removed_exports": [],
+    "version_names_a": [
+      "GCC_3.5",
+      "GLIBC_2.27",
+      "GLIBC_2.29",
+      "GLIBC_2.34",
+      "GLIBC_2.4",
+      "LIBAVUTIL_60",
+      "LIBSWSCALE_9",
+      "libswscale.so.9"
+    ],
+    "version_names_b": [
+      "GCC_3.5",
+      "GLIBC_2.27",
+      "GLIBC_2.29",
+      "GLIBC_2.34",
+      "GLIBC_2.4",
+      "LIBAVUTIL_60",
+      "LIBSWSCALE_9",
+      "libswscale.so.9"
+    ],
+    "bind_now_a": true,
+    "bind_now_b": true,
+    "textrel_a": false,
+    "textrel_b": false,
+    "needed_a": [
+      "ld-linux.so.3",
+      "libavutil.so.60",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0"
+    ],
+    "needed_b": [
+      "ld-linux.so.3",
+      "libavutil.so.60",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0"
+    ]
+  }
+]

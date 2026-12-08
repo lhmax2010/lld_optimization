@@ -1,0 +1,24 @@
+--- original/harfbuzz.spec
++++ paired/harfbuzz.spec
+@@ -53,6 +53,13 @@
+ patch -p1 < %{_builddir}/%{name}-%{version}/patch/remove-icu-header-dependencies-from-harfbuzz-header.patch
+ 
+ %build
++export LDFLAGS="$LDFLAGS -Wl,--thinlto-jobs=1"
++%if 0%{?thinlto_experiment}
++export CFLAGS="$CFLAGS -flto=thin"
++export CXXFLAGS="$CXXFLAGS -flto=thin"
++export LDFLAGS="$LDFLAGS -flto=thin"
++%endif
++export PKG_CONFIG=/usr/bin/pkg-config
+ %configure \
+         --disable-static
+ make %{?_smp_mflags}
+@@ -60,6 +67,7 @@
+ %install
+ %make_install
+ rm -rf %{buildroot}/%{_datadir}/gtk-doc
++rm -f %{buildroot}/%{_bindir}/hb-view
+ 
+ %post -n libharfbuzz -p /sbin/ldconfig
+ 

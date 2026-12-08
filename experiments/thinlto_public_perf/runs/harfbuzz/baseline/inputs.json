@@ -1,0 +1,14 @@
+{
+  "package": "harfbuzz",
+  "variant": "baseline",
+  "root": "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0",
+  "original_spec_sha256": "f7a157cf4bf679fc4b8a66f2991c0302cb515322ca44045a1bb60a1824d650d4",
+  "paired_spec_sha256": "0a79f2a8edba43c9fd784feb45f69d0954d65cb09d87e5c5b00b872a4051b418",
+  "sources_sha256": {
+    "2f953ac-to-0d17d7f.diff": "fbf968b552af656e4ce1c65c4704bda58f7c8933c040271ebed897ad3ffef15d",
+    "baselibs.conf": "e514bb2ac0d1956d33c7317b0a16eec9185dabd5bb9476753f55fe591fb9510f",
+    "harfbuzz-8.2.2.tar.xz": "e433ad85fbdf57f680be29479b3f964577379aaf319f557eb76569f0ecbc90f3",
+    "harfbuzz.manifest": "fb0fb6cb1bb1797b22de7824aacb4e577b0dfd7da460dfe4875d1bd61e3f688d",
+    "harfbuzz.spec": "0a79f2a8edba43c9fd784feb45f69d0954d65cb09d87e5c5b00b872a4051b418"
+  }
+}

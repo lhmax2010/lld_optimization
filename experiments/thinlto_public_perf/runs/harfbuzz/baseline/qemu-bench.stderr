@@ -1,0 +1,168 @@
+    479587:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/bench/hb_shape_bench libharfbuzz.so.0
+    479587:	find library=libharfbuzz.so.0 [0]; searching
+    479587:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    479587:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libharfbuzz.so.0
+    479587:	
+    479587:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/bench/hb_shape_bench libc.so.6
+    479587:	find library=libc.so.6 [0]; searching
+    479587:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    479587:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libc.so.6
+    479587:	 search cache=/etc/ld.so.cache
+    479587:	  trying file=/lib/libc.so.6
+    479587:	
+    479587:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libharfbuzz.so.0 libm.so.6
+    479587:	find library=libm.so.6 [0]; searching
+    479587:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    479587:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libm.so.6
+    479587:	 search cache=/etc/ld.so.cache
+    479587:	  trying file=/lib/libm.so.6
+    479587:	
+    479587:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libharfbuzz.so.0 libglib-2.0.so.0
+    479587:	find library=libglib-2.0.so.0 [0]; searching
+    479587:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    479587:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libglib-2.0.so.0
+    479587:	 search cache=/etc/ld.so.cache
+    479587:	  trying file=/lib/libglib-2.0.so.0
+    479587:	
+    479587:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libharfbuzz.so.0 libfreetype.so.6
+    479587:	find library=libfreetype.so.6 [0]; searching
+    479587:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    479587:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libfreetype.so.6
+    479587:	 search cache=/etc/ld.so.cache
+    479587:	  trying file=/lib/libfreetype.so.6
+    479587:	
+    479587:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libharfbuzz.so.0 libgcc_s.so.1
+    479587:	find library=libgcc_s.so.1 [0]; searching
+    479587:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    479587:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libgcc_s.so.1
+    479587:	 search cache=/etc/ld.so.cache
+    479587:	  trying file=/lib/libgcc_s.so.1
+    479587:	
+    479587:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libharfbuzz.so.0 libc.so.6
+    479587:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libharfbuzz.so.0 ld-linux.so.3
+    479587:	No entry for: /lib/libc.so.6 ld-linux.so.3
+    479587:	No entry for: /lib/libm.so.6 libc.so.6
+    479587:	No entry for: /lib/libm.so.6 ld-linux.so.3
+    479587:	No entry for: /lib/libglib-2.0.so.0 libpcre2-8.so.0
+    479587:	find library=libpcre2-8.so.0 [0]; searching
+    479587:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    479587:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libpcre2-8.so.0
+    479587:	 search cache=/etc/ld.so.cache
+    479587:	  trying file=/lib/libpcre2-8.so.0
+    479587:	
+    479587:	No entry for: /lib/libglib-2.0.so.0 libgcc_s.so.1
+    479587:	No entry for: /lib/libglib-2.0.so.0 libpthread.so.0
+    479587:	find library=libpthread.so.0 [0]; searching
+    479587:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    479587:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libpthread.so.0
+    479587:	 search cache=/etc/ld.so.cache
+    479587:	  trying file=/lib/libpthread.so.0
+    479587:	
+    479587:	No entry for: /lib/libglib-2.0.so.0 libc.so.6
+    479587:	No entry for: /lib/libglib-2.0.so.0 ld-linux.so.3
+    479587:	No entry for: /lib/libfreetype.so.6 libz.so.1
+    479587:	find library=libz.so.1 [0]; searching
+    479587:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    479587:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libz.so.1
+    479587:	 search cache=/etc/ld.so.cache
+    479587:	  trying file=/lib/libz.so.1
+    479587:	
+    479587:	No entry for: /lib/libfreetype.so.6 libpng16.so.16
+    479587:	find library=libpng16.so.16 [0]; searching
+    479587:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    479587:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libpng16.so.16
+    479587:	 search cache=/etc/ld.so.cache
+    479587:	  trying file=/lib/libpng16.so.16
+    479587:	
+    479587:	No entry for: /lib/libfreetype.so.6 libpthread.so.0
+    479587:	No entry for: /lib/libfreetype.so.6 libgcc_s.so.1
+    479587:	No entry for: /lib/libfreetype.so.6 libc.so.6
+    479587:	No entry for: /lib/libfreetype.so.6 ld-linux.so.3
+    479587:	No entry for: /lib/libgcc_s.so.1 libc.so.6
+    479587:	No entry for: /lib/libpcre2-8.so.0 libgcc_s.so.1
+    479587:	No entry for: /lib/libpcre2-8.so.0 libpthread.so.0
+    479587:	No entry for: /lib/libpcre2-8.so.0 libc.so.6
+    479587:	No entry for: /lib/libpcre2-8.so.0 ld-linux.so.3
+    479587:	No entry for: /lib/libpthread.so.0 libc.so.6
+    479587:	No entry for: /lib/libz.so.1 libc.so.6
+    479587:	No entry for: /lib/libz.so.1 libgcc_s.so.1
+    479587:	No entry for: /lib/libpng16.so.16 libz.so.1
+    479587:	No entry for: /lib/libpng16.so.16 libm.so.6
+    479587:	No entry for: /lib/libpng16.so.16 libgcc_s.so.1
+    479587:	No entry for: /lib/libpng16.so.16 libc.so.6
+    479587:	No entry for: /lib/libpng16.so.16 ld-linux.so.3
+    479587:	
+    479587:	calling init: /lib/ld-linux.so.3
+    479587:	
+    479587:	
+    479587:	calling init: /lib/libc.so.6
+    479587:	
+    479587:	
+    479587:	calling init: /lib/libgcc_s.so.1
+    479587:	
+    479587:	
+    479587:	calling init: /lib/libz.so.1
+    479587:	
+    479587:	
+    479587:	calling init: /lib/libm.so.6
+    479587:	
+    479587:	
+    479587:	calling init: /lib/libpng16.so.16
+    479587:	
+    479587:	
+    479587:	calling init: /lib/libpthread.so.0
+    479587:	
+    479587:	
+    479587:	calling init: /lib/libpcre2-8.so.0
+    479587:	
+    479587:	
+    479587:	calling init: /lib/libfreetype.so.6
+    479587:	
+    479587:	
+    479587:	calling init: /lib/libglib-2.0.so.0
+    479587:	
+    479587:	
+    479587:	calling init: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libharfbuzz.so.0
+    479587:	
+    479587:	
+    479587:	initialize program: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/bench/hb_shape_bench
+    479587:	
+    479587:	
+    479587:	transferring control: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/bench/hb_shape_bench
+    479587:	
+    479587:	
+    479587:	calling fini:  [0]
+    479587:	
+    479587:	
+    479587:	calling fini: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/harfbuzz/baseline/payload/usr/lib/libharfbuzz.so.0 [0]
+    479587:	
+    479587:	
+    479587:	calling fini: /lib/libglib-2.0.so.0 [0]
+    479587:	
+    479587:	
+    479587:	calling fini: /lib/libfreetype.so.6 [0]
+    479587:	
+    479587:	
+    479587:	calling fini: /lib/libpcre2-8.so.0 [0]
+    479587:	
+    479587:	
+    479587:	calling fini: /lib/libpthread.so.0 [0]
+    479587:	
+    479587:	
+    479587:	calling fini: /lib/libpng16.so.16 [0]
+    479587:	
+    479587:	
+    479587:	calling fini: /lib/libm.so.6 [0]
+    479587:	
+    479587:	
+    479587:	calling fini: /lib/libz.so.1 [0]
+    479587:	
+    479587:	
+    479587:	calling fini: /lib/libgcc_s.so.1 [0]
+    479587:	
+    479587:	
+    479587:	calling fini: /lib/libc.so.6 [0]
+    479587:	
+    479587:	
+    479587:	calling fini: /lib/ld-linux.so.3 [0]
+    479587:	

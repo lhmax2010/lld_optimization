@@ -1,0 +1,2086 @@
+[    0s] on X86_64, no limit mem size
+[    0s] Using BUILD_ROOT=/data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.24
+[    0s] Using BUILD_ARCH=armv7l:armv7el:armv6l:armv5tejl:armv5tel:armv5l:armv4tl:armv4l:armv3l:noarch
+[    0s] 
+[    0s] 
+[    0s] ip-192-168-56-233 started "build ffmpeg.spec" at Thu Dec  3 09:47:23 UTC 2026.
+[    0s] 
+[    0s] 
+[    0s] processing recipe /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/sources/tizen_unified_toolchain_standard/ffmpeg-8.0.1-1/ffmpeg.spec ...
+[    0s] init_buildsystem --configdir /usr/lib/build/configs --cachedir /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/cache --define jobs 8 --define _smp_mflags -j8 --define _costomized_smp_mflags -j20 --repository /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/repos/tizen_unified_toolchain_standard/armv7l/RPMS --repository http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/ --repository http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/debug/ --clean /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/sources/tizen_unified_toolchain_standard/ffmpeg-8.0.1-1/ffmpeg.spec build ...
+[    0s] initializing /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.24/.srcfiles.cache ...
+[    0s] /usr/lib/build/createdirdeps --oldfile /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.24/.srcfiles.cache /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/repos/tizen_unified_toolchain_standard/armv7l/RPMS
+[    0s] /usr/lib/build/createrepomddeps --cachedir=/data/workspace/gbsbuild-ROOT/GBS-ROOT/local/cache http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/
+[    1s] /usr/lib/build/createrepomddeps --cachedir=/data/workspace/gbsbuild-ROOT/GBS-ROOT/local/cache http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/debug/
+[    1s] expanding package dependencies...
+[    2s] copying qemu
+[    2s]  /usr/bin/qemu-arm-binfmt /usr/bin/qemu-arm-static /usr/bin/qemu-arm64-binfmt /usr/bin/qemu-arm64-static /usr/bin/qemu-riscv32-binfmt /usr/bin/qemu-riscv32-static /usr/bin/qemu-riscv64-binfmt /usr/bin/qemu-riscv64-static /usr/sbin/qemu-binfmt-conf.sh
+[    2s] 
+[    2s] registering binfmt handlers for cross build
+[    2s] calculating packages to download...
+[    2s] [1/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/clang-accel-x86_64-armv7l-0.4-2.3.armv7l.rpm ... 
+[  111s] [2/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/coreutils-6.9-17.1.armv7l.rpm ... 
+[  111s] [3/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/cpio-2.8-1.1.armv7l.rpm ... 
+[  111s] [4/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/cpp-14.2.0-1.13.armv7l.rpm ... 
+[  112s] [5/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/ctags-6.2.20251026.0-1.1.armv7l.rpm ... 
+[  112s] [6/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/dash-0.5.13.4-1.1.armv7l.rpm ... 
+[  112s] [7/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/diffutils-3.10-1.1.armv7l.rpm ... 
+[  112s] [8/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/elfutils-0.189-2.4.armv7l.rpm ... 
+[  113s] [9/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/file-5.46-2.8.armv7l.rpm ... 
+[  113s] [10/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/filesystem-3.1-1.1.armv7l.rpm ... 
+[  113s] [11/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/findutils-4.3.8-12.1.armv7l.rpm ... 
+[  113s] [12/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/gawk-3.1.5-4.1.armv7l.rpm ... 
+[  113s] [13/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/gcc-14.2.0-1.13.armv7l.rpm ... 
+[  114s] [14/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/gcc-c++-14.2.0-1.13.armv7l.rpm ... 
+[  114s] [15/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/gdbm-1.8.3-1.20.armv7l.rpm ... 
+[  114s] [16/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/glibc-2.40-1.15.armv7l.rpm ... 
+[  115s] [17/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/glibc-devel-2.40-1.15.armv7l.rpm ... 
+[  115s] [18/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/glibc-locale-2.40-1.15.armv7l.rpm ... 
+[  115s] [19/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/grep-2.5.2-5.7.armv7l.rpm ... 
+[  115s] [20/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/gzip-1.3.12-3.11.armv7l.rpm ... 
+[  115s] [21/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/hal-rootstrap-checker-1.0.0-5.1.armv7l.rpm ... 
+[  116s] [22/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/hostname-3.23-1.1.armv7l.rpm ... 
+[  116s] [23/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/less-685-1.1.armv7l.rpm ... 
+[  116s] [24/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libacl-2.3.2-1.15.armv7l.rpm ... 
+[  116s] [25/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libarchive-3.8.1-1.16.armv7l.rpm ... 
+[  116s] [26/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libarchive-tools-3.8.1-1.16.armv7l.rpm ... 
+[  116s] [27/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libasm-0.189-2.4.armv7l.rpm ... 
+[  117s] [28/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libatomic-14.2.0-1.13.armv7l.rpm ... 
+[  117s] [29/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libattr-2.5.1-1.17.armv7l.rpm ... 
+[  117s] [30/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libblkid-2.41.2-1.12.armv7l.rpm ... 
+[  117s] [31/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libbz2-1.0.8-1.18.armv7l.rpm ... 
+[  117s] [32/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libcap-2.78-1.16.armv7l.rpm ... 
+[  117s] [33/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libcc1-14.2.0-1.13.armv7l.rpm ... 
+[  118s] [34/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libdw-0.189-2.4.armv7l.rpm ... 
+[  118s] [35/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libelf-0.189-2.4.armv7l.rpm ... 
+[  118s] [36/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libfdisk-2.41.2-1.12.armv7l.rpm ... 
+[  118s] [37/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libfreebl3-3.132-1.1.armv7l.rpm ... 
+[  118s] [38/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libgcc-14.2.0-1.13.armv7l.rpm ... 
+[  118s] [39/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libgfortran-14.2.0-1.13.armv7l.rpm ... 
+[  118s] [40/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libgomp-14.2.0-1.13.armv7l.rpm ... 
+[  119s] [41/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libitm-14.2.0-1.13.armv7l.rpm ... 
+[  119s] [42/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/liblastlog2-2.41.2-1.12.armv7l.rpm ... 
+[  119s] [43/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libllvm-22.1.8-3.1.armv7l.rpm ... 
+[  121s] [44/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libltdl-2.5.4-1.14.armv7l.rpm ... 
+[  121s] [45/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/liblua-5.1.5-1.15.armv7l.rpm ... 
+[  122s] [46/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/liblzma-5.8.1-1.13.armv7l.rpm ... 
+[  122s] [47/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libmagic-5.46-2.8.armv7l.rpm ... 
+[  122s] [48/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libmagic-data-5.46-2.8.armv7l.rpm ... 
+[  122s] [49/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libmount-2.41.2-1.12.armv7l.rpm ... 
+[  122s] [50/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libncurses-6.6-3.7.armv7l.rpm ... 
+[  122s] [51/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libncurses6-6.6-3.7.armv7l.rpm ... 
+[  122s] [52/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libopenssl3-3.5.9-1.17.armv7l.rpm ... 
+[  123s] [53/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libpcre-8.45-1.17.armv7l.rpm ... 
+[  123s] [54/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libpopt-1.16-1.15.armv7l.rpm ... 
+[  123s] [55/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libreadline-5.2-1.18.armv7l.rpm ... 
+[  123s] [56/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libsmack-1.3.1-1.15.armv7l.rpm ... 
+[  123s] [57/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libsmartcols-2.41.2-1.12.armv7l.rpm ... 
+[  123s] [58/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libsoftokn3-3.132-1.1.armv7l.rpm ... 
+[  123s] [59/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libsqlite-3.51.0-1.17.armv7l.rpm ... 
+[  124s] [60/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libstdc++-14.2.0-1.13.armv7l.rpm ... 
+[  124s] [61/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libstdc++-devel-14.2.0-1.13.armv7l.rpm ... 
+[  125s] [62/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libtool-2.5.4-1.14.armv7l.rpm ... 
+[  125s] [63/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libuuid-2.41.2-1.12.armv7l.rpm ... 
+[  126s] [64/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libxcrypt-4.5.2-1.18.armv7l.rpm ... 
+[  126s] [65/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libxcrypt-devel-4.5.2-1.18.armv7l.rpm ... 
+[  126s] [66/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libxml2-2.15.1-1.15.armv7l.rpm ... 
+[  126s] [67/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/libzstd1-1.5.7-1.15.armv7l.rpm ... 
+[  126s] [68/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/linux-glibc-devel-6.6-1.19.armv7l.rpm ... 
+[  126s] [69/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/lldb-22.1.8-3.1.armv7l.rpm ... 
+[  127s] [70/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/llvm-22.1.8-3.1.armv7l.rpm ... 
+[  128s] [71/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/llvm-devel-22.1.8-3.1.armv7l.rpm ... 
+[  129s] [72/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/m4-1.4.20-1.1.armv7l.rpm ... 
+[  129s] [73/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/make-4.4.1-1.14.armv7l.rpm ... 
+[  129s] [74/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/net-tools-2.0_20121208git-1.1.armv7l.rpm ... 
+[  129s] [75/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/nspr-4.36-1.1.armv7l.rpm ... 
+[  129s] [76/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/nss-3.132-1.1.armv7l.rpm ... 
+[  129s] [77/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/nss-certs-3.132-1.1.armv7l.rpm ... 
+[  129s] [78/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/pam-1.7.2-1.12.armv7l.rpm ... 
+[  130s] [79/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/patch-2.8-1.15.armv7l.rpm ... 
+[  130s] [80/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/perl-5.42.0-1.18.armv7l.rpm ... 
+[  132s] [81/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/pkg-config-0.29.2-1.18.armv7l.rpm ... 
+[  132s] [82/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/qemu-accel-x86_64-armv7l-0.4-2.3.armv7l.rpm ... 
+[  141s] [83/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/qemu-linux-user-x86_64-cross-9.2.3.1-3.4.armv7l.rpm ... 
+[  143s] [84/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/noarch/rfcdiff-1.49-1.1.noarch.rpm ... 
+[  143s] [85/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/rpm-4.14.1.1-1.14.armv7l.rpm ... 
+[  143s] [86/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/rpm-build-4.14.1.1-1.14.armv7l.rpm ... 
+[  143s] [87/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/sed-4.1c-6.6.armv7l.rpm ... 
+[  144s] [88/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/noarch/setup-0.9-1.20.noarch.rpm ... 
+[  144s] [89/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/smack-1.3.1-1.15.armv7l.rpm ... 
+[  144s] [90/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/tar-1.17-1.1.armv7l.rpm ... 
+[  144s] [91/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/terminfo-base-full-6.6-3.7.armv7l.rpm ... 
+[  144s] [92/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/toybox-0.8.14-9.4.armv7l.rpm ... 
+[  144s] [93/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/tzdata-2026d-2.1.armv7l.rpm ... 
+[  144s] [94/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/unzip-610c25-1.16.armv7l.rpm ... 
+[  144s] [95/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/update-alternatives-1.22.21-1.1.armv7l.rpm ... 
+[  145s] [96/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/util-linux-2.41.2-1.12.armv7l.rpm ... 
+[  145s] [97/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/util-linux-su-2.41.2-1.12.armv7l.rpm ... 
+[  145s] [98/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/vtable-dumper-1.2-1.1.armv7l.rpm ... 
+[  145s] [99/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/which-2.17-12.1.armv7l.rpm ... 
+[  145s] [100/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/xz-5.8.1-1.13.armv7l.rpm ... 
+[  145s] [101/101] downloading http://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/armv7l/zlib-1.3.1-2.6.armv7l.rpm ... 
+[  145s] 
+[  146s] cycle: nss -> libsoftokn3
+[  146s]   breaking dependency nss -> libsoftokn3
+[  146s] [1/46] preinstalling filesystem...
+[  146s] [2/46] preinstalling libmagic-data...
+[  147s] [3/46] preinstalling libncurses...
+[  147s] [4/46] preinstalling glibc...
+[  148s] [5/46] preinstalling libgcc...
+[  148s] [6/46] preinstalling bash...
+[  148s] [7/46] preinstalling diffutils...
+[  148s] [8/46] preinstalling libarchive-tools...
+[  148s] [9/46] preinstalling libattr...
+[  148s] [10/46] preinstalling libblkid...
+[  148s] [11/46] preinstalling libbz2...
+[  148s] [12/46] preinstalling libcap...
+[  148s] [13/46] preinstalling libfreebl3...
+[  148s] [14/46] preinstalling liblua...
+[  149s] [15/46] preinstalling liblzma...
+[  149s] [16/46] preinstalling libopenssl3...
+[  149s] [17/46] preinstalling libpopt...
+[  149s] [18/46] preinstalling libreadline...
+[  149s] [19/46] preinstalling libsmack...
+[  149s] [20/46] preinstalling libsqlite...
+[  149s] [21/46] preinstalling libuuid...
+[  149s] [22/46] preinstalling libxcrypt...
+[  149s] [23/46] preinstalling libxml2...
+[  149s] [24/46] preinstalling libzstd1...
+[  149s] [25/46] preinstalling nspr...
+[  149s] [26/46] preinstalling zlib...
+[  149s] [27/46] preinstalling clang-accel-x86_64-armv7l...
+[  465s] [28/46] preinstalling qemu-accel-x86_64-armv7l...
+[  501s] [29/46] preinstalling qemu-linux-user-x86_64-cross...
+[  517s] [30/46] preinstalling dash...
+[  517s] [31/46] preinstalling libacl...
+[  517s] [32/46] preinstalling libelf...
+[  517s] [33/46] preinstalling libmount...
+[  517s] [34/46] preinstalling smack...
+[  517s] [35/46] preinstalling bzip2...
+[  517s] [36/46] preinstalling libmagic...
+[  517s] [37/46] preinstalling toybox...
+[  517s] [38/46] preinstalling coreutils...
+[  517s] [39/46] preinstalling grep...
+[  517s] [40/46] preinstalling sed...
+[  517s] [41/46] preinstalling tar...
+[  517s] [42/46] preinstalling rpm...
+[  517s] [43/46] preinstalling util-linux...
+[  518s] [44/46] preinstalling util-linux-su...
+[  518s] [45/46] preinstalling nss...
+[  518s] [46/46] preinstalling libsoftokn3...
+[  518s] 
+[  518s] running qemu-linux-user-x86_64-cross postinstall script
+[  519s] running qemu-accel-x86_64-armv7l postinstall script
+[  519s] mv: bad '/usr/lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/liblto_plugin.so': No such file or directory
+[  519s] running clang-accel-x86_64-armv7l postinstall script
+[  519s] initializing rpm db...
+[  519s] reordering...cycle: glibc-devel -> libxcrypt-devel
+[  519s]   breaking dependency libxcrypt-devel -> glibc-devel
+[  519s] cycle: clang -> llvm
+[  519s]   breaking dependency llvm -> clang
+[  519s] cycle: clang -> llvm -> lldb
+[  519s]   breaking dependency llvm -> lldb
+[  519s] cycle: libsoftokn3 -> nss
+[  519s]   breaking dependency nss -> libsoftokn3
+[  519s] reordering done
+[  519s] [1/115] cumulate libmagic-data-5.46-2.8
+[  519s] [2/115] cumulate linux-glibc-devel-6.6-1.19
+[  519s] [3/115] cumulate setup-0.9-1.20
+[  519s] [4/115] cumulate filesystem-3.1-1.1
+[  519s] [5/115] cumulate glibc-2.40-1.15
+[  519s] [6/115] cumulate libatomic-14.2.0-1.13
+[  519s] [7/115] cumulate libgcc-14.2.0-1.13
+[  519s] [8/115] cumulate bash-3.2.57-2.9
+[  519s] [9/115] cumulate cpio-2.8-1.1
+[  519s] [10/115] cumulate ctags-6.2.20251026.0-1.1
+[  519s] [11/115] cumulate diffutils-3.10-1.1
+[  519s] [12/115] cumulate gdbm-1.8.3-1.20
+[  519s] [13/115] cumulate hostname-3.23-1.1
+[  519s] [14/115] cumulate libattr-2.5.1-1.17
+[  519s] [15/115] cumulate libblkid-2.41.2-1.12
+[  519s] [16/115] cumulate libbz2-1.0.8-1.18
+[  519s] [17/115] cumulate libcap-2.78-1.16
+[  519s] [18/115] cumulate libfreebl3-3.132-1.1
+[  519s] [19/115] cumulate libgfortran-14.2.0-1.13
+[  519s] [20/115] cumulate libgomp-14.2.0-1.13
+[  519s] [21/115] cumulate libitm-14.2.0-1.13
+[  519s] [22/115] cumulate libltdl-2.5.4-1.14
+[  519s] [23/115] cumulate liblua-5.1.5-1.15
+[  519s] [24/115] cumulate liblzma-5.8.1-1.13
+[  519s] [25/115] cumulate libopenssl3-3.5.9-1.17
+[  519s] [26/115] cumulate libpcre-8.45-1.17
+[  519s] [27/115] cumulate libpopt-1.16-1.15
+[  519s] [28/115] cumulate libsmack-1.3.1-1.15
+[  520s] [29/115] cumulate libsmartcols-2.41.2-1.12
+[  520s] [30/115] cumulate libsqlite-3.51.0-1.17
+[  520s] [31/115] cumulate libstdc++-14.2.0-1.13
+[  520s] [32/115] cumulate libuuid-2.41.2-1.12
+[  520s] [33/115] cumulate libxcrypt-4.5.2-1.18
+[  520s] [34/115] cumulate libxml2-2.15.1-1.15
+[  520s] [35/115] cumulate libzstd1-1.5.7-1.15
+[  520s] [36/115] cumulate m4-1.4.20-1.1
+[  520s] [37/115] cumulate net-tools-2.0_20121208git-1.1
+[  520s] [38/115] cumulate nspr-4.36-1.1
+[  520s] [39/115] cumulate patch-2.8-1.15
+[  520s] [40/115] cumulate pkg-config-0.29.2-1.18
+[  520s] [41/115] cumulate update-alternatives-1.22.21-1.1
+[  520s] [42/115] cumulate zlib-1.3.1-2.6
+[  520s] [43/115] cumulate build-compare-2023.06.18-1.5
+[  520s] [44/115] cumulate clang-accel-x86_64-armv7l-0.4-2.3
+[  520s] [45/115] cumulate libstdc++-devel-14.2.0-1.13
+[  520s] [46/115] cumulate qemu-linux-user-x86_64-cross-9.2.3.1-3.4
+[  520s] [47/115] cumulate cpp-14.2.0-1.13
+[  520s] [48/115] cumulate gcc-c++-14.2.0-1.13
+[  520s] [49/115] cumulate unzip-610c25-1.16
+[  520s] [50/115] cumulate binutils-libs-2.43-1.19
+[  520s] [51/115] cumulate dash-0.5.13.4-1.1
+[  520s] [52/115] cumulate libacl-2.3.2-1.15
+[  520s] [53/115] cumulate libcc1-14.2.0-1.13
+[  520s] [54/115] cumulate libelf-0.189-2.4
+[  520s] [55/115] cumulate liblastlog2-2.41.2-1.12
+[  520s] [56/115] cumulate libmount-2.41.2-1.12
+[  520s] [57/115] cumulate make-4.4.1-1.14
+[  520s] [58/115] cumulate nss-certs-3.132-1.1
+[  520s] [59/115] cumulate smack-1.3.1-1.15
+[  520s] [60/115] cumulate bzip2-1.0.8-1.18
+[  520s] [61/115] cumulate libfdisk-2.41.2-1.12
+[  520s] [62/115] cumulate libmagic-5.46-2.8
+[  520s] [63/115] cumulate xz-5.8.1-1.13
+[  520s] [64/115] cumulate libllvm-22.1.8-3.1
+[  520s] [65/115] cumulate perl-5.42.0-1.18
+[  520s] [66/115] cumulate toybox-0.8.14-9.4
+[  520s] [67/115] cumulate build-mkbaselibs-20120927-1.1
+[  520s] [68/115] cumulate abi-compliance-checker-2.3-2.1
+[  520s] [69/115] cumulate terminfo-base-full-6.6-3.7
+[  520s] [70/115] cumulate autoconf-2.71-1.18
+[  520s] [71/115] cumulate coreutils-6.9-17.1
+[  520s] [72/115] cumulate findutils-4.3.8-12.1
+[  520s] [73/115] cumulate glibc-locale-2.40-1.15
+[  520s] [74/115] cumulate sed-4.1c-6.6
+[  520s] [75/115] cumulate tar-1.17-1.1
+[  520s] [76/115] cumulate which-2.17-12.1
+[  520s] [77/115] cumulate binutils-2.43-1.19
+[  520s] [78/115] cumulate file-5.46-2.8
+[  520s] [79/115] cumulate gawk-3.1.5-4.1
+[  520s] [80/115] cumulate grep-2.5.2-5.7
+[  520s] [81/115] cumulate gzip-1.3.12-3.11
+[  520s] [82/115] cumulate vtable-dumper-1.2-1.1
+[  520s] [83/115] cumulate pam-1.7.2-1.12
+[  520s] [84/115] cumulate tzdata-2026d-2.1
+[  520s] [85/115] cumulate libdw-0.189-2.4
+[  520s] [86/115] cumulate gcc-14.2.0-1.13
+[  520s] [87/115] cumulate libarchive-3.8.1-1.16
+[  520s] [88/115] cumulate qemu-accel-x86_64-armv7l-0.4-2.3
+[  520s] [89/115] cumulate automake-1.16.5-1.18
+[  520s] [90/115] cumulate libarchive-tools-3.8.1-1.16
+[  520s] [91/115] cumulate rfcdiff-1.49-1.1
+[  520s] [92/115] cumulate libasm-0.189-2.4
+[  520s] [93/115] cumulate libncurses6-6.6-3.7
+[  520s] [94/115] cumulate rpm-4.14.1.1-1.14
+[  520s] [95/115] cumulate libncurses-6.6-3.7
+[  520s] [96/115] cumulate less-685-1.1
+[  520s] [97/115] cumulate libreadline-5.2-1.18
+[  520s] [98/115] cumulate libtool-2.5.4-1.14
+[  520s] [99/115] cumulate build-20120927-1.1
+[  520s] [100/115] cumulate elfutils-0.189-2.4
+[  520s] [101/115] cumulate abi-dumper-1.4-1.1
+[  520s] [102/115] cumulate util-linux-2.41.2-1.12
+[  520s] [103/115] cumulate util-linux-su-2.41.2-1.12
+[  520s] [104/115] cumulate abi-tracker-1.11-2.1
+[  520s] [105/115] cumulate hal-rootstrap-checker-1.0.0-5.1
+[  520s] [106/115] cumulate app-rootstrap-checker-1.0.0-1.1
+[  520s] [107/115] cumulate libxcrypt-devel-4.5.2-1.18
+[  520s] [108/115] cumulate nss-3.132-1.1
+[  520s] [109/115] cumulate llvm-22.1.8-3.1
+[  520s] [110/115] cumulate glibc-devel-2.40-1.15
+[  520s] [111/115] cumulate clang-22.1.8-3.1
+[  520s] [112/115] cumulate libsoftokn3-3.132-1.1
+[  520s] [113/115] cumulate llvm-devel-22.1.8-3.1
+[  520s] [114/115] cumulate lldb-22.1.8-3.1
+[  520s] [115/115] cumulate rpm-build-4.14.1.1-1.14
+[  520s] now installing cumulated packages
+[  625s] Preparing...                          ########################################
+[  625s] Updating / installing...
+[  625s] setup-0.9-1.20                        ###############warning: /etc/profile created as /etc/profile.rpmnew
+[  625s] #########################
+[  625s] filesystem-3.1-1.1                    ########################################
+[  626s] linux-glibc-devel-6.6-1.19            ########################################
+[  627s] libmagic-data-5.46-2.8                ########################################
+[  628s] glibc-2.40-1.15                       ########################################
+[  629s] libgcc-14.2.0-1.13                    ########################################
+[  629s] bash-3.2.57-2.9                       ########################################
+[  629s] zlib-1.3.1-2.6                        ########################################
+[  630s] libstdc++-14.2.0-1.13                 ########################################
+[  630s] libelf-0.189-2.4                      ########################################
+[  630s] liblzma-5.8.1-1.13                    ########################################
+[  630s] libbz2-1.0.8-1.18                     ########################################
+[  630s] libxcrypt-4.5.2-1.18                  ########################################
+[  631s] libdw-0.189-2.4                       ########################################
+[  631s] ctags-6.2.20251026.0-1.1              ########################################
+[  631s] libxml2-2.15.1-1.15                   ########################################
+[  635s] libllvm-22.1.8-3.1                    ########################################
+[  635s] vtable-dumper-1.2-1.1                 ########################################
+[  635s] libblkid-2.41.2-1.12                  ########################################
+[  635s] nspr-4.36-1.1                         ########################################
+[  635s] libmagic-5.46-2.8                     ########################################
+[  635s] libfreebl3-3.132-1.1                  ########################################
+[  636s] libopenssl3-3.5.9-1.17                ########################################
+[  636s] libpopt-1.16-1.15                     ########################################
+[  636s] libsmack-1.3.1-1.15                   ########################################
+[  636s] toybox-0.8.14-9.4                     ########################################
+[  636s] pam-1.7.2-1.12                        ########################################
+[  637s] libsqlite-3.51.0-1.17                 ########################################
+[  637s] libuuid-2.41.2-1.12                   ########################################
+[  637s] terminfo-base-full-6.6-3.7            ########################################
+[  637s] libncurses6-6.6-3.7                   ########################################
+[  638s] libreadline-5.2-1.18                  ########################################
+[  646s] clang-22.1.8-3.1                      ########################################
+[  647s] lldb-22.1.8-3.1                       ########################################
+[  650s] llvm-22.1.8-3.1                       ########################################
+[  650s] libfdisk-2.41.2-1.12                  ########################################
+[  650s] liblastlog2-2.41.2-1.12               ########################################
+[  650s] gawk-3.1.5-4.1                        ########################################
+[  650s] gzip-1.3.12-3.11                      ########################################
+[  650s] nss-certs-3.132-1.1                   ########################################
+[  650s] libsoftokn3-3.132-1.1                 ########################################
+[  650s] nss-3.132-1.1                         ########################################
+[  650s] libmount-2.41.2-1.12                  ########################################
+[  651s] libasm-0.189-2.4                      ########################################
+[  651s] elfutils-0.189-2.4                    ########################################
+[  651s] bzip2-1.0.8-1.18                      ########################################
+[  651s] xz-5.8.1-1.13                         ########################################
+[  651s] libcc1-14.2.0-1.13                    ########################################
+[  651s] binutils-libs-2.43-1.19               ########################################
+[  654s] binutils-2.43-1.19                    ########################################
+[  654s] unzip-610c25-1.16                     ########################################
+[  654s] make-4.4.1-1.14                       ########################################
+[  654s] diffutils-3.10-1.1                    ########################################
+[  654s] rfcdiff-1.49-1.1                      ########################################
+[  654s] gdbm-1.8.3-1.20                       ########################################
+[  663s] perl-5.42.0-1.18                      ########################################
+[  664s] abi-compliance-checker-2.3-2.1        ########################################
+[  664s] abi-dumper-1.4-1.1                    ########################################
+[  664s] abi-tracker-1.11-2.1                  ########################################
+[  664s] build-mkbaselibs-20120927-1.1         ########################################
+[  664s] libattr-2.5.1-1.17                    ########################################
+[  664s] libacl-2.3.2-1.15                     ########################################
+[  664s] libarchive-3.8.1-1.16                 ########################################
+[  665s] libarchive-tools-3.8.1-1.16           ########################################
+[  665s] libcap-2.78-1.16                      ########################################
+[  665s] libgfortran-14.2.0-1.13               ########################################
+[  665s] libgomp-14.2.0-1.13                   ########################################
+[  665s] libitm-14.2.0-1.13                    ########################################
+[  666s] libltdl-2.5.4-1.14                    ########################################
+[  666s] liblua-5.1.5-1.15                     ########################################
+[  666s] libpcre-8.45-1.17                     ########################################
+[  666s] libsmartcols-2.41.2-1.12              ########################################
+[  668s] util-linux-2.41.2-1.12                ########################################
+[  668s] libzstd1-1.5.7-1.15                   ########################################
+[  669s] rpm-4.14.1.1-1.14                     ########################################
+[  669s] m4-1.4.20-1.1                         ########################################
+[  669s] autoconf-2.71-1.18                    ########################################
+[  669s] automake-1.16.5-1.18                  ########################################
+[  669s] patch-2.8-1.15                        ########################################
+[  669s] pkg-config-0.29.2-1.18                ########################################
+[  669s] libxcrypt-devel-4.5.2-1.18            ########################################
+[  669s] glibc-devel-2.40-1.15                 ########################################
+[  669s] libatomic-14.2.0-1.13                 ########################################
+[  670s] libtool-2.5.4-1.14                    ########################################
+[  670s] build-20120927-1.1                    ########################################
+[  670s] hal-rootstrap-checker-1.0.0-5.1       ########################################
+[  670s] app-rootstrap-checker-1.0.0-1.1       ########################################
+[  670s] libncurses-6.6-3.7                    ########################################
+[  677s] libstdc++-devel-14.2.0-1.13           ########################################
+[  677s] build-compare-2023.06.18-1.5          ########################################
+[ 1035s] clang-accel-x86_64-armv7l-0.4-2.3     ########################################
+[ 1054s] qemu-linux-user-x86_64-cross-9.2.3.1-3########################################
+[ 1058s] gcc-14.2.0-1.13                       ########################################
+[ 1089s] qemu-accel-x86_64-armv7l-0.4-2.3      ########################################
+[ 1089s] rpm-build-4.14.1.1-1.14               ########################################
+[ 1090s] util-linux-su-2.41.2-1.12             ########################################
+[ 1090s] grep-2.5.2-5.7                        ########################################
+[ 1090s] tar-1.17-1.1                          ########################################
+[ 1091s] llvm-devel-22.1.8-3.1                 ########################################
+[ 1091s] less-685-1.1                          ########################################
+[ 1091s] coreutils-6.9-17.1                    ########################################
+[ 1091s] findutils-4.3.8-12.1                  ########################################
+[ 1092s] glibc-locale-2.40-1.15                ########################################
+[ 1092s] sed-4.1c-6.6                          ########################################
+[ 1092s] which-2.17-12.1                       ########################################
+[ 1092s] tzdata-2026d-2.1                      ########################################
+[ 1092s] smack-1.3.1-1.15                      ########################################
+[ 1093s] file-5.46-2.8                         ########################################
+[ 1094s] cpp-14.2.0-1.13                       ########################################
+[ 1095s] gcc-c++-14.2.0-1.13                   ########################################
+[ 1095s] dash-0.5.13.4-1.1                     ########################################
+[ 1096s] cpio-2.8-1.1                          ########################################
+[ 1096s] hostname-3.23-1.1                     ########################################
+[ 1096s] net-tools-2.0_20121208git-1.1         ########################################
+[ 1096s] update-alternatives-1.22.21-1.1       ########################################
+[ 1097s] removing nis flags from /data/workspace/gbsbuild-ROOT/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.24/etc/nsswitch.conf...
+[ 1097s] now finalizing build dir...
+[ 1100s] -----------------------------------------------------------------
+[ 1100s] ----- building ffmpeg.spec (user abuild)
+[ 1100s] -----------------------------------------------------------------
+[ 1100s] -----------------------------------------------------------------
+[ 1100s] + exec rpmbuild --define 'jobs 8' --define '_smp_mflags -j8' --define '_costomized_smp_mflags -j20' --define '_srcdefattr (-,root,root)' --nosignature --target=armv7l-tizen-linux --define '_build_create_debug 1' -ba /home/abuild/rpmbuild/SOURCES/ffmpeg.spec
+[ 1100s] Building target platforms: armv7l-tizen-linux
+[ 1100s] Building for target armv7l-tizen-linux
+[ 1100s] Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.qmO0uV
+[ 1100s] + umask 022
+[ 1100s] + cd /home/abuild/rpmbuild/BUILD
+[ 1100s] + cd /home/abuild/rpmbuild/BUILD
+[ 1100s] + rm -rf ffmpeg-8.0.1
+[ 1100s] + /bin/gzip -dc /home/abuild/rpmbuild/SOURCES/ffmpeg-8.0.1.tar.gz
+[ 1100s] + /bin/tar -xof -
+[ 1104s] + STATUS=0
+[ 1104s] + '[' 0 -ne 0 ']'
+[ 1104s] + cd ffmpeg-8.0.1
+[ 1104s] + /bin/chmod -Rf a+rX,u+w,g-w,o-w .
+[ 1104s] + echo 'Patch #0 (5144b2b-to-8f69683.diff):'
+[ 1104s] Patch #0 (5144b2b-to-8f69683.diff):
+[ 1104s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+[ 1104s] patching file ffbuild/pkgconfig_generate.sh
+[ 1104s] patching file libavcodec/Makefile
+[ 1104s] patching file libavcodec/codec_par.h
+[ 1104s] patching file libavcodec/mpegvideo_parser.c
+[ 1104s] patching file libavcodec/packet.c
+[ 1104s] patching file libavcodec/packet.h
+[ 1104s] patching file libavformat/Makefile
+[ 1104s] patching file libavformat/asfdec_f.c
+[ 1104s] patching file libavformat/asfdec_o.c
+[ 1104s] patching file libavformat/avidec.c
+[ 1104s] patching file libavformat/demux.c
+[ 1104s] patching file libavformat/matroskadec.c
+[ 1104s] patching file libavformat/mov.c
+[ 1104s] patching file libavformat/movenc.c
+[ 1104s] patching file libavformat/utils.c
+[ 1104s] + echo 'Patch #1 (0002-fix-build-for-clang-compiler.patch):'
+[ 1104s] Patch #1 (0002-fix-build-for-clang-compiler.patch):
+[ 1104s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+[ 1104s] patching file configure
+[ 1104s] + echo 'Patch #2 (0003-Fix-build-error.patch):'
+[ 1104s] Patch #2 (0003-Fix-build-error.patch):
+[ 1104s] + /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+[ 1104s] patching file libavcodec/Makefile
+[ 1104s] patching file libavformat/Makefile
+[ 1104s] + cp /home/abuild/rpmbuild/SOURCES/libavcodec.manifest /home/abuild/rpmbuild/SOURCES/libavformat.manifest /home/abuild/rpmbuild/SOURCES/libavutil.manifest /home/abuild/rpmbuild/SOURCES/libavfilter.manifest /home/abuild/rpmbuild/SOURCES/libswscale.manifest /home/abuild/rpmbuild/SOURCES/libswresample.manifest /home/abuild/rpmbuild/SOURCES/ffmpeg-tool.manifest .
+[ 1104s] + export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  '
+[ 1104s] + CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  '
+[ 1104s] + export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc '
+[ 1104s] + CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc '
+[ 1104s] + export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 '
+[ 1104s] + CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 '
+[ 1104s] + export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat '
+[ 1104s] + CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat '
+[ 1104s] + export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm '
+[ 1104s] + CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm '
+[ 1104s] + export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le '
+[ 1104s] + CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le '
+[ 1104s] + export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 '
+[ 1104s] + CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 '
+[ 1104s] + export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le '
+[ 1104s] + CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le '
+[ 1104s] + export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file '
+[ 1104s] + CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file '
+[ 1104s] + export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample '
+[ 1104s] + CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample '
+[ 1104s] + export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb '
+[ 1104s] + CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb '
+[ 1104s] + export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb --toolchain=hardened --enable-parser=vp8 --enable-decoder=vp8 --enable-decoder=vp9 '
+[ 1104s] + CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb --toolchain=hardened --enable-parser=vp8 --enable-decoder=vp8 --enable-decoder=vp9 '
+[ 1104s] + export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb --toolchain=hardened --enable-parser=vp8 --enable-decoder=vp8 --enable-decoder=vp9 --disable-mmx '
+[ 1104s] + CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb --toolchain=hardened --enable-parser=vp8 --enable-decoder=vp8 --enable-decoder=vp9 --disable-mmx '
+[ 1104s] + CFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -fPIC -DEXPORT_API="__attribute__((visibility(\"default\")))" '
+[ 1104s] + export CFLAGS
+[ 1104s] + export 'CFLAGS=-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -fPIC -DEXPORT_API="__attribute__((visibility(\"default\")))"  -D__TIZEN__ -DTIZEN_FEATURE_LIBAV'
+[ 1104s] + CFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -fPIC -DEXPORT_API="__attribute__((visibility(\"default\")))"  -D__TIZEN__ -DTIZEN_FEATURE_LIBAV'
+[ 1104s] + export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb --toolchain=hardened --enable-parser=vp8 --enable-decoder=vp8 --enable-decoder=vp9 --disable-mmx --extra-cflags=-mfpu=neon'
+[ 1104s] + CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb --toolchain=hardened --enable-parser=vp8 --enable-decoder=vp8 --enable-decoder=vp9 --disable-mmx --extra-cflags=-mfpu=neon'
+[ 1104s] + export AR=llvm-ar RANLIB=llvm-ranlib
+[ 1104s] + AR=llvm-ar
+[ 1104s] + RANLIB=llvm-ranlib
+[ 1104s] + export CC=armv7l-tizen-linux-gnueabi-clang CXX=armv7l-tizen-linux-gnueabi-clang++
+[ 1104s] + CC=armv7l-tizen-linux-gnueabi-clang
+[ 1104s] + CXX=armv7l-tizen-linux-gnueabi-clang++
+[ 1104s] + ./configure --prefix=/usr --libdir=/usr/lib --shlibdir=/usr/lib --datadir=/usr/share/ffmpeg --enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb --toolchain=hardened --enable-parser=vp8 --enable-decoder=vp8 --enable-decoder=vp9 --disable-mmx --extra-cflags=-mfpu=neon
+[ 1230s] install prefix            /usr
+[ 1230s] source path               .
+[ 1230s] C compiler                armv7l-tizen-linux-gnueabi-clang
+[ 1230s] C library                 glibc
+[ 1230s] ARCH                      arm (generic)
+[ 1230s] big-endian                no
+[ 1230s] runtime cpu detection     yes
+[ 1230s] ARMv5TE enabled           yes
+[ 1230s] ARMv6 enabled             yes
+[ 1230s] ARMv6T2 enabled           yes
+[ 1230s] VFP enabled               yes
+[ 1230s] NEON enabled              yes
+[ 1230s] THUMB enabled             yes
+[ 1230s] debug symbols             yes
+[ 1230s] strip symbols             no
+[ 1230s] optimize for size         no
+[ 1230s] optimizations             yes
+[ 1230s] static                    no
+[ 1230s] shared                    yes
+[ 1230s] network support           no
+[ 1230s] threading support         pthreads
+[ 1230s] safe bitstream reader     yes
+[ 1230s] texi2html enabled         no
+[ 1230s] perl enabled              yes
+[ 1230s] pod2man enabled           yes
+[ 1230s] makeinfo enabled          no
+[ 1230s] makeinfo supports HTML    no
+[ 1230s] xmllint enabled           no
+[ 1230s] 
+[ 1230s] External libraries:
+[ 1230s] iconv
+[ 1230s] 
+[ 1230s] External libraries providing hardware acceleration:
+[ 1231s] v4l2_m2m
+[ 1231s] 
+[ 1231s] Libraries:
+[ 1231s] avcodec                 avformat                swresample
+[ 1231s] avfilter                avutil                  swscale
+[ 1231s] 
+[ 1231s] Programs:
+[ 1231s] ffmpeg
+[ 1231s] 
+[ 1231s] Enabled decoders:
+[ 1231s] aac                     hevc                    rv40
+[ 1231s] ac3                     mjpeg                   theora
+[ 1231s] alac                    mp3                     tiff
+[ 1231s] amrnb                   mpeg1video              vc1
+[ 1231s] ape                     mpeg2video              vp3
+[ 1231s] bmp                     mpeg4                   vp8
+[ 1231s] flac                    mpegvideo               vp9
+[ 1231s] flv                     msmpeg4v3               wmv1
+[ 1231s] h263                    pcm_alaw                wmv2
+[ 1231s] h263i                   pcm_mulaw               wmv3
+[ 1231s] h264                    pcm_s16le
+[ 1231s] 
+[ 1231s] Enabled encoders:
+[ 1232s] aac                     h263p                   mpeg4
+[ 1232s] bmp                     mpeg1video              pcm_s16le
+[ 1232s] h263                    mpeg2video              wrapped_avframe
+[ 1232s] 
+[ 1232s] Enabled hwaccels:
+[ 1232s] 
+[ 1232s] Enabled parsers:
+[ 1232s] aac                     h264                    mpegvideo
+[ 1232s] ac3                     hevc                    vp8
+[ 1232s] flac                    mpeg4video              vp9
+[ 1232s] h263                    mpegaudio
+[ 1232s] 
+[ 1232s] Enabled demuxers:
+[ 1233s] aac                     flv                     mpegps
+[ 1233s] aiff                    h263                    mpegts
+[ 1233s] amr                     h264                    mpegtsraw
+[ 1233s] ape                     hevc                    mpegvideo
+[ 1233s] asf                     m4v                     ogg
+[ 1233s] avi                     matroska                rm
+[ 1233s] concat                  mmf                     wav
+[ 1233s] dv                      mov
+[ 1233s] flac                    mp3
+[ 1233s] 
+[ 1233s] Enabled muxers:
+[ 1233s] mov                     mpeg1video              null
+[ 1233s] mp4                     mpeg2video              wav
+[ 1233s] 
+[ 1233s] Enabled protocols:
+[ 1233s] file
+[ 1233s] 
+[ 1233s] Enabled filters:
+[ 1233s] aformat                 lut                     silencedetect
+[ 1233s] anull                   lutrgb                  transpose
+[ 1233s] aresample               lutyuv                  trim
+[ 1233s] atrim                   null                    unsharp
+[ 1233s] blackdetect             overlay                 vflip
+[ 1233s] crop                    rotate                  zoompan
+[ 1233s] format                  scale
+[ 1233s] hflip                   scdet
+[ 1233s] 
+[ 1233s] Enabled bsfs:
+[ 1234s] aac_adtstoasc           vp9_superframe
+[ 1234s] h264_mp4toannexb        vp9_superframe_split
+[ 1234s] 
+[ 1234s] Enabled indevs:
+[ 1234s] 
+[ 1234s] Enabled outdevs:
+[ 1234s] 
+[ 1234s] License: LGPL version 2.1 or later
+[ 1240s] + exit 0
+[ 1240s] Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.f9LLoA
+[ 1240s] + umask 022
+[ 1240s] + cd /home/abuild/rpmbuild/BUILD
+[ 1240s] + CFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g'
+[ 1240s] + export CFLAGS
+[ 1240s] + CXXFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g'
+[ 1240s] + export CXXFLAGS
+[ 1240s] + LDFLAGS='-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections'
+[ 1240s] + export LDFLAGS
+[ 1240s] + cd ffmpeg-8.0.1
+[ 1240s] + ref=/usr/lib/rpm
+[ 1240s] + mints=0
+[ 1240s] + case $(uname -m) in
+[ 1240s] ++ uname -m
+[ 1240s] + for s in guess sub
+[ 1240s] ++ find -maxdepth 8 -name config.guess
+[ 1240s] + for s in guess sub
+[ 1240s] ++ find -maxdepth 8 -name config.sub
+[ 1240s] + export AR=llvm-ar RANLIB=llvm-ranlib
+[ 1240s] + AR=llvm-ar
+[ 1240s] + RANLIB=llvm-ranlib
+[ 1240s] + export CC=armv7l-tizen-linux-gnueabi-clang CXX=armv7l-tizen-linux-gnueabi-clang++
+[ 1240s] + CC=armv7l-tizen-linux-gnueabi-clang
+[ 1240s] + CXX=armv7l-tizen-linux-gnueabi-clang++
+[ 1240s] + export 'MAKEFLAGS+= -k'
+[ 1240s] + MAKEFLAGS+=' -k'
+[ 1240s] + /bin/make -j8
+[ 1241s] GEN	libavfilter/libavfilter.version
+[ 1241s] GEN	libavformat/libavformat.version
+[ 1241s] GEN	libavcodec/libavcodec.version
+[ 1241s] GEN	libswresample/libswresample.version
+[ 1241s] GEN	libswscale/libswscale.version
+[ 1241s] GEN	libavutil/libavutil.version
+[ 1242s] CC	libavfilter/af_anull.o
+[ 1242s] CC	libavfilter/af_aformat.o
+[ 1242s] CC	libavfilter/af_aresample.o
+[ 1242s] CC	libavfilter/af_silencedetect.o
+[ 1242s] CC	libavfilter/allfilters.o
+[ 1242s] CC	libavfilter/audio.o
+[ 1242s] CC	libavfilter/avfilter.o
+[ 1242s] CC	libavfilter/avfiltergraph.o
+[ 1242s] CC	libavfilter/buffersink.o
+[ 1242s] CC	libavfilter/buffersrc.o
+[ 1242s] CC	libavfilter/ccfifo.o
+[ 1242s] CC	libavfilter/colorspace.o
+[ 1242s] CC	libavfilter/drawutils.o
+[ 1242s] CC	libavfilter/formats.o
+[ 1242s] CC	libavfilter/framequeue.o
+[ 1242s] CC	libavfilter/framepool.o
+[ 1242s] CC	libavfilter/framesync.o
+[ 1243s] CC	libavfilter/graphdump.o
+[ 1243s] CC	libavfilter/graphparser.o
+[ 1243s] CC	libavfilter/pthread.o
+[ 1243s] CC	libavfilter/scale_eval.o
+[ 1243s] CC	libavfilter/scene_sad.o
+[ 1243s] CC	libavfilter/trim.o
+[ 1243s] CC	libavfilter/version.o
+[ 1243s] CC	libavfilter/vf_crop.o
+[ 1243s] CC	libavfilter/vf_blackdetect.o
+[ 1243s] CC	libavfilter/vf_format.o
+[ 1243s] CC	libavfilter/vf_hflip.o
+[ 1243s] CC	libavfilter/vf_lut.o
+[ 1243s] CC	libavfilter/vf_null.o
+[ 1243s] CC	libavfilter/vf_overlay.o
+[ 1243s] CC	libavfilter/vf_rotate.o
+[ 1243s] CC	libavfilter/vf_scale.o
+[ 1243s] CC	libavfilter/vf_scdet.o
+[ 1244s] CC	libavfilter/vf_transpose.o
+[ 1244s] CC	libavfilter/vf_unsharp.o
+[ 1244s] CC	libavfilter/vf_vflip.o
+[ 1244s] CC	libavfilter/vf_zoompan.o
+[ 1244s] CC	libavfilter/video.o
+[ 1244s] CC	libavfilter/log2_tab.o
+[ 1244s] CC	libswscale/alphablend.o
+[ 1244s] AS	libswscale/arm/hscale.o
+[ 1244s] AS	libswscale/arm/output.o
+[ 1244s] AS	libswscale/arm/rgb2yuv_neon_16.o
+[ 1244s] AS	libswscale/arm/rgb2yuv_neon_32.o
+[ 1244s] CC	libswscale/arm/swscale.o
+[ 1244s] CC	libswscale/arm/swscale_unscaled.o
+[ 1244s] AS	libswscale/arm/yuv2rgb_neon.o
+[ 1245s] CC	libswscale/cms.o
+[ 1245s] CC	libswscale/csputils.o
+[ 1245s] CC	libswscale/format.o
+[ 1245s] CC	libswscale/gamma.o
+[ 1245s] CC	libswscale/graph.o
+[ 1245s] CC	libswscale/hscale.o
+[ 1245s] CC	libswscale/hscale_fast_bilinear.o
+[ 1245s] CC	libswscale/input.o
+[ 1245s] CC	libswscale/lut3d.o
+[ 1245s] CC	libswscale/options.o
+[ 1245s] CC	libswscale/output.o
+[ 1245s] CC	libswscale/rgb2rgb.o
+[ 1245s] CC	libswscale/slice.o
+[ 1245s] libswscale/input.c:1271:1: warning: unused function 'planar_rgb16_s12_to_a' [-Wunused-function]
+[ 1245s]  1271 | shifted_planar_rgb16(12)
+[ 1245s]       | ^~~~~~~~~~~~~~~~~~~~~~~~
+[ 1245s] libswscale/input.c:1234:34: note: expanded from macro 'shifted_planar_rgb16'
+[ 1245s]  1234 |     static av_always_inline void planar_rgb16_s ## rdpx_shift ## _to_a(uint8_t *_dst, const uint8_t *_src[4],  \
+[ 1245s]       |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 1245s] <scratch space>:13:1: note: expanded from here
+[ 1245s]    13 | planar_rgb16_s12_to_a
+[ 1245s]       | ^~~~~~~~~~~~~~~~~~~~~
+[ 1245s] libswscale/input.c:1272:1: warning: unused function 'planar_rgb16_s10_to_a' [-Wunused-function]
+[ 1245s]  1272 | shifted_planar_rgb16(10)
+[ 1245s]       | ^~~~~~~~~~~~~~~~~~~~~~~~
+[ 1245s] libswscale/input.c:1234:34: note: expanded from macro 'shifted_planar_rgb16'
+[ 1245s]  1234 |     static av_always_inline void planar_rgb16_s ## rdpx_shift ## _to_a(uint8_t *_dst, const uint8_t *_src[4],  \
+[ 1245s]       |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 1245s] <scratch space>:54:1: note: expanded from here
+[ 1245s]    54 | planar_rgb16_s10_to_a
+[ 1245s]       | ^~~~~~~~~~~~~~~~~~~~~
+[ 1245s] CC	libswscale/swscale.o
+[ 1246s] CC	libswscale/utils.o
+[ 1246s] CC	libswscale/swscale_unscaled.o
+[ 1246s] CC	libswscale/version.o
+[ 1246s] CC	libswscale/vscale.o
+[ 1246s] CC	libswscale/yuv2rgb.o
+[ 1247s] CC	libswscale/half2float.o
+[ 1247s] CC	libswscale/log2_tab.o
+[ 1247s] CC	libavutil/adler32.o
+[ 1247s] CC	libavutil/aes.o
+[ 1247s] CC	libavutil/aes_ctr.o
+[ 1247s] CC	libavutil/ambient_viewing_environment.o
+[ 1248s] CC	libavutil/arm/cpu.o
+[ 1248s] libavutil/arm/cpu.c:50:9: warning: 'HWCAP_ARM_VFP' macro redefined [-Wmacro-redefined]
+[ 1248s]    50 | #define HWCAP_ARM_VFP     (1 << 6)
+[ 1248s]       |         ^
+[ 1248s] /usr/include/bits/hwcap.h:30:9: note: previous definition is here
+[ 1248s]    30 | #define HWCAP_ARM_VFP           64
+[ 1248s]       |         ^
+[ 1248s] libavutil/arm/cpu.c:51:9: warning: 'HWCAP_ARM_EDSP' macro redefined [-Wmacro-redefined]
+[ 1248s]    51 | #define HWCAP_ARM_EDSP    (1 << 7)
+[ 1248s]       |         ^
+[ 1248s] /usr/include/bits/hwcap.h:31:9: note: previous definition is here
+[ 1248s]    31 | #define HWCAP_ARM_EDSP          128
+[ 1248s]       |         ^
+[ 1248s] libavutil/arm/cpu.c:52:9: warning: 'HWCAP_ARM_THUMBEE' macro redefined [-Wmacro-redefined]
+[ 1248s]    52 | #define HWCAP_ARM_THUMBEE (1 << 11)
+[ 1248s]       |         ^
+[ 1248s] /usr/include/bits/hwcap.h:35:9: note: previous definition is here
+[ 1248s]    35 | #define HWCAP_ARM_THUMBEE       2048
+[ 1248s]       |         ^
+[ 1248s] libavutil/arm/cpu.c:53:9: warning: 'HWCAP_ARM_NEON' macro redefined [-Wmacro-redefined]
+[ 1248s]    53 | #define HWCAP_ARM_NEON    (1 << 12)
+[ 1248s]       |         ^
+[ 1248s] /usr/include/bits/hwcap.h:36:9: note: previous definition is here
+[ 1248s]    36 | #define HWCAP_ARM_NEON          4096
+[ 1248s]       |         ^
+[ 1248s] libavutil/arm/cpu.c:54:9: warning: 'HWCAP_ARM_VFPv3' macro redefined [-Wmacro-redefined]
+[ 1248s]    54 | #define HWCAP_ARM_VFPv3   (1 << 13)
+[ 1248s]       |         ^
+[ 1248s] /usr/include/bits/hwcap.h:37:9: note: previous definition is here
+[ 1248s]    37 | #define HWCAP_ARM_VFPv3         8192
+[ 1248s]       |         ^
+[ 1248s] libavutil/arm/cpu.c:55:9: warning: 'HWCAP_ARM_TLS' macro redefined [-Wmacro-redefined]
+[ 1248s]    55 | #define HWCAP_ARM_TLS     (1 << 15)
+[ 1248s]       |         ^
+[ 1248s] /usr/include/bits/hwcap.h:39:9: note: previous definition is here
+[ 1248s]    39 | #define HWCAP_ARM_TLS           32768
+[ 1248s]       |         ^
+[ 1248s] CC	libavutil/arm/float_dsp_init_arm.o
+[ 1248s] 6 warnings generated.
+[ 1248s] CC	libavutil/arm/float_dsp_init_neon.o
+[ 1248s] CC	libavutil/arm/float_dsp_init_vfp.o
+[ 1248s] AS	libavutil/arm/float_dsp_neon.o
+[ 1248s] AS	libavutil/arm/float_dsp_vfp.o
+[ 1248s] CC	libavutil/audio_fifo.o
+[ 1248s] CC	libavutil/avsscanf.o
+[ 1248s] CC	libavutil/avstring.o
+[ 1248s] CC	libavutil/base64.o
+[ 1248s] CC	libavutil/blowfish.o
+[ 1248s] CC	libavutil/bprint.o
+[ 1248s] CC	libavutil/buffer.o
+[ 1248s] CC	libavutil/camellia.o
+[ 1248s] CC	libavutil/cast5.o
+[ 1249s] CC	libavutil/channel_layout.o
+[ 1249s] CC	libavutil/container_fifo.o
+[ 1249s] CC	libavutil/cpu.o
+[ 1249s] CC	libavutil/crc.o
+[ 1249s] CC	libavutil/csp.o
+[ 1249s] CC	libavutil/des.o
+[ 1249s] CC	libavutil/detection_bbox.o
+[ 1249s] CC	libavutil/dict.o
+[ 1249s] 2 warnings generated.
+[ 1249s] CC	libavutil/display.o
+[ 1249s] CC	libavutil/dovi_meta.o
+[ 1249s] CC	libavutil/downmix_info.o
+[ 1250s] CC	libavutil/encryption_info.o
+[ 1250s] CC	libavutil/error.o
+[ 1250s] CC	libavutil/eval.o
+[ 1250s] CC	libavutil/executor.o
+[ 1250s] CC	libavutil/fifo.o
+[ 1250s] CC	libavutil/file.o
+[ 1250s] CC	libavutil/file_open.o
+[ 1250s] CC	libavutil/film_grain_params.o
+[ 1250s] CC	libavutil/fixed_dsp.o
+[ 1250s] CC	libavutil/float_dsp.o
+[ 1250s] CC	libavutil/float_scalarproduct.o
+[ 1250s] CC	libavutil/frame.o
+[ 1250s] CC	libavutil/hash.o
+[ 1250s] CC	libavutil/hdr_dynamic_metadata.o
+[ 1250s] CC	libavutil/hdr_dynamic_vivid_metadata.o
+[ 1250s] CC	libavutil/hmac.o
+[ 1250s] CC	libavutil/hwcontext.o
+[ 1250s] CC	libavutil/hwcontext_stub.o
+[ 1250s] CC	libavutil/iamf.o
+[ 1250s] CC	libavutil/imgutils.o
+[ 1250s] CC	libavutil/integer.o
+[ 1250s] CC	libavutil/intmath.o
+[ 1251s] CC	libavutil/lfg.o
+[ 1251s] CC	libavutil/lls.o
+[ 1251s] CC	libavutil/log.o
+[ 1251s] CC	libavutil/log2_tab.o
+[ 1251s] CC	libavutil/lzo.o
+[ 1251s] CC	libavutil/mastering_display_metadata.o
+[ 1251s] CC	libavutil/mathematics.o
+[ 1251s] CC	libavutil/md5.o
+[ 1251s] CC	libavutil/mem.o
+[ 1251s] CC	libavutil/murmur3.o
+[ 1251s] CC	libavutil/opt.o
+[ 1251s] CC	libavutil/parseutils.o
+[ 1252s] CC	libavutil/pixdesc.o
+[ 1252s] CC	libavutil/pixelutils.o
+[ 1252s] CC	libavutil/random_seed.o
+[ 1252s] CC	libavutil/rational.o
+[ 1252s] CC	libavutil/rc4.o
+[ 1252s] CC	libavutil/refstruct.o
+[ 1252s] CC	libavutil/reverse.o
+[ 1252s] CC	libavutil/ripemd.o
+[ 1252s] CC	libavutil/samplefmt.o
+[ 1252s] CC	libavutil/sha.o
+[ 1253s] CC	libavutil/sha512.o
+[ 1253s] CC	libavutil/side_data.o
+[ 1253s] CC	libavutil/slicethread.o
+[ 1253s] CC	libavutil/spherical.o
+[ 1253s] CC	libavutil/stereo3d.o
+[ 1253s] CC	libavutil/tdrdi.o
+[ 1253s] CC	libavutil/tea.o
+[ 1253s] CC	libavutil/threadmessage.o
+[ 1253s] CC	libavutil/time.o
+[ 1254s] CC	libavutil/timecode.o
+[ 1254s] CC	libavutil/timecode_internal.o
+[ 1254s] CC	libavutil/timestamp.o
+[ 1254s] CC	libavutil/tree.o
+[ 1254s] CC	libavutil/twofish.o
+[ 1254s] CC	libavutil/tx.o
+[ 1254s] CC	libavutil/tx_double.o
+[ 1254s] CC	libavutil/tx_float.o
+[ 1254s] CC	libavutil/tx_int32.o
+[ 1254s] CC	libavutil/utils.o
+[ 1254s] CC	libavutil/uuid.o
+[ 1254s] CC	libavutil/version.o
+[ 1254s] CC	libavutil/video_enc_params.o
+[ 1254s] CC	libavutil/video_hint.o
+[ 1254s] CC	libavutil/xga_font_data.o
+[ 1255s] CC	libavutil/xtea.o
+[ 1255s] CC	libswresample/arm/audio_convert_init.o
+[ 1255s] AS	libswresample/arm/audio_convert_neon.o
+[ 1255s] AS	libswresample/arm/resample.o
+[ 1255s] CC	libswresample/arm/resample_init.o
+[ 1255s] CC	libswresample/audioconvert.o
+[ 1255s] CC	libswresample/dither.o
+[ 1255s] CC	libswresample/options.o
+[ 1255s] CC	libswresample/rematrix.o
+[ 1256s] CC	libswresample/resample.o
+[ 1256s] CC	libswresample/resample_dsp.o
+[ 1256s] CC	libswresample/swresample.o
+[ 1256s] CC	libswresample/swresample_frame.o
+[ 1256s] CC	libswresample/version.o
+[ 1256s] CC	libswresample/log2_tab.o
+[ 1256s] GEN	libavfilter/libavfilter.pc
+[ 1256s] CC	libavformat/aacdec.o
+[ 1256s] CC	libavformat/aiff.o
+[ 1256s] CC	libavformat/aiffdec.o
+[ 1256s] CC	libavformat/allformats.o
+[ 1256s] CC	libavformat/amr.o
+[ 1257s] CC	libavformat/ape.o
+[ 1257s] CC	libavformat/apetag.o
+[ 1257s] CC	libavformat/apv.o
+[ 1257s] CC	libavformat/asf.o
+[ 1257s] CC	libavformat/asf_tags.o
+[ 1257s] CC	libavformat/asfcrypt.o
+[ 1257s] CC	libavformat/asfdec_f.o
+[ 1257s] CC	libavformat/av1.o
+[ 1257s] CC	libavformat/avc.o
+[ 1257s] CC	libavformat/avformat.o
+[ 1257s] libavformat/asfdec_f.c:362:17: warning: unused variable 'fsize' [-Wunused-variable]
+[ 1257s]   362 |         int64_t fsize = avio_size(pb);
+[ 1257s]       |                 ^~~~~
+[ 1257s] CC	libavformat/avidec.o
+[ 1257s] CC	libavformat/avio.o
+[ 1257s] CC	libavformat/aviobuf.o
+[ 1257s] CC	libavformat/avlanguage.o
+[ 1257s] CC	libavformat/cbs.o
+[ 1257s] CC	libavformat/cbs_apv.o
+[ 1257s] CC	libavformat/cbs_av1.o
+[ 1257s] CC	libavformat/concatdec.o
+[ 1257s] CC	libavformat/demux.o
+[ 1258s] 1 warning generated.
+[ 1258s] CC	libavformat/demux_utils.o
+[ 1258s] CC	libavformat/dovi_isom.o
+[ 1258s] CC	libavformat/dump.o
+[ 1258s] CC	libavformat/dv.o
+[ 1258s] CC	libavformat/dvdclut.o
+[ 1258s] CC	libavformat/evc.o
+[ 1258s] CC	libavformat/file.o
+[ 1258s] CC	libavformat/flac_picture.o
+[ 1258s] CC	libavformat/flacdec.o
+[ 1258s] CC	libavformat/flvdec.o
+[ 1258s] CC	libavformat/format.o
+[ 1258s] CC	libavformat/h263dec.o
+[ 1258s] CC	libavformat/h264dec.o
+[ 1259s] CC	libavformat/hevc.o
+[ 1259s] CC	libavformat/hevcdec.o
+[ 1259s] CC	libavformat/iamf.o
+[ 1259s] CC	libavformat/iamf_parse.o
+[ 1259s] CC	libavformat/iamf_reader.o
+[ 1259s] CC	libavformat/iamf_writer.o
+[ 1259s] CC	libavformat/id3v1.o
+[ 1259s] CC	libavformat/id3v2.o
+[ 1259s] CC	libavformat/img2.o
+[ 1259s] CC	libavformat/isom.o
+[ 1259s] CC	libavformat/isom_tags.o
+[ 1259s] CC	libavformat/m4vdec.o
+[ 1259s] CC	libavformat/matroska.o
+[ 1259s] CC	libavformat/matroskadec.o
+[ 1259s] CC	libavformat/metadata.o
+[ 1259s] CC	libavformat/mmf.o
+[ 1259s] CC	libavformat/mov.o
+[ 1259s] CC	libavformat/mov_chan.o
+[ 1259s] CC	libavformat/mov_esds.o
+[ 1259s] CC	libavformat/movenc.o
+[ 1259s] CC	libavformat/movenc_ttml.o
+[ 1260s] CC	libavformat/movenccenc.o
+[ 1260s] CC	libavformat/movenchint.o
+[ 1260s] CC	libavformat/mp3dec.o
+[ 1260s] CC	libavformat/mpeg.o
+[ 1260s] CC	libavformat/mpegts.o
+[ 1260s] CC	libavformat/mpegvideodec.o
+[ 1260s] CC	libavformat/mux.o
+[ 1260s] CC	libavformat/mux_utils.o
+[ 1260s] CC	libavformat/nal.o
+[ 1260s] CC	libavformat/nullenc.o
+[ 1260s] CC	libavformat/oggdec.o
+[ 1260s] CC	libavformat/oggparsecelt.o
+[ 1260s] CC	libavformat/oggparsedirac.o
+[ 1261s] CC	libavformat/oggparseflac.o
+[ 1261s] CC	libavformat/oggparseogm.o
+[ 1261s] CC	libavformat/oggparseopus.o
+[ 1261s] CC	libavformat/oggparseskeleton.o
+[ 1261s] CC	libavformat/oggparsespeex.o
+[ 1261s] CC	libavformat/oggparsetheora.o
+[ 1261s] CC	libavformat/oggparsevorbis.o
+[ 1261s] CC	libavformat/oggparsevp8.o
+[ 1261s] CC	libavformat/options.o
+[ 1261s] CC	libavformat/os_support.o
+[ 1261s] CC	libavformat/pcm.o
+[ 1261s] CC	libavformat/protocols.o
+[ 1261s] CC	libavformat/qtpalette.o
+[ 1261s] CC	libavformat/rawdec.o
+[ 1261s] CC	libavformat/rawenc.o
+[ 1261s] CC	libavformat/rawutils.o
+[ 1261s] CC	libavformat/replaygain.o
+[ 1261s] CC	libavformat/riff.o
+[ 1262s] CC	libavformat/riffdec.o
+[ 1262s] libavformat/rawdec.c:106:12: warning: unused function 'raw_data_read_header' [-Wunused-function]
+[ 1262s]   106 | static int raw_data_read_header(AVFormatContext *s)
+[ 1262s]       |            ^~~~~~~~~~~~~~~~~~~~
+[ 1262s] 1 warning generated.
+[ 1262s] CC	libavformat/riffenc.o
+[ 1262s] CC	libavformat/rm.o
+[ 1262s] CC	libavformat/rmdec.o
+[ 1262s] CC	libavformat/rmsipr.o
+[ 1262s] CC	libavformat/rtp.o
+[ 1262s] CC	libavformat/rtpenc_chain.o
+[ 1262s] CC	libavformat/sdp.o
+[ 1262s] CC	libavformat/seek.o
+[ 1262s] CC	libavformat/url.o
+[ 1262s] CC	libavformat/utils.o
+[ 1262s] CC	libavformat/version.o
+[ 1262s] CC	libavformat/vorbiscomment.o
+[ 1262s] CC	libavformat/vpcc.o
+[ 1262s] CC	libavformat/vvc.o
+[ 1262s] CC	libavformat/wavdec.o
+[ 1262s] CC	libavformat/wavenc.o
+[ 1262s] CC	libavformat/ac3_channel_layout_tab.o
+[ 1262s] CC	libavformat/golomb_tab.o
+[ 1262s] CC	libavformat/log2_tab.o
+[ 1262s] CC	libavformat/mpeg4audio_sample_rates.o
+[ 1262s] CC	libavformat/mpegaudiotabs.o
+[ 1263s] CC	libavformat/to_upper4.o
+[ 1263s] CC	libavcodec/aac/aacdec.o
+[ 1263s] CC	libavcodec/aac/aacdec_ac.o
+[ 1263s] CC	libavcodec/aac/aacdec_float.o
+[ 1263s] CC	libavcodec/aac/aacdec_lpd.o
+[ 1263s] CC	libavcodec/aac/aacdec_tab.o
+[ 1263s] CC	libavcodec/aac/aacdec_usac.o
+[ 1263s] CC	libavcodec/aac_ac3_parser.o
+[ 1263s] CC	libavcodec/aac_parser.o
+[ 1263s] CC	libavcodec/aaccoder.o
+[ 1263s] CC	libavcodec/aacenc.o
+[ 1263s] CC	libavcodec/aacenc_is.o
+[ 1263s] CC	libavcodec/aacenc_tns.o
+[ 1264s] CC	libavcodec/aacenctab.o
+[ 1264s] CC	libavcodec/aacps_common.o
+[ 1264s] CC	libavcodec/aacps_float.o
+[ 1264s] CC	libavcodec/aacpsdsp_float.o
+[ 1264s] CC	libavcodec/aacpsy.o
+[ 1264s] CC	libavcodec/aacsbr.o
+[ 1264s] CC	libavcodec/aactab.o
+[ 1265s] CC	libavcodec/aandcttab.o
+[ 1265s] CC	libavcodec/ac3.o
+[ 1265s] CC	libavcodec/ac3_channel_layout_tab.o
+[ 1265s] CC	libavcodec/ac3_parser.o
+[ 1265s] CC	libavcodec/ac3dec_data.o
+[ 1265s] CC	libavcodec/ac3dec_float.o
+[ 1265s] CC	libavcodec/ac3dsp.o
+[ 1265s] CC	libavcodec/ac3tab.o
+[ 1265s] CC	libavcodec/acelp_filters.o
+[ 1265s] CC	libavcodec/acelp_pitch_delay.o
+[ 1265s] CC	libavcodec/acelp_vectors.o
+[ 1265s] In file included from libavcodec/ac3dec_float.c:34:
+[ 1265s] libavcodec/ac3dec.h:269:12: warning: function 'ff_eac3_parse_header' has internal linkage but is not defined [-Wundefined-internal]
+[ 1265s]   269 | static int ff_eac3_parse_header(AC3DecodeContext *s, const struct AC3HeaderInfo *hdr);
+[ 1265s]       |            ^
+[ 1265s] libavcodec/ac3dec.c:236:16: note: used here
+[ 1265s]   236 |         return ff_eac3_parse_header(s, &hdr);
+[ 1265s]       |                ^
+[ 1265s] In file included from libavcodec/ac3dec_float.c:34:
+[ 1265s] libavcodec/ac3dec.h:275:13: warning: function 'ff_eac3_decode_transform_coeffs_aht_ch' has internal linkage but is not defined [-Wundefined-internal]
+[ 1265s]   275 | static void ff_eac3_decode_transform_coeffs_aht_ch(AC3DecodeContext *s, int ch);
+[ 1265s]       |             ^
+[ 1265s] libavcodec/ac3dec.c:498:13: note: used here
+[ 1265s]   498 |             ff_eac3_decode_transform_coeffs_aht_ch(s, ch);
+[ 1265s]       |             ^
+[ 1265s] In file included from libavcodec/ac3dec_float.c:34:
+[ 1265s] libavcodec/ac3dec.h:282:13: warning: function 'ff_eac3_apply_spectral_extension' has internal linkage but is not defined [-Wundefined-internal]
+[ 1265s]   282 | static void ff_eac3_apply_spectral_extension(AC3DecodeContext *s);
+[ 1265s]       |             ^
+[ 1265s] libavcodec/ac3dec.c:1296:9: note: used here
+[ 1265s]  1296 |         ff_eac3_apply_spectral_extension(s);
+[ 1265s]       |         ^
+[ 1265s] CC	libavcodec/adts_header.o
+[ 1265s] CC	libavcodec/adts_parser.o
+[ 1265s] CC	libavcodec/alac.o
+[ 1265s] CC	libavcodec/alac_data.o
+[ 1265s] CC	libavcodec/alacdsp.o
+[ 1265s] CC	libavcodec/allcodecs.o
+[ 1265s] CC	libavcodec/amrnbdec.o
+[ 1265s] CC	libavcodec/aom_film_grain.o
+[ 1265s] CC	libavcodec/apedec.o
+[ 1265s] CC	libavcodec/arm/aacpsdsp_init_arm.o
+[ 1266s] AS	libavcodec/arm/aacpsdsp_neon.o
+[ 1266s] AS	libavcodec/arm/ac3dsp_arm.o
+[ 1266s] AS	libavcodec/arm/ac3dsp_armv6.o
+[ 1266s] CC	libavcodec/arm/ac3dsp_init_arm.o
+[ 1266s] AS	libavcodec/arm/ac3dsp_neon.o
+[ 1266s] CC	libavcodec/arm/blockdsp_init_arm.o
+[ 1266s] CC	libavcodec/arm/blockdsp_init_neon.o
+[ 1266s] AS	libavcodec/arm/blockdsp_neon.o
+[ 1266s] AS	libavcodec/arm/flacdsp_arm.o
+[ 1266s] CC	libavcodec/arm/flacdsp_init_arm.o
+[ 1266s] CC	libavcodec/arm/fmtconvert_init_arm.o
+[ 1266s] AS	libavcodec/arm/fmtconvert_neon.o
+[ 1266s] AS	libavcodec/arm/fmtconvert_vfp.o
+[ 1266s] CC	libavcodec/arm/h264chroma_init_arm.o
+[ 1266s] AS	libavcodec/arm/h264cmc_neon.o
+[ 1266s] CC	libavcodec/arm/h264dsp_init_arm.o
+[ 1266s] AS	libavcodec/arm/h264dsp_neon.o
+[ 1266s] AS	libavcodec/arm/h264idct_neon.o
+[ 1266s] CC	libavcodec/arm/h264pred_init_arm.o
+[ 1266s] AS	libavcodec/arm/h264pred_neon.o
+[ 1266s] CC	libavcodec/arm/h264qpel_init_arm.o
+[ 1266s] AS	libavcodec/arm/h264qpel_neon.o
+[ 1266s] AS	libavcodec/arm/hevcdsp_deblock_neon.o
+[ 1266s] AS	libavcodec/arm/hevcdsp_idct_neon.o
+[ 1266s] CC	libavcodec/arm/hevcdsp_init_arm.o
+[ 1266s] CC	libavcodec/arm/hevcdsp_init_neon.o
+[ 1266s] AS	libavcodec/arm/hevcdsp_qpel_neon.o
+[ 1266s] AS	libavcodec/arm/hevcdsp_sao_neon.o
+[ 1266s] AS	libavcodec/arm/hpeldsp_arm.o
+[ 1266s] AS	libavcodec/arm/hpeldsp_armv6.o
+[ 1266s] CC	libavcodec/arm/hpeldsp_init_arm.o
+[ 1266s] CC	libavcodec/arm/hpeldsp_init_armv6.o
+[ 1267s] CC	libavcodec/arm/hpeldsp_init_neon.o
+[ 1267s] AS	libavcodec/arm/hpeldsp_neon.o
+[ 1267s] AS	libavcodec/arm/idctdsp_arm.o
+[ 1267s] AS	libavcodec/arm/idctdsp_armv6.o
+[ 1267s] CC	libavcodec/arm/idctdsp_init_arm.o
+[ 1267s] CC	libavcodec/arm/idctdsp_init_armv5te.o
+[ 1267s] CC	libavcodec/arm/idctdsp_init_armv6.o
+[ 1267s] CC	libavcodec/arm/idctdsp_init_neon.o
+[ 1267s] AS	libavcodec/arm/idctdsp_neon.o
+[ 1267s] AS	libavcodec/arm/jrevdct_arm.o
+[ 1267s] CC	libavcodec/arm/lossless_audiodsp_init_arm.o
+[ 1267s] AS	libavcodec/arm/lossless_audiodsp_neon.o
+[ 1267s] AS	libavcodec/arm/me_cmp_armv6.o
+[ 1267s] CC	libavcodec/arm/me_cmp_init_arm.o
+[ 1267s] AS	libavcodec/arm/mpegaudiodsp_fixed_armv6.o
+[ 1267s] CC	libavcodec/arm/mpegaudiodsp_init_arm.o
+[ 1267s] CC	libavcodec/arm/mpegvideo_arm.o
+[ 1267s] CC	libavcodec/arm/mpegvideo_armv5te.o
+[ 1267s] AS	libavcodec/arm/mpegvideo_armv5te_s.o
+[ 1267s] AS	libavcodec/arm/mpegvideo_neon.o
+[ 1267s] AS	libavcodec/arm/mpegvideoencdsp_armv6.o
+[ 1267s] CC	libavcodec/arm/mpegvideoencdsp_init_arm.o
+[ 1267s] AS	libavcodec/arm/pixblockdsp_armv6.o
+[ 1267s] CC	libavcodec/arm/pixblockdsp_init_arm.o
+[ 1267s] AS	libavcodec/arm/pixblockdsp_neon.o
+[ 1267s] CC	libavcodec/arm/rv34dsp_init_arm.o
+[ 1267s] AS	libavcodec/arm/rv34dsp_neon.o
+[ 1267s] CC	libavcodec/arm/rv40dsp_init_arm.o
+[ 1267s] AS	libavcodec/arm/rv40dsp_neon.o
+[ 1267s] CC	libavcodec/arm/sbrdsp_init_arm.o
+[ 1267s] AS	libavcodec/arm/sbrdsp_neon.o
+[ 1267s] AS	libavcodec/arm/simple_idct_arm.o
+[ 1267s] 3 warnings generated.
+[ 1267s] AS	libavcodec/arm/simple_idct_armv5te.o
+[ 1267s] AS	libavcodec/arm/simple_idct_armv6.o
+[ 1267s] AS	libavcodec/arm/simple_idct_neon.o
+[ 1267s] AS	libavcodec/arm/startcode_armv6.o
+[ 1267s] CC	libavcodec/arm/vc1dsp_init_arm.o
+[ 1267s] CC	libavcodec/arm/vc1dsp_init_neon.o
+[ 1267s] AS	libavcodec/arm/vc1dsp_neon.o
+[ 1267s] AS	libavcodec/arm/videodsp_armv5te.o
+[ 1267s] CC	libavcodec/arm/videodsp_init_arm.o
+[ 1267s] CC	libavcodec/arm/videodsp_init_armv5te.o
+[ 1267s] CC	libavcodec/arm/vp3dsp_init_arm.o
+[ 1267s] AS	libavcodec/arm/vp3dsp_neon.o
+[ 1267s] AS	libavcodec/arm/vp8_armv6.o
+[ 1268s] AS	libavcodec/arm/vp8dsp_armv6.o
+[ 1268s] CC	libavcodec/arm/vp8dsp_init_arm.o
+[ 1268s] CC	libavcodec/arm/vp8dsp_init_armv6.o
+[ 1268s] CC	libavcodec/arm/vp8dsp_init_neon.o
+[ 1268s] AS	libavcodec/arm/vp8dsp_neon.o
+[ 1268s] CC	libavcodec/arm/vp9dsp_init_10bpp_arm.o
+[ 1268s] CC	libavcodec/arm/vp9dsp_init_12bpp_arm.o
+[ 1268s] CC	libavcodec/arm/vp9dsp_init_arm.o
+[ 1268s] AS	libavcodec/arm/vp9itxfm_16bpp_neon.o
+[ 1268s] AS	libavcodec/arm/vp9itxfm_neon.o
+[ 1268s] AS	libavcodec/arm/vp9lpf_16bpp_neon.o
+[ 1268s] AS	libavcodec/arm/vp9lpf_neon.o
+[ 1268s] AS	libavcodec/arm/vp9mc_16bpp_neon.o
+[ 1268s] AS	libavcodec/arm/vp9mc_neon.o
+[ 1268s] CC	libavcodec/atsc_a53.o
+[ 1268s] CC	libavcodec/audio_frame_queue.o
+[ 1268s] CC	libavcodec/avcodec.o
+[ 1268s] CC	libavcodec/avdct.o
+[ 1268s] CC	libavcodec/bitstream.o
+[ 1268s] CC	libavcodec/bitstream_filters.o
+[ 1268s] CC	libavcodec/blockdsp.o
+[ 1268s] CC	libavcodec/bmp.o
+[ 1268s] CC	libavcodec/bmpenc.o
+[ 1268s] CC	libavcodec/bsf.o
+[ 1268s] CC	libavcodec/bsf/aac_adtstoasc.o
+[ 1268s] CC	libavcodec/bsf/h264_mp4toannexb.o
+[ 1268s] CC	libavcodec/bsf/vp9_superframe.o
+[ 1268s] CC	libavcodec/bsf/vp9_superframe_split.o
+[ 1268s] CC	libavcodec/bswapdsp.o
+[ 1268s] CC	libavcodec/cabac.o
+[ 1268s] CC	libavcodec/cbrt_data.o
+[ 1268s] CC	libavcodec/cbs.o
+[ 1269s] CC	libavcodec/cbs_bsf.o
+[ 1269s] CC	libavcodec/cbs_vp9.o
+[ 1269s] CC	libavcodec/celp_filters.o
+[ 1269s] CC	libavcodec/celp_math.o
+[ 1269s] CC	libavcodec/codec_desc.o
+[ 1269s] CC	libavcodec/codec_par.o
+[ 1269s] CC	libavcodec/d3d11va.o
+[ 1269s] CC	libavcodec/dct32_fixed.o
+[ 1269s] CC	libavcodec/dct32_float.o
+[ 1269s] CC	libavcodec/decode.o
+[ 1269s] CC	libavcodec/dirac.o
+[ 1269s] CC	libavcodec/dovi_rpu.o
+[ 1269s] CC	libavcodec/dovi_rpudec.o
+[ 1269s] CC	libavcodec/dv_profile.o
+[ 1269s] CC	libavcodec/dynamic_hdr_vivid.o
+[ 1269s] CC	libavcodec/encode.o
+[ 1269s] CC	libavcodec/error_resilience.o
+[ 1269s] CC	libavcodec/exif.o
+[ 1270s] CC	libavcodec/faandct.o
+[ 1270s] CC	libavcodec/faanidct.o
+[ 1270s] CC	libavcodec/faxcompr.o
+[ 1270s] CC	libavcodec/fdctdsp.o
+[ 1270s] CC	libavcodec/flac.o
+[ 1270s] CC	libavcodec/flac_parser.o
+[ 1270s] CC	libavcodec/flacdata.o
+[ 1270s] CC	libavcodec/flacdec.o
+[ 1270s] CC	libavcodec/flacdsp.o
+[ 1270s] CC	libavcodec/flvdec.o
+[ 1270s] CC	libavcodec/fmtconvert.o
+[ 1270s] CC	libavcodec/frame_thread_encoder.o
+[ 1270s] CC	libavcodec/get_buffer.o
+[ 1270s] CC	libavcodec/golomb.o
+[ 1270s] CC	libavcodec/h263.o
+[ 1270s] CC	libavcodec/h263_parser.o
+[ 1270s] CC	libavcodec/h263data.o
+[ 1270s] CC	libavcodec/h263dec.o
+[ 1270s] CC	libavcodec/h263dsp.o
+[ 1270s] CC	libavcodec/h2645_parse.o
+[ 1271s] CC	libavcodec/h2645_sei.o
+[ 1271s] CC	libavcodec/h2645_vui.o
+[ 1271s] CC	libavcodec/h2645data.o
+[ 1271s] CC	libavcodec/h264_cabac.o
+[ 1271s] CC	libavcodec/h264_cavlc.o
+[ 1271s] CC	libavcodec/h264_direct.o
+[ 1271s] CC	libavcodec/h264_loopfilter.o
+[ 1271s] CC	libavcodec/h264_mb.o
+[ 1271s] CC	libavcodec/h264_parse.o
+[ 1272s] CC	libavcodec/h264_parser.o
+[ 1272s] CC	libavcodec/h264_picture.o
+[ 1272s] CC	libavcodec/h264_ps.o
+[ 1272s] CC	libavcodec/h264_refs.o
+[ 1273s] CC	libavcodec/h264_sei.o
+[ 1273s] CC	libavcodec/h264_slice.o
+[ 1273s] CC	libavcodec/h264chroma.o
+[ 1273s] CC	libavcodec/h264data.o
+[ 1273s] CC	libavcodec/h264dec.o
+[ 1273s] CC	libavcodec/h264dsp.o
+[ 1273s] CC	libavcodec/h264idct.o
+[ 1273s] CC	libavcodec/h264pred.o
+[ 1274s] CC	libavcodec/h264qpel.o
+[ 1274s] CC	libavcodec/h274.o
+[ 1274s] CC	libavcodec/hevc/cabac.o
+[ 1275s] CC	libavcodec/hevc/data.o
+[ 1275s] CC	libavcodec/hevc/dsp.o
+[ 1275s] CC	libavcodec/hevc/filter.o
+[ 1276s] CC	libavcodec/hevc/hevcdec.o
+[ 1276s] CC	libavcodec/hevc/mvs.o
+[ 1276s] CC	libavcodec/hevc/parse.o
+[ 1277s] CC	libavcodec/hevc/parser.o
+[ 1277s] CC	libavcodec/hevc/pred.o
+[ 1277s] CC	libavcodec/hevc/ps.o
+[ 1277s] CC	libavcodec/hevc/refs.o
+[ 1277s] CC	libavcodec/hevc/sei.o
+[ 1278s] CC	libavcodec/hpeldsp.o
+[ 1278s] CC	libavcodec/idctdsp.o
+[ 1279s] CC	libavcodec/imgconvert.o
+[ 1279s] CC	libavcodec/intelh263dec.o
+[ 1280s] CC	libavcodec/intrax8.o
+[ 1280s] CC	libavcodec/intrax8dsp.o
+[ 1280s] CC	libavcodec/ituh263dec.o
+[ 1281s] CC	libavcodec/ituh263enc.o
+[ 1281s] CC	libavcodec/jfdctfst.o
+[ 1281s] CC	libavcodec/jfdctint.o
+[ 1282s] CC	libavcodec/jni.o
+[ 1282s] CC	libavcodec/jpegquanttables.o
+[ 1282s] CC	libavcodec/jpegtables.o
+[ 1282s] CC	libavcodec/jrevdct.o
+[ 1282s] CC	libavcodec/kbdwin.o
+[ 1282s] CC	libavcodec/lcevcdec.o
+[ 1282s] CC	libavcodec/lossless_audiodsp.o
+[ 1282s] CC	libavcodec/lpc.o
+[ 1282s] CC	libavcodec/lsp.o
+[ 1283s] CC	libavcodec/lzw.o
+[ 1283s] CC	libavcodec/mathtables.o
+[ 1283s] CC	libavcodec/me_cmp.o
+[ 1283s] CC	libavcodec/mediacodec.o
+[ 1283s] CC	libavcodec/mjpegdec.o
+[ 1283s] CC	libavcodec/mjpegdec_common.o
+[ 1283s] CC	libavcodec/motion_est.o
+[ 1284s] CC	libavcodec/mpeg12.o
+[ 1284s] CC	libavcodec/mpeg12data.o
+[ 1284s] CC	libavcodec/mpeg12dec.o
+[ 1286s] CC	libavcodec/mpeg12enc.o
+[ 1287s] CC	libavcodec/mpeg12framerate.o
+[ 1287s] CC	libavcodec/mpeg4audio.o
+[ 1288s] CC	libavcodec/mpeg4audio_sample_rates.o
+[ 1288s] CC	libavcodec/mpeg4video.o
+[ 1288s] CC	libavcodec/mpeg4video_parser.o
+[ 1288s] CC	libavcodec/mpeg4videodec.o
+[ 1289s] CC	libavcodec/mpeg4videodsp.o
+[ 1289s] libavcodec/mpeg4videodec.c:3679:22: warning: variable 'name' is used uninitialized whenever 'if' condition is false [-Wsometimes-uninitialized]
+[ 1289s]  3679 |             else if (startcode <= 0x1FF)
+[ 1289s]       |                      ^~~~~~~~~~~~~~~~~~
+[ 1289s] libavcodec/mpeg4videodec.c:3682:31: note: uninitialized use occurs here
+[ 1289s]  3682 |                    startcode, name, get_bits_count(gb));
+[ 1289s]       |                               ^~~~
+[ 1289s] libavcodec/mpeg4videodec.c:3679:18: note: remove the 'if' if its condition is always true
+[ 1289s]  3679 |             else if (startcode <= 0x1FF)
+[ 1289s]       |                  ^~~~~~~~~~~~~~~~~~~~~~~
+[ 1289s]  3680 |                 name = "System start";
+[ 1289s] libavcodec/mpeg4videodec.c:3626:29: note: initialize the variable 'name' to silence this warning
+[ 1289s]  3626 |             const char *name;
+[ 1289s]       |                             ^
+[ 1289s]       |                              = NULL
+[ 1289s] CC	libavcodec/mpeg4videoenc.o
+[ 1289s] CC	libavcodec/mpeg_er.o
+[ 1290s] CC	libavcodec/mpegaudio.o
+[ 1290s] CC	libavcodec/mpegaudio_parser.o
+[ 1290s] CC	libavcodec/mpegaudiodata.o
+[ 1290s] CC	libavcodec/mpegaudiodec_common.o
+[ 1290s] CC	libavcodec/mpegaudiodec_fixed.o
+[ 1290s] CC	libavcodec/mpegaudiodecheader.o
+[ 1290s] CC	libavcodec/mpegaudiodsp.o
+[ 1290s] CC	libavcodec/mpegaudiodsp_data.o
+[ 1290s] CC	libavcodec/mpegaudiodsp_fixed.o
+[ 1290s] CC	libavcodec/mpegaudiodsp_float.o
+[ 1291s] CC	libavcodec/mpegaudiotabs.o
+[ 1291s] CC	libavcodec/mpegpicture.o
+[ 1291s] CC	libavcodec/mpegutils.o
+[ 1291s] CC	libavcodec/mpegvideo.o
+[ 1292s] CC	libavcodec/mpegvideo_dec.o
+[ 1292s] CC	libavcodec/mpegvideo_enc.o
+[ 1292s] CC	libavcodec/mpegvideo_motion.o
+[ 1293s] 1 warning generated.
+[ 1293s] CC	libavcodec/mpegvideo_parser.o
+[ 1293s] CC	libavcodec/mpegvideo_unquantize.o
+[ 1293s] CC	libavcodec/mpegvideodata.o
+[ 1293s] CC	libavcodec/mpegvideoencdsp.o
+[ 1293s] CC	libavcodec/msmpeg4.o
+[ 1293s] CC	libavcodec/msmpeg4_vc1_data.o
+[ 1294s] CC	libavcodec/msmpeg4data.o
+[ 1294s] CC	libavcodec/msmpeg4dec.o
+[ 1294s] CC	libavcodec/msrledec.o
+[ 1294s] CC	libavcodec/neon/mpegvideo.o
+[ 1294s] CC	libavcodec/options.o
+[ 1295s] CC	libavcodec/packet.o
+[ 1295s] CC	libavcodec/parser.o
+[ 1295s] CC	libavcodec/parsers.o
+[ 1295s] CC	libavcodec/pcm.o
+[ 1295s] CC	libavcodec/pixblockdsp.o
+[ 1295s] CC	libavcodec/profiles.o
+[ 1295s] CC	libavcodec/psymodel.o
+[ 1295s] CC	libavcodec/pthread.o
+[ 1296s] CC	libavcodec/pthread_frame.o
+[ 1296s] CC	libavcodec/pthread_slice.o
+[ 1296s] CC	libavcodec/qpeldsp.o
+[ 1296s] CC	libavcodec/qsv_api.o
+[ 1296s] CC	libavcodec/ratecontrol.o
+[ 1296s] CC	libavcodec/raw.o
+[ 1296s] CC	libavcodec/rl.o
+[ 1296s] CC	libavcodec/rv34.o
+[ 1297s] CC	libavcodec/rv34dsp.o
+[ 1297s] CC	libavcodec/rv40.o
+[ 1297s] CC	libavcodec/rv40dsp.o
+[ 1298s] CC	libavcodec/sbrdsp.o
+[ 1298s] CC	libavcodec/simple_idct.o
+[ 1298s] CC	libavcodec/sinewin.o
+[ 1298s] CC	libavcodec/startcode.o
+[ 1298s] CC	libavcodec/threadprogress.o
+[ 1298s] CC	libavcodec/tiff.o
+[ 1299s] CC	libavcodec/tiff_common.o
+[ 1299s] CC	libavcodec/to_upper4.o
+[ 1300s] CC	libavcodec/utils.o
+[ 1300s] CC	libavcodec/v4l2_buffers.o
+[ 1300s] CC	libavcodec/v4l2_context.o
+[ 1300s] CC	libavcodec/v4l2_fmt.o
+[ 1300s] CC	libavcodec/v4l2_m2m.o
+[ 1300s] CC	libavcodec/vc1.o
+[ 1301s] CC	libavcodec/vc1_block.o
+[ 1301s] CC	libavcodec/vc1_loopfilter.o
+[ 1301s] CC	libavcodec/vc1_mc.o
+[ 1302s] CC	libavcodec/vc1_pred.o
+[ 1302s] CC	libavcodec/vc1data.o
+[ 1302s] CC	libavcodec/vc1dec.o
+[ 1303s] CC	libavcodec/vc1dsp.o
+[ 1303s] CC	libavcodec/version.o
+[ 1303s] CC	libavcodec/videodsp.o
+[ 1304s] CC	libavcodec/vlc.o
+[ 1304s] CC	libavcodec/vorbis_parser.o
+[ 1304s] CC	libavcodec/vp3.o
+[ 1304s] CC	libavcodec/vp3dsp.o
+[ 1304s] CC	libavcodec/vp8.o
+[ 1304s] CC	libavcodec/vp8_parser.o
+[ 1305s] CC	libavcodec/vp8data.o
+[ 1305s] CC	libavcodec/vp8dsp.o
+[ 1305s] CC	libavcodec/vp9.o
+[ 1305s] CC	libavcodec/vp9_parser.o
+[ 1305s] libavcodec/vp8dsp.c:299:30: warning: unused function 'vp7_filter_common' [-Wunused-function]
+[ 1305s]   299 | static av_always_inline void vp7_filter_common(uint8_t *p, ptrdiff_t stride,
+[ 1305s]       |                              ^~~~~~~~~~~~~~~~~
+[ 1305s] libavcodec/vp8dsp.c:341:1: warning: unused function 'vp7_normal_limit' [-Wunused-function]
+[ 1305s]   341 | NORMAL_LIMIT(7)
+[ 1305s]       | ^~~~~~~~~~~~~~~
+[ 1305s] libavcodec/vp8dsp.c:330:29: note: expanded from macro 'NORMAL_LIMIT'
+[ 1305s]   330 | static av_always_inline int vp ## vpn ## _normal_limit(uint8_t *p,            \
+[ 1305s]       |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 1305s] <scratch space>:183:1: note: expanded from here
+[ 1305s]   183 | vp7_normal_limit
+[ 1305s]       | ^~~~~~~~~~~~~~~~
+[ 1305s] CC	libavcodec/vp9block.o
+[ 1307s] CC	libavcodec/vp9data.o
+[ 1307s] CC	libavcodec/vp9dsp.o
+[ 1307s] CC	libavcodec/vp9dsp_10bpp.o
+[ 1308s] CC	libavcodec/vp9dsp_12bpp.o
+[ 1308s] 2 warnings generated.
+[ 1308s] CC	libavcodec/vp9dsp_8bpp.o
+[ 1309s] CC	libavcodec/vp9lpf.o
+[ 1309s] CC	libavcodec/vp9mvs.o
+[ 1310s] CC	libavcodec/vp9prob.o
+[ 1310s] CC	libavcodec/vp9recon.o
+[ 1310s] CC	libavcodec/vpx_rac.o
+[ 1310s] CC	libavcodec/wmv2.o
+[ 1310s] CC	libavcodec/wmv2data.o
+[ 1310s] CC	libavcodec/wmv2dec.o
+[ 1310s] CC	libavcodec/wmv2dsp.o
+[ 1310s] CC	libavcodec/wrapped_avframe.o
+[ 1310s] CC	libavcodec/xiph.o
+[ 1310s] CC	libavcodec/xvididct.o
+[ 1310s] CC	libavcodec/float_scalarproduct.o
+[ 1310s] CC	libavcodec/log2_tab.o
+[ 1310s] CC	libavcodec/reverse.o
+[ 1310s] CC	libavcodec/timecode_internal.o
+[ 1310s] GEN	libavformat/libavformat.pc
+[ 1311s] GEN	libavcodec/libavcodec.pc
+[ 1311s] GEN	libswresample/libswresample.pc
+[ 1311s] GEN	libswscale/libswscale.pc
+[ 1311s] GEN	libavutil/libavutil.pc
+[ 1311s] CC	fftools/ffmpeg_dec.o
+[ 1311s] CC	fftools/ffmpeg_demux.o
+[ 1311s] CC	fftools/ffmpeg_enc.o
+[ 1311s] CC	fftools/ffmpeg_filter.o
+[ 1311s] CC	fftools/ffmpeg_hw.o
+[ 1312s] CC	fftools/ffmpeg_mux.o
+[ 1312s] CC	fftools/ffmpeg_mux_init.o
+[ 1312s] CC	fftools/ffmpeg_opt.o
+[ 1312s] CC	fftools/ffmpeg_sched.o
+[ 1312s] CC	fftools/graph/graphprint.o
+[ 1312s] CC	fftools/sync_queue.o
+[ 1313s] CC	fftools/thread_queue.o
+[ 1313s] CC	fftools/textformat/avtextformat.o
+[ 1313s] CC	fftools/textformat/tf_compact.o
+[ 1313s] CC	fftools/textformat/tf_default.o
+[ 1313s] CC	fftools/textformat/tf_flat.o
+[ 1313s] CC	fftools/textformat/tf_ini.o
+[ 1313s] CC	fftools/textformat/tf_json.o
+[ 1313s] CC	fftools/textformat/tf_mermaid.o
+[ 1313s] CC	fftools/textformat/tf_xml.o
+[ 1314s] CC	fftools/textformat/tw_avio.o
+[ 1314s] CC	fftools/textformat/tw_buffer.o
+[ 1314s] CC	fftools/textformat/tw_stdout.o
+[ 1314s] CC	fftools/resources/resman.o
+[ 1314s] HOSTCC	ffbuild/bin2c_host.o
+[ 1314s] SED	fftools/resources/graph.css.min
+[ 1314s] CC	fftools/cmdutils.o
+[ 1314s] CC	fftools/opt_common.o
+[ 1314s] CC	fftools/ffmpeg.o
+[ 1314s] GEN	libavfilter/libavfilter.ver
+[ 1314s] GEN	libswscale/libswscale.ver
+[ 1314s] GEN	libavutil/libavutil.ver
+[ 1314s] GEN	libswresample/libswresample.ver
+[ 1314s] GEN	libavformat/libavformat.ver
+[ 1314s] HOSTLD	ffbuild/bin2c
+[ 1315s] LD	libavutil/libavutil.so.60
+[ 1315s] BIN2C	fftools/resources/graph.html.c
+[ 1315s] BIN2C	fftools/resources/graph.css.c
+[ 1315s] CC	fftools/resources/graph.html.o
+[ 1315s] CC	fftools/resources/graph.css.o
+[ 1315s] LD	libswresample/libswresample.so.6
+[ 1315s] LD	libswscale/libswscale.so.9
+[ 1315s] LD	libavfilter/libavfilter.so.11
+[ 1318s] GEN	libavcodec/libavcodec.ver
+[ 1318s] LD	libavcodec/libavcodec.so.62
+[ 1318s] LD	libavformat/libavformat.so.62
+[ 1318s] LD	ffmpeg_g
+[ 1319s] CP	ffmpeg
+[ 1319s] STRIP	ffmpeg
+[ 1319s] skipping strip ffmpeg
+[ 1319s] rm fftools/resources/graph.css.min fftools/resources/graph.html.c fftools/resources/graph.css.c
+[ 1319s] + exit 0
+[ 1319s] Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.kqQrtC
+[ 1319s] + umask 022
+[ 1319s] + cd /home/abuild/rpmbuild/BUILD
+[ 1319s] + /bin/rm -rf /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm
+[ 1319s] + /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm
+[ 1319s] + cd ffmpeg-8.0.1
+[ 1319s] + export AR=llvm-ar RANLIB=llvm-ranlib
+[ 1319s] + AR=llvm-ar
+[ 1319s] + RANLIB=llvm-ranlib
+[ 1319s] + export CC=armv7l-tizen-linux-gnueabi-clang CXX=armv7l-tizen-linux-gnueabi-clang++
+[ 1319s] + CC=armv7l-tizen-linux-gnueabi-clang
+[ 1319s] + CXX=armv7l-tizen-linux-gnueabi-clang++
+[ 1319s] + rm -rf /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm
+[ 1319s] + /bin/make DESTDIR=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm INSTALL_ROOT=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm install
+[ 1319s] INSTALL	libavfilter/libavfilter.so
+[ 1319s] STRIP	install-libavfilter-shared
+[ 1319s] skipping strip /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavfilter.so.11.4.100
+[ 1319s] INSTALL	libavformat/libavformat.so
+[ 1319s] STRIP	install-libavformat-shared
+[ 1319s] skipping strip /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavformat.so.62.3.100
+[ 1319s] INSTALL	libavcodec/libavcodec.so
+[ 1319s] STRIP	install-libavcodec-shared
+[ 1319s] skipping strip /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavcodec.so.62.11.100
+[ 1320s] INSTALL	libswresample/libswresample.so
+[ 1320s] STRIP	install-libswresample-shared
+[ 1320s] skipping strip /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libswresample.so.6.1.100
+[ 1320s] INSTALL	libswscale/libswscale.so
+[ 1320s] STRIP	install-libswscale-shared
+[ 1320s] skipping strip /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libswscale.so.9.1.100
+[ 1320s] INSTALL	libavutil/libavutil.so
+[ 1320s] STRIP	install-libavutil-shared
+[ 1320s] skipping strip /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavutil.so.60.8.100
+[ 1320s] BIN2C	fftools/resources/graph.html.c
+[ 1320s] CC	fftools/resources/graph.html.o
+[ 1320s] SED	fftools/resources/graph.css.min
+[ 1320s] BIN2C	fftools/resources/graph.css.c
+[ 1320s] CC	fftools/resources/graph.css.o
+[ 1320s] LD	ffmpeg_g
+[ 1321s] CP	ffmpeg
+[ 1321s] STRIP	ffmpeg
+[ 1321s] skipping strip ffmpeg
+[ 1321s] INSTALL	install-progs-yes
+[ 1321s] INSTALL	ffmpeg
+[ 1321s] INSTALL	presets/libvpx-1080p.ffpreset
+[ 1321s] INSTALL	presets/libvpx-1080p50_60.ffpreset
+[ 1321s] INSTALL	presets/libvpx-360p.ffpreset
+[ 1321s] INSTALL	presets/libvpx-720p.ffpreset
+[ 1321s] INSTALL	presets/libvpx-720p50_60.ffpreset
+[ 1321s] INSTALL	doc/ffprobe.xsd
+[ 1321s] INSTALL	doc/examples/avio_http_serve_files.c
+[ 1321s] INSTALL	doc/examples/avio_list_dir.c
+[ 1321s] INSTALL	doc/examples/avio_read_callback.c
+[ 1321s] INSTALL	doc/examples/decode_audio.c
+[ 1321s] INSTALL	doc/examples/decode_filter_audio.c
+[ 1321s] INSTALL	doc/examples/decode_filter_video.c
+[ 1321s] INSTALL	doc/examples/decode_video.c
+[ 1321s] INSTALL	doc/examples/demux_decode.c
+[ 1321s] INSTALL	doc/examples/encode_audio.c
+[ 1321s] INSTALL	doc/examples/encode_video.c
+[ 1321s] INSTALL	doc/examples/extract_mvs.c
+[ 1321s] INSTALL	doc/examples/filter_audio.c
+[ 1321s] INSTALL	doc/examples/hw_decode.c
+[ 1321s] INSTALL	doc/examples/mux.c
+[ 1321s] INSTALL	doc/examples/qsv_decode.c
+[ 1321s] INSTALL	doc/examples/qsv_transcode.c
+[ 1321s] INSTALL	doc/examples/remux.c
+[ 1321s] INSTALL	doc/examples/resample_audio.c
+[ 1321s] INSTALL	doc/examples/scale_video.c
+[ 1321s] INSTALL	doc/examples/show_metadata.c
+[ 1321s] INSTALL	doc/examples/transcode.c
+[ 1321s] INSTALL	doc/examples/transcode_aac.c
+[ 1321s] INSTALL	doc/examples/vaapi_encode.c
+[ 1321s] INSTALL	doc/examples/vaapi_transcode.c
+[ 1321s] INSTALL	doc/examples/README
+[ 1321s] INSTALL	doc/examples/Makefile
+[ 1321s] INSTALL	doc/examples/avio_http_serve_files.c
+[ 1321s] INSTALL	doc/examples/avio_list_dir.c
+[ 1321s] INSTALL	doc/examples/avio_read_callback.c
+[ 1321s] INSTALL	doc/examples/decode_audio.c
+[ 1321s] INSTALL	doc/examples/decode_filter_audio.c
+[ 1321s] INSTALL	doc/examples/decode_filter_video.c
+[ 1321s] INSTALL	doc/examples/decode_video.c
+[ 1321s] INSTALL	doc/examples/demux_decode.c
+[ 1321s] INSTALL	doc/examples/encode_audio.c
+[ 1321s] INSTALL	doc/examples/encode_video.c
+[ 1321s] INSTALL	doc/examples/extract_mvs.c
+[ 1321s] INSTALL	doc/examples/filter_audio.c
+[ 1321s] INSTALL	doc/examples/hw_decode.c
+[ 1321s] INSTALL	doc/examples/mux.c
+[ 1321s] INSTALL	doc/examples/qsv_decode.c
+[ 1321s] INSTALL	doc/examples/qsv_transcode.c
+[ 1321s] INSTALL	doc/examples/remux.c
+[ 1321s] INSTALL	doc/examples/resample_audio.c
+[ 1321s] INSTALL	doc/examples/scale_video.c
+[ 1321s] INSTALL	doc/examples/show_metadata.c
+[ 1321s] INSTALL	doc/examples/transcode.c
+[ 1321s] INSTALL	doc/examples/transcode_aac.c
+[ 1321s] INSTALL	doc/examples/vaapi_encode.c
+[ 1321s] INSTALL	doc/examples/vaapi_transcode.c
+[ 1321s] INSTALL	doc/examples/README
+[ 1321s] INSTALL	doc/examples/Makefile
+[ 1321s] INSTALL	libavfilter/avfilter.h
+[ 1321s] INSTALL	libavfilter/buffersink.h
+[ 1321s] INSTALL	libavfilter/buffersrc.h
+[ 1321s] INSTALL	libavfilter/version.h
+[ 1321s] INSTALL	libavfilter/version_major.h
+[ 1321s] INSTALL	libavfilter/libavfilter.pc
+[ 1321s] INSTALL	libavformat/avformat.h
+[ 1321s] INSTALL	libavformat/avio.h
+[ 1321s] INSTALL	libavformat/version.h
+[ 1321s] INSTALL	libavformat/version_major.h
+[ 1321s] INSTALL	libavformat/os_support.h
+[ 1321s] INSTALL	libavformat/internal.h
+[ 1321s] INSTALL	libavformat/movenc.h
+[ 1321s] INSTALL	libavformat/movenccenc.h
+[ 1321s] INSTALL	libavformat/cbs.h
+[ 1321s] INSTALL	libavformat/libavformat.pc
+[ 1321s] INSTALL	libavcodec/ac3_parser.h
+[ 1321s] INSTALL	libavcodec/adts_parser.h
+[ 1321s] INSTALL	libavcodec/avcodec.h
+[ 1321s] INSTALL	libavcodec/avdct.h
+[ 1321s] INSTALL	libavcodec/bsf.h
+[ 1321s] INSTALL	libavcodec/cbs.h
+[ 1321s] INSTALL	libavcodec/codec.h
+[ 1321s] INSTALL	libavcodec/codec_desc.h
+[ 1321s] INSTALL	libavcodec/codec_id.h
+[ 1321s] INSTALL	libavcodec/codec_par.h
+[ 1321s] INSTALL	libavcodec/d3d11va.h
+[ 1321s] INSTALL	libavcodec/defs.h
+[ 1321s] INSTALL	libavcodec/dirac.h
+[ 1321s] INSTALL	libavcodec/dv_profile.h
+[ 1321s] INSTALL	libavcodec/dxva2.h
+[ 1321s] INSTALL	libavcodec/jni.h
+[ 1321s] INSTALL	libavcodec/mediacodec.h
+[ 1321s] INSTALL	libavcodec/packet.h
+[ 1321s] INSTALL	libavcodec/qsv.h
+[ 1321s] INSTALL	libavcodec/smpte_436m.h
+[ 1321s] INSTALL	libavcodec/vdpau.h
+[ 1321s] INSTALL	libavcodec/version.h
+[ 1321s] INSTALL	libavcodec/version_major.h
+[ 1321s] INSTALL	libavcodec/videotoolbox.h
+[ 1321s] INSTALL	libavcodec/vorbis_parser.h
+[ 1321s] INSTALL	libavcodec/packet_internal.h
+[ 1321s] INSTALL	libavcodec/libavcodec.pc
+[ 1321s] INSTALL	libswresample/swresample.h
+[ 1321s] INSTALL	libswresample/version.h
+[ 1321s] INSTALL	libswresample/version_major.h
+[ 1321s] INSTALL	libswresample/libswresample.pc
+[ 1321s] INSTALL	libswscale/swscale.h
+[ 1321s] INSTALL	libswscale/version.h
+[ 1321s] INSTALL	libswscale/version_major.h
+[ 1321s] INSTALL	libswscale/libswscale.pc
+[ 1321s] INSTALL	libavutil/adler32.h
+[ 1321s] INSTALL	libavutil/aes.h
+[ 1321s] INSTALL	libavutil/aes_ctr.h
+[ 1321s] INSTALL	libavutil/ambient_viewing_environment.h
+[ 1321s] INSTALL	libavutil/attributes.h
+[ 1321s] INSTALL	libavutil/audio_fifo.h
+[ 1321s] INSTALL	libavutil/avassert.h
+[ 1321s] INSTALL	libavutil/avstring.h
+[ 1321s] INSTALL	libavutil/avutil.h
+[ 1321s] INSTALL	libavutil/base64.h
+[ 1321s] INSTALL	libavutil/blowfish.h
+[ 1321s] INSTALL	libavutil/bprint.h
+[ 1321s] INSTALL	libavutil/bswap.h
+[ 1321s] INSTALL	libavutil/buffer.h
+[ 1321s] INSTALL	libavutil/cast5.h
+[ 1321s] INSTALL	libavutil/camellia.h
+[ 1321s] INSTALL	libavutil/channel_layout.h
+[ 1321s] INSTALL	libavutil/common.h
+[ 1321s] INSTALL	libavutil/container_fifo.h
+[ 1321s] INSTALL	libavutil/cpu.h
+[ 1321s] INSTALL	libavutil/crc.h
+[ 1321s] INSTALL	libavutil/csp.h
+[ 1321s] INSTALL	libavutil/des.h
+[ 1321s] INSTALL	libavutil/detection_bbox.h
+[ 1321s] INSTALL	libavutil/dict.h
+[ 1321s] INSTALL	libavutil/display.h
+[ 1321s] INSTALL	libavutil/dovi_meta.h
+[ 1321s] INSTALL	libavutil/downmix_info.h
+[ 1321s] INSTALL	libavutil/encryption_info.h
+[ 1321s] INSTALL	libavutil/error.h
+[ 1321s] INSTALL	libavutil/eval.h
+[ 1321s] INSTALL	libavutil/executor.h
+[ 1321s] INSTALL	libavutil/fifo.h
+[ 1321s] INSTALL	libavutil/file.h
+[ 1321s] INSTALL	libavutil/film_grain_params.h
+[ 1321s] INSTALL	libavutil/frame.h
+[ 1321s] INSTALL	libavutil/hash.h
+[ 1321s] INSTALL	libavutil/hdr_dynamic_metadata.h
+[ 1321s] INSTALL	libavutil/hdr_dynamic_vivid_metadata.h
+[ 1321s] INSTALL	libavutil/hmac.h
+[ 1321s] INSTALL	libavutil/hwcontext.h
+[ 1321s] INSTALL	libavutil/hwcontext_cuda.h
+[ 1321s] INSTALL	libavutil/hwcontext_d3d11va.h
+[ 1321s] INSTALL	libavutil/hwcontext_d3d12va.h
+[ 1321s] INSTALL	libavutil/hwcontext_drm.h
+[ 1321s] INSTALL	libavutil/hwcontext_dxva2.h
+[ 1321s] INSTALL	libavutil/hwcontext_amf.h
+[ 1321s] INSTALL	libavutil/hwcontext_qsv.h
+[ 1321s] INSTALL	libavutil/hwcontext_mediacodec.h
+[ 1321s] INSTALL	libavutil/hwcontext_opencl.h
+[ 1321s] INSTALL	libavutil/hwcontext_oh.h
+[ 1321s] INSTALL	libavutil/hwcontext_vaapi.h
+[ 1321s] INSTALL	libavutil/hwcontext_videotoolbox.h
+[ 1321s] INSTALL	libavutil/hwcontext_vdpau.h
+[ 1321s] INSTALL	libavutil/hwcontext_vulkan.h
+[ 1321s] INSTALL	libavutil/iamf.h
+[ 1321s] INSTALL	libavutil/imgutils.h
+[ 1321s] INSTALL	libavutil/intfloat.h
+[ 1321s] INSTALL	libavutil/intreadwrite.h
+[ 1321s] INSTALL	libavutil/lfg.h
+[ 1321s] INSTALL	libavutil/log.h
+[ 1321s] INSTALL	libavutil/lzo.h
+[ 1321s] INSTALL	libavutil/macros.h
+[ 1321s] INSTALL	libavutil/mathematics.h
+[ 1321s] INSTALL	libavutil/mastering_display_metadata.h
+[ 1321s] INSTALL	libavutil/md5.h
+[ 1321s] INSTALL	libavutil/mem.h
+[ 1321s] INSTALL	libavutil/motion_vector.h
+[ 1321s] INSTALL	libavutil/murmur3.h
+[ 1321s] INSTALL	libavutil/opt.h
+[ 1321s] INSTALL	libavutil/parseutils.h
+[ 1321s] INSTALL	libavutil/pixdesc.h
+[ 1321s] INSTALL	libavutil/pixelutils.h
+[ 1321s] INSTALL	libavutil/pixfmt.h
+[ 1321s] INSTALL	libavutil/random_seed.h
+[ 1321s] INSTALL	libavutil/rc4.h
+[ 1321s] INSTALL	libavutil/rational.h
+[ 1321s] INSTALL	libavutil/refstruct.h
+[ 1321s] INSTALL	libavutil/replaygain.h
+[ 1321s] INSTALL	libavutil/ripemd.h
+[ 1321s] INSTALL	libavutil/samplefmt.h
+[ 1321s] INSTALL	libavutil/sha.h
+[ 1321s] INSTALL	libavutil/sha512.h
+[ 1321s] INSTALL	libavutil/spherical.h
+[ 1321s] INSTALL	libavutil/stereo3d.h
+[ 1321s] INSTALL	libavutil/tdrdi.h
+[ 1321s] INSTALL	libavutil/threadmessage.h
+[ 1321s] INSTALL	libavutil/time.h
+[ 1321s] INSTALL	libavutil/timecode.h
+[ 1321s] INSTALL	libavutil/timestamp.h
+[ 1321s] INSTALL	libavutil/tree.h
+[ 1321s] INSTALL	libavutil/twofish.h
+[ 1321s] INSTALL	libavutil/uuid.h
+[ 1321s] INSTALL	libavutil/version.h
+[ 1321s] INSTALL	libavutil/video_enc_params.h
+[ 1321s] INSTALL	libavutil/xtea.h
+[ 1321s] INSTALL	libavutil/tea.h
+[ 1321s] INSTALL	libavutil/tx.h
+[ 1321s] INSTALL	libavutil/video_hint.h
+[ 1321s] INSTALL	libavutil/avconfig.h
+[ 1321s] INSTALL	libavutil/ffversion.h
+[ 1321s] INSTALL	libavutil/libavutil.pc
+[ 1321s] rm fftools/resources/graph.css.min
+[ 1321s] + rm -f /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/info/dir
+[ 1321s] + find /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm -regex '.*\.la$'
+[ 1321s] + xargs rm -f --
+[ 1321s] + find /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm -regex '.*\.a$'
+[ 1321s] + xargs rm -f --
+[ 1321s] + /usr/lib/rpm/find-debuginfo.sh -j8 --build-id-seed 8.0.1-1 --unique-debug-src-base ffmpeg-8.0.1-1.arm -S debugsourcefiles.list /home/abuild/rpmbuild/BUILD/ffmpeg-8.0.1
+[ 1323s] 1+0 records in
+[ 1323s] 1+0 records out
+[ 1323s] 1+0 records in
+[ 1323s] 1+0 records out
+[ 1323s] 1+0 records in
+[ 1323s] 1+0 records out
+[ 1323s] 1+0 records in
+[ 1323s] 1+0 records out
+[ 1323s] 1+0 records in
+[ 1323s] 1+0 records out
+[ 1323s] 1+0 records in
+[ 1323s] 1+0 records out
+[ 1323s] 1+0 records in
+[ 1323s] 1+0 records out
+[ 1323s] extracting debug info from /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavformat.so.62.3.100
+[ 1323s] extracting debug info from /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavfilter.so.11.4.100
+[ 1323s] extracting debug info from /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavcodec.so.62.11.100
+[ 1323s] extracting debug info from /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavutil.so.60.8.100
+[ 1323s] extracting debug info from /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/bin/ffmpeg
+[ 1323s] /usr/lib/rpm/debugedit: /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavcodec.so.62.11.100: Unknown debugging section .debug_line_str
+[ 1323s] /usr/lib/rpm/debugedit: /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavutil.so.60.8.100: Unknown debugging section .debug_line_str
+[ 1323s] /usr/lib/rpm/debugedit: /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavutil.so.60.8.100: DWARF version 5 unhandled
+[ 1323s] extracting debug info from /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libswscale.so.9.1.100
+[ 1323s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavutil.so.60.8.100
+[ 1323s] /usr/lib/rpm/debugedit: /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavcodec.so.62.11.100: DWARF version 5 unhandled
+[ 1323s] /usr/lib/rpm/debugedit: /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libswscale.so.9.1.100: Unknown debugging section .debug_line_str
+[ 1323s] /usr/lib/rpm/debugedit: /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libswscale.so.9.1.100: DWARF version 5 unhandled
+[ 1323s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavcodec.so.62.11.100
+[ 1323s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavfilter.so.11.4.100
+[ 1323s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libswscale.so.9.1.100
+[ 1323s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/bin/ffmpeg
+[ 1323s] extracting debug info from /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libswresample.so.6.1.100
+[ 1323s] /usr/lib/rpm/debugedit: /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libswresample.so.6.1.100: Unknown debugging section .debug_line_str
+[ 1323s] /usr/lib/rpm/debugedit: /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libswresample.so.6.1.100: DWARF version 5 unhandled
+[ 1323s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libswresample.so.6.1.100
+[ 1323s] 0+0 records in
+[ 1323s] 0+0 records out
+[ 1323s] *** WARNING: No build ID note found in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavformat.so.62.3.100
+[ 1323s] 0+0 records in
+[ 1323s] 0+0 records out
+[ 1323s] 0+0 records in
+[ 1323s] 0+0 records out
+[ 1323s] 0+0 records in
+[ 1323s] 0+0 records out
+[ 1323s] 0+0 records in
+[ 1323s] 0+0 records out
+[ 1323s] 0+0 records in
+[ 1323s] 0+0 records out
+[ 1323s] 0+0 records in
+[ 1323s] 0+0 records out
+[ 1324s] 15252 blocks
+[ 1324s] + cp /usr/lib/rpm/debug.manifest /home/abuild/rpmbuild/BUILD/ffmpeg-8.0.1/ffmpeg-debuginfo.manifest
+[ 1324s] + cp /usr/lib/rpm/debug.manifest /home/abuild/rpmbuild/BUILD/ffmpeg-8.0.1/ffmpeg-debugsource.manifest
+[ 1324s] + /usr/lib/rpm/check-buildroot
+[ 1328s] + /usr/lib/rpm//brp-compress
+[ 1328s] + /usr/lib/rpm/brp-strip-static-archive /bin/strip
+[ 1330s] + /usr/lib/rpm/brp-python-hardlink
+[ 1330s] + /usr/lib/rpm/tizen/find-docs.sh /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm
+[ 1333s] + /usr/lib/rpm/tizen/find-isufiles.sh /home/abuild/rpmbuild/BUILD/ffmpeg-8.0.1/isu.list
+[ 1333s] ~/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm ~/rpmbuild/BUILD/ffmpeg-8.0.1
+[ 1333s] ~/rpmbuild/BUILD/ffmpeg-8.0.1
+[ 1333s] + ABI_PROXY=
+[ 1333s] + /etc/hal/rootstrap/hal-rootstrap-checker.sh /home/abuild/rpmbuild/SOURCES /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm arm
+[ 1333s] Package: ffmpeg, Group: Multimedia/Libraries
+[ 1333s] ##########################################################################################
+[ 1333s] # SUCCESS: hal-rootstrap-checker done                                                    #
+[ 1333s] ##########################################################################################
+[ 1333s] + ABI_PROXY=
+[ 1333s] + /etc/app-rootstrap/app-rootstrap-checker.sh /home/abuild/rpmbuild/SOURCES /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm arm
+[ 1333s] Package: ffmpeg, Group: Multimedia/Libraries
+[ 1334s] # NOTICE: Config app-rootstrap-checker.yaml skipped                                      #
+[ 1334s] # NOTICE: Config web-plugin-rootstrap-checker.yaml skipped                               #
+[ 1334s] ##########################################################################################
+[ 1334s] # SUCCESS: app-rootstrap-checker done                                                    #
+[ 1334s] ##########################################################################################
+[ 1334s] Processing files: ffmpeg-debugsource-8.0.1-1.armv7l
+[ 1334s] Aptk: PG1hbmlmZXN0PgogPHJlcXVlc3Q+CiAgICA8ZG9tYWluIG5hbWU9Il8iLz4KIDwv
+[ 1334s] cmVxdWVzdD4KPC9tYW5pZmVzdD4K
+[ 1334s] 
+[ 1336s] Provides: ffmpeg-debugsource = 8.0.1-1 ffmpeg-debugsource(armv7l-32) = 8.0.1-1
+[ 1336s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1336s] Processing files: libavcodec-8.0.1-1.armv7l
+[ 1336s] Aptk: PG1hbmlmZXN0PgogICAgICAgIDxyZXF1ZXN0PgogICAgICAgICAgICAgICAgPGRv
+[ 1336s] bWFpbiBuYW1lPSJfIiAvPgogICAgICAgIDwvcmVxdWVzdD4KPC9tYW5pZmVzdD4K
+[ 1336s] 
+[ 1336s] Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.Zeu3qt
+[ 1336s] + umask 022
+[ 1336s] + cd /home/abuild/rpmbuild/BUILD
+[ 1336s] + cd ffmpeg-8.0.1
+[ 1336s] + LICENSEDIR=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavcodec
+[ 1336s] + export LC_ALL=C
+[ 1336s] + LC_ALL=C
+[ 1336s] + export LICENSEDIR
+[ 1336s] + /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavcodec
+[ 1336s] + cp -pr COPYING.LGPLv2.1 /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavcodec
+[ 1336s] + exit 0
+[ 1336s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavcodec.so.62.11.100
+[ 1336s] Provides: libavcodec = 8.0.1-1 libavcodec(armv7l-32) = 8.0.1-1 libavcodec.so.62 libavcodec.so.62(LIBAVCODEC_62)
+[ 1336s] Requires(interp): /sbin/ldconfig /sbin/ldconfig
+[ 1336s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1336s] Requires(post): /sbin/ldconfig
+[ 1336s] Requires(postun): /sbin/ldconfig
+[ 1336s] Requires: ld-linux.so.3 ld-linux.so.3(GLIBC_2.4) libavutil.so.60 libavutil.so.60(LIBAVUTIL_60) libc.so.6 libc.so.6(GLIBC_2.16) libc.so.6(GLIBC_2.34) libc.so.6(GLIBC_2.4) libc.so.6(GLIBC_2.7) libgcc_s.so.1 libgcc_s.so.1(GCC_3.5) libm.so.6 libm.so.6(GLIBC_2.27) libm.so.6(GLIBC_2.29) libm.so.6(GLIBC_2.35) libm.so.6(GLIBC_2.4) libpthread.so.0 rtld(GNU_HASH)
+[ 1336s] Processing files: libavcodec-devel-8.0.1-1.armv7l
+[ 1337s] Provides: libavcodec-devel = 8.0.1-1 libavcodec-devel(armv7l-32) = 8.0.1-1 pkgconfig(libavcodec) = 62.11.100
+[ 1337s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1337s] Requires: /usr/bin/pkg-config libavcodec.so.62 pkgconfig(libavutil) >= 60.8.100
+[ 1337s] Processing files: libavformat-8.0.1-1.armv7l
+[ 1337s] Aptk: PG1hbmlmZXN0PgogICAgICAgIDxyZXF1ZXN0PgogICAgICAgICAgICAgICAgPGRv
+[ 1337s] bWFpbiBuYW1lPSJfIiAvPgogICAgICAgIDwvcmVxdWVzdD4KPC9tYW5pZmVzdD4K
+[ 1337s] 
+[ 1337s] Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.BCk3D4
+[ 1337s] + umask 022
+[ 1337s] + cd /home/abuild/rpmbuild/BUILD
+[ 1337s] + cd ffmpeg-8.0.1
+[ 1337s] + LICENSEDIR=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavformat
+[ 1337s] + export LC_ALL=C
+[ 1337s] + LC_ALL=C
+[ 1337s] + export LICENSEDIR
+[ 1337s] + /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavformat
+[ 1337s] + cp -pr COPYING.LGPLv2.1 /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavformat
+[ 1337s] + exit 0
+[ 1337s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavformat.so.62.3.100
+[ 1337s] Provides: libavformat = 8.0.1-1 libavformat(armv7l-32) = 8.0.1-1 libavformat.so.62 libavformat.so.62(LIBAVFORMAT_62)
+[ 1337s] Requires(interp): /sbin/ldconfig /sbin/ldconfig
+[ 1337s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1337s] Requires(post): /sbin/ldconfig
+[ 1337s] Requires(postun): /sbin/ldconfig
+[ 1337s] Requires: ld-linux.so.3 ld-linux.so.3(GLIBC_2.4) libavcodec.so.62 libavcodec.so.62(LIBAVCODEC_62) libavutil.so.60 libavutil.so.60(LIBAVUTIL_60) libc.so.6 libc.so.6(GLIBC_2.33) libc.so.6(GLIBC_2.4) libc.so.6(GLIBC_2.7) libgcc_s.so.1 libgcc_s.so.1(GCC_3.5) libm.so.6 libm.so.6(GLIBC_2.35) libm.so.6(GLIBC_2.4) libpthread.so.0 rtld(GNU_HASH)
+[ 1337s] Processing files: libavformat-devel-8.0.1-1.armv7l
+[ 1338s] Provides: libavformat-devel = 8.0.1-1 libavformat-devel(armv7l-32) = 8.0.1-1 pkgconfig(libavformat) = 62.3.100
+[ 1338s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1338s] Requires: /usr/bin/pkg-config libavformat.so.62 pkgconfig(libavcodec) >= 62.11.100 pkgconfig(libavutil) >= 60.8.100
+[ 1338s] Processing files: libavutil-8.0.1-1.armv7l
+[ 1338s] Aptk: PG1hbmlmZXN0PgogICAgICAgIDxyZXF1ZXN0PgogICAgICAgICAgICAgICAgPGRv
+[ 1338s] bWFpbiBuYW1lPSJfIiAvPgogICAgICAgIDwvcmVxdWVzdD4KPC9tYW5pZmVzdD4K
+[ 1338s] 
+[ 1338s] Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.VwkiuV
+[ 1338s] + umask 022
+[ 1338s] + cd /home/abuild/rpmbuild/BUILD
+[ 1338s] + cd ffmpeg-8.0.1
+[ 1338s] + LICENSEDIR=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavutil
+[ 1338s] + export LC_ALL=C
+[ 1338s] + LC_ALL=C
+[ 1338s] + export LICENSEDIR
+[ 1338s] + /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavutil
+[ 1338s] + cp -pr COPYING.LGPLv2.1 /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavutil
+[ 1338s] + exit 0
+[ 1338s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavutil.so.60.8.100
+[ 1338s] Provides: libavutil = 8.0.1-1 libavutil(armv7l-32) = 8.0.1-1 libavutil.so.60 libavutil.so.60(LIBAVUTIL_60)
+[ 1338s] Requires(interp): /sbin/ldconfig /sbin/ldconfig
+[ 1338s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1338s] Requires(post): /sbin/ldconfig
+[ 1338s] Requires(postun): /sbin/ldconfig
+[ 1338s] Requires: ld-linux.so.3 ld-linux.so.3(GLIBC_2.4) libc.so.6 libc.so.6(GLIBC_2.16) libc.so.6(GLIBC_2.17) libc.so.6(GLIBC_2.28) libc.so.6(GLIBC_2.33) libc.so.6(GLIBC_2.34) libc.so.6(GLIBC_2.4) libc.so.6(GLIBC_2.6) libc.so.6(GLIBC_2.7) libgcc_s.so.1 libgcc_s.so.1(GCC_3.5) libm.so.6 libm.so.6(GLIBC_2.29) libm.so.6(GLIBC_2.35) libm.so.6(GLIBC_2.38) libm.so.6(GLIBC_2.4) libpthread.so.0 rtld(GNU_HASH)
+[ 1338s] Processing files: libavutil-devel-8.0.1-1.armv7l
+[ 1339s] Provides: libavutil-devel = 8.0.1-1 libavutil-devel(armv7l-32) = 8.0.1-1 pkgconfig(libavutil) = 60.8.100
+[ 1339s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1339s] Requires: /usr/bin/pkg-config libavutil.so.60
+[ 1339s] Processing files: libavfilter-8.0.1-1.armv7l
+[ 1339s] Aptk: PG1hbmlmZXN0PgogICAgICAgIDxyZXF1ZXN0PgogICAgICAgICAgICAgICAgPGRv
+[ 1339s] bWFpbiBuYW1lPSJfIiAvPgogICAgICAgIDwvcmVxdWVzdD4KPC9tYW5pZmVzdD4K
+[ 1339s] 
+[ 1339s] Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.GQBxdd
+[ 1339s] + umask 022
+[ 1339s] + cd /home/abuild/rpmbuild/BUILD
+[ 1339s] + cd ffmpeg-8.0.1
+[ 1339s] + LICENSEDIR=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavfilter
+[ 1339s] + export LC_ALL=C
+[ 1339s] + LC_ALL=C
+[ 1339s] + export LICENSEDIR
+[ 1339s] + /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavfilter
+[ 1339s] + cp -pr COPYING.LGPLv2.1 /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavfilter
+[ 1339s] + exit 0
+[ 1339s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavfilter.so.11.4.100
+[ 1339s] Provides: libavfilter = 8.0.1-1 libavfilter(armv7l-32) = 8.0.1-1 libavfilter.so.11 libavfilter.so.11(LIBAVFILTER_11)
+[ 1339s] Requires(interp): /sbin/ldconfig /sbin/ldconfig
+[ 1339s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1339s] Requires(post): /sbin/ldconfig
+[ 1339s] Requires(postun): /sbin/ldconfig
+[ 1339s] Requires: ld-linux.so.3 ld-linux.so.3(GLIBC_2.4) libavutil.so.60 libavutil.so.60(LIBAVUTIL_60) libc.so.6 libc.so.6(GLIBC_2.4) libgcc_s.so.1 libgcc_s.so.1(GCC_3.5) libm.so.6 libm.so.6(GLIBC_2.29) libm.so.6(GLIBC_2.4) libpthread.so.0 libswresample.so.6 libswresample.so.6(LIBSWRESAMPLE_6) libswscale.so.9 libswscale.so.9(LIBSWSCALE_9) rtld(GNU_HASH)
+[ 1339s] Processing files: libavfilter-devel-8.0.1-1.armv7l
+[ 1340s] Provides: libavfilter-devel = 8.0.1-1 libavfilter-devel(armv7l-32) = 8.0.1-1 pkgconfig(libavfilter) = 11.4.100
+[ 1340s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1340s] Requires: /usr/bin/pkg-config libavfilter.so.11 pkgconfig(libavutil) >= 60.8.100 pkgconfig(libswresample) >= 6.1.100 pkgconfig(libswscale) >= 9.1.100
+[ 1340s] Processing files: libswscale-8.0.1-1.armv7l
+[ 1340s] Aptk: PG1hbmlmZXN0PgogICAgICAgIDxyZXF1ZXN0PgogICAgICAgICAgICAgICAgPGRv
+[ 1340s] bWFpbiBuYW1lPSJfIiAvPgogICAgICAgIDwvcmVxdWVzdD4KPC9tYW5pZmVzdD4K
+[ 1340s] 
+[ 1340s] Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.F9wah7
+[ 1340s] + umask 022
+[ 1340s] + cd /home/abuild/rpmbuild/BUILD
+[ 1340s] + cd ffmpeg-8.0.1
+[ 1340s] + LICENSEDIR=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libswscale
+[ 1340s] + export LC_ALL=C
+[ 1340s] + LC_ALL=C
+[ 1340s] + export LICENSEDIR
+[ 1340s] + /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libswscale
+[ 1340s] + cp -pr COPYING.LGPLv2.1 /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libswscale
+[ 1340s] + exit 0
+[ 1340s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libswscale.so.9.1.100
+[ 1340s] Provides: libswscale = 8.0.1-1 libswscale(armv7l-32) = 8.0.1-1 libswscale.so.9 libswscale.so.9(LIBSWSCALE_9)
+[ 1340s] Requires(interp): /sbin/ldconfig /sbin/ldconfig
+[ 1340s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1340s] Requires(post): /sbin/ldconfig
+[ 1340s] Requires(postun): /sbin/ldconfig
+[ 1340s] Requires: ld-linux.so.3 ld-linux.so.3(GLIBC_2.4) libavutil.so.60 libavutil.so.60(LIBAVUTIL_60) libc.so.6 libc.so.6(GLIBC_2.34) libc.so.6(GLIBC_2.4) libgcc_s.so.1 libgcc_s.so.1(GCC_3.5) libm.so.6 libm.so.6(GLIBC_2.27) libm.so.6(GLIBC_2.29) libm.so.6(GLIBC_2.4) libpthread.so.0 rtld(GNU_HASH)
+[ 1340s] Processing files: libswscale-devel-8.0.1-1.armv7l
+[ 1340s] Provides: libswscale-devel = 8.0.1-1 libswscale-devel(armv7l-32) = 8.0.1-1 pkgconfig(libswscale) = 9.1.100
+[ 1340s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1340s] Requires: /usr/bin/pkg-config libswscale.so.9 pkgconfig(libavutil) >= 60.8.100
+[ 1340s] Processing files: libswresample-8.0.1-1.armv7l
+[ 1340s] Aptk: PG1hbmlmZXN0PgoJPHJlcXVlc3Q+CgkJPGRvbWFpbiBuYW1lPSJfIiAvPgoJPC9y
+[ 1340s] ZXF1ZXN0Pgo8L21hbmlmZXN0Pgo=
+[ 1340s] 
+[ 1340s] Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.yb1is9
+[ 1340s] + umask 022
+[ 1340s] + cd /home/abuild/rpmbuild/BUILD
+[ 1340s] + cd ffmpeg-8.0.1
+[ 1340s] + LICENSEDIR=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libswresample
+[ 1340s] + export LC_ALL=C
+[ 1340s] + LC_ALL=C
+[ 1340s] + export LICENSEDIR
+[ 1340s] + /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libswresample
+[ 1340s] + cp -pr COPYING.LGPLv2.1 /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libswresample
+[ 1340s] + exit 0
+[ 1340s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libswresample.so.6.1.100
+[ 1341s] Provides: libswresample = 8.0.1-1 libswresample(armv7l-32) = 8.0.1-1 libswresample.so.6 libswresample.so.6(LIBSWRESAMPLE_6)
+[ 1341s] Requires(interp): /sbin/ldconfig /sbin/ldconfig
+[ 1341s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1341s] Requires(post): /sbin/ldconfig
+[ 1341s] Requires(postun): /sbin/ldconfig
+[ 1341s] Requires: ld-linux.so.3 ld-linux.so.3(GLIBC_2.4) libavutil.so.60 libavutil.so.60(LIBAVUTIL_60) libc.so.6 libc.so.6(GLIBC_2.4) libgcc_s.so.1 libgcc_s.so.1(GCC_3.5) libm.so.6 libm.so.6(GLIBC_2.29) libm.so.6(GLIBC_2.4) libpthread.so.0 rtld(GNU_HASH)
+[ 1341s] Processing files: libswresample-devel-8.0.1-1.armv7l
+[ 1341s] Provides: libswresample-devel = 8.0.1-1 libswresample-devel(armv7l-32) = 8.0.1-1 pkgconfig(libswresample) = 6.1.100
+[ 1341s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1341s] Requires: /usr/bin/pkg-config libswresample.so.6 pkgconfig(libavutil) >= 60.8.100
+[ 1341s] Processing files: doc-8.0.1-1.armv7l
+[ 1341s] Provides: doc = 8.0.1-1 doc(armv7l-32) = 8.0.1-1
+[ 1341s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1341s] Processing files: ffmpeg-tool-8.0.1-1.armv7l
+[ 1341s] Aptk: PG1hbmlmZXN0PgogICAgICAgIDxyZXF1ZXN0PgogICAgICAgICAgICAgICAgPGRv
+[ 1341s] bWFpbiBuYW1lPSJfIiAvPgogICAgICAgIDwvcmVxdWVzdD4KPC9tYW5pZmVzdD4K
+[ 1341s] 
+[ 1341s] Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.JsMBpv
+[ 1341s] + umask 022
+[ 1341s] + cd /home/abuild/rpmbuild/BUILD
+[ 1341s] + cd ffmpeg-8.0.1
+[ 1341s] + LICENSEDIR=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/ffmpeg-tool
+[ 1341s] + export LC_ALL=C
+[ 1341s] + LC_ALL=C
+[ 1341s] + export LICENSEDIR
+[ 1341s] + /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/ffmpeg-tool
+[ 1341s] + cp -pr COPYING.LGPLv2.1 /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/ffmpeg-tool
+[ 1341s] + exit 0
+[ 1341s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/bin/ffmpeg
+[ 1342s] Provides: ffmpeg-tool = 8.0.1-1 ffmpeg-tool(armv7l-32) = 8.0.1-1
+[ 1342s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1342s] Requires: ld-linux.so.3 ld-linux.so.3(GLIBC_2.4) libavcodec.so.62 libavcodec.so.62(LIBAVCODEC_62) libavfilter.so.11 libavfilter.so.11(LIBAVFILTER_11) libavformat.so.62 libavformat.so.62(LIBAVFORMAT_62) libavutil.so.60 libavutil.so.60(LIBAVUTIL_60) libc.so.6 libc.so.6(GLIBC_2.34) libc.so.6(GLIBC_2.4) libc.so.6(GLIBC_2.7) libgcc_s.so.1 libgcc_s.so.1(GCC_3.5) libm.so.6 libm.so.6(GLIBC_2.29) libm.so.6(GLIBC_2.4) libpthread.so.0 libswresample.so.6 libswresample.so.6(LIBSWRESAMPLE_6) libswscale.so.9 libswscale.so.9(LIBSWSCALE_9) rtld(GNU_HASH)
+[ 1342s] Processing files: libavcodec-debuginfo-8.0.1-1.armv7l
+[ 1342s] Aptk: PG1hbmlmZXN0PgogPHJlcXVlc3Q+CiAgICA8ZG9tYWluIG5hbWU9Il8iLz4KIDwv
+[ 1342s] cmVxdWVzdD4KPC9tYW5pZmVzdD4K
+[ 1342s] 
+[ 1342s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/debug/usr/lib/libavcodec.so.62.11.100.debug
+[ 1342s] Provides: libavcodec-debuginfo = 8.0.1-1 libavcodec-debuginfo(armv7l-32) = 8.0.1-1
+[ 1342s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1342s] Recommends: ffmpeg-debugsource(armv7l-32) = 8.0.1-1
+[ 1342s] Processing files: libavformat-debuginfo-8.0.1-1.armv7l
+[ 1342s] Aptk: PG1hbmlmZXN0PgogPHJlcXVlc3Q+CiAgICA8ZG9tYWluIG5hbWU9Il8iLz4KIDwv
+[ 1342s] cmVxdWVzdD4KPC9tYW5pZmVzdD4K
+[ 1342s] 
+[ 1342s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/debug/usr/lib/libavformat.so.62.3.100.debug
+[ 1342s] Provides: libavformat-debuginfo = 8.0.1-1 libavformat-debuginfo(armv7l-32) = 8.0.1-1
+[ 1342s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1342s] Recommends: ffmpeg-debugsource(armv7l-32) = 8.0.1-1
+[ 1342s] Processing files: libavutil-debuginfo-8.0.1-1.armv7l
+[ 1342s] Aptk: PG1hbmlmZXN0PgogPHJlcXVlc3Q+CiAgICA8ZG9tYWluIG5hbWU9Il8iLz4KIDwv
+[ 1342s] cmVxdWVzdD4KPC9tYW5pZmVzdD4K
+[ 1342s] 
+[ 1342s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/debug/usr/lib/libavutil.so.60.8.100.debug
+[ 1342s] Provides: libavutil-debuginfo = 8.0.1-1 libavutil-debuginfo(armv7l-32) = 8.0.1-1
+[ 1342s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1342s] Recommends: ffmpeg-debugsource(armv7l-32) = 8.0.1-1
+[ 1342s] Processing files: libavfilter-debuginfo-8.0.1-1.armv7l
+[ 1342s] Aptk: PG1hbmlmZXN0PgogPHJlcXVlc3Q+CiAgICA8ZG9tYWluIG5hbWU9Il8iLz4KIDwv
+[ 1342s] cmVxdWVzdD4KPC9tYW5pZmVzdD4K
+[ 1342s] 
+[ 1342s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/debug/usr/lib/libavfilter.so.11.4.100.debug
+[ 1342s] Provides: libavfilter-debuginfo = 8.0.1-1 libavfilter-debuginfo(armv7l-32) = 8.0.1-1
+[ 1342s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1342s] Recommends: ffmpeg-debugsource(armv7l-32) = 8.0.1-1
+[ 1342s] Processing files: libswscale-debuginfo-8.0.1-1.armv7l
+[ 1342s] Aptk: PG1hbmlmZXN0PgogPHJlcXVlc3Q+CiAgICA8ZG9tYWluIG5hbWU9Il8iLz4KIDwv
+[ 1342s] cmVxdWVzdD4KPC9tYW5pZmVzdD4K
+[ 1342s] 
+[ 1342s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/debug/usr/lib/libswscale.so.9.1.100.debug
+[ 1342s] Provides: libswscale-debuginfo = 8.0.1-1 libswscale-debuginfo(armv7l-32) = 8.0.1-1
+[ 1342s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1342s] Recommends: ffmpeg-debugsource(armv7l-32) = 8.0.1-1
+[ 1342s] Processing files: libswresample-debuginfo-8.0.1-1.armv7l
+[ 1342s] Aptk: PG1hbmlmZXN0PgogPHJlcXVlc3Q+CiAgICA8ZG9tYWluIG5hbWU9Il8iLz4KIDwv
+[ 1342s] cmVxdWVzdD4KPC9tYW5pZmVzdD4K
+[ 1342s] 
+[ 1342s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/debug/usr/lib/libswresample.so.6.1.100.debug
+[ 1342s] Provides: libswresample-debuginfo = 8.0.1-1 libswresample-debuginfo(armv7l-32) = 8.0.1-1
+[ 1342s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1342s] Recommends: ffmpeg-debugsource(armv7l-32) = 8.0.1-1
+[ 1342s] Processing files: ffmpeg-tool-debuginfo-8.0.1-1.armv7l
+[ 1342s] Aptk: PG1hbmlmZXN0PgogPHJlcXVlc3Q+CiAgICA8ZG9tYWluIG5hbWU9Il8iLz4KIDwv
+[ 1342s] cmVxdWVzdD4KPC9tYW5pZmVzdD4K
+[ 1342s] 
+[ 1342s] warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/debug/usr/bin/ffmpeg.debug
+[ 1342s] Provides: ffmpeg-tool-debuginfo = 8.0.1-1 ffmpeg-tool-debuginfo(armv7l-32) = 8.0.1-1
+[ 1342s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[ 1342s] Recommends: ffmpeg-debugsource(armv7l-32) = 8.0.1-1
+[ 1342s] Checking for unpackaged file(s): /usr/lib/rpm/check-files /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm
+[ 1344s] Wrote: /home/abuild/rpmbuild/SRPMS/ffmpeg-8.0.1-1.src.rpm
+[ 1356s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/ffmpeg-debugsource-8.0.1-1.armv7l.rpm
+[ 1362s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavcodec-8.0.1-1.armv7l.rpm
+[ 1362s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavcodec-devel-8.0.1-1.armv7l.rpm
+[ 1363s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavformat-8.0.1-1.armv7l.rpm
+[ 1364s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavformat-devel-8.0.1-1.armv7l.rpm
+[ 1364s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavutil-8.0.1-1.armv7l.rpm
+[ 1365s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavutil-devel-8.0.1-1.armv7l.rpm
+[ 1365s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavfilter-8.0.1-1.armv7l.rpm
+[ 1365s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavfilter-devel-8.0.1-1.armv7l.rpm
+[ 1366s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libswscale-8.0.1-1.armv7l.rpm
+[ 1366s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libswscale-devel-8.0.1-1.armv7l.rpm
+[ 1366s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libswresample-8.0.1-1.armv7l.rpm
+[ 1367s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libswresample-devel-8.0.1-1.armv7l.rpm
+[ 1367s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/doc-8.0.1-1.armv7l.rpm
+[ 1367s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/ffmpeg-tool-8.0.1-1.armv7l.rpm
+[ 1377s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavcodec-debuginfo-8.0.1-1.armv7l.rpm
+[ 1380s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavformat-debuginfo-8.0.1-1.armv7l.rpm
+[ 1382s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavutil-debuginfo-8.0.1-1.armv7l.rpm
+[ 1383s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavfilter-debuginfo-8.0.1-1.armv7l.rpm
+[ 1385s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libswscale-debuginfo-8.0.1-1.armv7l.rpm
+[ 1385s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libswresample-debuginfo-8.0.1-1.armv7l.rpm
+[ 1386s] Wrote: /home/abuild/rpmbuild/RPMS/armv7l/ffmpeg-tool-debuginfo-8.0.1-1.armv7l.rpm
+[ 1386s] Executing(%clean): /bin/sh -e /var/tmp/rpm-tmp.pJPmL6
+[ 1386s] + umask 022
+[ 1386s] + cd /home/abuild/rpmbuild/BUILD
+[ 1386s] + /bin/rm -rf /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm
+[ 1386s] + cd ffmpeg-8.0.1
+[ 1386s] + /bin/rm -rf /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm
+[ 1386s] + exit 0
+[ 1386s] ... checking for files with abuild user/group
+[ 1387s] ... creating baselibs
+[ 1388s] 
+[ 1388s] ip-192-168-56-233 finished "build ffmpeg.spec" at Thu Dec  3 10:10:31 UTC 2026.
+[ 1388s] 

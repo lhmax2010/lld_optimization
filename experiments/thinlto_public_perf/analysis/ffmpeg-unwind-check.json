@@ -1,0 +1,100 @@
+[
+  {
+    "variant": "baseline",
+    "file": "usr/bin/ffmpeg",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "76c5b8c4dd0abd31c3dc76f0998c0c0b7be2764126458eeff3290ab5db9eb03c"
+  },
+  {
+    "variant": "baseline",
+    "file": "usr/lib/libavcodec.so.62.11.100",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "fd9eeb331c83b9c401eb28454bdc183605bc72f3481743b2c159f04f0e1e43fd"
+  },
+  {
+    "variant": "baseline",
+    "file": "usr/lib/libavfilter.so.11.4.100",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "0dfb8dfe485a6b17bc6027b4041c85d3ab16f62cae9c8d733ead97a054dd2742"
+  },
+  {
+    "variant": "baseline",
+    "file": "usr/lib/libavformat.so.62.3.100",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "a907a82f3e7ae876a2a3a87b0d467b1d4781259c258c34f2710a864a32214a4e"
+  },
+  {
+    "variant": "baseline",
+    "file": "usr/lib/libavutil.so.60.8.100",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "4c6a1907eae74e0a19db560495033af8a402073cb22889ac97a9c564ea8beb5c"
+  },
+  {
+    "variant": "baseline",
+    "file": "usr/lib/libswresample.so.6.1.100",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "457e00a848f0d33c62d16cd806fb5958ef231ffd8f051cc31bf07591d32790f6"
+  },
+  {
+    "variant": "baseline",
+    "file": "usr/lib/libswscale.so.9.1.100",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "2ecb90e64d860c8e1427ce66726c1b9d3d91bf6d4bb0e9a53a8a27d775d956a7"
+  },
+  {
+    "variant": "thinlto",
+    "file": "usr/bin/ffmpeg",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "70ed615f3ba651015d13dbb7670ee287d1e25744f8f6197942ceb0d5e5ec2874"
+  },
+  {
+    "variant": "thinlto",
+    "file": "usr/lib/libavcodec.so.62.11.100",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "e4dc3a2ada9b9141f4d1198c08eee22f21142045df0d82dabc04750be8b1c5e2"
+  },
+  {
+    "variant": "thinlto",
+    "file": "usr/lib/libavfilter.so.11.4.100",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "5ca1b2d5244bc25cd3dcf09c32f7be77b78358ce71a2d18442d71387bd5d537a"
+  },
+  {
+    "variant": "thinlto",
+    "file": "usr/lib/libavformat.so.62.3.100",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "1c47287ebe6dee7f78415666d0c06c57bf8d83c02828e488f992bb9332c2a135"
+  },
+  {
+    "variant": "thinlto",
+    "file": "usr/lib/libavutil.so.60.8.100",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "26d30850770593bf7eece1b37da578c17adba828f8bd7fbc1e73b30d62fa2a9e"
+  },
+  {
+    "variant": "thinlto",
+    "file": "usr/lib/libswresample.so.6.1.100",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "645c4362d4032251f588db3c6e80e5e376fec95ba4aa901fe0614aa553a04d86"
+  },
+  {
+    "variant": "thinlto",
+    "file": "usr/lib/libswscale.so.9.1.100",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "b7e209f551f4e01b3b7b835cca47d61d40b41b8c48528e0f52dc304e4497cefc"
+  }
+]

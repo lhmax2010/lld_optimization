@@ -1,0 +1,25 @@
+--- original/ffmpeg.spec
++++ paired/ffmpeg.spec
+@@ -250,13 +250,21 @@
+ export AR=%{__ar} RANLIB=%{__ranlib}
+ export CC=%{__cc} CXX=%{__cxx}
+ 
+-./configure \
++export LDFLAGS="$LDFLAGS -Wl,--thinlto-jobs=1"
++%if 0%{?thinlto_experiment}
++export CFLAGS="$CFLAGS -flto=thin"
++export CXXFLAGS="$CXXFLAGS -flto=thin"
++export LDFLAGS="$LDFLAGS -flto=thin"
++%endif
++./configure --enable-cross-compile --arch=arm --target-os=linux \
+     --prefix=%{_prefix} \
+     --libdir=%{_libdir} \
+     --shlibdir=%{_libdir} \
+     --datadir=%{_datadir}/%{name} \
+     $CONFIGURE_OPTIONS
+ 
++sed -i 's@^BIN2C = $(BIN2CEXE)@BIN2C = /usr/bin/qemu-arm-static -L / $(BIN2CEXE)@' ffbuild/common.mak
++
+ %build
+ 
+ 

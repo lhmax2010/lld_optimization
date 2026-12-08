@@ -1,0 +1,600 @@
+{
+  "harfbuzz": {
+    "libharfbuzz.so.0.60822.0": {
+      "function_count_a": 3037,
+      "function_count_b": 1991,
+      "same_named_function_count": 1858,
+      "removed_named_function_count": 1179,
+      "added_named_function_count": 133,
+      "largest_size_changes": [
+        {
+          "name": "_ZN3CFF10cs_opset_tINS_8number_tE20cff2_cs_opset_path_tNS_20cff2_cs_interp_env_tIS1_EE17cff2_path_param_t22cff2_path_procs_path_tE10process_opEjRS4_RS5_",
+          "delta": 6636,
+          "a": 496,
+          "b": 7132
+        },
+        {
+          "name": "_ZN3CFF10cs_opset_tINS_8number_tE23cff2_cs_opset_extents_tNS_20cff2_cs_interp_env_tIS1_EE20cff2_extents_param_t25cff2_path_procs_extents_tE10process_opEjRS4_RS5_",
+          "delta": 6156,
+          "a": 704,
+          "b": 6860
+        },
+        {
+          "name": "_ZNK2OT6Lookup8dispatchINS_6Layout9GSUB_impl19SubstLookupSubTableENS_20hb_closure_context_tEJEEENT0_8return_tEPS6_DpOT1_",
+          "delta": 5448,
+          "a": 88,
+          "b": 5536
+        },
+        {
+          "name": "_ZNK3AAT9KerxTableINS_4kerxEE5applyEPNS_22hb_aat_apply_context_tE",
+          "delta": 5308,
+          "a": 332,
+          "b": 5640
+        },
+        {
+          "name": "_ZNK3AAT13ChainSubtableINS_13ObsoleteTypesEE8dispatchINS_22hb_aat_apply_context_tEJEEENT_8return_tEPS5_DpOT0_",
+          "delta": 4546,
+          "a": 50,
+          "b": 4596
+        },
+        {
+          "name": "_ZNK3AAT13ChainSubtableINS_13ExtendedTypesEE8dispatchINS_22hb_aat_apply_context_tEJEEENT_8return_tEPS5_DpOT0_",
+          "delta": 4268,
+          "a": 52,
+          "b": 4320
+        },
+        {
+          "name": "_ZNK3AAT9KerxTableIN2OT7KernAATEE5applyEPNS_22hb_aat_apply_context_tE",
+          "delta": 3628,
+          "a": 316,
+          "b": 3944
+        },
+        {
+          "name": "_ZN16hb_lazy_loader_tIN2OT18cff2_accelerator_tE21hb_face_lazy_loader_tIS1_Lj17EE9hb_face_tLj17ES1_E6createEPS4_",
+          "delta": 3278,
+          "a": 22,
+          "b": 3300
+        },
+        {
+          "name": "_ZNK2OT5Paint8dispatchINS_18hb_paint_context_tEJEEENT_8return_tEPS3_DpOT0_",
+          "delta": 3264,
+          "a": 288,
+          "b": 3552
+        },
+        {
+          "name": "_ZN18hb_ot_shape_plan_t5init0EP9hb_face_tPK19hb_shape_plan_key_t",
+          "delta": 3168,
+          "a": 540,
+          "b": 3708
+        },
+        {
+          "name": "_ZN16hb_lazy_loader_tIN2OT18cff1_accelerator_tE21hb_face_lazy_loader_tIS1_Lj16EE9hb_face_tLj16ES1_E6createEPS4_",
+          "delta": 3076,
+          "a": 28,
+          "b": 3104
+        },
+        {
+          "name": "_ZNK2OT8GSUBGPOS8sanitizeINS_6Layout9GPOS_impl9PosLookupEEEbP21hb_sanitize_context_t",
+          "delta": 2782,
+          "a": 42,
+          "b": 2824
+        },
+        {
+          "name": "_ZNK3AAT8mortmorxINS_13ExtendedTypesELj1836020344EE8sanitizeEP21hb_sanitize_context_t",
+          "delta": 2192,
+          "a": 90,
+          "b": 2282
+        },
+        {
+          "name": "_ZNK2OT8GSUBGPOS8sanitizeINS_6Layout9GSUB_impl11SubstLookupEEEbP21hb_sanitize_context_t",
+          "delta": 2138,
+          "a": 42,
+          "b": 2180
+        },
+        {
+          "name": "_ZN2OT6Layout9GSUB_impl11SubstLookup18serialize_ligatureEP22hb_serialize_context_tj17hb_sorted_array_tIKNS_11HBGlyphID16EE10hb_array_tIKjES9_IS7_ESB_SC_",
+          "delta": 1716,
+          "a": 176,
+          "b": 1892
+        }
+      ]
+    },
+    "libharfbuzz-subset.so.0.60822.0": {
+      "function_count_a": 2950,
+      "function_count_b": 1489,
+      "same_named_function_count": 1489,
+      "removed_named_function_count": 1461,
+      "added_named_function_count": 0,
+      "largest_size_changes": [
+        {
+          "name": "hb_subset_plan_execute_or_fail",
+          "delta": 65936,
+          "a": 10500,
+          "b": 76436
+        },
+        {
+          "name": "_ZN16hb_subset_plan_tC2EP9hb_face_tPK17hb_subset_input_t",
+          "delta": 17964,
+          "a": 11596,
+          "b": 29560
+        },
+        {
+          "name": "_ZNK2OT6Layout9GPOS_impl17PosLookupSubTable8dispatchI19hb_subset_context_tJEEENT_8return_tEPS5_jDpOT0_",
+          "delta": 13636,
+          "a": 108,
+          "b": 13744
+        },
+        {
+          "name": "_ZNK2OT6Layout9GSUB_impl19SubstLookupSubTable8dispatchI19hb_subset_context_tJEEENT_8return_tEPS5_jDpOT0_",
+          "delta": 7938,
+          "a": 102,
+          "b": 8040
+        },
+        {
+          "name": "_ZN2OT16cff1_subset_plan6createERKNS_4cff120accelerator_subset_tEP16hb_subset_plan_t",
+          "delta": 6280,
+          "a": 1192,
+          "b": 7472
+        },
+        {
+          "name": "_ZN3CFF10cs_opset_tINS_8number_tE23cff2_cs_opset_extents_tNS_20cff2_cs_interp_env_tIS1_EE20cff2_extents_param_t25cff2_path_procs_extents_tE10process_opEjRS4_RS5_",
+          "delta": 6156,
+          "a": 704,
+          "b": 6860
+        },
+        {
+          "name": "_ZN2OT17item_variations_t11instantiateERKNS_14VariationStoreEPK16hb_subset_plan_tbb10hb_array_tIK14hb_inc_bimap_tE",
+          "delta": 5404,
+          "a": 72,
+          "b": 5476
+        },
+        {
+          "name": "_ZL7_repackjRK22hb_serialize_context_t",
+          "delta": 4756,
+          "a": 128,
+          "b": 4884
+        },
+        {
+          "name": "_ZN2OT16cff2_subset_plan6createERKNS_4cff220accelerator_subset_tEP16hb_subset_plan_t",
+          "delta": 3840,
+          "a": 448,
+          "b": 4288
+        },
+        {
+          "name": "_ZNK2OT5Paint8dispatchI19hb_subset_context_tJRKNS_17VarStoreInstancerEEEENT_8return_tEPS6_DpOT0_",
+          "delta": 3132,
+          "a": 232,
+          "b": 3364
+        },
+        {
+          "name": "_ZN2OT18TupleVariationData18tuple_variations_t13compile_bytesERK8hb_map_tS4_bPK12hb_hashmap_tIPK11hb_vector_tIcLb0EEjLb0EE",
+          "delta": 3076,
+          "a": 176,
+          "b": 3252
+        },
+        {
+          "name": "_ZN2OT8OffsetToINS_17FeatureVariationsENS_7IntTypeIjLj4EEELb1EE16serialize_subsetIJRPNS_26hb_subset_layout_context_tEEEEbP19hb_subset_context_tRKS4_PKvDpOT_",
+          "delta": 2936,
+          "a": 108,
+          "b": 3044
+        },
+        {
+          "name": "_ZNK2OT4cff120accelerator_subset_t9serializeEP22hb_serialize_context_tRNS_16cff1_subset_planE",
+          "delta": 2860,
+          "a": 1036,
+          "b": 3896
+        },
+        {
+          "name": "_ZN2OT18TupleVariationData18tuple_variations_t11instantiateERK12hb_hashmap_tIj6TripleLb0EERKS2_Ij15TripleDistancesLb0EEP22contour_point_vector_t",
+          "delta": 2378,
+          "a": 74,
+          "b": 2452
+        },
+        {
+          "name": "_ZNK2OT12ChainContext8dispatchI19hb_subset_context_tJEEENT_8return_tEPS3_DpOT0_",
+          "delta": 2302,
+          "a": 34,
+          "b": 2336
+        }
+      ]
+    }
+  },
+  "ffmpeg": {
+    "libavcodec.so.62.11.100": {
+      "function_count_a": 5106,
+      "function_count_b": 5105,
+      "same_named_function_count": 4365,
+      "removed_named_function_count": 741,
+      "added_named_function_count": 740,
+      "largest_size_changes": [
+        {
+          "name": "ff_mjpeg_decode_frame_from_buf",
+          "delta": 4676,
+          "a": 9528,
+          "b": 14204
+        },
+        {
+          "name": "inter_pred_8bpp",
+          "delta": 3476,
+          "a": 27104,
+          "b": 30580
+        },
+        {
+          "name": "inter_pred_16bpp",
+          "delta": 3264,
+          "a": 26964,
+          "b": 30228
+        },
+        {
+          "name": "inter_pred_scaled_8bpp",
+          "delta": 3228,
+          "a": 36236,
+          "b": 39464
+        },
+        {
+          "name": "vp8_decode_mb_row_no_filter",
+          "delta": 3168,
+          "a": 21256,
+          "b": 24424
+        },
+        {
+          "name": "inter_pred_scaled_16bpp",
+          "delta": 3112,
+          "a": 36224,
+          "b": 39336
+        },
+        {
+          "name": "hls_transform_tree",
+          "delta": 2244,
+          "a": 3692,
+          "b": 5936
+        },
+        {
+          "name": "decode_usac_core_coder",
+          "delta": 1660,
+          "a": 6132,
+          "b": 7792
+        },
+        {
+          "name": "vert_right_32x32_c",
+          "delta": -1620,
+          "a": 3300,
+          "b": 1680
+        },
+        {
+          "name": "hls_prediction_unit",
+          "delta": 1608,
+          "a": 2344,
+          "b": 3952
+        },
+        {
+          "name": "encode_thread",
+          "delta": 1516,
+          "a": 6920,
+          "b": 8436
+        },
+        {
+          "name": "put_pixels8_xy2_8_c",
+          "delta": -1440,
+          "a": 1872,
+          "b": 432
+        },
+        {
+          "name": "hls_sao_param",
+          "delta": 1364,
+          "a": 1672,
+          "b": 3036
+        },
+        {
+          "name": "ff_fetch_timestamp",
+          "delta": -1328,
+          "a": 2136,
+          "b": 808
+        },
+        {
+          "name": "hls_coding_quadtree",
+          "delta": 1268,
+          "a": 3276,
+          "b": 4544
+        }
+      ]
+    },
+    "libavformat.so.62.3.100": {
+      "function_count_a": 1041,
+      "function_count_b": 850,
+      "same_named_function_count": 673,
+      "removed_named_function_count": 368,
+      "added_named_function_count": 177,
+      "largest_size_changes": [
+        {
+          "name": "ff_iamf_write_descriptors",
+          "delta": 7084,
+          "a": 2972,
+          "b": 10056
+        },
+        {
+          "name": "mov_read_stsd",
+          "delta": 3760,
+          "a": 404,
+          "b": 4164
+        },
+        {
+          "name": "mov_write_video_tag",
+          "delta": 2732,
+          "a": 6356,
+          "b": 9088
+        },
+        {
+          "name": "mov_write_stsd_tag",
+          "delta": 2288,
+          "a": 6340,
+          "b": 8628
+        },
+        {
+          "name": "ff_seek_frame_binary",
+          "delta": 2164,
+          "a": 1000,
+          "b": 3164
+        },
+        {
+          "name": "ff_isom_write_av1c",
+          "delta": 1968,
+          "a": 464,
+          "b": 2432
+        },
+        {
+          "name": "ff_iamfdec_read_descriptors",
+          "delta": 1752,
+          "a": 3092,
+          "b": 4844
+        },
+        {
+          "name": "rm_read_audio_stream_info",
+          "delta": 1388,
+          "a": 1608,
+          "b": 2996
+        },
+        {
+          "name": "param_definition",
+          "delta": 1384,
+          "a": 156,
+          "b": 1540
+        },
+        {
+          "name": "mov_write_udta_tag",
+          "delta": 1300,
+          "a": 5596,
+          "b": 6896
+        },
+        {
+          "name": "ff_iamf_write_audio_frame",
+          "delta": 1180,
+          "a": 468,
+          "b": 1648
+        },
+        {
+          "name": "mov_write_esds_tag",
+          "delta": 1116,
+          "a": 552,
+          "b": 1668
+        },
+        {
+          "name": "ff_mov_add_hinted_packet",
+          "delta": 1092,
+          "a": 1724,
+          "b": 2816
+        },
+        {
+          "name": "rm_read_metadata",
+          "delta": 1080,
+          "a": 460,
+          "b": 1540
+        },
+        {
+          "name": "mov_write_trak_tag",
+          "delta": 1024,
+          "a": 6072,
+          "b": 7096
+        }
+      ]
+    },
+    "libavutil.so.60.8.100": {
+      "function_count_a": 1143,
+      "function_count_b": 1111,
+      "same_named_function_count": 1078,
+      "removed_named_function_count": 65,
+      "added_named_function_count": 33,
+      "largest_size_changes": [
+        {
+          "name": "av_stereo3d_from_name",
+          "delta": 872,
+          "a": 252,
+          "b": 1124
+        },
+        {
+          "name": "av_frame_unref",
+          "delta": 864,
+          "a": 344,
+          "b": 1208
+        },
+        {
+          "name": "ff_tx_mdct_pfa_7xM_fwd_int32_c",
+          "delta": -860,
+          "a": 2548,
+          "b": 1688
+        },
+        {
+          "name": "av_hash_alloc",
+          "delta": 820,
+          "a": 424,
+          "b": 1244
+        },
+        {
+          "name": "print_cd_info",
+          "delta": -800,
+          "a": 1536,
+          "b": 736
+        },
+        {
+          "name": "av_color_transfer_from_name",
+          "delta": 680,
+          "a": 472,
+          "b": 1152
+        },
+        {
+          "name": "av_frame_get_buffer",
+          "delta": 656,
+          "a": 948,
+          "b": 1604
+        },
+        {
+          "name": "av_des_crypt",
+          "delta": 620,
+          "a": 68,
+          "b": 688
+        },
+        {
+          "name": "av_frame_ref",
+          "delta": 580,
+          "a": 460,
+          "b": 1040
+        },
+        {
+          "name": "av_hash_update",
+          "delta": 572,
+          "a": 296,
+          "b": 868
+        },
+        {
+          "name": "av_color_space_from_name",
+          "delta": 552,
+          "a": 452,
+          "b": 1004
+        },
+        {
+          "name": "av_spherical_from_name",
+          "delta": 552,
+          "a": 204,
+          "b": 756
+        },
+        {
+          "name": "av_gcd_q",
+          "delta": 540,
+          "a": 136,
+          "b": 676
+        },
+        {
+          "name": "av_channel_layout_from_string",
+          "delta": 500,
+          "a": 1224,
+          "b": 1724
+        },
+        {
+          "name": "av_mul_i",
+          "delta": -488,
+          "a": 1000,
+          "b": 512
+        }
+      ]
+    },
+    "ffmpeg": {
+      "function_count_a": 439,
+      "function_count_b": 384,
+      "same_named_function_count": 274,
+      "removed_named_function_count": 165,
+      "added_named_function_count": 110,
+      "largest_size_changes": [
+        {
+          "name": "print_filtergraphs",
+          "delta": 3552,
+          "a": 3208,
+          "b": 6760
+        },
+        {
+          "name": "print_filtergraph",
+          "delta": 2464,
+          "a": 2516,
+          "b": 4980
+        },
+        {
+          "name": "fg_output_frame",
+          "delta": 1792,
+          "a": 1060,
+          "b": 2852
+        },
+        {
+          "name": "ifile_open",
+          "delta": 764,
+          "a": 5488,
+          "b": 6252
+        },
+        {
+          "name": "print_link",
+          "delta": 564,
+          "a": 976,
+          "b": 1540
+        },
+        {
+          "name": "task_cleanup",
+          "delta": 524,
+          "a": 1020,
+          "b": 1544
+        },
+        {
+          "name": "ost_add",
+          "delta": 500,
+          "a": 3244,
+          "b": 3744
+        },
+        {
+          "name": "of_open",
+          "delta": -372,
+          "a": 8280,
+          "b": 7908
+        },
+        {
+          "name": "setup_sync_queues",
+          "delta": 324,
+          "a": 668,
+          "b": 992
+        },
+        {
+          "name": "main",
+          "delta": 324,
+          "a": 3440,
+          "b": 3764
+        },
+        {
+          "name": "new_stream_video",
+          "delta": 284,
+          "a": 2024,
+          "b": 2308
+        },
+        {
+          "name": "map_auto_subtitle",
+          "delta": 272,
+          "a": 300,
+          "b": 572
+        },
+        {
+          "name": "enc_stats_init",
+          "delta": 264,
+          "a": 1248,
+          "b": 1512
+        },
+        {
+          "name": "sch_sq_add_enc",
+          "delta": 248,
+          "a": 248,
+          "b": 496
+        },
+        {
+          "name": "sch_free",
+          "delta": 236,
+          "a": 716,
+          "b": 952
+        }
+      ]
+    }
+  }
+}

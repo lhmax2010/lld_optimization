@@ -1,0 +1,194 @@
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/bin/ffmpeg libavfilter.so.11
+    525292:	find library=libavfilter.so.11 [0]; searching
+    525292:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    525292:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavfilter.so.11
+    525292:	
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/bin/ffmpeg libavformat.so.62
+    525292:	find library=libavformat.so.62 [0]; searching
+    525292:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    525292:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavformat.so.62
+    525292:	
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/bin/ffmpeg libavcodec.so.62
+    525292:	find library=libavcodec.so.62 [0]; searching
+    525292:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    525292:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavcodec.so.62
+    525292:	
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/bin/ffmpeg libswresample.so.6
+    525292:	find library=libswresample.so.6 [0]; searching
+    525292:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    525292:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswresample.so.6
+    525292:	
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/bin/ffmpeg libswscale.so.9
+    525292:	find library=libswscale.so.9 [0]; searching
+    525292:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    525292:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswscale.so.9
+    525292:	
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/bin/ffmpeg libavutil.so.60
+    525292:	find library=libavutil.so.60 [0]; searching
+    525292:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    525292:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavutil.so.60
+    525292:	
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/bin/ffmpeg libm.so.6
+    525292:	find library=libm.so.6 [0]; searching
+    525292:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    525292:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libm.so.6
+    525292:	 search cache=/etc/ld.so.cache
+    525292:	  trying file=/lib/libm.so.6
+    525292:	
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/bin/ffmpeg libgcc_s.so.1
+    525292:	find library=libgcc_s.so.1 [0]; searching
+    525292:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    525292:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libgcc_s.so.1
+    525292:	 search cache=/etc/ld.so.cache
+    525292:	  trying file=/lib/libgcc_s.so.1
+    525292:	
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/bin/ffmpeg libpthread.so.0
+    525292:	find library=libpthread.so.0 [0]; searching
+    525292:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    525292:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libpthread.so.0
+    525292:	 search cache=/etc/ld.so.cache
+    525292:	  trying file=/lib/libpthread.so.0
+    525292:	
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/bin/ffmpeg libc.so.6
+    525292:	find library=libc.so.6 [0]; searching
+    525292:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    525292:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libc.so.6
+    525292:	 search cache=/etc/ld.so.cache
+    525292:	  trying file=/lib/libc.so.6
+    525292:	
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/bin/ffmpeg ld-linux.so.3
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavfilter.so.11 libswscale.so.9
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavfilter.so.11 libswresample.so.6
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavfilter.so.11 libavutil.so.60
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavfilter.so.11 libm.so.6
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavfilter.so.11 libgcc_s.so.1
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavfilter.so.11 libpthread.so.0
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavfilter.so.11 libc.so.6
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavfilter.so.11 ld-linux.so.3
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavformat.so.62 libavcodec.so.62
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavformat.so.62 libavutil.so.60
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavformat.so.62 libm.so.6
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavformat.so.62 libgcc_s.so.1
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavformat.so.62 libpthread.so.0
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavformat.so.62 libc.so.6
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavformat.so.62 ld-linux.so.3
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavcodec.so.62 libavutil.so.60
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavcodec.so.62 libm.so.6
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavcodec.so.62 liblzma.so.5
+    525292:	find library=liblzma.so.5 [0]; searching
+    525292:	 search path=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib		(LD_LIBRARY_PATH)
+    525292:	  trying file=/home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/liblzma.so.5
+    525292:	 search cache=/etc/ld.so.cache
+    525292:	  trying file=/lib/liblzma.so.5
+    525292:	
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavcodec.so.62 libgcc_s.so.1
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavcodec.so.62 libpthread.so.0
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavcodec.so.62 libc.so.6
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavcodec.so.62 ld-linux.so.3
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswresample.so.6 libavutil.so.60
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswresample.so.6 libm.so.6
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswresample.so.6 libgcc_s.so.1
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswresample.so.6 libpthread.so.0
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswresample.so.6 libc.so.6
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswresample.so.6 ld-linux.so.3
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswscale.so.9 libavutil.so.60
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswscale.so.9 libm.so.6
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswscale.so.9 libgcc_s.so.1
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswscale.so.9 libpthread.so.0
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswscale.so.9 libc.so.6
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswscale.so.9 ld-linux.so.3
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavutil.so.60 libm.so.6
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavutil.so.60 libgcc_s.so.1
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavutil.so.60 libpthread.so.0
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavutil.so.60 libc.so.6
+    525292:	No entry for: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavutil.so.60 ld-linux.so.3
+    525292:	No entry for: /lib/libm.so.6 libc.so.6
+    525292:	No entry for: /lib/libm.so.6 ld-linux.so.3
+    525292:	No entry for: /lib/libgcc_s.so.1 libc.so.6
+    525292:	No entry for: /lib/libpthread.so.0 libc.so.6
+    525292:	No entry for: /lib/libc.so.6 ld-linux.so.3
+    525292:	No entry for: /lib/liblzma.so.5 libpthread.so.0
+    525292:	No entry for: /lib/liblzma.so.5 libgcc_s.so.1
+    525292:	No entry for: /lib/liblzma.so.5 libc.so.6
+    525292:	No entry for: /lib/liblzma.so.5 ld-linux.so.3
+    525292:	
+    525292:	calling init: /lib/ld-linux.so.3
+    525292:	
+    525292:	
+    525292:	calling init: /lib/libc.so.6
+    525292:	
+    525292:	
+    525292:	calling init: /lib/libpthread.so.0
+    525292:	
+    525292:	
+    525292:	calling init: /lib/libgcc_s.so.1
+    525292:	
+    525292:	
+    525292:	calling init: /lib/liblzma.so.5
+    525292:	
+    525292:	
+    525292:	calling init: /lib/libm.so.6
+    525292:	
+    525292:	
+    525292:	calling init: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavutil.so.60
+    525292:	
+    525292:	
+    525292:	calling init: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswscale.so.9
+    525292:	
+    525292:	
+    525292:	calling init: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswresample.so.6
+    525292:	
+    525292:	
+    525292:	calling init: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavcodec.so.62
+    525292:	
+    525292:	
+    525292:	calling init: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavformat.so.62
+    525292:	
+    525292:	
+    525292:	calling init: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavfilter.so.11
+    525292:	
+    525292:	
+    525292:	initialize program: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/bin/ffmpeg
+    525292:	
+    525292:	
+    525292:	transferring control: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/bin/ffmpeg
+    525292:	
+    525292:	
+    525292:	calling fini:  [0]
+    525292:	
+    525292:	
+    525292:	calling fini: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavfilter.so.11 [0]
+    525292:	
+    525292:	
+    525292:	calling fini: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavformat.so.62 [0]
+    525292:	
+    525292:	
+    525292:	calling fini: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavcodec.so.62 [0]
+    525292:	
+    525292:	
+    525292:	calling fini: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswresample.so.6 [0]
+    525292:	
+    525292:	
+    525292:	calling fini: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libswscale.so.9 [0]
+    525292:	
+    525292:	
+    525292:	calling fini: /home/linhao/lss/LLD_Optimization/experiments/thinlto_public_perf/runs/ffmpeg/baseline/payload/usr/lib/libavutil.so.60 [0]
+    525292:	
+    525292:	
+    525292:	calling fini: /lib/libm.so.6 [0]
+    525292:	
+    525292:	
+    525292:	calling fini: /lib/liblzma.so.5 [0]
+    525292:	
+    525292:	
+    525292:	calling fini: /lib/libgcc_s.so.1 [0]
+    525292:	
+    525292:	
+    525292:	calling fini: /lib/libpthread.so.0 [0]
+    525292:	
+    525292:	
+    525292:	calling fini: /lib/libc.so.6 [0]
+    525292:	
+    525292:	
+    525292:	calling fini: /lib/ld-linux.so.3 [0]
+    525292:	

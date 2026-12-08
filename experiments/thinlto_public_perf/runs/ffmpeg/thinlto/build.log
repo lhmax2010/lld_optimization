@@ -1,0 +1,1587 @@
+Building target platforms: armv7l-tizen-linux
+Building for target armv7l-tizen-linux
+Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.T7FpDY
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ cd /home/abuild/rpmbuild/BUILD
++ rm -rf ffmpeg-8.0.1
++ /bin/gzip -dc /home/abuild/rpmbuild/SOURCES/ffmpeg-8.0.1.tar.gz
++ /bin/tar -xof -
+tar: Failed to set default locale
++ STATUS=0
++ '[' 0 -ne 0 ']'
++ cd ffmpeg-8.0.1
++ /bin/chmod -Rf a+rX,u+w,g-w,o-w .
++ echo 'Patch #0 (5144b2b-to-8f69683.diff):'
+Patch #0 (5144b2b-to-8f69683.diff):
++ /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+patching file ffbuild/pkgconfig_generate.sh
+patching file libavcodec/Makefile
+patching file libavcodec/codec_par.h
+patching file libavcodec/mpegvideo_parser.c
+patching file libavcodec/packet.c
+patching file libavcodec/packet.h
+patching file libavformat/Makefile
+patching file libavformat/asfdec_f.c
+patching file libavformat/asfdec_o.c
+patching file libavformat/avidec.c
+patching file libavformat/demux.c
+patching file libavformat/matroskadec.c
+patching file libavformat/mov.c
+patching file libavformat/movenc.c
+patching file libavformat/utils.c
++ echo 'Patch #1 (0002-fix-build-for-clang-compiler.patch):'
+Patch #1 (0002-fix-build-for-clang-compiler.patch):
++ /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+patching file configure
++ echo 'Patch #2 (0003-Fix-build-error.patch):'
+Patch #2 (0003-Fix-build-error.patch):
++ /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+patching file libavcodec/Makefile
+patching file libavformat/Makefile
++ cp /home/abuild/rpmbuild/SOURCES/libavcodec.manifest /home/abuild/rpmbuild/SOURCES/libavformat.manifest /home/abuild/rpmbuild/SOURCES/libavutil.manifest /home/abuild/rpmbuild/SOURCES/libavfilter.manifest /home/abuild/rpmbuild/SOURCES/libswscale.manifest /home/abuild/rpmbuild/SOURCES/libswresample.manifest /home/abuild/rpmbuild/SOURCES/ffmpeg-tool.manifest .
++ export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  '
++ CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  '
++ export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc '
++ CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc '
++ export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 '
++ CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 '
++ export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat '
++ CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat '
++ export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm '
++ CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm '
++ export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le '
++ CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le '
++ export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 '
++ CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 '
++ export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le '
++ CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le '
++ export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file '
++ CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file '
++ export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample '
++ CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample '
++ export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb '
++ CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb '
++ export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb --toolchain=hardened --enable-parser=vp8 --enable-decoder=vp8 --enable-decoder=vp9 '
++ CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb --toolchain=hardened --enable-parser=vp8 --enable-decoder=vp8 --enable-decoder=vp9 '
++ export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb --toolchain=hardened --enable-parser=vp8 --enable-decoder=vp8 --enable-decoder=vp9 --disable-mmx '
++ CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb --toolchain=hardened --enable-parser=vp8 --enable-decoder=vp8 --enable-decoder=vp9 --disable-mmx '
++ CFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -fPIC -DEXPORT_API="__attribute__((visibility(\"default\")))" '
++ export CFLAGS
++ export 'CFLAGS=-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -fPIC -DEXPORT_API="__attribute__((visibility(\"default\")))"  -D__TIZEN__ -DTIZEN_FEATURE_LIBAV'
++ CFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -fPIC -DEXPORT_API="__attribute__((visibility(\"default\")))"  -D__TIZEN__ -DTIZEN_FEATURE_LIBAV'
++ export 'CONFIGURE_OPTIONS=--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb --toolchain=hardened --enable-parser=vp8 --enable-decoder=vp8 --enable-decoder=vp9 --disable-mmx --extra-cflags=-mfpu=neon'
++ CONFIGURE_OPTIONS='--enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping  --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb --toolchain=hardened --enable-parser=vp8 --enable-decoder=vp8 --enable-decoder=vp9 --disable-mmx --extra-cflags=-mfpu=neon'
++ export AR=llvm-ar RANLIB=llvm-ranlib
++ AR=llvm-ar
++ RANLIB=llvm-ranlib
++ export CC=armv7l-tizen-linux-gnueabi-clang CXX=armv7l-tizen-linux-gnueabi-clang++
++ CC=armv7l-tizen-linux-gnueabi-clang
++ CXX=armv7l-tizen-linux-gnueabi-clang++
++ export 'LDFLAGS= -Wl,--thinlto-jobs=1'
++ LDFLAGS=' -Wl,--thinlto-jobs=1'
++ export 'CFLAGS=-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -fPIC -DEXPORT_API="__attribute__((visibility(\"default\")))"  -D__TIZEN__ -DTIZEN_FEATURE_LIBAV -flto=thin'
++ CFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -fPIC -DEXPORT_API="__attribute__((visibility(\"default\")))"  -D__TIZEN__ -DTIZEN_FEATURE_LIBAV -flto=thin'
++ export 'CXXFLAGS= -flto=thin'
++ CXXFLAGS=' -flto=thin'
++ export 'LDFLAGS= -Wl,--thinlto-jobs=1 -flto=thin'
++ LDFLAGS=' -Wl,--thinlto-jobs=1 -flto=thin'
++ ./configure --enable-cross-compile --arch=arm --target-os=linux --prefix=/usr --libdir=/usr/lib --shlibdir=/usr/lib --datadir=/usr/share/ffmpeg --enable-shared --disable-static --disable-devices --disable-version3 --disable-nonfree --disable-gpl --disable-doc --disable-zlib --disable-network --disable-programs --enable-ffmpeg --disable-avdevice --enable-swscale --disable-x86asm --enable-swresample --enable-neon --disable-stripping --disable-parsers --enable-parser=aac --enable-parser=h264 --enable-parser=mpegaudio --enable-parser=h263 --enable-parser=mpeg4video --enable-parser=mpegvideo --enable-parser=hevc --disable-muxers --enable-muxer=mpeg1video --enable-muxer=mpeg2video --enable-muxer=wav --enable-muxer=null --enable-muxer=mp4 --disable-demuxers --enable-demuxer=aac --enable-demuxer=h264 --enable-demuxer=mpegts --enable-demuxer=amr --enable-demuxer=m4v --enable-demuxer=mpegtsraw --enable-demuxer=asf --enable-demuxer=mmf --enable-demuxer=mpegvideo --enable-demuxer=avi --enable-demuxer=mov --enable-demuxer=ogg --enable-demuxer=flac --enable-demuxer=mp3 --enable-demuxer=wav --enable-demuxer=h263 --enable-demuxer=mpegps --enable-demuxer=matroska --enable-demuxer=dv --enable-demuxer=flv --enable-demuxer=aiff --enable-demuxer=ape --enable-demuxer=hevc --enable-demuxer=concat --enable-demuxer=rm --disable-decoders --enable-decoder=alac --enable-decoder=h264 --enable-decoder=wmv1 --enable-decoder=flac --enable-decoder=mpeg4 --enable-decoder=wmv2 --enable-decoder=h263 --enable-decoder=mpegvideo --enable-decoder=wmv3 --enable-decoder=vc1 --enable-decoder=flv --enable-decoder=h263i --enable-decoder=theora --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=pcm_alaw --enable-decoder=pcm_mulaw --enable-decoder=msmpeg4v3 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=bmp --enable-decoder=tiff --enable-decoder=mp3 --enable-decoder=amrnb --enable-decoder=ac3 --enable-decoder=aac --enable-decoder=ape --enable-decoder=pcm_s16le --enable-decoder=rv40 --disable-encoders --enable-encoder=h263 --enable-encoder=h263p --enable-encoder=mpeg4 --enable-encoder=bmp --enable-encoder=mpeg1video --enable-encoder=mpeg2video --enable-encoder=aac --enable-encoder=wrapped_avframe --enable-encoder=pcm_s16le --disable-protocols --enable-protocol=file --disable-filters --enable-filter=crop --enable-filter=hflip --enable-filter=lut --enable-filter=lutyuv --enable-filter=lutrgb --enable-filter=overlay --enable-filter=scale --enable-filter=transpose --enable-filter=unsharp --enable-filter=vflip --enable-filter=zoompan --enable-filter=scdet --enable-filter=blackdetect --enable-filter=silencedetect --enable-filter=aresample --disable-bsfs --enable-bsf=h264_mp4toannexb --toolchain=hardened --enable-parser=vp8 --enable-decoder=vp8 --enable-decoder=vp9 --disable-mmx --extra-cflags=-mfpu=neon
+nm: /tmp/ffconf.XXtOrWsD/test.o: file format not recognized
+install prefix            /usr
+source path               .
+C compiler                armv7l-tizen-linux-gnueabi-clang
+C library                 glibc
+ARCH                      arm (generic)
+big-endian                no
+runtime cpu detection     yes
+ARMv5TE enabled           yes
+ARMv6 enabled             yes
+ARMv6T2 enabled           yes
+VFP enabled               yes
+NEON enabled              yes
+THUMB enabled             yes
+debug symbols             yes
+strip symbols             no
+optimize for size         no
+optimizations             yes
+static                    no
+shared                    yes
+network support           no
+threading support         pthreads
+safe bitstream reader     yes
+texi2html enabled         no
+perl enabled              no
+pod2man enabled           no
+makeinfo enabled          no
+makeinfo supports HTML    no
+xmllint enabled           no
+
+External libraries:
+alsa                    iconv                   lzma
+
+External libraries providing hardware acceleration:
+v4l2_m2m
+
+Libraries:
+avcodec                 avformat                swresample
+avfilter                avutil                  swscale
+
+Programs:
+ffmpeg
+
+Enabled decoders:
+aac                     hevc                    rv40
+ac3                     mjpeg                   theora
+alac                    mp3                     tiff
+amrnb                   mpeg1video              vc1
+ape                     mpeg2video              vp3
+bmp                     mpeg4                   vp8
+flac                    mpegvideo               vp9
+flv                     msmpeg4v3               wmv1
+h263                    pcm_alaw                wmv2
+h263i                   pcm_mulaw               wmv3
+h264                    pcm_s16le
+
+Enabled encoders:
+aac                     h263p                   mpeg4
+bmp                     mpeg1video              pcm_s16le
+h263                    mpeg2video              wrapped_avframe
+
+Enabled hwaccels:
+
+Enabled parsers:
+aac                     h264                    mpegvideo
+ac3                     hevc                    vp8
+flac                    mpeg4video              vp9
+h263                    mpegaudio
+
+Enabled demuxers:
+aac                     flv                     mpegps
+aiff                    h263                    mpegts
+amr                     h264                    mpegtsraw
+ape                     hevc                    mpegvideo
+asf                     m4v                     ogg
+avi                     matroska                rm
+concat                  mmf                     wav
+dv                      mov
+flac                    mp3
+
+Enabled muxers:
+mov                     mpeg1video              null
+mp4                     mpeg2video              wav
+
+Enabled protocols:
+file
+
+Enabled filters:
+aformat                 lut                     silencedetect
+anull                   lutrgb                  transpose
+aresample               lutyuv                  trim
+atrim                   null                    unsharp
+blackdetect             overlay                 vflip
+crop                    rotate                  zoompan
+format                  scale
+hflip                   scdet
+
+Enabled bsfs:
+aac_adtstoasc           vp9_superframe
+h264_mp4toannexb        vp9_superframe_split
+
+Enabled indevs:
+
+Enabled outdevs:
+
+License: LGPL version 2.1 or later
+toybox: applet not found
+toybox: applet not found
+toybox: applet not found
+toybox: applet not found
+toybox: applet not found
+toybox: applet not found
+toybox: applet not found
+toybox: applet not found
+toybox: applet not found
+toybox: applet not found
+toybox: applet not found
+toybox: applet not found
+toybox: applet not found
++ sed -i 's@^BIN2C = $(BIN2CEXE)@BIN2C = /usr/bin/qemu-arm-static -L / $(BIN2CEXE)@' ffbuild/common.mak
++ exit 0
+Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.Pno7jz
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ CFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g'
++ export CFLAGS
++ CXXFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g'
++ export CXXFLAGS
++ LDFLAGS='-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections'
++ export LDFLAGS
++ cd ffmpeg-8.0.1
++ ref=/usr/lib/rpm
++ mints=0
++ case $(uname -m) in
+++ uname -m
++ for s in guess sub
+++ find -maxdepth 8 -name config.guess
++ for s in guess sub
+++ find -maxdepth 8 -name config.sub
++ export AR=llvm-ar RANLIB=llvm-ranlib
++ AR=llvm-ar
++ RANLIB=llvm-ranlib
++ export CC=armv7l-tizen-linux-gnueabi-clang CXX=armv7l-tizen-linux-gnueabi-clang++
++ CC=armv7l-tizen-linux-gnueabi-clang
++ CXX=armv7l-tizen-linux-gnueabi-clang++
++ export 'MAKEFLAGS+= -k'
++ MAKEFLAGS+=' -k'
++ /emul/usr/bin/make -j1 VERBOSE=1 -j1
+GEN	libavfilter/libavfilter.version
+GEN	libavformat/libavformat.version
+GEN	libavcodec/libavcodec.version
+GEN	libswresample/libswresample.version
+GEN	libswscale/libswscale.version
+GEN	libavutil/libavutil.version
+CC	libavfilter/af_aformat.o
+CC	libavfilter/af_anull.o
+CC	libavfilter/af_aresample.o
+CC	libavfilter/af_silencedetect.o
+CC	libavfilter/allfilters.o
+CC	libavfilter/audio.o
+CC	libavfilter/avfilter.o
+CC	libavfilter/avfiltergraph.o
+CC	libavfilter/buffersink.o
+CC	libavfilter/buffersrc.o
+CC	libavfilter/ccfifo.o
+CC	libavfilter/colorspace.o
+CC	libavfilter/drawutils.o
+CC	libavfilter/formats.o
+CC	libavfilter/framepool.o
+CC	libavfilter/framequeue.o
+CC	libavfilter/framesync.o
+CC	libavfilter/graphdump.o
+CC	libavfilter/graphparser.o
+CC	libavfilter/pthread.o
+CC	libavfilter/scale_eval.o
+CC	libavfilter/scene_sad.o
+CC	libavfilter/trim.o
+CC	libavfilter/version.o
+CC	libavfilter/vf_blackdetect.o
+CC	libavfilter/vf_crop.o
+CC	libavfilter/vf_format.o
+CC	libavfilter/vf_hflip.o
+CC	libavfilter/vf_lut.o
+CC	libavfilter/vf_null.o
+CC	libavfilter/vf_overlay.o
+CC	libavfilter/vf_rotate.o
+CC	libavfilter/vf_scale.o
+CC	libavfilter/vf_scdet.o
+CC	libavfilter/vf_transpose.o
+CC	libavfilter/vf_unsharp.o
+CC	libavfilter/vf_vflip.o
+CC	libavfilter/vf_zoompan.o
+CC	libavfilter/video.o
+CC	libavfilter/log2_tab.o
+GEN	libavfilter/libavfilter.ver
+CC	libswscale/alphablend.o
+AS	libswscale/arm/hscale.o
+AS	libswscale/arm/output.o
+AS	libswscale/arm/rgb2yuv_neon_16.o
+AS	libswscale/arm/rgb2yuv_neon_32.o
+CC	libswscale/arm/swscale.o
+CC	libswscale/arm/swscale_unscaled.o
+AS	libswscale/arm/yuv2rgb_neon.o
+CC	libswscale/cms.o
+CC	libswscale/csputils.o
+CC	libswscale/format.o
+CC	libswscale/gamma.o
+CC	libswscale/graph.o
+CC	libswscale/hscale.o
+CC	libswscale/hscale_fast_bilinear.o
+CC	libswscale/input.o
+libswscale/input.c:1271:1: warning: unused function 'planar_rgb16_s12_to_a' [-Wunused-function]
+ 1271 | shifted_planar_rgb16(12)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~
+libswscale/input.c:1234:34: note: expanded from macro 'shifted_planar_rgb16'
+ 1234 |     static av_always_inline void planar_rgb16_s ## rdpx_shift ## _to_a(uint8_t *_dst, const uint8_t *_src[4],  \
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<scratch space>:13:1: note: expanded from here
+   13 | planar_rgb16_s12_to_a
+      | ^~~~~~~~~~~~~~~~~~~~~
+libswscale/input.c:1272:1: warning: unused function 'planar_rgb16_s10_to_a' [-Wunused-function]
+ 1272 | shifted_planar_rgb16(10)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~
+libswscale/input.c:1234:34: note: expanded from macro 'shifted_planar_rgb16'
+ 1234 |     static av_always_inline void planar_rgb16_s ## rdpx_shift ## _to_a(uint8_t *_dst, const uint8_t *_src[4],  \
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<scratch space>:54:1: note: expanded from here
+   54 | planar_rgb16_s10_to_a
+      | ^~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+CC	libswscale/lut3d.o
+CC	libswscale/options.o
+CC	libswscale/output.o
+CC	libswscale/rgb2rgb.o
+CC	libswscale/slice.o
+CC	libswscale/swscale.o
+CC	libswscale/swscale_unscaled.o
+CC	libswscale/utils.o
+CC	libswscale/version.o
+CC	libswscale/vscale.o
+CC	libswscale/yuv2rgb.o
+CC	libswscale/half2float.o
+CC	libswscale/log2_tab.o
+GEN	libswscale/libswscale.ver
+CC	libavutil/adler32.o
+CC	libavutil/aes.o
+CC	libavutil/aes_ctr.o
+CC	libavutil/ambient_viewing_environment.o
+CC	libavutil/arm/cpu.o
+libavutil/arm/cpu.c:50:9: warning: 'HWCAP_ARM_VFP' macro redefined [-Wmacro-redefined]
+   50 | #define HWCAP_ARM_VFP     (1 << 6)
+      |         ^
+/usr/include/bits/hwcap.h:30:9: note: previous definition is here
+   30 | #define HWCAP_ARM_VFP           64
+      |         ^
+libavutil/arm/cpu.c:51:9: warning: 'HWCAP_ARM_EDSP' macro redefined [-Wmacro-redefined]
+   51 | #define HWCAP_ARM_EDSP    (1 << 7)
+      |         ^
+/usr/include/bits/hwcap.h:31:9: note: previous definition is here
+   31 | #define HWCAP_ARM_EDSP          128
+      |         ^
+libavutil/arm/cpu.c:52:9: warning: 'HWCAP_ARM_THUMBEE' macro redefined [-Wmacro-redefined]
+   52 | #define HWCAP_ARM_THUMBEE (1 << 11)
+      |         ^
+/usr/include/bits/hwcap.h:35:9: note: previous definition is here
+   35 | #define HWCAP_ARM_THUMBEE       2048
+      |         ^
+libavutil/arm/cpu.c:53:9: warning: 'HWCAP_ARM_NEON' macro redefined [-Wmacro-redefined]
+   53 | #define HWCAP_ARM_NEON    (1 << 12)
+      |         ^
+/usr/include/bits/hwcap.h:36:9: note: previous definition is here
+   36 | #define HWCAP_ARM_NEON          4096
+      |         ^
+libavutil/arm/cpu.c:54:9: warning: 'HWCAP_ARM_VFPv3' macro redefined [-Wmacro-redefined]
+   54 | #define HWCAP_ARM_VFPv3   (1 << 13)
+      |         ^
+/usr/include/bits/hwcap.h:37:9: note: previous definition is here
+   37 | #define HWCAP_ARM_VFPv3         8192
+      |         ^
+libavutil/arm/cpu.c:55:9: warning: 'HWCAP_ARM_TLS' macro redefined [-Wmacro-redefined]
+   55 | #define HWCAP_ARM_TLS     (1 << 15)
+      |         ^
+/usr/include/bits/hwcap.h:39:9: note: previous definition is here
+   39 | #define HWCAP_ARM_TLS           32768
+      |         ^
+6 warnings generated.
+CC	libavutil/arm/float_dsp_init_arm.o
+CC	libavutil/arm/float_dsp_init_neon.o
+CC	libavutil/arm/float_dsp_init_vfp.o
+AS	libavutil/arm/float_dsp_neon.o
+AS	libavutil/arm/float_dsp_vfp.o
+CC	libavutil/audio_fifo.o
+CC	libavutil/avsscanf.o
+CC	libavutil/avstring.o
+CC	libavutil/base64.o
+CC	libavutil/blowfish.o
+CC	libavutil/bprint.o
+CC	libavutil/buffer.o
+CC	libavutil/camellia.o
+CC	libavutil/cast5.o
+CC	libavutil/channel_layout.o
+CC	libavutil/container_fifo.o
+CC	libavutil/cpu.o
+CC	libavutil/crc.o
+CC	libavutil/csp.o
+CC	libavutil/des.o
+CC	libavutil/detection_bbox.o
+CC	libavutil/dict.o
+CC	libavutil/display.o
+CC	libavutil/dovi_meta.o
+CC	libavutil/downmix_info.o
+CC	libavutil/encryption_info.o
+CC	libavutil/error.o
+CC	libavutil/eval.o
+CC	libavutil/executor.o
+CC	libavutil/fifo.o
+CC	libavutil/file.o
+CC	libavutil/file_open.o
+CC	libavutil/film_grain_params.o
+CC	libavutil/fixed_dsp.o
+CC	libavutil/float_dsp.o
+CC	libavutil/float_scalarproduct.o
+CC	libavutil/frame.o
+CC	libavutil/hash.o
+CC	libavutil/hdr_dynamic_metadata.o
+CC	libavutil/hdr_dynamic_vivid_metadata.o
+CC	libavutil/hmac.o
+CC	libavutil/hwcontext.o
+CC	libavutil/hwcontext_stub.o
+CC	libavutil/iamf.o
+CC	libavutil/imgutils.o
+CC	libavutil/integer.o
+CC	libavutil/intmath.o
+CC	libavutil/lfg.o
+CC	libavutil/lls.o
+CC	libavutil/log.o
+CC	libavutil/log2_tab.o
+CC	libavutil/lzo.o
+CC	libavutil/mastering_display_metadata.o
+CC	libavutil/mathematics.o
+CC	libavutil/md5.o
+CC	libavutil/mem.o
+CC	libavutil/murmur3.o
+CC	libavutil/opt.o
+CC	libavutil/parseutils.o
+CC	libavutil/pixdesc.o
+CC	libavutil/pixelutils.o
+CC	libavutil/random_seed.o
+CC	libavutil/rational.o
+CC	libavutil/rc4.o
+CC	libavutil/refstruct.o
+CC	libavutil/reverse.o
+CC	libavutil/ripemd.o
+CC	libavutil/samplefmt.o
+CC	libavutil/sha.o
+CC	libavutil/sha512.o
+CC	libavutil/side_data.o
+CC	libavutil/slicethread.o
+CC	libavutil/spherical.o
+CC	libavutil/stereo3d.o
+CC	libavutil/tdrdi.o
+CC	libavutil/tea.o
+CC	libavutil/threadmessage.o
+CC	libavutil/time.o
+CC	libavutil/timecode.o
+CC	libavutil/timecode_internal.o
+CC	libavutil/timestamp.o
+CC	libavutil/tree.o
+CC	libavutil/twofish.o
+CC	libavutil/tx.o
+CC	libavutil/tx_double.o
+CC	libavutil/tx_float.o
+CC	libavutil/tx_int32.o
+CC	libavutil/utils.o
+CC	libavutil/uuid.o
+CC	libavutil/version.o
+CC	libavutil/video_enc_params.o
+CC	libavutil/video_hint.o
+CC	libavutil/xga_font_data.o
+CC	libavutil/xtea.o
+GEN	libavutil/libavutil.ver
+LD	libavutil/libavutil.so.60
+LD	libswscale/libswscale.so.9
+CC	libswresample/arm/audio_convert_init.o
+AS	libswresample/arm/audio_convert_neon.o
+AS	libswresample/arm/resample.o
+CC	libswresample/arm/resample_init.o
+CC	libswresample/audioconvert.o
+CC	libswresample/dither.o
+CC	libswresample/options.o
+CC	libswresample/rematrix.o
+CC	libswresample/resample.o
+CC	libswresample/resample_dsp.o
+CC	libswresample/swresample.o
+CC	libswresample/swresample_frame.o
+CC	libswresample/version.o
+CC	libswresample/log2_tab.o
+GEN	libswresample/libswresample.ver
+LD	libswresample/libswresample.so.6
+LD	libavfilter/libavfilter.so.11
+GEN	libavfilter/libavfilter.pc
+CC	libavformat/aacdec.o
+CC	libavformat/aiff.o
+CC	libavformat/aiffdec.o
+CC	libavformat/allformats.o
+CC	libavformat/amr.o
+CC	libavformat/ape.o
+CC	libavformat/apetag.o
+CC	libavformat/apv.o
+CC	libavformat/asf.o
+CC	libavformat/asf_tags.o
+CC	libavformat/asfcrypt.o
+CC	libavformat/asfdec_f.o
+libavformat/asfdec_f.c:362:17: warning: unused variable 'fsize' [-Wunused-variable]
+  362 |         int64_t fsize = avio_size(pb);
+      |                 ^~~~~
+1 warning generated.
+CC	libavformat/av1.o
+CC	libavformat/avc.o
+CC	libavformat/avformat.o
+CC	libavformat/avidec.o
+CC	libavformat/avio.o
+CC	libavformat/aviobuf.o
+CC	libavformat/avlanguage.o
+CC	libavformat/cbs.o
+CC	libavformat/cbs_apv.o
+CC	libavformat/cbs_av1.o
+CC	libavformat/concatdec.o
+CC	libavformat/demux.o
+CC	libavformat/demux_utils.o
+CC	libavformat/dovi_isom.o
+CC	libavformat/dump.o
+CC	libavformat/dv.o
+CC	libavformat/dvdclut.o
+CC	libavformat/evc.o
+CC	libavformat/file.o
+CC	libavformat/flac_picture.o
+CC	libavformat/flacdec.o
+CC	libavformat/flvdec.o
+CC	libavformat/format.o
+CC	libavformat/h263dec.o
+CC	libavformat/h264dec.o
+CC	libavformat/hevc.o
+CC	libavformat/hevcdec.o
+CC	libavformat/iamf.o
+CC	libavformat/iamf_parse.o
+CC	libavformat/iamf_reader.o
+CC	libavformat/iamf_writer.o
+CC	libavformat/id3v1.o
+CC	libavformat/id3v2.o
+CC	libavformat/img2.o
+CC	libavformat/isom.o
+CC	libavformat/isom_tags.o
+CC	libavformat/m4vdec.o
+CC	libavformat/matroska.o
+CC	libavformat/matroskadec.o
+CC	libavformat/metadata.o
+CC	libavformat/mmf.o
+CC	libavformat/mov.o
+CC	libavformat/mov_chan.o
+CC	libavformat/mov_esds.o
+CC	libavformat/movenc.o
+CC	libavformat/movenc_ttml.o
+CC	libavformat/movenccenc.o
+CC	libavformat/movenchint.o
+CC	libavformat/mp3dec.o
+CC	libavformat/mpeg.o
+CC	libavformat/mpegts.o
+CC	libavformat/mpegvideodec.o
+CC	libavformat/mux.o
+CC	libavformat/mux_utils.o
+CC	libavformat/nal.o
+CC	libavformat/nullenc.o
+CC	libavformat/oggdec.o
+CC	libavformat/oggparsecelt.o
+CC	libavformat/oggparsedirac.o
+CC	libavformat/oggparseflac.o
+CC	libavformat/oggparseogm.o
+CC	libavformat/oggparseopus.o
+CC	libavformat/oggparseskeleton.o
+CC	libavformat/oggparsespeex.o
+CC	libavformat/oggparsetheora.o
+CC	libavformat/oggparsevorbis.o
+CC	libavformat/oggparsevp8.o
+CC	libavformat/options.o
+CC	libavformat/os_support.o
+CC	libavformat/pcm.o
+CC	libavformat/protocols.o
+CC	libavformat/qtpalette.o
+CC	libavformat/rawdec.o
+libavformat/rawdec.c:106:12: warning: unused function 'raw_data_read_header' [-Wunused-function]
+  106 | static int raw_data_read_header(AVFormatContext *s)
+      |            ^~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+CC	libavformat/rawenc.o
+CC	libavformat/rawutils.o
+CC	libavformat/replaygain.o
+CC	libavformat/riff.o
+CC	libavformat/riffdec.o
+CC	libavformat/riffenc.o
+CC	libavformat/rm.o
+CC	libavformat/rmdec.o
+CC	libavformat/rmsipr.o
+CC	libavformat/rtp.o
+CC	libavformat/rtpenc_chain.o
+CC	libavformat/sdp.o
+CC	libavformat/seek.o
+CC	libavformat/url.o
+CC	libavformat/utils.o
+CC	libavformat/version.o
+CC	libavformat/vorbiscomment.o
+CC	libavformat/vpcc.o
+CC	libavformat/vvc.o
+CC	libavformat/wavdec.o
+CC	libavformat/wavenc.o
+CC	libavformat/ac3_channel_layout_tab.o
+CC	libavformat/golomb_tab.o
+CC	libavformat/log2_tab.o
+CC	libavformat/mpeg4audio_sample_rates.o
+CC	libavformat/mpegaudiotabs.o
+CC	libavformat/to_upper4.o
+GEN	libavformat/libavformat.ver
+CC	libavcodec/aac/aacdec.o
+CC	libavcodec/aac/aacdec_ac.o
+CC	libavcodec/aac/aacdec_float.o
+CC	libavcodec/aac/aacdec_lpd.o
+CC	libavcodec/aac/aacdec_tab.o
+CC	libavcodec/aac/aacdec_usac.o
+CC	libavcodec/aac_ac3_parser.o
+CC	libavcodec/aac_parser.o
+CC	libavcodec/aaccoder.o
+CC	libavcodec/aacenc.o
+CC	libavcodec/aacenc_is.o
+CC	libavcodec/aacenc_tns.o
+CC	libavcodec/aacenctab.o
+CC	libavcodec/aacps_common.o
+CC	libavcodec/aacps_float.o
+CC	libavcodec/aacpsdsp_float.o
+CC	libavcodec/aacpsy.o
+CC	libavcodec/aacsbr.o
+CC	libavcodec/aactab.o
+CC	libavcodec/aandcttab.o
+CC	libavcodec/ac3.o
+CC	libavcodec/ac3_channel_layout_tab.o
+CC	libavcodec/ac3_parser.o
+CC	libavcodec/ac3dec_data.o
+CC	libavcodec/ac3dec_float.o
+In file included from libavcodec/ac3dec_float.c:34:
+libavcodec/ac3dec.h:269:12: warning: function 'ff_eac3_parse_header' has internal linkage but is not defined [-Wundefined-internal]
+  269 | static int ff_eac3_parse_header(AC3DecodeContext *s, const struct AC3HeaderInfo *hdr);
+      |            ^
+libavcodec/ac3dec.c:236:16: note: used here
+  236 |         return ff_eac3_parse_header(s, &hdr);
+      |                ^
+In file included from libavcodec/ac3dec_float.c:34:
+libavcodec/ac3dec.h:275:13: warning: function 'ff_eac3_decode_transform_coeffs_aht_ch' has internal linkage but is not defined [-Wundefined-internal]
+  275 | static void ff_eac3_decode_transform_coeffs_aht_ch(AC3DecodeContext *s, int ch);
+      |             ^
+libavcodec/ac3dec.c:498:13: note: used here
+  498 |             ff_eac3_decode_transform_coeffs_aht_ch(s, ch);
+      |             ^
+In file included from libavcodec/ac3dec_float.c:34:
+libavcodec/ac3dec.h:282:13: warning: function 'ff_eac3_apply_spectral_extension' has internal linkage but is not defined [-Wundefined-internal]
+  282 | static void ff_eac3_apply_spectral_extension(AC3DecodeContext *s);
+      |             ^
+libavcodec/ac3dec.c:1296:9: note: used here
+ 1296 |         ff_eac3_apply_spectral_extension(s);
+      |         ^
+3 warnings generated.
+CC	libavcodec/ac3dsp.o
+CC	libavcodec/ac3tab.o
+CC	libavcodec/acelp_filters.o
+CC	libavcodec/acelp_pitch_delay.o
+CC	libavcodec/acelp_vectors.o
+CC	libavcodec/adts_header.o
+CC	libavcodec/adts_parser.o
+CC	libavcodec/alac.o
+CC	libavcodec/alac_data.o
+CC	libavcodec/alacdsp.o
+CC	libavcodec/allcodecs.o
+CC	libavcodec/amrnbdec.o
+CC	libavcodec/aom_film_grain.o
+CC	libavcodec/apedec.o
+CC	libavcodec/arm/aacpsdsp_init_arm.o
+AS	libavcodec/arm/aacpsdsp_neon.o
+AS	libavcodec/arm/ac3dsp_arm.o
+AS	libavcodec/arm/ac3dsp_armv6.o
+CC	libavcodec/arm/ac3dsp_init_arm.o
+AS	libavcodec/arm/ac3dsp_neon.o
+CC	libavcodec/arm/blockdsp_init_arm.o
+CC	libavcodec/arm/blockdsp_init_neon.o
+AS	libavcodec/arm/blockdsp_neon.o
+AS	libavcodec/arm/flacdsp_arm.o
+CC	libavcodec/arm/flacdsp_init_arm.o
+CC	libavcodec/arm/fmtconvert_init_arm.o
+AS	libavcodec/arm/fmtconvert_neon.o
+AS	libavcodec/arm/fmtconvert_vfp.o
+CC	libavcodec/arm/h264chroma_init_arm.o
+AS	libavcodec/arm/h264cmc_neon.o
+CC	libavcodec/arm/h264dsp_init_arm.o
+AS	libavcodec/arm/h264dsp_neon.o
+AS	libavcodec/arm/h264idct_neon.o
+CC	libavcodec/arm/h264pred_init_arm.o
+AS	libavcodec/arm/h264pred_neon.o
+CC	libavcodec/arm/h264qpel_init_arm.o
+AS	libavcodec/arm/h264qpel_neon.o
+AS	libavcodec/arm/hevcdsp_deblock_neon.o
+AS	libavcodec/arm/hevcdsp_idct_neon.o
+CC	libavcodec/arm/hevcdsp_init_arm.o
+CC	libavcodec/arm/hevcdsp_init_neon.o
+AS	libavcodec/arm/hevcdsp_qpel_neon.o
+AS	libavcodec/arm/hevcdsp_sao_neon.o
+AS	libavcodec/arm/hpeldsp_arm.o
+AS	libavcodec/arm/hpeldsp_armv6.o
+CC	libavcodec/arm/hpeldsp_init_arm.o
+CC	libavcodec/arm/hpeldsp_init_armv6.o
+CC	libavcodec/arm/hpeldsp_init_neon.o
+AS	libavcodec/arm/hpeldsp_neon.o
+AS	libavcodec/arm/idctdsp_arm.o
+AS	libavcodec/arm/idctdsp_armv6.o
+CC	libavcodec/arm/idctdsp_init_arm.o
+CC	libavcodec/arm/idctdsp_init_armv5te.o
+CC	libavcodec/arm/idctdsp_init_armv6.o
+CC	libavcodec/arm/idctdsp_init_neon.o
+AS	libavcodec/arm/idctdsp_neon.o
+AS	libavcodec/arm/jrevdct_arm.o
+CC	libavcodec/arm/lossless_audiodsp_init_arm.o
+AS	libavcodec/arm/lossless_audiodsp_neon.o
+AS	libavcodec/arm/me_cmp_armv6.o
+CC	libavcodec/arm/me_cmp_init_arm.o
+AS	libavcodec/arm/mpegaudiodsp_fixed_armv6.o
+CC	libavcodec/arm/mpegaudiodsp_init_arm.o
+CC	libavcodec/arm/mpegvideo_arm.o
+CC	libavcodec/arm/mpegvideo_armv5te.o
+AS	libavcodec/arm/mpegvideo_armv5te_s.o
+AS	libavcodec/arm/mpegvideo_neon.o
+AS	libavcodec/arm/mpegvideoencdsp_armv6.o
+CC	libavcodec/arm/mpegvideoencdsp_init_arm.o
+AS	libavcodec/arm/pixblockdsp_armv6.o
+CC	libavcodec/arm/pixblockdsp_init_arm.o
+AS	libavcodec/arm/pixblockdsp_neon.o
+CC	libavcodec/arm/rv34dsp_init_arm.o
+AS	libavcodec/arm/rv34dsp_neon.o
+CC	libavcodec/arm/rv40dsp_init_arm.o
+AS	libavcodec/arm/rv40dsp_neon.o
+CC	libavcodec/arm/sbrdsp_init_arm.o
+AS	libavcodec/arm/sbrdsp_neon.o
+AS	libavcodec/arm/simple_idct_arm.o
+AS	libavcodec/arm/simple_idct_armv5te.o
+AS	libavcodec/arm/simple_idct_armv6.o
+AS	libavcodec/arm/simple_idct_neon.o
+AS	libavcodec/arm/startcode_armv6.o
+CC	libavcodec/arm/vc1dsp_init_arm.o
+CC	libavcodec/arm/vc1dsp_init_neon.o
+AS	libavcodec/arm/vc1dsp_neon.o
+AS	libavcodec/arm/videodsp_armv5te.o
+CC	libavcodec/arm/videodsp_init_arm.o
+CC	libavcodec/arm/videodsp_init_armv5te.o
+CC	libavcodec/arm/vp3dsp_init_arm.o
+AS	libavcodec/arm/vp3dsp_neon.o
+AS	libavcodec/arm/vp8_armv6.o
+AS	libavcodec/arm/vp8dsp_armv6.o
+CC	libavcodec/arm/vp8dsp_init_arm.o
+CC	libavcodec/arm/vp8dsp_init_armv6.o
+CC	libavcodec/arm/vp8dsp_init_neon.o
+AS	libavcodec/arm/vp8dsp_neon.o
+CC	libavcodec/arm/vp9dsp_init_10bpp_arm.o
+CC	libavcodec/arm/vp9dsp_init_12bpp_arm.o
+CC	libavcodec/arm/vp9dsp_init_arm.o
+AS	libavcodec/arm/vp9itxfm_16bpp_neon.o
+AS	libavcodec/arm/vp9itxfm_neon.o
+AS	libavcodec/arm/vp9lpf_16bpp_neon.o
+AS	libavcodec/arm/vp9lpf_neon.o
+AS	libavcodec/arm/vp9mc_16bpp_neon.o
+AS	libavcodec/arm/vp9mc_neon.o
+CC	libavcodec/atsc_a53.o
+CC	libavcodec/audio_frame_queue.o
+CC	libavcodec/avcodec.o
+CC	libavcodec/avdct.o
+CC	libavcodec/bitstream.o
+CC	libavcodec/bitstream_filters.o
+CC	libavcodec/blockdsp.o
+CC	libavcodec/bmp.o
+CC	libavcodec/bmpenc.o
+CC	libavcodec/bsf.o
+CC	libavcodec/bsf/aac_adtstoasc.o
+CC	libavcodec/bsf/h264_mp4toannexb.o
+CC	libavcodec/bsf/vp9_superframe.o
+CC	libavcodec/bsf/vp9_superframe_split.o
+CC	libavcodec/bswapdsp.o
+CC	libavcodec/cabac.o
+CC	libavcodec/cbrt_data.o
+CC	libavcodec/cbs.o
+CC	libavcodec/cbs_bsf.o
+CC	libavcodec/cbs_vp9.o
+CC	libavcodec/celp_filters.o
+CC	libavcodec/celp_math.o
+CC	libavcodec/codec_desc.o
+CC	libavcodec/codec_par.o
+CC	libavcodec/d3d11va.o
+CC	libavcodec/dct32_fixed.o
+CC	libavcodec/dct32_float.o
+CC	libavcodec/decode.o
+CC	libavcodec/dirac.o
+CC	libavcodec/dovi_rpu.o
+CC	libavcodec/dovi_rpudec.o
+CC	libavcodec/dv_profile.o
+CC	libavcodec/dynamic_hdr_vivid.o
+CC	libavcodec/encode.o
+CC	libavcodec/error_resilience.o
+CC	libavcodec/exif.o
+CC	libavcodec/faandct.o
+CC	libavcodec/faanidct.o
+CC	libavcodec/faxcompr.o
+CC	libavcodec/fdctdsp.o
+CC	libavcodec/flac.o
+CC	libavcodec/flac_parser.o
+CC	libavcodec/flacdata.o
+CC	libavcodec/flacdec.o
+CC	libavcodec/flacdsp.o
+CC	libavcodec/flvdec.o
+CC	libavcodec/fmtconvert.o
+CC	libavcodec/frame_thread_encoder.o
+CC	libavcodec/get_buffer.o
+CC	libavcodec/golomb.o
+CC	libavcodec/h263.o
+CC	libavcodec/h263_parser.o
+CC	libavcodec/h263data.o
+CC	libavcodec/h263dec.o
+CC	libavcodec/h263dsp.o
+CC	libavcodec/h2645_parse.o
+CC	libavcodec/h2645_sei.o
+CC	libavcodec/h2645_vui.o
+CC	libavcodec/h2645data.o
+CC	libavcodec/h264_cabac.o
+CC	libavcodec/h264_cavlc.o
+CC	libavcodec/h264_direct.o
+CC	libavcodec/h264_loopfilter.o
+CC	libavcodec/h264_mb.o
+CC	libavcodec/h264_parse.o
+CC	libavcodec/h264_parser.o
+CC	libavcodec/h264_picture.o
+CC	libavcodec/h264_ps.o
+CC	libavcodec/h264_refs.o
+CC	libavcodec/h264_sei.o
+CC	libavcodec/h264_slice.o
+CC	libavcodec/h264chroma.o
+CC	libavcodec/h264data.o
+CC	libavcodec/h264dec.o
+CC	libavcodec/h264dsp.o
+CC	libavcodec/h264idct.o
+CC	libavcodec/h264pred.o
+CC	libavcodec/h264qpel.o
+CC	libavcodec/h274.o
+CC	libavcodec/hevc/cabac.o
+CC	libavcodec/hevc/data.o
+CC	libavcodec/hevc/dsp.o
+CC	libavcodec/hevc/filter.o
+CC	libavcodec/hevc/hevcdec.o
+CC	libavcodec/hevc/mvs.o
+CC	libavcodec/hevc/parse.o
+CC	libavcodec/hevc/parser.o
+CC	libavcodec/hevc/pred.o
+CC	libavcodec/hevc/ps.o
+CC	libavcodec/hevc/refs.o
+CC	libavcodec/hevc/sei.o
+CC	libavcodec/hpeldsp.o
+CC	libavcodec/idctdsp.o
+CC	libavcodec/imgconvert.o
+CC	libavcodec/intelh263dec.o
+CC	libavcodec/intrax8.o
+CC	libavcodec/intrax8dsp.o
+CC	libavcodec/ituh263dec.o
+CC	libavcodec/ituh263enc.o
+CC	libavcodec/jfdctfst.o
+CC	libavcodec/jfdctint.o
+CC	libavcodec/jni.o
+CC	libavcodec/jpegquanttables.o
+CC	libavcodec/jpegtables.o
+CC	libavcodec/jrevdct.o
+CC	libavcodec/kbdwin.o
+CC	libavcodec/lcevcdec.o
+CC	libavcodec/lossless_audiodsp.o
+CC	libavcodec/lpc.o
+CC	libavcodec/lsp.o
+CC	libavcodec/lzw.o
+CC	libavcodec/mathtables.o
+CC	libavcodec/me_cmp.o
+CC	libavcodec/mediacodec.o
+CC	libavcodec/mjpegdec.o
+CC	libavcodec/mjpegdec_common.o
+CC	libavcodec/motion_est.o
+CC	libavcodec/mpeg12.o
+CC	libavcodec/mpeg12data.o
+CC	libavcodec/mpeg12dec.o
+CC	libavcodec/mpeg12enc.o
+CC	libavcodec/mpeg12framerate.o
+CC	libavcodec/mpeg4audio.o
+CC	libavcodec/mpeg4audio_sample_rates.o
+CC	libavcodec/mpeg4video.o
+CC	libavcodec/mpeg4video_parser.o
+CC	libavcodec/mpeg4videodec.o
+libavcodec/mpeg4videodec.c:3679:22: warning: variable 'name' is used uninitialized whenever 'if' condition is false [-Wsometimes-uninitialized]
+ 3679 |             else if (startcode <= 0x1FF)
+      |                      ^~~~~~~~~~~~~~~~~~
+libavcodec/mpeg4videodec.c:3682:31: note: uninitialized use occurs here
+ 3682 |                    startcode, name, get_bits_count(gb));
+      |                               ^~~~
+libavcodec/mpeg4videodec.c:3679:18: note: remove the 'if' if its condition is always true
+ 3679 |             else if (startcode <= 0x1FF)
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~
+ 3680 |                 name = "System start";
+libavcodec/mpeg4videodec.c:3626:29: note: initialize the variable 'name' to silence this warning
+ 3626 |             const char *name;
+      |                             ^
+      |                              = NULL
+1 warning generated.
+CC	libavcodec/mpeg4videodsp.o
+CC	libavcodec/mpeg4videoenc.o
+CC	libavcodec/mpeg_er.o
+CC	libavcodec/mpegaudio.o
+CC	libavcodec/mpegaudio_parser.o
+CC	libavcodec/mpegaudiodata.o
+CC	libavcodec/mpegaudiodec_common.o
+CC	libavcodec/mpegaudiodec_fixed.o
+CC	libavcodec/mpegaudiodecheader.o
+CC	libavcodec/mpegaudiodsp.o
+CC	libavcodec/mpegaudiodsp_data.o
+CC	libavcodec/mpegaudiodsp_fixed.o
+CC	libavcodec/mpegaudiodsp_float.o
+CC	libavcodec/mpegaudiotabs.o
+CC	libavcodec/mpegpicture.o
+CC	libavcodec/mpegutils.o
+CC	libavcodec/mpegvideo.o
+CC	libavcodec/mpegvideo_dec.o
+CC	libavcodec/mpegvideo_enc.o
+CC	libavcodec/mpegvideo_motion.o
+CC	libavcodec/mpegvideo_parser.o
+CC	libavcodec/mpegvideo_unquantize.o
+CC	libavcodec/mpegvideodata.o
+CC	libavcodec/mpegvideoencdsp.o
+CC	libavcodec/msmpeg4.o
+CC	libavcodec/msmpeg4_vc1_data.o
+CC	libavcodec/msmpeg4data.o
+CC	libavcodec/msmpeg4dec.o
+CC	libavcodec/msrledec.o
+CC	libavcodec/neon/mpegvideo.o
+CC	libavcodec/options.o
+CC	libavcodec/packet.o
+CC	libavcodec/parser.o
+CC	libavcodec/parsers.o
+CC	libavcodec/pcm.o
+CC	libavcodec/pixblockdsp.o
+CC	libavcodec/profiles.o
+CC	libavcodec/psymodel.o
+CC	libavcodec/pthread.o
+CC	libavcodec/pthread_frame.o
+CC	libavcodec/pthread_slice.o
+CC	libavcodec/qpeldsp.o
+CC	libavcodec/qsv_api.o
+CC	libavcodec/ratecontrol.o
+CC	libavcodec/raw.o
+CC	libavcodec/rl.o
+CC	libavcodec/rv34.o
+CC	libavcodec/rv34dsp.o
+CC	libavcodec/rv40.o
+CC	libavcodec/rv40dsp.o
+CC	libavcodec/sbrdsp.o
+CC	libavcodec/simple_idct.o
+CC	libavcodec/sinewin.o
+CC	libavcodec/startcode.o
+CC	libavcodec/threadprogress.o
+CC	libavcodec/tiff.o
+CC	libavcodec/tiff_common.o
+CC	libavcodec/to_upper4.o
+CC	libavcodec/utils.o
+CC	libavcodec/v4l2_buffers.o
+CC	libavcodec/v4l2_context.o
+CC	libavcodec/v4l2_fmt.o
+CC	libavcodec/v4l2_m2m.o
+CC	libavcodec/vc1.o
+CC	libavcodec/vc1_block.o
+CC	libavcodec/vc1_loopfilter.o
+CC	libavcodec/vc1_mc.o
+CC	libavcodec/vc1_pred.o
+CC	libavcodec/vc1data.o
+CC	libavcodec/vc1dec.o
+CC	libavcodec/vc1dsp.o
+CC	libavcodec/version.o
+CC	libavcodec/videodsp.o
+CC	libavcodec/vlc.o
+CC	libavcodec/vorbis_parser.o
+CC	libavcodec/vp3.o
+CC	libavcodec/vp3dsp.o
+CC	libavcodec/vp8.o
+CC	libavcodec/vp8_parser.o
+CC	libavcodec/vp8data.o
+CC	libavcodec/vp8dsp.o
+libavcodec/vp8dsp.c:299:30: warning: unused function 'vp7_filter_common' [-Wunused-function]
+  299 | static av_always_inline void vp7_filter_common(uint8_t *p, ptrdiff_t stride,
+      |                              ^~~~~~~~~~~~~~~~~
+libavcodec/vp8dsp.c:341:1: warning: unused function 'vp7_normal_limit' [-Wunused-function]
+  341 | NORMAL_LIMIT(7)
+      | ^~~~~~~~~~~~~~~
+libavcodec/vp8dsp.c:330:29: note: expanded from macro 'NORMAL_LIMIT'
+  330 | static av_always_inline int vp ## vpn ## _normal_limit(uint8_t *p,            \
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+<scratch space>:183:1: note: expanded from here
+  183 | vp7_normal_limit
+      | ^~~~~~~~~~~~~~~~
+2 warnings generated.
+CC	libavcodec/vp9.o
+CC	libavcodec/vp9_parser.o
+CC	libavcodec/vp9block.o
+CC	libavcodec/vp9data.o
+CC	libavcodec/vp9dsp.o
+CC	libavcodec/vp9dsp_10bpp.o
+CC	libavcodec/vp9dsp_12bpp.o
+CC	libavcodec/vp9dsp_8bpp.o
+CC	libavcodec/vp9lpf.o
+CC	libavcodec/vp9mvs.o
+CC	libavcodec/vp9prob.o
+CC	libavcodec/vp9recon.o
+CC	libavcodec/vpx_rac.o
+CC	libavcodec/wmv2.o
+CC	libavcodec/wmv2data.o
+CC	libavcodec/wmv2dec.o
+CC	libavcodec/wmv2dsp.o
+CC	libavcodec/wrapped_avframe.o
+CC	libavcodec/xiph.o
+CC	libavcodec/xvididct.o
+CC	libavcodec/float_scalarproduct.o
+CC	libavcodec/log2_tab.o
+CC	libavcodec/reverse.o
+CC	libavcodec/timecode_internal.o
+GEN	libavcodec/libavcodec.ver
+LD	libavcodec/libavcodec.so.62
+LD	libavformat/libavformat.so.62
+GEN	libavformat/libavformat.pc
+GEN	libavcodec/libavcodec.pc
+GEN	libswresample/libswresample.pc
+GEN	libswscale/libswscale.pc
+GEN	libavutil/libavutil.pc
+CC	fftools/ffmpeg_dec.o
+CC	fftools/ffmpeg_demux.o
+CC	fftools/ffmpeg_enc.o
+CC	fftools/ffmpeg_filter.o
+CC	fftools/ffmpeg_hw.o
+CC	fftools/ffmpeg_mux.o
+CC	fftools/ffmpeg_mux_init.o
+CC	fftools/ffmpeg_opt.o
+CC	fftools/ffmpeg_sched.o
+CC	fftools/graph/graphprint.o
+CC	fftools/sync_queue.o
+CC	fftools/thread_queue.o
+CC	fftools/textformat/avtextformat.o
+CC	fftools/textformat/tf_compact.o
+CC	fftools/textformat/tf_default.o
+CC	fftools/textformat/tf_flat.o
+CC	fftools/textformat/tf_ini.o
+CC	fftools/textformat/tf_json.o
+CC	fftools/textformat/tf_mermaid.o
+CC	fftools/textformat/tf_xml.o
+CC	fftools/textformat/tw_avio.o
+CC	fftools/textformat/tw_buffer.o
+CC	fftools/textformat/tw_stdout.o
+CC	fftools/resources/resman.o
+HOSTCC	ffbuild/bin2c_host.o
+HOSTLD	ffbuild/bin2c
+BIN2C	fftools/resources/graph.html.c
+CC	fftools/resources/graph.html.o
+SED	fftools/resources/graph.css.min
+BIN2C	fftools/resources/graph.css.c
+CC	fftools/resources/graph.css.o
+CC	fftools/cmdutils.o
+CC	fftools/opt_common.o
+CC	fftools/ffmpeg.o
+LD	ffmpeg_g
+CP	ffmpeg
+STRIP	ffmpeg
+skipping strip ffmpeg
+rm fftools/resources/graph.css.min fftools/resources/graph.html.c fftools/resources/graph.css.c
++ exit 0
+Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.dNbN64
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ /bin/rm -rf /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm
++ /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm
++ cd ffmpeg-8.0.1
++ export AR=llvm-ar RANLIB=llvm-ranlib
++ AR=llvm-ar
++ RANLIB=llvm-ranlib
++ export CC=armv7l-tizen-linux-gnueabi-clang CXX=armv7l-tizen-linux-gnueabi-clang++
++ CC=armv7l-tizen-linux-gnueabi-clang
++ CXX=armv7l-tizen-linux-gnueabi-clang++
++ rm -rf /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm
++ /emul/usr/bin/make -j1 VERBOSE=1 DESTDIR=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm INSTALL_ROOT=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm install
+INSTALL	libavfilter/libavfilter.so
+STRIP	install-libavfilter-shared
+skipping strip /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavfilter.so.11.4.100
+INSTALL	libavformat/libavformat.so
+STRIP	install-libavformat-shared
+skipping strip /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavformat.so.62.3.100
+INSTALL	libavcodec/libavcodec.so
+STRIP	install-libavcodec-shared
+skipping strip /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavcodec.so.62.11.100
+INSTALL	libswresample/libswresample.so
+STRIP	install-libswresample-shared
+skipping strip /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libswresample.so.6.1.100
+INSTALL	libswscale/libswscale.so
+STRIP	install-libswscale-shared
+skipping strip /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libswscale.so.9.1.100
+INSTALL	libavutil/libavutil.so
+STRIP	install-libavutil-shared
+skipping strip /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavutil.so.60.8.100
+BIN2C	fftools/resources/graph.html.c
+CC	fftools/resources/graph.html.o
+SED	fftools/resources/graph.css.min
+BIN2C	fftools/resources/graph.css.c
+CC	fftools/resources/graph.css.o
+LD	ffmpeg_g
+CP	ffmpeg
+STRIP	ffmpeg
+skipping strip ffmpeg
+INSTALL	install-progs-yes
+INSTALL	ffmpeg
+INSTALL	presets/libvpx-1080p.ffpreset
+INSTALL	presets/libvpx-1080p50_60.ffpreset
+INSTALL	presets/libvpx-360p.ffpreset
+INSTALL	presets/libvpx-720p.ffpreset
+INSTALL	presets/libvpx-720p50_60.ffpreset
+INSTALL	doc/ffprobe.xsd
+INSTALL	doc/examples/avio_http_serve_files.c
+INSTALL	doc/examples/avio_list_dir.c
+INSTALL	doc/examples/avio_read_callback.c
+INSTALL	doc/examples/decode_audio.c
+INSTALL	doc/examples/decode_filter_audio.c
+INSTALL	doc/examples/decode_filter_video.c
+INSTALL	doc/examples/decode_video.c
+INSTALL	doc/examples/demux_decode.c
+INSTALL	doc/examples/encode_audio.c
+INSTALL	doc/examples/encode_video.c
+INSTALL	doc/examples/extract_mvs.c
+INSTALL	doc/examples/filter_audio.c
+INSTALL	doc/examples/hw_decode.c
+INSTALL	doc/examples/mux.c
+INSTALL	doc/examples/qsv_decode.c
+INSTALL	doc/examples/qsv_transcode.c
+INSTALL	doc/examples/remux.c
+INSTALL	doc/examples/resample_audio.c
+INSTALL	doc/examples/scale_video.c
+INSTALL	doc/examples/show_metadata.c
+INSTALL	doc/examples/transcode.c
+INSTALL	doc/examples/transcode_aac.c
+INSTALL	doc/examples/vaapi_encode.c
+INSTALL	doc/examples/vaapi_transcode.c
+INSTALL	doc/examples/README
+INSTALL	doc/examples/Makefile
+INSTALL	doc/examples/avio_http_serve_files.c
+INSTALL	doc/examples/avio_list_dir.c
+INSTALL	doc/examples/avio_read_callback.c
+INSTALL	doc/examples/decode_audio.c
+INSTALL	doc/examples/decode_filter_audio.c
+INSTALL	doc/examples/decode_filter_video.c
+INSTALL	doc/examples/decode_video.c
+INSTALL	doc/examples/demux_decode.c
+INSTALL	doc/examples/encode_audio.c
+INSTALL	doc/examples/encode_video.c
+INSTALL	doc/examples/extract_mvs.c
+INSTALL	doc/examples/filter_audio.c
+INSTALL	doc/examples/hw_decode.c
+INSTALL	doc/examples/mux.c
+INSTALL	doc/examples/qsv_decode.c
+INSTALL	doc/examples/qsv_transcode.c
+INSTALL	doc/examples/remux.c
+INSTALL	doc/examples/resample_audio.c
+INSTALL	doc/examples/scale_video.c
+INSTALL	doc/examples/show_metadata.c
+INSTALL	doc/examples/transcode.c
+INSTALL	doc/examples/transcode_aac.c
+INSTALL	doc/examples/vaapi_encode.c
+INSTALL	doc/examples/vaapi_transcode.c
+INSTALL	doc/examples/README
+INSTALL	doc/examples/Makefile
+INSTALL	libavfilter/avfilter.h
+INSTALL	libavfilter/buffersink.h
+INSTALL	libavfilter/buffersrc.h
+INSTALL	libavfilter/version.h
+INSTALL	libavfilter/version_major.h
+INSTALL	libavfilter/libavfilter.pc
+INSTALL	libavformat/avformat.h
+INSTALL	libavformat/avio.h
+INSTALL	libavformat/version.h
+INSTALL	libavformat/version_major.h
+INSTALL	libavformat/os_support.h
+INSTALL	libavformat/internal.h
+INSTALL	libavformat/movenc.h
+INSTALL	libavformat/movenccenc.h
+INSTALL	libavformat/cbs.h
+INSTALL	libavformat/libavformat.pc
+INSTALL	libavcodec/ac3_parser.h
+INSTALL	libavcodec/adts_parser.h
+INSTALL	libavcodec/avcodec.h
+INSTALL	libavcodec/avdct.h
+INSTALL	libavcodec/bsf.h
+INSTALL	libavcodec/cbs.h
+INSTALL	libavcodec/codec.h
+INSTALL	libavcodec/codec_desc.h
+INSTALL	libavcodec/codec_id.h
+INSTALL	libavcodec/codec_par.h
+INSTALL	libavcodec/d3d11va.h
+INSTALL	libavcodec/defs.h
+INSTALL	libavcodec/dirac.h
+INSTALL	libavcodec/dv_profile.h
+INSTALL	libavcodec/dxva2.h
+INSTALL	libavcodec/jni.h
+INSTALL	libavcodec/mediacodec.h
+INSTALL	libavcodec/packet.h
+INSTALL	libavcodec/qsv.h
+INSTALL	libavcodec/smpte_436m.h
+INSTALL	libavcodec/vdpau.h
+INSTALL	libavcodec/version.h
+INSTALL	libavcodec/version_major.h
+INSTALL	libavcodec/videotoolbox.h
+INSTALL	libavcodec/vorbis_parser.h
+INSTALL	libavcodec/packet_internal.h
+INSTALL	libavcodec/libavcodec.pc
+INSTALL	libswresample/swresample.h
+INSTALL	libswresample/version.h
+INSTALL	libswresample/version_major.h
+INSTALL	libswresample/libswresample.pc
+INSTALL	libswscale/swscale.h
+INSTALL	libswscale/version.h
+INSTALL	libswscale/version_major.h
+INSTALL	libswscale/libswscale.pc
+INSTALL	libavutil/adler32.h
+INSTALL	libavutil/aes.h
+INSTALL	libavutil/aes_ctr.h
+INSTALL	libavutil/ambient_viewing_environment.h
+INSTALL	libavutil/attributes.h
+INSTALL	libavutil/audio_fifo.h
+INSTALL	libavutil/avassert.h
+INSTALL	libavutil/avstring.h
+INSTALL	libavutil/avutil.h
+INSTALL	libavutil/base64.h
+INSTALL	libavutil/blowfish.h
+INSTALL	libavutil/bprint.h
+INSTALL	libavutil/bswap.h
+INSTALL	libavutil/buffer.h
+INSTALL	libavutil/cast5.h
+INSTALL	libavutil/camellia.h
+INSTALL	libavutil/channel_layout.h
+INSTALL	libavutil/common.h
+INSTALL	libavutil/container_fifo.h
+INSTALL	libavutil/cpu.h
+INSTALL	libavutil/crc.h
+INSTALL	libavutil/csp.h
+INSTALL	libavutil/des.h
+INSTALL	libavutil/detection_bbox.h
+INSTALL	libavutil/dict.h
+INSTALL	libavutil/display.h
+INSTALL	libavutil/dovi_meta.h
+INSTALL	libavutil/downmix_info.h
+INSTALL	libavutil/encryption_info.h
+INSTALL	libavutil/error.h
+INSTALL	libavutil/eval.h
+INSTALL	libavutil/executor.h
+INSTALL	libavutil/fifo.h
+INSTALL	libavutil/file.h
+INSTALL	libavutil/film_grain_params.h
+INSTALL	libavutil/frame.h
+INSTALL	libavutil/hash.h
+INSTALL	libavutil/hdr_dynamic_metadata.h
+INSTALL	libavutil/hdr_dynamic_vivid_metadata.h
+INSTALL	libavutil/hmac.h
+INSTALL	libavutil/hwcontext.h
+INSTALL	libavutil/hwcontext_cuda.h
+INSTALL	libavutil/hwcontext_d3d11va.h
+INSTALL	libavutil/hwcontext_d3d12va.h
+INSTALL	libavutil/hwcontext_drm.h
+INSTALL	libavutil/hwcontext_dxva2.h
+INSTALL	libavutil/hwcontext_amf.h
+INSTALL	libavutil/hwcontext_qsv.h
+INSTALL	libavutil/hwcontext_mediacodec.h
+INSTALL	libavutil/hwcontext_opencl.h
+INSTALL	libavutil/hwcontext_oh.h
+INSTALL	libavutil/hwcontext_vaapi.h
+INSTALL	libavutil/hwcontext_videotoolbox.h
+INSTALL	libavutil/hwcontext_vdpau.h
+INSTALL	libavutil/hwcontext_vulkan.h
+INSTALL	libavutil/iamf.h
+INSTALL	libavutil/imgutils.h
+INSTALL	libavutil/intfloat.h
+INSTALL	libavutil/intreadwrite.h
+INSTALL	libavutil/lfg.h
+INSTALL	libavutil/log.h
+INSTALL	libavutil/lzo.h
+INSTALL	libavutil/macros.h
+INSTALL	libavutil/mathematics.h
+INSTALL	libavutil/mastering_display_metadata.h
+INSTALL	libavutil/md5.h
+INSTALL	libavutil/mem.h
+INSTALL	libavutil/motion_vector.h
+INSTALL	libavutil/murmur3.h
+INSTALL	libavutil/opt.h
+INSTALL	libavutil/parseutils.h
+INSTALL	libavutil/pixdesc.h
+INSTALL	libavutil/pixelutils.h
+INSTALL	libavutil/pixfmt.h
+INSTALL	libavutil/random_seed.h
+INSTALL	libavutil/rc4.h
+INSTALL	libavutil/rational.h
+INSTALL	libavutil/refstruct.h
+INSTALL	libavutil/replaygain.h
+INSTALL	libavutil/ripemd.h
+INSTALL	libavutil/samplefmt.h
+INSTALL	libavutil/sha.h
+INSTALL	libavutil/sha512.h
+INSTALL	libavutil/spherical.h
+INSTALL	libavutil/stereo3d.h
+INSTALL	libavutil/tdrdi.h
+INSTALL	libavutil/threadmessage.h
+INSTALL	libavutil/time.h
+INSTALL	libavutil/timecode.h
+INSTALL	libavutil/timestamp.h
+INSTALL	libavutil/tree.h
+INSTALL	libavutil/twofish.h
+INSTALL	libavutil/uuid.h
+INSTALL	libavutil/version.h
+INSTALL	libavutil/video_enc_params.h
+INSTALL	libavutil/xtea.h
+INSTALL	libavutil/tea.h
+INSTALL	libavutil/tx.h
+INSTALL	libavutil/video_hint.h
+INSTALL	libavutil/avconfig.h
+INSTALL	libavutil/ffversion.h
+INSTALL	libavutil/libavutil.pc
+rm fftools/resources/graph.css.min
++ rm -f /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/info/dir
++ find /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm -regex '.*\.la$'
++ xargs rm -f --
++ find /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm -regex '.*\.a$'
++ xargs rm -f --
++ /usr/lib/rpm/find-debuginfo.sh -j1 --build-id-seed 8.0.1-1 --unique-debug-src-base ffmpeg-8.0.1-1.arm -S debugsourcefiles.list /home/abuild/rpmbuild/BUILD/ffmpeg-8.0.1
+/usr/lib/rpm/find-debuginfo.sh: line 392: /usr/bin/egrep: cannot execute binary file
+/usr/lib/rpm/find-debuginfo.sh: line 392: /usr/bin/egrep: cannot execute binary file
+/usr/lib/rpm/find-debuginfo.sh: line 392: /usr/bin/egrep: cannot execute binary file
+/usr/lib/rpm/find-debuginfo.sh: line 392: /usr/bin/egrep: cannot execute binary file
+/usr/lib/rpm/find-debuginfo.sh: line 392: /usr/bin/egrep: cannot execute binary file
+/usr/lib/rpm/find-debuginfo.sh: line 392: /usr/bin/egrep: cannot execute binary file
+/usr/lib/rpm/find-debuginfo.sh: line 392: /usr/bin/egrep: cannot execute binary file
++ cp /usr/lib/rpm/debug.manifest /home/abuild/rpmbuild/BUILD/ffmpeg-8.0.1/ffmpeg-debuginfo.manifest
++ cp /usr/lib/rpm/debug.manifest /home/abuild/rpmbuild/BUILD/ffmpeg-8.0.1/ffmpeg-debugsource.manifest
++ /usr/lib/rpm/check-buildroot
++ /usr/lib/rpm//brp-compress
++ /usr/lib/rpm/brp-strip-static-archive /bin/strip
++ /usr/lib/rpm/brp-python-hardlink
++ /usr/lib/rpm/tizen/find-docs.sh /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm
++ /usr/lib/rpm/tizen/find-isufiles.sh /home/abuild/rpmbuild/BUILD/ffmpeg-8.0.1/isu.list
+~/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm ~/rpmbuild/BUILD/ffmpeg-8.0.1
+~/rpmbuild/BUILD/ffmpeg-8.0.1
++ /etc/hal/rootstrap/hal-rootstrap-checker.sh /home/abuild/rpmbuild/SOURCES /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm arm
+Package: ffmpeg, Group: Multimedia/Libraries
+##########################################################################################
+# SUCCESS: hal-rootstrap-checker done                                                    #
+##########################################################################################
++ /etc/app-rootstrap/app-rootstrap-checker.sh /home/abuild/rpmbuild/SOURCES /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm arm
+Package: ffmpeg, Group: Multimedia/Libraries
+# NOTICE: Config app-rootstrap-checker.yaml skipped                                      #
+# NOTICE: Config web-plugin-rootstrap-checker.yaml skipped                               #
+##########################################################################################
+# SUCCESS: app-rootstrap-checker done                                                    #
+##########################################################################################
+Processing files: ffmpeg-debugsource-8.0.1-1.armv7l
+warning: Empty %files file /home/abuild/rpmbuild/BUILD/ffmpeg-8.0.1/debugsourcefiles.list
+Aptk: PG1hbmlmZXN0PgogPHJlcXVlc3Q+CiAgICA8ZG9tYWluIG5hbWU9Il8iLz4KIDwv
+cmVxdWVzdD4KPC9tYW5pZmVzdD4K
+
+Processing files: libavcodec-8.0.1-1.armv7l
+Aptk: PG1hbmlmZXN0PgogICAgICAgIDxyZXF1ZXN0PgogICAgICAgICAgICAgICAgPGRv
+bWFpbiBuYW1lPSJfIiAvPgogICAgICAgIDwvcmVxdWVzdD4KPC9tYW5pZmVzdD4K
+
+Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.NvaQEg
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ cd ffmpeg-8.0.1
++ LICENSEDIR=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavcodec
++ export LC_ALL=C
++ LC_ALL=C
++ export LICENSEDIR
++ /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavcodec
++ cp -pr COPYING.LGPLv2.1 /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavcodec
++ exit 0
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavcodec.so.62.11.100
+Provides: libavcodec = 8.0.1-1 libavcodec(armv7l-32) = 8.0.1-1 libavcodec.so.62 libavcodec.so.62(LIBAVCODEC_62)
+Requires(interp): /sbin/ldconfig /sbin/ldconfig
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): /sbin/ldconfig
+Requires(postun): /sbin/ldconfig
+Requires: ld-linux.so.3 ld-linux.so.3(GLIBC_2.4) libavutil.so.60 libavutil.so.60(LIBAVUTIL_60) libc.so.6 libc.so.6(GLIBC_2.34) libc.so.6(GLIBC_2.4) libc.so.6(GLIBC_2.7) libgcc_s.so.1 libgcc_s.so.1(GCC_3.5) liblzma.so.5 liblzma.so.5(XZ_5.0) libm.so.6 libm.so.6(GLIBC_2.27) libm.so.6(GLIBC_2.29) libm.so.6(GLIBC_2.35) libm.so.6(GLIBC_2.4) libpthread.so.0 rtld(GNU_HASH)
+Processing files: libavcodec-devel-8.0.1-1.armv7l
+expr: Unexpected extra input '1'
+
+/usr/lib/rpm/pkgconfigdeps.sh: line 47: [: -eq: unary operator expected
+Provides: libavcodec-devel = 8.0.1-1 libavcodec-devel(armv7l-32) = 8.0.1-1 pkgconfig(libavcodec) = 62.11.100
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libavcodec.so.62 pkgconfig(libavutil) >= 60.8.100
+Processing files: libavformat-8.0.1-1.armv7l
+Aptk: PG1hbmlmZXN0PgogICAgICAgIDxyZXF1ZXN0PgogICAgICAgICAgICAgICAgPGRv
+bWFpbiBuYW1lPSJfIiAvPgogICAgICAgIDwvcmVxdWVzdD4KPC9tYW5pZmVzdD4K
+
+Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.VrXWA5
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ cd ffmpeg-8.0.1
++ LICENSEDIR=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavformat
++ export LC_ALL=C
++ LC_ALL=C
++ export LICENSEDIR
++ /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavformat
++ cp -pr COPYING.LGPLv2.1 /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavformat
++ exit 0
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavformat.so.62.3.100
+Provides: libavformat = 8.0.1-1 libavformat(armv7l-32) = 8.0.1-1 libavformat.so.62 libavformat.so.62(LIBAVFORMAT_62)
+Requires(interp): /sbin/ldconfig /sbin/ldconfig
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): /sbin/ldconfig
+Requires(postun): /sbin/ldconfig
+Requires: ld-linux.so.3 ld-linux.so.3(GLIBC_2.4) libavcodec.so.62 libavcodec.so.62(LIBAVCODEC_62) libavutil.so.60 libavutil.so.60(LIBAVUTIL_60) libc.so.6 libc.so.6(GLIBC_2.33) libc.so.6(GLIBC_2.4) libc.so.6(GLIBC_2.7) libgcc_s.so.1 libgcc_s.so.1(GCC_3.5) libm.so.6 libm.so.6(GLIBC_2.35) libm.so.6(GLIBC_2.4) libpthread.so.0 rtld(GNU_HASH)
+Processing files: libavformat-devel-8.0.1-1.armv7l
+expr: Unexpected extra input '1'
+
+/usr/lib/rpm/pkgconfigdeps.sh: line 47: [: -eq: unary operator expected
+Provides: libavformat-devel = 8.0.1-1 libavformat-devel(armv7l-32) = 8.0.1-1 pkgconfig(libavformat) = 62.3.100
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libavformat.so.62 pkgconfig(libavcodec) >= 62.11.100 pkgconfig(libavutil) >= 60.8.100
+Processing files: libavutil-8.0.1-1.armv7l
+Aptk: PG1hbmlmZXN0PgogICAgICAgIDxyZXF1ZXN0PgogICAgICAgICAgICAgICAgPGRv
+bWFpbiBuYW1lPSJfIiAvPgogICAgICAgIDwvcmVxdWVzdD4KPC9tYW5pZmVzdD4K
+
+Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.m3bAP0
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ cd ffmpeg-8.0.1
++ LICENSEDIR=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavutil
++ export LC_ALL=C
++ LC_ALL=C
++ export LICENSEDIR
++ /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavutil
++ cp -pr COPYING.LGPLv2.1 /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavutil
++ exit 0
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavutil.so.60.8.100
+Provides: libavutil = 8.0.1-1 libavutil(armv7l-32) = 8.0.1-1 libavutil.so.60 libavutil.so.60(LIBAVUTIL_60)
+Requires(interp): /sbin/ldconfig /sbin/ldconfig
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): /sbin/ldconfig
+Requires(postun): /sbin/ldconfig
+Requires: ld-linux.so.3 ld-linux.so.3(GLIBC_2.4) libc.so.6 libc.so.6(GLIBC_2.16) libc.so.6(GLIBC_2.17) libc.so.6(GLIBC_2.28) libc.so.6(GLIBC_2.33) libc.so.6(GLIBC_2.34) libc.so.6(GLIBC_2.4) libc.so.6(GLIBC_2.6) libc.so.6(GLIBC_2.7) libgcc_s.so.1 libgcc_s.so.1(GCC_3.5) libm.so.6 libm.so.6(GLIBC_2.29) libm.so.6(GLIBC_2.35) libm.so.6(GLIBC_2.38) libm.so.6(GLIBC_2.4) libpthread.so.0 rtld(GNU_HASH)
+Processing files: libavutil-devel-8.0.1-1.armv7l
+expr: Unexpected extra input '1'
+
+/usr/lib/rpm/pkgconfigdeps.sh: line 47: [: -eq: unary operator expected
+Provides: libavutil-devel = 8.0.1-1 libavutil-devel(armv7l-32) = 8.0.1-1 pkgconfig(libavutil) = 60.8.100
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libavutil.so.60
+Processing files: libavfilter-8.0.1-1.armv7l
+Aptk: PG1hbmlmZXN0PgogICAgICAgIDxyZXF1ZXN0PgogICAgICAgICAgICAgICAgPGRv
+bWFpbiBuYW1lPSJfIiAvPgogICAgICAgIDwvcmVxdWVzdD4KPC9tYW5pZmVzdD4K
+
+Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.Ary18x
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ cd ffmpeg-8.0.1
++ LICENSEDIR=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavfilter
++ export LC_ALL=C
++ LC_ALL=C
++ export LICENSEDIR
++ /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavfilter
++ cp -pr COPYING.LGPLv2.1 /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libavfilter
++ exit 0
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libavfilter.so.11.4.100
+Provides: libavfilter = 8.0.1-1 libavfilter(armv7l-32) = 8.0.1-1 libavfilter.so.11 libavfilter.so.11(LIBAVFILTER_11)
+Requires(interp): /sbin/ldconfig /sbin/ldconfig
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): /sbin/ldconfig
+Requires(postun): /sbin/ldconfig
+Requires: ld-linux.so.3 ld-linux.so.3(GLIBC_2.4) libavutil.so.60 libavutil.so.60(LIBAVUTIL_60) libc.so.6 libc.so.6(GLIBC_2.4) libgcc_s.so.1 libgcc_s.so.1(GCC_3.5) libm.so.6 libm.so.6(GLIBC_2.29) libm.so.6(GLIBC_2.4) libpthread.so.0 libswresample.so.6 libswresample.so.6(LIBSWRESAMPLE_6) libswscale.so.9 libswscale.so.9(LIBSWSCALE_9) rtld(GNU_HASH)
+Processing files: libavfilter-devel-8.0.1-1.armv7l
+expr: Unexpected extra input '1'
+
+/usr/lib/rpm/pkgconfigdeps.sh: line 47: [: -eq: unary operator expected
+Provides: libavfilter-devel = 8.0.1-1 libavfilter-devel(armv7l-32) = 8.0.1-1 pkgconfig(libavfilter) = 11.4.100
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libavfilter.so.11 pkgconfig(libavutil) >= 60.8.100 pkgconfig(libswresample) >= 6.1.100 pkgconfig(libswscale) >= 9.1.100
+Processing files: libswscale-8.0.1-1.armv7l
+Aptk: PG1hbmlmZXN0PgogICAgICAgIDxyZXF1ZXN0PgogICAgICAgICAgICAgICAgPGRv
+bWFpbiBuYW1lPSJfIiAvPgogICAgICAgIDwvcmVxdWVzdD4KPC9tYW5pZmVzdD4K
+
+Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.nccmXt
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ cd ffmpeg-8.0.1
++ LICENSEDIR=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libswscale
++ export LC_ALL=C
++ LC_ALL=C
++ export LICENSEDIR
++ /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libswscale
++ cp -pr COPYING.LGPLv2.1 /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libswscale
++ exit 0
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libswscale.so.9.1.100
+Provides: libswscale = 8.0.1-1 libswscale(armv7l-32) = 8.0.1-1 libswscale.so.9 libswscale.so.9(LIBSWSCALE_9)
+Requires(interp): /sbin/ldconfig /sbin/ldconfig
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): /sbin/ldconfig
+Requires(postun): /sbin/ldconfig
+Requires: ld-linux.so.3 ld-linux.so.3(GLIBC_2.4) libavutil.so.60 libavutil.so.60(LIBAVUTIL_60) libc.so.6 libc.so.6(GLIBC_2.34) libc.so.6(GLIBC_2.4) libgcc_s.so.1 libgcc_s.so.1(GCC_3.5) libm.so.6 libm.so.6(GLIBC_2.27) libm.so.6(GLIBC_2.29) libm.so.6(GLIBC_2.4) libpthread.so.0 rtld(GNU_HASH)
+Processing files: libswscale-devel-8.0.1-1.armv7l
+expr: Unexpected extra input '1'
+
+/usr/lib/rpm/pkgconfigdeps.sh: line 47: [: -eq: unary operator expected
+Provides: libswscale-devel = 8.0.1-1 libswscale-devel(armv7l-32) = 8.0.1-1 pkgconfig(libswscale) = 9.1.100
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libswscale.so.9 pkgconfig(libavutil) >= 60.8.100
+Processing files: libswresample-8.0.1-1.armv7l
+Aptk: PG1hbmlmZXN0PgoJPHJlcXVlc3Q+CgkJPGRvbWFpbiBuYW1lPSJfIiAvPgoJPC9y
+ZXF1ZXN0Pgo8L21hbmlmZXN0Pgo=
+
+Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.OBUveV
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ cd ffmpeg-8.0.1
++ LICENSEDIR=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libswresample
++ export LC_ALL=C
++ LC_ALL=C
++ export LICENSEDIR
++ /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libswresample
++ cp -pr COPYING.LGPLv2.1 /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/libswresample
++ exit 0
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/lib/libswresample.so.6.1.100
+Provides: libswresample = 8.0.1-1 libswresample(armv7l-32) = 8.0.1-1 libswresample.so.6 libswresample.so.6(LIBSWRESAMPLE_6)
+Requires(interp): /sbin/ldconfig /sbin/ldconfig
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): /sbin/ldconfig
+Requires(postun): /sbin/ldconfig
+Requires: ld-linux.so.3 ld-linux.so.3(GLIBC_2.4) libavutil.so.60 libavutil.so.60(LIBAVUTIL_60) libc.so.6 libc.so.6(GLIBC_2.4) libgcc_s.so.1 libgcc_s.so.1(GCC_3.5) libm.so.6 libm.so.6(GLIBC_2.29) libm.so.6(GLIBC_2.4) libpthread.so.0 rtld(GNU_HASH)
+Processing files: libswresample-devel-8.0.1-1.armv7l
+expr: Unexpected extra input '1'
+
+/usr/lib/rpm/pkgconfigdeps.sh: line 47: [: -eq: unary operator expected
+Provides: libswresample-devel = 8.0.1-1 libswresample-devel(armv7l-32) = 8.0.1-1 pkgconfig(libswresample) = 6.1.100
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libswresample.so.6 pkgconfig(libavutil) >= 60.8.100
+Processing files: doc-8.0.1-1.armv7l
+Provides: doc = 8.0.1-1 doc(armv7l-32) = 8.0.1-1
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Processing files: ffmpeg-tool-8.0.1-1.armv7l
+Aptk: PG1hbmlmZXN0PgogICAgICAgIDxyZXF1ZXN0PgogICAgICAgICAgICAgICAgPGRv
+bWFpbiBuYW1lPSJfIiAvPgogICAgICAgIDwvcmVxdWVzdD4KPC9tYW5pZmVzdD4K
+
+Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.salIUX
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ cd ffmpeg-8.0.1
++ LICENSEDIR=/home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/ffmpeg-tool
++ export LC_ALL=C
++ LC_ALL=C
++ export LICENSEDIR
++ /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/ffmpeg-tool
++ cp -pr COPYING.LGPLv2.1 /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/share/licenses/ffmpeg-tool
++ exit 0
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm/usr/bin/ffmpeg
+Provides: ffmpeg-tool = 8.0.1-1 ffmpeg-tool(armv7l-32) = 8.0.1-1
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: ld-linux.so.3 ld-linux.so.3(GLIBC_2.4) libavcodec.so.62 libavcodec.so.62(LIBAVCODEC_62) libavfilter.so.11 libavfilter.so.11(LIBAVFILTER_11) libavformat.so.62 libavformat.so.62(LIBAVFORMAT_62) libavutil.so.60 libavutil.so.60(LIBAVUTIL_60) libc.so.6 libc.so.6(GLIBC_2.34) libc.so.6(GLIBC_2.4) libc.so.6(GLIBC_2.7) libgcc_s.so.1 libgcc_s.so.1(GCC_3.5) libm.so.6 libm.so.6(GLIBC_2.29) libm.so.6(GLIBC_2.4) libpthread.so.0 libswresample.so.6 libswresample.so.6(LIBSWRESAMPLE_6) libswscale.so.9 libswscale.so.9(LIBSWSCALE_9) rtld(GNU_HASH)
+Checking for unpackaged file(s): /usr/lib/rpm/check-files /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm
+Wrote: /home/abuild/rpmbuild/SRPMS/ffmpeg-8.0.1-1.src.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/ffmpeg-debugsource-8.0.1-1.armv7l.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavcodec-8.0.1-1.armv7l.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavcodec-devel-8.0.1-1.armv7l.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavformat-8.0.1-1.armv7l.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavformat-devel-8.0.1-1.armv7l.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavutil-8.0.1-1.armv7l.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavutil-devel-8.0.1-1.armv7l.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavfilter-8.0.1-1.armv7l.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libavfilter-devel-8.0.1-1.armv7l.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libswscale-8.0.1-1.armv7l.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libswscale-devel-8.0.1-1.armv7l.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libswresample-8.0.1-1.armv7l.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libswresample-devel-8.0.1-1.armv7l.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/doc-8.0.1-1.armv7l.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/ffmpeg-tool-8.0.1-1.armv7l.rpm
+Executing(%clean): /bin/sh -e /var/tmp/rpm-tmp.b1e0ZD
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ /bin/rm -rf /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm
++ cd ffmpeg-8.0.1
++ /bin/rm -rf /home/abuild/rpmbuild/BUILDROOT/ffmpeg-8.0.1-1.arm
++ exit 0
