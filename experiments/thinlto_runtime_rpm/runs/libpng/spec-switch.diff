@@ -1,0 +1,21 @@
+--- original/libpng.spec
++++ paired/libpng.spec
+@@ -41,11 +41,17 @@
+ cp %{SOURCE1001} .
+ 
+ %build
++export LDFLAGS="$LDFLAGS -Wl,--thinlto-jobs=1"
++%if 0%{?thinlto_experiment}
++export CFLAGS="$CFLAGS -flto=thin"
++export CXXFLAGS="$CXXFLAGS -flto=thin"
++export LDFLAGS="$LDFLAGS -flto=thin"
++%endif
+ %ifarch %{arm}
+ CFLAGS="$CFLAGS -D_ARCH_ARM_ -mfpu=neon"
+ %endif
+ 
+-%cmake . -DPNG_STATIC=OFF \
++%cmake . -DCMAKE_TOOLCHAIN_FILE=/home/abuild/rpmbuild/SOURCES/armv7l-toolchain.cmake -DPNG_STATIC=OFF \
+          -DSKIP_INSTALL_PROGRAMS=ON \
+          -DSKIP_INSTALL_EXPORT=ON \
+ %ifarch %{arm}

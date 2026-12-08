@@ -1,0 +1,110 @@
+{
+  "exit_code": 0,
+  "files": [
+    {
+      "name": "backend-diagnostic.so",
+      "bytes": 978880
+    },
+    {
+      "name": "backend-diagnostic.so.0.0.preopt.bc",
+      "bytes": 1544
+    },
+    {
+      "name": "backend-diagnostic.so.0.2.internalize.bc",
+      "bytes": 1544
+    },
+    {
+      "name": "backend-diagnostic.so.index.bc",
+      "bytes": 26688
+    },
+    {
+      "name": "backend-diagnostic.so.index.dot",
+      "bytes": 254065
+    },
+    {
+      "name": "backend-diagnostic.so.resolution.txt",
+      "bytes": 53918
+    }
+  ],
+  "index_bc_count": 1,
+  "backend_object_count": 18,
+  "cache": [
+    {
+      "name": "llvmcache-1818B2E623357F59D63B19D9466CBB9137205648",
+      "bytes": 217432
+    },
+    {
+      "name": "llvmcache-1CE5D0C8F30B478CA16FC3E52AFBB7E19AA49FFB",
+      "bytes": 25180
+    },
+    {
+      "name": "llvmcache-30A21A484951378632DB3AEDF7E6E5B632B72C73",
+      "bytes": 22328
+    },
+    {
+      "name": "llvmcache-5B66C2AE2370C813CE42C1643CE671B675319042",
+      "bytes": 183592
+    },
+    {
+      "name": "llvmcache-5F84A81CDC1C157045974C75D52AC2F509C7F084",
+      "bytes": 17020
+    },
+    {
+      "name": "llvmcache-618473565CC1E8A041CFD011AD132A951AB2F976",
+      "bytes": 21500
+    },
+    {
+      "name": "llvmcache-66BB7DC6A7F8671B01F8A7D5F7FFE0A04FF52565",
+      "bytes": 47376
+    },
+    {
+      "name": "llvmcache-7D2AAA4A33A734650E9F5BA850A8F44CF569C76C",
+      "bytes": 23316
+    },
+    {
+      "name": "llvmcache-8C0B52F9E7127F271CB5AC3FEE7B2898E0312B97",
+      "bytes": 178196
+    },
+    {
+      "name": "llvmcache-92B87657647D2335CF042495139F2CC90F4A3906",
+      "bytes": 106792
+    },
+    {
+      "name": "llvmcache-B77C471EF197B97D1F3172A3829ED833B0112AFE",
+      "bytes": 218032
+    },
+    {
+      "name": "llvmcache-C0360072A5D7BFC1A10DA7CEF27D4605E9830992",
+      "bytes": 154364
+    },
+    {
+      "name": "llvmcache-C1517EB5A4C52711DF8221C4CE08674464ADAF6E",
+      "bytes": 85176
+    },
+    {
+      "name": "llvmcache-CF2B086E1A30715451971160284E89941BF69D02",
+      "bytes": 28996
+    },
+    {
+      "name": "llvmcache-D25FEFFAC71F257BD764759EEDBDEE51CADB0B1B",
+      "bytes": 166208
+    },
+    {
+      "name": "llvmcache-DF9615FE848C4E128D808C7F2399B2BCB031D097",
+      "bytes": 54128
+    },
+    {
+      "name": "llvmcache-FEEB894712D2651FB65EA5E059F469D0544644F5",
+      "bytes": 138396
+    },
+    {
+      "name": "llvmcache-FF13D72D218E46A3A56843DB2A373B0BE4E7923C",
+      "bytes": 29360
+    },
+    {
+      "name": "llvmcache.timestamp",
+      "bytes": 0
+    }
+  ],
+  "diagnostic_only": true
+}

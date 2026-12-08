@@ -1,0 +1,14 @@
+{
+  "package": "libpng",
+  "variant": "thinlto",
+  "root": "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0",
+  "original_spec_sha256": "d075f8976810d69bf31c565793a9a0208bed4acf047e17b8e54ddf4427a8ea62",
+  "paired_spec_sha256": "3a3c466da45c3d498dcc8ee314b149fcbb0134dcc85379b2b3cdc21127c6a944",
+  "sources_sha256": {
+    "3cbf7ef-to-980fc9b.diff": "a9401f837d00e61c0f20169b25094f757d7affb778a19dce1227304ab4cff40e",
+    "libpng-1.6.44.tar.bz2": "1d4a54e4baf1936d750532d70e516cd95d34e4dffacfaf6d08f3104a66eb3f74",
+    "libpng.manifest": "fb0fb6cb1bb1797b22de7824aacb4e577b0dfd7da460dfe4875d1bd61e3f688d",
+    "libpng.spec": "3a3c466da45c3d498dcc8ee314b149fcbb0134dcc85379b2b3cdc21127c6a944",
+    "armv7l-toolchain.cmake": "11145f492142fd2995cfcec4d7a31eb36b99841724ec632285b83f3fcf2c7ae0"
+  }
+}

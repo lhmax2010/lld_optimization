@@ -1,0 +1,36 @@
+{
+  "package": "libwebp",
+  "variant": "thinlto",
+  "exit_code": 0,
+  "elapsed_seconds": 26.998241816999325,
+  "peak_process_tree_rss_sum_bytes": 190033920,
+  "peak_process_count": 12,
+  "rss_note": "0.1s sampled process-tree sum; shared pages double counted and short peaks may be missed",
+  "rpms": [
+    {
+      "path": "rpmbuild/RPMS/armv7l/libwebp-1.4.0-1.1.armv7l.rpm",
+      "bytes": 999920,
+      "sha256": "69802a74c0b17a39d72efbba3ccef756a0518f78053294026eadbe7d613a5115"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libwebp-debugsource-1.4.0-1.1.armv7l.rpm",
+      "bytes": 6728,
+      "sha256": "e82ec1f43e1ad086f594ac5d35bebd4865a9b6afb38949f02c7f689dc4976635"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libwebp-devel-1.4.0-1.1.armv7l.rpm",
+      "bytes": 35672,
+      "sha256": "364a66e91977127c6b90f49d99a5dc8e97c4aedad22c744045fbe3295ce8c6eb"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libwebp-doc-1.4.0-1.1.armv7l.rpm",
+      "bytes": 24444,
+      "sha256": "aa846a2fd230d81c3dd426b602d520ce4bf6300e0bc52b8caed520003951e899"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libwebp-tools-1.4.0-1.1.armv7l.rpm",
+      "bytes": 188824,
+      "sha256": "4eb74d697adeb30365e88504dc49114fe97ec17131e15d32c3bf383c379c1cb5"
+    }
+  ]
+}

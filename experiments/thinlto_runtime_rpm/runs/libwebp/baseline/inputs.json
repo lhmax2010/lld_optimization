@@ -1,0 +1,12 @@
+{
+  "package": "libwebp",
+  "variant": "baseline",
+  "root": "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0",
+  "original_spec_sha256": "ab7f5d0e7ec42d3c57e379bcefafe68c6d980019f6649c2b0f4d7a2d8db98a2d",
+  "paired_spec_sha256": "066aab95fde446c054f49e229388ae8648d669cc5922f688ddb389c2c1a377f5",
+  "sources_sha256": {
+    "libwebp-1.4.0.tar.gz": "c3f82900f728bbdc9cfae7c743aaf191095ff6b41dc33ba59836f3c53b0c12c8",
+    "libwebp.manifest": "25c5b01b6492afe6951335c84043667e56499570744d5d598d355d35726edd55",
+    "libwebp.spec": "066aab95fde446c054f49e229388ae8648d669cc5922f688ddb389c2c1a377f5"
+  }
+}

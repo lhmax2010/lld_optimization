@@ -1,0 +1,1117 @@
+{
+  "libpng": {
+    "main_rpm": {
+      "baseline_bytes": 247944,
+      "thinlto_bytes": 289896,
+      "delta_bytes": 41952,
+      "delta_percent": 16.92
+    },
+    "main_elf": {
+      "ARM_exidx_a": "2584",
+      "ARM_exidx_b": "2336",
+      "ARM_exidx_delta": "-248",
+      "ARM_extab_a": "192",
+      "ARM_extab_b": "276",
+      "ARM_extab_delta": "84",
+      "added_exports": "0",
+      "arch": "EM_ARM",
+      "bytes_a": "688548",
+      "bytes_b": "978880",
+      "bytes_delta": "290332",
+      "data_rel_ro_a": "40",
+      "data_rel_ro_b": "40",
+      "data_rel_ro_delta": "0",
+      "elf": "usr/lib/libpng16.so.16.44.0",
+      "execstack_equal": "True",
+      "exports_equal": "True",
+      "load_a": "127440",
+      "load_b": "132152",
+      "machine_equal": "True",
+      "needed_equal": "True",
+      "package": "libpng",
+      "relro_equal": "True",
+      "removed_exports": "0",
+      "rodata_a": "14147",
+      "rodata_b": "14131",
+      "rodata_delta": "-16",
+      "rpm": "libpng-1.6.44-0.armv7l.rpm",
+      "sha256_a": "64239077ca7d170d369507bc258e3b478644e7404be0c8cb6276f1630a79f94d",
+      "sha256_b": "337430ddf6d75c3293d83fb1bfb58820a08793e0002fe901777beb3720ed0223",
+      "soname_equal": "True",
+      "status": "PAIRED",
+      "text_a": "91812",
+      "text_b": "97516",
+      "text_delta": "5704",
+      "textrel_equal": "True",
+      "wx_equal": "True"
+    },
+    "all_elf_abi_security_equal": true,
+    "all_elf_count": 1,
+    "ehabi_readelf": [
+      {
+        "elf": "usr/lib/libpng16.so.16.44.0",
+        "variant": "baseline",
+        "exit_code": 0,
+        "cantunwind_count": 61,
+        "unwind_entry_lines": 323
+      },
+      {
+        "elf": "usr/lib/libpng16.so.16.44.0",
+        "variant": "thinlto",
+        "exit_code": 0,
+        "cantunwind_count": 56,
+        "unwind_entry_lines": 292
+      }
+    ],
+    "build": {
+      "baseline": {
+        "package": "libpng",
+        "variant": "baseline",
+        "exit_code": 0,
+        "elapsed_seconds": 8.169800011000007,
+        "peak_process_tree_rss_sum_bytes": 169664512,
+        "peak_process_count": 12,
+        "rss_note": "0.1s sampled process-tree sum; shared pages double counted and short peaks may be missed",
+        "rpms": [
+          {
+            "path": "rpmbuild/RPMS/armv7l/libpng-1.6.44-0.armv7l.rpm",
+            "bytes": 247944,
+            "sha256": "002a454d4fa74e5b2c9dc3e75ea995675d2e50744ab243e2b15221666c0a0036"
+          },
+          {
+            "path": "rpmbuild/RPMS/armv7l/libpng-debugsource-1.6.44-0.armv7l.rpm",
+            "bytes": 6708,
+            "sha256": "00c26daaacc14e1c56ffdac333849d3b4605a94ee7b31567c3a0b1f0e90361bf"
+          },
+          {
+            "path": "rpmbuild/RPMS/armv7l/libpng-devel-1.6.44-0.armv7l.rpm",
+            "bytes": 54472,
+            "sha256": "f4095961ccd39d5a9cecf9e98cf7df21b485fcec2dbc2b7c62dd6e02207d32f7"
+          }
+        ]
+      },
+      "thinlto": {
+        "package": "libpng",
+        "variant": "thinlto",
+        "exit_code": 0,
+        "elapsed_seconds": 11.554972994999844,
+        "peak_process_tree_rss_sum_bytes": 190529536,
+        "peak_process_count": 12,
+        "rss_note": "0.1s sampled process-tree sum; shared pages double counted and short peaks may be missed",
+        "rpms": [
+          {
+            "path": "rpmbuild/RPMS/armv7l/libpng-1.6.44-0.armv7l.rpm",
+            "bytes": 289896,
+            "sha256": "179d8c6e73d4a30a8a2e94408538086602b69e2929bcb3624f50c60f3546c278"
+          },
+          {
+            "path": "rpmbuild/RPMS/armv7l/libpng-debugsource-1.6.44-0.armv7l.rpm",
+            "bytes": 6708,
+            "sha256": "00c26daaacc14e1c56ffdac333849d3b4605a94ee7b31567c3a0b1f0e90361bf"
+          },
+          {
+            "path": "rpmbuild/RPMS/armv7l/libpng-devel-1.6.44-0.armv7l.rpm",
+            "bytes": 54476,
+            "sha256": "295bf28dd837ca6552c44f72294ba8742620498cedc3abdf964a4c43080cd04d"
+          }
+        ]
+      }
+    },
+    "backend": {
+      "exit_code": 0,
+      "files": [
+        {
+          "name": "backend-diagnostic.so",
+          "bytes": 978880
+        },
+        {
+          "name": "backend-diagnostic.so.0.0.preopt.bc",
+          "bytes": 1544
+        },
+        {
+          "name": "backend-diagnostic.so.0.2.internalize.bc",
+          "bytes": 1544
+        },
+        {
+          "name": "backend-diagnostic.so.index.bc",
+          "bytes": 26688
+        },
+        {
+          "name": "backend-diagnostic.so.index.dot",
+          "bytes": 254065
+        },
+        {
+          "name": "backend-diagnostic.so.resolution.txt",
+          "bytes": 53918
+        }
+      ],
+      "index_bc_count": 1,
+      "backend_object_count": 18,
+      "cache": [
+        {
+          "name": "llvmcache-1818B2E623357F59D63B19D9466CBB9137205648",
+          "bytes": 217432
+        },
+        {
+          "name": "llvmcache-1CE5D0C8F30B478CA16FC3E52AFBB7E19AA49FFB",
+          "bytes": 25180
+        },
+        {
+          "name": "llvmcache-30A21A484951378632DB3AEDF7E6E5B632B72C73",
+          "bytes": 22328
+        },
+        {
+          "name": "llvmcache-5B66C2AE2370C813CE42C1643CE671B675319042",
+          "bytes": 183592
+        },
+        {
+          "name": "llvmcache-5F84A81CDC1C157045974C75D52AC2F509C7F084",
+          "bytes": 17020
+        },
+        {
+          "name": "llvmcache-618473565CC1E8A041CFD011AD132A951AB2F976",
+          "bytes": 21500
+        },
+        {
+          "name": "llvmcache-66BB7DC6A7F8671B01F8A7D5F7FFE0A04FF52565",
+          "bytes": 47376
+        },
+        {
+          "name": "llvmcache-7D2AAA4A33A734650E9F5BA850A8F44CF569C76C",
+          "bytes": 23316
+        },
+        {
+          "name": "llvmcache-8C0B52F9E7127F271CB5AC3FEE7B2898E0312B97",
+          "bytes": 178196
+        },
+        {
+          "name": "llvmcache-92B87657647D2335CF042495139F2CC90F4A3906",
+          "bytes": 106792
+        },
+        {
+          "name": "llvmcache-B77C471EF197B97D1F3172A3829ED833B0112AFE",
+          "bytes": 218032
+        },
+        {
+          "name": "llvmcache-C0360072A5D7BFC1A10DA7CEF27D4605E9830992",
+          "bytes": 154364
+        },
+        {
+          "name": "llvmcache-C1517EB5A4C52711DF8221C4CE08674464ADAF6E",
+          "bytes": 85176
+        },
+        {
+          "name": "llvmcache-CF2B086E1A30715451971160284E89941BF69D02",
+          "bytes": 28996
+        },
+        {
+          "name": "llvmcache-D25FEFFAC71F257BD764759EEDBDEE51CADB0B1B",
+          "bytes": 166208
+        },
+        {
+          "name": "llvmcache-DF9615FE848C4E128D808C7F2399B2BCB031D097",
+          "bytes": 54128
+        },
+        {
+          "name": "llvmcache-FEEB894712D2651FB65EA5E059F469D0544644F5",
+          "bytes": 138396
+        },
+        {
+          "name": "llvmcache-FF13D72D218E46A3A56843DB2A373B0BE4E7923C",
+          "bytes": 29360
+        },
+        {
+          "name": "llvmcache.timestamp",
+          "bytes": 0
+        }
+      ],
+      "diagnostic_only": true
+    }
+  },
+  "json-c": {
+    "main_rpm": {
+      "baseline_bytes": 77408,
+      "thinlto_bytes": 82280,
+      "delta_bytes": 4872,
+      "delta_percent": 6.29
+    },
+    "main_elf": {
+      "ARM_exidx_a": "1032",
+      "ARM_exidx_b": "920",
+      "ARM_exidx_delta": "-112",
+      "ARM_extab_a": "120",
+      "ARM_extab_b": "108",
+      "ARM_extab_delta": "-12",
+      "added_exports": "0",
+      "arch": "EM_ARM",
+      "bytes_a": "205544",
+      "bytes_b": "224772",
+      "bytes_delta": "19228",
+      "data_rel_ro_a": "412",
+      "data_rel_ro_b": "412",
+      "data_rel_ro_delta": "0",
+      "elf": "usr/lib/libjson-c.so.5.4.0",
+      "execstack_equal": "True",
+      "exports_equal": "True",
+      "load_a": "40568",
+      "load_b": "40652",
+      "machine_equal": "True",
+      "needed_equal": "True",
+      "package": "json-c",
+      "relro_equal": "True",
+      "removed_exports": "0",
+      "rodata_a": "5158",
+      "rodata_b": "5158",
+      "rodata_delta": "0",
+      "rpm": "libjson-0.18-0.armv7l.rpm",
+      "sha256_a": "d745bce1ea4a331ab3e3ae56dc9722154cd47d9097c3ebee4f3d259d8bbc764a",
+      "sha256_b": "b5f5db7cbade856d7cea62ae205a78cbdf293b96296a70105e133bccb8299c38",
+      "soname_equal": "True",
+      "status": "PAIRED",
+      "text_a": "22156",
+      "text_b": "22108",
+      "text_delta": "-48",
+      "textrel_equal": "True",
+      "wx_equal": "True"
+    },
+    "all_elf_abi_security_equal": true,
+    "all_elf_count": 1,
+    "ehabi_readelf": [
+      {
+        "elf": "usr/lib/libjson-c.so.5.4.0",
+        "variant": "baseline",
+        "exit_code": 0,
+        "cantunwind_count": 30,
+        "unwind_entry_lines": 129
+      },
+      {
+        "elf": "usr/lib/libjson-c.so.5.4.0",
+        "variant": "thinlto",
+        "exit_code": 0,
+        "cantunwind_count": 33,
+        "unwind_entry_lines": 115
+      }
+    ],
+    "build": {
+      "baseline": {
+        "package": "json-c",
+        "variant": "baseline",
+        "exit_code": 0,
+        "elapsed_seconds": 22.981971737000094,
+        "peak_process_tree_rss_sum_bytes": 171700224,
+        "peak_process_count": 12,
+        "rss_note": "0.1s sampled process-tree sum; shared pages double counted and short peaks may be missed",
+        "rpms": [
+          {
+            "path": "rpmbuild/RPMS/armv7l/json-c-debugsource-0.18-0.armv7l.rpm",
+            "bytes": 6696,
+            "sha256": "e91ba5f7d1a3a29c2ff215a2d4dedc49f5e2623361e3ed41a45e45233bbda6f9"
+          },
+          {
+            "path": "rpmbuild/RPMS/armv7l/libjson-0.18-0.armv7l.rpm",
+            "bytes": 77408,
+            "sha256": "99a74435d7e31c03192ebcf0d1ab28446bb5cf8b39f2d9e2ff3031673c9ac348"
+          },
+          {
+            "path": "rpmbuild/RPMS/armv7l/libjson-devel-0.18-0.armv7l.rpm",
+            "bytes": 35504,
+            "sha256": "c67c3089b8421b0351f7ef7f2691a2412338f0771cd64fc6ae86561b08b01187"
+          }
+        ]
+      },
+      "thinlto": {
+        "package": "json-c",
+        "variant": "thinlto",
+        "exit_code": 0,
+        "elapsed_seconds": 16.299203413000214,
+        "peak_process_tree_rss_sum_bytes": 185446400,
+        "peak_process_count": 12,
+        "rss_note": "0.1s sampled process-tree sum; shared pages double counted and short peaks may be missed",
+        "rpms": [
+          {
+            "path": "rpmbuild/RPMS/armv7l/json-c-debugsource-0.18-0.armv7l.rpm",
+            "bytes": 6696,
+            "sha256": "e91ba5f7d1a3a29c2ff215a2d4dedc49f5e2623361e3ed41a45e45233bbda6f9"
+          },
+          {
+            "path": "rpmbuild/RPMS/armv7l/libjson-0.18-0.armv7l.rpm",
+            "bytes": 82280,
+            "sha256": "ae215014bbde707b8b5cf242d072490fe02dc6bdc82eb4c78502798f9faa9bb7"
+          },
+          {
+            "path": "rpmbuild/RPMS/armv7l/libjson-devel-0.18-0.armv7l.rpm",
+            "bytes": 35516,
+            "sha256": "24ed53a0fedd7f1020f9e3f8267ebb52476ad6fea9f9191b6dfee2b8ffbdcfd4"
+          }
+        ]
+      }
+    },
+    "backend": {
+      "exit_code": 0,
+      "files": [
+        {
+          "name": "backend-diagnostic.so",
+          "bytes": 224772
+        },
+        {
+          "name": "backend-diagnostic.so.0.0.preopt.bc",
+          "bytes": 1544
+        },
+        {
+          "name": "backend-diagnostic.so.0.2.internalize.bc",
+          "bytes": 1544
+        },
+        {
+          "name": "backend-diagnostic.so.index.bc",
+          "bytes": 12252
+        },
+        {
+          "name": "backend-diagnostic.so.index.dot",
+          "bytes": 115255
+        },
+        {
+          "name": "backend-diagnostic.so.resolution.txt",
+          "bytes": 20123
+        }
+      ],
+      "index_bc_count": 1,
+      "backend_object_count": 14,
+      "cache": [
+        {
+          "name": "llvmcache-0A45FD62B7A97D425BEF8C57D6EA93372A27303B",
+          "bytes": 10928
+        },
+        {
+          "name": "llvmcache-19714209CE8991D13A07D749684B96DCBD049B2E",
+          "bytes": 31296
+        },
+        {
+          "name": "llvmcache-3AB80518639457750246B2B01F647BD8AB472D1C",
+          "bytes": 9348
+        },
+        {
+          "name": "llvmcache-464301CC4A66304B74AC41C0913FCEBEF4A75039",
+          "bytes": 33608
+        },
+        {
+          "name": "llvmcache-61BD7A7EB9061DD3BA38F5E6878E07FA93F60F03",
+          "bytes": 27600
+        },
+        {
+          "name": "llvmcache-6D5A6D1A15A2E096B6AC5C7F552DAF63043C897E",
+          "bytes": 29892
+        },
+        {
+          "name": "llvmcache-749C9ABBE0BB5204E6067BFA54F11E0575D209EB",
+          "bytes": 3724
+        },
+        {
+          "name": "llvmcache-8C492A2ADCF6E593E6BF37A7F0BF69881BD34271",
+          "bytes": 11784
+        },
+        {
+          "name": "llvmcache-94F983D6A5591C36923B02CECB355199A4152391",
+          "bytes": 113296
+        },
+        {
+          "name": "llvmcache-999B0913084DFF5A2D64EF804AC7F3DC82F5378F",
+          "bytes": 10084
+        },
+        {
+          "name": "llvmcache-9FC6CCB0DA99710309B7A1C980847EF6982622FC",
+          "bytes": 15336
+        },
+        {
+          "name": "llvmcache-B2645B82ED45B083E8279A4FCACA617185635B29",
+          "bytes": 14236
+        },
+        {
+          "name": "llvmcache-B63C5BDF310C540C0C8E0D97187779B7FF4E188C",
+          "bytes": 11588
+        },
+        {
+          "name": "llvmcache-CED6EE6D4762D67D46BEF6E81B6E803733B1FFDE",
+          "bytes": 55772
+        },
+        {
+          "name": "llvmcache.timestamp",
+          "bytes": 0
+        }
+      ],
+      "diagnostic_only": true
+    }
+  },
+  "libwebp": {
+    "main_rpm": {
+      "baseline_bytes": 827076,
+      "thinlto_bytes": 999920,
+      "delta_bytes": 172844,
+      "delta_percent": 20.9
+    },
+    "main_elf": {
+      "ARM_exidx_a": "2600",
+      "ARM_exidx_b": "1504",
+      "ARM_exidx_delta": "-1096",
+      "ARM_extab_a": "396",
+      "ARM_extab_b": "408",
+      "ARM_extab_delta": "12",
+      "added_exports": "0",
+      "arch": "EM_ARM",
+      "bytes_a": "2109788",
+      "bytes_b": "2601588",
+      "bytes_delta": "491800",
+      "data_rel_ro_a": "16",
+      "data_rel_ro_b": "16",
+      "data_rel_ro_delta": "0",
+      "elf": "usr/lib/libwebp.so.7.1.9",
+      "execstack_equal": "True",
+      "exports_equal": "True",
+      "load_a": "329644",
+      "load_b": "376992",
+      "machine_equal": "True",
+      "needed_equal": "True",
+      "package": "libwebp",
+      "relro_equal": "True",
+      "removed_exports": "0",
+      "rodata_a": "24420",
+      "rodata_b": "24428",
+      "rodata_delta": "8",
+      "rpm": "libwebp-1.4.0-1.1.armv7l.rpm",
+      "sha256_a": "bc07536a4e21c742cd5ee4b4a83a7456086f06ee2fa35572ee409a3f4f309ed7",
+      "sha256_b": "6a280feeada7b02e739cb7ba05d57725edfbab2742fef4a458f35d01baf035aa",
+      "soname_equal": "True",
+      "status": "PAIRED",
+      "text_a": "293024",
+      "text_b": "342824",
+      "text_delta": "49800",
+      "textrel_equal": "True",
+      "wx_equal": "True"
+    },
+    "all_elf_abi_security_equal": true,
+    "all_elf_count": 11,
+    "ehabi_readelf": [
+      {
+        "elf": "usr/lib/libsharpyuv.so.0.1.0",
+        "variant": "baseline",
+        "exit_code": 0,
+        "cantunwind_count": 5,
+        "unwind_entry_lines": 10
+      },
+      {
+        "elf": "usr/lib/libsharpyuv.so.0.1.0",
+        "variant": "thinlto",
+        "exit_code": 0,
+        "cantunwind_count": 4,
+        "unwind_entry_lines": 7
+      },
+      {
+        "elf": "usr/lib/libwebp.so.7.1.9",
+        "variant": "baseline",
+        "exit_code": 0,
+        "cantunwind_count": 74,
+        "unwind_entry_lines": 325
+      },
+      {
+        "elf": "usr/lib/libwebp.so.7.1.9",
+        "variant": "thinlto",
+        "exit_code": 0,
+        "cantunwind_count": 49,
+        "unwind_entry_lines": 188
+      },
+      {
+        "elf": "usr/lib/libwebpdecoder.so.3.1.9",
+        "variant": "baseline",
+        "exit_code": 0,
+        "cantunwind_count": 38,
+        "unwind_entry_lines": 158
+      },
+      {
+        "elf": "usr/lib/libwebpdecoder.so.3.1.9",
+        "variant": "thinlto",
+        "exit_code": 0,
+        "cantunwind_count": 25,
+        "unwind_entry_lines": 90
+      },
+      {
+        "elf": "usr/lib/libwebpdemux.so.2.0.15",
+        "variant": "baseline",
+        "exit_code": 0,
+        "cantunwind_count": 8,
+        "unwind_entry_lines": 18
+      },
+      {
+        "elf": "usr/lib/libwebpdemux.so.2.0.15",
+        "variant": "thinlto",
+        "exit_code": 0,
+        "cantunwind_count": 9,
+        "unwind_entry_lines": 18
+      },
+      {
+        "elf": "usr/lib/libwebpmux.so.3.1.0",
+        "variant": "baseline",
+        "exit_code": 0,
+        "cantunwind_count": 10,
+        "unwind_entry_lines": 57
+      },
+      {
+        "elf": "usr/lib/libwebpmux.so.3.1.0",
+        "variant": "thinlto",
+        "exit_code": 0,
+        "cantunwind_count": 10,
+        "unwind_entry_lines": 47
+      }
+    ],
+    "build": {
+      "baseline": {
+        "package": "libwebp",
+        "variant": "baseline",
+        "exit_code": 0,
+        "elapsed_seconds": 27.659608749000654,
+        "peak_process_tree_rss_sum_bytes": 172539904,
+        "peak_process_count": 12,
+        "rss_note": "0.1s sampled process-tree sum; shared pages double counted and short peaks may be missed",
+        "rpms": [
+          {
+            "path": "rpmbuild/RPMS/armv7l/libwebp-1.4.0-1.1.armv7l.rpm",
+            "bytes": 827076,
+            "sha256": "0f8f4a5e085c19531510ca2cf0c2c7ceab99dc08b2a4f8b67c46d97d50e14b5b"
+          },
+          {
+            "path": "rpmbuild/RPMS/armv7l/libwebp-debugsource-1.4.0-1.1.armv7l.rpm",
+            "bytes": 6728,
+            "sha256": "e82ec1f43e1ad086f594ac5d35bebd4865a9b6afb38949f02c7f689dc4976635"
+          },
+          {
+            "path": "rpmbuild/RPMS/armv7l/libwebp-devel-1.4.0-1.1.armv7l.rpm",
+            "bytes": 35680,
+            "sha256": "2cff7f03590fb1c20857dfc57647be3e0d734e1099c7de8ca6dcec31f0943851"
+          },
+          {
+            "path": "rpmbuild/RPMS/armv7l/libwebp-doc-1.4.0-1.1.armv7l.rpm",
+            "bytes": 24444,
+            "sha256": "aa846a2fd230d81c3dd426b602d520ce4bf6300e0bc52b8caed520003951e899"
+          },
+          {
+            "path": "rpmbuild/RPMS/armv7l/libwebp-tools-1.4.0-1.1.armv7l.rpm",
+            "bytes": 185200,
+            "sha256": "a6a98b578b01165033614dad4433e3a6a0bb61191ad62be75a7f13347db8cca7"
+          }
+        ]
+      },
+      "thinlto": {
+        "package": "libwebp",
+        "variant": "thinlto",
+        "exit_code": 0,
+        "elapsed_seconds": 26.998241816999325,
+        "peak_process_tree_rss_sum_bytes": 190033920,
+        "peak_process_count": 12,
+        "rss_note": "0.1s sampled process-tree sum; shared pages double counted and short peaks may be missed",
+        "rpms": [
+          {
+            "path": "rpmbuild/RPMS/armv7l/libwebp-1.4.0-1.1.armv7l.rpm",
+            "bytes": 999920,
+            "sha256": "69802a74c0b17a39d72efbba3ccef756a0518f78053294026eadbe7d613a5115"
+          },
+          {
+            "path": "rpmbuild/RPMS/armv7l/libwebp-debugsource-1.4.0-1.1.armv7l.rpm",
+            "bytes": 6728,
+            "sha256": "e82ec1f43e1ad086f594ac5d35bebd4865a9b6afb38949f02c7f689dc4976635"
+          },
+          {
+            "path": "rpmbuild/RPMS/armv7l/libwebp-devel-1.4.0-1.1.armv7l.rpm",
+            "bytes": 35672,
+            "sha256": "364a66e91977127c6b90f49d99a5dc8e97c4aedad22c744045fbe3295ce8c6eb"
+          },
+          {
+            "path": "rpmbuild/RPMS/armv7l/libwebp-doc-1.4.0-1.1.armv7l.rpm",
+            "bytes": 24444,
+            "sha256": "aa846a2fd230d81c3dd426b602d520ce4bf6300e0bc52b8caed520003951e899"
+          },
+          {
+            "path": "rpmbuild/RPMS/armv7l/libwebp-tools-1.4.0-1.1.armv7l.rpm",
+            "bytes": 188824,
+            "sha256": "4eb74d697adeb30365e88504dc49114fe97ec17131e15d32c3bf383c379c1cb5"
+          }
+        ]
+      }
+    },
+    "backend": {
+      "exit_code": 0,
+      "files": [
+        {
+          "name": "backend-diagnostic.so",
+          "bytes": 2601588
+        },
+        {
+          "name": "backend-diagnostic.so.0.0.preopt.bc",
+          "bytes": 1544
+        },
+        {
+          "name": "backend-diagnostic.so.0.2.internalize.bc",
+          "bytes": 1544
+        },
+        {
+          "name": "backend-diagnostic.so.index.bc",
+          "bytes": 33432
+        },
+        {
+          "name": "backend-diagnostic.so.index.dot",
+          "bytes": 311178
+        },
+        {
+          "name": "backend-diagnostic.so.resolution.txt",
+          "bytes": 96837
+        }
+      ],
+      "index_bc_count": 1,
+      "backend_object_count": 110,
+      "cache": [
+        {
+          "name": "llvmcache-0121C1BAB7E3ACBDFA975CD0E74A345B588F1BBA",
+          "bytes": 8140
+        },
+        {
+          "name": "llvmcache-016AE1B16E4513355F9E98A8ED8B2AC4BBD9A0B9",
+          "bytes": 38876
+        },
+        {
+          "name": "llvmcache-0262119CDA2E2F80EBF95333B5E98B74F5E9B1FE",
+          "bytes": 17848
+        },
+        {
+          "name": "llvmcache-0C1E9CED6ECC1EF1296D24D8E7A5EAAD9D049F46",
+          "bytes": 65028
+        },
+        {
+          "name": "llvmcache-0F4E46545E141E0155F4CD777783034CBEB0E5F1",
+          "bytes": 1604
+        },
+        {
+          "name": "llvmcache-17F986CA39475F05877F658DCBCEB26ADC5D25DB",
+          "bytes": 15700
+        },
+        {
+          "name": "llvmcache-193FDE68304A867A4DEF6D2EFCA364531AE86E8B",
+          "bytes": 1632
+        },
+        {
+          "name": "llvmcache-1B30CB72BE9044B662AE0EDA0194252B3C067CCA",
+          "bytes": 49108
+        },
+        {
+          "name": "llvmcache-1B86AFB9CFB2260B82049BC6C2FA1606F65D8B0E",
+          "bytes": 1572
+        },
+        {
+          "name": "llvmcache-1BB009978292A636DE39620AE6571D6903846555",
+          "bytes": 1628
+        },
+        {
+          "name": "llvmcache-1EA904F9CCBE75B4317EDFFAAF3A2E4A1E0CCAEA",
+          "bytes": 1624
+        },
+        {
+          "name": "llvmcache-2192A9902F40314F89262A125E37BDE738E9B2C6",
+          "bytes": 1588
+        },
+        {
+          "name": "llvmcache-245917BB8FC5CA2BD9837DF34576B15EA5B4CDA6",
+          "bytes": 24216
+        },
+        {
+          "name": "llvmcache-24F0219BF7B260E30FF6D6A7F497C63C0A58C8F3",
+          "bytes": 152084
+        },
+        {
+          "name": "llvmcache-29EF4C47E1B567633814CD52C67B81871C8134E2",
+          "bytes": 11116
+        },
+        {
+          "name": "llvmcache-2AE9724BCFC3D3CDAEC85EBBCB74F818AEDD3CDD",
+          "bytes": 17216
+        },
+        {
+          "name": "llvmcache-2D62B997EAEB96E331CB4805CCDFA6999013939E",
+          "bytes": 1568
+        },
+        {
+          "name": "llvmcache-2F0F80B680E3547F90D0D95DB077D82AE2892159",
+          "bytes": 52280
+        },
+        {
+          "name": "llvmcache-35E56477EED8652920E1B056C317828894F66AD2",
+          "bytes": 29184
+        },
+        {
+          "name": "llvmcache-3AD12D484E95213C07FB35C4E6B6AD80809A3220",
+          "bytes": 17588
+        },
+        {
+          "name": "llvmcache-3BF4D6F55CAB6698B46B19F0092750E2B32C5DA6",
+          "bytes": 1640
+        },
+        {
+          "name": "llvmcache-44D0D152AB40752D9D8CEBC2052C2CA863C3F393",
+          "bytes": 191760
+        },
+        {
+          "name": "llvmcache-46C06EF63E5ED183609351168CDA45FFC782378B",
+          "bytes": 1564
+        },
+        {
+          "name": "llvmcache-46DEB5624F2A5249BAAAC5FC14E0F4223F9E0D02",
+          "bytes": 16596
+        },
+        {
+          "name": "llvmcache-48C6819E7E49AFD07A53F073D9EE6D56A5446259",
+          "bytes": 13736
+        },
+        {
+          "name": "llvmcache-4A79FE50DFEDFF2C44B00A8D25C6288F94B9A67B",
+          "bytes": 112604
+        },
+        {
+          "name": "llvmcache-4F00664A31642B9184644BF37CC260016456DCFC",
+          "bytes": 89256
+        },
+        {
+          "name": "llvmcache-508B87E362D3CA5D9A51B1041817244E3996DE95",
+          "bytes": 70572
+        },
+        {
+          "name": "llvmcache-5192A5EF36BFD28A7E4D38ADFF391F748E89E567",
+          "bytes": 8124
+        },
+        {
+          "name": "llvmcache-51D36EB9A942A9BA8EAC68BFADDF3C48FE88DB7E",
+          "bytes": 1604
+        },
+        {
+          "name": "llvmcache-56757077D7D3E32167746E0B0157C347F221A035",
+          "bytes": 139168
+        },
+        {
+          "name": "llvmcache-59D2E5600FECC7E47A92758CA1C56063658FEA11",
+          "bytes": 1564
+        },
+        {
+          "name": "llvmcache-5B57213C0679345C8595024A85410E97927FE91E",
+          "bytes": 299212
+        },
+        {
+          "name": "llvmcache-5C712C4358E20855BBF80FC56FDAC9AF5754925E",
+          "bytes": 3432
+        },
+        {
+          "name": "llvmcache-5D9527D7DCB49C359A5F301E46ACDD34F116133A",
+          "bytes": 85448
+        },
+        {
+          "name": "llvmcache-63586B8540BB92F8B861F402A9E91C58292A1792",
+          "bytes": 1604
+        },
+        {
+          "name": "llvmcache-67652EB67E17D00787124A6E1C66394FD74D6172",
+          "bytes": 7468
+        },
+        {
+          "name": "llvmcache-6896ED556FEB36553BE0A77FF85C704EF23E42AA",
+          "bytes": 1640
+        },
+        {
+          "name": "llvmcache-69737C6E9FCB8D71BD1FEC1389C1BEAD6FD6EE29",
+          "bytes": 104824
+        },
+        {
+          "name": "llvmcache-712AC4635B2D55FFC13DA3F3042773B3F8668C09",
+          "bytes": 20832
+        },
+        {
+          "name": "llvmcache-714B442F49A3E538938A30FEDD1EF7A3D9E12712",
+          "bytes": 24640
+        },
+        {
+          "name": "llvmcache-75B9867A60EF8AEB254ADBADA0552B4B12F840A0",
+          "bytes": 1604
+        },
+        {
+          "name": "llvmcache-76C364940F6E3FBF0F9D300FBED9E5445F54F31A",
+          "bytes": 3444
+        },
+        {
+          "name": "llvmcache-76D0FD280C486520758DFE593992060ECF4B7131",
+          "bytes": 52372
+        },
+        {
+          "name": "llvmcache-77DEA40E9BE266A2557C4A6CBB5DD0FA40B4488C",
+          "bytes": 1572
+        },
+        {
+          "name": "llvmcache-7A5C2A54BDF86E0696B158FBFC59A0C436B1325E",
+          "bytes": 1588
+        },
+        {
+          "name": "llvmcache-7BAED90BBE4C0FA94C1F7B81AD6064624C02677A",
+          "bytes": 1592
+        },
+        {
+          "name": "llvmcache-7BB47CC4E5E5023A75A8906428DAF47611A1E49C",
+          "bytes": 65264
+        },
+        {
+          "name": "llvmcache-7BF6AC9B6EB4C6E01B98DECE05D55681D9949C5E",
+          "bytes": 71840
+        },
+        {
+          "name": "llvmcache-7CBE91CECF9A298DB9A05DABD60765005EC7545A",
+          "bytes": 27792
+        },
+        {
+          "name": "llvmcache-817878FD601AE7C0EF96FE8BE05EB757B7BC744A",
+          "bytes": 63860
+        },
+        {
+          "name": "llvmcache-85275DF2E251C773F8B54BBEFC46DBBE54C5819B",
+          "bytes": 1600
+        },
+        {
+          "name": "llvmcache-8B8AB80738C18FA196431CD7760EB5B1E36F7F85",
+          "bytes": 13128
+        },
+        {
+          "name": "llvmcache-8C4A5B4D7BCC581CD749BBD68AF93917FEE2066F",
+          "bytes": 29380
+        },
+        {
+          "name": "llvmcache-8F4AA07278A8247A4AB119050170C8DC984139BF",
+          "bytes": 85068
+        },
+        {
+          "name": "llvmcache-907DB2CC545E5A040C98BABC4BF213B5124FA3B8",
+          "bytes": 1620
+        },
+        {
+          "name": "llvmcache-93A0DA0E958CF7CEECC4356386536414EAD98209",
+          "bytes": 1608
+        },
+        {
+          "name": "llvmcache-9914CB2470CDE8D424C843C029E5AA150AFABD65",
+          "bytes": 1624
+        },
+        {
+          "name": "llvmcache-9988C1567FCBBC6DC8156DFBD3D8E7A13240744A",
+          "bytes": 1580
+        },
+        {
+          "name": "llvmcache-9B92C4BA20BE8475C16B3694CC7637BCA69CF8F6",
+          "bytes": 7928
+        },
+        {
+          "name": "llvmcache-9C21F7DA358B8A26146A85DF465AFF76543FC1DD",
+          "bytes": 1572
+        },
+        {
+          "name": "llvmcache-9CABA7790B6AEE693ACDD7F356BAFD3D8C9CBBD3",
+          "bytes": 158044
+        },
+        {
+          "name": "llvmcache-9CD4C6C0519977484EC2648DB99F57A09A1E5F89",
+          "bytes": 62984
+        },
+        {
+          "name": "llvmcache-9FB02C8A4F43463F5C85075055609C4392267EEF",
+          "bytes": 205100
+        },
+        {
+          "name": "llvmcache-A2B45ECBDC48D09EECAE06E0F019875ED028AE1A",
+          "bytes": 81528
+        },
+        {
+          "name": "llvmcache-A384D567BD3901C6530D6ED872640A07A240A420",
+          "bytes": 115936
+        },
+        {
+          "name": "llvmcache-A3DEBB29AA4BC2F8A0E298AB7E9FEAC975CBC03E",
+          "bytes": 1608
+        },
+        {
+          "name": "llvmcache-A515B8F261268C10308EA8B9CE11A561F54B060D",
+          "bytes": 1584
+        },
+        {
+          "name": "llvmcache-A631EFD027E6F9FB51C3C3CA0A8F6683D7EE4332",
+          "bytes": 1600
+        },
+        {
+          "name": "llvmcache-A65BA51C481BE343F780635631FF939CD8EA02B3",
+          "bytes": 67708
+        },
+        {
+          "name": "llvmcache-A680D350E65B6D68085399D118D49AE415142D9E",
+          "bytes": 1648
+        },
+        {
+          "name": "llvmcache-AD44D644C0CBD9B583F9822F86B3AF2BE08A9F94",
+          "bytes": 4620
+        },
+        {
+          "name": "llvmcache-AF0A53657D958DBD5033E7BF661B5000D92FC408",
+          "bytes": 201248
+        },
+        {
+          "name": "llvmcache-B0C7E996A91B60F0E3F4CBC24A9BA456734F4A4D",
+          "bytes": 19836
+        },
+        {
+          "name": "llvmcache-B2B818C3591DBDCE4533CC31FFFEE6EBDB31FEDD",
+          "bytes": 74068
+        },
+        {
+          "name": "llvmcache-B379EA4FBAF85EA1A1E236A8762D1ECB9D6025F4",
+          "bytes": 13984
+        },
+        {
+          "name": "llvmcache-B5A1EEDA20021076D81E2C5AE17E7A9A2D7D16B1",
+          "bytes": 1608
+        },
+        {
+          "name": "llvmcache-B735CC26AB75554B1C855503BD3656FBE96D36F8",
+          "bytes": 27728
+        },
+        {
+          "name": "llvmcache-B8B253C2CA0DD124B1F5E9862887EE1727105A3E",
+          "bytes": 1628
+        },
+        {
+          "name": "llvmcache-B9019F035BDA89DC3C5438AE5CEBE651F3948580",
+          "bytes": 1588
+        },
+        {
+          "name": "llvmcache-BC1C71FCA46370CFBB76C9F6AA097AC561D7CA30",
+          "bytes": 1572
+        },
+        {
+          "name": "llvmcache-BC6327C179E35160BEF3F5ED6A8F948E08EE9E0F",
+          "bytes": 66536
+        },
+        {
+          "name": "llvmcache-C1FBBF050072D8C737F2415197457FA967C5FB16",
+          "bytes": 19908
+        },
+        {
+          "name": "llvmcache-C248B5F180A1ADD8B72C4DE2227276984B1E0A99",
+          "bytes": 28572
+        },
+        {
+          "name": "llvmcache-C3CB1A9DCF03AE4841EB6FF3C7B25444A7235E43",
+          "bytes": 17276
+        },
+        {
+          "name": "llvmcache-C863BE2A73CE1E675CBD16227991A6C507831890",
+          "bytes": 1612
+        },
+        {
+          "name": "llvmcache-C8FECB0D7ACEA98EBE454F22079047CCF06CD731",
+          "bytes": 1584
+        },
+        {
+          "name": "llvmcache-C9A2828AFA78F0B2191FDBB04C95D86684F920E3",
+          "bytes": 71540
+        },
+        {
+          "name": "llvmcache-CC7D17FC15D49517277597F11993B73872D1497C",
+          "bytes": 46372
+        },
+        {
+          "name": "llvmcache-CE1DC3959D484C3FBDD8C5E10EED1402506E129A",
+          "bytes": 1580
+        },
+        {
+          "name": "llvmcache-D01F2316967846029EBC9CA3E7DB6F8452C3F6C6",
+          "bytes": 108972
+        },
+        {
+          "name": "llvmcache-D11DB4727DED451CA2347927B793E6A427D48C8C",
+          "bytes": 1572
+        },
+        {
+          "name": "llvmcache-D60989553D5E5E01DFCE617A69D58D998FA9DEC3",
+          "bytes": 43292
+        },
+        {
+          "name": "llvmcache-DDE589662A60FA076F2C40341DAFFBEDDB896B07",
+          "bytes": 91988
+        },
+        {
+          "name": "llvmcache-E053AD0C9EAEF6C74EB667883603C4270D6B8856",
+          "bytes": 28984
+        },
+        {
+          "name": "llvmcache-E0A96926E27794970CD541853140648D2B2D9673",
+          "bytes": 1568
+        },
+        {
+          "name": "llvmcache-E0D240F544A78F7E711574115CAC4AD48A6B9B9C",
+          "bytes": 21420
+        },
+        {
+          "name": "llvmcache-E447EB8726D6D30CFF06DCDF2C75DF42494FE949",
+          "bytes": 1568
+        },
+        {
+          "name": "llvmcache-E770A46E002EFE20010032F3F4ED32034D0A798C",
+          "bytes": 53544
+        },
+        {
+          "name": "llvmcache-E7A474A4724301A7437D44B33D3743BD6070743D",
+          "bytes": 66700
+        },
+        {
+          "name": "llvmcache-E9535219ABF5F53B0C6B74072A313B02F0F8EB9D",
+          "bytes": 218084
+        },
+        {
+          "name": "llvmcache-EE3AD2CA2AB5BB184D1E2026E31BDC0DD9EB4DEE",
+          "bytes": 73400
+        },
+        {
+          "name": "llvmcache-EE48967F46C294314957D93028099B1860D90479",
+          "bytes": 1592
+        },
+        {
+          "name": "llvmcache-F14CFDA2D7FE983D24E39DB91911FC4E626FA18F",
+          "bytes": 23148
+        },
+        {
+          "name": "llvmcache-F20AB100D5BAC8A712528EBB85C7C9C8DDC6EC74",
+          "bytes": 1604
+        },
+        {
+          "name": "llvmcache-F248303759BA7CC6FD0C8086064639778D95ADD8",
+          "bytes": 1668
+        },
+        {
+          "name": "llvmcache-F5D698DE29F6050B60199EB98499CE0421DA08C8",
+          "bytes": 1580
+        },
+        {
+          "name": "llvmcache-F602FFE18C7FD9DF3774F3732AC52DD341E312F0",
+          "bytes": 29324
+        },
+        {
+          "name": "llvmcache-F82E9CA7D061ED329AA12CA153C49945AAF110DC",
+          "bytes": 11680
+        },
+        {
+          "name": "llvmcache-F927E7EB42013F6B21E857834148E46B3BF0FA57",
+          "bytes": 76472
+        },
+        {
+          "name": "llvmcache.timestamp",
+          "bytes": 0
+        }
+      ],
+      "diagnostic_only": true
+    }
+  }
+}

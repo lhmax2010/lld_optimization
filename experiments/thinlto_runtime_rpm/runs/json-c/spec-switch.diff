@@ -1,0 +1,15 @@
+--- original/json-c.spec
++++ paired/json-c.spec
+@@ -61,6 +61,12 @@
+ %{__patch} -p1 < %{SOURCE101}
+ 
+ %build
++export LDFLAGS="$LDFLAGS -Wl,--thinlto-jobs=1"
++%if 0%{?thinlto_experiment}
++export CFLAGS="$CFLAGS -flto=thin"
++export CXXFLAGS="$CXXFLAGS -flto=thin"
++export LDFLAGS="$LDFLAGS -flto=thin"
++%endif
+ %{?asan: export VALGRIND=1}
+ %{?hwasan: export VALGRIND=1}
+ %{cmake} .

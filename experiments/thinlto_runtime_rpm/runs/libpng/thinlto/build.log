@@ -1,0 +1,810 @@
+Building target platforms: armv7l-tizen-linux
+Building for target armv7l-tizen-linux
+Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.KeDfV3
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ cd /home/abuild/rpmbuild/BUILD
++ rm -rf libpng-1.6.44
++ /bin/bzip2 -dc /home/abuild/rpmbuild/SOURCES/libpng-1.6.44.tar.bz2
++ /bin/tar -xof -
+tar: Failed to set default locale
++ STATUS=0
++ '[' 0 -ne 0 ']'
++ cd libpng-1.6.44
++ /bin/chmod -Rf a+rX,u+w,g-w,o-w .
++ echo 'Patch #0 (3cbf7ef-to-980fc9b.diff):'
+Patch #0 (3cbf7ef-to-980fc9b.diff):
++ /bin/patch --no-backup-if-mismatch -p1 --fuzz=2
+patching file arm/filter_neon.S
+patching file png.c
+patching file png.h
+patching file pngget.c
+patching file pnginfo.h
+patching file pngpread.c
+patching file pngpriv.h
+patching file pngread.c
+patching file pngrutil.c
+patching file pngset.c
+patching file pngstruct.h
+patching file pngtest.c
+patching file pngwrite.c
+patching file pngwutil.c
+patching file scripts/pnglibconf.dfa
+patching file scripts/symbols.def
++ cp /home/abuild/rpmbuild/SOURCES/libpng.manifest .
++ exit 0
+Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.YVw25r
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ CFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g'
++ export CFLAGS
++ CXXFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g'
++ export CXXFLAGS
++ LDFLAGS='-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections'
++ export LDFLAGS
++ cd libpng-1.6.44
++ ref=/usr/lib/rpm
++ mints=0
++ case $(uname -m) in
+++ uname -m
++ for s in guess sub
+++ find -maxdepth 8 -name config.guess
++ for c in '$(find -maxdepth 8 -name "config.$s")'
++ grep -q config-patches@ ./config.guess
+++ sed -n '/^timestamp=/{s///;s/[-'\''"]//g;p;q;}' ./config.guess
+++ tr -d $'\r'
++ timestamp=20240101
++ test -n 20240101
++ test 20240101 -ge 0
++ for s in guess sub
+++ find -maxdepth 8 -name config.sub
++ for c in '$(find -maxdepth 8 -name "config.$s")'
++ grep -q config-patches@ ./config.sub
+++ sed -n '/^timestamp=/{s///;s/[-'\''"]//g;p;q;}' ./config.sub
+++ tr -d $'\r'
++ timestamp=20240101
++ test -n 20240101
++ test 20240101 -ge 0
++ export AR=llvm-ar RANLIB=llvm-ranlib
++ AR=llvm-ar
++ RANLIB=llvm-ranlib
++ export CC=armv7l-tizen-linux-gnueabi-clang CXX=armv7l-tizen-linux-gnueabi-clang++
++ CC=armv7l-tizen-linux-gnueabi-clang
++ CXX=armv7l-tizen-linux-gnueabi-clang++
++ export 'MAKEFLAGS+= -k'
++ MAKEFLAGS+=' -k'
++ export 'LDFLAGS=-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections -Wl,--thinlto-jobs=1'
++ LDFLAGS='-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections -Wl,--thinlto-jobs=1'
++ export 'CFLAGS=-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin'
++ CFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin'
++ export 'CXXFLAGS=-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin'
++ CXXFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin'
++ export 'LDFLAGS=-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections -Wl,--thinlto-jobs=1 -flto=thin'
++ LDFLAGS='-Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections -Wl,--thinlto-jobs=1 -flto=thin'
++ CFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon'
++ CFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon'
++ export CFLAGS
++ CXXFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin'
++ export CXXFLAGS
++ FFLAGS='-Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g'
++ export FFLAGS
++ /usr/bin/cmake -DCMAKE_VERBOSE_MAKEFILE=ON -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_INSTALL_LIBDIR:PATH=/usr/lib -DINCLUDE_INSTALL_DIR:PATH=/usr/include -DLIB_INSTALL_DIR:PATH=/usr/lib -DSYSCONF_INSTALL_DIR:PATH=/etc -DSHARE_INSTALL_PREFIX:PATH=/usr/share -DCMAKE_SKIP_RPATH:BOOL=ON -DBUILD_SHARED_LIBS:BOOL=ON . -DCMAKE_TOOLCHAIN_FILE=/home/abuild/rpmbuild/SOURCES/armv7l-toolchain.cmake -DPNG_STATIC=OFF -DSKIP_INSTALL_PROGRAMS=ON -DSKIP_INSTALL_EXPORT=ON -DPNG_ARM_NEON=on
+CMake Deprecation Warning at CMakeLists.txt:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- The C compiler identification is Clang 22.1.8
+-- The ASM compiler identification is Clang with GNU-like command-line
+-- Found assembler: /emul/usr/bin/armv7l-tizen-linux-gnueabi-clang
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /emul/usr/bin/armv7l-tizen-linux-gnueabi-clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Building for target architecture: armv7l
+-- Found ZLIB: /usr/lib/libz.so (found version "1.3.1")
+-- Performing Test HAVE_LD_VERSION_SCRIPT
+-- Performing Test HAVE_LD_VERSION_SCRIPT - Success
+-- Found AWK program: /emul/usr/bin/gawk
+-- Configuring done (2.2s)
+-- Generating done (0.0s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    INCLUDE_INSTALL_DIR
+    LIB_INSTALL_DIR
+    SHARE_INSTALL_PREFIX
+    SYSCONF_INSTALL_DIR
+
+
+-- Build files have been written to: /home/abuild/rpmbuild/BUILD/libpng-1.6.44
++ make -j1
+/usr/bin/cmake -S/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -B/home/abuild/rpmbuild/BUILD/libpng-1.6.44 --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles /home/abuild/rpmbuild/BUILD/libpng-1.6.44//CMakeFiles/progress.marks
+make  -f CMakeFiles/Makefile2 all
+make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/pnglibconf_c.dir/build.make CMakeFiles/pnglibconf_c.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pnglibconf_c.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/pnglibconf_c.dir/build.make CMakeFiles/pnglibconf_c.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[  1%] Generating pnglibconf.c
+/usr/bin/cmake -DOUTPUT=pnglibconf.c -P /home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/cmake/gensrc.cmake
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[  1%] Built target pnglibconf_c
+make  -f CMakeFiles/pnglibconf_out.dir/build.make CMakeFiles/pnglibconf_out.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pnglibconf_out.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/pnglibconf_out.dir/build.make CMakeFiles/pnglibconf_out.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[  2%] Generating pnglibconf.out
+/usr/bin/cmake -DINPUT=/home/abuild/rpmbuild/BUILD/libpng-1.6.44/pnglibconf.c -DOUTPUT=/home/abuild/rpmbuild/BUILD/libpng-1.6.44/pnglibconf.out -P /home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/cmake/genout.cmake
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[  3%] Built target pnglibconf_out
+make  -f CMakeFiles/pnglibconf_h.dir/build.make CMakeFiles/pnglibconf_h.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pnglibconf_h.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/pnglibconf_h.dir/build.make CMakeFiles/pnglibconf_h.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[  5%] Generating pnglibconf.h
+/usr/bin/cmake -DOUTPUT=pnglibconf.h -P /home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/cmake/gensrc.cmake
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[  7%] Built target pnglibconf_h
+make  -f CMakeFiles/png_scripts_vers_out.dir/build.make CMakeFiles/png_scripts_vers_out.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_scripts_vers_out.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/png_scripts_vers_out.dir/build.make CMakeFiles/png_scripts_vers_out.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[  8%] Generating scripts/vers.out
+/usr/bin/cmake -DINPUT=/home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/vers.c -DOUTPUT=/home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/vers.out -P /home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/cmake/genout.cmake
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 12%] Built target png_scripts_vers_out
+make  -f CMakeFiles/png_genvers.dir/build.make CMakeFiles/png_genvers.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_genvers.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/png_genvers.dir/build.make CMakeFiles/png_genvers.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 14%] Generating libpng.vers
+/usr/bin/cmake -E remove /home/abuild/rpmbuild/BUILD/libpng-1.6.44/libpng.vers
+/usr/bin/cmake -E copy /home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/vers.out /home/abuild/rpmbuild/BUILD/libpng-1.6.44/libpng.vers
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 14%] Built target png_genvers
+make  -f CMakeFiles/png_scripts_sym_out.dir/build.make CMakeFiles/png_scripts_sym_out.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_scripts_sym_out.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/png_scripts_sym_out.dir/build.make CMakeFiles/png_scripts_sym_out.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 15%] Generating scripts/sym.out
+/usr/bin/cmake -DINPUT=/home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/sym.c -DOUTPUT=/home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/sym.out -P /home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/cmake/genout.cmake
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 19%] Built target png_scripts_sym_out
+make  -f CMakeFiles/png_gensym.dir/build.make CMakeFiles/png_gensym.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_gensym.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/png_gensym.dir/build.make CMakeFiles/png_gensym.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 20%] Generating libpng.sym
+/usr/bin/cmake -E remove /home/abuild/rpmbuild/BUILD/libpng-1.6.44/libpng.sym
+/usr/bin/cmake -E copy /home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/sym.out /home/abuild/rpmbuild/BUILD/libpng-1.6.44/libpng.sym
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 20%] Built target png_gensym
+make  -f CMakeFiles/png_scripts_pnglibconf_c.dir/build.make CMakeFiles/png_scripts_pnglibconf_c.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_scripts_pnglibconf_c.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/png_scripts_pnglibconf_c.dir/build.make CMakeFiles/png_scripts_pnglibconf_c.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 21%] Generating scripts/pnglibconf.c
+/usr/bin/cmake -DOUTPUT=scripts/pnglibconf.c -P /home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/cmake/gensrc.cmake
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 21%] Built target png_scripts_pnglibconf_c
+make  -f CMakeFiles/png_scripts_intprefix_out.dir/build.make CMakeFiles/png_scripts_intprefix_out.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_scripts_intprefix_out.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/png_scripts_intprefix_out.dir/build.make CMakeFiles/png_scripts_intprefix_out.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 23%] Generating scripts/intprefix.out
+/usr/bin/cmake -DINPUT=/home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/intprefix.c -DOUTPUT=/home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/intprefix.out -P /home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/cmake/genout.cmake
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 26%] Built target png_scripts_intprefix_out
+make  -f CMakeFiles/png_scripts_prefix_out.dir/build.make CMakeFiles/png_scripts_prefix_out.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_scripts_prefix_out.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/png_scripts_prefix_out.dir/build.make CMakeFiles/png_scripts_prefix_out.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 28%] Generating scripts/prefix.out
+/usr/bin/cmake -DINPUT=/home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/prefix.c -DOUTPUT=/home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/prefix.out -P /home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/cmake/genout.cmake
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 30%] Built target png_scripts_prefix_out
+make  -f CMakeFiles/pngprefix_h.dir/build.make CMakeFiles/pngprefix_h.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngprefix_h.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/pngprefix_h.dir/build.make CMakeFiles/pngprefix_h.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 32%] Generating pngprefix.h
+/usr/bin/cmake -DOUTPUT=pngprefix.h -P /home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/cmake/gensrc.cmake
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 32%] Built target pngprefix_h
+make  -f CMakeFiles/png_scripts_symbols_out.dir/build.make CMakeFiles/png_scripts_symbols_out.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_scripts_symbols_out.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/png_scripts_symbols_out.dir/build.make CMakeFiles/png_scripts_symbols_out.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 33%] Generating scripts/symbols.out
+/usr/bin/cmake -DINPUT=/home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/symbols.c -DOUTPUT=/home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/symbols.out -P /home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/cmake/genout.cmake
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 33%] Built target png_scripts_symbols_out
+make  -f CMakeFiles/png_scripts_symbols_chk.dir/build.make CMakeFiles/png_scripts_symbols_chk.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_scripts_symbols_chk.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/png_scripts_symbols_chk.dir/build.make CMakeFiles/png_scripts_symbols_chk.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 34%] Generating scripts/symbols.chk
+/usr/bin/cmake -DINPUT=/home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/symbols.out -DOUTPUT=/home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/symbols.chk -P /home/abuild/rpmbuild/BUILD/libpng-1.6.44/scripts/cmake/genchk.cmake
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 35%] Built target png_scripts_symbols_chk
+make  -f CMakeFiles/png_genfiles.dir/build.make CMakeFiles/png_genfiles.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_genfiles.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/png_genfiles.dir/build.make CMakeFiles/png_genfiles.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/png_genfiles.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 52%] Built target png_genfiles
+make  -f CMakeFiles/png_shared.dir/build.make CMakeFiles/png_shared.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/png_shared.dir/build.make CMakeFiles/png_shared.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 53%] Building C object CMakeFiles/png_shared.dir/png.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/png.c.o -MF CMakeFiles/png_shared.dir/png.c.o.d -o CMakeFiles/png_shared.dir/png.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/png.c
+[ 55%] Building C object CMakeFiles/png_shared.dir/pngerror.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/pngerror.c.o -MF CMakeFiles/png_shared.dir/pngerror.c.o.d -o CMakeFiles/png_shared.dir/pngerror.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngerror.c
+[ 56%] Building C object CMakeFiles/png_shared.dir/pngget.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/pngget.c.o -MF CMakeFiles/png_shared.dir/pngget.c.o.d -o CMakeFiles/png_shared.dir/pngget.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngget.c
+[ 57%] Building C object CMakeFiles/png_shared.dir/pngmem.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/pngmem.c.o -MF CMakeFiles/png_shared.dir/pngmem.c.o.d -o CMakeFiles/png_shared.dir/pngmem.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngmem.c
+[ 58%] Building C object CMakeFiles/png_shared.dir/pngpread.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/pngpread.c.o -MF CMakeFiles/png_shared.dir/pngpread.c.o.d -o CMakeFiles/png_shared.dir/pngpread.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngpread.c
+[ 60%] Building C object CMakeFiles/png_shared.dir/pngread.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/pngread.c.o -MF CMakeFiles/png_shared.dir/pngread.c.o.d -o CMakeFiles/png_shared.dir/pngread.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngread.c
+/home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngread.c:849:27: warning: variable 'image_bpp' set but not used [-Wunused-but-set-variable]
+  849 |    png_uint_32 /*k = 0,*/ image_bpp = 0, image_width;
+      |                           ^
+1 warning generated.
+[ 61%] Building C object CMakeFiles/png_shared.dir/pngrio.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/pngrio.c.o -MF CMakeFiles/png_shared.dir/pngrio.c.o.d -o CMakeFiles/png_shared.dir/pngrio.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngrio.c
+[ 62%] Building C object CMakeFiles/png_shared.dir/pngrtran.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/pngrtran.c.o -MF CMakeFiles/png_shared.dir/pngrtran.c.o.d -o CMakeFiles/png_shared.dir/pngrtran.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngrtran.c
+[ 64%] Building C object CMakeFiles/png_shared.dir/pngrutil.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/pngrutil.c.o -MF CMakeFiles/png_shared.dir/pngrutil.c.o.d -o CMakeFiles/png_shared.dir/pngrutil.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngrutil.c
+/home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngrutil.c:3384:14: warning: unused variable 'const0' [-Wunused-variable]
+ 3384 |    const int const0 = 0;
+      |              ^~~~~~
+1 warning generated.
+[ 65%] Building C object CMakeFiles/png_shared.dir/pngset.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/pngset.c.o -MF CMakeFiles/png_shared.dir/pngset.c.o.d -o CMakeFiles/png_shared.dir/pngset.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngset.c
+[ 66%] Building C object CMakeFiles/png_shared.dir/pngtrans.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/pngtrans.c.o -MF CMakeFiles/png_shared.dir/pngtrans.c.o.d -o CMakeFiles/png_shared.dir/pngtrans.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngtrans.c
+[ 67%] Building C object CMakeFiles/png_shared.dir/pngwio.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/pngwio.c.o -MF CMakeFiles/png_shared.dir/pngwio.c.o.d -o CMakeFiles/png_shared.dir/pngwio.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngwio.c
+[ 69%] Building C object CMakeFiles/png_shared.dir/pngwrite.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/pngwrite.c.o -MF CMakeFiles/png_shared.dir/pngwrite.c.o.d -o CMakeFiles/png_shared.dir/pngwrite.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngwrite.c
+[ 70%] Building C object CMakeFiles/png_shared.dir/pngwtran.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/pngwtran.c.o -MF CMakeFiles/png_shared.dir/pngwtran.c.o.d -o CMakeFiles/png_shared.dir/pngwtran.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngwtran.c
+[ 71%] Building C object CMakeFiles/png_shared.dir/pngwutil.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/pngwutil.c.o -MF CMakeFiles/png_shared.dir/pngwutil.c.o.d -o CMakeFiles/png_shared.dir/pngwutil.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngwutil.c
+[ 73%] Building C object CMakeFiles/png_shared.dir/arm/arm_init.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/arm/arm_init.c.o -MF CMakeFiles/png_shared.dir/arm/arm_init.c.o.d -o CMakeFiles/png_shared.dir/arm/arm_init.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/arm/arm_init.c
+[ 74%] Building C object CMakeFiles/png_shared.dir/arm/filter_neon_intrinsics.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/arm/filter_neon_intrinsics.c.o -MF CMakeFiles/png_shared.dir/arm/filter_neon_intrinsics.c.o.d -o CMakeFiles/png_shared.dir/arm/filter_neon_intrinsics.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/arm/filter_neon_intrinsics.c
+[ 75%] Building C object CMakeFiles/png_shared.dir/arm/palette_neon_intrinsics.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -Dpng_shared_EXPORTS -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -fPIC -MD -MT CMakeFiles/png_shared.dir/arm/palette_neon_intrinsics.c.o -MF CMakeFiles/png_shared.dir/arm/palette_neon_intrinsics.c.o.d -o CMakeFiles/png_shared.dir/arm/palette_neon_intrinsics.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/arm/palette_neon_intrinsics.c
+[ 76%] Linking C shared library libpng16.so
+/usr/bin/cmake -E cmake_link_script CMakeFiles/png_shared.dir/link.txt --verbose=1
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -fPIC -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -Wl,--version-script='/home/abuild/rpmbuild/BUILD/libpng-1.6.44/libpng.vers' -Xlinker --dependency-file=CMakeFiles/png_shared.dir/link.d -Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections -Wl,--thinlto-jobs=1 -flto=thin -shared -Wl,-soname,libpng16.so.16 -o libpng16.so.16.44.0 CMakeFiles/png_shared.dir/png.c.o CMakeFiles/png_shared.dir/pngerror.c.o CMakeFiles/png_shared.dir/pngget.c.o CMakeFiles/png_shared.dir/pngmem.c.o CMakeFiles/png_shared.dir/pngpread.c.o CMakeFiles/png_shared.dir/pngread.c.o CMakeFiles/png_shared.dir/pngrio.c.o CMakeFiles/png_shared.dir/pngrtran.c.o CMakeFiles/png_shared.dir/pngrutil.c.o CMakeFiles/png_shared.dir/pngset.c.o CMakeFiles/png_shared.dir/pngtrans.c.o CMakeFiles/png_shared.dir/pngwio.c.o CMakeFiles/png_shared.dir/pngwrite.c.o CMakeFiles/png_shared.dir/pngwtran.c.o CMakeFiles/png_shared.dir/pngwutil.c.o CMakeFiles/png_shared.dir/arm/arm_init.c.o CMakeFiles/png_shared.dir/arm/filter_neon_intrinsics.c.o CMakeFiles/png_shared.dir/arm/palette_neon_intrinsics.c.o  /usr/lib/libz.so -lm
+/usr/bin/cmake -E cmake_symlink_library libpng16.so.16.44.0 libpng16.so.16 libpng16.so
+/usr/bin/cmake -E create_symlink libpng16.so /home/abuild/rpmbuild/BUILD/libpng-1.6.44/libpng.so
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 82%] Built target png_shared
+make  -f CMakeFiles/pngtest.dir/build.make CMakeFiles/pngtest.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngtest.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/pngtest.dir/build.make CMakeFiles/pngtest.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 83%] Building C object CMakeFiles/pngtest.dir/pngtest.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -MD -MT CMakeFiles/pngtest.dir/pngtest.c.o -MF CMakeFiles/pngtest.dir/pngtest.c.o.d -o CMakeFiles/pngtest.dir/pngtest.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngtest.c
+/home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngtest.c:1583:17: warning: 'pass_height' macro redefined [-Wmacro-redefined]
+ 1583 | #        define pass_height height
+      |                 ^
+/home/abuild/rpmbuild/BUILD/libpng-1.6.44/pngtest.c:1520:23: note: previous definition is here
+ 1520 | #              define pass_height frame_height
+      |                       ^
+1 warning generated.
+[ 84%] Linking C executable pngtest
+/usr/bin/cmake -E cmake_link_script CMakeFiles/pngtest.dir/link.txt --verbose=1
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections -Wl,--thinlto-jobs=1 -flto=thin -Xlinker --dependency-file=CMakeFiles/pngtest.dir/link.d CMakeFiles/pngtest.dir/pngtest.c.o -o pngtest  libpng16.so.16.44.0 /usr/lib/libz.so -lm
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 84%] Built target pngtest
+make  -f CMakeFiles/pngvalid.dir/build.make CMakeFiles/pngvalid.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngvalid.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/pngvalid.dir/build.make CMakeFiles/pngvalid.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 85%] Building C object CMakeFiles/pngvalid.dir/contrib/libtests/pngvalid.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -MD -MT CMakeFiles/pngvalid.dir/contrib/libtests/pngvalid.c.o -MF CMakeFiles/pngvalid.dir/contrib/libtests/pngvalid.c.o.d -o CMakeFiles/pngvalid.dir/contrib/libtests/pngvalid.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/contrib/libtests/pngvalid.c
+/home/abuild/rpmbuild/BUILD/libpng-1.6.44/contrib/libtests/pngvalid.c:10159:33: warning: passing 'const png_const_structp' (aka 'const struct png_struct_def *const') to parameter of type 'png_structp' (aka 'struct png_struct_def *') discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 10159 |                   store_warning(vi->pp, msg);
+       |                                 ^~~~~~
+/home/abuild/rpmbuild/BUILD/libpng-1.6.44/contrib/libtests/pngvalid.c:1114:27: note: passing argument to parameter 'ppIn' here
+ 1114 | store_warning(png_structp ppIn, png_const_charp message)
+      |                           ^
+1 warning generated.
+[ 87%] Linking C executable pngvalid
+/usr/bin/cmake -E cmake_link_script CMakeFiles/pngvalid.dir/link.txt --verbose=1
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections -Wl,--thinlto-jobs=1 -flto=thin -Xlinker --dependency-file=CMakeFiles/pngvalid.dir/link.d CMakeFiles/pngvalid.dir/contrib/libtests/pngvalid.c.o -o pngvalid  libpng16.so.16.44.0 /usr/lib/libz.so -lm
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 87%] Built target pngvalid
+make  -f CMakeFiles/pngstest.dir/build.make CMakeFiles/pngstest.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngstest.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/pngstest.dir/build.make CMakeFiles/pngstest.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 88%] Building C object CMakeFiles/pngstest.dir/contrib/libtests/pngstest.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -MD -MT CMakeFiles/pngstest.dir/contrib/libtests/pngstest.c.o -MF CMakeFiles/pngstest.dir/contrib/libtests/pngstest.c.o.d -o CMakeFiles/pngstest.dir/contrib/libtests/pngstest.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/contrib/libtests/pngstest.c
+[ 89%] Linking C executable pngstest
+/usr/bin/cmake -E cmake_link_script CMakeFiles/pngstest.dir/link.txt --verbose=1
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections -Wl,--thinlto-jobs=1 -flto=thin -Xlinker --dependency-file=CMakeFiles/pngstest.dir/link.d CMakeFiles/pngstest.dir/contrib/libtests/pngstest.c.o -o pngstest  libpng16.so.16.44.0 /usr/lib/libz.so -lm
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 89%] Built target pngstest
+make  -f CMakeFiles/pngunknown.dir/build.make CMakeFiles/pngunknown.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngunknown.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/pngunknown.dir/build.make CMakeFiles/pngunknown.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 91%] Building C object CMakeFiles/pngunknown.dir/contrib/libtests/pngunknown.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -MD -MT CMakeFiles/pngunknown.dir/contrib/libtests/pngunknown.c.o -MF CMakeFiles/pngunknown.dir/contrib/libtests/pngunknown.c.o.d -o CMakeFiles/pngunknown.dir/contrib/libtests/pngunknown.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/contrib/libtests/pngunknown.c
+[ 92%] Linking C executable pngunknown
+/usr/bin/cmake -E cmake_link_script CMakeFiles/pngunknown.dir/link.txt --verbose=1
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections -Wl,--thinlto-jobs=1 -flto=thin -Xlinker --dependency-file=CMakeFiles/pngunknown.dir/link.d CMakeFiles/pngunknown.dir/contrib/libtests/pngunknown.c.o -o pngunknown  libpng16.so.16.44.0 /usr/lib/libz.so -lm
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 92%] Built target pngunknown
+make  -f CMakeFiles/pngimage.dir/build.make CMakeFiles/pngimage.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngimage.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/pngimage.dir/build.make CMakeFiles/pngimage.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 93%] Building C object CMakeFiles/pngimage.dir/contrib/libtests/pngimage.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -MD -MT CMakeFiles/pngimage.dir/contrib/libtests/pngimage.c.o -MF CMakeFiles/pngimage.dir/contrib/libtests/pngimage.c.o.d -o CMakeFiles/pngimage.dir/contrib/libtests/pngimage.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/contrib/libtests/pngimage.c
+[ 94%] Linking C executable pngimage
+/usr/bin/cmake -E cmake_link_script CMakeFiles/pngimage.dir/link.txt --verbose=1
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections -Wl,--thinlto-jobs=1 -flto=thin -Xlinker --dependency-file=CMakeFiles/pngimage.dir/link.d CMakeFiles/pngimage.dir/contrib/libtests/pngimage.c.o -o pngimage  libpng16.so.16.44.0 /usr/lib/libz.so -lm
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 94%] Built target pngimage
+make  -f CMakeFiles/pngfix.dir/build.make CMakeFiles/pngfix.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngfix.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/pngfix.dir/build.make CMakeFiles/pngfix.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 96%] Building C object CMakeFiles/pngfix.dir/contrib/tools/pngfix.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2 -I/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -MD -MT CMakeFiles/pngfix.dir/contrib/tools/pngfix.c.o -MF CMakeFiles/pngfix.dir/contrib/tools/pngfix.c.o.d -o CMakeFiles/pngfix.dir/contrib/tools/pngfix.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/contrib/tools/pngfix.c
+[ 97%] Linking C executable pngfix
+/usr/bin/cmake -E cmake_link_script CMakeFiles/pngfix.dir/link.txt --verbose=1
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections -Wl,--thinlto-jobs=1 -flto=thin -Xlinker --dependency-file=CMakeFiles/pngfix.dir/link.d CMakeFiles/pngfix.dir/contrib/tools/pngfix.c.o -o pngfix  libpng16.so.16.44.0 /usr/lib/libz.so -lm
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 97%] Built target pngfix
+make  -f CMakeFiles/png-fix-itxt.dir/build.make CMakeFiles/png-fix-itxt.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png-fix-itxt.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make  -f CMakeFiles/png-fix-itxt.dir/build.make CMakeFiles/png-fix-itxt.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 98%] Building C object CMakeFiles/png-fix-itxt.dir/contrib/tools/png-fix-itxt.c.o
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -DPNG_ARM_NEON_OPT=2  -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -MD -MT CMakeFiles/png-fix-itxt.dir/contrib/tools/png-fix-itxt.c.o -MF CMakeFiles/png-fix-itxt.dir/contrib/tools/png-fix-itxt.c.o.d -o CMakeFiles/png-fix-itxt.dir/contrib/tools/png-fix-itxt.c.o -c /home/abuild/rpmbuild/BUILD/libpng-1.6.44/contrib/tools/png-fix-itxt.c
+[100%] Linking C executable png-fix-itxt
+/usr/bin/cmake -E cmake_link_script CMakeFiles/png-fix-itxt.dir/link.txt --verbose=1
+/emul/usr/bin/armv7l-tizen-linux-gnueabi-clang -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -frecord-gcc-switches -march=armv7-a -mtune=cortex-a8 -mlittle-endian -mfpu=neon -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -D_FILE_OFFSET_BITS=64 -g -flto=thin -D_ARCH_ARM_ -mfpu=neon -Wl,-z,relro,--as-needed,-O1,--hash-style=gnu,-z,max-page-size=4096 -Wl,--gc-sections -Wl,--thinlto-jobs=1 -flto=thin -Xlinker --dependency-file=CMakeFiles/png-fix-itxt.dir/link.d "CMakeFiles/png-fix-itxt.dir/contrib/tools/png-fix-itxt.c.o" -o png-fix-itxt  /usr/lib/libz.so -lm
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[100%] Built target png-fix-itxt
+make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/usr/bin/cmake -E cmake_progress_start /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles 0
++ exit 0
+Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.QEhSbG
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ /bin/rm -rf /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm
++ /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm
++ cd libpng-1.6.44
++ export AR=llvm-ar RANLIB=llvm-ranlib
++ AR=llvm-ar
++ RANLIB=llvm-ranlib
++ export CC=armv7l-tizen-linux-gnueabi-clang CXX=armv7l-tizen-linux-gnueabi-clang++
++ CC=armv7l-tizen-linux-gnueabi-clang
++ CXX=armv7l-tizen-linux-gnueabi-clang++
++ /emul/usr/bin/make -j1 VERBOSE=1 DESTDIR=/home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm INSTALL_ROOT=/home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm install
+/usr/bin/cmake -S/home/abuild/rpmbuild/BUILD/libpng-1.6.44 -B/home/abuild/rpmbuild/BUILD/libpng-1.6.44 --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles /home/abuild/rpmbuild/BUILD/libpng-1.6.44//CMakeFiles/progress.marks
+/emul/usr/bin/make  -f CMakeFiles/Makefile2 all
+make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/pnglibconf_c.dir/build.make CMakeFiles/pnglibconf_c.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pnglibconf_c.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/pnglibconf_c.dir/build.make CMakeFiles/pnglibconf_c.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/pnglibconf_c.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[  1%] Built target pnglibconf_c
+/emul/usr/bin/make  -f CMakeFiles/pnglibconf_out.dir/build.make CMakeFiles/pnglibconf_out.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pnglibconf_out.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/pnglibconf_out.dir/build.make CMakeFiles/pnglibconf_out.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/pnglibconf_out.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[  3%] Built target pnglibconf_out
+/emul/usr/bin/make  -f CMakeFiles/pnglibconf_h.dir/build.make CMakeFiles/pnglibconf_h.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pnglibconf_h.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/pnglibconf_h.dir/build.make CMakeFiles/pnglibconf_h.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/pnglibconf_h.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[  7%] Built target pnglibconf_h
+/emul/usr/bin/make  -f CMakeFiles/png_scripts_vers_out.dir/build.make CMakeFiles/png_scripts_vers_out.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_scripts_vers_out.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/png_scripts_vers_out.dir/build.make CMakeFiles/png_scripts_vers_out.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/png_scripts_vers_out.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 12%] Built target png_scripts_vers_out
+/emul/usr/bin/make  -f CMakeFiles/png_genvers.dir/build.make CMakeFiles/png_genvers.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_genvers.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/png_genvers.dir/build.make CMakeFiles/png_genvers.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/png_genvers.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 14%] Built target png_genvers
+/emul/usr/bin/make  -f CMakeFiles/png_scripts_sym_out.dir/build.make CMakeFiles/png_scripts_sym_out.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_scripts_sym_out.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/png_scripts_sym_out.dir/build.make CMakeFiles/png_scripts_sym_out.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/png_scripts_sym_out.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 19%] Built target png_scripts_sym_out
+/emul/usr/bin/make  -f CMakeFiles/png_gensym.dir/build.make CMakeFiles/png_gensym.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_gensym.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/png_gensym.dir/build.make CMakeFiles/png_gensym.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/png_gensym.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 20%] Built target png_gensym
+/emul/usr/bin/make  -f CMakeFiles/png_scripts_pnglibconf_c.dir/build.make CMakeFiles/png_scripts_pnglibconf_c.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_scripts_pnglibconf_c.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/png_scripts_pnglibconf_c.dir/build.make CMakeFiles/png_scripts_pnglibconf_c.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/png_scripts_pnglibconf_c.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 21%] Built target png_scripts_pnglibconf_c
+/emul/usr/bin/make  -f CMakeFiles/png_scripts_intprefix_out.dir/build.make CMakeFiles/png_scripts_intprefix_out.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_scripts_intprefix_out.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/png_scripts_intprefix_out.dir/build.make CMakeFiles/png_scripts_intprefix_out.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/png_scripts_intprefix_out.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 26%] Built target png_scripts_intprefix_out
+/emul/usr/bin/make  -f CMakeFiles/png_scripts_prefix_out.dir/build.make CMakeFiles/png_scripts_prefix_out.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_scripts_prefix_out.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/png_scripts_prefix_out.dir/build.make CMakeFiles/png_scripts_prefix_out.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/png_scripts_prefix_out.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 30%] Built target png_scripts_prefix_out
+/emul/usr/bin/make  -f CMakeFiles/pngprefix_h.dir/build.make CMakeFiles/pngprefix_h.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngprefix_h.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/pngprefix_h.dir/build.make CMakeFiles/pngprefix_h.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/pngprefix_h.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 32%] Built target pngprefix_h
+/emul/usr/bin/make  -f CMakeFiles/png_scripts_symbols_out.dir/build.make CMakeFiles/png_scripts_symbols_out.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_scripts_symbols_out.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/png_scripts_symbols_out.dir/build.make CMakeFiles/png_scripts_symbols_out.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/png_scripts_symbols_out.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 33%] Built target png_scripts_symbols_out
+/emul/usr/bin/make  -f CMakeFiles/png_scripts_symbols_chk.dir/build.make CMakeFiles/png_scripts_symbols_chk.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_scripts_symbols_chk.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/png_scripts_symbols_chk.dir/build.make CMakeFiles/png_scripts_symbols_chk.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/png_scripts_symbols_chk.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 35%] Built target png_scripts_symbols_chk
+/emul/usr/bin/make  -f CMakeFiles/png_genfiles.dir/build.make CMakeFiles/png_genfiles.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_genfiles.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/png_genfiles.dir/build.make CMakeFiles/png_genfiles.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/png_genfiles.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 52%] Built target png_genfiles
+/emul/usr/bin/make  -f CMakeFiles/png_shared.dir/build.make CMakeFiles/png_shared.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/DependInfo.cmake "--color="
+Dependencies file "CMakeFiles/png_shared.dir/arm/arm_init.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/arm/filter_neon_intrinsics.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/arm/palette_neon_intrinsics.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/png.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/pngerror.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/pngget.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/pngmem.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/pngpread.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/pngread.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/pngrio.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/pngrtran.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/pngrutil.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/pngset.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/pngtrans.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/pngwio.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/pngwrite.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/pngwtran.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/pngwutil.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png_shared.dir/link.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png_shared.dir/compiler_depend.internal".
+Consolidate compiler generated dependencies of target png_shared
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/png_shared.dir/build.make CMakeFiles/png_shared.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/png_shared.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 82%] Built target png_shared
+/emul/usr/bin/make  -f CMakeFiles/pngtest.dir/build.make CMakeFiles/pngtest.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngtest.dir/DependInfo.cmake "--color="
+Dependencies file "CMakeFiles/pngtest.dir/pngtest.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngtest.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/pngtest.dir/link.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngtest.dir/compiler_depend.internal".
+Consolidate compiler generated dependencies of target pngtest
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/pngtest.dir/build.make CMakeFiles/pngtest.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/pngtest.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 84%] Built target pngtest
+/emul/usr/bin/make  -f CMakeFiles/pngvalid.dir/build.make CMakeFiles/pngvalid.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngvalid.dir/DependInfo.cmake "--color="
+Dependencies file "CMakeFiles/pngvalid.dir/contrib/libtests/pngvalid.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngvalid.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/pngvalid.dir/link.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngvalid.dir/compiler_depend.internal".
+Consolidate compiler generated dependencies of target pngvalid
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/pngvalid.dir/build.make CMakeFiles/pngvalid.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/pngvalid.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 87%] Built target pngvalid
+/emul/usr/bin/make  -f CMakeFiles/pngstest.dir/build.make CMakeFiles/pngstest.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngstest.dir/DependInfo.cmake "--color="
+Dependencies file "CMakeFiles/pngstest.dir/contrib/libtests/pngstest.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngstest.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/pngstest.dir/link.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngstest.dir/compiler_depend.internal".
+Consolidate compiler generated dependencies of target pngstest
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/pngstest.dir/build.make CMakeFiles/pngstest.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/pngstest.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 89%] Built target pngstest
+/emul/usr/bin/make  -f CMakeFiles/pngunknown.dir/build.make CMakeFiles/pngunknown.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngunknown.dir/DependInfo.cmake "--color="
+Dependencies file "CMakeFiles/pngunknown.dir/contrib/libtests/pngunknown.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngunknown.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/pngunknown.dir/link.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngunknown.dir/compiler_depend.internal".
+Consolidate compiler generated dependencies of target pngunknown
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/pngunknown.dir/build.make CMakeFiles/pngunknown.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/pngunknown.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 92%] Built target pngunknown
+/emul/usr/bin/make  -f CMakeFiles/pngimage.dir/build.make CMakeFiles/pngimage.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngimage.dir/DependInfo.cmake "--color="
+Dependencies file "CMakeFiles/pngimage.dir/contrib/libtests/pngimage.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngimage.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/pngimage.dir/link.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngimage.dir/compiler_depend.internal".
+Consolidate compiler generated dependencies of target pngimage
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/pngimage.dir/build.make CMakeFiles/pngimage.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/pngimage.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 94%] Built target pngimage
+/emul/usr/bin/make  -f CMakeFiles/pngfix.dir/build.make CMakeFiles/pngfix.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngfix.dir/DependInfo.cmake "--color="
+Dependencies file "CMakeFiles/pngfix.dir/contrib/tools/pngfix.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngfix.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/pngfix.dir/link.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/pngfix.dir/compiler_depend.internal".
+Consolidate compiler generated dependencies of target pngfix
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/pngfix.dir/build.make CMakeFiles/pngfix.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/pngfix.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[ 97%] Built target pngfix
+/emul/usr/bin/make  -f CMakeFiles/png-fix-itxt.dir/build.make CMakeFiles/png-fix-itxt.dir/depend
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+cd /home/abuild/rpmbuild/BUILD/libpng-1.6.44 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44 /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png-fix-itxt.dir/DependInfo.cmake "--color="
+Dependencies file "CMakeFiles/png-fix-itxt.dir/contrib/tools/png-fix-itxt.c.o.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png-fix-itxt.dir/compiler_depend.internal".
+Dependencies file "CMakeFiles/png-fix-itxt.dir/link.d" is newer than depends file "/home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles/png-fix-itxt.dir/compiler_depend.internal".
+Consolidate compiler generated dependencies of target png-fix-itxt
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/emul/usr/bin/make  -f CMakeFiles/png-fix-itxt.dir/build.make CMakeFiles/png-fix-itxt.dir/build
+make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[2]: Nothing to be done for 'CMakeFiles/png-fix-itxt.dir/build'.
+make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+[100%] Built target png-fix-itxt
+make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+/usr/bin/cmake -E cmake_progress_start /home/abuild/rpmbuild/BUILD/libpng-1.6.44/CMakeFiles 0
+/emul/usr/bin/make  -f CMakeFiles/Makefile2 preinstall
+make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+make[1]: Nothing to be done for 'preinstall'.
+make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/libpng-1.6.44'
+Install the project...
+/usr/bin/cmake -P cmake_install.cmake
+-- Install configuration: ""
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/lib/libpng16.so.16.44.0
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/lib/libpng16.so.16
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/lib/libpng16.so
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/lib/libpng.so
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/include/png.h
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/include/pngconf.h
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/include/pnglibconf.h
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/include/libpng16/png.h
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/include/libpng16/pngconf.h
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/include/libpng16/pnglibconf.h
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/bin/libpng-config
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/bin/libpng16-config
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/share/man/man3/libpng.3
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/share/man/man3/libpngpf.3
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/share/man/man5/png.5
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/lib/pkgconfig/libpng.pc
+-- Up-to-date: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/bin/libpng-config
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/lib/pkgconfig/libpng16.pc
+-- Up-to-date: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/bin/libpng16-config
+-- Up-to-date: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/lib/libpng16.so.16.44.0
+-- Up-to-date: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/lib/libpng16.so.16
+-- Up-to-date: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/lib/libpng16.so
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/lib/cmake/PNG/PNGTargets.cmake
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/lib/cmake/PNG/PNGTargets-noconfig.cmake
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/lib/cmake/PNG/PNGConfig.cmake
+-- Installing: /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/lib/cmake/PNG/PNGConfigVersion.cmake
++ rm -f /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/share/info/dir
++ xargs rm -f --
++ find /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm -regex '.*\.la$'
++ find /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm -regex '.*\.a$'
++ xargs rm -f --
++ rm -rf /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/share/man
++ /usr/lib/rpm/find-debuginfo.sh -j1 --build-id-seed 1.6.44-0 --unique-debug-src-base libpng-1.6.44-0.arm -S debugsourcefiles.list /home/abuild/rpmbuild/BUILD/libpng-1.6.44
+/usr/lib/rpm/find-debuginfo.sh: line 392: /usr/bin/egrep: cannot execute binary file
+/usr/lib/rpm/find-debuginfo.sh: line 392: /usr/bin/egrep: cannot execute binary file
++ cp /usr/lib/rpm/debug.manifest /home/abuild/rpmbuild/BUILD/libpng-1.6.44/libpng-debuginfo.manifest
++ cp /usr/lib/rpm/debug.manifest /home/abuild/rpmbuild/BUILD/libpng-1.6.44/libpng-debugsource.manifest
++ /usr/lib/rpm/check-buildroot
++ /usr/lib/rpm//brp-compress
++ /usr/lib/rpm/brp-strip-static-archive /bin/strip
++ /usr/lib/rpm/brp-python-hardlink
++ /usr/lib/rpm/tizen/find-docs.sh /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm
++ /usr/lib/rpm/tizen/find-isufiles.sh /home/abuild/rpmbuild/BUILD/libpng-1.6.44/isu.list
+~/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm ~/rpmbuild/BUILD/libpng-1.6.44
+~/rpmbuild/BUILD/libpng-1.6.44
++ /etc/hal/rootstrap/hal-rootstrap-checker.sh /home/abuild/rpmbuild/SOURCES /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm arm
+Package: libpng, Group: System/Libraries
+##########################################################################################
+# SUCCESS: hal-rootstrap-checker done                                                    #
+##########################################################################################
++ /etc/app-rootstrap/app-rootstrap-checker.sh /home/abuild/rpmbuild/SOURCES /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm arm
+Package: libpng, Group: System/Libraries
+# NOTICE: Config app-rootstrap-checker.yaml skipped                                      #
+# NOTICE: Config web-plugin-rootstrap-checker.yaml skipped                               #
+##########################################################################################
+# SUCCESS: app-rootstrap-checker done                                                    #
+##########################################################################################
+Processing files: libpng-1.6.44-0.armv7l
+Aptk: PG1hbmlmZXN0PgogPHJlcXVlc3Q+CiAgICA8ZG9tYWluIG5hbWU9Il8iLz4KIDwv
+cmVxdWVzdD4KPC9tYW5pZmVzdD4K
+
+Executing(%license): /bin/sh -e /var/tmp/rpm-tmp.SRFWC8
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ cd libpng-1.6.44
++ LICENSEDIR=/home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/share/licenses/libpng
++ export LC_ALL=C
++ LC_ALL=C
++ export LICENSEDIR
++ /bin/mkdir -p /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/share/licenses/libpng
++ cp -pr LICENSE /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/share/licenses/libpng
++ exit 0
+warning: Missing build-id in /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm/usr/lib/libpng16.so.16.44.0
+/usr/lib/rpm/elfdeps: /usr/lib/rpm/elfdeps: cannot execute binary file
+/usr/lib/rpm/elfdeps: /usr/lib/rpm/elfdeps: cannot execute binary file
+Provides: libpng = 1.6.44-0 libpng(armv7l-32) = 1.6.44-0
+Requires(interp): /sbin/ldconfig /sbin/ldconfig
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): /sbin/ldconfig
+Requires(postun): /sbin/ldconfig
+Processing files: libpng-debugsource-1.6.44-0.armv7l
+warning: Empty %files file /home/abuild/rpmbuild/BUILD/libpng-1.6.44/debugsourcefiles.list
+Aptk: PG1hbmlmZXN0PgogPHJlcXVlc3Q+CiAgICA8ZG9tYWluIG5hbWU9Il8iLz4KIDwv
+cmVxdWVzdD4KPC9tYW5pZmVzdD4K
+
+Processing files: libpng-devel-1.6.44-0.armv7l
+Aptk: PG1hbmlmZXN0PgogPHJlcXVlc3Q+CiAgICA8ZG9tYWluIG5hbWU9Il8iLz4KIDwv
+cmVxdWVzdD4KPC9tYW5pZmVzdD4K
+
+/usr/lib/rpm/elfdeps: /usr/lib/rpm/elfdeps: cannot execute binary file
+/usr/lib/rpm/pkgconfigdeps.sh: line 14: /usr/bin/pkg-config: cannot execute binary file
+/usr/lib/rpm/pkgconfigdeps.sh: line 14: /usr/bin/pkg-config: cannot execute binary file
+/usr/lib/rpm/pkgconfigdeps.sh: line 14: /usr/bin/pkg-config: cannot execute binary file
+/usr/lib/rpm/pkgconfigdeps.sh: line 14: /usr/bin/pkg-config: cannot execute binary file
+Provides: libpng-devel = 1.6.44-0 libpng-devel(armv7l-32) = 1.6.44-0
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: /bin/sh
+Checking for unpackaged file(s): /usr/lib/rpm/check-files /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm
+Wrote: /home/abuild/rpmbuild/SRPMS/libpng-1.6.44-0.src.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libpng-1.6.44-0.armv7l.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libpng-debugsource-1.6.44-0.armv7l.rpm
+Wrote: /home/abuild/rpmbuild/RPMS/armv7l/libpng-devel-1.6.44-0.armv7l.rpm
+Executing(%clean): /bin/sh -e /var/tmp/rpm-tmp.Cvtwjk
++ umask 022
++ cd /home/abuild/rpmbuild/BUILD
++ /bin/rm -rf /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm
++ cd libpng-1.6.44
++ /bin/rm -rf /home/abuild/rpmbuild/BUILDROOT/libpng-1.6.44-0.arm
++ exit 0

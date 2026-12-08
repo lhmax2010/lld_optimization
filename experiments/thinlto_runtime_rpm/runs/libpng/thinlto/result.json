@@ -1,0 +1,26 @@
+{
+  "package": "libpng",
+  "variant": "thinlto",
+  "exit_code": 0,
+  "elapsed_seconds": 11.554972994999844,
+  "peak_process_tree_rss_sum_bytes": 190529536,
+  "peak_process_count": 12,
+  "rss_note": "0.1s sampled process-tree sum; shared pages double counted and short peaks may be missed",
+  "rpms": [
+    {
+      "path": "rpmbuild/RPMS/armv7l/libpng-1.6.44-0.armv7l.rpm",
+      "bytes": 289896,
+      "sha256": "179d8c6e73d4a30a8a2e94408538086602b69e2929bcb3624f50c60f3546c278"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libpng-debugsource-1.6.44-0.armv7l.rpm",
+      "bytes": 6708,
+      "sha256": "00c26daaacc14e1c56ffdac333849d3b4605a94ee7b31567c3a0b1f0e90361bf"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libpng-devel-1.6.44-0.armv7l.rpm",
+      "bytes": 54476,
+      "sha256": "295bf28dd837ca6552c44f72294ba8742620498cedc3abdf964a4c43080cd04d"
+    }
+  ]
+}

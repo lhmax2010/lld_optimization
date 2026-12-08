@@ -1,0 +1,26 @@
+{
+  "package": "json-c",
+  "variant": "baseline",
+  "exit_code": 0,
+  "elapsed_seconds": 22.981971737000094,
+  "peak_process_tree_rss_sum_bytes": 171700224,
+  "peak_process_count": 12,
+  "rss_note": "0.1s sampled process-tree sum; shared pages double counted and short peaks may be missed",
+  "rpms": [
+    {
+      "path": "rpmbuild/RPMS/armv7l/json-c-debugsource-0.18-0.armv7l.rpm",
+      "bytes": 6696,
+      "sha256": "e91ba5f7d1a3a29c2ff215a2d4dedc49f5e2623361e3ed41a45e45233bbda6f9"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libjson-0.18-0.armv7l.rpm",
+      "bytes": 77408,
+      "sha256": "99a74435d7e31c03192ebcf0d1ab28446bb5cf8b39f2d9e2ff3031673c9ac348"
+    },
+    {
+      "path": "rpmbuild/RPMS/armv7l/libjson-devel-0.18-0.armv7l.rpm",
+      "bytes": 35504,
+      "sha256": "c67c3089b8421b0351f7ef7f2691a2412338f0771cd64fc6ae86561b08b01187"
+    }
+  ]
+}

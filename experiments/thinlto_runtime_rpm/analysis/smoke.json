@@ -1,0 +1,52 @@
+[
+  {
+    "package": "libpng",
+    "variant": "baseline",
+    "exit_code": 0,
+    "output_sha256": "3db9a2f974e7adc15ce86bf6adbe0e6982b14e12fa5eda6c0944986a57f2ddda",
+    "output_excerpt": "\n Testing libpng version 1.6.44\n   with zlib   version 1.3.1\n\nlibpng version 1.6.44\nCopyright (c) 2018-2024 Cosmin Truta\nCopyright (c) 1998-2002,2004,2006-2018 Glenn Randers-Pehrson\nCopyright (c) 1996-1997 Andreas Dilger\nCopyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.\n library (10644): libpng version 1.6.44\n\n pngtest (10644): libpng version 1.6.44\n\n Testing /tmp/stage/pngtest.png: eXIf t",
+    "scope": "QEMU functional smoke only; no real ARM performance claim"
+  },
+  {
+    "package": "libpng",
+    "variant": "thinlto",
+    "exit_code": 0,
+    "output_sha256": "3db9a2f974e7adc15ce86bf6adbe0e6982b14e12fa5eda6c0944986a57f2ddda",
+    "output_excerpt": "\n Testing libpng version 1.6.44\n   with zlib   version 1.3.1\n\nlibpng version 1.6.44\nCopyright (c) 2018-2024 Cosmin Truta\nCopyright (c) 1998-2002,2004,2006-2018 Glenn Randers-Pehrson\nCopyright (c) 1996-1997 Andreas Dilger\nCopyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.\n library (10644): libpng version 1.6.44\n\n pngtest (10644): libpng version 1.6.44\n\n Testing /tmp/stage/pngtest.png: eXIf t",
+    "scope": "QEMU functional smoke only; no real ARM performance claim"
+  },
+  {
+    "package": "json-c",
+    "variant": "baseline",
+    "exit_code": 0,
+    "output_sha256": "d2b8dca0bfdba7efa1cb77ef263850809a30ac6cc259a6d7de5264bd12409d13",
+    "output_excerpt": "my_string=\t\nmy_string.to_string()=\"\\t\"\nmy_string=\\\nmy_string.to_string()=\"\\\\\"\nmy_string=/\nmy_string.to_string()=\"\\/\"\nmy_string.to_string(NOSLASHESCAPE)=\"/\"\nmy_string=/foo/bar/baz\nmy_string.to_string()=\"\\/foo\\/bar\\/baz\"\nmy_string.to_string(NOSLASHESCAPE)=\"/foo/bar/baz\"\nmy_string=foo\nmy_string.to_string()=\"foo\"\nmy_int=9\nmy_int.to_string()=9\nmy_null.to_string()=null\nmy_array=\n\t[0]=1\n\t[1]=2\n\t[2]=3\n\t[3",
+    "scope": "QEMU functional smoke only; no real ARM performance claim"
+  },
+  {
+    "package": "json-c",
+    "variant": "thinlto",
+    "exit_code": 0,
+    "output_sha256": "d2b8dca0bfdba7efa1cb77ef263850809a30ac6cc259a6d7de5264bd12409d13",
+    "output_excerpt": "my_string=\t\nmy_string.to_string()=\"\\t\"\nmy_string=\\\nmy_string.to_string()=\"\\\\\"\nmy_string=/\nmy_string.to_string()=\"\\/\"\nmy_string.to_string(NOSLASHESCAPE)=\"/\"\nmy_string=/foo/bar/baz\nmy_string.to_string()=\"\\/foo\\/bar\\/baz\"\nmy_string.to_string(NOSLASHESCAPE)=\"/foo/bar/baz\"\nmy_string=foo\nmy_string.to_string()=\"foo\"\nmy_int=9\nmy_int.to_string()=9\nmy_null.to_string()=null\nmy_array=\n\t[0]=1\n\t[1]=2\n\t[2]=3\n\t[3",
+    "scope": "QEMU functional smoke only; no real ARM performance claim"
+  },
+  {
+    "package": "libwebp",
+    "variant": "baseline",
+    "exit_code": 0,
+    "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output_excerpt": "",
+    "scope": "QEMU functional smoke only; no real ARM performance claim",
+    "webp_sha256": "4b3bcfd0894212db6fdfef96e38442baa678033b95b7515ae4b3d75cd0251533"
+  },
+  {
+    "package": "libwebp",
+    "variant": "thinlto",
+    "exit_code": 0,
+    "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output_excerpt": "",
+    "scope": "QEMU functional smoke only; no real ARM performance claim",
+    "webp_sha256": "4b3bcfd0894212db6fdfef96e38442baa678033b95b7515ae4b3d75cd0251533"
+  }
+]

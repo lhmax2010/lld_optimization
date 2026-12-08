@@ -1,0 +1,16 @@
+{
+  "package": "json-c",
+  "variant": "thinlto",
+  "root": "/home/linhao/lss/LLD_Optimization/experiments/relr_expansion/lwe/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0",
+  "original_spec_sha256": "053901fa75f15070c0c4c794fc8197aaf31cb8e2661b0b513bd24ea4fd854f6f",
+  "paired_spec_sha256": "01e95d35d7fe5cec55d3053c48c215efa4c28dd10ed63674e8b99bcb55d3925a",
+  "sources_sha256": {
+    "0001-Bump-to-0.18.patch": "f5509c31be174c8b8f8a6e91c7bdc3ad102834729248c9bed6f5d37f1fee0756",
+    "Disabled_arc4random.patch": "24599fd77784183da11632d9fe14d539ac420df70080cceccc099b9f65d60933",
+    "Install_json_object_private.h_file.patch": "73e8f0fd9886a12e66ba3a8c31084cd04c0923fd29d7438f1114eaf4501be4b3",
+    "baselibs.conf": "1cfcf8a05da2fd1cdd21d1c88b09ca4e27cb6c36f23c2b6a65bbaf8b7fb0dfff",
+    "json-c-0.18.tar.gz": "3466464daff73867aa156365274df0305647635585b6a8eb4792afeee4247bec",
+    "json-c.manifest": "fb0fb6cb1bb1797b22de7824aacb4e577b0dfd7da460dfe4875d1bd61e3f688d",
+    "json-c.spec": "01e95d35d7fe5cec55d3053c48c215efa4c28dd10ed63674e8b99bcb55d3925a"
+  }
+}

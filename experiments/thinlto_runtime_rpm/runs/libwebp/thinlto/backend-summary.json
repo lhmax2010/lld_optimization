@@ -1,0 +1,478 @@
+{
+  "exit_code": 0,
+  "files": [
+    {
+      "name": "backend-diagnostic.so",
+      "bytes": 2601588
+    },
+    {
+      "name": "backend-diagnostic.so.0.0.preopt.bc",
+      "bytes": 1544
+    },
+    {
+      "name": "backend-diagnostic.so.0.2.internalize.bc",
+      "bytes": 1544
+    },
+    {
+      "name": "backend-diagnostic.so.index.bc",
+      "bytes": 33432
+    },
+    {
+      "name": "backend-diagnostic.so.index.dot",
+      "bytes": 311178
+    },
+    {
+      "name": "backend-diagnostic.so.resolution.txt",
+      "bytes": 96837
+    }
+  ],
+  "index_bc_count": 1,
+  "backend_object_count": 110,
+  "cache": [
+    {
+      "name": "llvmcache-0121C1BAB7E3ACBDFA975CD0E74A345B588F1BBA",
+      "bytes": 8140
+    },
+    {
+      "name": "llvmcache-016AE1B16E4513355F9E98A8ED8B2AC4BBD9A0B9",
+      "bytes": 38876
+    },
+    {
+      "name": "llvmcache-0262119CDA2E2F80EBF95333B5E98B74F5E9B1FE",
+      "bytes": 17848
+    },
+    {
+      "name": "llvmcache-0C1E9CED6ECC1EF1296D24D8E7A5EAAD9D049F46",
+      "bytes": 65028
+    },
+    {
+      "name": "llvmcache-0F4E46545E141E0155F4CD777783034CBEB0E5F1",
+      "bytes": 1604
+    },
+    {
+      "name": "llvmcache-17F986CA39475F05877F658DCBCEB26ADC5D25DB",
+      "bytes": 15700
+    },
+    {
+      "name": "llvmcache-193FDE68304A867A4DEF6D2EFCA364531AE86E8B",
+      "bytes": 1632
+    },
+    {
+      "name": "llvmcache-1B30CB72BE9044B662AE0EDA0194252B3C067CCA",
+      "bytes": 49108
+    },
+    {
+      "name": "llvmcache-1B86AFB9CFB2260B82049BC6C2FA1606F65D8B0E",
+      "bytes": 1572
+    },
+    {
+      "name": "llvmcache-1BB009978292A636DE39620AE6571D6903846555",
+      "bytes": 1628
+    },
+    {
+      "name": "llvmcache-1EA904F9CCBE75B4317EDFFAAF3A2E4A1E0CCAEA",
+      "bytes": 1624
+    },
+    {
+      "name": "llvmcache-2192A9902F40314F89262A125E37BDE738E9B2C6",
+      "bytes": 1588
+    },
+    {
+      "name": "llvmcache-245917BB8FC5CA2BD9837DF34576B15EA5B4CDA6",
+      "bytes": 24216
+    },
+    {
+      "name": "llvmcache-24F0219BF7B260E30FF6D6A7F497C63C0A58C8F3",
+      "bytes": 152084
+    },
+    {
+      "name": "llvmcache-29EF4C47E1B567633814CD52C67B81871C8134E2",
+      "bytes": 11116
+    },
+    {
+      "name": "llvmcache-2AE9724BCFC3D3CDAEC85EBBCB74F818AEDD3CDD",
+      "bytes": 17216
+    },
+    {
+      "name": "llvmcache-2D62B997EAEB96E331CB4805CCDFA6999013939E",
+      "bytes": 1568
+    },
+    {
+      "name": "llvmcache-2F0F80B680E3547F90D0D95DB077D82AE2892159",
+      "bytes": 52280
+    },
+    {
+      "name": "llvmcache-35E56477EED8652920E1B056C317828894F66AD2",
+      "bytes": 29184
+    },
+    {
+      "name": "llvmcache-3AD12D484E95213C07FB35C4E6B6AD80809A3220",
+      "bytes": 17588
+    },
+    {
+      "name": "llvmcache-3BF4D6F55CAB6698B46B19F0092750E2B32C5DA6",
+      "bytes": 1640
+    },
+    {
+      "name": "llvmcache-44D0D152AB40752D9D8CEBC2052C2CA863C3F393",
+      "bytes": 191760
+    },
+    {
+      "name": "llvmcache-46C06EF63E5ED183609351168CDA45FFC782378B",
+      "bytes": 1564
+    },
+    {
+      "name": "llvmcache-46DEB5624F2A5249BAAAC5FC14E0F4223F9E0D02",
+      "bytes": 16596
+    },
+    {
+      "name": "llvmcache-48C6819E7E49AFD07A53F073D9EE6D56A5446259",
+      "bytes": 13736
+    },
+    {
+      "name": "llvmcache-4A79FE50DFEDFF2C44B00A8D25C6288F94B9A67B",
+      "bytes": 112604
+    },
+    {
+      "name": "llvmcache-4F00664A31642B9184644BF37CC260016456DCFC",
+      "bytes": 89256
+    },
+    {
+      "name": "llvmcache-508B87E362D3CA5D9A51B1041817244E3996DE95",
+      "bytes": 70572
+    },
+    {
+      "name": "llvmcache-5192A5EF36BFD28A7E4D38ADFF391F748E89E567",
+      "bytes": 8124
+    },
+    {
+      "name": "llvmcache-51D36EB9A942A9BA8EAC68BFADDF3C48FE88DB7E",
+      "bytes": 1604
+    },
+    {
+      "name": "llvmcache-56757077D7D3E32167746E0B0157C347F221A035",
+      "bytes": 139168
+    },
+    {
+      "name": "llvmcache-59D2E5600FECC7E47A92758CA1C56063658FEA11",
+      "bytes": 1564
+    },
+    {
+      "name": "llvmcache-5B57213C0679345C8595024A85410E97927FE91E",
+      "bytes": 299212
+    },
+    {
+      "name": "llvmcache-5C712C4358E20855BBF80FC56FDAC9AF5754925E",
+      "bytes": 3432
+    },
+    {
+      "name": "llvmcache-5D9527D7DCB49C359A5F301E46ACDD34F116133A",
+      "bytes": 85448
+    },
+    {
+      "name": "llvmcache-63586B8540BB92F8B861F402A9E91C58292A1792",
+      "bytes": 1604
+    },
+    {
+      "name": "llvmcache-67652EB67E17D00787124A6E1C66394FD74D6172",
+      "bytes": 7468
+    },
+    {
+      "name": "llvmcache-6896ED556FEB36553BE0A77FF85C704EF23E42AA",
+      "bytes": 1640
+    },
+    {
+      "name": "llvmcache-69737C6E9FCB8D71BD1FEC1389C1BEAD6FD6EE29",
+      "bytes": 104824
+    },
+    {
+      "name": "llvmcache-712AC4635B2D55FFC13DA3F3042773B3F8668C09",
+      "bytes": 20832
+    },
+    {
+      "name": "llvmcache-714B442F49A3E538938A30FEDD1EF7A3D9E12712",
+      "bytes": 24640
+    },
+    {
+      "name": "llvmcache-75B9867A60EF8AEB254ADBADA0552B4B12F840A0",
+      "bytes": 1604
+    },
+    {
+      "name": "llvmcache-76C364940F6E3FBF0F9D300FBED9E5445F54F31A",
+      "bytes": 3444
+    },
+    {
+      "name": "llvmcache-76D0FD280C486520758DFE593992060ECF4B7131",
+      "bytes": 52372
+    },
+    {
+      "name": "llvmcache-77DEA40E9BE266A2557C4A6CBB5DD0FA40B4488C",
+      "bytes": 1572
+    },
+    {
+      "name": "llvmcache-7A5C2A54BDF86E0696B158FBFC59A0C436B1325E",
+      "bytes": 1588
+    },
+    {
+      "name": "llvmcache-7BAED90BBE4C0FA94C1F7B81AD6064624C02677A",
+      "bytes": 1592
+    },
+    {
+      "name": "llvmcache-7BB47CC4E5E5023A75A8906428DAF47611A1E49C",
+      "bytes": 65264
+    },
+    {
+      "name": "llvmcache-7BF6AC9B6EB4C6E01B98DECE05D55681D9949C5E",
+      "bytes": 71840
+    },
+    {
+      "name": "llvmcache-7CBE91CECF9A298DB9A05DABD60765005EC7545A",
+      "bytes": 27792
+    },
+    {
+      "name": "llvmcache-817878FD601AE7C0EF96FE8BE05EB757B7BC744A",
+      "bytes": 63860
+    },
+    {
+      "name": "llvmcache-85275DF2E251C773F8B54BBEFC46DBBE54C5819B",
+      "bytes": 1600
+    },
+    {
+      "name": "llvmcache-8B8AB80738C18FA196431CD7760EB5B1E36F7F85",
+      "bytes": 13128
+    },
+    {
+      "name": "llvmcache-8C4A5B4D7BCC581CD749BBD68AF93917FEE2066F",
+      "bytes": 29380
+    },
+    {
+      "name": "llvmcache-8F4AA07278A8247A4AB119050170C8DC984139BF",
+      "bytes": 85068
+    },
+    {
+      "name": "llvmcache-907DB2CC545E5A040C98BABC4BF213B5124FA3B8",
+      "bytes": 1620
+    },
+    {
+      "name": "llvmcache-93A0DA0E958CF7CEECC4356386536414EAD98209",
+      "bytes": 1608
+    },
+    {
+      "name": "llvmcache-9914CB2470CDE8D424C843C029E5AA150AFABD65",
+      "bytes": 1624
+    },
+    {
+      "name": "llvmcache-9988C1567FCBBC6DC8156DFBD3D8E7A13240744A",
+      "bytes": 1580
+    },
+    {
+      "name": "llvmcache-9B92C4BA20BE8475C16B3694CC7637BCA69CF8F6",
+      "bytes": 7928
+    },
+    {
+      "name": "llvmcache-9C21F7DA358B8A26146A85DF465AFF76543FC1DD",
+      "bytes": 1572
+    },
+    {
+      "name": "llvmcache-9CABA7790B6AEE693ACDD7F356BAFD3D8C9CBBD3",
+      "bytes": 158044
+    },
+    {
+      "name": "llvmcache-9CD4C6C0519977484EC2648DB99F57A09A1E5F89",
+      "bytes": 62984
+    },
+    {
+      "name": "llvmcache-9FB02C8A4F43463F5C85075055609C4392267EEF",
+      "bytes": 205100
+    },
+    {
+      "name": "llvmcache-A2B45ECBDC48D09EECAE06E0F019875ED028AE1A",
+      "bytes": 81528
+    },
+    {
+      "name": "llvmcache-A384D567BD3901C6530D6ED872640A07A240A420",
+      "bytes": 115936
+    },
+    {
+      "name": "llvmcache-A3DEBB29AA4BC2F8A0E298AB7E9FEAC975CBC03E",
+      "bytes": 1608
+    },
+    {
+      "name": "llvmcache-A515B8F261268C10308EA8B9CE11A561F54B060D",
+      "bytes": 1584
+    },
+    {
+      "name": "llvmcache-A631EFD027E6F9FB51C3C3CA0A8F6683D7EE4332",
+      "bytes": 1600
+    },
+    {
+      "name": "llvmcache-A65BA51C481BE343F780635631FF939CD8EA02B3",
+      "bytes": 67708
+    },
+    {
+      "name": "llvmcache-A680D350E65B6D68085399D118D49AE415142D9E",
+      "bytes": 1648
+    },
+    {
+      "name": "llvmcache-AD44D644C0CBD9B583F9822F86B3AF2BE08A9F94",
+      "bytes": 4620
+    },
+    {
+      "name": "llvmcache-AF0A53657D958DBD5033E7BF661B5000D92FC408",
+      "bytes": 201248
+    },
+    {
+      "name": "llvmcache-B0C7E996A91B60F0E3F4CBC24A9BA456734F4A4D",
+      "bytes": 19836
+    },
+    {
+      "name": "llvmcache-B2B818C3591DBDCE4533CC31FFFEE6EBDB31FEDD",
+      "bytes": 74068
+    },
+    {
+      "name": "llvmcache-B379EA4FBAF85EA1A1E236A8762D1ECB9D6025F4",
+      "bytes": 13984
+    },
+    {
+      "name": "llvmcache-B5A1EEDA20021076D81E2C5AE17E7A9A2D7D16B1",
+      "bytes": 1608
+    },
+    {
+      "name": "llvmcache-B735CC26AB75554B1C855503BD3656FBE96D36F8",
+      "bytes": 27728
+    },
+    {
+      "name": "llvmcache-B8B253C2CA0DD124B1F5E9862887EE1727105A3E",
+      "bytes": 1628
+    },
+    {
+      "name": "llvmcache-B9019F035BDA89DC3C5438AE5CEBE651F3948580",
+      "bytes": 1588
+    },
+    {
+      "name": "llvmcache-BC1C71FCA46370CFBB76C9F6AA097AC561D7CA30",
+      "bytes": 1572
+    },
+    {
+      "name": "llvmcache-BC6327C179E35160BEF3F5ED6A8F948E08EE9E0F",
+      "bytes": 66536
+    },
+    {
+      "name": "llvmcache-C1FBBF050072D8C737F2415197457FA967C5FB16",
+      "bytes": 19908
+    },
+    {
+      "name": "llvmcache-C248B5F180A1ADD8B72C4DE2227276984B1E0A99",
+      "bytes": 28572
+    },
+    {
+      "name": "llvmcache-C3CB1A9DCF03AE4841EB6FF3C7B25444A7235E43",
+      "bytes": 17276
+    },
+    {
+      "name": "llvmcache-C863BE2A73CE1E675CBD16227991A6C507831890",
+      "bytes": 1612
+    },
+    {
+      "name": "llvmcache-C8FECB0D7ACEA98EBE454F22079047CCF06CD731",
+      "bytes": 1584
+    },
+    {
+      "name": "llvmcache-C9A2828AFA78F0B2191FDBB04C95D86684F920E3",
+      "bytes": 71540
+    },
+    {
+      "name": "llvmcache-CC7D17FC15D49517277597F11993B73872D1497C",
+      "bytes": 46372
+    },
+    {
+      "name": "llvmcache-CE1DC3959D484C3FBDD8C5E10EED1402506E129A",
+      "bytes": 1580
+    },
+    {
+      "name": "llvmcache-D01F2316967846029EBC9CA3E7DB6F8452C3F6C6",
+      "bytes": 108972
+    },
+    {
+      "name": "llvmcache-D11DB4727DED451CA2347927B793E6A427D48C8C",
+      "bytes": 1572
+    },
+    {
+      "name": "llvmcache-D60989553D5E5E01DFCE617A69D58D998FA9DEC3",
+      "bytes": 43292
+    },
+    {
+      "name": "llvmcache-DDE589662A60FA076F2C40341DAFFBEDDB896B07",
+      "bytes": 91988
+    },
+    {
+      "name": "llvmcache-E053AD0C9EAEF6C74EB667883603C4270D6B8856",
+      "bytes": 28984
+    },
+    {
+      "name": "llvmcache-E0A96926E27794970CD541853140648D2B2D9673",
+      "bytes": 1568
+    },
+    {
+      "name": "llvmcache-E0D240F544A78F7E711574115CAC4AD48A6B9B9C",
+      "bytes": 21420
+    },
+    {
+      "name": "llvmcache-E447EB8726D6D30CFF06DCDF2C75DF42494FE949",
+      "bytes": 1568
+    },
+    {
+      "name": "llvmcache-E770A46E002EFE20010032F3F4ED32034D0A798C",
+      "bytes": 53544
+    },
+    {
+      "name": "llvmcache-E7A474A4724301A7437D44B33D3743BD6070743D",
+      "bytes": 66700
+    },
+    {
+      "name": "llvmcache-E9535219ABF5F53B0C6B74072A313B02F0F8EB9D",
+      "bytes": 218084
+    },
+    {
+      "name": "llvmcache-EE3AD2CA2AB5BB184D1E2026E31BDC0DD9EB4DEE",
+      "bytes": 73400
+    },
+    {
+      "name": "llvmcache-EE48967F46C294314957D93028099B1860D90479",
+      "bytes": 1592
+    },
+    {
+      "name": "llvmcache-F14CFDA2D7FE983D24E39DB91911FC4E626FA18F",
+      "bytes": 23148
+    },
+    {
+      "name": "llvmcache-F20AB100D5BAC8A712528EBB85C7C9C8DDC6EC74",
+      "bytes": 1604
+    },
+    {
+      "name": "llvmcache-F248303759BA7CC6FD0C8086064639778D95ADD8",
+      "bytes": 1668
+    },
+    {
+      "name": "llvmcache-F5D698DE29F6050B60199EB98499CE0421DA08C8",
+      "bytes": 1580
+    },
+    {
+      "name": "llvmcache-F602FFE18C7FD9DF3774F3732AC52DD341E312F0",
+      "bytes": 29324
+    },
+    {
+      "name": "llvmcache-F82E9CA7D061ED329AA12CA153C49945AAF110DC",
+      "bytes": 11680
+    },
+    {
+      "name": "llvmcache-F927E7EB42013F6B21E857834148E46B3BF0FA57",
+      "bytes": 76472
+    },
+    {
+      "name": "llvmcache.timestamp",
+      "bytes": 0
+    }
+  ],
+  "diagnostic_only": true
+}

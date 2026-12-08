@@ -1,0 +1,15 @@
+--- original/libwebp.spec
++++ paired/libwebp.spec
+@@ -49,6 +49,12 @@
+ cp %{SOURCE1} .
+ 
+ %build
++export LDFLAGS="$LDFLAGS -Wl,--thinlto-jobs=1"
++%if 0%{?thinlto_experiment}
++export CFLAGS="$CFLAGS -flto=thin"
++export CXXFLAGS="$CXXFLAGS -flto=thin"
++export LDFLAGS="$LDFLAGS -flto=thin"
++%endif
+ export CFLAGS="$CFLAGS -D__TIZEN__"
+ %cmake .
+ make %{?_smp_mflags}
