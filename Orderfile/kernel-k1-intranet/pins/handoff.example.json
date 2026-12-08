@@ -1,11 +1,17 @@
 {
-  "kernel_checkout": "inputs/kernel-git",
-  "common_checkout": "inputs/common-git",
+  "build_mode": "FRESH_BASELINE",
+  "kernel_checkout": "~/Toolchain/codes/linux-rpi",
+  "reference_sdk_rpm": {
+    "path": "~/Toolchain/arf/aarch64_options/rpms/kernel_Os_lld/arm-rpi4-linux-kernel-devel-6.12.80-0.armv7l.rpm",
+    "sha256": "bd074cebe72d5c92981933fa9c696d3cc388e4a4cb42eeddfcf1261c9c4df763"
+  },
+  "common_checkout": "common-delivery",
+  "common_dependency_mode": "CONTENT_VERIFIED",
   "output": "results",
   "gbs_root_parent": "gbs-roots",
   "offline_repo": "inputs/approved-offline-repo",
   "gbs": {"path": "/usr/bin/gbs", "sha256": "REPLACE_WITH_APPROVED_SHA256"},
-  "gbs_config": {"path": "inputs/gbs.conf", "sha256": "REPLACE_WITH_APPROVED_SHA256"},
+  "gbs_config": {"path": "~/Toolchain/llvm_upgrade/lld-linker/LLD_Optimization/gbs.conf", "sha256": "REPLACE_WITH_APPROVED_SHA256"},
   "buildconf": {"path": "inputs/build.conf", "sha256": "REPLACE_WITH_APPROVED_SHA256"},
   "dependency_inventory": {"path": "inputs/OFFLINE_REPO.sha256", "sha256": "REPLACE_WITH_APPROVED_SHA256"},
   "source_rpm": {

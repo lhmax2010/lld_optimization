@@ -2,108 +2,61 @@
 
 本任务包验证 Tizen Linux 6.12.80 ARMv7l 的普通 C 函数重排、模块 `ld -r` 对照和 Temporal 插桩 ABI。全部 ARM32 构建由 GBS 执行。包内包含冻结 K1 补丁与夹具、接收方配置模板、构建入口、Common Adapter 和证据回收工具。设备、刷机、QEMU System、内核 Runtime 以及运行性能不在本次执行范围内。GBS 如需 ARM user-mode 仿真，请使用内网已批准的 GBS 环境。
 
-## 1. 创建工作目录并校验任务包
+## 1. 安装 v2
 
-分支发布后，内网端使用下列命令。接收侧 Git 操作限 clone、fetch、pull 和本地操作。禁止 Git push、API 写入及任何上传。不要为公开仓库配置写入凭据。
+v2 默认使用 `FRESH_BASELINE` 和 `CONTENT_VERIFIED`。安装阶段只从 GitHub 获取固定的 Common 交付提交 `4ee3dc4d320237a330da12f091de0fe1d152b5c4`，并校验 Git 中的三个文件及实际工作区文件的原有 SHA256。原 Common 提交 `400fc152f1ff0164ab6de38778fabdb542f1e590` 记录为来源，`original_git_identity_verified` 为 `false`。安装无需原始身份包、GBS 或 Kernel 输入。
 
 ```bash
 set -euo pipefail
 BASE="$HOME/orderfile-kernel-k1"
-mkdir -p "$BASE"/{inputs,results,gbs-roots}
-git clone --single-branch --branch delivery/kernel-k1-intranet \
-  https://github.com/lhmax2010/lld_optimization.git "$BASE/delivery"
-git -C "$BASE/delivery" config remote.origin.pushurl /dev/null
-git -C "$BASE/delivery" rev-parse HEAD
-# 将上面输出与发行通知中的完整 Git commit SHA 核对。
-cd "$BASE/delivery/Orderfile/kernel-k1-intranet"
+mkdir -p "$BASE"
+git -c credential.helper= clone --no-tags --single-branch \
+  --branch delivery/kernel-k1-intranet-v2 \
+  https://github.com/lhmax2010/lld_optimization.git "$BASE/delivery-v2"
+git -C "$BASE/delivery-v2" config remote.origin.pushurl /dev/null
+git -C "$BASE/delivery-v2" rev-parse HEAD
+cd "$BASE/delivery-v2/Orderfile/kernel-k1-intranet"
 sha256sum -c SHA256SUMS
-diff -u FILE_WHITELIST.txt <(LC_ALL=C find . -type f -printf '%P\n' | LC_ALL=C sort)
-python3 -B tests/offline.py
-cp -n pins/handoff.example.json "$BASE/handoff.json"
-chmod 600 "$BASE/handoff.json"
+./setup-k1-intranet.sh --workspace "$BASE" --config handoff-v2.json
 ```
 
-首次 clone 后，如需同步同一交付分支，使用以下命令并重新核对提交及清单。
+将 `rev-parse HEAD` 的输出与交付通知中的完整提交核对。全新目录也可省略 `--config handoff-v2.json`，直接初始化 `handoff.json`。已有 v1 工作区请使用不同的 JSON 文件名。设置脚本会复用本工作区内符合锁定身份的 `common-delivery`。可用 `--common-checkout inputs/common-delivery-v2` 为新的 v2 配置指定另一目录。设置脚本只读复核已有配置，缺少配置时才写入。
 
-```bash
-git -C "$BASE/delivery" pull --ff-only origin delivery/kernel-k1-intranet
-cd "$BASE/delivery/Orderfile/kernel-k1-intranet"
-sha256sum -c SHA256SUMS
-```
+内网工作机仅允许 clone、fetch、pull 和本地操作。构建、配置、源码及证据均留在内网，严禁上传。
 
-宿主机使用 Ubuntu 22.04.5 x86_64 与内网已安装的 GBS 2.0.1。检查以下实际依赖。由内网管理员提供 GBS worker 所需权限、ARMv7l 执行环境和宿主工具。所有入口用普通用户执行，GBS 所需权限沿用内网既有操作流程。
+## 2. 现场生成并锁定新的 GBS 基线
 
-```bash
-command -v bash python3 git gbs rpm rpm2cpio rpmspec cpio ar patch pgrep timeout sha256sum tar
-gbs --version
-gbs build --help
-```
+默认使用接收方的三个现有输入。脚本从指定 commit 读取 Kernel Git 对象，应包含完整提交 `42aeefac58edeb081aff440f0b60be71cbe49755`。源码工作树无需切换，也不会被重写。
 
-本地对照的真实 Kernel 构建使用了 `gbs -c … build -P tizen_unified_standard -A armv7l -B … --threads 1 --define '_smp_mflags -j4' --define '_toolchain_override clang'`。任务包使用 Common 已执行过的 `--include-all --style tar --disable-debuginfo --skip-conf-repos -R … -D …` 方式，在同一个 GBS 接口下提交独立的研究 spec 和锁定的离线依赖。内网预检读取本机 `--help` 并检查用到的参数。此处未实际启动 GBS 2.0.1 构建。
-
-## 2. 从批准的内网来源取得输入
-
-| 输入 | 固定身份与校验 |
+| 输入 | 默认位置 |
 |---|---|
-| Kernel Git | Gerrit 项目 `platform/kernel/linux-rpi`，`refs/heads/accepted/tizen_unified`，锁定 `42aeefac58edeb081aff440f0b60be71cbe49755`。核对 Git HEAD 和十个关键文件。 |
-| Kernel SRPM | `rpi4-linux-kernel-6.12.80-0.src.rpm`。SRPM 的 `linux-rpi.spec` 带同一 VCS commit。完整哈希见 `pins/BASELINES.json`，内部源码压缩包、spec、manifest 和 Patch0–8 的逐文件哈希见 `pins/SRPM_PAYLOAD.sha256`。 |
-| ARM 发布配置 | 同一发布的 `arm-rpi4-linux-kernel-devel-6.12.80-0.armv7l.rpm` 内 `/boot/kernel/devel/kernel-devel-arm-rpi4/.config`。使用非 RT ARM 配置。SDK RPM 与配置各有独立哈希。 |
-| LLVM | 实际 GBS guest Clang 和 LLD 必须为 22.1.8。上游源码基线及历史 Tizen 版本见 `pins/BASELINES.json`。审批后锁定 guest 的实际工具二进制和 RPM 依赖。 |
-| Common | 接收方提供 `400fc152f1ff0164ab6de38778fabdb542f1e590` 的授权 checkout，含 `workflow/generic/provenance.py` 与 `workflow/vendor/validator/{elf,layout}.py`。程序校验 HEAD 和三个文件的字节。 |
-| 研究输入 | K1 `8f88133e4e45fc74c71d8b8a3ded29ee77123d85` 与 Common Expansion `ce9e8a7915a2496adef0fd98c1a9d7f09078a339`。夹具、Kbuild 补丁、正反 Orderfile 和 Adapter 随包提供。 |
+| Kernel Git | `~/Toolchain/codes/linux-rpi` |
+| GBS 配置 | `~/Toolchain/llvm_upgrade/lld-linker/LLD_Optimization/gbs.conf` |
+| 原始发布配置来源 | `~/Toolchain/arf/aarch64_options/rpms/kernel_Os_lld/arm-rpi4-linux-kernel-devel-6.12.80-0.armv7l.rpm` |
 
-设定接收方批准的 `APPROVED_KERNEL_GIT` 和 `APPROVED_COMMON_GIT`，可指向本机现有仓库或批准的镜像。Kernel 镜像需包含固定 commit。两个候选即使都显示 Linux 6.12.80，也必须依据完整 commit 选择。以下命令在交付目录中创建独立 checkout，供 GBS 输入校验使用。
+已匹配的参考 SDK RPM SHA256 为 `bd074cebe72d5c92981933fa9c696d3cc388e4a4cb42eeddfcf1261c9c4df763`，仅用于提取并核验原始 ARM 非 RT 发布 `.config`。脚本会从项目 Git 与现有配套仓库重新生成本次使用的 SRPM 和 SDK。历史 SRPM SHA 和历史离线依赖仓库仅属于严格历史模式。
 
-```bash
-git clone --no-checkout "$APPROVED_KERNEL_GIT" "$BASE/inputs/kernel-git"
-git -C "$BASE/inputs/kernel-git" checkout --detach 42aeefac58edeb081aff440f0b60be71cbe49755
-git clone --no-checkout "$APPROVED_COMMON_GIT" "$BASE/inputs/common-git"
-git -C "$BASE/inputs/common-git" checkout --detach 400fc152f1ff0164ab6de38778fabdb542f1e590
-for tree in "$BASE/inputs/kernel-git" "$BASE/inputs/common-git"; do
-  git -C "$tree" config remote.origin.pushurl /dev/null
-done
-```
-
-从锁定 SDK RPM 提取配置。命令只读取 RPM，无需安装。模板中的 SDK RPM 路径可以与实际镜像布局一起调整。
+宿主机沿用现有 GBS 和 ARMv7l worker。新增主机工具依赖为 `xz` 与 `createrepo_c`，后者用于把本次实际依赖 RPM 建立为离线仓库。脚本使用现有共享锁和批准的 UTC 窗口。下列四个值由接收方输入，每次使用新会话名。可按调度增加 `--jobs` 或 `--timeout`，超时单位为秒。
 
 ```bash
-set -o pipefail
-SDK_RPM="$BASE/inputs/approved-offline-repo/RPMS/arm-rpi4-linux-kernel-devel-6.12.80-0.armv7l.rpm"
-printf '%s  %s\n' bd074cebe72d5c92981933fa9c696d3cc388e4a4cb42eeddfcf1261c9c4df763 "$SDK_RPM" | sha256sum -c -
-rpm2cpio "$SDK_RPM" | cpio --extract --to-stdout --quiet '*/kernel-devel-arm-rpi4/.config' > "$BASE/inputs/published-arm-rpi4.config"
-printf '%s  %s\n' 688e66c3d0c2e31c09fb563d9905420475319787c4d6764cd7b7e210a4f6d33c \
-  "$BASE/inputs/published-arm-rpi4.config" | sha256sum -c -
+read -r -p '现有 heavy-stage 锁路径: ' K1_HEAVY_LOCK
+read -r -p '现有 GBS 锁路径: ' K1_GBS_LOCK
+read -r -p '批准窗口 UTC 起点 (ISO 8601): ' K1_WINDOW_START
+read -r -p '批准窗口 UTC 终点 (ISO 8601): ' K1_WINDOW_END
+RUN=k1-fresh01
+./prepare-fresh.sh --config "$BASE/handoff-v2.json" --session "$RUN" \
+  --heavy-lock "$K1_HEAVY_LOCK" --gbs-lock "$K1_GBS_LOCK" \
+  --window-start "$K1_WINDOW_START" --window-end "$K1_WINDOW_END"
 ```
 
-复制经批准的 `gbs.conf` 和匹配的 `build.conf` 到 `inputs/`。目标仓库应为已冻结的离线仓库，包含 `repodata/repomd.xml`、完整依赖及锁定 SDK RPM。所有文件均需列入清单，仓库在本次运行期间保持只读或不可变。文件路径中的空白会被配置校验拒绝，以兼容 GBS、RPM 宏和 Kbuild。
+准备阶段先使用接收方 GBS 配置运行轻量 guest 探针，核验 Clang 和 LLD 22.1.8、实际工具 SHA 和 RPM 安装清单。脚本复制本次实际解析的 buildconf，从活跃 GBS 缓存取得已安装依赖及其 RPM SHA，随后使用该离线快照与正常 Kernel spec 执行原生 GBS 构建。新的 Baseline Kernel RPM、SRPM 和 SDK 留在本次会话的输入证据中。新 SDK 配置须符合原始发布配置，编译器版本字段适用同一例外。再把新 SDK 加入本次离线仓库并分别锁定 Kernel 和模块 guest。之后正式构建以离线仓库、工具 SHA 及准确的角色安装清单为门禁。
 
-由内网维护者提供并核对离线仓库及 guest 锁。可按以下方式生成仓库快照清单，随后由输入所有者审核。清单保存在仓库目录外。不要利用失败构建的残留物更新批准清单以绕过门禁。
+成功会生成 `$BASE/handoff.fresh.json`，无需手工填写 RPM 或工具锁。它引用 `inputs/fresh-$RUN/FRESH_INPUTS.json`、本次原生 RPM 与实际依赖快照。已安装 RPM 的文件若位于另一个现用缓存，可提供 `--rpm-cache 路径`。缺失或同一 RPM 身份存在不同字节时，准备会列出对应包并停止。若现场的 SDK 或 GBS 路径不同，可使用 `--reference-sdk`、`--gbs-config` 和 `--kernel-checkout` 提供实际位置。
 
-```bash
-(
-  cd "$BASE/inputs/approved-offline-repo"
-  LC_ALL=C find . -type f -printf '%P\0' | LC_ALL=C sort -z | xargs -0 -r sha256sum --
-) > "$BASE/inputs/OFFLINE_REPO.sha256"
-sha256sum "$BASE/inputs/"{gbs.conf,build.conf,OFFLINE_REPO.sha256}
-sha256sum "$(command -v gbs)"
-```
+### 可选严格模式
 
-请在内网管理的、与目标 buildconf/角色对应的批准 GBS worker 内取得依赖 RPM NVR 架构列表和实际工具 SHA。Kernel 与 SDK 模块/探针分别使用 `kernel-guest.json`、`module-guest.json`，格式见 `pins/guest-lock.example.json`。模块和探针使用相同的 BuildRequires。实际 guest 若与批准清单不符，脚本在首次目标编译前终止。跨机器的特定仓库快照、GBS 配置与 guest 安装清单由接收方锁定，当前手册没有预填未经验证的数据。
-
-```bash
-# 在批准的 GBS guest 中执行，与 handoff.json 的 guest_llvm 对应。
-prefix=''  # LLVM=1 使用 guest PATH。采用绝对前缀时填写获准的 bin/ 路径。
-LC_ALL=C rpm -qa --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\n' | LC_ALL=C sort
-for tool in clang ld.lld llvm-ar llvm-readelf; do
-  sha256sum "$(command -v "${prefix}${tool}")"
-done
-"${prefix}clang" --version
-"${prefix}ld.lld" --version
-```
-
-完成 `$BASE/handoff.json`。各 `path` 相对该 JSON 解析，也可用绝对路径。将配置、host GBS、依赖清单、两份 guest JSON 的实际 SHA256 填入。指定原有共享锁的实际文件，顺序为 heavy-stage 锁、GBS 锁。独占窗口使用 UTC ISO 格式，例如日期加 `T09:00:00Z`。按批准窗口设置 `gbs_timeout_seconds`。样例给 12 个 Kbuild jobs，历史 Kernel 命令为 4 个，可按共享主机调度调整。若配置 `guest_llvm` 绝对前缀，路径必须在锁定 guest 内并以 `/` 结束。任一 ARM32 阶段都在 GBS 内。Common checkout、离线镜像、工具及缓存均可放在不同磁盘。
-
-`offline_repo` 是可独立配置的离线依赖缓存目录。GBS 通过 `-R` 读取这个固定快照，`-B` 另行绑定本次的 GBS Root。旧 worker 的可变缓存不参与本次构建。
+- `HISTORICAL_REPRODUCTION` 保留原 SRPM、发布 spec、SDK、发布配置和历史依赖的哈希门禁。旧 `handoff.json` 未声明构建模式时仍按历史模式解释。可继续用冻结 v1 指南准备历史输入。
+- `STRICT_GIT_IDENTITY` 接受真实原 Common checkout 与三个哈希，适用于任何一种构建模式。已有严格配置可继续使用。首次配置可给 setup 传入 `--mode STRICT_GIT_IDENTITY --common-checkout /获准的原始Common目录`。旧配置未声明 Common 模式时仍为严格模式。
 
 ## 3. 预检和四臂构建
 
@@ -111,15 +64,15 @@ done
 
 ```bash
 cd "$BASE/delivery/Orderfile/kernel-k1-intranet"
-CFG="$BASE/handoff.json"
-RUN=k1-run01
+CFG="$BASE/handoff.fresh.json"
+RUN=k1-fresh01
 ./preflight.sh --config "$CFG" --session "$RUN"
 ./build-kernel.sh A0 --config "$CFG" --session "$RUN" --plan
 ./build-kernel.sh A0 --config "$CFG" --session "$RUN"
 ./build-kernel.sh A1 --config "$CFG" --session "$RUN"
 ```
 
-`--plan` 会展开并校验 SRPM、生成 spec、解析 NVR、打印 GBS 参数后退出。临时演练路径在退出时清理。A0 使用发布配置与正常 Kbuild `zImage` 入口。A0 的 Kbuild 补丁关闭局部 function sections 与 Orderfile，只保留日志和 Map 采集。A1、AB、BA 使用同一 GBS worker 和同一绝对 Kbuild 对象目录。A1 开启 BCD TU 的 function sections。AB、BA 分别将 `_bcd2bin` 和 `_bin2bcd` 正反排序。完成 A1 入口即生成三个 arm。也可使用以下任一 arm 作为首次入口。矩阵已有成功回执时会重新验收并返回该 arm 路径。
+`--plan` 会展开并校验 SRPM、生成 spec、解析 NVR、打印 GBS 参数后退出。临时演练路径在退出时清理。实验 A0 使用与矩阵相同的本次 SRPM 和发布配置，通过正常 Kbuild `zImage` 入口构建。原生 GBS Baseline RPM 单独保存，供输入与包装核验。A0 的 Kbuild 补丁关闭局部 function sections 与 Orderfile，只保留日志和 Map 采集。A1、AB、BA 使用同一 GBS worker 和同一绝对 Kbuild 对象目录。A1 开启 BCD TU 的 function sections。AB、BA 分别将 `_bcd2bin` 和 `_bin2bcd` 正反排序。完成 A1 入口即生成三个 arm。也可使用以下任一 arm 作为首次入口。矩阵已有成功回执时会重新验收并返回该 arm 路径。
 
 ```bash
 ./build-kernel.sh AB --config "$CFG" --session "$RUN"
@@ -156,4 +109,9 @@ Temporal 采用 control/Temporal 双路 Kbuild。后者仅对 `right.c` 加 `-fp
 
 `KERNEL_K1_INTERNAL_EVIDENCE.tar` 用于获准的内部证据流转，可能含内部路径、GBS 日志、Release ELF 和命令。不要公开传输。配置文件、凭据、离线仓库与内核源不进入回收包。`KERNEL_K1_REDACTED_SUMMARY.json` 只导出状态、固定夹具名称、数量、尺寸与证据清单摘要，不含绝对路径、配置、完整 argv 或日志。两份结果均留在内网，供获准的内部审核。外部依赖应从批准的内网来源取得。
 
-构建和真实产物验收由内网运行后完成。历史构建数据和原始实验材料不随此分支分发。
+构建和真实产物验收由内网运行后完成。历史构建数据和原始实验材料不随此分支分发。v2 离线回归可用以下命令重跑。
+
+```bash
+python3 -B tests/offline.py
+python3 -B -m unittest discover -s tests -p 'test_*.py'
+```

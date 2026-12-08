@@ -24,8 +24,14 @@ pins/SRPM_PAYLOAD.sha256
 pins/guest-lock.example.json
 pins/handoff.example.json
 preflight.sh
+prepare-fresh.sh
+setup-k1-intranet.sh
 tests/offline.py
+tests/test_common_dependency.py
+tests/test_fresh.py
+tools/fresh.py
 tools/handoff.py
 tools/kernel_adapter.py
+tools/setup.py
 tools/validate.py
 validate.sh

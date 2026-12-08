@@ -1,10 +1,13 @@
 """Fail-closed structural checks for the K1 GBS evidence."""
+from contextlib import contextmanager
 from pathlib import Path
 import re
 import shlex
+import sys
+from types import ModuleType
 
-from handoff import PACKAGE, need, read, sha
-from kernel_adapter import attach, symbols, validate_placement
+from handoff import PACKAGE, admit_common, need, read, sha
+from kernel_adapter import symbols, validate_placement
 
 BCD = ("_bcd2bin", "_bin2bcd")
 MOD = ("k1_left", "k1_right")
@@ -307,8 +310,35 @@ def inspect_temporal(root):
                                             "runtime": "NOT_LINKED", "profraw": "NOT_COLLECTED"}}
 
 
-def validate(mode, root: Path, common: Path):
-    attach(common)
+@contextmanager
+def common_modules(dependency):
+    # Execute exactly the admitted source bytes. Imports from an adjacent directory
+    # or stale bytecode cannot replace the three locked Common modules.
+    modules = {Path(name).stem: (name, source) for name, source in dependency.sources.items()}
+    previous = {name: sys.modules.get(name) for name in modules}
+    try:
+        for name, (relative, source) in modules.items():
+            module = ModuleType(name)
+            module.__file__ = str(dependency.source_root / relative)
+            sys.modules[name] = module
+            exec(compile(source, module.__file__, "exec"), module.__dict__)
+        yield
+    finally:
+        for name, original in previous.items():
+            if original is None:
+                sys.modules.pop(name, None)
+            else:
+                sys.modules[name] = original
+
+
+def validate(mode, root: Path, common):
+    checked = admit_common(common.checkout, common.mode)
+    with common_modules(checked):
+        result = inspect(mode, root)
+    return {**result, "common_dependency": checked.receipt}
+
+
+def inspect(mode, root: Path):
     if mode == "module":
         return inspect_module(root)
     if mode == "temporal":

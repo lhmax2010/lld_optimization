@@ -6,7 +6,7 @@ export KBUILD_BUILD_TIMESTAMP='Fri Nov 20 09:22:45 UTC 2026'
 export KBUILD_BUILD_USER=k1 KBUILD_BUILD_HOST=research KBUILD_BUILD_VERSION=1
 export LLVM=$1
 shift
-bind_tools() {
+observe_tools() {
     mkdir -p "$1"
     if [[ "$LLVM" == 1 ]]; then K1_PREFIX=; else K1_PREFIX=$LLVM; fi
     K1_CLANG=$(command -v "${K1_PREFIX}clang")
@@ -22,6 +22,9 @@ bind_tools() {
     export K1_LD_SHA
     sha256sum "$K1_CLANG" "$K1_LD" "$K1_AR" "$K1_READELF" > "$1/tools.sha256"
     rpm -qa --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\n' | sort > "$1/installed-rpms.txt"
+}
+bind_tools() {
+    observe_tools "$1"
     # Installed tool binaries and roles are bound to the approved inventory delivered as Source.
     python3 - "$1" "$K1_LOCK" <<'PY'
 import json, pathlib, sys

@@ -2,6 +2,7 @@
 import argparse
 from configparser import ConfigParser
 from contextlib import ExitStack, contextmanager
+from dataclasses import dataclass
 from datetime import datetime, timezone
 import fcntl
 import hashlib
@@ -22,6 +23,12 @@ MODES = ("A0", "matrix", "module", "temporal")
 MODES_FOR_ARM = {"A0": "A0", "A1": "matrix", "AB": "matrix", "BA": "matrix"}
 HEX = re.compile(r"[a-f0-9]{64}")
 SAFE_PATH = re.compile(r"/[A-Za-z0-9_./+@-]+")
+STRICT_COMMON = "STRICT_GIT_IDENTITY"
+CONTENT_COMMON = "CONTENT_VERIFIED"
+COMMON_MODES = (STRICT_COMMON, CONTENT_COMMON)
+HISTORICAL = "HISTORICAL_REPRODUCTION"
+FRESH = "FRESH_BASELINE"
+BUILD_MODES = (HISTORICAL, FRESH)
 RPM = re.compile(r"[a-zA-Z0-9_+.~-]+")
 GUEST_FILES = {
     "kernel": ["guest/environment.sh", "guest/kernel.sh", "guest/record.py",
@@ -107,25 +114,126 @@ def confirm_git(path, commit, files):
         need(sha(path / name) == expected, f"locked checkout content mismatch: {name}")
 
 
+@dataclass(frozen=True)
+class CommonDependency:
+    checkout: Path
+    mode: str
+    source_root: Path
+    sources: dict
+    receipt: dict
+
+
+def admit_common(checkout, mode=STRICT_COMMON):
+    """Bind the original or published Common tree and capture the verified bytes."""
+    need(mode in COMMON_MODES, f"unsupported Common dependency mode: {mode}")
+    checkout = checkout.resolve(strict=True)
+    git = ["git", "--no-replace-objects", "-C", checkout]
+    need(Path(out([*git, "rev-parse", "--show-toplevel"])).resolve() == checkout,
+         "Common checkout must be the Git worktree root")
+    original = PINS["common_commit"]
+    delivery = PINS["common_delivery"]
+    strict = mode == STRICT_COMMON
+    commit = original if strict else delivery["commit"]
+    need(out([*git, "rev-parse", "HEAD"]) == commit, f"wrong Common checkout HEAD for {mode}")
+    prefix = "" if strict else delivery["directory"] + "/"
+    source_root = checkout / prefix
+    sources = {}
+    for name, expected in PINS["common_files"].items():
+        source = source_root / name
+        need(source.is_file() and source.resolve() == source,
+             f"missing or symlinked Common dependency: {name}")
+        data = source.read_bytes()
+        committed = run([*git, "show", f"{commit}:{prefix}{name}"], stdout=subprocess.PIPE).stdout
+        need(data == committed and hashlib.sha256(data).hexdigest() == expected,
+             f"locked Common content mismatch: {name}")
+        sources[name] = data
+    return CommonDependency(checkout, mode, source_root, sources, {
+        "mode": mode,
+        "source_commit_record": original,
+        "verified_checkout_commit": commit,
+        "original_git_identity_verified": strict,
+        "files_sha256": PINS["common_files"],
+    })
+
+
+def require_common_receipt(inputs, dependency):
+    if "common_dependency" not in inputs:
+        # Existing v1 receipts were produced with the strict original checkout.
+        need(dependency.mode == STRICT_COMMON and
+             "common_delivery" not in inputs["pinned_baselines"] and
+             inputs["pinned_baselines"]["common_commit"] == PINS["common_commit"] and
+             inputs["pinned_baselines"]["common_files"] == PINS["common_files"],
+             "legacy result requires the original strict Common checkout")
+    else:
+        need(inputs["common_dependency"] == dependency.receipt, "result Common dependency differs")
+
+
+def descriptor(path):
+    return {"path": str(path), "sha256": sha(path)}
+
+
+def locked_file(base, entry, name):
+    path = approved_path(base, entry["path"])
+    need(path.is_file() and HEX.fullmatch(entry["sha256"]) and sha(path) == entry["sha256"],
+         f"input digest mismatch: {name}")
+    return path
+
+
+def build_mode(config):
+    mode = config.get("build_mode", HISTORICAL)
+    need(mode in BUILD_MODES, f"unsupported build mode: {mode}")
+    return mode
+
+
+def confirm_kernel_commit(checkout):
+    commit = PINS["kernel_commit"]
+    git = ["git", "--no-replace-objects", "-C", checkout]
+    need(out([*git, "rev-parse", "--verify", f"{commit}^{{commit}}"]) == commit,
+         "missing pinned kernel source commit")
+    for name, digest in PINS["kernel_source_files"].items():
+        blob = run([*git, "show", f"{commit}:{name}"], stdout=subprocess.PIPE).stdout
+        need(hashlib.sha256(blob).hexdigest() == digest, f"pinned kernel source differs: {name}")
+
+
+LOCKED_KEYS = ("gbs", "gbs_config", "buildconf", "dependency_inventory", "source_rpm",
+               "published_config", "sdk_rpm")
+
+
+def fresh_inputs(base, raw):
+    need("fresh_lock" in raw, "FRESH_BASELINE needs prepare-fresh.sh to finish first")
+    seal = read(locked_file(base, raw["fresh_lock"], "fresh_lock"))
+    need(seal.get("status") == "SEALED" and seal.get("kernel_commit") == PINS["kernel_commit"],
+         "wrong fresh kernel preparation receipt")
+    need({key: raw[key] for key in LOCKED_KEYS} == seal["inputs"] and
+         raw["guest_locks"] == seal["guest_locks"] and
+         raw["offline_repo"] == seal["offline_repo"] and raw["guest_llvm"] == seal["guest_llvm"] and
+         raw["guest_sdk"] == seal["guest_sdk"], "fresh build configuration differs from the sealed inputs")
+    return seal
+
+
+
 def settings(config):
     config = config.resolve(strict=True)
     raw = read(config)
     base = config.parent
+    mode = build_mode(raw)
     locked = {}
-    for key in ("gbs", "gbs_config", "buildconf", "dependency_inventory", "source_rpm", "published_config", "sdk_rpm"):
-        item = raw[key]
-        path = approved_path(base, item["path"])
-        need(path.is_file() and HEX.fullmatch(item["sha256"]) and sha(path) == item["sha256"],
-             f"input digest mismatch: {key}")
-        locked[key] = path
-    for name, key in (("source_rpm", "kernel_srpm_sha256"), ("published_config", "published_config_sha256"),
-                      ("sdk_rpm", "kernel_sdk_rpm_sha256")):
-        need(raw[name]["sha256"] == PINS[key], f"input does not match published baseline: {name}")
+    if mode == FRESH:
+        locked["fresh_inputs"] = fresh_inputs(base, raw)
+    locked.update({key: locked_file(base, raw[key], key) for key in LOCKED_KEYS})
+    if mode == HISTORICAL:
+        for name, key in (("source_rpm", "kernel_srpm_sha256"), ("published_config", "published_config_sha256"),
+                          ("sdk_rpm", "kernel_sdk_rpm_sha256")):
+            need(raw[name]["sha256"] == PINS[key], f"input does not match published baseline: {name}")
     for key in ("kernel_checkout", "common_checkout", "offline_repo", "gbs_root_parent", "output"):
         locked[key] = approved_path(base, raw[key])
         need(locked[key].is_dir(), f"directory required: {key}")
-    confirm_git(locked["kernel_checkout"], PINS["kernel_commit"], PINS["kernel_source_files"])
-    confirm_git(locked["common_checkout"], PINS["common_commit"], PINS["common_files"])
+    if mode == FRESH:
+        confirm_kernel_commit(locked["kernel_checkout"])
+    else:
+        confirm_git(locked["kernel_checkout"], PINS["kernel_commit"], PINS["kernel_source_files"])
+    locked["common_dependency"] = admit_common(locked["common_checkout"],
+                                                raw.get("common_dependency_mode", STRICT_COMMON))
     need((locked["offline_repo"] / "repodata/repomd.xml").is_file(), "missing offline repository metadata")
     need(locked["sdk_rpm"].is_relative_to(locked["offline_repo"]), "SDK RPM must be in locked repository")
     locks = [approved_path(base, value) for value in raw["locks_in_order"]]
@@ -196,6 +304,12 @@ def gbs_help(path):
     return version
 
 
+def dist_name(profile):
+    name = profile.replace("-", "_")
+    return "tizen" + name if name[0].isdigit() else name
+
+
+
 def config_profile(path, work):
     config = ConfigParser(interpolation=None)
     config.read(path)
@@ -229,35 +343,49 @@ def rpm_extract(rpm, directory):
         need(source.wait() == 0, "rpm2cpio failed")
 
 
-def kernel_spec(source_spec):
-    need(sha(source_spec) == PINS["published_spec_sha256"], "published spec digest differs")
+def kernel_spec(source_spec, fresh=None):
+    digest = PINS["published_spec_sha256"] if fresh is None else fresh["srpm_payload"]["linux-rpi.spec"]
+    need(sha(source_spec) == digest, "locked spec digest differs")
     text = source_spec.read_text()
-    need(f"platform/kernel/linux-rpi#{PINS['kernel_commit']}" in text, "published spec source identity differs")
     deps = re.findall(r"^BuildRequires: .*$", text, re.M)
     sources = re.findall(r"^(?:Source\d+|Patch\d+): .*$", text, re.M)
     prep = text.partition("\n%prep\n")[2].partition("\n%build\n")[0]
-    need(len(deps) == 14 and len(sources) == 11 and prep.count("%setup -q") == 1 and
-         re.findall(r"^%patch(\d+) -p1$", prep, re.M) == list("012345678"), "published spec structure differs")
+    if fresh is None:
+        need(f"platform/kernel/linux-rpi#{PINS['kernel_commit']}" in text, "published spec source identity differs")
+        need(len(sources) == 11 and re.findall(r"^%patch(\d+) -p1$", prep, re.M) == list("012345678"),
+             "published patch series differs")
+    else:
+        need([line.split(":", 1)[0] for line in sources] == ["Source0", "Source1001"] and
+             not re.search(r"(?m)^%(patch|autopatch)", prep), "unexpected fresh source or patch series")
+    need(len(deps) == 14 and prep.count("%setup -q") == 1, "locked kernel spec structure differs")
     prep = prep.replace("%setup -q", "%setup -q -n rpi4-linux-kernel-6.12.80")
     return deps, sources, prep
 
 
-def spec_text(mode, private, payload, raw):
+MODULE_DEPS = ["BuildRequires: arm-rpi4-linux-kernel-devel = 6.12.80-0", "BuildRequires: python3",
+               "BuildRequires: bc", "BuildRequires: bison", "BuildRequires: flex",
+               "BuildRequires: elfutils", "BuildRequires: dwarves"]
+
+
+def spec_text(mode, private, payload, raw, *, fresh=None, census=False):
     kernel = mode in ("A0", "matrix")
     name = "orderfile-k1-" + mode.lower()
     if kernel:
-        deps, sources, prep = kernel_spec(private)
+        deps, sources, prep = kernel_spec(private, fresh)
     else:
-        deps = ["BuildRequires: arm-rpi4-linux-kernel-devel = 6.12.80-0", "BuildRequires: python3",
-                "BuildRequires: bc", "BuildRequires: bison", "BuildRequires: flex",
-                "BuildRequires: elfutils", "BuildRequires: dwarves"]
-        sources = []
-        prep = "%setup -q -c -T\n"
+        deps, sources, prep = MODULE_DEPS, [], "%setup -q -c -T\n"
+    if census:
+        sources, prep = [], "%setup -q -c -T\n"
     prep += '\nmkdir -p k1-input\nchmod 700 k1-input\n'
     for number, filename in enumerate(sorted(payload), 100):
         sources.append(f"Source{number}: {filename}")
         prep += f'cp "%{{SOURCE{number}}}" "k1-input/{filename}"\n'
     entry = "kernel.sh" if kernel else "module.sh"
+    build = (f'bash "$PWD/k1-input/{entry}" "$PWD/k1-input" {mode} {raw["jobs"]} '
+             f'{raw["guest_llvm"]} {raw["guest_sdk"]}')
+    if census:
+        build = (f"""bash -c 'source "$1/environment.sh" "$2"; observe_tools "$3"' """
+                 f'_ "$PWD/k1-input" {raw["guest_llvm"]} "$PWD/evidence/tools"')
     return f"""Name: {name}
 Version: 6.12.80
 Release: 0
@@ -272,7 +400,7 @@ K1 research artifacts under an isolated evidence path.
 %prep
 {prep}
 %build
-bash "$PWD/k1-input/{entry}" "$PWD/k1-input" {mode} {raw['jobs']} {raw['guest_llvm']} {raw['guest_sdk']}
+{build}
 
 %install
 mkdir -p "%{{buildroot}}/usr/share/{name}"
@@ -293,7 +421,10 @@ def stage(lane, mode, raw, paths):
     if kernel:
         extracted = lane / "srpm"
         rpm_extract(paths["source_rpm"], extracted)
-        verify_tree(extracted, PACKAGE / "pins/SRPM_PAYLOAD.sha256")
+        if "fresh_inputs" in paths:
+            need(tree(extracted) == paths["fresh_inputs"]["srpm_payload"], "sealed fresh SRPM payload differs")
+        else:
+            verify_tree(extracted, PACKAGE / "pins/SRPM_PAYLOAD.sha256")
         private = extracted / "linux-rpi.spec"
         for item in extracted.iterdir():
             need(item.is_file(), "unexpected SRPM path")
@@ -311,7 +442,7 @@ def stage(lane, mode, raw, paths):
         (packaging / "published-source.sha256").write_text(sums(PINS["kernel_source_files"]))
         payload.extend(["published.config", "published-source.sha256"])
     spec = packaging / "k1.spec"
-    spec.write_text(spec_text(mode, private, payload, raw))
+    spec.write_text(spec_text(mode, private, payload, raw, fresh=paths.get("fresh_inputs")))
     definitions = ["--define", "_toolchain_override clang", "--define", f"_smp_mflags -j{raw['jobs']}"]
     nvr = out(["rpmspec", "--target", "armv7l", *definitions, "-q", "--srpm", "--qf",
                "%{NAME}-%{VERSION}-%{RELEASE}", spec])
@@ -369,22 +500,24 @@ def process_build(mode, session, raw, paths, version):
         root.mkdir(mode=0o700)
         staging, nvr, flags = stage(lane, mode, raw, paths)
         actual, profile = config_profile(paths["gbs_config"], lane)
-        source = root / "local/sources" / profile / nvr
+        source = root / "local/sources" / dist_name(profile) / nvr
         shutil.copytree(staging / "packaging", source)
         command = argv_for(paths, actual, profile, root, flags)
         put(lane / "GBS_ARGV.json", command)
-        locked_names = ("gbs", "gbs_config", "buildconf", "dependency_inventory", "source_rpm",
-                        "published_config", "sdk_rpm")
+        locked_names = LOCKED_KEYS
         put(lane / "INPUTS.json", {"gbs_version": version, "immutable_inputs": {
                  key: raw[key]["sha256"] for key in locked_names},
+                 "build_mode": build_mode(raw),
+                 "fresh_lock_sha256": raw.get("fresh_lock", {}).get("sha256"),
                  "approval_window_utc": raw["window_utc"], "guest_locks": {key: value["sha256"]
                      for key, value in raw["guest_locks"].items()}, "gbscfg_effective_sha256": sha(actual),
                  "package_files": tree(source), "handoff_sha256": sha(PACKAGE / "SHA256SUMS"),
-                 "pinned_baselines": PINS, "build_root": str(root), "profile": profile})
+                 "pinned_baselines": PINS, "common_dependency": paths["common_dependency"].receipt,
+                 "build_root": str(root), "profile": profile})
         observation = resources([paths["output"], paths["gbs_root_parent"]], mode)
         put(lane / "RESOURCE_PREFLIGHT.json", observation)
         worker(command, staging, lane, raw["gbs_timeout_seconds"], window(raw))
-        rpms = root / "local/repos" / profile / "armv7l/RPMS"
+        rpms = root / "local/repos" / dist_name(profile) / "armv7l/RPMS"
         candidates = [path for path in sorted(rpms.glob("*.armv7l.rpm"))
                       if out(["rpm", "-qp", "--qf", "%{NAME}", path]) == "orderfile-k1-" + mode.lower()]
         need(len(candidates) == 1, "expected exactly one K1 evidence RPM")
@@ -397,7 +530,7 @@ def process_build(mode, session, raw, paths, version):
         untar(nested, lane / "evidence")
         from validate import validate
         shutil.copyfile(staging / "packaging/k1.spec", lane / "k1.spec")
-        put(lane / "VALIDATION.json", validate(mode, lane / "evidence", paths["common_checkout"]))
+        put(lane / "VALIDATION.json", validate(mode, lane / "evidence", paths["common_dependency"]))
         result = lane / "publish"
         result.mkdir()
         for item in (lane / "evidence", lane / "GBS_ARGV.json", lane / "INPUTS.json",
@@ -498,8 +631,8 @@ def main():
         raw = read(args.config)
         base = args.config.resolve().parent
         output = approved_path(base, raw["output"])
-        common = approved_path(base, raw["common_checkout"])
-        confirm_git(common, PINS["common_commit"], PINS["common_files"])
+        common = admit_common(approved_path(base, raw["common_checkout"]),
+                              raw.get("common_dependency_mode", STRICT_COMMON))
         from validate import validate
         found = False
         reference = None
@@ -508,8 +641,11 @@ def main():
             if lane.is_dir():
                 verify_tree(lane, lane / "SHA256SUMS", omit={"SHA256SUMS"})
                 identity = read(lane / "INPUTS.json")
+                require_common_receipt(identity, common)
                 baseline = {key: identity[key] for key in ("gbs_version", "immutable_inputs", "guest_locks",
                                                             "handoff_sha256", "pinned_baselines")}
+                baseline.update(build_mode=identity.get("build_mode", HISTORICAL),
+                                fresh_lock_sha256=identity.get("fresh_lock_sha256"))
                 need(reference is None or baseline == reference, "the lanes of this session used different inputs")
                 reference = baseline
                 print(json.dumps(validate(mode, lane / "evidence", common)["public"], sort_keys=True))
@@ -537,13 +673,17 @@ def main():
         lane = paths["output"] / (args.session + "-" + mode)
         if mode == "matrix" and lane.is_dir():
             verify_tree(lane, lane / "SHA256SUMS", omit={"SHA256SUMS"})
-            need(read(lane / "INPUTS.json")["handoff_sha256"] == sha(PACKAGE / "SHA256SUMS"),
+            inputs = read(lane / "INPUTS.json")
+            require_common_receipt(inputs, paths["common_dependency"])
+            need(inputs["handoff_sha256"] == sha(PACKAGE / "SHA256SUMS"),
                  "existing matrix used a different handoff")
             from validate import validate
-            validate(mode, lane / "evidence", paths["common_checkout"])
+            validate(mode, lane / "evidence", paths["common_dependency"])
             print(lane / "evidence" / args.arm)
         elif mode == "all":
-            print(json.dumps({"status": "PASS_SNAPSHOT_ONLY", "gbs_version": version, "resources": observation}, indent=2))
+            print(json.dumps({"status": "PASS_SNAPSHOT_ONLY", "gbs_version": version,
+                              "resources": observation,
+                              "common_dependency": paths["common_dependency"].receipt}, indent=2))
         else:
             result = process_build(mode, args.session, raw, paths, version)
             print(result / "evidence" / args.arm if args.arm else result)

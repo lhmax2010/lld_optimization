@@ -1,6 +1,12 @@
 {
   "common_candidate": "4958c2f1071721139430ce48bf0c3ae367748521",
   "common_commit": "400fc152f1ff0164ab6de38778fabdb542f1e590",
+  "common_delivery": {
+    "branch": "delivery/kernel-k1-common",
+    "commit": "4ee3dc4d320237a330da12f091de0fe1d152b5c4",
+    "directory": "Orderfile/kernel-k1-common",
+    "repository": "https://github.com/lhmax2010/lld_optimization.git"
+  },
   "common_expansion": "ce9e8a7915a2496adef0fd98c1a9d7f09078a339",
   "common_files": {
     "workflow/generic/provenance.py": "43238b2b9e684a2df2b4bd4815f12c30301330c2beee6978c6dae2d3801326eb",
