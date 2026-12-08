@@ -1,0 +1,17 @@
+{
+  "cortex-a8": {
+    "exit_code": 0,
+    "stderr": "",
+    "command": "/emul/usr/bin/clang -target armv7l-tizen-linux-gnueabi -march=armv7-a -mtune=cortex-a8 -mfpu=neon -mfloat-abi=softfp -mthumb -Os -S /var/tmp/tune_sample.c -o /var/tmp/cortex-a8.s && /emul/usr/bin/clang -target armv7l-tizen-linux-gnueabi -march=armv7-a -mtune=cortex-a8 -mfpu=neon -mfloat-abi=softfp -mthumb -Os -c /var/tmp/tune_sample.c -o /var/tmp/cortex-a8.o"
+  },
+  "cortex-a9": {
+    "exit_code": 0,
+    "stderr": "",
+    "command": "/emul/usr/bin/clang -target armv7l-tizen-linux-gnueabi -march=armv7-a -mtune=cortex-a9 -mfpu=neon -mfloat-abi=softfp -mthumb -Os -S /var/tmp/tune_sample.c -o /var/tmp/cortex-a9.s && /emul/usr/bin/clang -target armv7l-tizen-linux-gnueabi -march=armv7-a -mtune=cortex-a9 -mfpu=neon -mfloat-abi=softfp -mthumb -Os -c /var/tmp/tune_sample.c -o /var/tmp/cortex-a9.o"
+  },
+  "cortex-a72": {
+    "exit_code": 0,
+    "stderr": "",
+    "command": "/emul/usr/bin/clang -target armv7l-tizen-linux-gnueabi -march=armv7-a -mtune=cortex-a72 -mfpu=neon -mfloat-abi=softfp -mthumb -Os -S /var/tmp/tune_sample.c -o /var/tmp/cortex-a72.s && /emul/usr/bin/clang -target armv7l-tizen-linux-gnueabi -march=armv7-a -mtune=cortex-a72 -mfpu=neon -mfloat-abi=softfp -mthumb -Os -c /var/tmp/tune_sample.c -o /var/tmp/cortex-a72.o"
+  }
+}
