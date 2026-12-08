@@ -1,0 +1,18 @@
+{
+  "source_commit": "2c661e1c3976c8108987e05049af5cafd665a18d",
+  "script_sha256": "a814fe9a234b7c29c01b59691376a4bbcb65d263bd8b182d61c5633e9a93a82e",
+  "certified_optimization": {
+    "x86_64": "-O3"
+  },
+  "certified_triples": {
+    "x86_64": [
+      "x86_64-tizen-linux-gnu"
+    ]
+  },
+  "arch_rejection": {
+    "exception": "ValueError",
+    "message": "uncertified architecture: armv7l"
+  },
+  "spec_guard": "%ifarch x86_64",
+  "actual_arm_conversion": "NOT_RUN_UNCERTIFIED"
+}

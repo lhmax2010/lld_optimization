@@ -1,0 +1,9 @@
+--- a/libphonenumber.spec
++++ b/libphonenumber.spec
+@@ -1,5 +1,6 @@
+ Name:           libphonenumber
+ VCS:            platform/upstream/libphonenumber#378419e1848082adcdfe140a4a8a52dc437d24f3
++%global _lto_disable 1
+ Version:        7.0.6
+ Release:        1
+ License:        Apache-2.0 and BSD-3-Clause

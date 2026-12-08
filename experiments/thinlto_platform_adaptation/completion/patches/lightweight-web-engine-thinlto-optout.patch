@@ -1,0 +1,10 @@
+--- a/lightweight-web-engine.spec
++++ b/lightweight-web-engine.spec
+@@ -18,6 +18,7 @@
+ 
+ Name:          lightweight-web-engine
+ VCS:           platform/upstream/lightweight-web-engine#d3b1e22a50d4d20af5f4f72ff6de1b9bff980dce
++%global _lto_disable 1
+ Summary:       Lightweight Web Engine for Tizen
+ Version:       1.6.0
+ Release:       1

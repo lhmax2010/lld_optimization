@@ -1,0 +1,9 @@
+{
+  "source_rpm": "angle-2.1-1.src.rpm",
+  "spec_name": "angle",
+  "vcs": "platform/upstream/angle#f2bdc8655536088e3003ac1537b3bed3fcdbd23f",
+  "original_sha256": "598184911c022f3faf7488e641bbb20676914c2dd6058fea7e1181028973ecce",
+  "candidate_sha256": "4d76cdc58ca5202a56b4392d58e525413a78d109645f20c26468433f6e37f51d",
+  "patch_sha256": "a5ff2389d475a95a2277745faec30621b07198188b29e80b9b5341fdeb8c5eec",
+  "patch": "experiments/thinlto_platform_adaptation/completion/angle-optout.patch"
+}

@@ -1,0 +1,44 @@
+{
+  "snapshot": "20261203.094314",
+  "build_id": 1247737,
+  "source_vcs": "platform/upstream/angle#f2bdc8655536088e3003ac1537b3bed3fcdbd23f",
+  "spec_sha256": "598184911c022f3faf7488e641bbb20676914c2dd6058fea7e1181028973ecce",
+  "log_sha256": "4f3d1d89376cd829f9b2c8cf58b5ec9a2c216b874b2e153aab087d3205318abf",
+  "final_shared_links": [
+    {
+      "line": 1533,
+      "target": "./libGLESv2_angle.so",
+      "driver": "armv7l-tizen-linux-gnueabi-g++",
+      "link_selector": "-fuse-ld=gold",
+      "command_sha256": "0c2837935a9f87987aff1d5754f048c64d493ce0b70c8c3aac3dce244040776f"
+    },
+    {
+      "line": 1542,
+      "target": "./libEGL_angle.so",
+      "driver": "armv7l-tizen-linux-gnueabi-g++",
+      "link_selector": "-fuse-ld=gold",
+      "command_sha256": "7b7f5375fece4088221740bee281d940fa0cc2feb324e067d3d5eb969562ed60"
+    },
+    {
+      "line": 1543,
+      "target": "./libGLESv1_CM_angle.so",
+      "driver": "armv7l-tizen-linux-gnueabi-g++",
+      "link_selector": "-fuse-ld=gold",
+      "command_sha256": "480535da34b5f6490603985c067243fb014198982cc32fa391ff2853d7184ce7"
+    },
+    {
+      "line": 1747,
+      "target": "./libfeature_support_angle.so",
+      "driver": "armv7l-tizen-linux-gnueabi-g++",
+      "link_selector": "-fuse-ld=gold",
+      "command_sha256": "dff46c4c95f4f5a69a521ca944c799537918f864d617945b118cab3d82cac9b5"
+    }
+  ],
+  "clang_mode": false,
+  "thinlto_flag_in_log": false,
+  "actual_gold_binary_sha256": "UNKNOWN_NO_EXECVE_TRACE",
+  "conclusion": "GCC_DRIVER_GOLD_SELECTED_BY_FINAL_ARGV",
+  "source_rpm_sha256": "ab91e54839404ad07a6ce9fab25bac46d46f1110e1d2e7c630975d2b02140180",
+  "source_primary_sha256": "1f37405054c5f98b6df0b7625a5d716eed4444c026f30a1ce851d1816a52ac56",
+  "official_source_primary_match": true
+}

@@ -21,5 +21,10 @@ LWE_WEAK_OBJECT_EXCEPTION,FAIL,consumer-check/c3-object-exception.json,One weak 
 STRICT_ABI,FAIL,experiments/thinlto_platform/REPORT.md,Previously observed weak dynamic export changes persist
 QB_META_BRANCH_ROUTE,BLOCKED,existing QB log BUILD_META_BRANCH,Permission and overlay handling not confirmed
 EXPERIMENT_QB_READINESS,BLOCKED,REPORT.md,No QB started; optouts archive and ABI gates unresolved
-LOCAL_READINESS,BLOCKED,local_admission/REPORT.md,Remaining source opt-outs and current link verification required
-QB_READINESS,BLOCKED,local_admission/REPORT.md;QB_IMPLEMENTATION.md,Config owner branch/overlay and rebuild set plus opt-outs remain
+LOCAL_READINESS,BLOCKED,completion/REPORT.md,Angle resolved and four patches ready; selected rebuild set and remaining source opt-outs unresolved
+QB_READINESS,BLOCKED,completion/REPORT.md;QB_IMPLEMENTATION.md,Config owner branch/overlay and rebuild set plus opt-outs remain
+QB_MASTER_CONFIG_FRESHNESS,PASS,completion/qb-config-identity.json,Current master 43b4d16; Base and Unified project_config unchanged from eee2734
+PROJECT_CONFIG_PACKAGE_CSV_OVERRIDE,BLOCKED,completion/project-config-probe.json,No documented direct per-package macro or CSV mechanism; name conditional absent at config parse
+ANGLE_CURRENT_LINK,PASS,completion/angle-link-summary.json,Current source and final g++ -fuse-ld=gold confirmed; executable hash UNKNOWN without execve
+LLVM_NATIVE_ARCHIVE_ARMV7L,BLOCKED,completion/native-archive-policy.json,Existing helper certifies x86_64 only; ARM conversion not run
+KNOWN_SPEC_PATCH_BUNDLE,PASS,completion/patches;completion/patch-check.log,Four pinned patches; actual QB rebuild scope not yet frozen

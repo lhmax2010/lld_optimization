@@ -2,6 +2,8 @@
 
 Status: **draft, do not launch**. This is a configuration handoff, not a QuickBuild result.
 
+**2026-12-07 completion update:** `completion/REPORT.md` closes the current angle source/link selection and audits the existing LLVM archive converter. Current `scm/meta/qb` master is `43b4d165fc0cbe62eeaee0a424cfe8ca7369506e`; Base/Unified `project_config` hashes remain identical to the pinned `eee2734` versions. No documented or locally validated prjconf mechanism applies `_lto_disable` from `OPT_OUT_CONFIG.csv` per source package. A global `_lto_disable 0` disables the existing macro path for every package. Use pinned spec patches for the selected rebuild set; four are ready in `completion/patches/`. Do not start the project-wide switch before the rest of the selected opt-outs are effective.
+
 **2026-12-07 local admission update:** `local_admission/REPORT.md` contains the real Meson libdrm probe, current Base/Unified public archive inventory, source-pinned `OPT_OUT_CONFIG.csv`, three current-source spec opt-out patches, and a QB evidence classifier with passing local tests. `LOCAL_READINESS=BLOCKED` because remaining public archive/source opt-outs have not been materialized. `QB_READINESS=BLOCKED` until the configuration owner confirms the QB route and selected rebuild set passes these gates.
 
 For a selected unpatched source RPM, run `python3 local_admission/stage_optout.py SOURCE_RPM LOCAL_SPEC OUT.patch`; it verifies the exact VCS from `OPT_OUT_CONFIG.csv` and writes a one-line spec patch. Apply and review it in the source owner's workflow. This generator does not download specs or change upstream repositories.
@@ -24,13 +26,14 @@ The pinned patches pass `git apply --check`, and the local 16-case RPM expansion
 | glibc, dynamic loader, toolchain runtimes and bootstrap/partial-link targets if rebuilt | Native pending dedicated owner validation | Loader/bootstrap and mixed-toolchain risk; no proof from small probes |
 | Any package using non-LLD final link or an incompatible direct-link path | Native pending investigation | ThinLTO bitcode must reach an actual compatible linker/backend |
 
-This is a policy list, not a claim that all named packages are in the future rebuild set. The current Base/Unified repository filelists have now been inventoried in `local_admission/archive-audit/`. The exact Unified ARMv7l first-round source list is `local_admission/OPT_OUT_CONFIG.csv` (56 rows). Three pinned source-spec patches are ready under `local_admission/optout_specs/patches/`; 52 remaining source-spec patches are not staged and angle's current final link needs verification. Do not enable the project switch until source-level exclusions for the actual rebuild set are effective.
+This is a policy list, not a claim that all named packages are in the future rebuild set. The current Base/Unified repository filelists have been inventoried in `local_admission/archive-audit/`. `completion/OPT_OUT_CONFIG.reviewed.csv` records 56 current Unified ARMv7l source rows. Four pinned source-spec patches, including angle, are ready under `completion/patches/`; 52 other source rows are not staged. Angle's current GN build is GCC/gold selected, but the gold executable SHA is unavailable without a process trace. Freeze the actual QB rebuild set before deciding which of the 52 need patches.
 
 ## Preconditions to experimental QuickBuild
 
 - Confirm a non-master `scm/meta/qb` branch or project-config override can be selected by QB and retain its input commit; **do not modify master directly**.
 - Confirm Unified ARMv7l inherits the intended Base macro revision and Tizen Clang/LLD 22.1.8; record binary paths and SHA-256 from the actual worker.
 - Materialize initial package opt-outs before activation. For public static/devel archives, enforce a post-build member-format check; reject exposed bitcode until consumers are certified with `llvm-ar`/`llvm-nm` and a documented toolchain contract.
+- Do not invoke `llvm-static-archives-native.py` for ARMv7l: the current LLVM package limits it to x86_64 and its policy does not certify Thumb-2, softfp, ARM REL or EHABI. Keep public archive producers native by opt-out until a separate, reviewed ARM policy exists.
 - Meson environment flag propagation and macro-derived package opt-out passed a bounded libdrm build in the existing controlled ARMv7l root. Revalidate the actual package spec and build command for each QB target; the local probe was not an RPM build.
 - Fix one experiment snapshot/rebuild list with the same source, dependency, Accelerator, macros and other optimization switches for candidate and LLD-only baseline. Exclude RELR, Safe ICF and Orderfile changes.
 - Define resource budget; `--thinlto-jobs=1` controls per-link backend concurrency but does not cap parallel packages or total memory. Keep worker and package concurrency bounded.

@@ -1,0 +1,20 @@
+{
+  "prior_master": "eee2734cef71868814e6e8e625a2118a56e428cc",
+  "current_master": "43b4d165fc0cbe62eeaee0a424cfe8ca7369506e",
+  "project_configs": [
+    {
+      "project": "Tizen-Base-Toolchain",
+      "path": "TIZEN/Tizen/Tizen-Base-Toolchain/project_config",
+      "old_sha256": "fe00ccfb48579b473a9995d6d83682700b6b750029ac4bcb31cd26d9190ffc35",
+      "current_sha256": "fe00ccfb48579b473a9995d6d83682700b6b750029ac4bcb31cd26d9190ffc35",
+      "unchanged": true
+    },
+    {
+      "project": "Tizen-Unified-Toolchain",
+      "path": "TIZEN/Tizen/Tizen-Unified-Toolchain/project_config",
+      "old_sha256": "a5abe9c7a6dcf2909799e6bbc6cca6349c2fe94d9cf74132db74eebc30f34086",
+      "current_sha256": "a5abe9c7a6dcf2909799e6bbc6cca6349c2fe94d9cf74132db74eebc30f34086",
+      "unchanged": true
+    }
+  ]
+}

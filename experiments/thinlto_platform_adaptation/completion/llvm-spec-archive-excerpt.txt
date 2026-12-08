@@ -1,0 +1,16 @@
+445: 
+446: %ifarch x86_64
+447: # Run after compilation has finished; these workers do not overlap build jobs.
+448: # Preserve the standard RPM post-processing, including archive strip -g.
+449: rm -rf "%{_builddir}/%{buildsubdir}/build/native-archive-conversion"
+450: python3 %{SOURCE1005} --root "%{buildroot}" \
+451:     --build "%{_builddir}/%{buildsubdir}/build" \
+452:     --evidence "%{_builddir}/%{buildsubdir}/build/native-archive-conversion" \
+453:     --arch x86_64 \
+454:     --compiler "%{_builddir}/%{buildsubdir}/build/bin/clang-22" \
+455:     --disassembler "%{_builddir}/%{buildsubdir}/build/bin/llvm-dis" \
+456:     --nm "%{_builddir}/%{buildsubdir}/build/bin/llvm-nm" \
+457:     --jobs 4 --address-space-bytes 4294967296 || exit 1
+458: %endif
+459: 
+460: %post -n clang -p /sbin/ldconfig

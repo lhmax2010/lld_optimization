@@ -1,0 +1,9 @@
+--- a/angle.spec
++++ b/angle.spec
+@@ -1,5 +1,6 @@
+ Name:       angle
+ VCS:        platform/upstream/angle#f2bdc8655536088e3003ac1537b3bed3fcdbd23f
++%global _lto_disable 1
+ Summary:    angle
+ Version:    2.1
+ Release:    1

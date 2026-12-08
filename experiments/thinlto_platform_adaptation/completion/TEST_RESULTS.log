@@ -1,0 +1,9 @@
+test_archive_policy_rejects_arm (__main__.CompletionTests.test_archive_policy_rejects_arm) ... ok
+test_current_angle_source_and_links (__main__.CompletionTests.test_current_angle_source_and_links) ... ok
+test_four_patches_and_remaining_scope (__main__.CompletionTests.test_four_patches_and_remaining_scope) ... ok
+test_qb_config_identity_and_parser_probe (__main__.CompletionTests.test_qb_config_identity_and_parser_probe) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.010s
+
+OK

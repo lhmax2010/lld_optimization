@@ -1,0 +1,23 @@
+{
+  "obs_build_queryconfig_sha256": "4c12052e8b5b2a230931d54e297d521bb408e2f612f65766868912e40a6d69db",
+  "project_config_name_conditional_exit": 0,
+  "project_config_conditional_lto_disable_emitted": false,
+  "defined_zero_still_suppresses_thinlto": true,
+  "macro_probe": [
+    {
+      "mode": "undefined",
+      "exit": 0,
+      "compile_thin_count": 1,
+      "link_thin_count": 1,
+      "stdout_sha256": "c2ee7dc9d1bc3f10a92db0966c9507eada3f5986add6a6c68d51a44bc071a25c"
+    },
+    {
+      "mode": "defined_zero",
+      "exit": 0,
+      "compile_thin_count": 0,
+      "link_thin_count": 0,
+      "stdout_sha256": "d09c833a08df24851b19e78d2fbc85d2ee40fcf4cf8048459b739ab48d4b4791"
+    }
+  ],
+  "interpretation": "No verified package-name selector in project-config parse; a globally defined _lto_disable is not per-package with current existence guard."
+}
