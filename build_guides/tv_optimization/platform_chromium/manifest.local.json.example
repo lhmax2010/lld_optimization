@@ -24,7 +24,7 @@
   "minimum_free_gib": 40,
   "baseline_argv": null,
   "variants": {
-    "size_os_oz": {
+    "size_oz": {
       "argv": null,
       "candidate_only_tokens": [],
       "candidate_patch": null,

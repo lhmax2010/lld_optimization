@@ -23,7 +23,7 @@
   "historical_reference_source_vcs": null,
   "historical_reference_source_vcs_commit": null,
   "historical_reference_source_archive_sha256": null,
-  "product_family": "Tizen 10 TV ARMv7l; exact product identity remains private",
+  "product_family": "RPi4 headed ARMv7l development platform; TV integration is a later stage",
   "platform_kind": "rpi4-headed",
   "reference_image_sha256": "3a47ea9c7ea05c3f9756ecd265694996a04cc52e23e269c1f0ff93f46c536207",
   "required_build_config_sha256": "0e90dc833e28318f9fb65e142c4df23208d894c7bd7c0e87816f57a6821a30c3"

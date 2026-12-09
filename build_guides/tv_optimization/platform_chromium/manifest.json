@@ -18,12 +18,12 @@
     "visibility",
     "dso_dependency"
   ],
-  "evidence": "A read-only TV product check confirms Chromium is installed. Its TV source/recipe and actual ThinLTO backend are UNKNOWN. Historical headed-image GN ThinLTO requests cannot be treated as TV backend proof.",
+  "evidence": "The RPi4 headed Baseline installs Chromium 1.1.144-1, with source revision pinned by its saved Unified source manifest. GN ThinLTO requests do not prove backend execution; exact linker argv and dependency lock remain pending.",
   "historical_reference_source_package": "chromium-efl-1.1.144-1.src.rpm",
   "historical_reference_source_vcs": "platform/framework/web/chromium-efl",
   "historical_reference_source_vcs_commit": "ddd1009452ea79f932dc850582fdaa3e9980effb",
   "historical_reference_source_archive_sha256": "71fe2932aa33ab50ae60b1ad2869d8f6e7504f639a6b260e9de750489a5eff6c",
-  "product_family": "Tizen 10 TV ARMv7l; exact product identity remains private",
+  "product_family": "RPi4 headed ARMv7l development platform; TV integration is a later stage",
   "platform_kind": "rpi4-headed",
   "reference_image_sha256": "3a47ea9c7ea05c3f9756ecd265694996a04cc52e23e269c1f0ff93f46c536207"
 }

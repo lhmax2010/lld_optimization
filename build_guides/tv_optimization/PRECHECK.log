@@ -7,3 +7,7 @@ platform_chromium: syntax/identity PASS, missing private build contract BLOCKED 
 platform_coreclr: syntax/identity PASS, missing private build contract BLOCKED as designed
 platform_dali2: syntax/identity PASS, missing private build contract BLOCKED as designed
 tv_kernel: syntax/identity PASS, missing private build contract BLOCKED as designed
+All seven task examples: declared variant keys are subsets of allowed variants; bash -n PASS
+platform_chromium example variant typo size_os_oz -> size_oz fixed before PASS
+rpi4_kernel: source/spec/config/boot/module identities pinned; ThinLTO excluded by source Kconfig capability gate
+Synthetic runner positive and four negative admission checks: PASS (host fixture only)

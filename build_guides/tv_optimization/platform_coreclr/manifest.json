@@ -18,12 +18,12 @@
     "visibility",
     "dso_dependency"
   ],
-  "evidence": "A read-only TV product check confirms CoreCLR is installed. Exact product source commit, RPM payload, recipe, dependency lock and linker argv remain private/UNKNOWN; headed-image values are historical references only.",
+  "evidence": "The RPi4 headed Baseline installs CoreCLR 10.0.10-0, with source revision pinned by its saved Unified source manifest. Exact dependency lock, final linker argv and runtime workload admission remain pending.",
   "historical_reference_source_package": "coreclr-10.0.10-0.src.rpm",
   "historical_reference_source_vcs": "platform/upstream/dotnet/runtime",
   "historical_reference_source_vcs_commit": "e47fb9089139ad9a99b80282424fa21636ce535f",
   "historical_reference_source_archive_sha256": "baecd92795943b593167a6b405d85f71c547b079cb9188d92874c76c5191a08d",
-  "product_family": "Tizen 10 TV ARMv7l; exact product identity remains private",
+  "product_family": "RPi4 headed ARMv7l development platform; TV integration is a later stage",
   "platform_kind": "rpi4-headed",
   "reference_image_sha256": "3a47ea9c7ea05c3f9756ecd265694996a04cc52e23e269c1f0ff93f46c536207"
 }

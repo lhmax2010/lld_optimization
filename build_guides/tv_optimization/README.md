@@ -7,7 +7,7 @@
 | Task | Matched RPi4 evidence | Current build gate |
 |---|---|---|
 | `platform_dali_rpi4/` | `dali3-adaptor` source commit, installed version, official SRPM and spec hashes pinned | GBS dependency root, actual commands/toolchain and reusable Baseline identity needed |
-| `rpi4_kernel/` | linux-rpi source, Dec 3 `.config`, `zImage` and `Module.symvers` hashes pinned | Actual source checkout, final argv/toolchain binaries, module/KMI and build root needed |
+| `rpi4_kernel/` | linux-rpi SRPM/spec/source, Dec 3 `.config`, `zImage` and `Module.symvers` hashes pinned; ARM32 ThinLTO excluded by Kconfig | Actual source checkout, final argv/toolchain binaries, module/KMI and build root needed |
 | `platform_gstreamer/` | 409/409 dependency NEVR matched ThinLTO A/B **already completed** | Do not rebuild it; only new justified single-variable Candidates after ABI review |
 | `platform_chromium/` | Source commit and installed RPM version pinned | Actual GN/link argv, response files, toolchain and dependency root needed |
 | `platform_coreclr/` | Source commit and installed RPM version pinned | Actual package build commands, dependency root and ABI owner needed |

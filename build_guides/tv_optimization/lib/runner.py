@@ -119,11 +119,11 @@ def verify(static, local):
         die('dependency lock identity mismatch')
     product = task_input_path(local['product_manifest'])
     if not product.is_file() or digest(product) != local['product_manifest_sha256']:
-        die('actual TV product manifest identity mismatch')
+        die('development platform identity mismatch')
     try:
         tv = json.loads(product.read_text())
     except (ValueError, UnicodeError):
-        die('product manifest must be the approved product-admission JSON summary')
+        die('identity file must be an approved platform-admission JSON summary')
     if (not tv.get('product_id') or len(tv.get('image_sha256', '')) != 64 or
             not tv.get('package_manifest_sha256')):
         die('development-platform identity summary is incomplete')
@@ -138,7 +138,7 @@ def verify(static, local):
     if not any((not prefix or p.get('package_name', '').startswith(prefix)) and
                p.get('manifest_line_sha256') == local['product_package_line_sha256']
                for p in package_entries):
-        die('exact package entry is not evidenced in the TV product manifest')
+        die('exact package entry is not evidenced in the platform identity')
     for item in local['build_config_files']:
         path = Path(item['path'])
         if not path.is_file() or digest(path) != item['sha256']:
