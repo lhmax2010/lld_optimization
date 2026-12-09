@@ -12,15 +12,15 @@
     "status": "PASS",
     "started_at": "2026-12-09T06:34:48-08:00",
     "conclusion": "11 saved pairs audited; GStreamer 111 ELF/354 helper imports; 99 exact 64-bit helper copies; two SHA-exact R0 re-links",
-    "commit_sha": null,
-    "ended_at": "2026-12-09T06:43:49-08:00"
+    "commit_sha": "f181bb003759f4e38a2aea0e048f8c6893cd8308",
+    "ended_at": "2026-12-09T06:45:09-08:00"
   },
   "T4": {
     "status": "PASS",
     "started_at": "2026-12-09T06:27:18-08:00",
     "conclusion": "qb master changed only snapshot metadata; patch applies; macro matrix 16/16",
-    "commit_sha": null,
-    "ended_at": "2026-12-09T06:28:52-08:00"
+    "commit_sha": "caa44f9a4ca0c49c5d911507ecb07868c371c3f7",
+    "ended_at": "2026-12-09T06:45:08-08:00"
   },
   "T5": {
     "status": "NOT_STARTED"
