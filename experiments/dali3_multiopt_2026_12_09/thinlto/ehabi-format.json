@@ -1,0 +1,52 @@
+[
+  {
+    "path": "usr/lib/libdali3-adaptor-application-component-based.so",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "path": "usr/lib/libdali3-adaptor-application-normal.so",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "path": "usr/lib/libdali3-adaptor-application-widget.so",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "path": "usr/lib/libdali3-adaptor-gl-window-addon.so",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "path": "usr/lib/libdali3-adaptor-gles.so",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "path": "usr/lib/libdali3-adaptor-vulkan.so",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "path": "usr/lib/libdali3-adaptor.so.3.0.0",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "path": "usr/lib/libdali3-feedback-plugin.so",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "path": "usr/lib/libdali3-file-download-plugin-curl.so",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "path": "usr/lib/libdali3-file-download-plugin-download-api.so",
+    "exit": 0,
+    "stderr": ""
+  }
+]
