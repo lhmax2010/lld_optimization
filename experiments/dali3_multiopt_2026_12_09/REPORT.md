@@ -21,7 +21,9 @@ Actual build traces show `/emul//usr/bin/clang-22` compiling and `/usr/bin/ld.ll
 | GBS elapsed time | 629 seconds in build log; 10:52.47 outer wall time |
 | Outer command maximum RSS | 345,792 KiB (not aggregate concurrent build peak) |
 
-The core library is ELF32 ARM and has four PT_LOAD segments and PT_GNU_RELRO. This is a build reproducibility result, not a size or runtime optimization claim. Baseline functional testing and comparison with the published snapshot binary remain pending.
+The core library is ELF32 ARM and has four PT_LOAD segments and PT_GNU_RELRO. This is a build reproducibility result, not a size or runtime optimization claim. Baseline functional testing and direct loaded-content comparison with the published snapshot binary remain pending.
+
+The saved headed Baseline 1247737 ELF inventory records the same source VCS, path, RPM version, ELF byte count, `.text`, `.rodata`, `.dynsym`, `.dynstr`, `.rel.dyn` and `.ARM.exidx` sizes for this library. Its SHA-256 (`9fb50cf96709762b66e3e9c20ad5040be604323ea062b69ca3d24d60f74a5351`) differs from the rebuilt hash above. The inventory does not prove byte-identical PT_LOAD contents or explain the difference; this rebuilt Baseline is suitable for controlled same-root A/B only after Candidate dependency and toolchain identities are checked.
 
 ## Independent Candidates
 
