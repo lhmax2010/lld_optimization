@@ -1,0 +1,10 @@
+--- a/packaging/linux-rpi.spec
++++ b/packaging/linux-rpi.spec
+@@ -227,6 +227,7 @@
+ 
+     mkdir -p build/${target}
+     ./scripts/kconfig/merge_config.sh -m -O build/${target} ${BASE_CONFIG} ${EXTRA_FRAGMENTS}
++    ./scripts/config --file build/${target}/.config --enable LD_DEAD_CODE_DATA_ELIMINATION
+     make O=build/${target} olddefconfig %{?_smp_mflags}
+ 
+     if [ "${target}" = "%{variant}" ]; then
