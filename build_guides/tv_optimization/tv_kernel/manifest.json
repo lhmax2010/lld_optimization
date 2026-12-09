@@ -1,0 +1,13 @@
+{
+  "task": "tv_kernel",
+  "status": "BLOCKED_ACTUAL_TV_KERNEL_IDENTITY",
+  "reference_image": null,
+  "source_package": null,
+  "source_vcs": null,
+  "source_vcs_commit": null,
+  "source_archive_sha256": null,
+  "product_package_prefix": null,
+  "reference_build_dependency_nevr_count": null,
+  "allowed_variants": ["thinlto", "dead_code", "function_sections", "outliner", "size_os_oz", "hardware_divide", "codegen"],
+  "evidence": "The saved headed RPi4 rootfs manifest does not establish an actual TV product kernel source, config, modules or build recipe. Owner must supply them; no kernel build may start from this template alone."
+}

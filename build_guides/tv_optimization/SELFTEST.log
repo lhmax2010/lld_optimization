@@ -1,0 +1,8 @@
+Cloning into '/home/linhao/lss/LLD_Optimization/build_guides/tv_optimization/local-output/runner-selftest-65tjngq1/work/task/baseline/source'...
+done.
+HEAD is now at 78fff14 fixture
+Cloning into '/home/linhao/lss/LLD_Optimization/build_guides/tv_optimization/local-output/runner-selftest-65tjngq1/work/task/candidate_one_define/source'...
+done.
+HEAD is now at 78fff14 fixture
+PASS synthetic prepare/shared-baseline/candidate/analyze/collect /home/linhao/lss/LLD_Optimization/build_guides/tv_optimization/local-output/runner-selftest-65tjngq1
+This test uses host GCC and a two-line fixture; it is not a TV build.

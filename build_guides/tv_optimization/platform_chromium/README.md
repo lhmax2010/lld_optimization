@@ -1,0 +1,7 @@
+# Chromium/Web runtime multi-candidate build handoff — UNVALIDATED
+
+The headed 1247737 image installs Chromium EFL 1.1.144 from VCS `ddd100...` (full identity in `manifest.json`). Existing exact-hash G0 mapping measured `libchromium-impl.so` 21,840 KiB PSS and `libv8.so` 6,892 KiB; neither ELF changed in the RELR or Safe ICF experimental image pairs. These observations do **not** prove the same package or usage in a TV product. The actual Chromium GN log requests `use_thin_lto=true`, `lto_level="z"`; final bitcode/backend identity is UNKNOWN, so this Guide does **not** define a native→ThinLTO Candidate.
+
+Available isolated candidate names are `outliner`, `bp_sort`, `visibility`, `dso_dependency`, `size_os_oz`. Reuse one actual GN Baseline per source/dependency/flag snapshot, then vary exactly one owner-reviewed setting or patch per Candidate. Preserve security flags and plugin/web ABI. First collect final Clang/LLD argv, response files, link map, baseline ThinLTO backend proof and exact output identity; stop if those are unavailable. No Chromium build is started by preparing this Guide.
+
+The actual TV product manifest, matching GN/GBS recipe, full dependency lock and workload are missing here; `manifest.local.json` is intentionally incomplete. Follow `../README.md` only after the Chromium owner supplies them. With these gaps, this Guide is **UNVALIDATED**, and the Chromium RELR coverage gap remains a separate guarded-policy issue.

@@ -1,0 +1,4 @@
+**/manifest.local.json
+**/__pycache__/
+**/*.pyc
+**/local-output/

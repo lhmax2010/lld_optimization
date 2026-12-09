@@ -1,0 +1,13 @@
+{
+  "task": "platform_coreclr",
+  "status": "UNVALIDATED_TV_BUILD",
+  "reference_image": "Tizen headed ARMv7l 1247737 / Unified 20261203.094314 / Base 20261203.022926",
+  "source_package": "coreclr-10.0.10-0.src.rpm",
+  "source_vcs": "platform/upstream/dotnet/runtime",
+  "source_vcs_commit": "e47fb9089139ad9a99b80282424fa21636ce535f",
+  "source_archive_sha256": "baecd92795943b593167a6b405d85f71c547b079cb9188d92874c76c5191a08d",
+  "product_package_prefix": "coreclr",
+  "reference_build_dependency_nevr_count": 154,
+  "allowed_variants": ["thinlto", "outliner", "size_os_oz", "visibility"],
+  "evidence": "Matched image and G0 exact-hash libcoreclr/libclrjit; no actual TV product manifest or current final linker argv."
+}

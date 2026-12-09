@@ -1,0 +1,36 @@
+{
+  "source_dir": null,
+  "source_commit": "e47fb9089139ad9a99b80282424fa21636ce535f",
+  "source_vcs_confirmed_by_owner": false,
+  "source_archive": null,
+  "product_manifest": null,
+  "product_manifest_sha256": null,
+  "dependency_lock": null,
+  "dependency_lock_sha256": null,
+  "toolchain": {
+    "clang": {
+      "path": null,
+      "sha256": null
+    },
+    "lld": {
+      "path": null,
+      "sha256": null
+    },
+    "readelf": {
+      "path": null,
+      "sha256": null
+    }
+  },
+  "minimum_free_gib": 40,
+  "baseline_argv": null,
+  "variants": {
+    "thinlto": {
+      "argv": null,
+      "candidate_only_tokens": [],
+      "candidate_patch": null,
+      "candidate_patch_sha256": null
+    }
+  },
+  "elf_relpaths": null,
+  "rpm_relpaths": null
+}

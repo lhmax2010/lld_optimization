@@ -1,0 +1,13 @@
+{
+  "task": "platform_chromium",
+  "status": "UNVALIDATED_TV_BUILD",
+  "reference_image": "Tizen headed ARMv7l 1247737 / Unified 20261203.094314 / Base 20261203.022926",
+  "source_package": "chromium-efl-1.1.144-1.src.rpm",
+  "source_vcs": "platform/framework/web/chromium-efl",
+  "source_vcs_commit": "ddd1009452ea79f932dc850582fdaa3e9980effb",
+  "source_archive_sha256": "71fe2932aa33ab50ae60b1ad2869d8f6e7504f639a6b260e9de750489a5eff6c",
+  "product_package_prefix": "chromium-efl",
+  "reference_build_dependency_nevr_count": null,
+  "allowed_variants": ["outliner", "bp_sort", "visibility", "dso_dependency", "size_os_oz"],
+  "evidence": "Chromium GN already requests ThinLTO; actual backend is UNKNOWN. No native-to-ThinLTO variant is declared. Existing headed-image RELR/ICF candidates did not change libchromium-impl or libv8."
+}

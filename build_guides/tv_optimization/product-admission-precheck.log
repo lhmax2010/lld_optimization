@@ -1,0 +1,8 @@
+usage: collect_identity.py [-h] --product-id PRODUCT_ID --image IMAGE
+                           --expected-image-sha256 EXPECTED_IMAGE_SHA256
+                           --packages PACKAGES [--rootfs ROOTFS]
+                           [--elf-path ELF_PATH] [--kernel-image KERNEL_IMAGE]
+                           [--kernel-config KERNEL_CONFIG]
+                           [--kernel-source-commit KERNEL_SOURCE_COMMIT]
+                           --output-dir OUTPUT_DIR
+collect_identity.py: error: image and package manifest must exist on this intranet host

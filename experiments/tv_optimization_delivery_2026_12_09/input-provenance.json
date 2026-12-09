@@ -1,0 +1,19 @@
+{
+  "source": "experiments/quickbuild_image_validation/matched_baseline_1247737",
+  "relr_pair_sha256": "1d0e77bc6b9547288b466fc916214496711c2b67a0373dd7f4117625bde6bec6",
+  "icf_pair_sha256": "c71370610346edaf1ea44f97e562f2bbca86d0a64ca84e681d29ddc63fade8fd",
+  "g0_projection_sha256": "e23b26eb0856750d6d1ff0397c976e625646ebe653f31899d6d22ee0ff2b9896",
+  "selected_paths": [
+    "/usr/share/chromium-efl/lib/libchromium-impl.so",
+    "/usr/share/chromium-efl/lib/libv8.so",
+    "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so",
+    "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so",
+    "/usr/lib/libgstreamer-1.0.so.0.2411.0",
+    "/usr/lib/libgstbase-1.0.so.0.2411.0",
+    "/usr/lib/libdali3-adaptor.so.3.0.0",
+    "/usr/lib/libgio-2.0.so.0.8000.5",
+    "/usr/lib/libglib-2.0.so.0.8000.5",
+    "/usr/lib/libavcodec.so.62.11.100"
+  ],
+  "tv_product_identity": "UNKNOWN: headed RPi4 toolchain image only"
+}
