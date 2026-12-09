@@ -1,0 +1,27 @@
+{
+  "T1": {
+    "status": "NOT_STARTED"
+  },
+  "T2": {
+    "status": "NOT_STARTED"
+  },
+  "T3": {
+    "status": "NOT_STARTED"
+  },
+  "T4": {
+    "status": "PASS",
+    "started_at": "2026-12-09T06:27:18-08:00",
+    "conclusion": "qb master changed only snapshot metadata; patch applies; macro matrix 16/16",
+    "commit_sha": null,
+    "ended_at": "2026-12-09T06:28:52-08:00"
+  },
+  "T5": {
+    "status": "NOT_STARTED"
+  },
+  "T6": {
+    "status": "NOT_STARTED"
+  },
+  "T7": {
+    "status": "NOT_STARTED"
+  }
+}

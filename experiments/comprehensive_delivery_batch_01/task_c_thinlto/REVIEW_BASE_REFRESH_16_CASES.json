@@ -1,0 +1,135 @@
+{
+  "cases": 16,
+  "passed": 16,
+  "verdicts": [
+    {
+      "toolchain": "clang",
+      "enabled": false,
+      "lto_disable": false,
+      "legacy_lto_cflags_defined": false,
+      "expect_thinlto": false,
+      "pass": true
+    },
+    {
+      "toolchain": "clang",
+      "enabled": false,
+      "lto_disable": false,
+      "legacy_lto_cflags_defined": true,
+      "expect_thinlto": false,
+      "pass": true
+    },
+    {
+      "toolchain": "clang",
+      "enabled": false,
+      "lto_disable": true,
+      "legacy_lto_cflags_defined": false,
+      "expect_thinlto": false,
+      "pass": true
+    },
+    {
+      "toolchain": "clang",
+      "enabled": false,
+      "lto_disable": true,
+      "legacy_lto_cflags_defined": true,
+      "expect_thinlto": false,
+      "pass": true
+    },
+    {
+      "toolchain": "clang",
+      "enabled": true,
+      "lto_disable": false,
+      "legacy_lto_cflags_defined": false,
+      "expect_thinlto": true,
+      "pass": true
+    },
+    {
+      "toolchain": "clang",
+      "enabled": true,
+      "lto_disable": false,
+      "legacy_lto_cflags_defined": true,
+      "expect_thinlto": false,
+      "pass": true
+    },
+    {
+      "toolchain": "clang",
+      "enabled": true,
+      "lto_disable": true,
+      "legacy_lto_cflags_defined": false,
+      "expect_thinlto": false,
+      "pass": true
+    },
+    {
+      "toolchain": "clang",
+      "enabled": true,
+      "lto_disable": true,
+      "legacy_lto_cflags_defined": true,
+      "expect_thinlto": false,
+      "pass": true
+    },
+    {
+      "toolchain": "gcc",
+      "enabled": false,
+      "lto_disable": false,
+      "legacy_lto_cflags_defined": false,
+      "expect_thinlto": false,
+      "pass": true
+    },
+    {
+      "toolchain": "gcc",
+      "enabled": false,
+      "lto_disable": false,
+      "legacy_lto_cflags_defined": true,
+      "expect_thinlto": false,
+      "pass": true
+    },
+    {
+      "toolchain": "gcc",
+      "enabled": false,
+      "lto_disable": true,
+      "legacy_lto_cflags_defined": false,
+      "expect_thinlto": false,
+      "pass": true
+    },
+    {
+      "toolchain": "gcc",
+      "enabled": false,
+      "lto_disable": true,
+      "legacy_lto_cflags_defined": true,
+      "expect_thinlto": false,
+      "pass": true
+    },
+    {
+      "toolchain": "gcc",
+      "enabled": true,
+      "lto_disable": false,
+      "legacy_lto_cflags_defined": false,
+      "expect_thinlto": false,
+      "pass": true
+    },
+    {
+      "toolchain": "gcc",
+      "enabled": true,
+      "lto_disable": false,
+      "legacy_lto_cflags_defined": true,
+      "expect_thinlto": false,
+      "pass": true
+    },
+    {
+      "toolchain": "gcc",
+      "enabled": true,
+      "lto_disable": true,
+      "legacy_lto_cflags_defined": false,
+      "expect_thinlto": false,
+      "pass": true
+    },
+    {
+      "toolchain": "gcc",
+      "enabled": true,
+      "lto_disable": true,
+      "legacy_lto_cflags_defined": true,
+      "expect_thinlto": false,
+      "pass": true
+    }
+  ],
+  "scope": "GBS root rpm macro expansion; OBS project-config parsing still requires QB validation."
+}
