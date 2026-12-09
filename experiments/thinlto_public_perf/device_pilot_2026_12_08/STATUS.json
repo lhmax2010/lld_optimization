@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-08",
+  "target": "192.168.108.26:26101",
+  "overall": "BLOCKED",
+  "reason": "consecutive near-saturated CPU1 intervals, later CPU2 100% top snapshot, intermittent SDB session",
+  "device_owner_uid": 5001,
+  "snapshot": "20261203.094314",
+  "device_payload_uploaded": false,
+  "device_benchmark_executed": false,
+  "device_memory_samples": 0,
+  "per_variant_timing_samples": 0,
+  "harfbuzz": "BLOCKED",
+  "re2": "BLOCKED",
+  "ffmpeg": "BLOCKED",
+  "device_permissions_changed": false,
+  "device_test_files_created": false,
+  "device_test_processes_created": false
+}
