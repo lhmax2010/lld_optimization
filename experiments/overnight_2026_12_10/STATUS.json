@@ -31,8 +31,8 @@
     "status": "PARTIAL",
     "started_at": "2026-12-09T07:31:11-08:00",
     "conclusion": "Prototype LLD build/check-lld 2560/0; 157/157 GStreamer exact replays; static helper extraction 326, residual GCC imports and Dali inputs BLOCKED; no promotion",
-    "commit_sha": null,
-    "ended_at": "2026-12-09T08:10:15-08:00"
+    "commit_sha": "f2f6d3b29cf41177a88c28bbc52722f6fdb67ee6",
+    "ended_at": "2026-12-09T08:10:41-08:00"
   },
   "T6": {
     "status": "NOT_STARTED"
