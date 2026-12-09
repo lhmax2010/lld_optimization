@@ -1,0 +1,47 @@
+{
+  "actual_project_compiles": 454,
+  "already_hidden": 454,
+  "without_hidden": 0,
+  "by_target": {
+    "dali3-adaptor": {
+      "hidden": 343,
+      "without_hidden": 0
+    },
+    "dali3-adaptor-application-component-based": {
+      "hidden": 1,
+      "without_hidden": 0
+    },
+    "dali3-adaptor-application-normal": {
+      "hidden": 1,
+      "without_hidden": 0
+    },
+    "dali3-adaptor-application-widget": {
+      "hidden": 2,
+      "without_hidden": 0
+    },
+    "dali3-adaptor-gl-window-addon": {
+      "hidden": 3,
+      "without_hidden": 0
+    },
+    "dali3-adaptor-gles": {
+      "hidden": 46,
+      "without_hidden": 0
+    },
+    "dali3-adaptor-vulkan": {
+      "hidden": 55,
+      "without_hidden": 0
+    },
+    "dali3-feedback-plugin": {
+      "hidden": 1,
+      "without_hidden": 0
+    },
+    "dali3-file-download-plugin-curl": {
+      "hidden": 1,
+      "without_hidden": 0
+    },
+    "dali3-file-download-plugin-download-api": {
+      "hidden": 1,
+      "without_hidden": 0
+    }
+  }
+}
