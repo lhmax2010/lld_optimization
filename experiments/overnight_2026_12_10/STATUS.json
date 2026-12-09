@@ -10,8 +10,8 @@
     "status": "PARTIAL",
     "started_at": "2026-12-09T07:20:03-08:00",
     "conclusion": "169/169 surviving ELF R0 exact; repaired ICF saves 17264 B GStreamer and 171056 B Dali3; 397 named EHABI groups same, unnamed folds not verified",
-    "commit_sha": null,
-    "ended_at": "2026-12-09T07:30:37-08:00"
+    "commit_sha": "fb56d5a5036ebb033519be9acb2f071d794609e7",
+    "ended_at": "2026-12-09T07:30:56-08:00"
   },
   "T3": {
     "status": "PASS",
