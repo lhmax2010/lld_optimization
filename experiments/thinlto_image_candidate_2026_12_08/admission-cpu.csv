@@ -1,0 +1,9 @@
+interval,cpu,total_jiffies,idle_iowait_jiffies,busy_percent
+1-2,cpu0,506,0,100.0
+1-2,cpu1,505,495,1.98
+1-2,cpu2,502,483,3.78
+1-2,cpu3,504,487,3.37
+2-3,cpu0,505,21,95.84
+2-3,cpu1,501,477,4.79
+2-3,cpu2,505,483,4.36
+2-3,cpu3,503,492,2.19

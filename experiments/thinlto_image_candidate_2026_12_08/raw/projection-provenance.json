@@ -1,0 +1,25 @@
+{
+  "source_files": {
+    "experiments/quickbuild_image_validation/matched_baseline_1247737/baseline-elf-details.json.gz": {
+      "sha256": "ee3048a8180688ad9af457535e8e46a9492db9a569055dc08253414b61fb5c85",
+      "bytes": 2304756
+    },
+    "experiments/quickbuild_image_validation/matched_baseline_1247737/baseline-rootfs-inventory.json.gz": {
+      "sha256": "b6990480bb92a1d9a868629f6bca313ae807aab50c0bff98c73088225e91d1b4",
+      "bytes": 232781
+    },
+    "experiments/system_runtime_memory_hotspots/g0/run_20261203_root/file-hotspots.local.csv": {
+      "sha256": "7750b96a72705270212b5895b97cdec5d67bf9291657f6f3b61a292cb8e798ef",
+      "bytes": 61429
+    },
+    "experiments/quickbuild_image_validation/matched_baseline_1247737/raw/baseline-packages": {
+      "sha256": "9251e5253beffeef1d8124f420f2bc29a18b022bd6353dff6c5f915b8bee70d7",
+      "bytes": 137729
+    }
+  },
+  "selected_paths": 21,
+  "needed_index_rows": 2838,
+  "rootfs_selected_present": 18,
+  "g0_selected_rows": 13,
+  "selected_package_lines": 27
+}

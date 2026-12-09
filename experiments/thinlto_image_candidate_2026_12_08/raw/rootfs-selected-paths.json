@@ -1,0 +1,22 @@
+{
+  "paths": [
+    "/usr/bin/gst-launch-1.0",
+    "/usr/bin/sqlite3",
+    "/usr/lib/libavcodec.so.62.11.100",
+    "/usr/lib/libavformat.so.62.3.100",
+    "/usr/lib/libavutil.so.60.8.100",
+    "/usr/lib/libdali3-adaptor.so.3.0.0",
+    "/usr/lib/libecore.so.1.25.1",
+    "/usr/lib/libevas.so.1.25.1",
+    "/usr/lib/libgio-2.0.so.0.8000.5",
+    "/usr/lib/libgstbase-1.0.so.0.2411.0",
+    "/usr/lib/libgstreamer-1.0.so.0.2411.0",
+    "/usr/lib/libharfbuzz-subset.so.0.60822.0",
+    "/usr/lib/libharfbuzz.so.0.60822.0",
+    "/usr/lib/libre2.so.11.0.0",
+    "/usr/lib/libsqlite3.so.3.51.0",
+    "/usr/share/chromium-efl/lib/libchromium-impl.so",
+    "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so",
+    "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so"
+  ]
+}
