@@ -1,9 +1,10 @@
 {
   "T1": {
-    "status": "RUNNING",
+    "status": "PASS",
     "started_at": "2026-12-09T06:29:46-08:00",
-    "conclusion": "Preparing EHABI and combined formal-branch worktrees",
-    "commit_sha": null
+    "conclusion": "Formal E and RELR+EHABI C trees built; full check-lld 2559/0 and 2560/0; focused 6/6 and 7/7",
+    "commit_sha": null,
+    "ended_at": "2026-12-09T07:19:36-08:00"
   },
   "T2": {
     "status": "NOT_STARTED"
