@@ -12,13 +12,17 @@ Actual `execve` evidence shows 454 paired Dali3 object compiles. After reversing
 | Core ELF bytes | 2,205,408 | 1,983,468 | -221,940 | -10.06% |
 | Core `.text` bytes | 1,223,776 | 976,196 | -247,580 | -20.23% |
 | Core PT_LOAD file bytes | 2,203,892 | 1,981,948 | -221,944 | -10.07% |
+| Core PT_LOAD virtual 4 KiB pages | 544 | 490 | -54 | -9.93% |
 | Core `.ARM.exidx` bytes | 66,800 | 92,464 | +25,664 | +38.42% |
+| Core `.dynsym` bytes | 67,552 | 70,304 | +2,752 | +4.07% |
+| Core `.dynstr` bytes | 225,383 | 244,172 | +18,789 | +8.34% |
+| Core `.rel.dyn` bytes | 50,248 | 50,848 | +600 | +1.19% |
 | All 10 paired ELF bytes | 3,142,544 | 2,928,452 | -214,092 | -6.81% |
 | All 10 paired `.text` bytes | 1,772,304 | 1,482,872 | -289,432 | -16.33% |
 | All 10 paired `.ARM.exidx` bytes | 94,456 | 138,856 | +44,400 | +47.01% |
 | Runtime RPM bytes | 1,141,848 | 1,031,880 | -109,968 | -9.63% |
 
-The main RPM SHA-256 changed from `3e32c3d26ecd13fcf9562cce0e22bb658c8558840bc51e1e7960d14be0a1ce05` to `d725cb84142f028ee1057d7d105f7b71964a85b02e2bedf1900d5559c9383bb0`. Final ELF savings are smaller than `.text` savings because EHABI and dynamic metadata grew; the Vulkan DSO itself grew 7,864 bytes. These are package-file measurements, not PSS or performance results.
+The main RPM SHA-256 changed from `3e32c3d26ecd13fcf9562cce0e22bb658c8558840bc51e1e7960d14be0a1ce05` to `d725cb84142f028ee1057d7d105f7b71964a85b02e2bedf1900d5559c9383bb0`. Final ELF savings are smaller than `.text` savings because EHABI and dynamic metadata grew; the Vulkan DSO itself grew 7,864 bytes. The 54-page PT_LOAD change measures static virtual mapping capacity, not resident pages or PSS. These are package-file measurements, not PSS or performance results.
 
 All 10 ELF paths pair and retain their SONAME, ELF class/machine, PT_LOAD permission pattern, GNU_RELRO presence, non-executable stack and absence of W+X/TEXTREL regressions. `readelf --unwind` parsed all 10 Candidate ELF without an error. That checks format only; exception-handler semantics remain unverified. Dynamic ABI is **not identical**: 11 weak exports disappeared and 324 weak exports appeared across seven ELF; no strong export changed. Three DSOs gained a `GLIBCXX_3.4.21` requirement, and the download API plugin lost `DT_NEEDED libbundle.so.0`. None of the removed weak exports is imported by another ELF in this package, but external consumers and constructor dependencies have not been checked. These differences block a broad ABI pass.
 

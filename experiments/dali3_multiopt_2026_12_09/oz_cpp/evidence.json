@@ -32,6 +32,9 @@
     "load_filesz_sum_a": 2203892,
     "load_filesz_sum_b": 1981948,
     "load_filesz_sum_delta": -221944,
+    "load_pages_a": 544,
+    "load_pages_b": 490,
+    "load_pages_delta": -54,
     "text_a": 1223776,
     "text_b": 976196,
     "text_delta": -247580,
@@ -60,6 +63,7 @@
   "paired_elf": 10,
   "abi_difference_paths": [
     "usr/lib/libdali3-adaptor-application-normal.so",
+    "usr/lib/libdali3-adaptor-application-widget.so",
     "usr/lib/libdali3-adaptor-gl-window-addon.so",
     "usr/lib/libdali3-adaptor-gles.so",
     "usr/lib/libdali3-adaptor-vulkan.so",
@@ -68,6 +72,7 @@
     "usr/lib/libdali3-file-download-plugin-download-api.so"
   ],
   "security_difference_paths": [],
+  "ehabi_format_failures": [],
   "compile_option_counts": {
     "project_compile": 454,
     "-Oz": 448,
