@@ -1,0 +1,81 @@
+{
+  "checks": {
+    "dynamic_symbols_equal": true,
+    "ehabi_format_parses": true,
+    "load_permissions_equal": true,
+    "needed_equal": true,
+    "new_textrel": false,
+    "new_wx_load": false,
+    "relocation_types_counts_equal": true,
+    "soname_equal": true,
+    "symbol_versions_equal": true
+  },
+  "hashes": {
+    "baseline": "cfa1e0ee37c256614b41909348fd9c3f84228c830586f0d83826055f310f0038",
+    "candidate": "6b42d98c45213fca0f336a8f4c8e82cd43cb7d51c0069cae1a6a68a4050784c6"
+  },
+  "limits": "No RPM size, device ISA fleet, runtime, EHABI semantics or performance claim.",
+  "metrics": {
+    ".ARM.exidx": {
+      "baseline": 18576,
+      "candidate": 18584,
+      "delta": 8
+    },
+    ".data.rel.ro": {
+      "baseline": 10580,
+      "candidate": 10580,
+      "delta": 0
+    },
+    ".dynstr": {
+      "baseline": 57924,
+      "candidate": 57924,
+      "delta": 0
+    },
+    ".dynsym": {
+      "baseline": 39168,
+      "candidate": 39168,
+      "delta": 0
+    },
+    ".rel.dyn": {
+      "baseline": 16016,
+      "candidate": 16016,
+      "delta": 0
+    },
+    ".rodata": {
+      "baseline": 177624,
+      "candidate": 177624,
+      "delta": 0
+    },
+    ".text": {
+      "baseline": 550516,
+      "candidate": 549772,
+      "delta": -744
+    },
+    "elf_bytes": {
+      "baseline": 3727220,
+      "candidate": 3725580,
+      "delta": -1640
+    },
+    "pt_load_file_bytes": {
+      "baseline": 909508,
+      "candidate": 908772,
+      "delta": -736
+    },
+    "pt_load_mem_bytes": {
+      "baseline": 913952,
+      "candidate": 913952,
+      "delta": 0
+    },
+    "pt_relro_file_bytes": {
+      "baseline": 11452,
+      "candidate": 11452,
+      "delta": 0
+    },
+    "pt_relro_mem_bytes": {
+      "baseline": 11728,
+      "candidate": 12464,
+      "delta": 736
+    }
+  },
+  "scope": "one-object codegen replacement in exact GStreamer Core link input graph"
+}

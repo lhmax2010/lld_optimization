@@ -1,0 +1,11 @@
+{
+  "disassembled_object_sha256": "7bd67c5f365f74613d538c7c59b5abf0427717bcfdc6835b785a41480478153f",
+  "disassembly_command": "llvm-objdump --mattr=+hwdiv -d hwdiv.o",
+  "float_abi": "softfp unchanged",
+  "llvm_objdump_sha256": "9cc344eb5b7ebe17447a523f6f5dde4cd7f338a6de8d2248f68f89d973007b2b",
+  "removed_32bit_aeabi_div_relocations": 39,
+  "scope": "GStreamer gstutils object and controlled Core DSO relink; no runtime",
+  "sdiv_instruction_lines": 34,
+  "target": "ARMv7-A Thumb-2; -mhwdiv=thumb only",
+  "udiv_instruction_lines": 5
+}
