@@ -1,0 +1,529 @@
+adaptivedemux2:  dashdemux2: DASH Demuxer
+adaptivedemux2:  hlsdemux2: HLS Demuxer
+adaptivedemux2:  mssdemux2: Smooth Streaming demuxer (v2)
+adder:  adder: Adder
+aes:  aesdec: aesdec
+aes:  aesenc: aesenc
+alaw:  alawdec: A Law audio decoder
+alaw:  alawenc: A Law audio encoder
+alsa:  alsadeviceprovider (GstDeviceProviderFactory)
+alsa:  alsamidisrc: AlsaMidi Source
+alsa:  alsasink: Audio sink (ALSA)
+alsa:  alsasrc: Audio source (ALSA)
+amrnb:  amrnbdec: AMR-NB audio decoder
+amrnb:  amrnbenc: AMR-NB audio encoder
+amrwbdec:  amrwbdec: AMR-WB audio decoder
+apetag:  apedemux: APE tag demuxer
+app:  appsink: AppSink
+app:  appsrc: AppSrc
+asf:  asfdemux: ASF Demuxer
+asf:  rtpasfdepay: RTP ASF packet depayloader
+asf:  rtspwms: WMS RTSP Extension
+audiobuffersplit:  audiobuffersplit: Audio Buffer Split
+audioconvert:  audioconvert: Audio converter
+audiofx:  audioamplify: Audio amplifier
+audiofx:  audiochebband: Band pass & band reject filter
+audiofx:  audiocheblimit: Low pass & high pass filter
+audiofx:  audiodynamic: Dynamic range controller
+audiofx:  audioecho: Audio echo
+audiofx:  audiofirfilter: Audio FIR filter
+audiofx:  audioiirfilter: Audio IIR filter
+audiofx:  audioinvert: Audio inversion
+audiofx:  audiokaraoke: AudioKaraoke
+audiofx:  audiopanorama: Stereo positioning
+audiofx:  audiowsincband: Band pass & band reject filter
+audiofx:  audiowsinclimit: Low pass & high pass filter
+audiofx:  scaletempo: Scaletempo
+audiofx:  stereo: Stereo effect
+audiolatency:  audiolatency: AudioLatency
+audiomixer:  audiointerleave: AudioInterleave
+audiomixer:  audiomixer: AudioMixer
+audiomixer:  liveadder: AudioMixer
+audiomixmatrix:  audiomixmatrix: Matrix audio mix
+audioparsers:  aacparse: AAC audio stream parser
+audioparsers:  ac3parse: AC3 audio stream parser
+audioparsers:  amrparse: AMR audio stream parser
+audioparsers:  dcaparse: DTS Coherent Acoustics audio stream parser
+audioparsers:  flacparse: FLAC audio parser
+audioparsers:  mpegaudioparse: MPEG1 Audio Parser
+audioparsers:  sbcparse: SBC audio parser
+audioparsers:  wavpackparse: Wavpack audio stream parser
+audiorate:  audiorate: Audio rate adjuster
+audioresample:  audioresample: Audio resampler
+audiotestsrc:  audiotestsrc: Audio test source
+autoconvert:  autoconvert: Select converter based on caps
+autoconvert:  autodeinterlace: Select deinterlacer, and converters based on caps
+autoconvert:  autovideoconvert: Select color space converter and scalers based on caps
+autoconvert:  autovideoflip: Flip the video plugging the right element depending on caps
+autodetect:  autoaudiosink: Auto audio sink
+autodetect:  autoaudiosrc: Auto audio source
+autodetect:  autovideosink: Auto video sink
+autodetect:  autovideosrc: Auto video source
+avi:  avidemux: Avi demuxer
+avi:  avimux: Avi muxer
+avi:  avisubtitle: Avi subtitle parser
+cairo:  cairooverlay: Cairo overlay
+camerabin:  camerabin: Camera Bin
+camerabin:  viewfinderbin: Viewfinder Bin
+camerabin:  wrappercamerabinsrc: Wrapper camera src element for camerabin2
+coloreffects:  chromahold: Chroma hold filter
+coloreffects:  coloreffects: Color Look-up Table filter
+compositor:  compositor: Compositor
+coreelements:  capsfilter: CapsFilter
+coreelements:  clocksync: ClockSync
+coreelements:  concat: Concat
+coreelements:  dataurisrc: data: URI source element
+coreelements:  downloadbuffer: DownloadBuffer
+coreelements:  fakesink: Fake Sink
+coreelements:  fakesrc: Fake Source
+coreelements:  fdsink: Filedescriptor Sink
+coreelements:  fdsrc: Filedescriptor Source
+coreelements:  filesink: File Sink
+coreelements:  filesrc: File Source
+coreelements:  funnel: Funnel pipe fitting
+coreelements:  identity: Identity
+coreelements:  input-selector: Input selector
+coreelements:  multiqueue: MultiQueue
+coreelements:  output-selector: Output selector
+coreelements:  queue: Queue
+coreelements:  queue2: Queue 2
+coreelements:  streamiddemux: Streamid Demux
+coreelements:  tee: Tee pipe fitting
+coreelements:  typefind: TypeFind
+coreelements:  valve: Valve element
+coretracers:  factories (GstTracerFactory)
+coretracers:  latency (GstTracerFactory)
+coretracers:  leaks (GstTracerFactory)
+coretracers:  log (GstTracerFactory)
+coretracers:  rusage (GstTracerFactory)
+coretracers:  stats (GstTracerFactory)
+dash:  dashdemux: DASH Demuxer
+dash:  dashsink: DASH Sink
+debug:  breakmydata: Break my data
+debug:  capssetter: CapsSetter
+debug:  cpureport: CPU report
+debug:  navseek: Seek based on left-right arrows
+debug:  progressreport: Progress report
+debug:  pushfilesrc: Push File Source
+debug:  rndbuffersize: Random buffer size
+debug:  taginject: TagInject
+debug:  testsink: Test plugin
+debugutilsbad:  checksumsink: Checksum sink
+debugutilsbad:  chopmydata: Chop my data
+debugutilsbad:  clockselect: Clock select
+debugutilsbad:  compare: Compare buffers
+debugutilsbad:  debugspy: DebugSpy
+debugutilsbad:  errorignore: Convert some GstFlowReturn types into others
+debugutilsbad:  fakeaudiosink: Fake Audio Sink
+debugutilsbad:  fakevideosink: Fake Video Sink
+debugutilsbad:  fpsdisplaysink: Measure and show framerate on videosink
+debugutilsbad:  testsrcbin: Generic bin
+debugutilsbad:  videocodectestsink: Video CODEC Test Sink
+debugutilsbad:  watchdog: Watchdog
+deinterlace:  deinterlace: Deinterlacer
+dtls:  dtlsdec: DTLS Decoder
+dtls:  dtlsenc: DTLS Encoder
+dtls:  dtlssrtpdec: DTLS-SRTP Decoder
+dtls:  dtlssrtpdemux: DTLS SRTP Demultiplexer
+dtls:  dtlssrtpenc: DTLS-SRTP Encoder
+effectv:  agingtv: AgingTV effect
+effectv:  dicetv: DiceTV effect
+effectv:  edgetv: EdgeTV effect
+effectv:  optv: OpTV effect
+effectv:  quarktv: QuarkTV effect
+effectv:  radioactv: RadioacTV effect
+effectv:  revtv: RevTV effect
+effectv:  rippletv: RippleTV effect
+effectv:  shagadelictv: ShagadelicTV
+effectv:  streaktv: StreakTV effect
+effectv:  vertigotv: VertigoTV effect
+effectv:  warptv: WarpTV effect
+encoding:  encodebin: Encoder Bin
+encoding:  encodebin2: Encoder Bin
+flv:  flvdemux: FLV Demuxer
+flv:  flvmux: FLV muxer
+gaudieffects:  burn: Burn
+gaudieffects:  chromium: Chromium
+gaudieffects:  dilate: Dilate
+gaudieffects:  dodge: Dodge
+gaudieffects:  exclusion: Exclusion
+gaudieffects:  gaussianblur: GstGaussianBlur
+gaudieffects:  solarize: Solarize
+gdp:  gdpdepay: GDP Depayloader
+gdp:  gdppay: GDP Payloader
+ges:  gesdemux: GStreamer Editing Services based 'demuxer'
+ges:  gessrc: GStreamer Editing Services based 'source'
+gio:  giosink: GIO sink
+gio:  giosrc: GIO source
+gio:  giostreamsink: GIO stream sink
+gio:  giostreamsrc: GIO stream source
+hls:  hlsdemux: HLS Demuxer
+hls:  hlssink: HTTP Live Streaming sink
+hls:  hlssink2: HTTP Live Streaming sink
+icydemux:  icydemux: ICY tag demuxer
+id3demux:  id3demux: ID3 tag demuxer
+id3tag:  id3mux: ID3 v1 and v2 Muxer
+imagefreeze:  imagefreeze: Still frame stream generator
+interleave:  deinterleave: Audio deinterleaver
+interleave:  interleave: Audio interleaver
+ipcpipeline:  ipcpipelinesink: Inter-process Pipeline Sink
+ipcpipeline:  ipcpipelinesrc: Inter-process Pipeline Source
+ipcpipeline:  ipcslavepipeline: Inter-process slave pipeline
+isomp4:  3gppmux: 3GPP Muxer
+isomp4:  mp4mux: MP4 Muxer
+isomp4:  qtdemux: QuickTime demuxer
+isomp4:  qtmux: QuickTime Muxer
+jpeg:  jpegdec: JPEG image decoder
+jpeg:  jpegenc: JPEG image encoder
+jpegformat:  jifmux: JPEG stream muxer
+jpegformat:  jpegparse: JPEG stream parser
+libav:  avdec_aac: libav AAC (Advanced Audio Coding) decoder
+libav:  avdec_ac3: libav ATSC A/52A (AC-3) decoder
+libav:  avdec_alac: libav ALAC (Apple Lossless Audio Codec) decoder
+libav:  avdec_amrnb: libav AMR-NB (Adaptive Multi-Rate NarrowBand) decoder
+libav:  avdec_ape: libav Monkey's Audio decoder
+libav:  avdec_bmp: libav BMP (Windows and OS/2 bitmap) decoder
+libav:  avdec_flac: libav FLAC (Free Lossless Audio Codec) decoder
+libav:  avdec_flv: libav FLV / Sorenson Spark / Sorenson H.263 (Flash Video) decoder
+libav:  avdec_h263: libav H.263 / H.263-1996, H.263+ / H.263-1998 / H.263 version 2 decoder
+libav:  avdec_h263i: libav Intel H.263 decoder
+libav:  avdec_h264: libav H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 decoder
+libav:  avdec_h265: libav HEVC (High Efficiency Video Coding) decoder
+libav:  avdec_mjpeg: libav MJPEG (Motion JPEG) decoder
+libav:  avdec_mp3: libav MP3 (MPEG audio layer 3) decoder
+libav:  avdec_mpeg2video: libav MPEG-2 video decoder
+libav:  avdec_mpeg4: libav MPEG-4 part 2 decoder
+libav:  avdec_mpegvideo: libav MPEG-1 video decoder
+libav:  avdec_msmpeg4: libav MPEG-4 part 2 Microsoft variant version 3 decoder
+libav:  avdec_rv40: libav RealVideo 4.0 decoder
+libav:  avdec_tiff: libav TIFF image decoder
+libav:  avdec_vc1: libav SMPTE VC-1 decoder
+libav:  avdec_vp3: libav On2 VP3 decoder
+libav:  avdec_vp8: libav On2 VP8 decoder
+libav:  avdec_vp9: libav Google VP9 decoder
+libav:  avdec_wmv1: libav Windows Media Video 7 decoder
+libav:  avdec_wmv2: libav Windows Media Video 8 decoder
+libav:  avdec_wmv3: libav Windows Media Video 9 decoder
+libav:  avdeinterlace: libav Deinterlace element
+libav:  avdemux_aiff: libav Audio IFF demuxer
+libav:  avdemux_ape: libav Monkey's Audio demuxer
+libav:  avdemux_mmf: libav Yamaha SMAF demuxer
+libav:  avenc_aac: libav AAC (Advanced Audio Coding) encoder
+libav:  avenc_bmp: libav BMP (Windows and OS/2 bitmap) encoder
+libav:  avenc_h263: libav H.263 / H.263-1996 encoder
+libav:  avenc_h263p: libav H.263+ / H.263-1998 / H.263 version 2 encoder
+libav:  avenc_mpeg1video: libav MPEG-1 video encoder
+libav:  avenc_mpeg2video: libav MPEG-2 video encoder
+libav:  avenc_mpeg4: libav MPEG-4 part 2 encoder
+libav:  avmux_mov: libav QuickTime / MOV muxer (not recommended, use qtmux instead)
+libav:  avmux_mp4: libav MP4 (MPEG-4 Part 14) muxer (not recommended, use mp4mux instead)
+libav:  avmux_wav: libav WAV / WAVE (Waveform Audio) muxer (not recommended, use wavenc instead)
+libav:  avvideocompare: A libav video compare element
+matroska:  matroskademux: Matroska demuxer
+matroska:  matroskamux: Matroska muxer
+matroska:  matroskaparse: Matroska parser
+matroska:  webmmux: WebM muxer
+midi:  midiparse: MidiParse
+mpegpsdemux:  mpegpsdemux: MPEG Program Stream Demuxer
+mpegtsdemux:  tsdemux: MPEG transport stream demuxer
+mpegtsdemux:  tsparse: MPEG transport stream parser
+mpegtsmux:  atscmux: ATSC Transport Stream Muxer
+mpegtsmux:  mpegtsmux: MPEG Transport Stream Muxer
+mulaw:  mulawdec: Mu Law audio decoder
+mulaw:  mulawenc: Mu Law audio encoder
+multifile:  imagesequencesrc: Image Sequence Source
+multifile:  multifilesink: Multi-File Sink
+multifile:  multifilesrc: Multi-File Source
+multifile:  splitfilesrc: Split-File Source
+multifile:  splitmuxsink: Split Muxing Bin
+multifile:  splitmuxsrc: Split File Demuxing Bin
+navigationtest:  navigationtest: Video navigation test
+netsim:  netsim: Network Simulator
+nice:  nicesink: ICE sink
+nice:  nicesrc: ICE source
+nle:  nlecomposition: GNonLin Composition
+nle:  nleoperation: GNonLin Operation
+nle:  nlesource: GNonLin Source
+nle:  nleurisource: GNonLin URI Source
+ogg:  oggaviparse: Ogg AVI parser
+ogg:  oggdemux: Ogg demuxer
+ogg:  oggmux: Ogg muxer
+ogg:  oggparse: Ogg parser
+ogg:  ogmaudioparse: OGM audio stream parser
+ogg:  ogmtextparse: OGM text stream parser
+ogg:  ogmvideoparse: OGM video stream parser
+openal:  openalsink: OpenAL Audio Sink
+openal:  openalsrc: OpenAL Audio Source
+opus:  opusdec: Opus audio decoder
+opus:  opusenc: Opus audio encoder
+opusparse:  opusparse: Opus audio parser
+overlaycomposition:  overlaycomposition: Overlay Composition
+pbtypes:  GstVideoMultiviewFlagsSet (GstDynamicTypeFactory)
+playback:  decodebin: Decoder Bin
+playback:  decodebin3: Decoder Bin 3
+playback:  parsebin: Parse Bin
+playback:  playbin: Player Bin 2
+playback:  playbin3: Player Bin 3
+playback:  playsink: Player Sink
+playback:  streamsynchronizer: Stream Synchronizer
+playback:  subtitleoverlay: Subtitle Overlay
+playback:  uridecodebin: URI Decoder
+playback:  uridecodebin3: URI Decoder
+playback:  urisourcebin: URI reader
+png:  pngdec: PNG image decoder
+png:  pngenc: PNG image encoder
+proxy:  proxysink: Proxy Sink
+proxy:  proxysrc: Proxy source
+pulseaudio:  pulsedeviceprovider (GstDeviceProviderFactory)
+pulseaudio:  pulsesink: PulseAudio Audio Sink
+pulseaudio:  pulsesrc: PulseAudio Audio Source
+rawparse:  rawaudioparse: rawaudioparse
+rawparse:  rawvideoparse: rawvideoparse
+rawparse:  unalignedaudioparse: unalignedaudioparse
+rawparse:  unalignedvideoparse: unalignedvideoparse
+replaygain:  rganalysis: ReplayGain analysis
+replaygain:  rglimiter: ReplayGain limiter
+replaygain:  rgvolume: ReplayGain volume
+rist:  ristrtpdeext: RIST RTP Extension remover
+rist:  ristrtpext: RIST RTP Extension adder
+rist:  ristrtxreceive: RIST Retransmission receiver
+rist:  ristrtxsend: RIST Retransmission Sender
+rist:  ristsink: RIST Sink
+rist:  ristsrc: RIST Source
+rist:  roundrobin: Round Robin
+rtp:  rtpac3depay: RTP AC3 depayloader
+rtp:  rtpac3pay: RTP AC3 audio payloader
+rtp:  rtph264depay: RTP H264 depayloader
+rtp:  rtph264pay: RTP H264 payloader
+rtp:  rtph265depay: RTP H265 depayloader
+rtp:  rtph265pay: RTP H265 payloader
+rtp:  rtphdrextcolorspace: Color Space
+rtp:  rtpjpegdepay: RTP JPEG depayloader
+rtp:  rtpjpegpay: RTP JPEG payloader
+rtp:  rtpmp2tdepay: RTP MPEG Transport Stream depayloader
+rtp:  rtpmp2tpay: RTP MPEG2 Transport Stream payloader
+rtp:  rtpmp4adepay: RTP MPEG4 audio depayloader
+rtp:  rtpmp4apay: RTP MPEG4 audio payloader
+rtp:  rtpmp4gdepay: RTP MPEG4 ES depayloader
+rtp:  rtpmp4gpay: RTP MPEG4 ES payloader
+rtp:  rtpmp4vdepay: RTP MPEG4 video depayloader
+rtp:  rtpmp4vpay: RTP MPEG4 Video payloader
+rtp:  rtpopusdepay: RTP Opus packet depayloader
+rtp:  rtpopuspay: RTP Opus payloader
+rtp:  rtppcmadepay: RTP PCMA depayloader
+rtp:  rtppcmapay: RTP PCMA payloader
+rtp:  rtppcmudepay: RTP PCMU depayloader
+rtp:  rtppcmupay: RTP PCMU payloader
+rtp:  rtpreddec: Redundant Audio Data (RED) Decoder
+rtp:  rtpredenc: Redundant Audio Data (RED) Encoder
+rtp:  rtpstorage: RTP storage
+rtp:  rtpstreamdepay: RTP Stream Depayloading
+rtp:  rtpstreampay: RTP Stream Payloading
+rtp:  rtptheoradepay: RTP Theora depayloader
+rtp:  rtptheorapay: RTP Theora payloader
+rtp:  rtpulpfecdec: RTP FEC Decoder
+rtp:  rtpulpfecenc: RTP FEC Encoder
+rtp:  rtpvorbisdepay: RTP Vorbis depayloader
+rtp:  rtpvorbispay: RTP Vorbis payloader
+rtp:  rtpvp8depay: RTP VP8 depayloader
+rtp:  rtpvp8pay: RTP VP8 payloader
+rtp:  rtpvp9depay: RTP VP9 depayloader
+rtp:  rtpvp9pay: RTP VP9 payloader
+rtp:  rtpvrawdepay: RTP Raw Video depayloader
+rtp:  rtpvrawpay: RTP Raw Video payloader
+rtpmanager:  rtpbin: RTP Bin
+rtpmanager:  rtpdtmfmux: RTP muxer
+rtpmanager:  rtpfunnel: RTP funnel
+rtpmanager:  rtphdrexttwcc: Transport Wide Congestion Control
+rtpmanager:  rtpjitterbuffer: RTP packet jitter-buffer
+rtpmanager:  rtpmux: RTP muxer
+rtpmanager:  rtpptdemux: RTP Demux
+rtpmanager:  rtprtxqueue: RTP Retransmission Queue
+rtpmanager:  rtprtxreceive: RTP Retransmission receiver
+rtpmanager:  rtprtxsend: RTP Retransmission Sender
+rtpmanager:  rtpsession: RTP Session
+rtpmanager:  rtpssrcdemux: RTP SSRC Demux
+rtpmanagerbad:  rtpsink: RTP Sink element
+rtpmanagerbad:  rtpsrc: RTP Source element
+rtsp:  rtpdec: RTP Decoder
+rtsp:  rtspsrc: RTSP packet receiver
+rtspclientsink:  rtspclientsink: RTSP RECORD client
+sctp:  sctpdec: SCTP Decoder
+sctp:  sctpenc: SCTP Encoder
+sdpelem:  sdpdemux: SDP session setup
+sdpelem:  sdpsrc: SDP Source
+shm:  shmsink: Shared Memory Sink
+shm:  shmsrc: Shared Memory Source
+smoothstreaming:  mssdemux: Smooth Streaming demuxer
+smpte:  smpte: SMPTE transitions
+smpte:  smptealpha: SMPTE transitions
+soundtouch:  bpmdetect: BPM Detector
+soundtouch:  pitch: Pitch controller
+soup:  souphttpclientsink: HTTP client sink
+soup:  souphttpsrc: HTTP client source
+srt:  srtclientsink: SRT sink
+srt:  srtclientsrc: SRT source
+srt:  srtserversink: SRT sink
+srt:  srtserversrc: SRT source
+srt:  srtsink: SRT sink
+srt:  srtsrc: SRT source
+srtp:  srtpdec: SRTP decoder
+srtp:  srtpenc: SRTP encoder
+staticelements:  bin: Generic bin
+staticelements:  pipeline: Pipeline object
+subparse:  ssaparse: SSA Subtitle Parser
+subparse:  subparse: Subtitle parser
+subparse: subparse_typefind: srt, sub, mpsub, mdvd, smi, txt, dks, vtt
+tcp:  multifdsink: Multi filedescriptor sink
+tcp:  multisocketsink: Multi socket sink
+tcp:  socketsrc: socket source
+tcp:  tcpclientsink: TCP client sink
+tcp:  tcpclientsrc: TCP client source
+tcp:  tcpserversink: TCP server sink
+tcp:  tcpserversrc: TCP server source
+theora:  theoradec: Theora video decoder
+theora:  theoraenc: Theora video encoder
+theora:  theoraparse: Theora video parser
+timecode:  avwait: Timecode Wait
+timecode:  timecodestamper: Timecode stamper
+typefindfunctions: application/dash+xml: mpd, MPD
+typefindfunctions: application/gxf: no extensions
+typefindfunctions: application/itc: itc
+typefindfunctions: application/msword: doc
+typefindfunctions: application/octet-stream: no extensions
+typefindfunctions: application/ogg: ogg, oga, ogv, ogm, ogx, spx, anx, axa, axv
+typefindfunctions: application/pdf: pdf
+typefindfunctions: application/sdp: sdp
+typefindfunctions: application/vnd.apple-fcp+xml: fcpxml
+typefindfunctions: application/vnd.apple-xmeml+xml: xmeml
+typefindfunctions: application/vnd.ms-sstr+xml: no extensions
+typefindfunctions: application/vnd.pixar.opentimelineio+json: otio
+typefindfunctions: application/vnd.rn-realmedia: ra, ram, rm, rmvb
+typefindfunctions: application/x-3gp: 3gp
+typefindfunctions: application/x-apetag: mp3, ape, mpc, wv
+typefindfunctions: application/x-executable: no extensions
+typefindfunctions: application/x-hls: m3u8
+typefindfunctions: application/x-id3v1: mp3, mp2, mp1, mpga, ogg, flac, tta
+typefindfunctions: application/x-id3v2: mp3, mp2, mp1, mpga, ogg, flac, tta
+typefindfunctions: application/x-iff: no extensions
+typefindfunctions: application/x-mcc: mcc
+typefindfunctions: application/x-pn-realaudio: ra, ram, rm, rmvb
+typefindfunctions: application/x-rar: rar
+typefindfunctions: application/x-scc: scc
+typefindfunctions: application/x-ssa: ssa, ass
+typefindfunctions: application/x-subtitle-vtt: vtt
+typefindfunctions: application/xges: xges
+typefindfunctions: audio/aac: aac, adts, adif, loas
+typefindfunctions: audio/audible: aa, aax
+typefindfunctions: audio/midi: mid, midi
+typefindfunctions: audio/mobile-xmf: mxmf
+typefindfunctions: audio/mpeg: mp3, mp2, mp1, mpga
+typefindfunctions: audio/riff-midi: mid, midi
+typefindfunctions: audio/x-ac3: ac3, eac3
+typefindfunctions: audio/x-aiff: aiff, aif, aifc
+typefindfunctions: audio/x-amr-nb-sh: amr
+typefindfunctions: audio/x-amr-wb-sh: amr
+typefindfunctions: audio/x-au: au, snd
+typefindfunctions: audio/x-ay: ay
+typefindfunctions: audio/x-bfstm: bfstm, bcstm
+typefindfunctions: audio/x-brstm: brstm
+typefindfunctions: audio/x-caf: caf
+typefindfunctions: audio/x-dsf: no extensions
+typefindfunctions: audio/x-dts: dts
+typefindfunctions: audio/x-flac: flac
+typefindfunctions: audio/x-gbs: gbs
+typefindfunctions: audio/x-gym: gym
+typefindfunctions: audio/x-imelody: imy, ime, imelody
+typefindfunctions: audio/x-kss: kss
+typefindfunctions: audio/x-m4a: m4a
+typefindfunctions: audio/x-musepack: mpc, mpp, mp+
+typefindfunctions: audio/x-nist: nist
+typefindfunctions: audio/x-nsf: nsf
+typefindfunctions: audio/x-rf64: rf64
+typefindfunctions: audio/x-sap: sap
+typefindfunctions: audio/x-spc: spc
+typefindfunctions: audio/x-tap-dmp: dmp
+typefindfunctions: audio/x-vgm: vgm
+typefindfunctions: audio/x-voc: voc
+typefindfunctions: audio/x-vorbis: no extensions
+typefindfunctions: audio/x-w64: w64
+typefindfunctions: audio/x-wav: wav
+typefindfunctions: audio/x-xi: xi
+typefindfunctions: audio/x-xwma: no extensions
+typefindfunctions: image/bmp: bmp
+typefindfunctions: image/gif: gif
+typefindfunctions: image/jpeg: jpg, jpe, jpeg
+typefindfunctions: image/png: png
+typefindfunctions: image/vnd.adobe.photoshop: psd
+typefindfunctions: image/x-exr: exr
+typefindfunctions: image/x-portable-pixmap: pnm, ppm, pgm, pbm
+typefindfunctions: text/plain: txt
+typefindfunctions: text/utf-16: txt
+typefindfunctions: text/utf-32: txt
+typefindfunctions: video/mpeg-elementary: mpv, mpeg, mpg
+typefindfunctions: video/mpeg4: m4v
+typefindfunctions: video/mpegts: ts, mts
+typefindfunctions: video/quicktime: mov, mp4
+typefindfunctions: video/x-4xm: no extensions
+typefindfunctions: video/x-avs: no extensions
+typefindfunctions: video/x-ea: no extensions
+typefindfunctions: video/x-film-cpk: cpk
+typefindfunctions: video/x-flv: flv
+typefindfunctions: video/x-h263: h263, 263
+typefindfunctions: video/x-h264: h264, x264, 264
+typefindfunctions: video/x-h265: h265, x265, 265
+typefindfunctions: video/x-ivf: ivf
+typefindfunctions: video/x-matroska: mkv, mka, mk3d, webm
+typefindfunctions: video/x-ms-asf: asf, wm, wma, wmv
+typefindfunctions: video/x-msvideo: avi
+typefindfunctions: video/x-nuv: nuv
+typefindfunctions: video/x-pva: pva
+typefindfunctions: video/x-theora: no extensions
+udp:  dynudpsink: UDP packet sender
+udp:  multiudpsink: UDP packet sender
+udp:  udpsink: UDP packet sender
+udp:  udpsrc: UDP packet receiver
+video4linux2:  v4l2deviceprovider (GstDeviceProviderFactory)
+video4linux2:  v4l2radio: Radio (video4linux2) Tuner
+video4linux2:  v4l2sink: Video (video4linux2) Sink
+video4linux2:  v4l2src: Video (video4linux2) Source
+videobox:  videobox: Video box filter
+videoconvertscale:  videoconvert: Video colorspace converter
+videoconvertscale:  videoconvertscale: Video colorspace converter and scaler
+videoconvertscale:  videoscale: Video scaler
+videocrop:  aspectratiocrop: aspectratiocrop
+videocrop:  videocrop: Crop
+videofilter:  gamma: Video gamma correction
+videofilter:  videobalance: Video balance
+videofilter:  videoflip: Video flipper
+videofilter:  videomedian: Median effect
+videoframe_audiolevel:  videoframe-audiolevel: Video-frame audio level
+videomixer:  videomixer: Video mixer 2
+videoparsersbad:  av1parse: AV1 parser
+videoparsersbad:  diracparse: Dirac parser
+videoparsersbad:  h263parse: H.263 parser
+videoparsersbad:  h264parse: H.264 parser
+videoparsersbad:  h265parse: H.265 parser
+videoparsersbad:  jpeg2000parse: JPEG 2000 parser
+videoparsersbad:  mpeg4videoparse: MPEG 4 video elementary stream parser
+videoparsersbad:  mpegvideoparse: MPEG video elementary stream parser
+videoparsersbad:  pngparse: PNG parser
+videoparsersbad:  vc1parse: VC1 parser
+videoparsersbad:  vp9parse: VP9 parser
+videorate:  videorate: Video rate adjuster
+videotestsrc:  videotestsrc: Video test source
+volume:  volume: Volume
+vorbis:  vorbisdec: Vorbis audio decoder
+vorbis:  vorbisenc: Vorbis audio encoder
+vorbis:  vorbisparse: VorbisParse
+vorbis:  vorbistag: VorbisTag
+vpx:  vp8dec: On2 VP8 Decoder
+vpx:  vp8enc: On2 VP8 Encoder
+vpx:  vp9dec: On2 VP9 Decoder
+vpx:  vp9enc: On2 VP9 Encoder
+wavenc:  wavenc: WAV audio muxer
+wavparse:  wavparse: WAV audio demuxer
+waylandsink:  waylandsink: wayland video sink
+webrtc:  webrtcbin: WebRTC Bin
+
+Total count: 114 plugins, 527 features

@@ -1,0 +1,14 @@
+{
+  "b_lto": {
+    "baseline": false,
+    "candidate": true
+  },
+  "b_lto_mode": {
+    "baseline": "default",
+    "candidate": "thin"
+  },
+  "b_lto_threads": {
+    "baseline": 0,
+    "candidate": 1
+  }
+}

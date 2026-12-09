@@ -1,0 +1,26 @@
+{
+  "core-compile": {
+    "file": "evidence/candidate/core-compile-execve.txt",
+    "bytes": 1924,
+    "sha256": "6f669ffde11c2a7c8e85575505184d92f9b3fa8e41bdc5364a89435064ff8e5a",
+    "response_file_reference": false
+  },
+  "core-link": {
+    "file": "evidence/candidate/core-link-execve.txt",
+    "bytes": 7569,
+    "sha256": "cf2ff187ca60102be79ddfd20b165acbf4f802395107722c7bf44d7ee9f40a63",
+    "response_file_reference": false
+  },
+  "base-link": {
+    "file": "evidence/candidate/base-link-execve.txt",
+    "bytes": 3065,
+    "sha256": "4429aaf7b848b22673302dae601d264838689a30ca239ee6bec6651b4727879a",
+    "response_file_reference": false
+  },
+  "launcher-link": {
+    "file": "evidence/candidate/launcher-link-execve.txt",
+    "bytes": 1823,
+    "sha256": "8bc8b504e1894ee6a420680b8fe4aec3f94625f4edff32eafbce334e475910f8",
+    "response_file_reference": false
+  }
+}

@@ -1,0 +1,11 @@
+--- official/gstreamer.spec
++++ candidate/gstreamer.spec
+@@ -534,7 +534,7 @@
+ export CXXFLAGS="$CXXFLAGS -Wno-error"
+ export LDFLAGS="$LDFLAGS -pthread"
+ 
+-meson --auto-features=disabled --prefix=/usr --libdir=%{_libdir} --datadir=%{_datadir} --sysconfdir=%{_hal_sysconfdir} \
++meson -Db_lto=true -Db_lto_mode=thin -Db_lto_threads=1 --auto-features=disabled --prefix=/usr --libdir=%{_libdir} --datadir=%{_datadir} --sysconfdir=%{_hal_sysconfdir} \
+ %if "%{plugin}" == "all"
+   %if "%{tizen_profile_name}" == "tv"
+     -D ges=disabled \

@@ -1,0 +1,162 @@
+[
+  {
+    "rpm": "gst-editing-services-1.24.11-42.armv7l.rpm",
+    "bytes": 337012,
+    "sha256": "a4b03f3962ddfeba486cac8f62774965188c11c624d12582e9eafd2be2090308"
+  },
+  {
+    "rpm": "gst-editing-services-debuginfo-1.24.11-42.armv7l.rpm",
+    "bytes": 760496,
+    "sha256": "5308a6fbefdbe27ddab99ac74b996acb543e9606b5fb8ca681a07f745569c9ae"
+  },
+  {
+    "rpm": "gst-editing-services-devel-1.24.11-42.armv7l.rpm",
+    "bytes": 47128,
+    "sha256": "68c3cfe66302c56d90afc5e64aad928ddec4b746db336e21d443b737690e82b7"
+  },
+  {
+    "rpm": "gst-libav-1.24.11-42.armv7l.rpm",
+    "bytes": 95116,
+    "sha256": "29f5d8d4de41f1d169e1607ec77bec05bcb7cbc8f2738e5fe64ef1de86099a23"
+  },
+  {
+    "rpm": "gst-libav-debuginfo-1.24.11-42.armv7l.rpm",
+    "bytes": 214232,
+    "sha256": "97b6b112e844ceec8f41ce35009251fb2c87a56b536c02d99a763a41d8c0e0a4"
+  },
+  {
+    "rpm": "gst-plugins-bad-1.24.11-42.armv7l.rpm",
+    "bytes": 1320884,
+    "sha256": "cbd8027a528e438d711152e2c9f63f0d15b072f17c9e62169ae1306844df67ed"
+  },
+  {
+    "rpm": "gst-plugins-bad-debuginfo-1.24.11-42.armv7l.rpm",
+    "bytes": 3318584,
+    "sha256": "f834a105a36e17ed7535806c80b0b389951637e2cace27fb2d36bc9e0c2710e7"
+  },
+  {
+    "rpm": "gst-plugins-bad-devel-1.24.11-42.armv7l.rpm",
+    "bytes": 144936,
+    "sha256": "a453629c5594739f6ca9875235f222f4edf0f3acded6a9d8cbbf66ab5666f17e"
+  },
+  {
+    "rpm": "gst-plugins-base-1.24.11-42.armv7l.rpm",
+    "bytes": 1248104,
+    "sha256": "c43f7cd94379f0c75c980a513d3560bcb0ebf6e710da0896bfdd243ff40c5ad3"
+  },
+  {
+    "rpm": "gst-plugins-base-debuginfo-1.24.11-42.armv7l.rpm",
+    "bytes": 2722608,
+    "sha256": "4c0ba145b706b9a92f66395e26f903bbeb562458384730314330ffe02fd77220"
+  },
+  {
+    "rpm": "gst-plugins-base-devel-1.24.11-42.armv7l.rpm",
+    "bytes": 167188,
+    "sha256": "05fa3a2b400057ee283ff560954d13a43391a975a33ba35ea7def2009d92350c"
+  },
+  {
+    "rpm": "gst-plugins-base-extension-adder-1.24.11-42.armv7l.rpm",
+    "bytes": 29296,
+    "sha256": "cefdd39e58ffc3ac01679f8eeadb6b5e5352eca2bfddfc624ad7e22c7864328d"
+  },
+  {
+    "rpm": "gst-plugins-base-extension-adder-debuginfo-1.24.11-42.armv7l.rpm",
+    "bytes": 42640,
+    "sha256": "e1e7b5e97ebbce82e5998aafb78673042d28486a43ed542e348c9827d4215dbf"
+  },
+  {
+    "rpm": "gst-plugins-good-1.24.11-42.armv7l.rpm",
+    "bytes": 1384620,
+    "sha256": "ea34101e2f457e9ca74c7e124a2d9edb4c1872c2be111a4eae8bee1abe5f7710"
+  },
+  {
+    "rpm": "gst-plugins-good-cairo-1.24.11-42.armv7l.rpm",
+    "bytes": 21224,
+    "sha256": "72cd544b37bed88c9d61077b3b56cb6c0d305bd52143a4afa4fd8b9bfae3084d"
+  },
+  {
+    "rpm": "gst-plugins-good-cairo-debuginfo-1.24.11-42.armv7l.rpm",
+    "bytes": 28240,
+    "sha256": "3eb313f26d4675bfa8b664edebb6627e979fe0ab1e4670774296e351f5c98378"
+  },
+  {
+    "rpm": "gst-plugins-good-debuginfo-1.24.11-42.armv7l.rpm",
+    "bytes": 3211752,
+    "sha256": "d675a94051992e6974165ffa3654514a3f0d4e7ad65a4840eed30657685f1096"
+  },
+  {
+    "rpm": "gst-plugins-good-extra-1.24.11-42.armv7l.rpm",
+    "bytes": 26068,
+    "sha256": "51732ccc807b4b786734f943d889de1a43b735c00fb4685f962fcad99e96d6b7"
+  },
+  {
+    "rpm": "gst-plugins-good-extra-debuginfo-1.24.11-42.armv7l.rpm",
+    "bytes": 39864,
+    "sha256": "02fe84f41e46e27e4af919b7b07513e6cc3c8833da2d8d414853fb5df996a4f0"
+  },
+  {
+    "rpm": "gst-plugins-good-v4l2-1.24.11-42.armv7l.rpm",
+    "bytes": 124360,
+    "sha256": "ac36d4d4f12f7f15d5650f264d95ce50af2c00024adf6b1f3d9efbe4df2a17bd"
+  },
+  {
+    "rpm": "gst-plugins-good-v4l2-debuginfo-1.24.11-42.armv7l.rpm",
+    "bytes": 279340,
+    "sha256": "a86da48c06cbf18c25934ccfc344941786a4ceaaa186303be34918313280db74"
+  },
+  {
+    "rpm": "gst-plugins-ugly-1.24.11-42.armv7l.rpm",
+    "bytes": 66084,
+    "sha256": "56486affc29d08dac6beafd712e59678cdd19c08b58a65ef6fd2ef1c32d79cbb"
+  },
+  {
+    "rpm": "gst-plugins-ugly-debuginfo-1.24.11-42.armv7l.rpm",
+    "bytes": 102964,
+    "sha256": "0729f0544d4d7605e8dd3adbe402c773792f7ef427bf92e17dd1cf65206da869"
+  },
+  {
+    "rpm": "gst-rtsp-server-1.24.11-42.armv7l.rpm",
+    "bytes": 204524,
+    "sha256": "b37a39a5c6c99f8261d44b929160a2f756054269d240a17054d29bf89f3bf99b"
+  },
+  {
+    "rpm": "gst-rtsp-server-debuginfo-1.24.11-42.armv7l.rpm",
+    "bytes": 430552,
+    "sha256": "58a62bafed3a1c63d8a29e7525d430844df99599fba4603228a9ab26ee5ca945"
+  },
+  {
+    "rpm": "gst-rtsp-server-devel-1.24.11-42.armv7l.rpm",
+    "bytes": 36836,
+    "sha256": "191a0a5e3220ff03df6b886486ab1865379e6c047cbd5c104a73a5f0cb30cf7c"
+  },
+  {
+    "rpm": "gstreamer-1.24.11-42.armv7l.rpm",
+    "bytes": 806696,
+    "sha256": "d2af083a280ae54a68b3bdfbcbb1f07ce07b9d16362d819be929edb7eb6cfd65"
+  },
+  {
+    "rpm": "gstreamer-debuginfo-1.24.11-42.armv7l.rpm",
+    "bytes": 1643076,
+    "sha256": "34a7b5d038ba53e8cdbf06cae2a967bc3842b3cfb3c2a323934afc7c79a889a3"
+  },
+  {
+    "rpm": "gstreamer-debugsource-1.24.11-42.armv7l.rpm",
+    "bytes": 6563576,
+    "sha256": "6c10364964e87d868de79e0517cba6a57ef08dc57db0ab2bfec172bd462ca090"
+  },
+  {
+    "rpm": "gstreamer-devel-1.24.11-42.armv7l.rpm",
+    "bytes": 195060,
+    "sha256": "e20a662a15b15ccaf5bd1afeffe44a53b8c0e4effeb4e77990075b319500fd02"
+  },
+  {
+    "rpm": "gstreamer-utils-1.24.11-42.armv7l.rpm",
+    "bytes": 53688,
+    "sha256": "eea362a415892e7f7eca56aa52f9b0fc109620c5a15dacc5ce7a968d660ec8e4"
+  },
+  {
+    "rpm": "gstreamer-utils-debuginfo-1.24.11-42.armv7l.rpm",
+    "bytes": 80924,
+    "sha256": "56d5d65d30a0a770931e54da5beb9b9686283154377200902b93a12cad4ab3b6"
+  }
+]

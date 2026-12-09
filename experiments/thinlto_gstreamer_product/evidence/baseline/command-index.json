@@ -1,0 +1,26 @@
+{
+  "core-compile": {
+    "file": "evidence/baseline/core-compile-execve.txt",
+    "bytes": 1910,
+    "sha256": "0d0d8dad44329b772cdc4f5a7aac36c522d43da61e7be0a259a46b3d28c3909c",
+    "response_file_reference": false
+  },
+  "core-link": {
+    "file": "evidence/baseline/core-link-execve.txt",
+    "bytes": 7410,
+    "sha256": "2ce4db637b12e16d6acc3ae39026d354df8e3a1f5731c202396202281b3368bb",
+    "response_file_reference": false
+  },
+  "base-link": {
+    "file": "evidence/baseline/base-link-execve.txt",
+    "bytes": 2906,
+    "sha256": "e72ee14a6b2c310745e4d28f0075e7120d059170d71bedf814a5601be2049613",
+    "response_file_reference": false
+  },
+  "launcher-link": {
+    "file": "evidence/baseline/launcher-link-execve.txt",
+    "bytes": 1664,
+    "sha256": "ae99f6273f461bd672a2d962f4feaa71ffd70dc06cbcf392d88e9d1cd4f9ed8d",
+    "response_file_reference": false
+  }
+}

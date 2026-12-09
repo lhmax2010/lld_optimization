@@ -1,0 +1,30 @@
+{
+  "core-link": {
+    "baseline_argc": 136,
+    "candidate_argc": 142,
+    "added": [
+      "-plugin-opt=mcpu=generic",
+      "-plugin-opt=O2",
+      "-plugin-opt=thinlto",
+      "-plugin-opt=jobs=1",
+      "-plugin-opt=-function-sections=1",
+      "-plugin-opt=-data-sections=1"
+    ],
+    "removed": [],
+    "effective_non_lto_argv_equal": true
+  },
+  "base-link": {
+    "baseline_argc": 75,
+    "candidate_argc": 81,
+    "added": [
+      "-plugin-opt=mcpu=generic",
+      "-plugin-opt=O2",
+      "-plugin-opt=thinlto",
+      "-plugin-opt=jobs=1",
+      "-plugin-opt=-function-sections=1",
+      "-plugin-opt=-data-sections=1"
+    ],
+    "removed": [],
+    "effective_non_lto_argv_equal": true
+  }
+}

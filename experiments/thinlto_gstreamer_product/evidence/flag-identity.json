@@ -1,0 +1,20 @@
+{
+  "equal": {
+    "CFLAGS": true,
+    "CXXFLAGS": true,
+    "LDFLAGS": true
+  },
+  "sha256": {
+    "baseline": {
+      "CFLAGS": "833467a16c6ba4e5946f006a114221683d5abc871b33d4dbae47ba1869ecd7c9",
+      "CXXFLAGS": "833467a16c6ba4e5946f006a114221683d5abc871b33d4dbae47ba1869ecd7c9",
+      "LDFLAGS": "09343d70ef6599c6014a9bb18e0489111fecc8a5c206518e7d9022c10083b944"
+    },
+    "candidate": {
+      "CFLAGS": "833467a16c6ba4e5946f006a114221683d5abc871b33d4dbae47ba1869ecd7c9",
+      "CXXFLAGS": "833467a16c6ba4e5946f006a114221683d5abc871b33d4dbae47ba1869ecd7c9",
+      "LDFLAGS": "09343d70ef6599c6014a9bb18e0489111fecc8a5c206518e7d9022c10083b944"
+    }
+  },
+  "effective_optimization_note": "Meson core optimization=2 adds -O2 before the RPM CFLAGS -Os; actual Baseline core compile argv ends with -Os and Candidate argv must be checked after compilation."
+}

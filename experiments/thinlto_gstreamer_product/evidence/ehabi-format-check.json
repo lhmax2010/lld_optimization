@@ -1,0 +1,12 @@
+{
+  "baseline": {
+    "with_exidx": 157,
+    "readelf_unwind_checked": 157,
+    "issues": []
+  },
+  "candidate": {
+    "with_exidx": 157,
+    "readelf_unwind_checked": 157,
+    "issues": []
+  }
+}

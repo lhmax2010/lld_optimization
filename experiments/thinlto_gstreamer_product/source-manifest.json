@@ -1,0 +1,32 @@
+[
+  {
+    "name": "0002-rtph265depay-Add-wait-for-keyframe-property.patch",
+    "sha256": "f5b45b7eef15c2184e1a993ee515c1a4e47f1f5a111ef78ac58b9dbffc08226e",
+    "bytes": 8322
+  },
+  {
+    "name": "0003-rtph265depay-Add-request-keyframe-property.patch",
+    "sha256": "afdd979976e5e2598ad1f374d25f32d30abfac6660841623fb291f8ec1411e8a",
+    "bytes": 7464
+  },
+  {
+    "name": "c1a9e25-to-cda54ff.diff.gz",
+    "sha256": "f885b161992129bc7bf930a766517529cc54cf7b7bedd29019bba40b12efec57",
+    "bytes": 10205702
+  },
+  {
+    "name": "gstreamer-1.24.11.tar.gz",
+    "sha256": "a7b9bf0904d3ae103291fc586679f55bd78dd96a1e871d8a58acfae7c71c7105",
+    "bytes": 34628060
+  },
+  {
+    "name": "gstreamer.manifest",
+    "sha256": "fb0fb6cb1bb1797b22de7824aacb4e577b0dfd7da460dfe4875d1bd61e3f688d",
+    "bytes": 69
+  },
+  {
+    "name": "gstreamer.spec",
+    "sha256": "d6aae50e9942b67454c87b0700d5d6b1296e5cf8c05e163030ff9403a19d2cf3",
+    "bytes": 43641
+  }
+]

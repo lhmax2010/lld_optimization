@@ -1,0 +1,23 @@
+	Command being timed: "/usr/bin/strace -f -s 65536 -e trace=execve -o /home/linhao/lss/LLD_Optimization/experiments/thinlto_gstreamer_product/logs/execve.log /usr/bin/python3 /home/linhao/lss/LLD_Optimization/experiments/thinlto_gstreamer_product/scripts/gbs-entry.py -c /home/linhao/lss/LLD_Optimization/experiments/thinlto_gstreamer_product/gbs-matched.conf build -A armv7l -P tizen_unified_standard -B /home/linhao/lss/LLD_Optimization/experiments/thinlto_gstreamer_product/GBS-ROOT --threads=1 --style tar --define __make /usr/bin/make -j1 VERBOSE=1 --define _smp_mflags -j1 --overwrite /home/linhao/lss/LLD_Optimization/experiments/thinlto_gstreamer_product/source-repo"
+	User time (seconds): 526.51
+	System time (seconds): 274.30
+	Percent of CPU this job got: 29%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 45:28.79
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 264232
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3300
+	Minor (reclaiming a frame) page faults: 21558312
+	Voluntary context switches: 119067708
+	Involuntary context switches: 26906
+	Swaps: 0
+	File system inputs: 6068408
+	File system outputs: 19975976
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

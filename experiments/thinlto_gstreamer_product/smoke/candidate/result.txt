@@ -1,0 +1,3 @@
+side=candidate
+exit=0
+4f4b7c1ba22a209f2c54b68aaff483955aeea47af96b00c45a156a628573c2e6  /home/linhao/lss/LLD_Optimization/experiments/thinlto_gstreamer_product/smoke/candidate/audio-44100-mono.s16le

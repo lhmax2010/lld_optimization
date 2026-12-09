@@ -1,0 +1,53 @@
+{
+  "returncode": 1,
+  "original_output": "subprojects/gstreamer/gst/libgstreamer-1.0.so.0.2411.0",
+  "diagnostic_output": "/var/tmp/replay-core.so",
+  "added_option": "--save-temps",
+  "files": [
+    {
+      "file": "command.json",
+      "bytes": 8287,
+      "sha256": "c8fdbb8b9006e4864247a36c19c34fbc483d924251c37329e03e404743ac3369"
+    },
+    {
+      "file": "replay-core.so.0.0.preopt.bc",
+      "bytes": 1544,
+      "sha256": "776ed866bb7f07fb78612dbdedc3657907246d5607add8fcb2a96c6e465d10d3"
+    },
+    {
+      "file": "replay-core.so.0.2.internalize.bc",
+      "bytes": 1544,
+      "sha256": "776ed866bb7f07fb78612dbdedc3657907246d5607add8fcb2a96c6e465d10d3"
+    },
+    {
+      "file": "replay-core.so.index.bc",
+      "bytes": 348792,
+      "sha256": "6f9f4b1aa87bf2a24dcd8c193d0446d64555040e5a0a1babdaea35454c9fc623"
+    },
+    {
+      "file": "replay-core.so.index.dot",
+      "bytes": 3692752,
+      "sha256": "fb4d570f3a5bb62cdfec0b60991a50d69d22ee4a1d569958256a544f2796f0ed"
+    },
+    {
+      "file": "replay-core.so.resolution.txt",
+      "bytes": 631841,
+      "sha256": "92844df389b20485372d6dfaf103b3e8dfe76d3831e600accb649efe01e4bdbe"
+    },
+    {
+      "file": "result.json",
+      "bytes": 635,
+      "sha256": "62307510dd712d98d9a3b5125f6bad74fb674881c586ab9ab706c2cb0b44eb58"
+    },
+    {
+      "file": "stderr.log",
+      "bytes": 143,
+      "sha256": "2a806e853cf50981bc1bb6991cbfec9e5dc25fb912143094aedc6100154b7953"
+    },
+    {
+      "file": "stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

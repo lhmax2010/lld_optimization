@@ -1,0 +1,120 @@
+{
+  "bytes": {
+    "baseline": 13866904,
+    "candidate": 13759348,
+    "delta": -107556,
+    "percent": -0.77563
+  },
+  "text": {
+    "baseline": 8248288,
+    "candidate": 8138928,
+    "delta": -109360,
+    "percent": -1.32585
+  },
+  "rodata": {
+    "baseline": 2338169,
+    "candidate": 2335832,
+    "delta": -2337,
+    "percent": -0.09995
+  },
+  "data_rel_ro": {
+    "baseline": 149396,
+    "candidate": 149964,
+    "delta": 568,
+    "percent": 0.3802
+  },
+  "dynsym": {
+    "baseline": 581280,
+    "candidate": 585088,
+    "delta": 3808,
+    "percent": 0.65511
+  },
+  "dynstr": {
+    "baseline": 895057,
+    "candidate": 899465,
+    "delta": 4408,
+    "percent": 0.49248
+  },
+  "rel_dyn": {
+    "baseline": 149560,
+    "candidate": 147984,
+    "delta": -1576,
+    "percent": -1.05376
+  },
+  "rela_dyn": {
+    "baseline": 0,
+    "candidate": 0,
+    "delta": 0,
+    "percent": null
+  },
+  "relr_dyn": {
+    "baseline": 0,
+    "candidate": 0,
+    "delta": 0,
+    "percent": null
+  },
+  "ARM_exidx": {
+    "baseline": 175704,
+    "candidate": 167928,
+    "delta": -7776,
+    "percent": -4.42562
+  },
+  "ARM_extab": {
+    "baseline": 9584,
+    "candidate": 9632,
+    "delta": 48,
+    "percent": 0.50083
+  },
+  "load_filesz_sum": {
+    "baseline": 13639036,
+    "candidate": 13531464,
+    "delta": -107572,
+    "percent": -0.78871
+  },
+  "rpm_all": {
+    "count": 32,
+    "baseline": 25145056,
+    "candidate": 25747672,
+    "delta": 602616,
+    "percent": 2.39656
+  },
+  "rpm_runtime": {
+    "count": 13,
+    "baseline": 5717864,
+    "candidate": 5717676,
+    "delta": -188,
+    "percent": -0.00329
+  },
+  "rpm_main": {
+    "count": 1,
+    "baseline": 803392,
+    "candidate": 806696,
+    "delta": 3304,
+    "percent": 0.41126
+  },
+  "rpm_debuginfo": {
+    "count": 13,
+    "baseline": 12269816,
+    "candidate": 12875272,
+    "delta": 605456,
+    "percent": 4.93452
+  },
+  "relocation_types": {
+    "baseline": {
+      ".rel.dyn:17": 2,
+      ".rel.dyn:18": 2,
+      ".rel.dyn:2": 21,
+      ".rel.dyn:21": 1750,
+      ".rel.dyn:23": 16920,
+      ".rel.plt:22": 28030
+    },
+    "candidate": {
+      ".rel.dyn:17": 2,
+      ".rel.dyn:18": 2,
+      ".rel.dyn:2": 21,
+      ".rel.dyn:21": 1748,
+      ".rel.dyn:23": 16725,
+      ".rel.plt:22": 28231
+    }
+  }
+}

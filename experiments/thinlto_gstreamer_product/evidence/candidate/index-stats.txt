@@ -1,0 +1,64 @@
+Summary of /home/linhao/lss/LLD_Optimization/experiments/thinlto_gstreamer_product/evidence/candidate/link-replay/replay-core.so.index.bc:
+         Total size: 2790336b/348792.00B/87198W
+        Stream type: LLVM IR
+  # Toplevel Blocks: 2
+
+Per-block Summary:
+  Block ID #8 (MODULE_BLOCK):
+      Num Instances: 1
+         Total Size: 129b/16.12B/4W
+    Percent of file: 0.0046%
+      Num SubBlocks: 2
+        Num Abbrevs: 0
+        Num Records: 1
+    Percent Abbrevs: 0.0000%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		      1        21                    VERSION
+
+  Block ID #19 (MODULE_STRTAB_BLOCK):
+      Num Instances: 1
+         Total Size: 56896b/7112.00B/1778W
+    Percent of file: 2.0390%
+      Num SubBlocks: 0
+        Num Abbrevs: 4
+        Num Records: 162
+    Percent Abbrevs: 100.0000%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		     81     13203     163.0  100.00  HASH
+		     81     43408     535.9  100.00  ENTRY
+
+  Block ID #20 (GLOBALVAL_SUMMARY_BLOCK):
+      Num Instances: 1
+         Total Size: 2733141b/341642.62B/85410W
+    Percent of file: 97.9502%
+      Num SubBlocks: 0
+        Num Abbrevs: 6
+        Num Records: 29823
+    Percent Abbrevs: 71.0928%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		  10601    905362      85.4  100.00  VALUE_GUID
+		   8619    806316      93.6          COMBINED_ORIGINAL_NAME
+		   7766    446260      57.5  100.00  COMBINED_GLOBALVAR_INIT_REFS
+		   2835    574688     202.7  100.00  COMBINED_PROFILE
+		      1        28                    FLAGS
+		      1        22                    VERSION
+
+  Block ID #23 (STRTAB_BLOCK):
+      Num Instances: 1
+         Total Size: 118b/14.75B/3W
+    Percent of file: 0.0042%
+      Num SubBlocks: 0
+        Num Abbrevs: 1
+        Num Records: 1
+    Percent Abbrevs: 100.0000%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		      1        11            100.00  BLOB
+

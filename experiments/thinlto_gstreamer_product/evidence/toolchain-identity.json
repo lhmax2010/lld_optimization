@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "clang": {
+      "sha256": "a4503090eb8ae65bf9a26778cfb38d962b2ce719c79ed5385a888940835cf92a",
+      "bytes": 141497504,
+      "actual_path": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_gstreamer_product/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/emul/usr/bin/clang-22"
+    },
+    "lld": {
+      "sha256": "16ca0f9ba691a4cd96e61bed60b3655dad146293b89a58778b61a6f58bf8309d",
+      "bytes": 84409520,
+      "actual_path": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_gstreamer_product/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/emul/usr/bin/lld"
+    },
+    "ld.lld": {
+      "sha256": "16ca0f9ba691a4cd96e61bed60b3655dad146293b89a58778b61a6f58bf8309d",
+      "bytes": 84409520,
+      "actual_path": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_gstreamer_product/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/emul/usr/bin/ld.lld"
+    }
+  },
+  "candidate": {
+    "clang": {
+      "sha256": "a4503090eb8ae65bf9a26778cfb38d962b2ce719c79ed5385a888940835cf92a",
+      "bytes": 141497504,
+      "actual_path": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_gstreamer_product/candidate-GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/emul/usr/bin/clang-22"
+    },
+    "lld": {
+      "sha256": "16ca0f9ba691a4cd96e61bed60b3655dad146293b89a58778b61a6f58bf8309d",
+      "bytes": 84409520,
+      "actual_path": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_gstreamer_product/candidate-GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/emul/usr/bin/lld"
+    },
+    "ld.lld": {
+      "sha256": "16ca0f9ba691a4cd96e61bed60b3655dad146293b89a58778b61a6f58bf8309d",
+      "bytes": 84409520,
+      "actual_path": "/home/linhao/lss/LLD_Optimization/experiments/thinlto_gstreamer_product/candidate-GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/emul/usr/bin/ld.lld"
+    }
+  },
+  "version_from_meson": "clang 22.1.8; ld.lld 22.1.8",
+  "rpm_nevr": "clang-22.1.8-3.1; llvm-22.1.8-3.1"
+}

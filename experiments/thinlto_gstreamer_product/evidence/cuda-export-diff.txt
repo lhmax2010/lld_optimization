@@ -1,0 +1,16 @@
+libgstcuda strict dynamic symbol evidence
+
+baseline:
+
+   298: 00011f7d    92 FUNC    WEAK   DEFAULT   13 _ZNSt8__detail18__to_chars_10_implIjEEvPcjT_
+
+baseline GLIBCXX_3.4.30 version lines:
+  070:   a (GLIBCXX_3.4.30)    8 (GLIBCXX_3.4)   8 (GLIBCXX_3.4)   8 (GLIBCXX_3.4)
+  0x0070:   Name: GLIBCXX_3.4.30  Flags: none  Version: 10
+
+candidate:
+
+<absent>
+
+candidate GLIBCXX_3.4.30 version lines:
+

@@ -1,0 +1,300 @@
+Summary of /home/linhao/lss/LLD_Optimization/experiments/thinlto_gstreamer_product/candidate-GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild/rpmbuild/BUILD/gstreamer-1.24.11/build/subprojects/gstreamer/gst/libgstreamer-1.0.so.0.2411.0.p/gst.c.o:
+         Total size: 973888b/121736.00B/30434W
+        Stream type: LLVM IR
+  # Toplevel Blocks: 4
+
+Per-block Summary:
+  Block ID #0 (BLOCKINFO_BLOCK):
+      Num Instances: 1
+         Total Size: 1152b/144.00B/36W
+    Percent of file: 0.1183%
+      Num SubBlocks: 0
+        Num Abbrevs: 26
+        Num Records: 3
+    Percent Abbrevs: 0.0000%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		      3        60      20.0          SETBID
+
+  Block ID #8 (MODULE_BLOCK):
+      Num Instances: 1
+         Total Size: 57316b/7164.50B/1791W
+    Percent of file: 5.8853%
+      Num SubBlocks: 31
+        Num Abbrevs: 3
+        Num Records: 360
+    Percent Abbrevs: 0.5556%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		    236     37704     159.8          FUNCTION
+		    118     17562     148.8          GLOBALVAR
+		      1       213                    HASH
+		      1       253            100.00  SOURCE_FILENAME
+		      1        35            100.00  VSTOFFSET
+		      1       633                    DATALAYOUT
+		      1       339                    TRIPLE
+		      1        21                    VERSION
+
+  Block ID #9 (PARAMATTR_BLOCK):
+      Num Instances: 1
+         Total Size: 3957b/494.62B/123W
+    Percent of file: 0.4063%
+      Num SubBlocks: 0
+        Num Abbrevs: 0
+        Num Records: 79
+    Percent Abbrevs: 0.0000%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		     79      3897      49.3          ENTRY
+
+  Block ID #10 (PARAMATTR_GROUP_BLOCK_ID):
+      Num Instances: 1
+         Total Size: 56885b/7110.62B/1777W
+    Percent of file: 5.8410%
+      Num SubBlocks: 0
+        Num Abbrevs: 0
+        Num Records: 77
+    Percent Abbrevs: 0.0000%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		     77     56799     737.6          ENTRY
+
+  Block ID #11 (CONSTANTS_BLOCK):
+      Num Instances: 10
+         Total Size: 24365b/3045.62B/761W
+    Percent of file: 2.5018%
+       Average Size: 2436.50/304.56B/76W
+  Tot/Avg SubBlocks: 0/0.000000e+00
+    Tot/Avg Abbrevs: 4/4.000000e-01
+    Tot/Avg Records: 397/3.970000e+01
+    Percent Abbrevs: 97.2292%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		    193      3380      17.5  100.00  INTEGER
+		    100     17300     173.0  100.00  CSTRING
+		     65       715      11.0  100.00  SETTYPE
+		     28      1860      66.4  100.00  AGGREGATE
+		      9       144      16.0          NULL
+		      2        32      16.0          UnknownCode26
+
+  Block ID #12 (FUNCTION_BLOCK):
+      Num Instances: 20
+         Total Size: 147364b/18420.50B/4605W
+    Percent of file: 15.1315%
+       Average Size: 7368.20/921.02B/230W
+  Tot/Avg SubBlocks: 49/2.450000e+00
+    Tot/Avg Abbrevs: 0/0.000000e+00
+    Tot/Avg Records: 2296/1.148000e+02
+    Percent Abbrevs: 65.1568%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		    984     61962      63.0  100.00  DEBUG_LOC
+		    692     62476      90.3          INST_CALL
+		    158      8704      55.1  100.00  DEBUG_RECORD_VALUE_SIMPLE
+		    128      2248      17.6  100.00  INST_BR
+		     65      1495      23.0          DEBUG_LOC_AGAIN
+		     65      1873      28.8  100.00  INST_CMP2
+		     65      1771      27.2  100.00  INST_LOAD
+		     25       649      26.0   96.00  INST_BINOP
+		     22       658      29.9  100.00  INST_STORE
+		     20       196       9.8  100.00  INST_RET
+		     20       460      23.0          DECLAREBLOCKS
+		     15       585      39.0  100.00  INST_GEP
+		     14      1006      71.9          INST_PHI
+		     11       242      22.0  100.00  INST_CAST
+		      4       218      54.5          INST_ALLOCA
+		      4        20       5.0  100.00  INST_UNREACHABLE
+		      1        59                    DEBUG_RECORD_LABEL
+		      1        95                    DEBUG_RECORD_DECLARE
+		      1        41                    INST_VSELECT
+		      1       269                    INST_SWITCH
+
+  Block ID #13 (IDENTIFICATION_BLOCK_ID):
+      Num Instances: 1
+         Total Size: 214b/26.75B/6W
+    Percent of file: 0.0220%
+      Num SubBlocks: 0
+        Num Abbrevs: 2
+        Num Records: 2
+    Percent Abbrevs: 100.0000%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		      1        11            100.00  EPOCH
+		      1        71            100.00  STRING
+
+  Block ID #14 (VALUE_SYMTAB):
+      Num Instances: 1
+         Total Size: 949b/118.62B/29W
+    Percent of file: 0.0974%
+      Num SubBlocks: 0
+        Num Abbrevs: 1
+        Num Records: 20
+    Percent Abbrevs: 100.0000%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		     20       848      42.4  100.00  FNENTRY
+
+  Block ID #15 (METADATA_BLOCK):
+      Num Instances: 21
+         Total Size: 519796b/64974.50B/16243W
+    Percent of file: 53.3733%
+       Average Size: 24752.19/3094.02B/773W
+  Tot/Avg SubBlocks: 0/0.000000e+00
+    Tot/Avg Abbrevs: 42/2.000000e+00
+    Tot/Avg Records: 2979/1.418571e+02
+    Percent Abbrevs: 3.8939%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		    625     98347     157.4          DERIVED_TYPE
+		    320     18368      57.4          GLOBAL_DECL_ATTACHMENT
+		    296     27991      94.6          NODE
+		    245      9126      37.2          VALUE
+		    234     47337     202.3          SUBPROGRAM
+		    228     14256      62.5          ENUMERATOR
+		    157     12144      77.4          LEXICAL_BLOCK
+		    142     36172     254.7          COMPOSITE_TYPE
+		    132      6857      51.9          SUBROUTINE_TYPE
+		    114      7296      64.0          GLOBAL_VAR_EXPR
+		    113     14372     127.2          GLOBAL_VAR
+		    104     13243     127.3          LOCAL_VAR
+		     90      5184      57.6  100.00  LOCATION
+		     71      3668      51.7          FILE
+		     43      2482      57.7          SUBRANGE
+		     20    169865    8493.2  100.00  STRINGS
+		     19      1275      67.1          DISTINCT_NODE
+		     10       874      87.4          BASIC_TYPE
+		      4       195      48.8          EXPRESSION
+		      4       226      56.5          NAMED_NODE
+		      4       472     118.0  100.00  NAME
+		      1       171                    UnknownCode40
+		      1     25486            100.00  INDEX
+		      1        68            100.00  INDEX_OFFSET
+		      1       202                    COMPILE_UNIT
+
+  Block ID #16 (METADATA_ATTACHMENT_BLOCK):
+      Num Instances: 20
+         Total Size: 3685b/460.62B/115W
+    Percent of file: 0.3784%
+       Average Size: 184.25/23.03B/5W
+  Tot/Avg SubBlocks: 0/0.000000e+00
+    Tot/Avg Abbrevs: 0/0.000000e+00
+    Tot/Avg Records: 50/2.500000e+00
+    Percent Abbrevs: 0.0000%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		     50      2220      44.4          ATTACHMENT
+
+  Block ID #17 (TYPE_BLOCK_ID):
+      Num Instances: 1
+         Total Size: 3125b/390.62B/97W
+    Percent of file: 0.3209%
+      Num SubBlocks: 0
+        Num Abbrevs: 6
+        Num Records: 98
+    Percent Abbrevs: 91.8367%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		     45       863      19.2  100.00  ARRAY
+		     37      1352      36.5  100.00  FUNCTION
+		      4       100      25.0          INTEGER
+		      3       103      34.3  100.00  STRUCT_NAMED
+		      3       282      94.0  100.00  STRUCT_NAME
+		      1         4            100.00  UnknownCode25
+		      1        67            100.00  STRUCT_ANON
+		      1        16                    METADATA
+		      1        16                    LABEL
+		      1        16                    VOID
+		      1        28                    NUMENTRY
+
+  Block ID #20 (GLOBALVAL_SUMMARY_BLOCK):
+      Num Instances: 1
+         Total Size: 15637b/1954.62B/488W
+    Percent of file: 1.6056%
+      Num SubBlocks: 0
+        Num Abbrevs: 10
+        Num Records: 133
+    Percent Abbrevs: 98.4962%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		    111      4570      41.2  100.00  PERMODULE_GLOBALVAR_INIT_REFS
+		     20     10382     519.1  100.00  PERMODULE_PROFILE
+		      1        22                    FLAGS
+		      1        22                    VERSION
+
+  Block ID #21 (OPERAND_BUNDLE_TAGS_BLOCK):
+      Num Instances: 1
+         Total Size: 1813b/226.62B/56W
+    Percent of file: 0.1862%
+      Num SubBlocks: 0
+        Num Abbrevs: 0
+        Num Records: 12
+    Percent Abbrevs: 0.0000%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		     12      1728     144.0          OPERAND_BUNDLE_TAG
+
+  Block ID #22 (METADATA_KIND_BLOCK):
+      Num Instances: 1
+         Total Size: 7413b/926.62B/231W
+    Percent of file: 0.7612%
+      Num SubBlocks: 0
+        Num Abbrevs: 0
+        Num Records: 48
+    Percent Abbrevs: 0.0000%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		     48      7356     153.2          KIND
+
+  Block ID #23 (STRTAB_BLOCK):
+      Num Instances: 1
+         Total Size: 61078b/7634.75B/1908W
+    Percent of file: 6.2716%
+      Num SubBlocks: 0
+        Num Abbrevs: 1
+        Num Records: 1
+    Percent Abbrevs: 100.0000%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		      1     60971            100.00  BLOB
+
+  Block ID #25 (SYMTAB_BLOCK):
+      Num Instances: 1
+         Total Size: 68822b/8602.75B/2150W
+    Percent of file: 7.0667%
+      Num SubBlocks: 0
+        Num Abbrevs: 1
+        Num Records: 1
+    Percent Abbrevs: 100.0000%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		      1     68715            100.00  BLOB
+
+  Block ID #26:
+      Num Instances: 1
+         Total Size: 245b/30.62B/7W
+    Percent of file: 0.0252%
+      Num SubBlocks: 0
+        Num Abbrevs: 0
+        Num Records: 2
+    Percent Abbrevs: 0.0000%
+
+	Record Histogram:
+		  Count    # Bits     b/Rec   % Abv  Record Kind
+		      2       172      86.0          UnknownCode1
+

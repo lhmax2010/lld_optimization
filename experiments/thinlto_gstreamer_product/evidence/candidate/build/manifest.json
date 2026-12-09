@@ -1,0 +1,22 @@
+[
+  {
+    "file": "build.ninja",
+    "bytes": 3431562,
+    "sha256": "d7116458eb310f3c869b6b657e2a9dc8be99cbcaa6ad57ffcd10958a817a8eb1"
+  },
+  {
+    "file": "intro-buildoptions.json",
+    "bytes": 150763,
+    "sha256": "f8c0a5d26162363d3a2a7aec7a91e17ead2de0fc799388fba92ae42db282cfe8"
+  },
+  {
+    "file": "meson-log.txt",
+    "bytes": 727186,
+    "sha256": "d6e88f55de6dbeb873c1e4a45ce1a305ba0d6fb6efc359df0889b3e93901fa14"
+  },
+  {
+    "file": "gst.c.o",
+    "bytes": 121736,
+    "sha256": "c90c6744e2049de053beeb7e32f6e4a3e294a5eb1c0dab5055744b84a684eecd"
+  }
+]
