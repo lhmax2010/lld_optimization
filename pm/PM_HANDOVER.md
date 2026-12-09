@@ -37,6 +37,6 @@
 ## 下一步与证据索引
 
 1. ThinLTO 配置 owner 评审默认关闭补丁和包级 opt-out；Dali3 owner 审核 326 个弱导出及插件/SDK 消费者，GStreamer owner 审核 `libgstcuda`，运行库 owner 审核 HarfBuzz `libgcc_s`/`GCC_3.5`；公开归档保持 native 直至合同验证。
-2. Kernel DCE 仅由具备资源的内网机器按 `baseline|dce` 独立构建；当前体积、模块/KMI/启动结果仍 NOT_TESTED。ARM32 Kernel ThinLTO 继续保持 Kconfig BLOCKED。
+2. Kernel DCE 仅由具备资源的内网机器按[精确 SRPM/GBS 执行 Guide](../build_guides/rpi4_kernel_dce_61280/README.md)独立构建；当前体积、模块/KMI/启动结果仍 NOT_TESTED。内网已有 `kernel-rpi` checkout 可用于源身份核对，但需以固定 SRPM 运行现有脚本，不得静默替换源码。ARM32 Kernel ThinLTO 继续保持 Kconfig BLOCKED。
 3. Machine Outliner 只考虑有实际业务收益的定向使用；GFM 当前对象成本增加，WPD 缺 backend 证据。硬件除法仅限已核实 `idivt` 的目标，Compiler-RT/Libunwind 保持 ABI/异常门禁。
 4. 总部汇报使用 [当前阶段报告](../experiments/tv_optimization_delivery_2026_12_09/REPORT.md)、[技术矩阵](../experiments/tv_optimization_delivery_2026_12_09/TECH_MATRIX_15.md)和[输入状态](../experiments/tv_optimization_delivery_2026_12_09/TV_INPUT_STATUS.md)，逐项注明 RPi4 实测、历史机制验证、源码支持或 NOT_TESTED/BLOCKED。
