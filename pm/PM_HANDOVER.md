@@ -16,7 +16,7 @@
 1. 以 RPi4 Baseline QuickBuild 1247737、Unified `20261203.094314`、Base `20261203.022926` 为当前匹配输入。代表组件优先为 Dali3 adaptor、GStreamer、Chromium、CoreCLR 和 RPi4 Kernel 6.12.80；TV 使用相应组件家族但版本可能不同。LWE、Bluetooth、EFL 不作为主要产品代表。
 2. Dali3 官方 SRPM/spec 已校验；spec 原有 `-Os`、function/data sections、GC、`--as-needed` 和局部 visibility 行为必须纳入 Baseline。当前开展独立 GBS Baseline，之后分别运行 ThinLTO、Visibility、Machine Outliner、Oz 的**单变量** Candidate。未取得完整 Baseline 前，Candidate 和优化收益均为 NOT_TESTED。原始 RPM、构建根及日志只留当前 workspace，不推送公开 GitHub。
 3. RPi4 Kernel 源码、spec、`.config`、`zImage` 和 `Module.symvers` 已由匹配快照 SRPM/RPM 固定。该 ARM32 源码未选择 Clang LTO 所需的 Kconfig 架构能力，Kernel ThinLTO 为 BLOCKED，不强行加旗标。DCE 和 Size Optimization 仍需独立构建、linker script/KMI/启动门禁；当前均 NOT_TESTED。
-4. GStreamer 不重复 ThinLTO A/B。新 Candidate 只在现有对象/链接输入和 ABI、插件合同足以支持单变量时开展；当前未新增可靠的 GStreamer 优化测量。
+4. GStreamer 不重复 ThinLTO A/B。一次使用真实 Core 链接输入的 `--exclude-libs=ALL` 单变量重链已完成：Baseline replay 与原 ELF SHA 完全一致，Candidate 也字节一致，体积/动态符号收益为 0，故该 Core 链接不推广此选项。RPM 和运行时未测。见[重链报告](../experiments/gstreamer_visibility_relink/REPORT.md)。
 5. RELR 正式分支评审与 Safe ICF EHABI 正确性评审独立推进，未获评审/产品授权前不全局启用。
 
 ## 阻塞与准入

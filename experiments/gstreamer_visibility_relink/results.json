@@ -1,0 +1,10 @@
+{
+  "original_elf_sha256": "cfa1e0ee37c256614b41909348fd9c3f84228c830586f0d83826055f310f0038",
+  "baseline_relink_sha256": "cfa1e0ee37c256614b41909348fd9c3f84228c830586f0d83826055f310f0038",
+  "candidate_sha256": "cfa1e0ee37c256614b41909348fd9c3f84228c830586f0d83826055f310f0038",
+  "linker_sha256": "16ca0f9ba691a4cd96e61bed60b3655dad146293b89a58778b61a6f58bf8309d",
+  "original_bytes": 3727220,
+  "baseline_relink_bytes": 3727220,
+  "candidate_bytes": 3727220,
+  "baseline_relink_matches_original": true
+}
