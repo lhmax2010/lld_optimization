@@ -1,13 +1,26 @@
 {
   "task": "platform_gstreamer",
-  "status": "UNVALIDATED_INTERNAL_MACHINE",
+  "status": "UNVALIDATED_ACTUAL_TV_BUILD",
   "reference_image": "Tizen headed ARMv7l 1247737 / Unified 20261203.094314 / Base 20261203.022926",
-  "source_package": "gstreamer-1.24.11-42.src.rpm",
-  "source_vcs": "platform/upstream/gstreamer",
-  "source_vcs_commit": "246a202e6f1d71395e39801862b2784c87965c5a",
-  "source_archive_sha256": "883b66c63534fd4861af215df921c7526ccda669f091c7e3b480259bfb74c16a",
+  "source_package": null,
+  "source_vcs": null,
+  "source_vcs_commit": null,
+  "source_archive_sha256": null,
   "product_package_prefix": "gstreamer",
   "reference_build_dependency_nevr_count": 409,
-  "allowed_variants": ["thinlto_reproduction", "outliner", "bp_sort", "visibility", "dso_dependency", "size_os_oz"],
-  "evidence": "Prior official-root ThinLTO A/B complete; do not rebuild it merely to increase experiment count. TV media use and internal-machine recipe require owner confirmation."
+  "allowed_variants": [
+    "thinlto_if_native",
+    "outliner",
+    "global_function_merging",
+    "size_oz",
+    "hardware_divide",
+    "visibility",
+    "dso_dependency"
+  ],
+  "evidence": "A read-only TV product check confirms GStreamer is installed. The existing headed-image ThinLTO A/B is historical; exact TV source/dependencies, plugin config and actual pipeline are not established.",
+  "historical_reference_source_package": "gstreamer-1.24.11-42.src.rpm",
+  "historical_reference_source_vcs": "platform/upstream/gstreamer",
+  "historical_reference_source_vcs_commit": "246a202e6f1d71395e39801862b2784c87965c5a",
+  "historical_reference_source_archive_sha256": "883b66c63534fd4861af215df921c7526ccda669f091c7e3b480259bfb74c16a",
+  "product_family": "Tizen 10 TV ARMv7l; exact product identity remains private"
 }

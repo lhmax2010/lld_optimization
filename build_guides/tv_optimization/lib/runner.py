@@ -49,13 +49,27 @@ def load():
     local = json.loads(local_path.read_text())
     for key in ('source_dir', 'source_commit', 'toolchain', 'dependency_lock',
                 'baseline_argv', 'variants', 'elf_relpaths', 'rpm_relpaths',
-                'product_manifest', 'product_manifest_sha256'):
+                'binary_relpaths',
+                'product_manifest', 'product_manifest_sha256',
+                'product_package_line_sha256', 'build_config_files'):
         if key not in local or local[key] is None:
             die(f'{key} is not confirmed in manifest.local.json')
     if static['source_vcs_commit'] and local['source_commit'] != static['source_vcs_commit']:
         die('source commit disagrees with reviewed source VCS')
     if not static['source_vcs_commit'] and local.get('source_vcs_confirmed_by_owner') is not True:
         die('actual TV kernel/source commit needs owner attestation')
+    if not isinstance(local['build_config_files'], list) or not local['build_config_files']:
+        die('record at least one actual build config/spec and its SHA-256')
+    if not isinstance(local['binary_relpaths'], list):
+        die('binary_relpaths must be a list (empty for packages without boot artifacts)')
+    if TASK.name == 'tv_kernel' and not local['binary_relpaths']:
+        die('record the actual compressed kernel/boot artifact in binary_relpaths')
+    if not re.fullmatch(r'[0-9a-fA-F]{64}', str(local['product_package_line_sha256'])):
+        die('product_package_line_sha256 must bind an exact selected package entry')
+    for item in local['build_config_files']:
+        if (not isinstance(item, dict) or not isinstance(item.get('path'), str) or
+                not re.fullmatch(r'[0-9a-fA-F]{64}', str(item.get('sha256')))):
+            die('each build config/spec requires a path and SHA-256')
     if not isinstance(local['baseline_argv'], list) or not local['baseline_argv']:
         die('baseline_argv must contain the actual build command')
     if not isinstance(local['variants'], dict) or not local['variants']:
@@ -69,6 +83,10 @@ def load():
         only = variant.get('candidate_only_tokens', [])
         if not only and not variant.get('candidate_patch'):
             die(f'{name}: declare the sole candidate change')
+        if not isinstance(only, list) or any(not isinstance(x, str) or not x for x in only):
+            die(f'{name}: invalid candidate-only tokens')
+        if any(x in local['baseline_argv'] or x not in argv for x in only):
+            die(f'{name}: declared candidate-only token absent or already in Baseline')
         if [x for x in argv if x not in only] != local['baseline_argv']:
             die(f'{name}: candidate argv differs beyond declared tokens')
     return static, local
@@ -85,6 +103,9 @@ def verify(static, local):
     if dirty:
         die('source checkout has uncommitted changes')
     for name, item in local['toolchain'].items():
+        if (not isinstance(item, dict) or not isinstance(item.get('path'), str) or
+                not re.fullmatch(r'[0-9a-fA-F]{64}', str(item.get('sha256')))):
+            die(f'toolchain path/SHA-256 missing: {name}')
         path = Path(item['path'])
         if not path.is_file() or digest(path) != item['sha256']:
             die(f'toolchain identity mismatch: {name}')
@@ -102,16 +123,26 @@ def verify(static, local):
             not tv.get('package_manifest_sha256')):
         die('TV product identity summary is incomplete')
     prefix = static.get('product_package_prefix')
-    if prefix and not any(p.get('package_name', '').startswith(prefix)
-                          for p in tv.get('selected_packages', [])):
-        die(f'{prefix} is not evidenced in the actual TV product manifest')
+    package_entries = tv.get('selected_packages', [])
+    if not any((not prefix or p.get('package_name', '').startswith(prefix)) and
+               p.get('manifest_line_sha256') == local['product_package_line_sha256']
+               for p in package_entries):
+        die('exact package entry is not evidenced in the TV product manifest')
+    for item in local['build_config_files']:
+        path = Path(item['path'])
+        if not path.is_file() or digest(path) != item['sha256']:
+            die(f'build config/spec identity mismatch: {path.name}')
     if TASK.name == 'tv_kernel' and (not tv.get('kernel_image_sha256') or
             not tv.get('kernel_config_sha256') or
             tv.get('kernel_source_commit') != local['source_commit']):
         die('actual TV kernel image/config/source identities are incomplete or mismatched')
+    if (TASK.name == 'tv_kernel' and
+            tv['kernel_config_sha256'] not in {x['sha256'] for x in local['build_config_files']}):
+        die('frozen kernel config hash is not among the declared build inputs')
     if local.get('source_archive'):
         p = Path(local['source_archive'])
-        if not p.is_file() or digest(p) != static.get('source_archive_sha256'):
+        expected = static.get('source_archive_sha256') or local.get('source_archive_sha256')
+        if not expected or not p.is_file() or digest(p) != expected:
             die('source archive identity mismatch')
     for name, variant in local['variants'].items():
         if variant.get('candidate_patch'):
@@ -154,6 +185,8 @@ def prepare(static, local):
         'manifest_sha256': digest(TASK / 'manifest.json'),
         'local_manifest_sha256': digest(TASK / 'manifest.local.json'),
         'dependency_lock_sha256': local['dependency_lock_sha256'],
+        'product_package_line_sha256': local['product_package_line_sha256'],
+        'build_config_files': {str(x['path']): x['sha256'] for x in local['build_config_files']},
         'toolchain': {k: v['sha256'] for k, v in local['toolchain'].items()},
         'jobs': jobs,
         'candidate_patches': {k: v.get('candidate_patch_sha256')
@@ -246,7 +279,8 @@ def analyze(static, local, variant_name):
         result = json.loads((base / 'result.json').read_text())
         if result['exit']:
             die(f'{side} build not successful')
-        for kind, names in (('ELF', local['elf_relpaths']), ('RPM', local['rpm_relpaths'])):
+        for kind, names in (('ELF', local['elf_relpaths']), ('RPM', local['rpm_relpaths']),
+                            ('BINARY', local['binary_relpaths'])):
             for rel in names:
                 if Path(rel).is_absolute() or '..' in Path(rel).parts:
                     die('artifact path must be relative to output')

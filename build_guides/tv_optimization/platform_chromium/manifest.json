@@ -1,13 +1,27 @@
 {
   "task": "platform_chromium",
-  "status": "UNVALIDATED_TV_BUILD",
+  "status": "UNVALIDATED_ACTUAL_TV_BUILD",
   "reference_image": "Tizen headed ARMv7l 1247737 / Unified 20261203.094314 / Base 20261203.022926",
-  "source_package": "chromium-efl-1.1.144-1.src.rpm",
-  "source_vcs": "platform/framework/web/chromium-efl",
-  "source_vcs_commit": "ddd1009452ea79f932dc850582fdaa3e9980effb",
-  "source_archive_sha256": "71fe2932aa33ab50ae60b1ad2869d8f6e7504f639a6b260e9de750489a5eff6c",
+  "source_package": null,
+  "source_vcs": null,
+  "source_vcs_commit": null,
+  "source_archive_sha256": null,
   "product_package_prefix": "chromium-efl",
   "reference_build_dependency_nevr_count": null,
-  "allowed_variants": ["outliner", "bp_sort", "visibility", "dso_dependency", "size_os_oz"],
-  "evidence": "Chromium GN already requests ThinLTO; actual backend is UNKNOWN. No native-to-ThinLTO variant is declared. Existing headed-image RELR/ICF candidates did not change libchromium-impl or libv8."
+  "allowed_variants": [
+    "thinlto_if_native",
+    "outliner",
+    "global_function_merging",
+    "wpd",
+    "size_oz",
+    "hardware_divide",
+    "visibility",
+    "dso_dependency"
+  ],
+  "evidence": "A read-only TV product check confirms Chromium is installed. Its TV source/recipe and actual ThinLTO backend are UNKNOWN. Historical headed-image GN ThinLTO requests cannot be treated as TV backend proof.",
+  "historical_reference_source_package": "chromium-efl-1.1.144-1.src.rpm",
+  "historical_reference_source_vcs": "platform/framework/web/chromium-efl",
+  "historical_reference_source_vcs_commit": "ddd1009452ea79f932dc850582fdaa3e9980effb",
+  "historical_reference_source_archive_sha256": "71fe2932aa33ab50ae60b1ad2869d8f6e7504f639a6b260e9de750489a5eff6c",
+  "product_family": "Tizen 10 TV ARMv7l; exact product identity remains private"
 }

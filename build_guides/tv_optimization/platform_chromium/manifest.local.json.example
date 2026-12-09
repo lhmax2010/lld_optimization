@@ -1,6 +1,6 @@
 {
   "source_dir": null,
-  "source_commit": "ddd1009452ea79f932dc850582fdaa3e9980effb",
+  "source_commit": null,
   "source_vcs_confirmed_by_owner": false,
   "source_archive": null,
   "product_manifest": null,
@@ -32,5 +32,14 @@
     }
   },
   "elf_relpaths": null,
-  "rpm_relpaths": null
+  "rpm_relpaths": null,
+  "source_archive_sha256": null,
+  "product_package_line_sha256": null,
+  "build_config_files": [
+    {
+      "path": null,
+      "sha256": null
+    }
+  ],
+  "binary_relpaths": []
 }

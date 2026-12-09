@@ -8,6 +8,16 @@
   "source_archive_sha256": null,
   "product_package_prefix": null,
   "reference_build_dependency_nevr_count": null,
-  "allowed_variants": ["thinlto", "dead_code", "function_sections", "outliner", "size_os_oz", "hardware_divide", "codegen"],
-  "evidence": "The saved headed RPi4 rootfs manifest does not establish an actual TV product kernel source, config, modules or build recipe. Owner must supply them; no kernel build may start from this template alone."
+  "allowed_variants": [
+    "thinlto",
+    "dead_code",
+    "function_sections",
+    "outliner",
+    "size_os_oz",
+    "hardware_divide",
+    "codegen"
+  ],
+  "evidence": "The TV board reports Linux 6.12.60 and a vendor kernel RPM. The private source revision seen in the package metadata is not a Git SHA. Actual source mirror, frozen config, compiler/linker, modules and exact build argv remain UNKNOWN.",
+  "product_family": "Tizen 10 TV ARMv7l; exact product identity remains private",
+  "observed_kernel_release": "6.12.60"
 }

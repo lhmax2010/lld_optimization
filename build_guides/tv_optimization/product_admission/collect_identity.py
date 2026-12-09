@@ -40,6 +40,8 @@ def main():
     ap.add_argument('--image', type=Path, required=True)
     ap.add_argument('--expected-image-sha256', required=True)
     ap.add_argument('--packages', type=Path, required=True)
+    ap.add_argument('--package-prefix', action='append', default=[],
+                    help='additional product-specific name prefix; keep private inputs internal')
     ap.add_argument('--rootfs', type=Path)
     ap.add_argument('--elf-path', action='append', default=[])
     ap.add_argument('--kernel-image', type=Path)
@@ -55,7 +57,7 @@ def main():
     selected = []
     for line in args.packages.read_text(errors='replace').splitlines():
         first = line.split(None, 1)[0].lower() if line.split() else ''
-        if first.startswith(NAMES):
+        if first.startswith(NAMES + tuple(x.lower() for x in args.package_prefix)):
             selected.append({'package_name': first,
                              'manifest_line_sha256': hashlib.sha256(line.encode()).hexdigest()})
     files = []

@@ -1,0 +1,27 @@
+{
+  "task": "platform_dali2",
+  "status": "UNVALIDATED_ACTUAL_TV_BUILD",
+  "reference_image": null,
+  "source_package": null,
+  "source_vcs": null,
+  "source_vcs_commit": null,
+  "source_archive_sha256": null,
+  "product_package_prefix": "dali",
+  "reference_build_dependency_nevr_count": null,
+  "allowed_variants": [
+    "thinlto",
+    "outliner",
+    "global_function_merging",
+    "wpd",
+    "size_oz",
+    "hardware_divide",
+    "visibility",
+    "dso_dependency"
+  ],
+  "evidence": "A read-only TV product check confirms Dali2 adaptor and related UI packages are installed. Dali3 headed-image A/B is unrelated history. Actual Dali2 source commit, package recipe, export/plug-in ABI and build toolchain remain UNKNOWN.",
+  "historical_reference_source_package": null,
+  "historical_reference_source_vcs": null,
+  "historical_reference_source_vcs_commit": null,
+  "historical_reference_source_archive_sha256": null,
+  "product_family": "Tizen 10 TV ARMv7l; exact product identity remains private"
+}

@@ -1,9 +1,6 @@
 Python syntax: PASS
-platform_coreclr JSON and shell syntax: PASS allowed_variants= 4
-platform_coreclr missing private contract fail-closed: PASS
-platform_gstreamer JSON and shell syntax: PASS allowed_variants= 6
-platform_gstreamer missing private contract fail-closed: PASS
-platform_chromium JSON and shell syntax: PASS allowed_variants= 5
-platform_chromium missing private contract fail-closed: PASS
-tv_kernel JSON and shell syntax: PASS allowed_variants= 7
-tv_kernel missing private contract fail-closed: PASS
+platform_dali2: JSON/shell PASS; missing private contract BLOCKED as designed; 8 reviewed variant names
+tv_kernel: JSON/shell PASS; missing private contract BLOCKED as designed; 7 reviewed variant names
+platform_gstreamer: JSON/shell PASS; missing private contract BLOCKED as designed; 7 reviewed variant names
+platform_chromium: JSON/shell PASS; missing private contract BLOCKED as designed; 8 reviewed variant names
+platform_coreclr: JSON/shell PASS; missing private contract BLOCKED as designed; 8 reviewed variant names
