@@ -1,0 +1,11 @@
+--- a/packaging/dali-adaptor.spec
++++ b/packaging/dali-adaptor.spec
+@@ -336,7 +336,7 @@
+ export CXXFLAGS="${CXXFLAGS:-%optflags} -Werror=shadow"
+ 
+ PREFIX="$PREFIX/usr"
+-CXXFLAGS="$CXXFLAGS -Wall -g -Os -fPIC -fvisibility-inlines-hidden -fdata-sections -ffunction-sections -DGL_GLEXT_PROTOTYPES -Wno-psabi"
++CXXFLAGS="$CXXFLAGS -Wall -g -Oz -fPIC -fvisibility-inlines-hidden -fdata-sections -ffunction-sections -DGL_GLEXT_PROTOTYPES -Wno-psabi"
+ LDFLAGS="$LDFLAGS -Wl,--rpath=%{_libdir} -Wl,--as-needed -Wl,--gc-sections -lttrace -Wl,-Bsymbolic-functions "
+ 
+ %ifarch %{arm}

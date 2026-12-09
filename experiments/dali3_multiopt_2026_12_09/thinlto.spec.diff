@@ -1,0 +1,21 @@
+--- a/packaging/dali-adaptor.spec
++++ b/packaging/dali-adaptor.spec
+@@ -338,6 +338,10 @@
+ PREFIX="$PREFIX/usr"
+ CXXFLAGS="$CXXFLAGS -Wall -g -Os -fPIC -fvisibility-inlines-hidden -fdata-sections -ffunction-sections -DGL_GLEXT_PROTOTYPES -Wno-psabi"
+ LDFLAGS="$LDFLAGS -Wl,--rpath=%{_libdir} -Wl,--as-needed -Wl,--gc-sections -lttrace -Wl,-Bsymbolic-functions "
++CFLAGS="$CFLAGS -flto=thin"
++CXXFLAGS="$CXXFLAGS -flto=thin"
++LDFLAGS="$LDFLAGS -flto=thin -Wl,--thinlto-jobs=1"
++export NM=llvm-nm
+ 
+ %ifarch %{arm}
+ CXXFLAGS="$CXXFLAGS -D_ARCH_ARM_ -lgcc"
+@@ -346,6 +350,7 @@
+ CFLAGS="$CFLAGS -DWAYLAND -DEFL_BETA_API_SUPPORT"
+ CXXFLAGS="$CXXFLAGS -DWAYLAND -DEFL_BETA_API_SUPPORT"
+ cmake_flags=" -DENABLE_WAYLAND=ON -DENABLE_ATSPI=ON"
++cmake_flags="$cmake_flags -DCMAKE_NM=llvm-nm"
+ 
+ %if 0%{?enable_streamline}
+ cmake_flags="$cmake_flags -DENABLE_TRACE_STREAMLINE=ON"
