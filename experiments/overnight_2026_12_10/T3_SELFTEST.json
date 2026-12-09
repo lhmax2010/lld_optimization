@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "component": "GStreamer",
+      "elf": "usr/lib/gstreamer-1.0/libgstaudiobuffersplit.so",
+      "expect_change": true,
+      "observed_change": true,
+      "added": [
+        "__aeabi_d2ulz@GCC_3.5",
+        "__aeabi_idiv@GCC_3.5",
+        "__aeabi_uidiv@GCC_3.5",
+        "__aeabi_uidivmod@GCC_3.5",
+        "__aeabi_uldivmod@GCC_3.5"
+      ],
+      "needed_unchanged": true,
+      "pass": true
+    },
+    {
+      "component": "GStreamer",
+      "elf": "usr/lib/gstreamer-1.0/libgstpbtypes.so",
+      "expect_change": false,
+      "observed_change": false,
+      "added": [],
+      "needed_unchanged": true,
+      "pass": true
+    },
+    {
+      "component": "Dali3",
+      "elf": "usr/lib/libdali3-adaptor-vulkan.so",
+      "expect_change": true,
+      "observed_change": true,
+      "added": [
+        "__aeabi_uidiv@GCC_3.5",
+        "__aeabi_uidivmod@GCC_3.5",
+        "__aeabi_uldivmod@GCC_3.5"
+      ],
+      "needed_unchanged": true,
+      "pass": true
+    },
+    {
+      "component": "Dali3",
+      "elf": "usr/lib/libdali3-adaptor-gl-window-addon.so",
+      "expect_change": false,
+      "observed_change": false,
+      "added": [],
+      "needed_unchanged": true,
+      "pass": true
+    }
+  ],
+  "passed": 4,
+  "total": 4
+}

@@ -1,0 +1,53 @@
+--- a/local_admission/audit_qb_thinlto.py
++++ b/local_admission/audit_qb_thinlto.py
+@@ -98,10 +98,12 @@
+     soname = re.findall(r"\(SONAME\).*?\[([^\]]+)\]", dyn.stdout)
+     needed = sorted(re.findall(r"\(NEEDED\).*?\[([^\]]+)\]", dyn.stdout))
+     versions = sorted(set(re.findall(r"(?:File|Name):\s+([^\s]+)", dyn.stdout)))
++    imports = sorted({m.group(1) for line in dyn.stdout.splitlines()
++                      if (m := re.match(r"\s*\d+:\s+\S+\s+\d+\s+\S+\s+\S+\s+\S+\s+UND\s+(\S+)", line))})
+     stack = next((line.split()[-2] for line in dyn.stdout.splitlines() if "GNU_STACK" in line), None)
+     return {"status": "OK" if dyn.returncode == 0 else "READELF_FAILED",
+             "sha256": digest(path), "elf_class": row["elf_class"], "machine": row["machine"],
+-            "soname": soname, "needed": needed, "exports": sorted(names),
++            "soname": soname, "needed": needed, "exports": sorted(names), "imports": imports,
+             "versions": versions, "wx": any((x["flags"] & 3) == 3 for x in row["loads"]),
+             "textrel": any(tag == 22 for tag, _ in row["dynamic_tags"]),
+             "gnu_stack_flags": stack,
+@@ -121,6 +123,16 @@
+             "removed_needed": sorted(before - after),
+             "added_versions": sorted(compiler_versions(new) - compiler_versions(old)),
+             "removed_versions": sorted(compiler_versions(old) - compiler_versions(new))}
++
++
++def runtime_helper_import_changes(old, new):
++    """Diff versioned runtime helpers even when DT_NEEDED is unchanged."""
++    def helper(name):
++        base = name.split("@", 1)[0]
++        return "@GCC_" in name or base.startswith(("__aeabi_", "__gnu_", "__udiv", "__div"))
++    before = set(filter(helper, old.get("imports", [])))
++    after = set(filter(helper, new.get("imports", [])))
++    return {"added": sorted(after - before), "removed": sorted(before - after)}
+ 
+ 
+ def audit_case(base, case):
+@@ -232,9 +244,18 @@
+             result["runtime_dependency_changes"] = runtime_dependency_changes(old, new)
+             result["runtime_dependency_status"] = (
+                 "CHANGED_REVIEW_REQUIRED" if any(result["runtime_dependency_changes"].values()) else "UNCHANGED")
++            result["runtime_helper_import_changes"] = runtime_helper_import_changes(old, new)
++            if any(result["runtime_helper_import_changes"].values()):
++                result["runtime_helper_classification"] = "RUNTIME_HELPER_IMPORT_CHANGED"
++                result["runtime_helper_status"] = "CHANGED_REVIEW_REQUIRED"
++            else:
++                result["runtime_helper_classification"] = "UNCHANGED"
++                result["runtime_helper_status"] = "UNCHANGED"
+             result["elf_pair_sha256"] = {"baseline": old.get("sha256"), "candidate": new.get("sha256")}
+     result["promotion_gate"] = ("BLOCKED" if result["archive_violation"] or result["abi"] == "FAIL_OR_UNKNOWN" or
+-                                result["toolchain_identity"] == "FAIL" else "NOT_TESTED")
++                                result["toolchain_identity"] == "FAIL" else
++                                "CHANGED_REVIEW_REQUIRED" if result.get("runtime_helper_status") == "CHANGED_REVIEW_REQUIRED"
++                                else "NOT_TESTED")
+     return result
+ 
+ 

@@ -1,0 +1,34 @@
+[
+  {
+    "target": "libgstaudiobuffersplit.so",
+    "original_sha256": "f9528e938699e355a2b825e5fd643e79ee7b118d78ac240701ee00df8941a85b",
+    "linker_sha256": "16ca0f9ba691a4cd96e61bed60b3655dad146293b89a58778b61a6f58bf8309d",
+    "r0_identical": true,
+    "r0_bytes": 85120,
+    "r1_bytes": 86624,
+    "r0_text_bytes": 10664,
+    "r1_text_bytes": 11308,
+    "r0_helper_imports": [
+      "__aeabi_uidivmod@GCC_3.5"
+    ],
+    "r1_helper_imports": [],
+    "why_extract_confirms_udivsi3": true,
+    "why_extract_sha256": "8cf28c236f87965c4865717bf55ab16151f54eb1fd01e3bf724f3f4831875583"
+  },
+  {
+    "target": "libges-1.0.so.0.2411.0",
+    "original_sha256": "2c43798ae0cc4874a9ec7e7ec779e1d3748f93b425eeb050767a753013fde818",
+    "linker_sha256": "16ca0f9ba691a4cd96e61bed60b3655dad146293b89a58778b61a6f58bf8309d",
+    "r0_identical": true,
+    "r0_bytes": 2998312,
+    "r1_bytes": 2999932,
+    "r0_text_bytes": 449476,
+    "r1_text_bytes": 450124,
+    "r0_helper_imports": [
+      "__aeabi_uidivmod@GCC_3.5"
+    ],
+    "r1_helper_imports": [],
+    "why_extract_confirms_udivsi3": true,
+    "why_extract_sha256": "8cf28c236f87965c4865717bf55ab16151f54eb1fd01e3bf724f3f4831875583"
+  }
+]

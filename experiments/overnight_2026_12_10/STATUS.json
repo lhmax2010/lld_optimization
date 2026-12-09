@@ -1,12 +1,19 @@
 {
   "T1": {
-    "status": "NOT_STARTED"
+    "status": "RUNNING",
+    "started_at": "2026-12-09T06:29:46-08:00",
+    "conclusion": "Preparing EHABI and combined formal-branch worktrees",
+    "commit_sha": null
   },
   "T2": {
     "status": "NOT_STARTED"
   },
   "T3": {
-    "status": "NOT_STARTED"
+    "status": "PASS",
+    "started_at": "2026-12-09T06:34:48-08:00",
+    "conclusion": "11 saved pairs audited; GStreamer 111 ELF/354 helper imports; 99 exact 64-bit helper copies; two SHA-exact R0 re-links",
+    "commit_sha": null,
+    "ended_at": "2026-12-09T06:43:49-08:00"
   },
   "T4": {
     "status": "PASS",
