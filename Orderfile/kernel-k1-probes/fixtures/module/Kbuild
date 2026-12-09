@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+obj-m := orderfile_k1.o
+orderfile_k1-y := left.o right.o
+CFLAGS_left.o += -ffunction-sections
+CFLAGS_right.o += -ffunction-sections
+ifeq ($(K1_TEMPORAL_PROBE),1)
+CFLAGS_right.o += -fprofile-generate -ftemporal-profile
+endif
