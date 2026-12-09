@@ -1,0 +1,15 @@
+{
+  "input_sha256": "7e968533a4cb33188316fc3ced8bfbfef64e84bc7651bf004ab81d6f1f058ed4",
+  "llvm_dis_sha256": "08e442118ef75add891732461bcdf4d0dd7ba23b4c159c630ba3de64efad36ca",
+  "exit_code": 0,
+  "counts": {
+    "vtable_definitions": 6,
+    "type_metadata_attachments": 0,
+    "type_test_call_sites": 0,
+    "type_checked_load_call_sites": 0,
+    "virtual_function_elimination_metadata": 0
+  },
+  "compiler_flag_evidence": "454/454 project compiles use -flto=thin; none show -fwhole-program-vtables or -fvirtual-function-elimination",
+  "scope": "one saved Dali3 ThinLTO translation unit; absence here does not prove no opportunity in entire package",
+  "stderr": ""
+}

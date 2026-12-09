@@ -1,0 +1,42 @@
+{
+  "input_sha256": "7e968533a4cb33188316fc3ced8bfbfef64e84bc7651bf004ab81d6f1f058ed4",
+  "llc_sha256": "3c93f7bddcae812671d8b6beacb6fc248672c2c021065040378172e5f39a11c5",
+  "llvm_cgdata_sha256": "494ac39b1d03af00dcfea24b9decbfc6de71aef869ad7c3e15d59eba632f131",
+  "llvm_version": "22.1.8",
+  "comparison": "same saved bitcode; both llc -filetype=obj -codegen-data-generate; Candidate additionally -enable-global-merge-func",
+  "sections": {
+    "metadata-only": {
+      "object_bytes": 5917464,
+      "sha256": "8f11ac06d7d1fced33b1101615c4fd97ffa881f6e55b2e3a833481c83d64c37e",
+      "text_alloc_bytes": 160958,
+      "exidx_alloc_bytes": 6208,
+      "extab_alloc_bytes": 23020,
+      "all_alloc_bytes": 247668,
+      "section_count": 4705
+    },
+    "merge-enabled": {
+      "object_bytes": 6368804,
+      "sha256": "9291585047a5d1eb656481a58c694e71a4508c8c5b118bff622c8cdfafc5e07e",
+      "text_alloc_bytes": 168910,
+      "exidx_alloc_bytes": 9088,
+      "extab_alloc_bytes": 22948,
+      "all_alloc_bytes": 258428,
+      "section_count": 4264
+    }
+  },
+  "delta": {
+    "object_bytes": 451340,
+    "text_alloc_bytes": 7952,
+    "exidx_alloc_bytes": 2880,
+    "extab_alloc_bytes": -72,
+    "all_alloc_bytes": 10760,
+    "section_count": -441
+  },
+  "cgdata": {
+    "unique_hash_count": 35,
+    "total_function_count": 360,
+    "mergeable_function_count": 360,
+    "sha256": "b61a652cc6d6e7bdf70f97609d2afe99909022ae5aaf1c975a9a41bcd5156167"
+  },
+  "scope": "single real Dali3 ThinLTO translation unit, no final DSO link or runtime test"
+}

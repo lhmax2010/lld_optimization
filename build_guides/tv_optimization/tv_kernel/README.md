@@ -16,7 +16,6 @@ Every Candidate must use the same source, `.config`, modules, security options, 
 | `dead_code` | Linker script and `KEEP`, initcall, alternatives, jump-table and module symbol reachability audit. | Removed required section or module symbol. |
 | `function_sections` | Compiler and linker script support for section granularity; compare with DCE separately. | Script/layout/init or build-resource regression. |
 | `outliner` | Actual ARM/Thumb-2 kernel code sequence opportunity and unwind/debug guard. | Exception/unwind, latency or branch cost regression. |
-| `size_os_oz` | Original optimization level captured; change to `-Os` or `-Oz` in one named experiment at a time. | Hot-path latency, boot or module size/performance gate fails. |
 | `hardware_divide` | Supported CPU feature across every deployed SKU and kernel ISA contract. | Unsupported CPU or changed fault/exception behavior. |
 | `codegen` | One identified kernel hot path and one documented LLVM CodeGen flag with target-ISA proof. | No fixed-workload benefit or security/boot regression. |
 

@@ -16,7 +16,6 @@ Add only the Candidate being executed to the private `variants` object. Candidat
 | `outliner` | Apply `-moutline` only to eligible Dali2 compile units; prove helper/callsite changes. | Call overhead, ARM unwind or exception regression. |
 | `global_function_merging` | Require actual repeated IR/function evidence and a supported LLVM pass path. | No linked net win or EHABI/ABI conflict. |
 | `wpd` | Require an owner-proved closed-world class hierarchy and ThinLTO backend/devirtualization remarks. | Cross-DSO/plugin vtable or public C++ ABI can be extended externally. |
-| `size_oz` | Compare original optimization level with `-Oz` as the sole variable. | UI latency, code residency or size regresses beyond the frozen product gate. |
 | `hardware_divide` | Require supported ARM CPU/ISA across all TV SKUs and actual divide hotspot. | Any incompatible CPU/softfp target or slower measured workload. |
 | `visibility` | Require full SDK, `dlsym`, reflection and plugin consumer inventory. | Required export/version disappears. |
 | `dso_dependency` | Change only one verified unnecessary link dependency; keep constructor/implicit-load behavior. | Loader or feature regression. |

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Exact-SRPM RPi4 6.12.80 Kernel GBS build. Run baseline, dce, size separately.
+# Exact-SRPM RPi4 6.12.80 Kernel GBS build. Active scope: baseline, dce.
 set -euo pipefail
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 variant=${1:-}
-case "$variant" in baseline|dce|size) ;; *) echo 'usage: build_on_machine.sh baseline|dce|size' >&2; exit 2;; esac
+case "$variant" in baseline|dce) ;; *) echo 'usage: build_on_machine.sh baseline|dce' >&2; exit 2;; esac
 : "${SRPM:?Set SRPM to the official 6.12.80 source RPM path}"
 : "${GBS_CONF:?Set GBS_CONF to the matched Dec 3 GBS config path}"
 work=${WORK:-"$here/local_runs"}

@@ -1,0 +1,2 @@
+scope,source_rpm,vcs,delivery_rpms,reason,implementation,patch_status,restore_when
+Unified ARMv7l,dali3-adaptor-3.0.0-1.src.rpm,platform/core/uifw/dali-adaptor#d83b5df23341f62d9860d1fd5eff81c8a8f592d9,dali3-adaptor;dali3-adaptor-vulkan,THINLTO_WEAK_EXPORT_ABI_DIFF,source spec: %global _lto_disable 1,PROPOSED_NOT_APPLIED,owner ABI contract and external plugin/SDK consumer checks pass

@@ -6,7 +6,7 @@
 
 | Task | Matched RPi4 evidence | Current build gate |
 |---|---|---|
-| `platform_dali_rpi4/` | `dali3-adaptor` source, 459 dependency NEVRAs, Clang/LLD hashes and controlled Baseline fixed; independent Oz/ThinLTO/Outliner RPM A/B completed | Do not repeat these builds; consumer ABI, EHABI semantics, function and runtime gates remain |
+| `platform_dali_rpi4/` | `dali3-adaptor` source, 459 dependency NEVRAs, Clang/LLD hashes and controlled Baseline fixed; ThinLTO/Outliner A/B completed, Oz archived | Do not repeat builds or schedule Oz; ThinLTO consumer ABI, Outliner EHABI, function and runtime gates remain |
 | `rpi4_kernel/` | linux-rpi SRPM/spec/source, Dec 3 `.config`, `zImage` and `Module.symvers` hashes pinned; ARM32 ThinLTO excluded by Kconfig | Actual source checkout, final argv/toolchain binaries, module/KMI and build root needed |
 | `platform_gstreamer/` | 409/409 dependency NEVR matched ThinLTO A/B **already completed** | Do not rebuild it; only new justified single-variable Candidates after ABI review |
 | `platform_chromium/` | Source commit and installed RPM version pinned | Actual GN/link argv, response files, toolchain and dependency root needed |

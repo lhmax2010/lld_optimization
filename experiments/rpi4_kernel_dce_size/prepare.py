@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create minimal independent Kernel 6.12.80 GBS spec candidates."""
+"""Create the pinned Kernel 6.12.80 DCE-only GBS spec candidate."""
 import argparse
 import difflib
 import hashlib
@@ -9,8 +9,6 @@ SPEC_SHA256 = 'bc39a41bdf0def353a4d5ba2ffcb6eb6eb3200b4c665db2638bd26c0a7925812'
 ANCHOR = '    ./scripts/kconfig/merge_config.sh -m -O build/${target} ${BASE_CONFIG} ${EXTRA_FRAGMENTS}\n'
 CHANGES = {
     'dce': '    ./scripts/config --file build/${target}/.config --enable LD_DEAD_CODE_DATA_ELIMINATION\n',
-    'size': ('    ./scripts/config --file build/${target}/.config '
-             '--disable CC_OPTIMIZE_FOR_PERFORMANCE --enable CC_OPTIMIZE_FOR_SIZE\n'),
 }
 
 
