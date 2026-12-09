@@ -1,0 +1,11 @@
+{
+  "actual_kernel_build": "NOT_TESTED",
+  "checks": {
+    "config_drift": "REVIEW_REQUIRED",
+    "symvers_drift": "REVIEW_REQUIRED",
+    "synthetic_positive": "ARTIFACTS_PRECHECK_PASS"
+  },
+  "fixture_kind": "synthetic config, symvers, RPM and module data with a non-Kernel ELF32 ARM parser fixture",
+  "meaning": "Only analyzer behavior; no Kernel DCE size, KMI, boot or runtime inference",
+  "script_sha256": "c4175994baf1d1ffeaa3b402366e4a9cf8d92f05141154448fe421e21fde310d"
+}
