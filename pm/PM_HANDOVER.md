@@ -14,15 +14,16 @@
 ## 最新决策和当前任务
 
 1. 以 RPi4 Baseline QuickBuild 1247737、Unified `20261203.094314`、Base `20261203.022926` 为当前匹配输入。代表组件优先为 Dali3 adaptor、GStreamer、Chromium、CoreCLR 和 RPi4 Kernel 6.12.80；TV 使用相应组件家族但版本可能不同。LWE、Bluetooth、EFL 不作为主要产品代表。
-2. Dali3 官方 SRPM/spec 已校验；原有 `-Os`、function/data sections、GC、`--as-needed` 和局部 visibility 已保留。**GBS Baseline 已构建成功**，459 个依赖 NEVRA、实际 Clang/LLD 路径和二进制哈希已固定；主 RPM 911,608 B，核心 ELF 2,205,408 B，见[Baseline 报告](../experiments/dali3_multiopt_2026_12_09/REPORT.md)。ThinLTO、Visibility、Machine Outliner、Oz 四个独立 spec 差分已准备，Candidate 优化收益仍 NOT_TESTED。原始 RPM、构建根及完整日志只留当前 workspace，不推送公开 GitHub。
-3. RPi4 Kernel 源码、spec、`.config`、`zImage` 和 `Module.symvers` 已由匹配快照 SRPM/RPM 固定。该 ARM32 源码未选择 Clang LTO 所需的 Kconfig 架构能力，Kernel ThinLTO 为 BLOCKED，不强行加旗标。基于原 spec 的 DCE 和 Size 独立 Kconfig 差分已生成，见[Kernel 候选](../experiments/rpi4_kernel_dce_size/REPORT.md)；实际构建、linker script/KMI/启动门禁均 NOT_TESTED。
+2. Dali3 官方 SRPM/spec 已校验；原有 `-Os`、function/data sections、GC、`--as-needed` 和局部 visibility 已保留。**GBS Baseline 已构建成功**，459 个依赖 NEVRA、实际 Clang/LLD 路径和二进制哈希已固定；主 RPM 911,608 B，核心 ELF 2,205,408 B，见[Baseline 报告](../experiments/dali3_multiopt_2026_12_09/REPORT.md)。ThinLTO、Visibility、Machine Outliner、Oz 四个独立 spec 差分已准备；完整 RPM Candidate 因新的系统认证弹窗未完成而 BLOCKED，未发生 Candidate 编译。单对象 Outliner 实验有真实数据但不能替代包级结果。原始 RPM、构建根及完整日志只留当前 workspace，不推送公开 GitHub。
+3. RPi4 Kernel 源码、spec、`.config`、`zImage` 和 `Module.symvers` 已由匹配快照 SRPM/RPM 固定。该 ARM32 源码未选择 Clang LTO 所需的 Kconfig 架构能力，Kernel ThinLTO 为 BLOCKED，不强行加旗标。基于原 spec 的 DCE 和 Size 独立 Kconfig 差分及[高容量机器构建入口](../experiments/rpi4_kernel_dce_size/build_on_machine.sh)已生成；脚本仅过语法和输入门禁，实际构建、linker script/KMI/启动门禁均 NOT_TESTED。
 4. GStreamer 不重复 ThinLTO A/B。一次使用真实 Core 链接输入的 `--exclude-libs=ALL` 单变量重链已完成：Baseline replay 与原 ELF SHA 完全一致，Candidate 也字节一致，体积/动态符号收益为 0，故该 Core 链接不推广此选项。RPM 和运行时未测。见[重链报告](../experiments/gstreamer_visibility_relink/REPORT.md)。
-5. GStreamer Core 的一个真实 Thumb-2 对象做了硬件除法单变量重放：代码节 −118 B，32 位除法 helper 重定位 39→0。对象级构建有效，但 CPU ISA、整包与运行时收益仍未验证，不能全局启用。见[对象实验](../experiments/gstreamer_hwdiv_object/REPORT.md)。GFM 和 Compiler-RT/Libunwind 保持既有停止条件。
+5. GStreamer Core 的一个真实 Thumb-2 对象做了硬件除法单变量重放：代码节 −118 B，32 位除法 helper 重定位 39→0。Dali3 一个真实 C++ 对象启用 Machine Outliner 后代码节 −1,300 B、EHABI +720 B、分配节合计 −344 B、产生 180 个 helper 和 370 个代码引用。这些是对象级证据，未验证 CPU ISA、最终链接、ABI、异常语义或运行收益；不能全局启用。见[硬件除法](../experiments/gstreamer_hwdiv_object/REPORT.md)与[Outliner](../experiments/dali3_multiopt_2026_12_09/OBJECT_OUTLINER_REPORT.md)。GFM 和 Compiler-RT/Libunwind 保持既有停止条件。
 6. RELR 正式分支评审与 Safe ICF EHABI 正确性评审独立推进，未获评审/产品授权前不全局启用。
 
 ## 阻塞与准入
 
 - 当前工作机 30 GiB RAM，2026-12-09 构建前约 18 GiB available，4 GiB swap 基本占满；GBS 设 `--threads=1`、Dali spec `jobs=2`。大型 Kernel、Chromium、CoreCLR 构建转交有资源预算的内网机器；不要求当前主机 SSH 控制。
+- Dali3 Candidate 需要新的图形化管理员认证以重用隔离 GBS 根。两次认证请求均未完成；待认证进程已精确终止，Baseline 不受影响。下次认证后使用已准备的单会话顺序构建，不重复 Baseline。
 - 高性能机器仍需实际工作路径、可访问的已匹配 Base/Unified 仓库、Clang/LLD 二进制哈希及构建资源限额。可执行的 RPi4 Guide 在 [构建目录](../build_guides/tv_optimization/README.md)；合成脚本自测不算实际构建。
 - Dali/Kernel 的 ABI、EHABI、功能、安全、模块及运行时门禁分别执行。没有真机数据的静态体积变化不得写成 PSS 或性能收益。本轮不连接设备、不刷机、不启动 QuickBuild。
 
