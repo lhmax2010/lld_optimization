@@ -1,0 +1,21 @@
+{
+  "original_sha256": "2a68af171e97ad7f74797361a76aa85b28a64313cc560684addeab22dc2418a0",
+  "baseline_replay_sha256": "6e58c1868d253a77c2e872535228b78dbb1ddbbcdef80f5acf663899d0e2e11d",
+  "candidate_sha256": "af46a2e89a1f57e914b9e82263c391f2d82e9585acba20b9263c4a553d1e7856",
+  "baseline_replay_changed_sections": [
+    ".GCC.command.line"
+  ],
+  "compiler_sha256": "a4503090eb8ae65bf9a26778cfb38d962b2ce719c79ed5385a888940835cf92a",
+  "baseline": {
+    "object_bytes": 5989060,
+    "code_bytes": 161116,
+    "allocated_bytes": 247572,
+    "arm_exidx_bytes": 6176
+  },
+  "oz": {
+    "object_bytes": 4830864,
+    "code_bytes": 108934,
+    "allocated_bytes": 197028,
+    "arm_exidx_bytes": 11160
+  }
+}
