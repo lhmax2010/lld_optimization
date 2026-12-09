@@ -24,7 +24,7 @@ command -v bwrap >/dev/null && command -v gbs >/dev/null || {
 if [[ ! -f "$work/source-repo.path" ]]; then
   # Constrain gbp's hardcoded /var/tmp scratch to this experiment directory.
   (cd "$work/import" && \
-    bwrap --unshare-user --uid 0 --gid 0 --ro-bind / / \
+    bwrap --unshare-user --uid 0 --gid 0 --unshare-net --ro-bind / / \
       --bind "$work" "$work" --bind "$work/tmp" /tmp \
       --bind "$work/tmp" /var/tmp --dev /dev --proc /proc \
       --chdir "$work/import" \
