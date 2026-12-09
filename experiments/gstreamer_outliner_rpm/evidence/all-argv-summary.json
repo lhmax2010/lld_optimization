@@ -1,0 +1,18 @@
+{
+  "baseline_clang_compile_count": 1304,
+  "baseline_lld_link_count": 231,
+  "baseline_only_compile_count": 0,
+  "candidate_clang_compile_count": 1304,
+  "candidate_compile_with_exact_one_moutline": 1304,
+  "candidate_lld_link_count": 231,
+  "candidate_only_compile_count": 0,
+  "example_different_compile_outputs": [],
+  "example_different_link_outputs": [
+    "sanitycheckc.exe",
+    "sanitycheckcpp.exe"
+  ],
+  "paired_compile_count": 1304,
+  "paired_compile_other_argv_differences": 0,
+  "paired_link_argv_differences": 2,
+  "paired_link_count": 162
+}

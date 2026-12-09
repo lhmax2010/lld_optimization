@@ -1,0 +1,12 @@
+{
+  "baseline": {
+    "elf_checked": 157,
+    "parse_failures": [],
+    "warnings": []
+  },
+  "candidate": {
+    "elf_checked": 157,
+    "parse_failures": [],
+    "warnings": []
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "baseline_only": 0,
+  "candidate_only": 0,
+  "core_link_duration_ms": {
+    "baseline": 295,
+    "candidate": 80
+  },
+  "groups": {
+    "all": {
+      "baseline_duration_ms_median": 190,
+      "baseline_duration_ms_sum": 824356,
+      "candidate_duration_ms_median": 171,
+      "candidate_duration_ms_sum": 373223,
+      "count": 1545
+    },
+    "linked_shared_libraries": {
+      "baseline_duration_ms_median": 45,
+      "baseline_duration_ms_sum": 11192,
+      "candidate_duration_ms_median": 45,
+      "candidate_duration_ms_sum": 9399,
+      "count": 149
+    },
+    "objects": {
+      "baseline_duration_ms_median": 199.0,
+      "baseline_duration_ms_sum": 739647,
+      "candidate_duration_ms_median": 176.0,
+      "candidate_duration_ms_sum": 303564,
+      "count": 1304
+    }
+  },
+  "limits": "Ninja task durations are observational; cache/I/O and build order differ; sums are not wall time or peak RSS.",
+  "paired_targets": 1545
+}

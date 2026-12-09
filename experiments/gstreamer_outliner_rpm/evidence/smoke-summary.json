@@ -1,0 +1,15 @@
+{
+  "baseline_libc_sha256": "c81b7a9460550c3715e6ffdfd490b1afdb43fa7a4a12244fd1c9833c00d9fe97",
+  "baseline_loader_sha256": "d7039e125c02fc92c2432474ff50c9f5eb487be08bda8013035677b8803bfe63",
+  "baseline_output_sha256": "4f4b7c1ba22a209f2c54b68aaff483955aeea47af96b00c45a156a628573c2e6",
+  "baseline_plugin_list_sha256": "4420bec91da8ae35b303db3d471930d99ed06051d5c007cb1b820ce24e9d2539",
+  "candidate_libc_sha256": "c81b7a9460550c3715e6ffdfd490b1afdb43fa7a4a12244fd1c9833c00d9fe97",
+  "candidate_loader_sha256": "d7039e125c02fc92c2432474ff50c9f5eb487be08bda8013035677b8803bfe63",
+  "candidate_output_sha256": "4f4b7c1ba22a209f2c54b68aaff483955aeea47af96b00c45a156a628573c2e6",
+  "candidate_plugin_list_sha256": "4420bec91da8ae35b303db3d471930d99ed06051d5c007cb1b820ce24e9d2539",
+  "candidate_private_core_sha256": "78de620ba6bf2c131f0eff351c21e56ec9f87cfba7a3a81b60296b0921132d90",
+  "feature_count": 527,
+  "plugin_count": 114,
+  "qemu_pipeline_exit": 0,
+  "scope": "isolated QEMU function smoke; not real ARM performance or full compatibility"
+}

@@ -1,0 +1,10 @@
+{
+  "bytewise_version_need_changes": [
+    "usr/lib/gstreamer-1.0/libgstaudiomixmatrix.so",
+    "usr/lib/libgstcodecparsers-1.0.so.0.2411.0",
+    "usr/lib/libgstrtspserver-1.0.so.0.2411.0"
+  ],
+  "normalization": "compare (needed DSO, version name, flags) multiset; ignore version index/order/offset",
+  "normalized_version_need_differences": [],
+  "paired_elf": 157
+}

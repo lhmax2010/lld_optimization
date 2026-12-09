@@ -1,0 +1,19 @@
+{
+  "baseline_spec_sha256": "d6aae50e9942b67454c87b0700d5d6b1296e5cf8c05e163030ff9403a19d2cf3",
+  "candidate_moutline_count": 1,
+  "candidate_spec_sha256": "d9b467c95dd4293ac9f5b68e5fa972b83854c8a482101dfbcbfdbbb23a21b6ae",
+  "clang_sha256": "a4503090eb8ae65bf9a26778cfb38d962b2ce719c79ed5385a888940835cf92a",
+  "compile_argv_only_moutline": true,
+  "core_final_lld_argv_equal": true,
+  "dependency_nevr_count": [
+    409,
+    409
+  ],
+  "dependency_nevr_equal": true,
+  "dependency_only_baseline": [],
+  "dependency_only_candidate": [],
+  "lld_sha256": "16ca0f9ba691a4cd96e61bed60b3655dad146293b89a58778b61a6f58bf8309d",
+  "non_spec_source_files_compared": 5,
+  "non_spec_source_files_equal": true,
+  "source_base_commit": "dd00d971ecee1ba561e6ae377e3a37273d167092"
+}

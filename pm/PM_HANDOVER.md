@@ -25,6 +25,7 @@
 3. RPi4 Kernel 源码、spec、`.config`、`zImage` 和 `Module.symvers` 已由匹配快照 SRPM/RPM 固定。该 ARM32 源码未选择 Clang LTO 所需的 Kconfig 架构能力，Kernel ThinLTO 为 BLOCKED。DCE 原 spec/差分与固定 SHA 匹配，活跃[高容量机器构建入口](../experiments/rpi4_kernel_dce_size/build_on_machine.sh)只允许 `baseline|dce`；[本地预检](../experiments/rpi4_kernel_dce_size/DCE_PREFLIGHT.md)通过，实际构建、linker script/KMI/启动门禁仍 NOT_TESTED。
 4. GStreamer 不重复 ThinLTO A/B。一次使用真实 Core 链接输入的 `--exclude-libs=ALL` 单变量重链已完成：Baseline replay 与原 ELF SHA 完全一致，Candidate 也字节一致，体积/动态符号收益为 0，故该 Core 链接不推广此选项。RPM 和运行时未测。见[重链报告](../experiments/gstreamer_visibility_relink/REPORT.md)。
 5. GStreamer Core 真实 Thumb-2 对象硬件除法重放：代码节 −118 B、32 位 helper 重定位 39→0；使用原始最终链接 argv 的[独立 Core DSO 重链](../experiments/gstreamer_hwdiv_component/REPORT.md)进一步得到未剥离 ELF −1,640 B、`.text` −744 B，PT_LOAD 虚拟字节总量不变，RELRO 虚拟范围 +736 B。静态 ABI/权限门禁通过，RPM、运行性能及 EHABI 语义未测。已保存一台 RPi4 的四核 `idiva/idivt` 证据，但**不能推定全产品 CPU/ISA 覆盖**，softfp 原 ABI 保持。Machine Outliner 的包级 EHABI/性能门禁仍未关闭；GFM 当前真实对象增长，不做全包扩大。
+6. GStreamer 1.24.11 Machine Outliner 独立 GBS RPM A/B 已完成：409/409 依赖相同，1,304/1,304 编译 argv 仅增加 `-moutline`，157 个配对 ELF 合计 −287,216 B（−2.071%）、`.text` −296,900 B，但主 RPM +18,020 B（+2.243%）、13 个运行 RPM +125,692 B（+2.198%）、EHABI exidx +9,576 B。静态 ABI/安全及隔离 QEMU 基础功能通过，EHABI 语义和真机性能未知。**尺寸目标下包级推广 NO-GO**；见[实际报告](../experiments/gstreamer_outliner_rpm/REPORT.md)。
 6. RELR 正式分支评审与 Safe ICF EHABI 正确性评审独立推进，[审阅交接](../experiments/friday_delivery_2026_12_09/FORMAL_REVIEW_HANDOFF.md)保留原有补丁和回归身份；未获评审/产品授权前不全局启用。
 
 ## 阻塞与准入

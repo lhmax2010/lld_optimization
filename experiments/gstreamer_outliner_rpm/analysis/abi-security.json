@@ -1,0 +1,11 @@
+{
+  "paired_elf": 157,
+  "unpaired": [],
+  "export_differences": [],
+  "needed_differences": [],
+  "soname_differences": [],
+  "segment_flag_differences": [],
+  "dynamic_tag_differences": [],
+  "security_differences": [],
+  "removed_weak_symbol_intra_package_imports": []
+}

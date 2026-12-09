@@ -1,0 +1,15 @@
+{
+  "baseline": {
+    "cpio_bytes": 1947192,
+    "rpm_bytes": 803392,
+    "rpm_compressor_and_vcs": "xz 5T platform/upstream/gstreamer#246a202e6f1d71395e39801862b2784c87965c5a"
+  },
+  "candidate": {
+    "cpio_bytes": 1905752,
+    "rpm_bytes": 821412,
+    "rpm_compressor_and_vcs": "xz 5T platform/upstream/gstreamer#246a202e6f1d71395e39801862b2784c87965c5a"
+  },
+  "rpm_delta": 18020,
+  "scope": "main gstreamer RPM; compression/metadata outcome, not runtime memory",
+  "uncompressed_cpio_delta": -41440
+}

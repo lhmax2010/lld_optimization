@@ -1,0 +1,14 @@
+diff --git a/packaging/gstreamer.spec b/packaging/gstreamer.spec
+index d01abf2..0910fe4 100644
+--- a/packaging/gstreamer.spec
++++ b/packaging/gstreamer.spec
+@@ -531,7 +531,8 @@ export CFLAGS="%{optflags} \
+   -Wno-declaration-after-statement\
+ %endif
+   -D_FORTIFY_SOURCE=2"
+-export CXXFLAGS="$CXXFLAGS -Wno-error"
++export CFLAGS="$CFLAGS -moutline"
++export CXXFLAGS="$CXXFLAGS -Wno-error -moutline"
+ export LDFLAGS="$LDFLAGS -pthread"
+ 
+ meson --auto-features=disabled --prefix=/usr --libdir=%{_libdir} --datadir=%{_datadir} --sysconfdir=%{_hal_sysconfdir} \

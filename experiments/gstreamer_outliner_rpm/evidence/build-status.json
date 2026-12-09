@@ -1,0 +1,24 @@
+{
+  "baseline_resources": {
+    "Elapsed (wall clock) time (h:mm:ss or m:ss)": "45:28.79",
+    "Exit status": "0",
+    "Maximum resident set size (kbytes)": "264232",
+    "System time (seconds)": "274.30",
+    "User time (seconds)": "526.51"
+  },
+  "build_status": "PASS",
+  "candidate_resources": {
+    "Elapsed (wall clock) time (h:mm:ss or m:ss)": "13:59.67",
+    "Exit status": "0",
+    "Maximum resident set size (kbytes)": "265228",
+    "System time (seconds)": "216.95",
+    "User time (seconds)": "434.58"
+  },
+  "first_attempt": "Failed before compilation: new root local/sources unstaged; per-package failure log retained, outer first-attempt log overwritten.",
+  "limits": "Caches and host I/O differed; command max RSS is not a process-tree/linker peak.",
+  "matched_dependency_nevr": 409,
+  "missing_build_id_warnings_baseline": 316,
+  "missing_build_id_warnings_candidate": 316,
+  "rpm_count": 32,
+  "source_packages_succeeded": 1
+}
