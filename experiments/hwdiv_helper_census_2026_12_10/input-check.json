@@ -1,0 +1,16 @@
+{
+  "checked_baseline_paths": {
+    "rootfs": false,
+    "rootfs-extracted": false,
+    "rootfs.img": false,
+    "downloads/tizen-unified-toolchain_20261203.094314_tizen-headed-armv7l.tar.gz": true,
+    "baseline-rootfs-inventory.json.gz": true,
+    "baseline-elf-details.json.gz": true
+  },
+  "inventory_file_entries": 17604,
+  "inventory_elf_details_present": true,
+  "full_extracted_elf_tree_available": false,
+  "gcc_archive_exists": true,
+  "gcc_archive_sha256": "da79f0c5f62aee109eb85fbef8a3881fa38a33bd035d63dc176d223bee8c9fda",
+  "scan_executed": false
+}
