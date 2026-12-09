@@ -1,0 +1,13 @@
+{
+  "scope": "saved sample C++ object from completed Outliner Candidate",
+  "sample_object_sha256": "f638c59daff0be7592aef54ca581ae4e374f5c47d447ea5acccdb211d534bfb3",
+  "helper_symbol_occurrences": 180,
+  "outlined_relocation_types": {
+    "R_ARM_THM_CALL": 352,
+    "R_ARM_THM_JUMP24": 4,
+    "R_ARM_PREL31": 90,
+    "R_ARM_ABS32": 450
+  },
+  "code_call_jump_relocations": 356,
+  "method": "readelf -sW and readelf -rW on the saved sample object; count OUTLINED_FUNCTION_ references by ARM relocation type"
+}

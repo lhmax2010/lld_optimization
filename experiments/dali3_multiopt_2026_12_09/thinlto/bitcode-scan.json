@@ -1,0 +1,11 @@
+{
+  "scope": "bounded build/tizen *.o scan while ThinLTO root was paused before Outliner overwrite",
+  "method": "read first four bytes of each *.o under candidate build/tizen; count magic values",
+  "observed_object_count": 462,
+  "magic_counts": {
+    "4243c0de": 462
+  },
+  "sample_object_sha256": "7e968533a4cb33188316fc3ced8bfbfef64e84bc7651bf004ab81d6f1f058ed4",
+  "sample_magic": "4243c0de",
+  "note": "Full build root was subsequently reused; saved sample object, execve trace and linked ELF remain local."
+}

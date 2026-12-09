@@ -6,7 +6,7 @@
 
 | Task | Matched RPi4 evidence | Current build gate |
 |---|---|---|
-| `platform_dali_rpi4/` | `dali3-adaptor` source commit, installed version, official SRPM and spec hashes pinned | GBS dependency root, actual commands/toolchain and reusable Baseline identity needed |
+| `platform_dali_rpi4/` | `dali3-adaptor` source, 459 dependency NEVRAs, Clang/LLD hashes and controlled Baseline fixed; independent Oz/ThinLTO/Outliner RPM A/B completed | Do not repeat these builds; consumer ABI, EHABI semantics, function and runtime gates remain |
 | `rpi4_kernel/` | linux-rpi SRPM/spec/source, Dec 3 `.config`, `zImage` and `Module.symvers` hashes pinned; ARM32 ThinLTO excluded by Kconfig | Actual source checkout, final argv/toolchain binaries, module/KMI and build root needed |
 | `platform_gstreamer/` | 409/409 dependency NEVR matched ThinLTO A/B **already completed** | Do not rebuild it; only new justified single-variable Candidates after ABI review |
 | `platform_chromium/` | Source commit and installed RPM version pinned | Actual GN/link argv, response files, toolchain and dependency root needed |
@@ -33,4 +33,4 @@ export TV_EXPORT_ROOT=/approved/local/export
 ./collect_results.sh '<same candidate name>'
 ```
 
-`manifest.local.json` is Git-ignored. The selected-evidence collector does not upload; it excludes binaries, source and full logs, and may run only after owner approval. Large artifacts remain on the high-performance machine. Package functionality/ABI/EHABI/security and Kernel boot/module tests remain explicit separate gates. GStreamer historical A/B is reused; RELR/Safe ICF image experiments are not repeated. These Guides passed syntax and a tiny host synthetic runner test, **not** the actual large RPi4 builds.
+`manifest.local.json` is Git-ignored. The selected-evidence collector does not upload; it excludes binaries, source and full logs, and may run only after owner approval. Large artifacts remain on the high-performance machine. Package functionality/ABI/EHABI/security and Kernel boot/module tests remain explicit separate gates. GStreamer historical A/B is reused; RELR/Safe ICF image experiments are not repeated. The shared Guides passed syntax and a tiny host synthetic runner test. A separate controlled GBS workflow has now built the Dali3 Baseline and three independent Candidates; the generic Guide runner itself was not used for those builds. Other large RPi4 Candidates remain unbuilt.
