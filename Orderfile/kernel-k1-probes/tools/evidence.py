@@ -184,12 +184,23 @@ def summarize(receipt):
                 **{key: number(public[key], signed=key == "entry_delta") for key in
                    ("a0_entries", "a1_entries", "entry_delta", "a0_exact_function_starts",
                     "a1_exact_function_starts", "merge_like_count")}}
-    need(receipt["status"] == "PASS", "probe has no PASS receipt")
+    status = receipt["status"]
+    need(status in ("PASS", "PASS_ARTIFACT_CHECKS"), "probe has no successful validation receipt")
+    provenance = receipt.get("provenance", {})
+    limits = {}
+    if status == "PASS_ARTIFACT_CHECKS":
+        need(provenance.get("status") == "INCOMPLETE" and provenance.get("source_reverification") == "UNAVAILABLE" and
+             provenance.get("original_gbs_config") in ("VERIFIED", "NOT_REVERIFIED"), "invalid artifact-only provenance")
+        limits = {"provenance": "INCOMPLETE", "source_reverification": "UNAVAILABLE",
+                  "original_gbs_config": provenance["original_gbs_config"]}
+    else:
+        need(provenance.get("status") != "INCOMPLETE", "incomplete provenance cannot publish a full PASS")
     if scope == "MODULE_LD_R":
         need(public["same_binary"] is True and public["arms"] == 3, "invalid module receipt")
-        return {"scope": scope, "status": "PASS", "same_binary": True, "arms": 3, "runtime_validation": "NOT_EXECUTED"}
+        return {"scope": scope, "status": status, "same_binary": True, "arms": 3,
+                "runtime_validation": "NOT_EXECUTED", **limits}
     need(public["runtime"] == "NOT_LINKED" and public["profraw"] == "NOT_COLLECTED", "invalid temporal receipt")
-    return {"scope": scope, "status": "PASS", "runtime": "NOT_LINKED", "profraw": "NOT_COLLECTED"}
+    return {"scope": scope, "status": status, "runtime": "NOT_LINKED", "profraw": "NOT_COLLECTED", **limits}
 
 
 def main():

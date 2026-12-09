@@ -30,6 +30,8 @@ HEADER = re.compile(r"arm-rpi4-linux-kernel-devel-6\.12\.80-([A-Za-z0-9_.+~]+)\.
 PATH = re.compile(r"/[A-Za-z0-9_./+@-]+")
 RECEIPT = "source-inputs.sha256"
 LEGACY_MANIFEST = "ab2c94465ee5ee336efe83034692f1adbfba50cb45951a4bb0392f500728cc1c"
+RESUME_MANIFEST = "887c391f48c3ac79911cf8d559c2aa5c06d8c32236cef6a2f16996e80ffccdea"
+ANSI_SGR = re.compile(r"\x1b\[[0-9;:]*m")
 PAYLOAD = (
     "guest/environment.sh", "guest/module.sh", "tools/guest_checks.py",
     "fixtures/module-AB.order", "fixtures/module-BA.order",
@@ -51,6 +53,14 @@ def source_identity(source):
          "expected a Linux 6.12.80 source tree with ARM Kbuild")
     commit = out(["git", "--no-replace-objects", "-C", source, "rev-parse", "HEAD"])
     return {"git_head": commit, "kernel_version": VERSION, "makefile_sha256": sha(mk)}
+
+
+def recorded_source_identity(inputs):
+    identity = {key: inputs[key] for key in ("git_head", "kernel_version", "makefile_sha256")}
+    need(identity["kernel_version"] == VERSION and
+         re.fullmatch(r"(?:[a-f0-9]{40}|[a-f0-9]{64})", identity["git_head"]) and
+         re.fullmatch(r"[a-f0-9]{64}", identity["makefile_sha256"]), "invalid recorded Kernel source identity")
+    return identity
 
 
 def sdk_identity(path, expected):
@@ -206,7 +216,11 @@ def confirm_completed(root, work, mode, repo, manifest):
     # The frozen integrity runner did not record the exit code before archiving.
     need(manifest == LEGACY_MANIFEST and read(root / "STATE.json") == {"mode": mode, "status": "FAILED"},
          "no completed GBS checkpoint for this probe")
-    lines = (work / "gbs.log").read_text(errors="replace").splitlines()
+    raw = (work / "gbs.log").read_bytes()
+    need(hashlib.sha256(raw).hexdigest() == receipt["gbs_log_sha256"], "original GBS log changed during validation")
+    normalized = ANSI_SGR.sub("", raw.decode("utf-8", errors="replace"))
+    need("\x1b" not in normalized, "non-SGR terminal escape in legacy GBS log")
+    lines = normalized.splitlines()
     summaries = [i for i, line in enumerate(lines) if line == "info: *** Build Status Summary ***"]
     need(len(summaries) == 1, "missing or ambiguous legacy GBS success summary")
     head, tail = lines[:summaries[0]], lines[summaries[0] + 1:]
@@ -224,19 +238,37 @@ def finish(args, root, profile, cfg, sdk, identity):
     work = root / "k1-probe"
     inputs = read(work / "INPUTS.json")
     manifest = inputs["delivery_manifest_sha256"]
-    need(manifest in (LEGACY_MANIFEST, sha(PACKAGE / "SHA256SUMS")), "unrecognized probe delivery manifest")
+    need(manifest in (LEGACY_MANIFEST, RESUME_MANIFEST, sha(PACKAGE / "SHA256SUMS")),
+         "unrecognized probe delivery manifest")
     dist = dist_name(profile)
     package = "orderfile-k1-" + args.mode
     nvr = f"{package}-{VERSION}-0"
     repo = root / "local/repos" / dist / ARCH / "RPMS"
     completion = confirm_completed(root, work, args.mode, repo, manifest)
+    need(inputs == read(work / "INPUTS.json"), "original build inputs changed during validation")
     packaging = work / "source/packaging"
     inventory = inputs["sources"]
-    need(all(inputs[key] == value for key, value in identity.items()) and inputs["sdk"] == sdk and
-         inputs["gbs_config_sha256"] == sha(cfg) and inputs["effective_gbs_config_sha256"] == sha(work / "gbs.conf") and
+    status, provenance = "PASS", {}
+    if identity is None:
+        need(args.resume_artifacts_only, "explicit artifact-only resume is required without Kernel source verification")
+        status = "PASS_ARTIFACT_CHECKS"
+        provenance = {"provenance": {"status": "INCOMPLETE", "source_reverification": "UNAVAILABLE",
+                                     "recorded_kernel_identity": recorded_source_identity(inputs),
+                                     "original_gbs_config": "VERIFIED" if cfg else "NOT_REVERIFIED",
+                                     "original_gbs_config_sha256": inputs["gbs_config_sha256"]}}
+    else:
+        need(cfg is not None and all(inputs[key] == value for key, value in identity.items()),
+             "original Kernel source identity or config changed")
+    need(inputs["sdk"] == sdk and re.fullmatch(r"[a-f0-9]{64}", inputs["gbs_config_sha256"]) and
+         (cfg is None or inputs["gbs_config_sha256"] == sha(cfg)) and
+         inputs["effective_gbs_config_sha256"] == sha(work / "gbs.conf") and
          sha(work / "sdk-repo" / (sdk["nevra"] + ".rpm")) == sdk["rpm_sha256"], "original build inputs changed")
     need(tree(packaging) == tree(root / "local/sources" / dist / nvr) == inventory,
          "retained Source inventory changed")
+    for filename, expected in (("INPUTS.json", completion["inputs_sha256"]),
+                               ("gbs.log", completion["gbs_log_sha256"]),
+                               ("k1.spec", inventory["k1.spec"])):
+        compare_old_archive(work, filename, expected)
     candidates = sorted(repo.glob(nvr + ".*.rpm"))
     need(len(candidates) == 1 and candidates[0].name == nvr + "." + ARCH + ".rpm" and
          not candidates[0].is_symlink() and candidates[0].resolve().is_relative_to(root),
@@ -254,9 +286,7 @@ def finish(args, root, profile, cfg, sdk, identity):
         snapshot = result / rpm.name
         shutil.copyfile(rpm, snapshot)
         rpm_sha = sha(snapshot)
-        old_copy = work / "publish" / rpm.name
-        if old_copy.exists():
-            need(not old_copy.is_symlink() and rpm_sha == sha(old_copy), "legacy staged RPM differs from repo RPM")
+        compare_old_archive(work, rpm.name, rpm_sha)
         need(out(["rpm", "-qp", "--qf", "%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}", snapshot]) == nvr + "." + ARCH,
              "unexpected evidence RPM identity")
         extracted = stage_dir / "rpm-payload"
@@ -275,12 +305,32 @@ def finish(args, root, profile, cfg, sdk, identity):
              sha(result / "gbs.log") == completion["gbs_log_sha256"] and
              sha(result / "k1.spec") == inventory["k1.spec"] and sha(rpm) == rpm_sha,
              "original build evidence changed during archiving")
-        write(result / "VALIDATION.json", {"status": "PASS", "mode": args.mode, "sdk_integrity": sdk_receipt,
+        write(result / "VALIDATION.json", {"status": status, "mode": args.mode, "sdk_integrity": sdk_receipt,
                                             "buildconf_sha256": buildconf["sha256"], "buildconf_access": buildconf["method"],
-                                            "rpm_sha256": rpm_sha, "gbs_completion": completion, **checks})
+                                            "rpm_sha256": rpm_sha, "gbs_completion": completion, **provenance, **checks})
         (result / "SHA256SUMS").write_text(sums(tree(result)))
         result.rename(final)
-    return {"status": "PASS", "mode": args.mode, "result": str(final)}
+    return {"status": status, "mode": args.mode, "result": str(final)}
+
+
+def compare_old_archive(work, filename, expected):
+    saved = work / "publish" / filename
+    if saved.exists() or saved.is_symlink():
+        need(not saved.is_symlink() and sha(saved) == expected, f"legacy staged {filename} differs from original evidence")
+
+
+def artifacts_sdk(work, sdk_path, expected):
+    recorded = read(work / "INPUTS.json")["sdk"]
+    need(HEADER.fullmatch(recorded["nevra"]), "invalid recorded SDK RPM identity")
+    retained = work / "sdk-repo" / (recorded["nevra"] + ".rpm")
+    need(not retained.is_symlink() and retained.resolve().is_relative_to(work.resolve()), "unsafe retained SDK RPM path")
+    locked_sha = recorded["rpm_sha256"]
+    need(expected is None or expected == locked_sha, "SDK SHA256 differs from original build")
+    sdk = sdk_identity(retained, locked_sha)
+    need(sdk == recorded, "retained SDK RPM header differs from original build")
+    if sdk_path is not None:
+        need(sha(sdk_path) == locked_sha, "SDK RPM SHA256 mismatch")
+    return sdk
 
 
 @contextmanager
@@ -298,9 +348,10 @@ def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=MODES)
-    for option in ("kernel-src", "gbs-config", "sdk-rpm", "build-root"):
-        parser.add_argument("--" + option, type=Path, required=True)
-    parser.add_argument("--sdk-sha256", required=True)
+    for option in ("kernel-src", "gbs-config", "sdk-rpm"):
+        parser.add_argument("--" + option, type=Path)
+    parser.add_argument("--build-root", type=Path, required=True)
+    parser.add_argument("--sdk-sha256")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--timeout", type=int, default=1800)
     parser.add_argument("--sdk-host-sudo", action="store_true",
@@ -312,21 +363,31 @@ def main():
     operation = parser.add_mutually_exclusive_group()
     operation.add_argument("--plan", action="store_true")
     operation.add_argument("--resume", action="store_true", help="validate an existing successful GBS RPM without building")
+    operation.add_argument("--resume-artifacts-only", action="store_true",
+                           help="validate retained GBS artifacts when Kernel Git identity cannot be reverified")
     args = parser.parse_args()
+    resume = args.resume or args.resume_artifacts_only
+    if args.resume_artifacts_only:
+        if args.kernel_src is not None:
+            parser.error("use --resume to verify an available Kernel worktree")
+    elif not all((args.kernel_src, args.gbs_config, args.sdk_rpm, args.sdk_sha256)):
+        parser.error("--kernel-src, --gbs-config, --sdk-rpm and --sdk-sha256 are required")
     need(os.geteuid() != 0, "run the probe as an ordinary user")
-    if not args.resume:
+    if not resume:
         need(1 <= args.jobs <= (os.cpu_count() or 1) and args.timeout >= 30, "invalid jobs or timeout")
     verify_tree(PACKAGE, PACKAGE / "SHA256SUMS", omit={"SHA256SUMS"})
-    source, cfg, sdk_file = map(checked_path, (args.kernel_src, args.gbs_config, args.sdk_rpm))
-    config_digest = sha(cfg)
+    source, cfg, sdk_file = (checked_path(path) if path is not None else None
+                             for path in (args.kernel_src, args.gbs_config, args.sdk_rpm))
+    config_digest = sha(cfg) if cfg else None
     root = checked_path(args.build_root, exists=False)
-    need(root.parent.is_dir() and not root.is_relative_to(source) and not root.is_relative_to(PACKAGE),
+    need(root.parent.is_dir() and (source is None or not root.is_relative_to(source)) and not root.is_relative_to(PACKAGE),
          "use an independent GBS root under an existing directory")
-    need(root.is_dir() and root.stat().st_uid == os.geteuid() if args.resume else not root.exists(),
+    need(root.is_dir() and root.stat().st_uid == os.geteuid() if resume else not root.exists(),
          "resume requires an existing caller-owned GBS root; fresh builds require a new root")
-    sdk = sdk_identity(sdk_file, args.sdk_sha256)
-    identity = source_identity(source)
-    if not args.resume:
+    if not args.resume_artifacts_only:
+        sdk = sdk_identity(sdk_file, args.sdk_sha256)
+        identity = source_identity(source)
+    if not resume:
         gbs_path = shutil.which("gbs")
         need(gbs_path, "GBS is not installed")
         gbs = checked_path(Path(gbs_path))
@@ -334,18 +395,18 @@ def main():
         with TemporaryDirectory(prefix="k1-probe-plan-", dir=root.parent) as temporary:
             receipt = build(args, Path(temporary), source, cfg, sdk_file, sdk, identity, gbs, plan=True)
     else:
-        tools = ("rpm2cpio", "cpio") if args.resume else ("createrepo_c", "rpm2cpio", "cpio", "pgrep", "timeout")
+        tools = ("rpm2cpio", "cpio") if resume else ("createrepo_c", "rpm2cpio", "cpio", "pgrep", "timeout")
         for tool in tools:
             need(shutil.which(tool), f"host dependency unavailable: {tool}")
         locks = [checked_path(path) for path in args.shared_lock]
         need(len(set(locks)) == len(locks) and all(path.is_file() for path in locks), "invalid shared lock files")
         with locks_in_order(locks):
-            need(sha(cfg) == config_digest, "GBS config changed during preflight")
-            if not args.resume:
+            need(cfg is None or sha(cfg) == config_digest, "GBS config changed during preflight")
+            if not resume:
                 observation = resources([root.parent])
                 root.mkdir(mode=0o700)
             with probe_lock(root):
-                if args.resume:
+                if resume:
                     state = read(root / "STATE.json")
                     need(state["mode"] == args.mode and state["status"] in ("FAILED", "STARTED") and
                          not (root / "result").exists(), "no unpublished probe of the requested mode to resume")
@@ -355,9 +416,13 @@ def main():
                     write(root / "RESOURCE_PREFLIGHT.json", observation)
                     write(root / "STATE.json", {"mode": args.mode, "status": "STARTED"})
                 try:
-                    if args.resume:
+                    if resume:
+                        work = root / "k1-probe"
+                        if args.resume_artifacts_only:
+                            sdk = artifacts_sdk(work, sdk_file, args.sdk_sha256)
+                            identity = None
                         config = ConfigParser(interpolation=None)
-                        with (root / "k1-probe/gbs.conf").open() as stream:
+                        with (work / "gbs.conf").open() as stream:
                             config.read_file(stream)
                         profile = config["general"]["profile"].removeprefix("profile.")
                         need(re.fullmatch(r"[A-Za-z0-9_-]+", profile), "invalid retained GBS profile name")
@@ -367,7 +432,8 @@ def main():
                 except BaseException:
                     write(root / "STATE.json", {"mode": args.mode, "status": "FAILED"})
                     raise
-                write(root / "STATE.json", {"mode": args.mode, "status": "PUBLISHED"})
+                write(root / "STATE.json", {"mode": args.mode,
+                                            "status": "PASS_ARTIFACT_CHECKS" if args.resume_artifacts_only else "PUBLISHED"})
     print(json.dumps(receipt, indent=2, sort_keys=True))
 
 

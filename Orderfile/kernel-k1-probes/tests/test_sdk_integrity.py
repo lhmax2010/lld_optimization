@@ -15,7 +15,9 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from guest_checks import DEFERRED, classify_verify, sdk_digest_rows, verify_sdk, verify_sources
 from sdk_host_check import verify_sdk_on_host
-from build import build, finish, LEGACY_MANIFEST, main
+from build import (artifacts_sdk, build, completion_receipt, confirm_completed, finish,
+                   LEGACY_MANIFEST, main, RESUME_MANIFEST)
+from evidence import summarize
 from sdk_host_check import archive_buildconf
 from support import sha, tree, write
 
@@ -26,6 +28,9 @@ HEADER = ("arm-rpi4-linux-kernel-devel-6.12.80-0.armv7l\n8\n" +
           "".join(path + "\t" + hashlib.sha256(body).hexdigest() + "\n" for path, body in BODIES.items())).encode()
 EXPECTED = sdk_digest_rows(HEADER, SDK)
 DIAGNOSTICS = "".join("..?......    " + path + "\n" for path in BODIES)
+SDK_HEADER = HEADER + "".join(f"{SDK}/{name}\t{'c'*64}\n" for name in
+                              ("Makefile", "Module.symvers", "include/config/auto.conf")).encode()
+SDK_NEVRA = SDK_HEADER.splitlines()[0].decode()
 
 
 def receipt(stdout=DIAGNOSTICS, returncode=1, deferred=None, status="PENDING_HOST"):
@@ -292,10 +297,10 @@ class LegacyResumeTests(unittest.TestCase):
         (evidence / "source-inputs.sha256").write_text(source_list)
         sdk_file = parent / "sdk.rpm"
         sdk_file.write_bytes(b"synthetic SDK")
-        sdk = {"nevra": "fixture", "guest_sdk": SDK, "rpm_sha256": sha(sdk_file),
-               "header_sha256": hashlib.sha256(HEADER).hexdigest(), "recheck_digests": EXPECTED}
+        sdk = {"nevra": SDK_NEVRA, "release": "0", "guest_sdk": SDK, "rpm_sha256": sha(sdk_file),
+               "header_sha256": hashlib.sha256(SDK_HEADER).hexdigest(), "recheck_digests": EXPECTED}
         (work / "sdk-repo").mkdir()
-        shutil.copyfile(sdk_file, work / "sdk-repo/fixture.rpm")
+        shutil.copyfile(sdk_file, work / "sdk-repo" / (SDK_NEVRA + ".rpm"))
         (evidence / "sdk-header.sha256").write_text(sdk["header_sha256"] + "\n")
         (evidence / "sdk-rpm-verify.json").write_text(json.dumps(receipt("", 0, [], "GUEST_COMPLETE")))
         identity = {"git_head": "3"*40, "kernel_version": "6.12.80", "makefile_sha256": "4"*64}
@@ -303,11 +308,13 @@ class LegacyResumeTests(unittest.TestCase):
                                      "gbs_config_sha256": sha(cfg), "delivery_manifest_sha256": LEGACY_MANIFEST,
                                      "sources": inventory})
         write(root / "STATE.json", {"status": "FAILED", "mode": mode})
-        (work / "gbs.log").write_text(f"info: finished building orderfile-k1-{mode}\n"
-                                      "info: *** Build Status Summary ***\n"
-                                      "=== Total succeeded built packages: (1) ===\n"
-                                      "info: generated RPM packages can be found from local repo:\n"
-                                      f"     {repo}\n")
+        (work / "gbs.log").write_text((f"info: finished building orderfile-k1-{mode}\n"
+                                       "info: *** Build Status Summary ***\n"
+                                       "=== Total succeeded built packages: (1) ===\n"
+                                       "info: generated RPM packages can be found from local repo:\n"
+                                       f"     {repo}\n").replace("info: ", "\x1b[32minfo: \x1b[0m"))
+        for file in (work / "gbs.log", work / "INPUTS.json", package / "k1.spec"):
+            shutil.copyfile(file, work / "publish" / file.name)
         argv = ["build.py", mode, "--kernel-src", str(source), "--gbs-config", str(cfg),
                 "--sdk-rpm", str(sdk_file), "--sdk-sha256", sdk["rpm_sha256"], "--build-root", str(root), "--resume"]
         return root, rpm, work, sdk, identity, cfg, evidence, argv
@@ -331,10 +338,130 @@ class LegacyResumeTests(unittest.TestCase):
                 self.assertEqual(result["gbs_completion"]["source"], "FROZEN_INTEGRITY_GBS_SUCCESS_LOG")
                 self.assertEqual(result["rpm_sha256"], sha(rpm))
                 self.assertEqual(result["buildconf_sha256"], sha(root / "result/build.conf"))
+                self.assertEqual((root / "result/gbs.log").read_bytes(), (work / "gbs.log").read_bytes())
+                self.assertEqual(result["gbs_completion"]["gbs_log_sha256"], sha(work / "gbs.log"))
                 self.assertTrue((work / "rpm-payload").is_dir())
 
+    def test_ansi_only_normalizes_sgr_and_keeps_all_legacy_failure_gates(self):
+        with TemporaryDirectory() as folder:
+            root, rpm, work, *_ = self.fixture(Path(folder), "module")
+            path = work / "gbs.log"
+            original = path.read_text()
+            self.assertEqual(confirm_completed(root, work, "module", rpm.parent, LEGACY_MANIFEST)["gbs_log_sha256"], sha(path))
+            for bad in (original + "\x1b[31merror: \x1b[0m failed GBS\n",
+                        original + "\x1b[31m=== Build failed packages: (1) ===\x1b[0m\n",
+                        original.replace("\x1b[32m", "\x1b[2K", 1),
+                        original + "\x1b[32minfo: \x1b[0m*** Build Status Summary ***\n",
+                        original + "\x1b[1m=== Total succeeded built packages: (1) ===\x1b[m\n",
+                        original.replace(str(rpm.parent), "/wrong/repo"),
+                        original.replace("orderfile-k1-module", "orderfile-k1-temporal")):
+                path.write_text(bad)
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    confirm_completed(root, work, "module", rpm.parent, LEGACY_MANIFEST)
+                self.assertEqual(path.read_text(), bad)
+
+    def test_artifacts_only_checks_both_modes_without_source_and_preserves_raw_identity(self):
+        for mode, manifest in (("module", LEGACY_MANIFEST), ("temporal", RESUME_MANIFEST)):
+            with self.subTest(mode=mode), TemporaryDirectory() as folder:
+                root, rpm, work, sdk, identity, cfg, evidence, argv = self.fixture(Path(folder), mode)
+                Path(argv[3]).rmdir()
+                args = ["build.py", mode, "--build-root", str(root), "--resume-artifacts-only"]
+                if manifest == RESUME_MANIFEST:
+                    original = json.loads((work / "INPUTS.json").read_text())
+                    write(work / "INPUTS.json", original | {"delivery_manifest_sha256": manifest})
+                    shutil.copyfile(work / "INPUTS.json", work / "publish/INPUTS.json")
+                    write(work / "GBS_COMPLETE.json", completion_receipt(work, mode))
+                    args.extend(("--gbs-config", str(cfg)))
+                paths = [work / "INPUTS.json", work / "gbs.log", rpm]
+                hashes = [sha(path) for path in paths]
+                public = ({"scope": "MODULE_LD_R", "same_binary": True, "arms": 3} if mode == "module" else
+                          {"scope": "KERNEL_TEMPORAL_COMPILE_ABI", "runtime": "NOT_LINKED", "profraw": "NOT_COLLECTED"})
+                with (patch.object(sys, "argv", args), patch("build.verify_tree"),
+                      patch("build.run", return_value=SimpleNamespace(stdout=SDK_HEADER)),
+                      patch("build.source_identity") as source, patch("build.run_worker") as gbs,
+                      patch("build.out", return_value=rpm.name.removesuffix(".rpm")), patch("build.rpm_extract"),
+                      patch("build.untar", side_effect=lambda archive, dst: shutil.copytree(evidence, dst)),
+                      patch("build.inspect_module", return_value={"public": public}),
+                      patch("build.inspect_temporal", return_value={"public": public}), patch("sys.stdout")):
+                    main()
+                source.assert_not_called()
+                gbs.assert_not_called()
+                result = json.loads((root / "result/VALIDATION.json").read_text())
+                state = json.loads((root / "STATE.json").read_text())
+                self.assertEqual(result["status"], state["status"])
+                self.assertEqual(result["status"], "PASS_ARTIFACT_CHECKS")
+                self.assertEqual(result["provenance"]["recorded_kernel_identity"], identity)
+                self.assertEqual(result["provenance"]["source_reverification"], "UNAVAILABLE")
+                self.assertEqual(result["provenance"]["original_gbs_config"],
+                                 "VERIFIED" if manifest == RESUME_MANIFEST else "NOT_REVERIFIED")
+                self.assertEqual(result["sdk_integrity"]["sdk_rpm_sha256"], sdk["rpm_sha256"])
+                self.assertEqual(result["gbs_completion"]["source"],
+                                 "OBSERVED_GBS_EXIT" if manifest == RESUME_MANIFEST else "FROZEN_INTEGRITY_GBS_SUCCESS_LOG")
+                if manifest == LEGACY_MANIFEST:
+                    self.assertNotIn("exit_code", result["gbs_completion"])
+                    self.assertFalse((work / "GBS_COMPLETE.json").exists())
+                self.assertEqual(hashes, [sha(path) for path in paths])
+                self.assertEqual(hashes[:2], [sha(root / "result" / path.name) for path in paths[:2]])
+                self.assertNotIn(identity["git_head"], json.dumps(summarize(result)))
+                self.assertEqual(summarize(result)["provenance"], "INCOMPLETE")
+                self.assertEqual(summarize(result)["status"], "PASS_ARTIFACT_CHECKS")
+                with self.assertRaisesRegex(ValueError, "incomplete provenance"):
+                    summarize(dict(result, status="PASS"))
+
+    def test_strict_resume_still_rejects_missing_source(self):
+        with TemporaryDirectory() as folder:
+            root, _, _, _, _, _, _, argv = self.fixture(Path(folder), "module")
+            Path(argv[3]).rmdir()
+            with (patch.object(sys, "argv", argv), patch("build.verify_tree"), patch("build.run_worker") as gbs,
+                  self.assertRaises(FileNotFoundError)):
+                main()
+            gbs.assert_not_called()
+            self.assertFalse((root / "result").exists())
+
+    def test_wrong_sdk_is_rejected_before_artifact_publication(self):
+        with TemporaryDirectory() as folder:
+            root, _, work, sdk, *_ = self.fixture(Path(folder), "module")
+            retained = work / "sdk-repo" / (SDK_NEVRA + ".rpm")
+            other = root / "other.rpm"
+            other.write_bytes(b"wrong SDK")
+            with patch("build.run", return_value=SimpleNamespace(stdout=SDK_HEADER)):
+                with self.assertRaisesRegex(ValueError, "SHA256 differs"):
+                    artifacts_sdk(work, None, "0"*64)
+                with self.assertRaisesRegex(ValueError, "SDK RPM SHA256 mismatch"):
+                    artifacts_sdk(work, other, None)
+                self.assertEqual(artifacts_sdk(work, None, None), sdk)
+                retained.write_bytes(b"changed original RPM")
+                with self.assertRaisesRegex(ValueError, "SDK RPM SHA256 mismatch"):
+                    artifacts_sdk(work, None, None)
+            self.assertFalse((root / "result").exists())
+
+    def test_no_input_launcher_selects_only_one_retained_k1b_archive(self):
+        with TemporaryDirectory() as folder:
+            parent = Path(folder)
+            launcher = Path(__file__).resolve().parents[1] / "resume-k1b.sh"
+            shutil.copyfile(launcher, parent / launcher.name)
+            stub = parent / "build-module.sh"
+            stub.write_text("#!/bin/sh\nprintf '%s\\n' \"$@\"\n")
+            stub.chmod(0o700)
+            base = parent / "builds"
+            command = ["bash", str(parent / launcher.name)]
+            env = dict(os.environ, K1_PROBE_BASE=str(base))
+            empty = subprocess.run(command, env=env, capture_output=True, text=True)
+            self.assertNotEqual(empty.returncode, 0)
+            self.assertIn("found 0", empty.stderr)
+            root, *_ = self.fixture(base / "attempt", "module")
+            self.fixture(base / "temporal-attempt", "temporal")
+            success = subprocess.run(command, env=env, capture_output=True, text=True, check=True)
+            self.assertEqual(success.stdout.splitlines(), ["--build-root", str(root), "--resume-artifacts-only",
+                                                          "--sdk-host-sudo", "--host-archive-sudo"])
+            self.fixture(base / "second-attempt", "module")
+            ambiguous = subprocess.run(command, env=env, capture_output=True, text=True)
+            self.assertNotEqual(ambiguous.returncode, 0)
+            self.assertIn("found 2", ambiguous.stderr)
+
     def test_failed_gbs_or_changed_rpm_source_and_receipts_leave_no_publication(self):
-        for defect in ("failed-log", "wrong-mode", "rpm", "source", "completion", "guest-source", "validator"):
+        for defect in ("failed-log", "wrong-mode", "rpm", "source", "completion", "guest-source", "validator",
+                       "changed-success-log", "changed-original-inputs", "changed-config"):
             with self.subTest(defect=defect), TemporaryDirectory() as folder:
                 root, rpm, work, sdk, identity, cfg, evidence, _ = self.fixture(Path(folder), "module")
                 if defect == "failed-log":
@@ -349,6 +476,12 @@ class LegacyResumeTests(unittest.TestCase):
                     write(work / "GBS_COMPLETE.json", {"exit_code": 1})
                 if defect == "guest-source":
                     (evidence / "source-inputs.sha256").write_text("wrong")
+                if defect == "changed-success-log":
+                    (work / "gbs.log").write_text((work / "gbs.log").read_text() + "extra diagnostic\n")
+                if defect == "changed-original-inputs":
+                    (work / "INPUTS.json").write_text((work / "INPUTS.json").read_text() + "\n")
+                if defect == "changed-config":
+                    (work / "gbs.conf").write_text((work / "gbs.conf").read_text() + "\n")
                 args = SimpleNamespace(mode="module", host_archive_sudo=False, sdk_host_sudo=False)
                 failure = ValueError("ELF validator refused the fixture") if defect == "validator" else None
                 with (patch("build.out", return_value=rpm.name.removesuffix(".rpm")), patch("build.rpm_extract"),

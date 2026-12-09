@@ -17,6 +17,7 @@ fixtures/module/right.c
 fixtures/module/workload.h
 guest/environment.sh
 guest/module.sh
+resume-k1b.sh
 tests/test_probes.py
 tests/test_sdk_integrity.py
 tools/build.py

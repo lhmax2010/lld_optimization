@@ -7,11 +7,11 @@
 ```bash
 BASE="$HOME/orderfile-kernel-k1"
 mkdir -p "$BASE"
-git clone --no-tags --single-branch --branch delivery/kernel-k1-probes-resume \
-  https://github.com/lhmax2010/lld_optimization.git "$BASE/probes-resume"
-git -C "$BASE/probes-resume" config remote.origin.pushurl /dev/null
-git -C "$BASE/probes-resume" rev-parse HEAD
-cd "$BASE/probes-resume/Orderfile/kernel-k1-probes"
+git clone --no-tags --single-branch --branch delivery/kernel-k1-probes-resume-artifacts \
+  https://github.com/lhmax2010/lld_optimization.git "$BASE/probes-resume-artifacts"
+git -C "$BASE/probes-resume-artifacts" config remote.origin.pushurl /dev/null
+git -C "$BASE/probes-resume-artifacts" rev-parse HEAD
+cd "$BASE/probes-resume-artifacts/Orderfile/kernel-k1-probes"
 sha256sum -c SHA256SUMS
 python3 -B -m unittest discover -s tests
 ```
@@ -33,7 +33,7 @@ ARGS=(--kernel-src "$KERNEL_SRC" --gbs-config "$GBS_CFG" \
       --sdk-rpm "$SDK_RPM" --sdk-sha256 "$SDK_SHA256")
 ```
 
-入口读取源码版本、Git HEAD 和 Makefile SHA，使用 SDK RPM 中已准备的 Kbuild 目录编译。SDK 必须为 6.12.80 ARMv7l 的 arm-rpi4-linux-kernel-devel，包含 `Module.symvers`、`Makefile` 和 `include/config/auto.conf`。脚本检查 RPM SHA256、原始 RPM 与 guest 安装 header 的 NEVRA/文件路径/摘要算法/摘要清单和 guest 完整 `rpm -V --nodeps --noscripts`。如果同名 SDK 被仓库选择器换掉，实验失败。源码与 SDK 的对应关系由接收方按既有 K1-A 构建记录确认。入口所需的外部输入为上述源码、配置、SDK 和 SHA256。
+入口读取外部 Kernel 工作树的版本、Git HEAD 和 Makefile SHA，用于身份记录。GBS spec 只传入探针 Source 和 SDK 路径，两个探针通过 `make -C "$sdk"` 使用 SDK RPM 中已准备的 Kbuild 目录编译。SDK 必须为 6.12.80 ARMv7l 的 arm-rpi4-linux-kernel-devel，包含 `Module.symvers`、`Makefile` 和 `include/config/auto.conf`。脚本检查 RPM SHA256、原始 RPM 与 guest 安装 header 的 NEVRA/文件路径/摘要算法/摘要清单和 guest 完整 `rpm -V --nodeps --noscripts`。如果同名 SDK 被仓库选择器换掉，实验失败。源码与 SDK 的对应关系由接收方按既有 K1-A 构建记录确认。上述外部输入适用于正常构建和严格恢复。
 
 ## 独立执行两个实验
 
@@ -63,7 +63,7 @@ GBS 输出 RPM 从该构建根的本地仓库读取，以普通用户完成快�
 
 ### 已成功构建的 K1-B/K1-C 继续验收
 
-构建曾因宿主归档权限在 GBS 成功后退出时，保留原 GBS 根、worker、本地 RPM、日志和输入记录。`--resume` 接收相同源码、配置、SDK RPM 和既有 SDK SHA256。它先验原 GBS 成功回执。对上一版 `8f9c59c2` 的失败归档，改用同一根、同一探针的 GBS 成功日志和现有 RPM 作为准入证据。旧归档目录如已保留 RPM 副本，会要求它与本地仓库的 RPM 字节一致。
+构建曾因宿主归档权限在 GBS 成功后退出时，保留原 GBS 根、worker、本地 RPM、日志和输入记录。`--resume` 接收相同源码、配置、SDK RPM 和既有 SDK SHA256，并重新核查外部工作树身份。原 GBS 成功回执按原始哈希复验。对 `8f9c59c2` 没有退出码回执的失败归档，使用同一根、同一探针的 GBS 成功日志和现有 RPM 作为准入证据。解析 GBS 2.0.1 日志时仅在内存移除 ANSI SGR，归档和 SHA256 使用原始字节。旧归档中的 RPM、日志、`INPUTS.json` 和 spec 副本如存在，均要求字节与对应证据一致。`3cc73e4a` 的 manifest 和完成回执继续兼容。
 
 通过准入后，入口重新检查已锁定的输入、SDK、Source、ELF 和完整 Validator，并在临时目录完成归档后发布 `result/`。`--resume` 不启动 GBS，也不重新编译。以下命令分别用于已成功生成 RPM 的探针。
 
@@ -79,6 +79,20 @@ read -r -p '已有 K1-C 的原 GBS 构建根: ' K1C_ROOT
 ```
 
 两项 sudo 权限按各自实际获准的范围传入。具备直接读取权限时可省略对应选项。有既定构建锁时继续提供相同的 `--shared-lock`。失败时保留原根，并检查 `STATE.json` 和 `k1-probe/gbs.log`。成功后的 `result/VALIDATION.json` 记录 `gbs_completion`、`rpm_sha256`、`buildconf_sha256` 及 `sdk_integrity`。未完成 GBS 或缺失证据 RPM 的根需要通过上节命令在独立的新根构建。
+
+### 外部 Kernel 工作树无法复验时
+
+`--resume-artifacts-only` 复用 `INPUTS.json`、原 GBS 配置的有效副本 `k1-probe/gbs.conf` 和构建时保留的 SDK RPM 副本，核验其锁定 SHA256 和 SDK header。若给出 `--gbs-config`，同时验证原配置 SHA256。省略时保留原 SHA256，标记 `NOT_REVERIFIED`。该模式仍复验 GBS 完成证据、Source、SDK、ELF、Map、EHABI 和 buildconf，并运行完整 Validator。工件全部通过时只发布 `PASS_ARTIFACT_CHECKS`，并记录 `provenance.status=INCOMPLETE`、`source_reverification=UNAVAILABLE` 以及原始 Kernel Git、版本和 Makefile SHA256。原日志、RPM 和输入清单保留原字节，两种恢复模式都不会启动 GBS。
+
+对于第三次 K1-B 的归档错误，已获准非交互 sudo 只读检查时可直接运行下面的命令。入口在 `$HOME/orderfile-kernel-k1` 下最多两层查找唯一保留了旧归档 RPM 副本的未发布 K1-B 根，发现零个或多个时停止。若既定锁需要显式传入，仍通过 `--shared-lock` 沿用。
+
+```bash
+receipt=$(./resume-k1b.sh) &&
+  result=$(python3 -c 'import json, sys; print(json.load(sys.stdin)["result"])' <<< "$receipt") &&
+  ./extract-summary.sh --input "$result"
+```
+
+已知精确构建根时，可直接用 `./build-module.sh --build-root "$K1B_ROOT" --resume-artifacts-only --sdk-host-sudo --host-archive-sudo`。K1-C 的工件恢复使用 `build-temporal-probe.sh` 和它自己的原构建根。脱敏摘要保留 `PASS_ARTIFACT_CHECKS` 及证据缺失标记，原始 Git、SHA256 和环境证据留在私有归档。
 
 | 入口 | 实验内容 | 验收范围 |
 |---|---|---|
