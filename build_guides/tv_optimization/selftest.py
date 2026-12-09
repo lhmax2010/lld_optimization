@@ -24,7 +24,8 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 product = case / 'synthetic-product-manifest.txt'
 product.write_text(json.dumps({'product_id': 'SYNTHETIC TEST ONLY',
-    'image_sha256': '0' * 64, 'package_manifest_sha256': '1' * 64,
+    'platform_kind': 'rpi4-headed', 'image_sha256': '0' * 64,
+    'package_manifest_sha256': '1' * 64,
     'selected_packages': [{'package_name': 'synthetic',
                            'manifest_line_sha256': '2' * 64}]}) + '\n')
 lock = case / 'synthetic-dependency-lock.txt'
@@ -34,6 +35,7 @@ base = ['/usr/bin/gcc', '-O1', '-fPIC', '-shared', '{source_dir}/tiny.c',
         '-o', '{output_dir}/libtiny.so']
 (task / 'manifest.json').write_text(json.dumps({
     'source_vcs_commit': commit, 'source_archive_sha256': None,
+    'platform_kind': 'rpi4-headed', 'reference_image_sha256': '0' * 64,
     'allowed_variants': ['one_define']}) + '\n')
 (task / 'manifest.local.json').write_text(json.dumps({
     'source_dir': str(source), 'source_commit': commit,
@@ -78,6 +80,14 @@ for label, change in (
                               env=trial_env, text=True, capture_output=True)
     assert rejected.returncode != 0 and 'BLOCKED:' in rejected.stderr, (label, rejected)
 manifest_path.write_text(json.dumps(frozen, indent=2) + '\n')
+static_path = task / 'manifest.json'
+static = json.loads(static_path.read_text())
+static['reference_image_sha256'] = 'f' * 64
+static_path.write_text(json.dumps(static) + '\n')
+wrong_image = subprocess.run([sys.executable, runner, str(task), 'prepare'],
+                             env=env | {'TV_BUILD_ROOT': str(case / 'negative-image')},
+                             text=True, capture_output=True)
+assert wrong_image.returncode and 'reference RPi4 image SHA-256 mismatch' in wrong_image.stderr
 print('PASS synthetic prepare/shared-baseline/candidate/analyze/collect', case)
-print('PASS negative package/config/candidate-delta admission checks')
+print('PASS negative package/config/candidate-delta/RPi4-image admission checks')
 print('This test uses host GCC and a two-line fixture; it is not a TV build.')

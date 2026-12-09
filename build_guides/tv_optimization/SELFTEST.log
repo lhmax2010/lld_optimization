@@ -1,9 +1,9 @@
-Cloning into '/home/linhao/lss/LLD_Optimization/lld_optimization_publish/build_guides/tv_optimization/local-output/runner-selftest-lmq2j_am/work/task/baseline/source'...
+Cloning into '/home/linhao/lss/LLD_Optimization/lld_optimization_publish/build_guides/tv_optimization/local-output/runner-selftest-jstvm4kp/work/task/baseline/source'...
 done.
-HEAD is now at 46331ab fixture
-Cloning into '/home/linhao/lss/LLD_Optimization/lld_optimization_publish/build_guides/tv_optimization/local-output/runner-selftest-lmq2j_am/work/task/candidate_one_define/source'...
+HEAD is now at b48fb96 fixture
+Cloning into '/home/linhao/lss/LLD_Optimization/lld_optimization_publish/build_guides/tv_optimization/local-output/runner-selftest-jstvm4kp/work/task/candidate_one_define/source'...
 done.
-HEAD is now at 46331ab fixture
-PASS synthetic prepare/shared-baseline/candidate/analyze/collect /home/linhao/lss/LLD_Optimization/lld_optimization_publish/build_guides/tv_optimization/local-output/runner-selftest-lmq2j_am
-PASS negative package/config/candidate-delta admission checks
+HEAD is now at b48fb96 fixture
+PASS synthetic prepare/shared-baseline/candidate/analyze/collect /home/linhao/lss/LLD_Optimization/lld_optimization_publish/build_guides/tv_optimization/local-output/runner-selftest-jstvm4kp
+PASS negative package/config/candidate-delta/RPi4-image admission checks
 This test uses host GCC and a two-line fixture; it is not a TV build.

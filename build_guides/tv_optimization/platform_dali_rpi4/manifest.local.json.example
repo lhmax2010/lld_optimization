@@ -1,0 +1,45 @@
+{
+  "source_dir": null,
+  "source_commit": "d83b5df23341f62d9860d1fd5eff81c8a8f592d9",
+  "source_vcs_confirmed_by_owner": false,
+  "source_archive": null,
+  "product_manifest": "../rpi4_admission/reference-identity.json",
+  "product_manifest_sha256": "3f838e2ccc3d644adb03c8f530aeb50a339ee012d8b48e40309b0f6898b3b392",
+  "dependency_lock": null,
+  "dependency_lock_sha256": null,
+  "toolchain": {
+    "clang": {
+      "path": null,
+      "sha256": null
+    },
+    "lld": {
+      "path": null,
+      "sha256": null
+    },
+    "readelf": {
+      "path": null,
+      "sha256": null
+    }
+  },
+  "minimum_free_gib": 40,
+  "baseline_argv": null,
+  "variants": {
+    "thinlto": {
+      "argv": null,
+      "candidate_only_tokens": [],
+      "candidate_patch": null,
+      "candidate_patch_sha256": null
+    }
+  },
+  "elf_relpaths": null,
+  "rpm_relpaths": null,
+  "source_archive_sha256": null,
+  "product_package_line_sha256": "c5d133497ccc3dbb97086e75ea439c28e96649c809b3b9904c3b2770f8f170d3",
+  "build_config_files": [
+    {
+      "path": null,
+      "sha256": "0e90dc833e28318f9fb65e142c4df23208d894c7bd7c0e87816f57a6821a30c3"
+    }
+  ],
+  "binary_relpaths": []
+}

@@ -1,10 +1,10 @@
 {
   "source_dir": null,
-  "source_commit": null,
+  "source_commit": "e47fb9089139ad9a99b80282424fa21636ce535f",
   "source_vcs_confirmed_by_owner": false,
   "source_archive": null,
-  "product_manifest": null,
-  "product_manifest_sha256": null,
+  "product_manifest": "../rpi4_admission/reference-identity.json",
+  "product_manifest_sha256": "3f838e2ccc3d644adb03c8f530aeb50a339ee012d8b48e40309b0f6898b3b392",
   "dependency_lock": null,
   "dependency_lock_sha256": null,
   "toolchain": {
@@ -34,7 +34,7 @@
   "elf_relpaths": null,
   "rpm_relpaths": null,
   "source_archive_sha256": null,
-  "product_package_line_sha256": null,
+  "product_package_line_sha256": "215df9426344e034c9c80e2d3994c09c7d17d36b78fde5a78a0449b5868b439c",
   "build_config_files": [
     {
       "path": null,

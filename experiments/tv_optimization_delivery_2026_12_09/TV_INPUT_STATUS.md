@@ -1,13 +1,13 @@
-# TV Platform / Kernel build-input admission
+# Development input status versus future TV integration
 
-This public table contains only non-sensitive status. Exact TV build ID, RPM NEVR, internal depot paths, source files and product binaries remain in the owner's approved environment. A bounded read-only board check established installed component families and running Kernel release; it did **not** establish a reproducible compiler/linker build.
+The current optimization Baseline is **RPi4 headed 1247737**, with Base `20261203.022926` and Unified `20261203.094314`. `build_guides/tv_optimization/rpi4_admission/reference-identity.json` binds its verified archive hash and selected installed package versions. The actual TV product is used only to select important component families; its private source/config/toolchain is not required now.
 
-| Target | TV installed / running | TV source version mapping | Frozen config and dependency lock | Clang/LLD/final argv | Build Guide |
-|---|---|---|---|---|---|
-| Dali2 adaptor | Installed; workload mapping UNKNOWN | Installed RPM identity local; immutable checkout **UNKNOWN** | Spec, feature flags, SDK/plugin set **UNKNOWN** | **UNKNOWN** | `platform_dali2/`, BLOCKED until private contract |
-| Kernel 6.12.60 | Running release confirmed | Private RPM source-revision tag local; Git mirror commit **UNKNOWN** | `.config`, modules, boot image, KMI **UNKNOWN** | **UNKNOWN** | `tv_kernel/`, BLOCKED until private contract |
-| GStreamer | Installed; active pipeline UNKNOWN | Installed RPM identity local; immutable checkout **UNKNOWN** | Meson/spec, plugins, SIMD, dependency lock **UNKNOWN** | **UNKNOWN** | `platform_gstreamer/`, BLOCKED until private contract |
-| Chromium | Installed; active Web workload UNKNOWN | Installed RPM identity local; immutable checkout **UNKNOWN** | GN/spec, response files, dependency lock **UNKNOWN** | **UNKNOWN** | `platform_chromium/`, BLOCKED until private contract |
-| CoreCLR / JIT | Installed; managed workload UNKNOWN | Installed RPM identity local; immutable checkout **UNKNOWN** | Build flags, archives, dependency lock **UNKNOWN** | **UNKNOWN** | `platform_coreclr/`, BLOCKED until private contract |
+| RPi4 development target | Installed version / source commit | Reusable input | Remaining package-level admission | Status |
+|---|---|---|---|---|
+| Dali adaptor | 3.0.0-1 / `d83b5df...` | Baseline image ELF; official matching SRPM and spec checksums verified | GBS dependency lock, final compiler/linker argv, toolchain hashes, controlled Baseline build | SOURCE PASS; BUILD pending |
+| RPi4 Kernel | 6.12.80 / `42aeefac...` | Official Dec 3 development/boot RPM checksums, `.config`, `zImage`, `Module.symvers` and compiler-version metadata verified | Source checkout, actual Clang/LLD binary hashes, full build argv/root and module/KMI acceptance | INPUT PACKAGE PASS; BUILD pending |
+| GStreamer | 1.24.11-42 / `246a202e...` | Matched 409/409 dependency A/B RPMs, bitcode/backend, command logs, source archive and GBS config | Weak export ABI owner review and real-device workload; no need to rebuild prior pair | BUILT; product validation pending |
+| Chromium | 1.1.144-1 / `ddd10094...` | Baseline image ELF and source revision | GN final argv/response files, build root, actual ThinLTO state and baseline artifact provenance | PARTIAL |
+| CoreCLR | 10.0.10-0 / `e47fb908...` | Baseline image ELF and source revision | Exact build root/argv, archive/ABI contract and fixed workload | PARTIAL |
 
-The five guides enforce one TV-matched Baseline and independent Candidate directories. Their public manifests retain prior headed-image hashes only under `historical_reference_*`; actual TV source and package hashes belong in untracked private `manifest.local.json`. The product-admission summary must bind the exact installed package line and image checksum before a build. The kernel also requires source/config/boot image identities. A Guide is ready for an owner to fill, **not** proof that the product build is ready or an optimization has passed.
+**Future TV integration:** after TV LLD adaptation, obtain TV version/source/config/toolchain/loader identities and rerun matched product validation. The TV board confirms installation of the corresponding families but provided no trustworthy runtime performance or PSS measurement. RPi4 results must never be relabeled as TV product gains.

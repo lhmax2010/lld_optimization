@@ -1,6 +1,9 @@
+RPi4 reference identity JSON/SHA: PASS 3f838e2ccc3d644adb03c8f530aeb50a339ee012d8b48e40309b0f6898b3b392
 Python syntax: PASS
-platform_dali2: JSON/shell PASS; missing private contract BLOCKED as designed; 8 reviewed variant names
-tv_kernel: JSON/shell PASS; missing private contract BLOCKED as designed; 7 reviewed variant names
-platform_gstreamer: JSON/shell PASS; missing private contract BLOCKED as designed; 7 reviewed variant names
-platform_chromium: JSON/shell PASS; missing private contract BLOCKED as designed; 8 reviewed variant names
-platform_coreclr: JSON/shell PASS; missing private contract BLOCKED as designed; 8 reviewed variant names
+platform_dali_rpi4: syntax/identity PASS, missing private build contract BLOCKED as designed
+rpi4_kernel: syntax/identity PASS, missing private build contract BLOCKED as designed
+platform_gstreamer: syntax/identity PASS, missing private build contract BLOCKED as designed
+platform_chromium: syntax/identity PASS, missing private build contract BLOCKED as designed
+platform_coreclr: syntax/identity PASS, missing private build contract BLOCKED as designed
+platform_dali2: syntax/identity PASS, missing private build contract BLOCKED as designed
+tv_kernel: syntax/identity PASS, missing private build contract BLOCKED as designed

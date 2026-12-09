@@ -1,0 +1,30 @@
+{
+  "task": "platform_dali_rpi4",
+  "status": "RPI4_DEVELOPMENT_INPUTS_PARTIAL",
+  "reference_image": "RPi4 headed ARMv7l Baseline 1247737",
+  "source_package": "dali3-adaptor-3.0.0-1.src.rpm",
+  "source_vcs": "platform/core/uifw/dali-adaptor",
+  "source_vcs_commit": "d83b5df23341f62d9860d1fd5eff81c8a8f592d9",
+  "source_archive_sha256": "a0a4d21721b77f4115091f8d3bd4c6488403055e81124565068d59e07b14376a",
+  "product_package_prefix": "dali3-adaptor",
+  "reference_build_dependency_nevr_count": null,
+  "allowed_variants": [
+    "thinlto",
+    "outliner",
+    "global_function_merging",
+    "wpd",
+    "size_oz",
+    "hardware_divide",
+    "visibility",
+    "dso_dependency"
+  ],
+  "evidence": "Official Unified 20261203.094314 source Primary checksum, downloaded SRPM header and saved Baseline source manifest agree on Dali3 3.0.0-1 and source commit. Source/spec identities are fixed; exact Baseline linker argv, dependency lock and toolchain binary hashes remain to be recovered.",
+  "historical_reference_source_package": null,
+  "historical_reference_source_vcs": null,
+  "historical_reference_source_vcs_commit": null,
+  "historical_reference_source_archive_sha256": null,
+  "product_family": "Tizen 10 TV ARMv7l; exact product identity remains private",
+  "platform_kind": "rpi4-headed",
+  "reference_image_sha256": "3a47ea9c7ea05c3f9756ecd265694996a04cc52e23e269c1f0ff93f46c536207",
+  "required_build_config_sha256": "0e90dc833e28318f9fb65e142c4df23208d894c7bd7c0e87816f57a6821a30c3"
+}

@@ -1,5 +1,7 @@
 # Delivery Matrix — Batch 01
 
+**Research positioning update (2026-12-09):** current optimization builds, experimental images and device figures below belong to the Tizen headed **RPi4 development platform**. TV Tizen is the future target product after its LLD adaptation. TV installation evidence selects representative component families but imposes no current TV-source/config prerequisite and provides no TV optimization benefit. Formal merge and product-default statuses below are unchanged.
+
 | Work item | Verified local artifact | Formal review | Merged | Scoped enable | Product default | Blocking owner action |
 |---|---|---|---|---|---|---|
 | Guarded RELR ARM32LE | Six-file `tizen_base` port, independent build/regression and guard test (see Task A result) | Local package prepared; external review **not submitted** | NO | Previous QB experimental image only; no current product authorization | NO | LLD review, loader/OTA/security/functional signoff, matched production conditions; retain explicit opt-out and rollback. |

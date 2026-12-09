@@ -1,6 +1,6 @@
-# LLVM/LLD 22.1.8 source capability and TV experiment boundary
+# LLVM/LLD 22.1.8 source capability for RPi4 development and future TV integration
 
-Bounded local source review used the independently checked Tizen LLVM `tizen_base` checkout at `d690b3a182db27ea100b574c5b31c352ffc90aef` from the prior formal RELR task. These are **compiler capabilities**, not evidence that the private TV packages or Kernel were built with them. No TV product file, internal VCS path or build configuration is published here.
+Bounded local source review used the independently checked Tizen LLVM `tizen_base` checkout at `d690b3a182db27ea100b574c5b31c352ffc90aef` from the prior formal RELR task. These are **compiler capabilities**, not evidence that the RPi4 package or Kernel actually enabled them. RPi4 is the current development platform; TV product integration follows later. No TV product file, internal VCS path or build configuration is published here.
 
 | Technique | Source evidence | TV candidate and guard |
 |---|---|---|
@@ -11,7 +11,7 @@ Bounded local source review used the independently checked Tizen LLVM `tizen_bas
 | `-Oz` | `llvm/lib/Passes/PassBuilderPipelines.cpp` contains Oz-specific pipeline choices (e.g. lines 688–690 and 1569–1571). | One original-level-versus-Oz Candidate per package or eligible Kernel subset, never mixed with ThinLTO/Outliner; check code residency and CPU. |
 | ARM hardware divide | `llvm/lib/Target/ARM/ARMFeatures.td:127-134` separates Thumb `hwdiv` from ARM `hwdiv-arm`; prior fixed IR test changed helper calls to `sdiv`/`udiv` under `+hwdiv`. | TV CPU/SoC support set and actual hotspot must be established before Dali2/media/Kernel A/B. A board's single CPU does not justify a platform-wide ISA baseline. |
 | Symbol visibility / DSO pruning | Existing ELF/ABI inventory is a diagnostic starting point, not an export or dynamic-load closure proof. | Dali2/Chromium/GStreamer/CoreCLR owner must enumerate SDK, `dlsym`, plugin, constructor and implicit dependency contracts before changing one link setting. |
-| Kernel ThinLTO / DCE / CodeGen | Generic Clang/LLD support exists; this checkout does not contain the private TV Kernel tree or frozen `.config`. | Source/Kconfig/linker-script/module/KMI admission remains BLOCKED. Do not translate a user-space flag directly into a Kernel candidate. |
+| Kernel ThinLTO / DCE / CodeGen | Generic Clang/LLD support exists. The RPi4 linux-rpi source revision and exact Dec 3 `.config`/`zImage`/`Module.symvers` hashes are now known. Baseline config has `CONFIG_LTO_NONE=y` and DCE capability but DCE disabled. | Actual source Kconfig eligibility, final argv/toolchain binaries, linker script and module/KMI admission remain pending. TV Kernel inputs are future integration, not a current prerequisite. Do not translate a user-space flag directly into a Kernel candidate. |
 | Guarded RELR / Safe ICF | The separate formal RELR port passed 2,557 standard LLD tests; the independent ARM EHABI ICF correctness fix passed 2,559 standard tests. | Reuse headed-image evidence. Neither formal patch is product-integrated, and post-EHABI-fix TV ICF gain remains UNKNOWN. No ordinary package rebuild is needed here. |
 
 No source capability alone is a real TV optimization result. Each Candidate in the public Guides has a separate build root and must pass source/config/toolchain identity, final command, ABI/EHABI, functional/security, build-resource and real TV workload gates.

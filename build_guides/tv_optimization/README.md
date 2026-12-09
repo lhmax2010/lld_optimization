@@ -1,46 +1,36 @@
-# TV Platform and Kernel build handoff (UNVALIDATED on internal machine)
+# TV-directed LLVM/LLD research on RPi4 Tizen
 
-These guides package **fail-closed execution scaffolding**. They do not include company source, credentials, full build roots, private product identity or files. A bounded read-only TV board check confirms the **component families** and Linux 6.12.60, but does not provide a matched source/config/toolchain build contract. The TV image is accessible only on the intranet machine: run [`product_admission/collect_identity.py`](product_admission/README.md) there first, using the owner-provided image/checksum and installed-package manifest. The internal owner then supplies an untracked `manifest.local.json` with the exact product package-entry hash, source checkout, frozen build config/spec, dependency lock, compiler binaries and real build argv. No large build was run by these guides on this workstation.
+**Target product:** future TV Tizen LLD adaptation. **Development and validation platform now:** Tizen headed ARMv7l RPi4 Baseline 1247737, Unified `20261203.094314`, Base `20261203.022926`. TV product installation evidence selects representative component families; it is **not** a build or benefit gate for these RPi4 experiments. No TV source, TV Kernel `.config` or internal TV build root is required. Do not report RPi4 results as TV product savings.
 
-## Tasks and order
+## Executable tasks and priority
 
-| Task | Why it exists | Current gate |
+| Task | Matched RPi4 evidence | Current build gate |
 |---|---|---|
-| `platform_dali2/` | Actual TV UI stack installed; older Dali3 evidence is a different component. | Exact private Dali2 source, export/plugin ABI, TV UI workload and toolchain. |
-| `tv_kernel/` | TV board reports Linux 6.12.60. | Kernel source+commit, frozen `.config`, boot/module inventory, actual recipe and toolchain. **Build scripts refuse to run until supplied.** |
-| `platform_gstreamer/` | Actual TV media stack installed; earlier GStreamer A/B was a different package revision. | TV pipeline, exact private source/config/dependencies and plugin ABI. |
-| `platform_chromium/` | Actual TV Web runtime installed; headed-image RELR/ICF coverage gap is historical. | TV GN/final link argv, actual ThinLTO state, reproducible source/deps and web workload. |
-| `platform_coreclr/` | Actual TV .NET runtime installed; headed-image CoreCLR/JIT evidence is historical. | TV source/config/dependencies, managed workload and ABI owner. |
+| `platform_dali_rpi4/` | `dali3-adaptor` source commit, installed version, official SRPM and spec hashes pinned | GBS dependency root, actual commands/toolchain and reusable Baseline identity needed |
+| `rpi4_kernel/` | linux-rpi source, Dec 3 `.config`, `zImage` and `Module.symvers` hashes pinned | Actual source checkout, final argv/toolchain binaries, module/KMI and build root needed |
+| `platform_gstreamer/` | 409/409 dependency NEVR matched ThinLTO A/B **already completed** | Do not rebuild it; only new justified single-variable Candidates after ABI review |
+| `platform_chromium/` | Source commit and installed RPM version pinned | Actual GN/link argv, response files, toolchain and dependency root needed |
+| `platform_coreclr/` | Source commit and installed RPM version pinned | Actual package build commands, dependency root and ABI owner needed |
 
-Each task has its own README, `manifest.json`, `manifest.local.json.example`, `prepare.sh`, `build_baseline.sh`, `build_candidate.sh`, `analyze.sh`, `collect_results.sh`, and `REPORT_TEMPLATE.md`. `lib/runner.py` is shared. A single Baseline checkout/build output is reused across independently named Candidate variants; every Candidate has a separate checkout/output and an explicit one-variable argv token or patch. The runner records hashes, exact argv, elapsed wall time and `/usr/bin/time -v` resource logs. Failed attempts and full outputs remain under `TV_BUILD_ROOT`; an existing failed result is never overwritten. To resume a successful step, rerun the same script. To retry a failed step, inspect and use a new isolated root.
+`rpi4_admission/reference-identity.json` binds this public RPi4 snapshot and selected package versions. The `product_manifest` key in the shared runner is retained for compatibility but points to this **development-platform** identity. The `platform_dali2/`, `tv_kernel/` and `product_admission/` directories are retained only for **future TV integration**; they are not current build prerequisites.
 
-## Internal machine invocation
+Each current task has a static manifest, an untracked local manifest example, prepare/baseline/candidate/analyze/collect wrappers and a result template. The shared runner checks source commit, platform image, exact package entry, frozen config/spec, dependency lock and Clang/LLD hashes. One Baseline is shared by isolated Candidate source/output trees; Candidate argv may differ only by the declared single-variable tokens or a hash-pinned one-variable patch. Jobs, optional user-scope memory bound, full logs and build resources are recorded. The runner does not synthesize missing package build commands.
 
 ```sh
 git pull --ff-only origin main
-cd build_guides/tv_optimization/platform_dali2
+cd build_guides/tv_optimization/platform_dali_rpi4
 cp manifest.local.json.example manifest.local.json
-# Fill only with verified internal paths/hashes and real build argv. Keep this file untracked.
+# Fill remaining paths, hashes and full argv from the exact RPi4 package build.
 export TV_BUILD_ROOT=/approved/isolated/build/root
-export TV_BUILD_JOBS=8
-export TV_MEMORY_MAX_MIB=16384   # optional; requires a working systemd --user scope
+export TV_BUILD_JOBS=4
 ./prepare.sh
 ./build_baseline.sh
-./build_candidate.sh '<reviewed candidate name>'
-./analyze.sh '<reviewed candidate name>'
-# After owner review of report/log excerpts only:
+./build_candidate.sh '<one reviewed candidate name>'
+./analyze.sh '<same candidate name>'
+# Only after review of selected evidence:
 export TV_EXPORT_APPROVED=1
 export TV_EXPORT_ROOT=/approved/local/export
-./collect_results.sh '<reviewed candidate name>'
+./collect_results.sh '<same candidate name>'
 ```
 
-`manifest.local.json` is ignored by Git. Do not place credentials in argv or a checked-in manifest; use the internal approved credential mechanism. `collect_results.sh` produces a **local** selected-evidence archive and never uploads or pushes it. It excludes source, build roots, ELF/RPM files and full logs. The owner reviews its content before authorizing synchronization. Full binary artifacts stay on the internal machine; hashes and `analysis-<candidate>.csv` can be shared only if authorized.
-
-## Boundary and acceptance
-
-- `prepare.sh` rejects missing/mismatched TV product manifest, exact installed-package entry, source commit, frozen build config/spec, clean Git checkout, toolchain hashes, dependency lock or declared Candidate delta. This prevents an old headed source from silently becoming a TV product baseline. Kernel admission also binds the product config SHA-256 to the declared build input.
-- Build commands in `manifest.local.json` are owner-provided **argv arrays from the actual package/kernel recipe**, not guesses by this report. `{source_dir}`, `{output_dir}` and `{jobs}` are the only substitutions. Baseline and Candidate argv must be identical after removing the reviewed Candidate-only token list; alternatively use a SHA-pinned one-variable patch with unchanged argv.
-- `analyze.sh` compares only explicitly listed ELF/RPM/boot-binary relative paths and records file bytes, `.text`, `.rodata`, `.data.rel.ro`, EHABI, dynamic relocation sections and summed PT_LOAD file bytes for ELF. ABI, C++ exception, kernel boot/module, safety and real TV workload tests remain separate gates; the CSV never asserts PASS for them.
-- `TV_MEMORY_MAX_MIB` uses a transient user `systemd-run` scope. If it is unavailable, either run without this optional hard limit under a separately approved resource boundary or stop; the script does not change host services or cgroups.
-
-Local syntax/fail-closed precheck: `python3 -m py_compile lib/runner.py`, `bash -n */*.sh`, and `TV_BUILD_ROOT=/tmp/example ./platform_coreclr/prepare.sh` should return BLOCKED while `manifest.local.json` is absent. These are **not** build validations.
+`manifest.local.json` is Git-ignored. The selected-evidence collector does not upload; it excludes binaries, source and full logs, and may run only after owner approval. Large artifacts remain on the high-performance machine. Package functionality/ABI/EHABI/security and Kernel boot/module tests remain explicit separate gates. GStreamer historical A/B is reused; RELR/Safe ICF image experiments are not repeated. These Guides passed syntax and a tiny host synthetic runner test, **not** the actual large RPi4 builds.

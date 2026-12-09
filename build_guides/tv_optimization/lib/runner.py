@@ -33,6 +33,11 @@ def digest(path):
     return h.hexdigest()
 
 
+def task_input_path(value):
+    path = Path(value)
+    return path if path.is_absolute() else (TASK / path).resolve()
+
+
 def command(argv, cwd=None, stdout=None):
     if not isinstance(argv, list) or not argv or not all(isinstance(x, str) for x in argv):
         die('invalid argv; use an explicit JSON string array')
@@ -62,7 +67,7 @@ def load():
         die('record at least one actual build config/spec and its SHA-256')
     if not isinstance(local['binary_relpaths'], list):
         die('binary_relpaths must be a list (empty for packages without boot artifacts)')
-    if TASK.name == 'tv_kernel' and not local['binary_relpaths']:
+    if static.get('kind') == 'kernel' and not local['binary_relpaths']:
         die('record the actual compressed kernel/boot artifact in binary_relpaths')
     if not re.fullmatch(r'[0-9a-fA-F]{64}', str(local['product_package_line_sha256'])):
         die('product_package_line_sha256 must bind an exact selected package entry')
@@ -112,7 +117,7 @@ def verify(static, local):
     lock = Path(local['dependency_lock'])
     if not lock.is_file() or digest(lock) != local.get('dependency_lock_sha256'):
         die('dependency lock identity mismatch')
-    product = Path(local['product_manifest'])
+    product = task_input_path(local['product_manifest'])
     if not product.is_file() or digest(product) != local['product_manifest_sha256']:
         die('actual TV product manifest identity mismatch')
     try:
@@ -121,7 +126,13 @@ def verify(static, local):
         die('product manifest must be the approved product-admission JSON summary')
     if (not tv.get('product_id') or len(tv.get('image_sha256', '')) != 64 or
             not tv.get('package_manifest_sha256')):
-        die('TV product identity summary is incomplete')
+        die('development-platform identity summary is incomplete')
+    expected_platform = static.get('platform_kind', 'tv-product')
+    if tv.get('platform_kind', 'tv-product') != expected_platform:
+        die('identity summary belongs to a different development platform')
+    reference_image = static.get('reference_image_sha256')
+    if reference_image and tv['image_sha256'] != reference_image:
+        die('reference RPi4 image SHA-256 mismatch')
     prefix = static.get('product_package_prefix')
     package_entries = tv.get('selected_packages', [])
     if not any((not prefix or p.get('package_name', '').startswith(prefix)) and
@@ -132,11 +143,14 @@ def verify(static, local):
         path = Path(item['path'])
         if not path.is_file() or digest(path) != item['sha256']:
             die(f'build config/spec identity mismatch: {path.name}')
-    if TASK.name == 'tv_kernel' and (not tv.get('kernel_image_sha256') or
+    required_config = static.get('required_build_config_sha256')
+    if required_config and required_config not in {x['sha256'] for x in local['build_config_files']}:
+        die('declared build configuration does not include the reviewed source spec')
+    if static.get('kind') == 'kernel' and (not tv.get('kernel_image_sha256') or
             not tv.get('kernel_config_sha256') or
             tv.get('kernel_source_commit') != local['source_commit']):
-        die('actual TV kernel image/config/source identities are incomplete or mismatched')
-    if (TASK.name == 'tv_kernel' and
+        die('kernel image/config/source identities are incomplete or mismatched')
+    if (static.get('kind') == 'kernel' and
             tv['kernel_config_sha256'] not in {x['sha256'] for x in local['build_config_files']}):
         die('frozen kernel config hash is not among the declared build inputs')
     if local.get('source_archive'):

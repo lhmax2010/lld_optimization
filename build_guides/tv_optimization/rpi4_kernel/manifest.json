@@ -1,0 +1,27 @@
+{
+  "task": "rpi4_kernel",
+  "status": "RPI4_KERNEL_SOURCE_CONFIG_VERIFIED_BUILD_PENDING",
+  "reference_image": "RPi4 headed ARMv7l Baseline 1247737",
+  "source_package": null,
+  "source_vcs": "platform/kernel/linux-rpi",
+  "source_vcs_commit": "42aeefac58edeb081aff440f0b60be71cbe49755",
+  "source_archive_sha256": null,
+  "product_package_prefix": "linux-kernel-perf",
+  "reference_build_dependency_nevr_count": null,
+  "allowed_variants": [
+    "thinlto",
+    "dead_code",
+    "function_sections",
+    "outliner",
+    "size_os_oz",
+    "hardware_divide",
+    "codegen"
+  ],
+  "evidence": "Official Unified 20261203.094314 devel/boot RPMs match repository checksums and source VCS. Extracted .config, zImage and Module.symvers hashes are pinned; exact build argv and Kconfig ThinLTO support still require source/build evidence.",
+  "product_family": "Tizen 10 TV ARMv7l; exact product identity remains private",
+  "observed_kernel_release": "6.12.80-arm-rpi4-v7l",
+  "platform_kind": "rpi4-headed",
+  "kind": "kernel",
+  "reference_image_sha256": "3a47ea9c7ea05c3f9756ecd265694996a04cc52e23e269c1f0ff93f46c536207",
+  "required_build_config_sha256": "688e66c3d0c2e31c09fb563d9905420475319787c4d6764cd7b7e210a4f6d33c"
+}

@@ -1,25 +1,21 @@
-# TV Platform + Kernel LLVM/LLD 研发阶段汇报（2026-12-09）
+# TV Tizen LLVM/LLD 研发阶段汇报（定位修正版，2026-12-09）
 
-## 中文简报
+## 中文
 
-**已完成的实际交付：** Guarded RELR 六文件补丁已移植到当前 `tizen_base` 并在独立 LLD 22.1.8 构建中通过 2,557 项标准测试；ARM EHABI ICF 正确性补丁已与默认启用策略分离，6 项重点用例及 2,559 项标准测试通过；ThinLTO 默认关闭的平台配置补丁可在当前 QB 配置 master 干净应用，已有 16/16 宏展开验证。三者是**本地可评审材料**，尚未正式合入、未获准产品默认启用。
+**研发定位：** TV Tizen 是最终产品目标。当前 TV 镜像尚未完成 LLD 适配，因此代码、RPM、镜像和真机优化验证使用 **Tizen headed RPi4**。TV 产品只帮助选取代表性组件；当前不要求 TV 私有源码、Kernel 配置或构建根。现选 RPi4 Dali3（代表 TV Dali2 UI 家族）、GStreamer、Chromium、CoreCLR 和 RPi4 Kernel。任何 RPi4 收益都不是 TV 产品收益。
 
-**已量化但有边界的实验结果：** 在 headed ARMv7l 实验镜像配对中，RELR 新增覆盖 1,329 个 ELF，配对 ELF 总大小 −6,783,840 B、动态重定位节 −6,918,456 B；下载压缩包反而 +117,941 B，且 Base 输入存在漂移。旧 Safe ICF 镜像 `.text` 合计 −2,613,884 B，但该镜像早于 EHABI 正确性修复。GStreamer 1.24.11 ThinLTO 包级 A/B 的 157 个 ELF 合计 −107,556 B、主 RPM +3,304 B，存在一个弱导出差异待组件 owner 处理。早期 RPi4 geocoding 库映射 PSS −65.03% 为局部实测，不代表整机或 TV 产品收益。
+**正式交付进度：** Guarded RELR 的独立 `tizen_base` 移植通过 2,557 项标准 LLD 测试；独立 ARM EHABI ICF 正确性修复通过 2,559 项标准测试。ThinLTO 默认关闭配置已准备评审。三项均未正式合入或获准产品默认启用。
 
-**真实 TV 产品核验：** 有界只读检查确认 Tizen 10 TV/ARMv7l、4 KiB 页面、Kernel 6.12.60，以及 Chromium、CoreCLR、GStreamer、Dali2 已安装。设备当时 degraded 且负载异常，因此未取得可信的 TV 性能、PSS 或业务热点数据；产品版本与 headed 实验镜像不同，历史收益不能直接归因于 TV。
+**已量化结果：** RPi4 实验镜像 RELR 新增覆盖 1,329 个 ELF、配对 ELF 总大小 −6,783,840 B、重定位节 −6,918,456 B；压缩下载包 +117,941 B，且 Base 输入存在漂移。旧 Safe ICF RPi4 镜像 `.text` 合计 −2,613,884 B，但早于 EHABI 修复。已完成的 GStreamer 1.24.11 ThinLTO 包级 A/B 使用 409/409 匹配依赖，157 个 ELF 总和 −107,556 B、主 RPM +3,304 B，弱符号差异待 ABI 评审。HarfBuzz、RE2 等结果继续作为各自受控实验的有效证据。尚无 TV 产品实测优化收益。
 
-**研发覆盖：** 15 项技术均形成证据等级、代表对象与下一门槛；其中 ARM 硬件除法、Global Function Merging、LLVM Runtime、Visibility/DSO 和 Kernel 优化均保留了可复核的机会或停止条件，没有虚构体积/性能收益。主要 TV 候选调整为 Dali2、Kernel 6.12.60、GStreamer、Chromium/Web 和 CoreCLR。LWE、Bluetooth、EFL、Dali3 不作为 TV 代表对象。
+**本轮输入收敛与下一步：** 已从匹配 Unified 仓库校验 Dali3 的 SRPM/spec，以及 RPi4 Kernel 的 `.config`、`zImage`、`Module.symvers`；Kernel Baseline 为 `CONFIG_LTO_NONE=y`，DCE 具备能力但未启用。实际 GBS/Kernel 最终 argv、工具链二进制哈希和可复用构建根仍需核实，尚无新增 Candidate 收益。复用既有 GStreamer A/B；按统一 Baseline、独立 Candidate 逐项验证，大编译迁移至获准高性能机器。Kernel 启动/模块、功能、安全、ABI/EHABI、性能和内存各设独立门槛。TV LLD 适配完成后另行进行版本映射与产品验收。
 
-**内网并行准备：** 已提供 Dali2、Kernel、GStreamer、Chromium、CoreCLR 的统一 Baseline／独立多 Candidate Guide，含实际包条目与配置哈希验证、构建、分析和获准证据收集脚本；小型合成流程与语法预检是本地工具验证。内网大型构建尚未执行，Guide 标记 UNVALIDATED。当前主机没有实际 TV 镜像、完整源码和 Kernel `.config` 输入，TV 产品 A/B 结果为 BLOCKED。
+## English
 
-**下一决策：** LLD/QB owner 评审三份独立补丁；TV owner 提供确切产品镜像清单、Dali2/Kernel 源码与配置、内部构建环境和业务测试入口；再执行同源同依赖单变量构建与 TV 功能、ABI、异常、安全、内存和性能验收。任何 Guide 或静态差值都不等于产品 No-Regression PASS。
+**Positioning:** TV Tizen remains the target product. The present development and validation platform is **Tizen headed RPi4**, because the TV image has not yet completed LLD adaptation. TV installation evidence selects representative component families; private TV source/config is not a prerequisite for current RPi4 experiments. Dali3 represents the UI framework family used as Dali2 in TV, alongside GStreamer, Chromium, CoreCLR and the RPi4 Kernel. No RPi4 result is labeled a TV product gain.
 
-## English executive summary
+**Formal readiness:** The independent Guarded RELR `tizen_base` port passed 2,557 standard LLD tests; the separate ARM EHABI ICF correctness change passed 2,559. Default-off ThinLTO platform configuration is prepared for owner review. None is formally merged or product-enabled.
 
-**Delivered local review material:** The six-file Guarded RELR change was ported to current formal `tizen_base`; an independent LLD 22.1.8 build passed 2,557 standard tests. The ARM EHABI ICF correctness fix was separated from the Safe ICF default policy and passed six focused and 2,559 standard tests. The default-off ThinLTO platform configuration applies cleanly to the current QB configuration master, with 16/16 prior macro checks. None has been formally merged or approved as a product default.
+**Measured scope:** In experimental RPi4 images, RELR covered 1,329 additional ELF and reduced paired ELF bytes by 6,783,840 and relocation bytes by 6,918,456; the compressed download grew 117,941 bytes with Base drift. The old Safe ICF image reduced aggregate `.text` by 2,613,884 bytes before the EHABI fix. A matched-dependency GStreamer ThinLTO component A/B reduced 157 paired ELF by 107,556 bytes while its main RPM grew 3,304 bytes and one weak export changed. Other controlled RPM studies remain valid in their original scope. TV product optimization benefit is not measured.
 
-**Measured results, with scope:** In paired headed ARMv7l experimental images, Guarded RELR reached 1,329 additional ELF files and reduced total paired ELF bytes by 6,783,840 B and relocation-section bytes by 6,918,456 B; the download archive was 117,941 B larger, and Base inputs drifted. The old Safe ICF image reduced aggregate `.text` by 2,613,884 B **before** the EHABI fix. A GStreamer 1.24.11 component ThinLTO A/B reduced 157 paired ELF by 107,556 B in total while the main RPM grew 3,304 B and one weak export changed. Earlier RPi4 geocoding mapped-library PSS fell 65.03% in a local pilot; it is not a TV or system-wide result.
-
-**Actual TV admission and next lane:** A bounded read-only check confirmed Tizen 10 TV/ARMv7l, 4 KiB pages, Kernel 6.12.60 and installed Chromium, CoreCLR, GStreamer and Dali2. The device was degraded and heavily loaded, so no reliable TV performance, PSS or workload exposure was measured. Fifteen techniques retain explicit evidence levels and stop gates. Dali2, Kernel, GStreamer, Chromium and CoreCLR are the representative targets. Internal-machine guides support one frozen Baseline and isolated single-variable Candidates with local identity checks and selected-evidence export. They passed only syntax and a tiny synthetic host test; no large internal build or actual TV A/B has run. Matched TV source/config/toolchain contracts remain blocked.
-
-**Decision request:** Obtain LLD/QB owner review of the independent changes and an authorized TV product/kernel identity, then run component and device ABI, exception, security, functional, memory and performance gates. Do not promote experimental image size or a build Guide to product acceptance.
+**Input progress and next work:** Matching Unified source RPM/spec for Dali3 and `.config`/`zImage`/`Module.symvers` for the RPi4 Kernel were checksum-verified. The Kernel Baseline uses `CONFIG_LTO_NONE=y`; dead-code elimination capability exists but is disabled. No new Candidate build or gain is claimed. Preserve the completed GStreamer pair, recover exact build argv/toolchain binary identities and dependency roots, then run one shared Baseline with isolated one-variable Candidates on an authorized high-performance machine. ABI, EHABI, Kernel boot/modules, security, function and real workload performance/memory are separate gates; TV integration follows a later LLD-adapted product image.

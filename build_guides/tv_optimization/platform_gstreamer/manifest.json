@@ -1,11 +1,11 @@
 {
   "task": "platform_gstreamer",
-  "status": "UNVALIDATED_ACTUAL_TV_BUILD",
-  "reference_image": "Tizen headed ARMv7l 1247737 / Unified 20261203.094314 / Base 20261203.022926",
-  "source_package": null,
-  "source_vcs": null,
-  "source_vcs_commit": null,
-  "source_archive_sha256": null,
+  "status": "RPI4_DEVELOPMENT_INPUTS_PARTIAL",
+  "reference_image": "RPi4 headed ARMv7l Baseline 1247737",
+  "source_package": "gstreamer-1.24.11-42.src.rpm",
+  "source_vcs": "platform/upstream/gstreamer",
+  "source_vcs_commit": "246a202e6f1d71395e39801862b2784c87965c5a",
+  "source_archive_sha256": "883b66c63534fd4861af215df921c7526ccda669f091c7e3b480259bfb74c16a",
   "product_package_prefix": "gstreamer",
   "reference_build_dependency_nevr_count": 409,
   "allowed_variants": [
@@ -22,5 +22,7 @@
   "historical_reference_source_vcs": "platform/upstream/gstreamer",
   "historical_reference_source_vcs_commit": "246a202e6f1d71395e39801862b2784c87965c5a",
   "historical_reference_source_archive_sha256": "883b66c63534fd4861af215df921c7526ccda669f091c7e3b480259bfb74c16a",
-  "product_family": "Tizen 10 TV ARMv7l; exact product identity remains private"
+  "product_family": "Tizen 10 TV ARMv7l; exact product identity remains private",
+  "platform_kind": "rpi4-headed",
+  "reference_image_sha256": "3a47ea9c7ea05c3f9756ecd265694996a04cc52e23e269c1f0ff93f46c536207"
 }

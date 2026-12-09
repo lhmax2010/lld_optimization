@@ -1,5 +1,7 @@
 # LLVM/LLD Optimization Capability Matrix — 2026-12-09
 
+**Research positioning update:** capability levels and historical A/B below refer to RPi4 Tizen or controlled package experiments unless a row explicitly says otherwise. TV Tizen is the later product-integration target; current RPi4 work does not require private TV source, Kernel config or toolchain inputs. No row demonstrates a TV product benefit.
+
 Evidence levels are **E0** registered idea, **E1** source/configuration or isolated mechanism, **E2** controlled component A/B, **E3** paired image static evidence, **E4** limited real-device observation, and **E5** product acceptance. E3 and E4 are independent; neither implies E5. Numbers below keep their original component, version and measurement scope. “Review-ready” means a local patch and evidence package, not an upstream merge or product approval.
 
 | Capability / LLVM 22.1.8 scope | Tizen evidence and actual result | Level | Delivery status | Owner / next gate |

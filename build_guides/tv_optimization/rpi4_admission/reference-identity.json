@@ -1,0 +1,46 @@
+{
+  "product_id": "RPi4 headed Toolchain Baseline 1247737",
+  "platform_kind": "rpi4-headed",
+  "image_sha256": "3a47ea9c7ea05c3f9756ecd265694996a04cc52e23e269c1f0ff93f46c536207",
+  "package_manifest_sha256": "8482204efd10f1f1055509f4d8c9150ed6f34cc0d7f8d87509abd77304233cad",
+  "package_evidence_kind": "saved baseline/candidate RPM pair CSV plus saved baseline kernel RPM header",
+  "selected_packages": [
+    {
+      "package_name": "chromium-efl.armv7l",
+      "version": "1.1.144-1",
+      "manifest_line_sha256": "62986a4ae253a307c06b2abc7346e6ae0721fe72c4d8030f3ec91e1b0a35618b",
+      "line_format": "name SP version, derived from saved RPM pair CSV"
+    },
+    {
+      "package_name": "coreclr.armv7l",
+      "version": "10.0.10-0",
+      "manifest_line_sha256": "215df9426344e034c9c80e2d3994c09c7d17d36b78fde5a78a0449b5868b439c",
+      "line_format": "name SP version, derived from saved RPM pair CSV"
+    },
+    {
+      "package_name": "dali3-adaptor.armv7l",
+      "version": "3.0.0-1",
+      "manifest_line_sha256": "c5d133497ccc3dbb97086e75ea439c28e96649c809b3b9904c3b2770f8f170d3",
+      "line_format": "name SP version, derived from saved RPM pair CSV"
+    },
+    {
+      "package_name": "gstreamer.armv7l",
+      "version": "1.24.11-42",
+      "manifest_line_sha256": "3e64aa1532c81a39e725cb0f46c213216e8acfd4dd78adce1638c1666799d1c9",
+      "line_format": "name SP version, derived from saved RPM pair CSV"
+    },
+    {
+      "package_name": "linux-kernel-perf.armv7l",
+      "version": "6.12.80-0",
+      "manifest_line_sha256": "c5742794bc58cf9d91eef879b8048651c9cd7d5439ea014aef448f2fad1f25e1",
+      "line_format": "name SP version, verified from saved baseline RPM header",
+      "rpm_sha256": "fe23fb7a2c3ff6a6b64459ac7d401e8bf3fbd486024a58eb34d28b6326e32099"
+    }
+  ],
+  "kernel_source_commit": "42aeefac58edeb081aff440f0b60be71cbe49755",
+  "kernel_image_sha256": "22a69529b673c0e67098c1f55f39a322ff362a06d6d325d2f0cc1bb8734b5596",
+  "kernel_config_sha256": "688e66c3d0c2e31c09fb563d9905420475319787c4d6764cd7b7e210a4f6d33c",
+  "warning": "Public RPi4 development reference, not a TV product image or complete kernel build admission.",
+  "kernel_module_symvers_sha256": "fd1bf28f859933424c88f0e65c224bf4992c18e78cd0c5d0e59b1f72e8beb28c",
+  "kernel_input_provenance": "verified official Unified 20261203.094314 devel and boot RPM payloads; target-device boot hash not independently compared"
+}

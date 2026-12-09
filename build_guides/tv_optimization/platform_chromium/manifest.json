@@ -1,11 +1,11 @@
 {
   "task": "platform_chromium",
-  "status": "UNVALIDATED_ACTUAL_TV_BUILD",
-  "reference_image": "Tizen headed ARMv7l 1247737 / Unified 20261203.094314 / Base 20261203.022926",
-  "source_package": null,
-  "source_vcs": null,
-  "source_vcs_commit": null,
-  "source_archive_sha256": null,
+  "status": "RPI4_DEVELOPMENT_INPUTS_PARTIAL",
+  "reference_image": "RPi4 headed ARMv7l Baseline 1247737",
+  "source_package": "chromium-efl-1.1.144-1.src.rpm",
+  "source_vcs": "platform/framework/web/chromium-efl",
+  "source_vcs_commit": "ddd1009452ea79f932dc850582fdaa3e9980effb",
+  "source_archive_sha256": "71fe2932aa33ab50ae60b1ad2869d8f6e7504f639a6b260e9de750489a5eff6c",
   "product_package_prefix": "chromium-efl",
   "reference_build_dependency_nevr_count": null,
   "allowed_variants": [
@@ -23,5 +23,7 @@
   "historical_reference_source_vcs": "platform/framework/web/chromium-efl",
   "historical_reference_source_vcs_commit": "ddd1009452ea79f932dc850582fdaa3e9980effb",
   "historical_reference_source_archive_sha256": "71fe2932aa33ab50ae60b1ad2869d8f6e7504f639a6b260e9de750489a5eff6c",
-  "product_family": "Tizen 10 TV ARMv7l; exact product identity remains private"
+  "product_family": "Tizen 10 TV ARMv7l; exact product identity remains private",
+  "platform_kind": "rpi4-headed",
+  "reference_image_sha256": "3a47ea9c7ea05c3f9756ecd265694996a04cc52e23e269c1f0ff93f46c536207"
 }
