@@ -8,10 +8,7 @@ mkdir -p evidence
 cp "$payload/source-inputs.sha256" evidence/
 observe_tools "$here/evidence/tools"
 test -f "$sdk/Makefile"
-rpm -qf --qf "$(cat "$payload/sdk-query.txt")" "$sdk/Makefile" |
-    sha256sum | cut -d' ' -f1 > evidence/sdk-header.sha256
-cmp "$payload/sdk-header.sha256" evidence/sdk-header.sha256
-rpm -V --nodeps --noscripts arm-rpi4-linux-kernel-devel
+python3 -B "$payload/guest_checks.py" sdk "$payload" "$sdk" "$here/evidence"
 test -s "$sdk/Module.symvers"
 sha256sum "$sdk/Makefile" "$sdk/Module.symvers" "$sdk/include/config/auto.conf" > evidence/sdk.sha256
 mkdir -p module

@@ -7,11 +7,13 @@
 ```bash
 BASE="$HOME/orderfile-kernel-k1"
 mkdir -p "$BASE"
-git clone --no-tags --single-branch --branch delivery/kernel-k1-probes \
-  https://github.com/lhmax2010/lld_optimization.git "$BASE/probes"
-git -C "$BASE/probes" config remote.origin.pushurl /dev/null
-git -C "$BASE/probes" rev-parse HEAD
-cd "$BASE/probes/Orderfile/kernel-k1-probes"
+read -r -p '经内网传输的完整修复 bundle 路径: ' K1_FIX_BUNDLE
+(cd "$(dirname "$K1_FIX_BUNDLE")" && sha256sum -c "$(basename "$K1_FIX_BUNDLE").sha256")
+git clone --no-tags --single-branch --branch delivery/kernel-k1-probes-integrity \
+  "$K1_FIX_BUNDLE" "$BASE/probes-integrity"
+git -C "$BASE/probes-integrity" config remote.origin.pushurl /dev/null
+git -C "$BASE/probes-integrity" rev-parse HEAD
+cd "$BASE/probes-integrity/Orderfile/kernel-k1-probes"
 sha256sum -c SHA256SUMS
 python3 -B -m unittest discover -s tests
 ```
@@ -33,7 +35,7 @@ ARGS=(--kernel-src "$KERNEL_SRC" --gbs-config "$GBS_CFG" \
       --sdk-rpm "$SDK_RPM" --sdk-sha256 "$SDK_SHA256")
 ```
 
-入口读取源码版本、Git HEAD 和 Makefile SHA，使用 SDK RPM 中已准备的 Kbuild 目录编译。SDK 必须为 6.12.80 ARMv7l 的 arm-rpi4-linux-kernel-devel，包含 `Module.symvers`、`Makefile` 和 `include/config/auto.conf`。脚本检查 RPM SHA256、内容清单及 guest 实际安装 RPM 的文件摘要和完整性。如果同名 SDK 被仓库选择器换掉，实验失败。源码能否与 SDK 对应，由接收方按既有 K1-A 构建记录确认。入口不接收 SRPM、Common checkout 或 handoff.json。
+入口读取源码版本、Git HEAD 和 Makefile SHA，使用 SDK RPM 中已准备的 Kbuild 目录编译。SDK 必须为 6.12.80 ARMv7l 的 arm-rpi4-linux-kernel-devel，包含 `Module.symvers`、`Makefile` 和 `include/config/auto.conf`。脚本检查 RPM SHA256、原始 RPM 与 guest 安装 header 的 NEVRA/文件路径/摘要算法/摘要清单和 guest 完整 `rpm -V --nodeps --noscripts`。如果同名 SDK 被仓库选择器换掉，实验失败。源码与 SDK 的对应关系由接收方按既有 K1-A 构建记录确认。入口所需的外部输入为上述源码、配置、SDK 和 SHA256。
 
 ## 独立执行两个实验
 
@@ -51,14 +53,29 @@ ARGS=(--kernel-src "$KERNEL_SRC" --gbs-config "$GBS_CFG" \
 ./build-temporal-probe.sh "${ARGS[@]}" --build-root "$BASE/gbs-temporal-01"
 ```
 
-工具为每个探针生成研究 spec，使用 `%setup -q -c -T` 和逐项 `Source100+`。台架不需要任何输入源码 tar.gz。每个 Source 在隔离 Git staging 和 `GBS Root/local/sources/<dist>/<NVR>/` 中都有对应文件，RPM `%prep` 通过实际 `%{SOURCE…}` 路径复制并验 SHA。结果 RPM 中的 Source 清单会再次核验。SDK 单独加入本地小仓库，其他依赖继续由已有 GBS 配置解析。
+工具为每个探针生成研究 spec，使用 `%setup -q -c -T` 和逐项 `Source100+`。每个 Source 在隔离 Git staging 和 `GBS Root/local/sources/<dist>/<NVR>/` 中都有对应文件。RPM `%prep` 通过实际 `%{SOURCE…}` 路径复制，再用 Python 流式校验清单格式、完整文件集和 SHA256，兼容 coreutils 6.9。结果 RPM 中的 Source 清单会再次核验。SDK 单独加入本地小仓库，其他依赖由已有 GBS 配置解析。
+
+### K1-B 摘要读取权限失败后的重试
+
+`rpm -V` 的第三位 `?` 表示无法执行文件摘要检查，`5` 表示摘要不匹配。只允许 SDK 根目录下 `.config.old`、`arch/arm/vdso/vdso.so` 和 `arch/arm/vdso/vdso.so.dbg` 的绝对路径出现纯 `..?......`。真实不匹配、其他状态位、路径或 stderr 均失败。待补验的路径记录在 guest 私有 `evidence/sdk-rpm-verify.json`，此刻状态为 `PENDING_HOST`。
+
+宿主在 GBS 完成后使用本次唯一保留的 `scratch.armv7l.*` worker，直接读取待补验的文件，核对原 SDK RPM header 记录的具体摘要。默认使用当前用户权限。若该用户不可读，使用内网已经授权的 `sudo -n` 只读方式。普通用户执行构建入口。`--sdk-host-sudo` 仅用于摘要读取，其余流程保持普通用户执行。同一逻辑适用于 Temporal 探针。
+
+```bash
+# ARGS 复用原 Kernel 源码、GBS 配置、匹配 SDK RPM 和既有 SDK SHA256。
+RETRY_ROOT=$(mktemp -d "$BASE/k1b-retry-parent.XXXXXXXX")/gbs-module
+./build-module.sh "${ARGS[@]}" --build-root "$RETRY_ROOT" --plan
+./build-module.sh "${ARGS[@]}" --build-root "$RETRY_ROOT" --sdk-host-sudo
+```
+
+具备直接读取权限时省略 `--sdk-host-sudo`。有既定构建锁时，两条构建命令按上节传入同一组 `--shared-lock`。旧 GBS 根留作证据。宿主补验拒绝符号链接、缺失或读取失败的文件及摘要不匹配。仅在补验与原有探针产物门禁全部通过后发布 `result/VALIDATION.json`。其中 `sdk_integrity.host_checked` 记录所有补验文件，`guest_verify_receipt_sha256` 绑定原始 `rpm -V` 证据。任何失败时以根目录 `STATE.json` 和 `k1-probe/gbs.log` 为准。GBS 中间 evidence RPM 自身不代表验收通过。
 
 | 入口 | 实验内容 | 验收范围 |
 |---|---|---|
 | `build-module.sh` | 两个 TU 各有一个同名局部函数。复用相同对象，执行 unordered、AB、BA 三个 `ld -r`。 | 对象闭包、实际命令、Map/ELF 节内位置、EHABI 段和 `.ko` 字节检查。模块运行未执行。 |
 | `build-temporal-probe.sh` | 对 `right.c` 运行普通 Kbuild 和 `-fprofile-generate -ftemporal-profile` 对照。 | 实际 IR、汇编、ET_REL、Profile sections、timestamp hook 及重定位。Runtime 未链接，profraw 未采集。 |
 
-成功结果在各 GBS 根的 `result/`。保留私有 `INPUTS.json`、`build.conf`、`k1.spec`、研究 RPM、命令及日志。实际依赖记录为 guest 安装包、Source RPM、RPM header 标识及工具所属包，附 `clang`、`ld.lld`、`llvm-ar`、`llvm-readelf` 的实际 SHA。此记录不包含未获取的依赖 RPM 字节。失败查看对应根的 `STATE.json` 和 `k1-probe/gbs.log`，保留旧根，使用新根重试单路。
+成功结果在各 GBS 根的 `result/`。保留私有 `INPUTS.json`、`build.conf`、`k1.spec`、研究 RPM、命令及日志。实际依赖记录为 guest 安装包、Source RPM、RPM header 标识及工具所属包，附 `clang`、`ld.lld`、`llvm-ar`、`llvm-readelf` 的实际 SHA。`evidence/tools/guest-utilities.version` 记录实际 Bash、Python、RPM、coreutils、tar 和 make 版本。失败查看对应根的 `STATE.json` 和 `k1-probe/gbs.log`，保留旧根，使用新根重试单路。
 
 ## 只读复验已有四臂与分析 EHABI
 

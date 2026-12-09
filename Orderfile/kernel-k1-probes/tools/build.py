@@ -12,6 +12,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from guest_checks import sdk_digest_rows
+from sdk_host_check import verify_sdk_on_host
 from support import (PACKAGE, config_profile, dist_name, locks_in_order, need, out,
                      resources, rpm_extract, run, sha, sums, tree, untar, verify_tree, write)
 from validate import inspect_module, inspect_temporal
@@ -25,7 +27,7 @@ HEADER = re.compile(r"arm-rpi4-linux-kernel-devel-6\.12\.80-([A-Za-z0-9_.+~]+)\.
 PATH = re.compile(r"/[A-Za-z0-9_./+@-]+")
 RECEIPT = "source-inputs.sha256"
 PAYLOAD = (
-    "guest/environment.sh", "guest/module.sh",
+    "guest/environment.sh", "guest/module.sh", "tools/guest_checks.py",
     "fixtures/module-AB.order", "fixtures/module-BA.order",
     "fixtures/module/Kbuild", "fixtures/module/left.c", "fixtures/module/right.c", "fixtures/module/workload.h",
 )
@@ -49,7 +51,8 @@ def source_identity(source):
 
 def sdk_identity(path, expected):
     need(re.fullmatch("[a-f0-9]{64}", expected) and sha(path) == expected, "SDK RPM SHA256 mismatch")
-    header = run(["rpm", "-qp", "--qf", SDK_FORMAT, path], stdout=subprocess.PIPE).stdout
+    query = run(["rpm", "-qp", "--qf", SDK_FORMAT, path], stdout=subprocess.PIPE)
+    header = query.stdout
     lines = header.decode().splitlines()
     matched = HEADER.fullmatch(lines[0] if lines else "")
     need(matched and len(lines) > 2 and any(line.split("\t", 1)[-1] for line in lines[2:]),
@@ -58,9 +61,11 @@ def sdk_identity(path, expected):
     roots = [str(Path(name).parent) for name in files if name.endswith("/Module.symvers")
              and all(str(Path(name).parent / target) in files for target in
                      ("Makefile", "include/config/auto.conf"))]
-    need(len(roots) == 1 and PATH.fullmatch(roots[0]), "SDK RPM lacks a unique prepared Kbuild directory")
+    need(len(roots) == 1 and PATH.fullmatch(roots[0]) and ".." not in Path(roots[0]).parts and
+         Path(roots[0]).as_posix() == roots[0], "SDK RPM lacks a unique prepared Kbuild directory")
     return {"nevra": lines[0], "release": matched[1], "guest_sdk": roots[0], "rpm_sha256": expected,
-            "header_sha256": hashlib.sha256(header).hexdigest()}
+            "header_sha256": hashlib.sha256(header).hexdigest(),
+            "recheck_digests": sdk_digest_rows(header, roots[0])}
 
 
 def spec_text(mode, sdk, jobs, files):
@@ -90,7 +95,7 @@ Kernel K1 research artifacts under an isolated evidence path.
 %setup -q -c -T
 mkdir k1-input
 {copies}
-(cd k1-input && sha256sum --strict -c {RECEIPT})
+python3 -B k1-input/guest_checks.py sources k1-input {RECEIPT}
 
 %build
 bash "$PWD/k1-input/module.sh" "$PWD/k1-input" {mode} {jobs} 1 {sdk["guest_sdk"]}
@@ -193,13 +198,16 @@ def build(args, root, source, cfg, sdk_path, sdk, identity, gbs, *, plan=False):
     untar(extracted / "usr/share" / package / "evidence.tar", evidence)
     check_sources(inventory, evidence)
     need((evidence / "sdk-header.sha256").read_text().strip() == sdk["header_sha256"], "actual SDK header differs")
-    checks = (inspect_module if args.mode == "module" else inspect_temporal)(evidence)
     buildconfs = sorted(root.glob(f"local/BUILD-ROOTS/scratch.{ARCH}.*/{dist}.conf"))
     need(len(buildconfs) == 1 and buildconfs[0].is_file(), "missing effective GBS buildconf")
+    sdk_receipt = verify_sdk_on_host(sdk, evidence, buildconfs[0].parent, use_sudo=args.sdk_host_sudo)
+    write(work / "SDK_INTEGRITY.json", sdk_receipt)
+    checks = (inspect_module if args.mode == "module" else inspect_temporal)(evidence)
     for file in (rpm, staging / "packaging/k1.spec", work / "INPUTS.json", work / "gbs.log"):
         shutil.copyfile(file, result / file.name)
     shutil.copyfile(buildconfs[0], result / "build.conf")
     write(result / "VALIDATION.json", {"status": "PASS", "mode": args.mode,
+                                        "sdk_integrity": sdk_receipt,
                                         "buildconf_sha256": sha(result / "build.conf"), **checks})
     (result / "SHA256SUMS").write_text(sums(tree(result)))
     final = root / "result"
@@ -217,6 +225,8 @@ def main():
     parser.add_argument("--sdk-sha256", required=True)
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--timeout", type=int, default=1800)
+    parser.add_argument("--sdk-host-sudo", action="store_true",
+                        help="use sudo -n for read-only digest rechecks of deferred SDK files")
     parser.add_argument("--shared-lock", type=Path, action="append", default=[],
                         help="optional existing lock, repeat in the site's established acquisition order")
     parser.add_argument("--plan", action="store_true")

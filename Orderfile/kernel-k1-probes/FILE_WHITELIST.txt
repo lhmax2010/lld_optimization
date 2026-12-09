@@ -18,9 +18,12 @@ fixtures/module/workload.h
 guest/environment.sh
 guest/module.sh
 tests/test_probes.py
+tests/test_sdk_integrity.py
 tools/build.py
 tools/evidence.py
+tools/guest_checks.py
 tools/kernel_adapter.py
+tools/sdk_host_check.py
 tools/support.py
 tools/validate.py
 tools/vendored/elf.py

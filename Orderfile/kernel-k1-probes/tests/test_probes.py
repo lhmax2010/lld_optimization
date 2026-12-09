@@ -151,13 +151,21 @@ class ReadOnlyTests(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("rpmbuild") and shutil.which("rpmspec"), "host RPM tools required")
 class SourceTests(unittest.TestCase):
-    def prep(self, work, source, spec):
+    def prep(self, work, source, spec, *, legacy_coreutils=False):
         top = work/"rpmbuild"
         rpm_sources = top/"SOURCES"
         shutil.copytree(source, rpm_sources, ignore=shutil.ignore_patterns("k1.spec"))
+        env = None
+        if legacy_coreutils:
+            binary = work / "legacy-tools"
+            binary.mkdir()
+            shim = binary / "sha256sum"
+            shim.write_text('#!/bin/sh\nfor flag do\n  [ "$flag" != --strict ] || exit 64\ndone\nexec /usr/bin/sha256sum "$@"\n')
+            shim.chmod(0o755)
+            env = dict(os.environ, PATH=f"{binary}:{os.environ['PATH']}")
         result = subprocess.run(["rpmbuild", "-bp", "--nodeps", "--target", "armv7l", "--define", f"_topdir {top}",
                                  "--define", f"_sourcedir {rpm_sources}", spec], stdout=subprocess.PIPE,
-                                stderr=subprocess.STDOUT, text=True)
+                                stderr=subprocess.STDOUT, text=True, env=env)
         return result, list((top/"BUILD").rglob("k1-input"))
 
     def stage(self, base, mode):
@@ -170,8 +178,9 @@ class SourceTests(unittest.TestCase):
                 work = Path(temporary)/mode
                 _, nvr, _, inventory = self.stage(work, mode)
                 source = work/"gbs/local/sources/fixture"/nvr
-                result, prepared = self.prep(work, source, source/"k1.spec")
+                result, prepared = self.prep(work, source, source/"k1.spec", legacy_coreutils=True)
                 self.assertEqual(result.returncode, 0, result.stdout)
+                self.assertNotIn("sha256sum --strict", (source/"k1.spec").read_text())
                 self.assertIn("source-inputs.sha256", inventory)
                 check_sources(inventory, prepared[0])
 

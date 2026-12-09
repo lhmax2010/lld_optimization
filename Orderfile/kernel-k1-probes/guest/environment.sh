@@ -8,6 +8,15 @@ export LLVM=$1
 shift
 observe_tools() {
     mkdir -p "$1"
+    {
+        bash --version
+        python3 --version 2>&1
+        rpm --version
+        sha256sum --version
+        readlink --version
+        tar --version
+        make --version
+    } > "$1/guest-utilities.version"
     if [[ "$LLVM" == 1 ]]; then K1_PREFIX=; else K1_PREFIX=$LLVM; fi
     K1_CLANG=$(command -v "${K1_PREFIX}clang")
     K1_LD=$(command -v "${K1_PREFIX}ld.lld")
