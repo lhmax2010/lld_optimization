@@ -135,3 +135,74 @@ PM 的判断是：GStreamer 的 `.text` 下降主要是 helper 静态副本迁�
 
 - **K1（P0）：** 在内网机器按 `build_guides/rpi4_kernel_dce_61280/README.md` 执行 `baseline`，再执行 `dce`，然后带回 analyzer 摘要。这是周五最缺的量化项；周五前没有结果就如实写 NOT_TESTED。
 - **正式评审提交：** 由 owner 按 `experiments/formal_review_submission_2026_12_09/OWNER_STEPS.md` 执行。RELR 现在就可以提交；EHABI 等 T1 通过后再提交；ThinLTO 只提交 `base-default-off.patch`。
+
+---
+
+# 夜间追加任务（2026-12-10 夜间无人值守，T1–T4 完成后依次执行）
+
+## 无人值守规则
+
+- **进度文件：** 维护 `experiments/overnight_2026_12_10/STATUS.json`。每项任务开始和结束时都更新，记录状态（`RUNNING` / `PASS` / `PARTIAL` / `FAIL` / `BLOCKED` / `SKIPPED`）、开始和结束时间、对应提交 SHA、一句话结论。
+- **出错处理：** 任一任务遇到停止条件、BLOCKED 或环境错误时，记录证据和原因，**跳到下一项可以独立执行的任务**，不要原地反复重试。同一命令最多重试 1 次，且只能在先排除了可修复的本地原因之后。
+- **提交：** 每项完成后立即提交研究 main 并推送。推送失败时先在本地提交，记录失败原因，继续后面的任务。
+- **硬性禁止：** 不连接设备，不启动 QB，不推送 Gerrit，不提交上游，不改动已保存的补丁，不安装系统包，不改系统配置，不删除已有实验目录或证据，不做 `-Oz`、MLGO、Orderfile。
+- **资源：**
+  - 同一时间只允许一个重任务（LLVM 构建或 `check-lld`）；
+  - 重链接一律串行，单进程执行；
+  - 可用内存低于 8 GiB 时暂停新的重任务，每 10 分钟复查一次，最多等待 2 小时，超时则把该项记为 BLOCKED，然后继续后面的轻量任务；
+  - 构建目录放在 NVMe scratch。
+
+## T5（P1，条件执行）LLD 原型：LTO 后端生成的运行库调用优先绑定静态归档定义
+
+**前置条件（必须同时满足，否则记为 SKIPPED 并写明原因）：**
+1. T3 的 R1 已证实：加 `--undefined` 后，helper 恢复为从 `libgcc.a` 静态提取；
+2. T1 的 E 树已成功构建。
+
+1. **工作树：** 从 T1 的 E 树（正式 HEAD 加 EHABI 补丁）再建一棵 P 树，只增加本原型补丁。**对照组用 E 树的 `ld.lld`**，这样唯一变量就是原型补丁。本次链接都不使用 ICF，EHABI 补丁对两组输出没有影响。
+2. **最小改动：**
+   - 改动位置在 `lld/ELF` 内。条件是：本次链接存在 bitcode 输入，且符号名属于目标的 runtime libcall 集合（与 `Driver.cpp` 中 `lto::LTO::getRuntimeLibcallSymbols(TT)` 的集合一致）；
+   - 满足条件时，不让共享库定义覆盖来自**原生归档成员**的 Lazy 定义，使 LTO 后端新生成的引用从归档提取，行为与原生构建一致；
+   - 不进行 LTO 前的急切提取（上游注释特别指出，急切提取会带来 `__sync_*` 的 `.init_array` 副作用）；
+   - 非 libcall 符号、没有 bitcode 输入的链接、没有归档定义的情况，行为都保持不变。
+3. **测试：**
+   - 新增 lit 用例，覆盖三种情况：(a) libcall 优先使用归档定义；(b) 没有归档定义时仍绑定共享库；(c) 非 libcall 符号行为不变；
+   - 跑新用例和完整 `check-lld`，计数与 E 树对照，**不允许出现新增 FAIL**。
+4. **重链验证（只重链，不重建）：**
+   - 对 GStreamer ThinLTO Candidate 根中全部 157 个 ELF：E 树 LLD 重放为 R0P，P 树 LLD 重放为 R1P；
+   - 对 Dali3 ThinLTO 的 10 个 ELF 做同样处理；
+   - R0P 与原 Candidate 产物不一致时，先记录差异及原因；
+   - 统计：新增的 `__aeabi_*@GCC_3.5` 导入（期望趋近 0）、`R_ARM_JUMP_SLOT` 数、`.text`、ELF 字节、DT_NEEDED、导出与非 helper 导入（**必须不变**）、静态安全属性、`readelf --unwind` 能否解析；
+   - **关键输出：** 用 R1P 与 GStreamer 原生 Baseline 相比，得到**扣除 helper 迁移后的真实 ThinLTO 效果**。
+5. **产出：**
+   - 报告写入 `experiments/lld_libcall_static_binding_prototype_2026_12_10/REPORT.md`，附补丁及其 SHA-256、lit 用例、计数和对比表；
+   - 报告中明确写"本地原型，未评审，未提交上游，不改变当前平台配置"。
+6. **停止条件：** 出现原型引起且无法解释的 `check-lld` FAIL，或任何非 helper 符号的绑定、导出、`DT_NEEDED` 发生变化。此时立即停止该任务，保留证据，不要扩大补丁范围去"修好"。
+
+## T6（P2，限时 2 小时）镜像级 libgcc 除法 helper 普查
+
+1. **输入：**
+   - 现有 Baseline 1247737 镜像中已解出的 2,838 个 rootfs ELF。只用本地已有的解包结果；找不到时记为 BLOCKED，不要重新下载或解包整个镜像；
+   - Baseline 构建根中实际的 GCC 14.2.0 `libgcc.a`。
+2. **方法：**
+   - 从 `libgcc.a` 中取出 `__udivsi3`、`__divsi3`、`__aeabi_uidivmod`、`__aeabi_idivmod`、`__udivmoddi4`、`__divmoddi4` 等 helper 的精确 `.text` 字节序列，考虑 Thumb/ARM 两种形式；
+   - 只在 ELF 的可执行段中做精确匹配；
+   - 另外统计动态导入这些 helper 的 ELF 数。
+3. **输出：**
+   - 含静态 32 位除法 helper 副本的 ELF 数，以及这些副本的总字节数（即硬件除法在平台范围可以消除的静态代码上限）；
+   - 64 位 helper 的同类统计，单独列出（硬件除法消除不了它们）。
+4. **限制：**
+   - 不推断运行性能或 PSS；
+   - 不作为 ISA 变更依据，ISA 变更仍需产品 CPU 合同；
+   - **超过 2 小时就停止**，交付已经得到的部分结果并写明覆盖范围。
+5. **产出：** `experiments/hwdiv_helper_census_2026_12_10/REPORT.md`。
+
+## T7（最后执行）夜间结果汇总，供 PM 审核
+
+1. 写 `experiments/overnight_2026_12_10/SUMMARY.md`，每项任务一行，包含：
+   - 状态和提交 SHA；
+   - 关键数字（保留原口径，不同实验的数字不能相加）；
+   - 证据路径；
+   - 尚未通过的门禁；
+   - 建议的下一步。
+2. 单独列出**建议**对 `TECH_MATRIX_15.md`、`DELIVERY_MATRIX.md`、`HQ_SUMMARY_ZH_EN.md` 做的修改，写成待审 diff 文本。**不要直接修改这三个文件**，由 PM 审核后再更新。
+3. 最后一次提交，然后打印本地 HEAD 与远端 main 的 SHA，确认二者一致。
