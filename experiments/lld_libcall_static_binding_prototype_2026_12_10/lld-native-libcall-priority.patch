@@ -1,0 +1,60 @@
+diff --git a/lld/ELF/Symbols.cpp b/lld/ELF/Symbols.cpp
+index 220ec99c2..747668e79 100644
+--- a/lld/ELF/Symbols.cpp
++++ b/lld/ELF/Symbols.cpp
+@@ -16,7 +16,9 @@
+ #include "Target.h"
+ #include "Writer.h"
+ #include "llvm/Demangle/Demangle.h"
++#include "llvm/LTO/LTO.h"
+ #include "llvm/Support/Compiler.h"
++#include "llvm/TargetParser/Triple.h"
+ #include <cstring>
+ 
+ using namespace llvm;
+@@ -616,12 +618,33 @@ void Symbol::resolve(Ctx &ctx, const Defined &other) {
+     other.overwrite(*this);
+ }
+ 
++// A native archive definition can satisfy a runtime call that the LTO backend
++// introduces after ordinary symbol resolution. Keep it lazy: extracting all
++// runtime helpers before LTO may pull in constructors for unused helpers.
++static bool preferNativeRuntimeLibcall(Ctx &ctx, const InputFile *file,
++                                       StringRef name) {
++  if (ctx.bitcodeFiles.empty() || !file ||
++      file->kind() != InputFile::ObjKind || file->archiveName.empty())
++    return false;
++  Triple triple(ctx.bitcodeFiles.front()->obj->getTargetTriple());
++  for (const char *libcall : lto::LTO::getRuntimeLibcallSymbols(triple))
++    if (name == libcall)
++      return true;
++  return false;
++}
++
+ void Symbol::resolve(Ctx &ctx, const LazySymbol &other) {
+   if (isPlaceholder()) {
+     other.overwrite(*this);
+     return;
+   }
+ 
++  if (isShared() && preferNativeRuntimeLibcall(ctx, other.file, getName())) {
++    other.overwrite(*this);
++    isExported = false;
++    return;
++  }
++
+   if (LLVM_UNLIKELY(!isUndefined())) {
+     // See the comment in resolve(Ctx &, const Undefined &).
+     if (isDefined()) {
+@@ -654,6 +677,11 @@ void Symbol::resolve(Ctx &ctx, const LazySymbol &other) {
+ }
+ 
+ void Symbol::resolve(Ctx &ctx, const SharedSymbol &other) {
++  if (isLazy() && preferNativeRuntimeLibcall(ctx, file, getName())) {
++    if (traced)
++      printTraceSymbol(other, getName());
++    return;
++  }
+   isExported = true;
+   if (isPlaceholder()) {
+     other.overwrite(*this);
