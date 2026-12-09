@@ -23,14 +23,7 @@
   },
   "minimum_free_gib": 40,
   "baseline_argv": null,
-  "variants": {
-    "size_oz": {
-      "argv": null,
-      "candidate_only_tokens": [],
-      "candidate_patch": null,
-      "candidate_patch_sha256": null
-    }
-  },
+  "variants": {},
   "elf_relpaths": null,
   "rpm_relpaths": null,
   "source_archive_sha256": null,
