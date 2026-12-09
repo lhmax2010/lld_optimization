@@ -1,0 +1,16 @@
+lld/ELF: preserve ARM EHABI semantics when folding identical code
+
+ARM ICF previously compared code bytes and relocations but did not include
+the associated .ARM.exidx unwind semantics. Two identical functions could
+therefore fold while different unwind records, personalities or handlers
+were discarded. Compare only provably simple CANTUNWIND and inline records;
+conservatively keep unique sections with .ARM.extab, multiple entries,
+unsupported relocation shapes or nonzero PREL31 start offsets/addends.
+
+Keep the correctness change separate from Tizen's Safe ICF default policy.
+Do not change C++ ABI or the default ICF setting. The ARM Safe/All, PREL31,
+existing exidx and non-ARM lit cases are included. See REPORT.md for the
+independent Parent-based regression and the old LWE 1.5.11 value boundary.
+
+The effect on current LWE 1.6.0 and real ARM exception execution remains a
+later component/device gate. No Gerrit submission is made by this package.

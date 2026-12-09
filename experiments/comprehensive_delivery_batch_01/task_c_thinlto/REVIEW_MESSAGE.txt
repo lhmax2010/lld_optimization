@@ -1,0 +1,13 @@
+scm/meta/qb: add default-off Clang ThinLTO macro support
+
+Add an opt-in _with_thinlto project switch for the Clang toolchain path.
+When enabled and not disabled by package _lto_disable or an existing LTO
+macro choice, pass -flto=thin to both compilation and linking, serialize
+the first-round LTO backend with --thinlto-jobs=1, and select llvm-nm for
+the active Clang ThinLTO build/install environment. Keep GCC behavior and
+the existing -fno-lto precedence unchanged.
+
+The switch remains undefined in the Base project. The separate Unified
+ARMv7l opt-in draft is not part of this default-off change. Local validation
+used the current master project_config bytes, 16/16 RPM macro cases, and an
+existing Meson libdrm probe. No QuickBuild or product activation is claimed.

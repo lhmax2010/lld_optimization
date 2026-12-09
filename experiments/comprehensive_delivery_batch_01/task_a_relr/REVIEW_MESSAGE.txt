@@ -1,0 +1,17 @@
+lld/ELF: guard default RELR packing for compatible Tizen ARM DSOs
+
+Enable the native RELR packing path by default only for ELF32 little-endian
+ARM ordinary shared links with a retained libc.so.6 that declares
+GLIBC_ABI_DT_RELR and depends on ld-linux.so.3. Preserve explicit packing
+choices and skip special link modes, custom layout and other excluded cases.
+Add the glibc ABI version need for the default path even without a normal
+versioned symbol import.
+
+The default remains conditional on the actual link inputs. This change does
+not extend the default to PIE executables or ARM big-endian and does not
+remove the existing explicit opt-out. Rollback is to restore the previous
+LLD package/build or pass the explicit no-pack choice on an affected link.
+
+Validation: see REPORT.md for the independent tizen_base build, focused lit,
+check-lld, binary identity, known experimental-image effects and unresolved
+device/product gates. No Gerrit change or production default is claimed.

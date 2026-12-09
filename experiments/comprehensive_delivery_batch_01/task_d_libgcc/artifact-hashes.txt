@@ -1,0 +1,2 @@
+3a5e6b04f577d70b12ef89e3bb2938857411ac468dcdd6aa5e18132dead783f9  baseline/libharfbuzz-subset-diagnostic.so
+a73fec6e06d74e133be6443a88a3808010536a63b0bbe051ba2991e393c2595c  thinlto/libharfbuzz-subset-diagnostic.so

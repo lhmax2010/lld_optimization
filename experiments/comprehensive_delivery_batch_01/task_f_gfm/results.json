@@ -1,0 +1,56 @@
+{
+  "input_bitcode": {
+    "harfbuzz-subset": {
+      "sha256": "60eb6a07531474bcd341311ddae89eb739b77c5b51b647b1bb38a615f714bc5f",
+      "bytes": 16603560
+    },
+    "gstreamer-gst.c": {
+      "sha256": "c90c6744e2049de053beeb7e32f6e4a3e294a5eb1c0dab5055744b84a684eecd",
+      "bytes": 121736
+    },
+    "re2-re2.o": {
+      "sha256": "914aadf53a027dd2362ac25b6d51882b0a9cadbf2dd88a1f864e23ed07a06151",
+      "bytes": 618284
+    },
+    "lwe-tuv-threadpool": {
+      "sha256": "f7357be81b705b2226a465be8797af6d9c339f209a289800e76870313507ce3e",
+      "bytes": 35316
+    }
+  },
+  "cgdata_show": {
+    "harfbuzz-subset": {
+      "bytes": 268248,
+      "stdout": "Stable function map:\n  Unique hash Count: 119\n  Total function Count: 731\n  Mergeable function Count: 731",
+      "exit": 0
+    },
+    "gst-merge": {
+      "bytes": 32,
+      "stdout": "",
+      "exit": 0
+    },
+    "re2": {
+      "bytes": 6860,
+      "stdout": "Stable function map:\n  Unique hash Count: 4\n  Total function Count: 8\n  Mergeable function Count: 8",
+      "exit": 0
+    },
+    "lwe-tuv": {
+      "bytes": 32,
+      "stdout": "",
+      "exit": 0
+    }
+  },
+  "local_object_comparison": {
+    "harfbuzz-subset": {
+      ".text": {
+        "metadata_only": 32342,
+        "merge_enabled": 119274,
+        "delta": 86932
+      },
+      ".ARM.exidx": {
+        "metadata_only": 1280,
+        "merge_enabled": 7128,
+        "delta": 5848
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+--- a/TIZEN/Tizen/Tizen-Unified-Toolchain/project_config
++++ b/TIZEN/Tizen/Tizen-Unified-Toolchain/project_config
+@@ -12,6 +12,13 @@
+ ############################# profile definition ###############################
+ 
+ %define _with_tizen 1
++
++# Experimental Unified ARMv7l ThinLTO switch; remove for rollback.
++%ifarch armv7l
++Macros:
++%_with_thinlto 1
++:Macros
++%endif
+ 
+ # For classifying debug/release mode
+ Macros:
+@@ -152,6 +159,7 @@
+ %build %%build\
+ export AR=%{__ar} RANLIB=%{__ranlib};\
+ export CC=%{__cc} CXX=%{__cxx};\
++test -n "%{?_thinlto_nm_active}" && export NM=llvm-nm || :;\
+ export MAKEFLAGS+=" -k";\
+ %{nil}
+ :Macros

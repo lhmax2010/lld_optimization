@@ -1,0 +1,5 @@
+reference	extracted	symbol
+.libs/libharfbuzz_subset_la-hb-subset.o	/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/libgcc.a(_udivsi3.o)	__aeabi_uidiv
+/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/libgcc.a(_udivsi3.o)	/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/libgcc.a(_dvmd_lnx.o)	__aeabi_idiv0
+.libs/libharfbuzz_subset_la-hb-subset.o	/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/libgcc.a(_fixsfdi.o)	__aeabi_f2lz
+/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/libgcc.a(_fixsfdi.o)	/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/libgcc.a(_fixunssfdi.o)	__aeabi_f2ulz

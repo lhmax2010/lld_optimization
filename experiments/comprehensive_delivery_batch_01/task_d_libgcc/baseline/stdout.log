@@ -1,0 +1,13 @@
+.libs/libharfbuzz_subset_la-hb-static.o: reference to __aeabi_uidivmod
+.libs/libharfbuzz_subset_la-hb-subset-cff-common.o: reference to __aeabi_uidivmod
+.libs/libharfbuzz_subset_la-hb-subset-cff1.o: reference to __aeabi_uidivmod
+.libs/libharfbuzz_subset_la-hb-subset-cff2.o: reference to __aeabi_uidivmod
+.libs/libharfbuzz_subset_la-hb-subset-input.o: reference to __aeabi_uidivmod
+.libs/libharfbuzz_subset_la-hb-subset-plan.o: reference to __aeabi_uidivmod
+.libs/libharfbuzz_subset_la-hb-subset.o: reference to __aeabi_uidivmod
+.libs/libharfbuzz_subset_la-hb-subset.o: reference to __aeabi_f2lz
+.libs/libharfbuzz_subset_la-gsubgpos-context.o: reference to __aeabi_uidivmod
+/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/libgcc.a(_udivsi3.o): definition of __aeabi_uidivmod
+/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/libgcc.a(_fixsfdi.o): definition of __aeabi_f2lz
+/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/libgcc_s.so.1: shared definition of __aeabi_f2lz
+/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/libgcc_s.so.1: shared definition of __aeabi_uidivmod

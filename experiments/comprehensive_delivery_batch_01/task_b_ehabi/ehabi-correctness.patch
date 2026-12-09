@@ -1,0 +1,303 @@
+diff --git a/lld/ELF/ICF.cpp b/lld/ELF/ICF.cpp
+index 6176077a7..b6e407b42 100644
+--- a/lld/ELF/ICF.cpp
++++ b/lld/ELF/ICF.cpp
+@@ -80,12 +80,14 @@
+ #include "SymbolTable.h"
+ #include "Symbols.h"
+ #include "SyntheticSections.h"
++#include "Target.h"
+ #include "llvm/BinaryFormat/ELF.h"
+ #include "llvm/Support/Parallel.h"
+ #include "llvm/Support/TimeProfiler.h"
+ #include "llvm/Support/xxhash.h"
+ #include <algorithm>
+ #include <atomic>
++#include <optional>
+ 
+ using namespace llvm;
+ using namespace llvm::ELF;
+@@ -100,6 +102,15 @@ public:
+   void run();
+ 
+ private:
++  struct ArmExidxSignature {
++    uint32_t unwind;
++    const Symbol *personality;
++
++    bool operator==(const ArmExidxSignature &other) const {
++      return unwind == other.unwind && personality == other.personality;
++    }
++  };
++
+   void segregate(size_t begin, size_t end, uint32_t eqClassBase, bool constant);
+ 
+   template <class RelTy>
+@@ -112,6 +123,7 @@ private:
+ 
+   bool equalsConstant(const InputSection *a, const InputSection *b);
+   bool equalsVariable(const InputSection *a, const InputSection *b);
++  std::optional<ArmExidxSignature> armExidxUnwind(const InputSection *s);
+ 
+   size_t findBoundary(size_t begin, size_t end);
+ 
+@@ -194,6 +206,65 @@ static bool isEligible(InputSection *s) {
+   return true;
+ }
+ 
++// An ARM executable section without an exidx entry gets a linker-generated
++// CANTUNWIND entry. An input entry is comparable only if it contains one
++// CANTUNWIND or inline-unwind descriptor for the start of this section.
++// References into .ARM.extab can carry a personality and LSDA; keep those
++// sections unique until their full EHABI semantics can be compared.
++template <class ELFT>
++std::optional<typename ICF<ELFT>::ArmExidxSignature>
++ICF<ELFT>::armExidxUnwind(const InputSection *s) {
++  const InputSection *exidx = nullptr;
++  for (InputSection *d : s->dependentSections) {
++    if (d->type != SHT_ARM_EXIDX || !d->isLive())
++      continue;
++    if (exidx)
++      return std::nullopt;
++    exidx = d;
++  }
++  if (!exidx)
++    return ArmExidxSignature{1, nullptr}; // Linker-generated CANTUNWIND.
++  if (exidx->content().size() != 8)
++    return std::nullopt;
++
++  uint32_t unwind = read32(ctx, exidx->content().data() + 4);
++  if (unwind != 1 && !(unwind & 0x80000000))
++    return std::nullopt; // .ARM.extab reference or unknown encoding.
++
++  // The first word must refer to this code section. A relocation of the
++  // descriptor itself (other than the no-op personality marker) is not an
++  // inline descriptor whose meaning is independent of link layout.
++  const RelsOrRelas<ELFT> rels = exidx->template relsOrRelas<ELFT>();
++  if (!rels.areRelocsRel())
++    return std::nullopt;
++  bool hasCodeReloc = false;
++  const Symbol *personality = nullptr;
++  for (const auto &rel : rels.rels) {
++    uint32_t type = rel.getType(ctx.arg.isMips64EL);
++    if (type == R_ARM_NONE && rel.r_offset < 8) {
++      if (personality)
++        return std::nullopt;
++      personality = &exidx->file->getRelocTargetSym(rel);
++      continue; // Preserve the assembler's personality dependency.
++    }
++    if (rel.r_offset == 0 && type == R_ARM_PREL31 && !hasCodeReloc) {
++      auto *d = dyn_cast<Defined>(&exidx->file->getRelocTargetSym(rel));
++      // ARM REL carries the PREL31 addend in the first word. An entry
++      // starting inside the section does not describe the same range as
++      // one starting at its beginning, even when unwind words match.
++      if (!d || d->section != s || d->value != 0 ||
++          (read32(ctx, exidx->content().data()) & 0x7fffffff) != 0)
++        return std::nullopt;
++      hasCodeReloc = true;
++    } else {
++      return std::nullopt;
++    }
++  }
++  if (!hasCodeReloc)
++    return std::nullopt;
++  return ArmExidxSignature{unwind, personality};
++}
++
+ // Split an equivalence class into smaller classes.
+ template <class ELFT>
+ void ICF<ELFT>::segregate(size_t begin, size_t end, uint32_t eqClassBase,
+@@ -318,6 +389,10 @@ bool ICF<ELFT>::equalsConstant(const InputSection *a, const InputSection *b) {
+       a->content() != b->content())
+     return false;
+ 
++  if (ctx.arg.emachine == EM_ARM && (a->flags & SHF_EXECINSTR) &&
++      !(armExidxUnwind(a) == armExidxUnwind(b)))
++    return false;
++
+   // If two sections have different output sections, we cannot merge them.
+   assert(a->getParent() && b->getParent());
+   if (a->getParent() != b->getParent())
+@@ -479,7 +554,9 @@ template <class ELFT> void ICF<ELFT>::run() {
+   for (InputSectionBase *sec : ctx.inputSections) {
+     auto *s = dyn_cast<InputSection>(sec);
+     if (s && s->eqClass[0] == 0) {
+-      if (isEligible(s))
++      if (isEligible(s) &&
++          (ctx.arg.emachine != EM_ARM || !(s->flags & SHF_EXECINSTR) ||
++           armExidxUnwind(s)))
+         sections.push_back(s);
+       else
+         // Ineligible sections are assigned unique IDs, i.e. each section
+diff --git a/lld/test/ELF/arm-icf-ehabi-descriptors.s b/lld/test/ELF/arm-icf-ehabi-descriptors.s
+new file mode 100644
+index 000000000..5f88459b3
+--- /dev/null
++++ b/lld/test/ELF/arm-icf-ehabi-descriptors.s
+@@ -0,0 +1,100 @@
++# REQUIRES: arm
++# RUN: llvm-mc -filetype=obj -triple=armv7a-none-linux-gnueabi %s -o %t.o
++# RUN: ld.lld -shared --icf=safe --no-merge-exidx-entries --print-icf-sections %t.o -o %t.so 2>&1 | FileCheck %s --check-prefix=FOLD
++# RUN: llvm-readelf --unwind %t.so | FileCheck %s --check-prefix=EHABI
++# RUN: ld.lld -shared --icf=all --no-merge-exidx-entries --print-icf-sections %t.o -o %t.all.so 2>&1 | FileCheck %s --check-prefix=FOLD
++# RUN: llvm-readelf --unwind %t.all.so | FileCheck %s --check-prefix=EHABI
++
++# Equal CANTUNWIND and equal inline descriptors may still fold.
++# FOLD-DAG: removing identical section {{.*}}:(.text.cant_b)
++# FOLD-DAG: removing identical section {{.*}}:(.text.inline_b)
++# An extab entry carries a personality/handler/LSDA and remains unique;
++# the EHABI checks below require both names to retain entries.
++
++# CANTUNWIND and inline-unwind code must keep different records.
++# EHABI: FunctionName: cant_a
++# EHABI: Model: CantUnwind
++# EHABI: FunctionName: inline_a
++# EHABI: Model: Compact (Inline)
++# EHABI: FunctionName: different
++# EHABI: Model: Compact (Inline)
++# EHABI: FunctionName: extab_a
++# EHABI: Model: Generic
++# EHABI: FunctionName: extab_b
++# EHABI: Model: Generic
++
++.syntax unified
++.arm
++
++.macro function name, unwind
++  .section .text.\name,"ax",%progbits
++  .global \name
++  .hidden \name
++  .type \name,%function
++\name:
++  .fnstart
++  .if \unwind
++    .save {lr}
++  .else
++    .cantunwind
++  .endif
++  push {lr}
++  pop {pc}
++  .fnend
++  .size \name, .-\name
++.endm
++
++function cant_a, 0
++function cant_b, 0
++function inline_a, 1
++function inline_b, 1
++
++# Same instructions but a different inline unwind descriptor.
++.section .text.different,"ax",%progbits
++.global different
++.hidden different
++.type different,%function
++different:
++  .fnstart
++  .save {r4, lr}
++  push {lr}
++  pop {pc}
++  .fnend
++.size different, .-different
++
++.section .text.extab_a,"ax",%progbits
++.global extab_a
++.hidden extab_a
++.type extab_a,%function
++extab_a:
++  .fnstart
++  bx lr
++  .personality __gxx_personality_v0
++  .handlerdata
++  .long 1
++  .section .text.extab_a
++  .fnend
++.size extab_a, .-extab_a
++
++.section .text.extab_b,"ax",%progbits
++.global extab_b
++.hidden extab_b
++.type extab_b,%function
++extab_b:
++  .fnstart
++  bx lr
++  .personality __gxx_personality_v0
++  .handlerdata
++  .long 2
++  .section .text.extab_b
++  .fnend
++.size extab_b, .-extab_b
++
++.section .text.personality,"ax",%progbits
++.global __gxx_personality_v0
++.hidden __gxx_personality_v0
++.type __gxx_personality_v0,%function
++__gxx_personality_v0:
++  bx lr
++
++.addrsig
+diff --git a/lld/test/ELF/arm-icf-exidx-start-offset.s b/lld/test/ELF/arm-icf-exidx-start-offset.s
+new file mode 100644
+index 000000000..38e0f75a7
+--- /dev/null
++++ b/lld/test/ELF/arm-icf-exidx-start-offset.s
+@@ -0,0 +1,33 @@
++# REQUIRES: arm
++# RUN: llvm-mc -filetype=obj -triple=armv7a-none-linux-gnueabi %s -o %t.o
++# RUN: sh -ec 'echo BEGIN; ld.lld -shared --icf=safe --no-merge-exidx-entries --print-icf-sections %t.o -o %t.safe.so; echo END' 2>&1 | FileCheck %s --check-prefix=NOFOLD
++# RUN: sh -ec 'echo BEGIN; ld.lld -shared --icf=all --no-merge-exidx-entries --print-icf-sections %t.o -o %t.all.so; echo END' 2>&1 | FileCheck %s --check-prefix=NOFOLD
++# NOFOLD: BEGIN
++# NOFOLD-NOT: removing identical section
++# NOFOLD: END
++
++# These sections have identical code and CANTUNWIND words. Their exidx
++# PREL31 implicit addends differ: 4 versus 0. The unwind ranges differ.
++.syntax unified
++.arm
++.section .text.offset_a,"ax",%progbits
++.global offset_a
++.hidden offset_a
++.type offset_a,%function
++  nop
++  .fnstart
++offset_a:
++  bx lr
++  .cantunwind
++  .fnend
++.section .text.offset_b,"ax",%progbits
++.global offset_b
++.hidden offset_b
++.type offset_b,%function
++  .fnstart
++  nop
++offset_b:
++  bx lr
++  .cantunwind
++  .fnend
++.addrsig
+diff --git a/lld/test/ELF/icf-ehabi-non-arm.s b/lld/test/ELF/icf-ehabi-non-arm.s
+new file mode 100644
+index 000000000..2f2227c26
+--- /dev/null
++++ b/lld/test/ELF/icf-ehabi-non-arm.s
+@@ -0,0 +1,21 @@
++# REQUIRES: x86
++# RUN: llvm-mc -filetype=obj -triple=x86_64-unknown-linux-gnu %s -o %t.o
++# RUN: ld.lld -shared --icf=safe --print-icf-sections %t.o -o %t.so 2>&1 | FileCheck %s
++
++# CHECK: removing identical section {{.*}}:(.text.second)
++
++.section .text.first,"ax",@progbits
++.globl first
++.hidden first
++.type first,@function
++first:
++  ret
++
++.section .text.second,"ax",@progbits
++.globl second
++.hidden second
++.type second,@function
++second:
++  ret
++
++.addrsig

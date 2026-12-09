@@ -1,0 +1,18 @@
+{
+  "HarfBuzz-subset": {
+    "added_needed": [
+      "libgcc_s.so.1"
+    ],
+    "removed_needed": [],
+    "added_versions": [
+      "GCC_3.5"
+    ],
+    "removed_versions": []
+  },
+  "GStreamer-core": {
+    "added_needed": [],
+    "removed_needed": [],
+    "added_versions": [],
+    "removed_versions": []
+  }
+}

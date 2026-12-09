@@ -1,0 +1,11 @@
+llvm-lit: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_a_relr/source/llvm/utils/lit/lit/llvm/config.py:561: note: using ld.lld: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_a_relr/build/bin/ld.lld
+llvm-lit: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_a_relr/source/llvm/utils/lit/lit/llvm/config.py:561: note: using lld-link: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_a_relr/build/bin/lld-link
+llvm-lit: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_a_relr/source/llvm/utils/lit/lit/llvm/config.py:561: note: using ld64.lld: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_a_relr/build/bin/ld64.lld
+llvm-lit: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_a_relr/source/llvm/utils/lit/lit/llvm/config.py:561: note: using wasm-ld: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_a_relr/build/bin/wasm-ld
+-- Testing: 1 tests, 1 workers --
+PASS: lld :: ELF/tizen-arm-default-relr.s (1 of 1)
+
+Testing Time: 0.21s
+
+Total Discovered Tests: 1
+  Passed: 1 (100.00%)

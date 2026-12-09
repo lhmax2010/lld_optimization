@@ -1,0 +1,257 @@
+diff --git a/lld/ELF/Config.h b/lld/ELF/Config.h
+index 7ae6f871f..76fa8ad72 100644
+--- a/lld/ELF/Config.h
++++ b/lld/ELF/Config.h
+@@ -675,6 +675,9 @@ struct Ctx : CommonLinkerContext {
+   SmallVector<std::unique_ptr<MemoryBuffer>> memoryBuffers;
+   SmallVector<ELFFileBase *, 0> objectFiles;
+   SmallVector<SharedFile *, 0> sharedFiles;
++
++  // The dependency and version definition for the downstream RELR default.
++  std::pair<SharedFile *, unsigned> relrDefaultAbi{nullptr, 0};
+   SmallVector<BinaryFile *, 0> binaryFiles;
+   SmallVector<BitcodeFile *, 0> bitcodeFiles;
+   SmallVector<BitcodeFile *, 0> lazyBitcodeFiles;
+diff --git a/lld/ELF/Driver.cpp b/lld/ELF/Driver.cpp
+index ee5a10171..da15bd04d 100644
+--- a/lld/ELF/Driver.cpp
++++ b/lld/ELF/Driver.cpp
+@@ -1005,6 +1005,55 @@ static std::pair<bool, bool> getPackDynRelocs(Ctx &ctx,
+   return {false, false};
+ }
+ 
++// The development image uses little-endian ARM DSOs with the Tizen glibc
++// loader. Decide after --as-needed liveness, before creating dynamic sections.
++static void enableArmDefaultRelr(Ctx &ctx, opt::InputArgList &args) {
++  if (ctx.arg.emachine != EM_ARM || ctx.arg.ekind != ELF32LEKind ||
++      !ctx.arg.shared || ctx.arg.relocatable || ctx.arg.oFormatBinary ||
++      ctx.arg.emitRelocs || ctx.arg.cmseImplib || ctx.arg.nmagic ||
++      ctx.arg.omagic || ctx.arg.zRodynamic || !ctx.arg.zText ||
++      ctx.partitions.size() != 1 || !ctx.arg.sectionStartMap.empty() ||
++      !ctx.arg.filterList.empty() || !ctx.arg.auxiliaryList.empty() ||
++      args.hasArg(OPT_script, OPT_default_script, OPT_dynamic_linker,
++                  OPT_no_dynamic_linker, OPT_pack_dyn_relocs,
++                  OPT_use_android_relr_tags, OPT_no_use_android_relr_tags) ||
++      ctx.script->hasSectionsCommand || !ctx.script->sectionCommands.empty() ||
++      ctx.script->hasPhdrsCommands() || !ctx.script->memoryRegions.empty())
++    return;
++
++  // Leave all explicit packing choices and their precedence to readConfigs.
++  if (hasZOption(args, "pack-relative-relocs") ||
++      hasZOption(args, "nopack-relative-relocs"))
++    return;
++
++  for (SharedFile *file : ctx.sharedFiles) {
++    if (!file->isNeeded || file->soName != "libc.so.6" ||
++        !llvm::is_contained(file->dtNeeded, "ld-linux.so.3"))
++      continue;
++    ArrayRef<ELF32LE::Shdr> sections = file->getELFShdrs<ELF32LE>();
++    auto verdef = llvm::find_if(sections, [](const ELF32LE::Shdr &sec) {
++      return sec.sh_type == SHT_GNU_verdef;
++    });
++    if (verdef == sections.end())
++      return;
++    auto obj = file->getObj<ELF32LE>();
++    auto defs = obj.getVersionDefinitions(*verdef);
++    if (!defs) {
++      consumeError(defs.takeError());
++      return;
++    }
++    for (const object::VerDef &def : *defs)
++      if (def.Name == "GLIBC_ABI_DT_RELR" && def.Ndx > VER_NDX_GLOBAL &&
++          def.Ndx < file->verdefs.size() &&
++          file->verdefs[def.Ndx] == obj.base() + verdef->sh_offset + def.Offset) {
++        ctx.relrDefaultAbi = {file, def.Ndx};
++        ctx.arg.relrPackDynRelocs = true;
++        break;
++      }
++    return;
++  }
++}
++
+ static void readCallGraph(Ctx &ctx, MemoryBufferRef mb) {
+   // Build a map from symbol name to section
+   DenseMap<StringRef, Symbol *> map;
+@@ -3447,6 +3496,7 @@ template <class ELFT> void LinkerDriver::link(opt::InputArgList &args) {
+ 
+   // Garbage collection and removal of shared symbols from unused shared objects.
+   markLive<ELFT>(ctx);
++  enableArmDefaultRelr(ctx, args);
+ 
+   // Make copies of any input sections that need to be copied into each
+   // partition.
+diff --git a/lld/ELF/SyntheticSections.cpp b/lld/ELF/SyntheticSections.cpp
+index c81f64986..5cbd561b4 100644
+--- a/lld/ELF/SyntheticSections.cpp
++++ b/lld/ELF/SyntheticSections.cpp
+@@ -3784,11 +3784,7 @@ bool VersionTableSection::isNeeded() const {
+          (getPartition(ctx).verDef || getPartition(ctx).verNeed->isNeeded());
+ }
+ 
+-void elf::addVerneed(Ctx &ctx, Symbol &ss) {
+-  auto &file = cast<SharedFile>(*ss.file);
+-  if (ss.versionId == VER_NDX_GLOBAL)
+-    return;
+-
++void elf::addVerneed(Ctx &ctx, SharedFile &file, unsigned version) {
+   if (file.vernauxs.empty())
+     file.vernauxs.resize(file.verdefs.size());
+ 
+@@ -3796,9 +3792,15 @@ void elf::addVerneed(Ctx &ctx, Symbol &ss) {
+   // already allocated one. The verdef identifiers cover the range
+   // [1..getVerDefNum(ctx)]; this causes the vernaux identifiers to start from
+   // getVerDefNum(ctx)+1.
+-  if (file.vernauxs[ss.versionId] == 0)
+-    file.vernauxs[ss.versionId] = ++ctx.vernauxNum + getVerDefNum(ctx);
++  if (file.vernauxs[version] == 0)
++    file.vernauxs[version] = ++ctx.vernauxNum + getVerDefNum(ctx);
++}
+ 
++void elf::addVerneed(Ctx &ctx, Symbol &ss) {
++  if (ss.versionId == VER_NDX_GLOBAL)
++    return;
++  auto &file = cast<SharedFile>(*ss.file);
++  addVerneed(ctx, file, ss.versionId);
+   ss.versionId = file.vernauxs[ss.versionId];
+ }
+ 
+diff --git a/lld/ELF/SyntheticSections.h b/lld/ELF/SyntheticSections.h
+index f9862b07b..05a0792f5 100644
+--- a/lld/ELF/SyntheticSections.h
++++ b/lld/ELF/SyntheticSections.h
+@@ -1455,6 +1455,7 @@ Defined *addSyntheticLocal(Ctx &ctx, StringRef name, uint8_t type,
+                            uint64_t value, uint64_t size,
+                            InputSectionBase &section);
+ 
++void addVerneed(Ctx &, SharedFile &, unsigned version);
+ void addVerneed(Ctx &, Symbol &ss);
+ 
+ // This describes a program header entry.
+diff --git a/lld/ELF/Writer.cpp b/lld/ELF/Writer.cpp
+index 57202f42c..5032a0f79 100644
+--- a/lld/ELF/Writer.cpp
++++ b/lld/ELF/Writer.cpp
+@@ -2004,6 +2004,12 @@ template <class ELFT> void Writer<ELFT>::finalizeSections() {
+   if (ctx.in.mipsGot)
+     ctx.in.mipsGot->build();
+ 
++  // Use the normal version-need bookkeeping so the dynamic table includes
++  // the glibc ABI requirement even if no symbols use that version.
++  if (auto [libc, version] = ctx.relrDefaultAbi;
++      libc && ctx.mainPart->relrDyn->isNeeded())
++    addVerneed(ctx, *libc, version);
++
+   removeUnusedSyntheticSections(ctx);
+   ctx.script->diagnoseOrphanHandling();
+   ctx.script->diagnoseMissingSGSectionAddress();
+diff --git a/lld/test/ELF/tizen-arm-default-relr.s b/lld/test/ELF/tizen-arm-default-relr.s
+new file mode 100644
+index 000000000..84f1d1cff
+--- /dev/null
++++ b/lld/test/ELF/tizen-arm-default-relr.s
+@@ -0,0 +1,105 @@
++# REQUIRES: arm
++# RUN: rm -rf %t && split-file %s %t
++# RUN: llvm-mc -filetype=obj -triple=armv7a-linux-gnueabi %t/app.s -o %t/app.o
++# RUN: llvm-mc -filetype=obj -triple=armv7a-linux-gnueabi %t/empty.s -o %t/empty.o
++# RUN: llvm-mc -filetype=obj -triple=armv7a-linux-gnueabi %t/libc.s -o %t/libc.o
++# RUN: llvm-mc -filetype=obj -triple=armv7a-linux-gnueabi %t/loader.s -o %t/loader.o
++# RUN: ld.lld -shared --soname=ld-linux.so.3 %t/loader.o -o %t/ld-linux.so.3
++# RUN: ld.lld -shared --soname=libc.so.6 --version-script=%t/relr.ver %t/libc.o %t/ld-linux.so.3 -o %t/libc.so.6
++# RUN: ld.lld -shared --soname=libc.so.6 --version-script=%t/old.ver %t/libc.o %t/ld-linux.so.3 -o %t/old-libc.so.6
++# RUN: ld.lld -shared --soname=libc.so.6 --version-script=%t/relr.ver %t/libc.o -o %t/other-libc.so.6
++
++## A retained compatible glibc is enough even with no versioned imports.
++# RUN: ld.lld -shared --no-as-needed %t/app.o %t/libc.so.6 -o %t/default.so
++# RUN: llvm-readelf -dV %t/default.so | FileCheck %s --check-prefix=DEFAULT
++# RUN: ld.lld -shared --no-as-needed %t/empty.o %t/libc.so.6 -o %t/empty.so
++# RUN: llvm-readelf -dV %t/empty.so | FileCheck %s --check-prefix=OFF
++# RUN: ld.lld -shared --as-needed %t/app.o %t/libc.so.6 -o %t/dropped.so
++# RUN: llvm-readelf -dV %t/dropped.so | FileCheck %s --check-prefix=DROPPED
++# RUN: ld.lld -shared %t/app.o %t/old-libc.so.6 -o %t/old.so
++# RUN: llvm-readelf -dV %t/old.so | FileCheck %s --check-prefix=OFF
++# RUN: ld.lld -shared %t/app.o %t/other-libc.so.6 -o %t/other.so
++# RUN: llvm-readelf -dV %t/other.so | FileCheck %s --check-prefix=OFF
++
++## Explicit controls retain upstream precedence, including Android options.
++# RUN: ld.lld -shared %t/app.o %t/libc.so.6 -z nopack-relative-relocs -o %t/nopack.so
++# RUN: llvm-readelf -dV %t/nopack.so | FileCheck %s --check-prefix=OFF
++# RUN: ld.lld -shared %t/app.o %t/libc.so.6 --pack-dyn-relocs=none -o %t/none.so
++# RUN: llvm-readelf -dV %t/none.so | FileCheck %s --check-prefix=OFF
++# RUN: ld.lld -shared %t/app.o %t/libc.so.6 --pack-dyn-relocs=none -z pack-relative-relocs -o %t/explicit.so
++# RUN: llvm-readelf -dV %t/explicit.so | FileCheck %s --check-prefix=EXPLICIT
++# RUN: ld.lld -shared %t/app.o %t/libc.so.6 -z nopack-relative-relocs --pack-dyn-relocs=relr -o %t/legacy.so
++# RUN: llvm-readelf -dV %t/legacy.so | FileCheck %s --check-prefix=EXPLICIT
++# RUN: ld.lld -shared %t/app.o %t/libc.so.6 -z pack-relative-relocs -z nopack-relative-relocs -o %t/last.so
++# RUN: llvm-readelf -dV %t/last.so | FileCheck %s --check-prefix=OFF
++# RUN: ld.lld -shared %t/app.o %t/libc.so.6 --pack-dyn-relocs=android -o %t/android.so
++# RUN: llvm-readelf -dV %t/android.so | FileCheck %s --check-prefix=ANDROID
++# RUN: ld.lld -shared %t/app.o %t/libc.so.6 --use-android-relr-tags -o %t/tags.so
++# RUN: llvm-readelf -dV %t/tags.so | FileCheck %s --check-prefix=OFF
++
++## Only ordinary shared links are eligible for the default.
++# RUN: ld.lld -pie %t/app.o %t/libc.so.6 -o %t/exe
++# RUN: llvm-readelf -dV %t/exe | FileCheck %s --check-prefix=OFF
++# RUN: ld.lld -shared --emit-relocs %t/app.o %t/libc.so.6 -o %t/emit.so
++# RUN: llvm-readelf -dV %t/emit.so | FileCheck %s --check-prefix=OFF
++# RUN: ld.lld -shared -T %t/layout.ld %t/app.o %t/libc.so.6 -o %t/script.so
++# RUN: llvm-readelf -dV %t/script.so | FileCheck %s --check-prefix=OFF
++# RUN: ld.lld -r %t/app.o -o %t/partial.o
++# RUN: llvm-readelf -h %t/partial.o | FileCheck %s --check-prefix=PARTIAL
++
++# DEFAULT: (NEEDED) Shared library: [libc.so.6]
++# DEFAULT: (RELR)
++# DEFAULT: (VERNEEDNUM) {{ *}}1
++# DEFAULT: File: libc.so.6
++# DEFAULT: Name: GLIBC_ABI_DT_RELR
++# OFF-NOT: (RELR)
++# OFF-NOT: (ANDROID_RELR)
++# OFF-NOT: Name: GLIBC_ABI_DT_RELR
++# OFF: (NULL)
++# OFF-NOT: Name: GLIBC_ABI_DT_RELR
++# DROPPED-NOT: (RELR)
++# DROPPED-NOT: Shared library: [libc.so.6]
++# DROPPED: (NULL)
++# EXPLICIT: (RELR)
++# EXPLICIT-NOT: Name: GLIBC_ABI_DT_RELR
++# ANDROID: (ANDROID_REL)
++# ANDROID-NOT: (RELR)
++# ANDROID-NOT: Name: GLIBC_ABI_DT_RELR
++# PARTIAL: Type: REL (Relocatable file)
++
++#--- app.s
++.globl _start
++.type _start,%function
++_start:
++  bx lr
++.data
++.p2align 2
++.word .data
++
++#--- empty.s
++.globl entry
++.type entry,%function
++entry:
++  bx lr
++
++#--- libc.s
++.globl provider
++.type provider,%function
++provider:
++  b loader
++
++#--- loader.s
++.globl loader
++.type loader,%function
++loader:
++  bx lr
++
++#--- relr.ver
++GLIBC_2.4 { global: provider; };
++GLIBC_ABI_DT_RELR {} GLIBC_2.4;
++
++#--- old.ver
++GLIBC_2.4 { global: provider; };
++
++#--- layout.ld
++SECTIONS { .text : { *(.text*) } } INSERT BEFORE .data;

@@ -1,0 +1,16 @@
+llvm-lit: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_b_ehabi/source/llvm/utils/lit/lit/llvm/config.py:561: note: using ld.lld: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_b_ehabi/build/bin/ld.lld
+llvm-lit: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_b_ehabi/source/llvm/utils/lit/lit/llvm/config.py:561: note: using lld-link: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_b_ehabi/build/bin/lld-link
+llvm-lit: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_b_ehabi/source/llvm/utils/lit/lit/llvm/config.py:561: note: using ld64.lld: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_b_ehabi/build/bin/ld64.lld
+llvm-lit: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_b_ehabi/source/llvm/utils/lit/lit/llvm/config.py:561: note: using wasm-ld: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_b_ehabi/build/bin/wasm-ld
+-- Testing: 6 tests, 1 workers --
+PASS: lld :: ELF/arm-icf-exidx-start-offset.s (1 of 6)
+PASS: lld :: ELF/arm-thunk-multipass-plt.s (2 of 6)
+PASS: lld :: ELF/arm-bl-v6.s (3 of 6)
+PASS: lld :: ELF/arm-icf-ehabi-descriptors.s (4 of 6)
+PASS: lld :: ELF/icf-ehabi-non-arm.s (5 of 6)
+PASS: lld :: ELF/arm-icf-exidx.s (6 of 6)
+
+Testing Time: 9.96s
+
+Total Discovered Tests: 6
+  Passed: 6 (100.00%)

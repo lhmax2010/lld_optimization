@@ -1,0 +1,12 @@
+llvm-lit: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_b_ehabi/source/llvm/utils/lit/lit/llvm/config.py:561: note: using ld.lld: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_b_ehabi/build/bin/ld.lld
+llvm-lit: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_b_ehabi/source/llvm/utils/lit/lit/llvm/config.py:561: note: using lld-link: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_b_ehabi/build/bin/lld-link
+llvm-lit: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_b_ehabi/source/llvm/utils/lit/lit/llvm/config.py:561: note: using ld64.lld: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_b_ehabi/build/bin/ld64.lld
+llvm-lit: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_b_ehabi/source/llvm/utils/lit/lit/llvm/config.py:561: note: using wasm-ld: /home/linhao/lss/LLD_Optimization/experiments/comprehensive_delivery_batch_01/task_b_ehabi/build/bin/wasm-ld
+-- Testing: 3183 tests, 4 workers --
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80.. 90..
+
+Testing Time: 396.80s
+
+Total Discovered Tests: 3183
+  Unsupported:  624 (19.60%)
+  Passed     : 2559 (80.40%)

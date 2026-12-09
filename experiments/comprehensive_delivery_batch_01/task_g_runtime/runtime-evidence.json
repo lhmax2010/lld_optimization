@@ -1,0 +1,26 @@
+{
+  "inputs": {
+    "experiments/thinlto_image_candidate_2026_12_08/raw/needed-index.json.gz": "0251c1ea05335be5a2243299307674cb2d2d662386bcefd4b4d8d02bc7d22c02",
+    "experiments/quickbuild_image_validation/matched_baseline_1247737/raw/baseline-images_tizen-headed-armv7l.packages": "9251e5253beffeef1d8124f420f2bc29a18b022bd6353dff6c5f915b8bee70d7"
+  },
+  "elf_count": 2838,
+  "needed": {
+    "libgcc_s.so.1": {
+      "elf_count": 2352,
+      "package_count": 790
+    },
+    "libunwind-arm.so.8": {
+      "elf_count": 2,
+      "package_count": 2
+    },
+    "libunwind.so.8": {
+      "elf_count": 0,
+      "package_count": 0
+    }
+  },
+  "manifest_rows": [
+    "libgcc.armv7l 14.2.0-1.13 platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140",
+    "libstdc++.armv7l 14.2.0-1.13 platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140",
+    "libunwind.armv7l 1.6.2-1.1 platform/upstream/libunwind#d8307987a3af7379b9630cb7cdf0c632b992eb1d"
+  ]
+}

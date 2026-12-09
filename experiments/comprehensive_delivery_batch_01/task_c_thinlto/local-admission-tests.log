@@ -1,0 +1,11 @@
+test_archive_member_formats (__main__.AdmissionTests.test_archive_member_formats) ... ok
+test_current_unified_inventory_and_optouts (__main__.AdmissionTests.test_current_unified_inventory_and_optouts) ... ok
+test_meson_backend_and_optout (__main__.AdmissionTests.test_meson_backend_and_optout) ... ok
+test_qb_classifier_and_fail_closed_missing_trace (__main__.AdmissionTests.test_qb_classifier_and_fail_closed_missing_trace) ... ok
+test_spec_optout_one_line_and_macro_effect (__main__.AdmissionTests.test_spec_optout_one_line_and_macro_effect) ... ok
+test_vcs_pinned_optout_patch_generator (__main__.AdmissionTests.test_vcs_pinned_optout_patch_generator) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.364s
+
+OK

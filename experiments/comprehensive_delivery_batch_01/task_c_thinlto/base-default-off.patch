@@ -1,0 +1,30 @@
+--- a/TIZEN/Tizen/Tizen-Base-Toolchain/project_config
++++ b/TIZEN/Tizen/Tizen-Base-Toolchain/project_config
+@@ -122,8 +122,10 @@
+ %__ranlib_clang llvm-ranlib
+ %__cc_clang %{_host}-clang
+ %__cxx_clang %{_host}-clang++
+-%__optflags_toolchain_clang -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument %{?___optflags_toolchain_clang:%{___optflags_toolchain_clang}}
+-%__ldflags_toolchain_clang -Wl,--gc-sections
++%__optflags_toolchain_clang -Os -ffunction-sections -fdata-sections -fstack-protector -Wno-unused-command-line-argument -Wno-error=unused-but-set-variable -Wno-error=unused-command-line-argument %{?___optflags_toolchain_clang:%{___optflags_toolchain_clang}}%{?_with_thinlto:%{!?_lto_disable:%{!?_lto_cflags: -flto=thin}}}
++%__ldflags_toolchain_clang -Wl,--gc-sections%{?_with_thinlto:%{!?_lto_disable:%{!?_lto_cflags: -flto=thin -Wl,--thinlto-jobs=1}}}
++%__thinlto_nm_clang 1
++%_thinlto_nm_active %{?_with_thinlto:%{!?_lto_disable:%{!?_lto_cflags:%{expand:%%{?__thinlto_nm_%{_toolchain}}}}}}
+ 
+ # gcc utils
+ %__ar_gcc gcc-ar
+@@ -150,12 +152,14 @@
+ %build %%build\
+ export AR=%{__ar} RANLIB=%{__ranlib};\
+ export CC=%{__cc} CXX=%{__cxx};\
++test -n "%{?_thinlto_nm_active}" && export NM=llvm-nm || :;\
+ %{nil}
+ 
+ %install %{?_enable_debug_packages:%{?buildsubdir:%{debug_package}}}\
+ %%install\
+ export AR=%{__ar} RANLIB=%{__ranlib};\
+ export CC=%{__cc} CXX=%{__cxx};\
++test -n "%{?_thinlto_nm_active}" && export NM=llvm-nm || :;\
+ %{nil}
+ :Macros
+ 
