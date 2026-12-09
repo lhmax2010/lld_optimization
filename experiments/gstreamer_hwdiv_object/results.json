@@ -1,0 +1,28 @@
+{
+  "original_object_sha256": "967a6af2bbedfbb53875045414c25c66f56d9be03e8c16e55ec6ea4ebe6d225f",
+  "baseline_replay_sha256": "33ab5b1c95891dfec350a9108a22698b4193a6ff8ddaa7a6f85f8ea0665f1794",
+  "hwdiv_sha256": "7bd67c5f365f74613d538c7c59b5abf0427717bcfdc6835b785a41480478153f",
+  "baseline_replay_changed_sections": [
+    ".GCC.command.line"
+  ],
+  "compiler_sha256": "a4503090eb8ae65bf9a26778cfb38d962b2ce719c79ed5385a888940835cf92a",
+  "original_bytes": 260752,
+  "baseline_replay_bytes": 260648,
+  "hwdiv_bytes": 259412,
+  "baseline_helper_relocations": {
+    "__aeabi_idiv": 22,
+    "__aeabi_uidiv": 5,
+    "__aeabi_idivmod": 12,
+    "__aeabi_uidivmod": 0,
+    "__aeabi_ldivmod": 1,
+    "__aeabi_uldivmod": 11
+  },
+  "hwdiv_helper_relocations": {
+    "__aeabi_idiv": 0,
+    "__aeabi_uidiv": 0,
+    "__aeabi_idivmod": 0,
+    "__aeabi_uidivmod": 0,
+    "__aeabi_ldivmod": 1,
+    "__aeabi_uldivmod": 11
+  }
+}
