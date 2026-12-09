@@ -12,6 +12,7 @@ from support import need, read, sha
 READ_DIGEST = """\
 import hashlib
 import os
+import shutil
 import stat
 import sys
 
@@ -31,17 +32,43 @@ try:
         start = os.fstat(fd)
         if not stat.S_ISREG(start.st_mode):
             raise ValueError('expected a regular guest file')
-        hasher = hashlib.new(algorithm)
-        for block in iter(lambda: source.read(1024 * 1024), b''):
-            hasher.update(block)
+        if algorithm == 'copy':
+            shutil.copyfileobj(source, sys.stdout.buffer, length=1024 * 1024)
+        else:
+            hasher = hashlib.new(algorithm)
+            for block in iter(lambda: source.read(1024 * 1024), b''):
+                hasher.update(block)
         end = os.stat(parts[-1], dir_fd=directory, follow_symlinks=False)
         fields = ('st_dev', 'st_ino', 'st_mode', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
         if any(getattr(start, field) != getattr(end, field) for field in fields):
             raise ValueError('guest file changed while hashing')
-        print(hasher.hexdigest())
+        if algorithm != 'copy':
+            print(hasher.hexdigest())
 finally:
     os.close(directory)
 """
+
+
+def reader(use_sudo):
+    helper = ["/usr/bin/python3", "-I", "-S", "-c", READ_DIGEST]
+    return ["/usr/bin/sudo", "-n", "--", *helper] if use_sudo else helper
+
+
+def archive_buildconf(worker, dist, target, *, allow_sudo=False):
+    need(worker.is_absolute() and worker.parent.name == "BUILD-ROOTS" and
+         re.fullmatch(r"scratch\.armv7l\.\d+", worker.name) and re.fullmatch(r"[A-Za-z0-9_]+", dist),
+         "invalid GBS buildconf location")
+    source = worker / (dist + ".conf")
+    with target.open("xb") as output:
+        observed = subprocess.run([*reader(False), "copy", str(source)], stdout=output, stderr=subprocess.PIPE)
+        elevated = observed.returncode != 0 and b"PermissionError:" in observed.stderr and allow_sudo
+        if elevated:
+            output.seek(0)
+            output.truncate()
+            observed = subprocess.run([*reader(True), "copy", str(source)], stdout=output, stderr=subprocess.PIPE)
+        need(observed.returncode == 0 and not observed.stderr and output.tell() > 0,
+             "unable to read effective GBS buildconf; check worker retention and host read authorization")
+    return {"sha256": sha(target), "method": "HOST_SUDO_READ_ONLY" if elevated else "HOST_READ_ONLY"}
 
 
 def verify_sdk_on_host(sdk, evidence, worker, *, use_sudo=False):
@@ -57,11 +84,8 @@ def verify_sdk_on_host(sdk, evidence, worker, *, use_sudo=False):
     need(receipt["deferred"] == deferred and receipt["status"] == status, "SDK RPM verify receipt is inconsistent")
     need(worker.is_absolute() and worker.parent.name == "BUILD-ROOTS" and
          re.fullmatch(r"scratch\.armv7l\.\d+", worker.name), "invalid retained GBS worker path")
-    helper = ["/usr/bin/python3", "-I", "-S", "-c", READ_DIGEST]
-    method = "HOST_READ_ONLY"
-    if use_sudo:
-        helper = ["/usr/bin/sudo", "-n", "--", *helper]
-        method = "HOST_SUDO_READ_ONLY"
+    helper = reader(use_sudo)
+    method = "HOST_SUDO_READ_ONLY" if use_sudo else "HOST_READ_ONLY"
     checked = {}
     for guest_path in deferred:
         info = expected[guest_path]

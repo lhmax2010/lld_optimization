@@ -7,13 +7,11 @@
 ```bash
 BASE="$HOME/orderfile-kernel-k1"
 mkdir -p "$BASE"
-read -r -p '经内网传输的完整修复 bundle 路径: ' K1_FIX_BUNDLE
-(cd "$(dirname "$K1_FIX_BUNDLE")" && sha256sum -c "$(basename "$K1_FIX_BUNDLE").sha256")
-git clone --no-tags --single-branch --branch delivery/kernel-k1-probes-integrity \
-  "$K1_FIX_BUNDLE" "$BASE/probes-integrity"
-git -C "$BASE/probes-integrity" config remote.origin.pushurl /dev/null
-git -C "$BASE/probes-integrity" rev-parse HEAD
-cd "$BASE/probes-integrity/Orderfile/kernel-k1-probes"
+git clone --no-tags --single-branch --branch delivery/kernel-k1-probes-resume \
+  https://github.com/lhmax2010/lld_optimization.git "$BASE/probes-resume"
+git -C "$BASE/probes-resume" config remote.origin.pushurl /dev/null
+git -C "$BASE/probes-resume" rev-parse HEAD
+cd "$BASE/probes-resume/Orderfile/kernel-k1-probes"
 sha256sum -c SHA256SUMS
 python3 -B -m unittest discover -s tests
 ```
@@ -55,20 +53,32 @@ ARGS=(--kernel-src "$KERNEL_SRC" --gbs-config "$GBS_CFG" \
 
 工具为每个探针生成研究 spec，使用 `%setup -q -c -T` 和逐项 `Source100+`。每个 Source 在隔离 Git staging 和 `GBS Root/local/sources/<dist>/<NVR>/` 中都有对应文件。RPM `%prep` 通过实际 `%{SOURCE…}` 路径复制，再用 Python 流式校验清单格式、完整文件集和 SHA256，兼容 coreutils 6.9。结果 RPM 中的 Source 清单会再次核验。SDK 单独加入本地小仓库，其他依赖由已有 GBS 配置解析。
 
-### K1-B 摘要读取权限失败后的重试
+### 宿主归档读取权限
 
 `rpm -V` 的第三位 `?` 表示无法执行文件摘要检查，`5` 表示摘要不匹配。只允许 SDK 根目录下 `.config.old`、`arch/arm/vdso/vdso.so` 和 `arch/arm/vdso/vdso.so.dbg` 的绝对路径出现纯 `..?......`。真实不匹配、其他状态位、路径或 stderr 均失败。待补验的路径记录在 guest 私有 `evidence/sdk-rpm-verify.json`，此刻状态为 `PENDING_HOST`。
 
-宿主在 GBS 完成后使用本次唯一保留的 `scratch.armv7l.*` worker，直接读取待补验的文件，核对原 SDK RPM header 记录的具体摘要。默认使用当前用户权限。若该用户不可读，使用内网已经授权的 `sudo -n` 只读方式。普通用户执行构建入口。`--sdk-host-sudo` 仅用于摘要读取，其余流程保持普通用户执行。同一逻辑适用于 Temporal 探针。
+宿主在 GBS 完成后使用本次唯一保留的 `scratch.armv7l.*` worker，读取待补验的实际文件，并核对原 SDK RPM header 中的摘要。`--sdk-host-sudo` 只授权这些 SDK 摘要读取。有效 buildconf 优先以普通用户读取，遇到权限错误且指定 `--host-archive-sudo` 时才使用 `sudo -n` 只读获取。宿主从一次稳定读取的原始字节写入 `result/build.conf`，记录 `buildconf_sha256` 和 `buildconf_access`。文件缺失、符号链接、重读失败或读取过程中文件发生变化时，发布失败。
+
+GBS 输出 RPM 从该构建根的本地仓库读取，以普通用户完成快照、RPM 解包及校验。`k1.spec`、`INPUTS.json`、`gbs.log` 和两份 Source 清单来自调用方的构建记录，继续按普通用户权限读取并绑定 SHA。ELF、Map 和工具链证据来自 RPM 内容。两个入口均以普通用户执行。
+
+### 已成功构建的 K1-B/K1-C 继续验收
+
+构建曾因宿主归档权限在 GBS 成功后退出时，保留原 GBS 根、worker、本地 RPM、日志和输入记录。`--resume` 接收相同源码、配置、SDK RPM 和既有 SDK SHA256。它先验原 GBS 成功回执。对上一版 `8f9c59c2` 的失败归档，改用同一根、同一探针的 GBS 成功日志和现有 RPM 作为准入证据。旧归档目录如已保留 RPM 副本，会要求它与本地仓库的 RPM 字节一致。
+
+通过准入后，入口重新检查已锁定的输入、SDK、Source、ELF 和完整 Validator，并在临时目录完成归档后发布 `result/`。`--resume` 不启动 GBS，也不重新编译。以下命令分别用于已成功生成 RPM 的探针。
 
 ```bash
-# ARGS 复用原 Kernel 源码、GBS 配置、匹配 SDK RPM 和既有 SDK SHA256。
-RETRY_ROOT=$(mktemp -d "$BASE/k1b-retry-parent.XXXXXXXX")/gbs-module
-./build-module.sh "${ARGS[@]}" --build-root "$RETRY_ROOT" --plan
-./build-module.sh "${ARGS[@]}" --build-root "$RETRY_ROOT" --sdk-host-sudo
+read -r -p '第三次 K1-B 的原 GBS 构建根: ' K1B_ROOT
+./build-module.sh "${ARGS[@]}" --build-root "$K1B_ROOT" --resume \
+  --sdk-host-sudo --host-archive-sudo
+
+# 仅在 K1-C 已经有成功 GBS 构建及证据 RPM 时执行。
+read -r -p '已有 K1-C 的原 GBS 构建根: ' K1C_ROOT
+./build-temporal-probe.sh "${ARGS[@]}" --build-root "$K1C_ROOT" --resume \
+  --sdk-host-sudo --host-archive-sudo
 ```
 
-具备直接读取权限时省略 `--sdk-host-sudo`。有既定构建锁时，两条构建命令按上节传入同一组 `--shared-lock`。旧 GBS 根留作证据。宿主补验拒绝符号链接、缺失或读取失败的文件及摘要不匹配。仅在补验与原有探针产物门禁全部通过后发布 `result/VALIDATION.json`。其中 `sdk_integrity.host_checked` 记录所有补验文件，`guest_verify_receipt_sha256` 绑定原始 `rpm -V` 证据。任何失败时以根目录 `STATE.json` 和 `k1-probe/gbs.log` 为准。GBS 中间 evidence RPM 自身不代表验收通过。
+两项 sudo 权限按各自实际获准的范围传入。具备直接读取权限时可省略对应选项。有既定构建锁时继续提供相同的 `--shared-lock`。失败时保留原根，并检查 `STATE.json` 和 `k1-probe/gbs.log`。成功后的 `result/VALIDATION.json` 记录 `gbs_completion`、`rpm_sha256`、`buildconf_sha256` 及 `sdk_integrity`。未完成 GBS 或缺失证据 RPM 的根需要通过上节命令在独立的新根构建。
 
 | 入口 | 实验内容 | 验收范围 |
 |---|---|---|
