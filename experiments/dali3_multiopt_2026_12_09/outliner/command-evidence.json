@@ -1,0 +1,43 @@
+{
+  "compile_option_counts": {
+    "project_compile": 454,
+    "-Os": 454,
+    "-moutline": 454,
+    "-fvisibility=hidden": 454
+  },
+  "last_optimization_counts": {
+    "-Os": 454
+  },
+  "core_linker_processes": [
+    {
+      "path": "/usr/bin/ld.lld",
+      "argv_sha256": "3beda94527938a15b01d1c9f175e7e2e3834f83ffea173c0484ccbc7f38df444",
+      "thinlto_jobs": false,
+      "argv_count": 656
+    }
+  ],
+  "candidate_commit_changed_files": [
+    "packaging/dali-adaptor.spec"
+  ],
+  "clang_sha256": "a4503090eb8ae65bf9a26778cfb38d962b2ce719c79ed5385a888940835cf92a",
+  "lld_sha256": "393980111aab7ab071b65c2671b755cd25b3206602612a3fc9c98a4039a62b98",
+  "sample_object": {
+    "path": "home/abuild/rpmbuild/BUILD/dali3-adaptor-3.0.0/build/tizen/CMakeFiles/dali3-adaptor.dir/home/abuild/rpmbuild/BUILD/dali3-adaptor-3.0.0/dali/internal/accessibility/bridge/bridge-accessible.cpp.o",
+    "available": true,
+    "sha256": "f638c59daff0be7592aef54ca581ae4e374f5c47d447ea5acccdb211d534bfb3",
+    "bytes": 5999412,
+    "magic": "7f454c46",
+    "outlined_helper_symbols": 180
+  },
+  "compile_argv_comparison": {
+    "baseline_objects": 454,
+    "candidate_objects": 454,
+    "paired_objects": 454,
+    "baseline_only": 0,
+    "candidate_only": 0,
+    "outcomes": {
+      "expected_or_unchanged": 454
+    },
+    "unexpected_examples": []
+  }
+}
