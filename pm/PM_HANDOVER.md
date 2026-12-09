@@ -1,6 +1,31 @@
 # LLVM/LLD 轻量化研发交接
 
-更新时间：2026-12-09（America/Los_Angeles）。目标产品是 TV Tizen；当前构建、镜像与运行验证平台是 **RPi4 Tizen headed ARMv7l**。TV 产品尚未完成 LLD 适配。所有现有量化收益只适用于各自的 RPi4 或受控 RPM 实验，不能记为 TV 产品收益。内部 TV 源码、配置、设备记录和二进制不在本仓库发布。
+更新时间：2026-12-09（America/Los_Angeles），PM 交接后更新。目标产品是 TV Tizen；当前构建、镜像与运行验证平台是 **RPi4 Tizen headed ARMv7l**。TV 产品尚未完成 LLD 适配。所有现有量化收益只适用于各自的 RPi4 或受控 RPM 实验，不能记为 TV 产品收益。内部 TV 源码、配置、设备记录和二进制不在本仓库发布。
+
+## PM 接任记录（2026-12-09）
+
+- **PM 交接：** 自 2026-12-09 起，LLVM/LLD 项目 PM 由 Claude Code 接任（前任为 ChatGPT 会话）。交接包固定的证据 HEAD 是 `ffcc8f1`。PM 已核实之后的三个增量提交：
+  - `491a6a6`：GStreamer Outliner RPM A/B，见下文第 6 条；
+  - `5df5a9a`：正式评审的 owner 操作步骤，见 [OWNER_STEPS](../experiments/formal_review_submission_2026_12_09/OWNER_STEPS.md)；
+  - `01d47e5`：Chromium/CoreCLR 输入门禁，结论为 INPUTS PARTIAL，Guide 已移除 `size_oz`。
+- **运行状态：** 接任时本机没有 GBS、ninja、clang、ld.lld 或 QEMU 任务在运行，因此没有需要接续的执行中任务。本机 I/O PSI `full avg60` 约为 43，LLVM 构建一律放在 NVMe scratch。
+- **本轮已下发任务：** 见 [CODEX_TASKS_2026-12-10.md](CODEX_TASKS_2026-12-10.md)，共四项：
+  - T1：EHABI 补丁的正式分支回归，以及 RELR+EHABI 合并树回归；
+  - T2：修复后 Safe ICF 的代表组件重链；
+  - T3：ThinLTO 运行库 helper 绑定的定量；
+  - T4：ThinLTO 配置评审基线刷新。
+- **PM 事实修订（只读核实，T3 将给出正式证据）：**
+  - 原结论"173 个配对 ELF 中只有 HarfBuzz-subset 新增 `libgcc_s`"只统计了 `DT_NEEDED`。按导入统计，GStreamer ThinLTO 有 **111/157 个 ELF 新增 354 个 `__aeabi_*@GCC_3.5` 动态导入**，Dali3 为 5/10。
+  - GStreamer ThinLTO 的 `.text` 合计 −110,612 B 全部集中在这 111 个 ELF（其余 46 个 ELF 为 +1,252 B），与 `libgcc.a` helper 的体积吻合。**在 T3 完成前，汇报中不得把 GStreamer ThinLTO 的 `.text` 下降写成 ThinLTO 优化收益。**
+  - RPi4 6.12.80 内核 `Makefile:812-813` 中，`CONFIG_CC_OPTIMIZE_FOR_SIZE` 对应 `-Os`，不是 `-Oz`；`CONFIG_THUMB2_KERNEL` 可用（`CPU_V7=y`，`ARM_UNWIND` 已启用）。**按现行约束，Kernel Size 方案仍保持排除**；Thumb-2 内核是否立项由用户决定（见下表 U3）。
+- **待用户决定或执行：**
+
+| # | 事项 | PM 建议 |
+|---|---|---|
+| U1 | 在内网机器执行 Kernel DCE 的 `baseline` 和 `dce` 构建（[Guide](../build_guides/rpi4_kernel_dce_61280/README.md)） | 最高优先级，周五最缺的量化项 |
+| U2 | 按 OWNER_STEPS 正式提交评审 | RELR 现在就可以提交；EHABI 等 T1 通过后提交；ThinLTO 只提交 `base-default-off.patch` |
+| U3 | 是否给内核增加一个 `thumb2` 单变量 Candidate（复用 DCE 的 Baseline，不涉及 `-Oz` 或 Size 选项） | 建议在 DCE 结果回传后再决定 |
+| U4 | Chromium/CoreCLR 由 owner 补录与镜像匹配的最终链接 argv 和 rsp | 周五后执行；没有补录前不启动大型 Candidate |
 
 ## 固定研发约束
 
@@ -26,7 +51,7 @@
 4. GStreamer 不重复 ThinLTO A/B。一次使用真实 Core 链接输入的 `--exclude-libs=ALL` 单变量重链已完成：Baseline replay 与原 ELF SHA 完全一致，Candidate 也字节一致，体积/动态符号收益为 0，故该 Core 链接不推广此选项。RPM 和运行时未测。见[重链报告](../experiments/gstreamer_visibility_relink/REPORT.md)。
 5. GStreamer Core 真实 Thumb-2 对象硬件除法重放：代码节 −118 B、32 位 helper 重定位 39→0；使用原始最终链接 argv 的[独立 Core DSO 重链](../experiments/gstreamer_hwdiv_component/REPORT.md)进一步得到未剥离 ELF −1,640 B、`.text` −744 B，PT_LOAD 虚拟字节总量不变，RELRO 虚拟范围 +736 B。静态 ABI/权限门禁通过，RPM、运行性能及 EHABI 语义未测。已保存一台 RPi4 的四核 `idiva/idivt` 证据，但**不能推定全产品 CPU/ISA 覆盖**，softfp 原 ABI 保持。Machine Outliner 的包级 EHABI/性能门禁仍未关闭；GFM 当前真实对象增长，不做全包扩大。
 6. GStreamer 1.24.11 Machine Outliner 独立 GBS RPM A/B 已完成：409/409 依赖相同，1,304/1,304 编译 argv 仅增加 `-moutline`，157 个配对 ELF 合计 −287,216 B（−2.071%）、`.text` −296,900 B，但主 RPM +18,020 B（+2.243%）、13 个运行 RPM +125,692 B（+2.198%）、EHABI exidx +9,576 B。静态 ABI/安全及隔离 QEMU 基础功能通过，EHABI 语义和真机性能未知。**尺寸目标下包级推广 NO-GO**；见[实际报告](../experiments/gstreamer_outliner_rpm/REPORT.md)。
-6. RELR 正式分支评审与 Safe ICF EHABI 正确性评审独立推进，[审阅交接](../experiments/friday_delivery_2026_12_09/FORMAL_REVIEW_HANDOFF.md)保留原有补丁和回归身份；未获评审/产品授权前不全局启用。
+7. RELR 正式分支评审与 Safe ICF EHABI 正确性评审独立推进，[审阅交接](../experiments/friday_delivery_2026_12_09/FORMAL_REVIEW_HANDOFF.md)保留原有补丁和回归身份；未获评审/产品授权前不全局启用。
 
 ## 阻塞与准入
 
