@@ -1,0 +1,114 @@
+[
+  {
+    "name": "dali2-adaptor-3.0.0-1.armv7l.rpm",
+    "baseline_bytes": 13376,
+    "candidate_bytes": 13472,
+    "delta": 96,
+    "baseline_sha256": "f82e18dd13a0e4d2386698eb12655b1fb2d9f48e94859ad6eb4d0f27a9370cc4",
+    "candidate_sha256": "62d1bd020f517976cd3fc857f36cb72f745ce0c497501eb231829b9702e80b82"
+  },
+  {
+    "name": "dali2-adaptor-dali2-feedback-plugin-3.0.0-1.armv7l.rpm",
+    "baseline_bytes": 7320,
+    "candidate_bytes": 7416,
+    "delta": 96,
+    "baseline_sha256": "d0cb78a81a05cd45e310dcceabfe62c69143a460ca5a0487d224e877297bec32",
+    "candidate_sha256": "b7a0fb8d1dd2f4f22ed2c3921ccfcb2fb88bb0704198cdf890dfd3cf2e4b6a29"
+  },
+  {
+    "name": "dali2-adaptor-devel-3.0.0-1.armv7l.rpm",
+    "baseline_bytes": 7772,
+    "candidate_bytes": 7868,
+    "delta": 96,
+    "baseline_sha256": "99ed9f6b2eec596f00d0d353d14664e2580f9e5ab8a1955f8a5284a22e90652a",
+    "candidate_sha256": "0064ac0e30e50c984f79223e8de7639379b77b1705fab2230b31b931c03fdaa7"
+  },
+  {
+    "name": "dali2-adaptor-integration-devel-3.0.0-1.armv7l.rpm",
+    "baseline_bytes": 7836,
+    "candidate_bytes": 7936,
+    "delta": 100,
+    "baseline_sha256": "321999e1a65094b33526397e1dd80df2da61e7c936e576b2ff10f9bfd8c8c2ac",
+    "candidate_sha256": "cb0962e19fcc26232bf455351aa912457770f3590259d1ed6c8fde55b3d0056b"
+  },
+  {
+    "name": "dali2-adaptor-vulkan-3.0.0-1.armv7l.rpm",
+    "baseline_bytes": 7280,
+    "candidate_bytes": 7376,
+    "delta": 96,
+    "baseline_sha256": "fb31ce934ec124345e03e03ebe05933191e6a00b4a68997bb695914b23d319f3",
+    "candidate_sha256": "e2f7374ebaac3458036e872b1bb58eae6887f47c85f5eddbff627c8e891bf391"
+  },
+  {
+    "name": "dali3-adaptor-3.0.0-1.armv7l.rpm",
+    "baseline_bytes": 911608,
+    "candidate_bytes": 810128,
+    "delta": -101480,
+    "baseline_sha256": "3e32c3d26ecd13fcf9562cce0e22bb658c8558840bc51e1e7960d14be0a1ce05",
+    "candidate_sha256": "d725cb84142f028ee1057d7d105f7b71964a85b02e2bedf1900d5559c9383bb0"
+  },
+  {
+    "name": "dali3-adaptor-dali3-feedback-plugin-3.0.0-1.armv7l.rpm",
+    "baseline_bytes": 10576,
+    "candidate_bytes": 10652,
+    "delta": 76,
+    "baseline_sha256": "71a203dada9f558e92c288be6f3bb81f92da163979218bf614698397a97b34a9",
+    "candidate_sha256": "f3dab78a4904ba0e532122feea9071b09e9f438edc418a70a1cd472edb6a720b"
+  },
+  {
+    "name": "dali3-adaptor-dali3-feedback-plugin-debuginfo-3.0.0-1.armv7l.rpm",
+    "baseline_bytes": 18908,
+    "candidate_bytes": 18948,
+    "delta": 40,
+    "baseline_sha256": "43e38d2a1736897fdb89c4881706d52c8e0bba26327422d7b23c0bae08f1ba1b",
+    "candidate_sha256": "30a978803619a5c9d04fdc340d838c1c931bd3faf91eb7e536e6faba13c91b9b"
+  },
+  {
+    "name": "dali3-adaptor-debuginfo-3.0.0-1.armv7l.rpm",
+    "baseline_bytes": 8490456,
+    "candidate_bytes": 7713088,
+    "delta": -777368,
+    "baseline_sha256": "2e1abe4e2b6ca02ee70a082252067ce06675228b07f8d59d0485c4be67ca42d7",
+    "candidate_sha256": "b0c1a86ed8be76d740b00db65f010d27d62885ec13571bc5a72498448fedf4c1"
+  },
+  {
+    "name": "dali3-adaptor-debugsource-3.0.0-1.armv7l.rpm",
+    "baseline_bytes": 1324900,
+    "candidate_bytes": 1325032,
+    "delta": 132,
+    "baseline_sha256": "393007ac144e42290b99c0c9fe32e67e31ab2a0f3b76d642ccff0fc286280c84",
+    "candidate_sha256": "d52ec18a58d349f6898c886435e0ce511ece52c62ba6b6a78ec0a7a291e816d1"
+  },
+  {
+    "name": "dali3-adaptor-devel-3.0.0-1.armv7l.rpm",
+    "baseline_bytes": 53584,
+    "candidate_bytes": 53664,
+    "delta": 80,
+    "baseline_sha256": "141231c4e3026c22d9ab7de43f8aeddecccbc273328c6f27693da07e2466fcad",
+    "candidate_sha256": "2d5028327e5a8dbe026c0dc0075b30c2b3022d513fca5d925f86bbf9b4050702"
+  },
+  {
+    "name": "dali3-adaptor-integration-devel-3.0.0-1.armv7l.rpm",
+    "baseline_bytes": 155172,
+    "candidate_bytes": 155264,
+    "delta": 92,
+    "baseline_sha256": "b797a80f1a158d1d80b89d7c6019954e4d07e57c5bca478b3928eaa7128314eb",
+    "candidate_sha256": "b199e256578586d7423d1121c953d8c8c88738df7e899990d937fad68293a1d1"
+  },
+  {
+    "name": "dali3-adaptor-vulkan-3.0.0-1.armv7l.rpm",
+    "baseline_bytes": 191688,
+    "candidate_bytes": 182836,
+    "delta": -8852,
+    "baseline_sha256": "993a0d79d43b027d2c1453f16d4752cc3c6e94bcfb33b07c40bc8840a01017a0",
+    "candidate_sha256": "7d9beaf5f88fe691d1fa86c7ffe0ce3e95c990a05897b2edc22941bca360865e"
+  },
+  {
+    "name": "dali3-adaptor-vulkan-debuginfo-3.0.0-1.armv7l.rpm",
+    "baseline_bytes": 2403248,
+    "candidate_bytes": 2337900,
+    "delta": -65348,
+    "baseline_sha256": "1637da260b136c55d83d928207149c0d4023cb9a7a284621d1fe8ea86ac0a230",
+    "candidate_sha256": "1ec0992cb6259f20aaa86e0258a1121fedb3be9b1bcc0f847ab05c6ccc6e6617"
+  }
+]
