@@ -54,6 +54,7 @@ Codex 推送到 `f2d34c8`。PM 已对照报告和原始数据复核：
 | D4 helper 普查 | PASS | **采信** | 2,837 个 ELF 哈希核验通过；静态上限 735,400 B，其中 32 位除法 409,816 B |
 | D6 共享 helper | FAIL（ABI） | **改判 ABI 门槛为通过** | 唯一的非 helper 变化是 108 个 ELF 少了 `raise@GLIBC_2.4`（CSV 已核实，没有任何新增）。PM 用 `nm` 确认 GCC 14.2.0 `libgcc.a` 中只有 `_dvmd_lnx.o`（`__aeabi_idiv0`/`__aeabi_ldiv0`，除零时调用 `raise(SIGFPE)`）引用 `raise`；改为共享后由 `libgcc_s` 提供，除零行为不变。FAIL 是因为 PM 任务书中"非 helper 导入不变"这条门槛写得过严。结果：`.text` −137,584 B，PT_LOAD −121,828 B。RPM 阶段 BLOCKED_AUTH，需要用户在场完成认证 |
 | D7 全镜像归因 | PASS | **采信** | 只读普查；`.dynsym` + `.dynstr` 为 64,137,961 B；exidx + extab 为 22.9 MB；TFLite、OpenBLAS、gRPC 存在重复嵌入 |
+| D6b 共享 helper RPM A/B | PASS（研究） | **采信**（PM 用 CSV 重算 32 个 RPM、13 个运行时 RPM 和 157 个 ELF 的 `.text`/PT_LOAD/`.rel.plt` 合计，全部一致） | 运行时 RPM −17,556 B（−0.31%），ELF −121,816 B；编译参数 1304/1304 一致。新发现：`LDFLAGS` 被 Meson 放在库列表之前，导致 157/157 个 ELF 的 `DT_NEEDED` 顺序改变（`libgcc_s` 排到最前），依赖集合不变。后续可试把参数放到链接行末尾以保持原顺序 |
 
 - 已应用的更新：
   - `TECH_MATRIX_15.md`：第 2、3、5、7、13 行，以及新增的第 16–19 行（共享 helper、跨库重复代码、unwind 表、EHABI 精确 ICF）；
