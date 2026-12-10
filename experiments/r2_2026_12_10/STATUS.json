@@ -36,5 +36,12 @@
     "conclusion": "157/157 SHA-exact native replays; ELF -657040 B, but 108 non-helper raise imports removed; package build gated",
     "commit_sha": "418cd458ba2d6cb47f65de8af92831a6957ad587",
     "ended_at": "2026-12-09T19:10:36-08:00"
+  },
+  "D7": {
+    "status": "PASS",
+    "started_at": "2026-12-09T19:10:46-08:00",
+    "conclusion": "2837 ELF/636320284 B; 64.14 MB dynsym+dynstr; 66 DSO pairs >=500 shared exported names",
+    "commit_sha": null,
+    "ended_at": "2026-12-09T19:13:52-08:00"
   }
 }
