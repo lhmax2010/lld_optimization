@@ -69,6 +69,14 @@ Codex 推送到 `f2d34c8`。PM 已对照报告和原始数据复核：
 
 - 已更新 HQ 汇报（新增"运行时内存（下一阶段）"小节）和 `TECH_MATRIX_15.md` 第 5、16、18、19 行。
 
+## PM 审核记录 R4 H1（2026-12-11）
+
+**结论：PASS（E4），采信。** PM 已核对 `runtime-results.csv`、`fold-addresses.csv`、`negative-cases.csv` 和测试源码。
+- 在 QEMU ARM 中复现了上游 LLD 22.1.8 的运行时缺陷：`catch_int` 与 `catch_long` 被合并到同一地址，`catch (long)` 接住了 `int` 异常（`CATCH=11,11`，退出码 89）。修复版和 v2 正确（`CATCH=11,22`）。v2 仍会合并异常处理完全相同的那一对函数。
+- `check-lld`：v2 2,560 项 0 失败，未打 v2 的修复版 2,559 项 0 失败。
+- 5 类负例在 v2 下都不折叠，原版 LLD 全部折叠。
+- 公开检索未见上游有该问题的已知报告。是否向上游报告由用户在研究阶段结束后决定。
+
 - 已应用的更新：
   - `TECH_MATRIX_15.md`：第 2、3、5、7、13 行，以及新增的第 16–19 行（共享 helper、跨库重复代码、unwind 表、EHABI 精确 ICF）；
   - `DELIVERY_MATRIX.md`：EHABI、ThinLTO 两行，正式评审一栏改为"暂缓"；
