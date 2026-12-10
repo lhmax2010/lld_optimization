@@ -1,0 +1,92 @@
+diff --git a/clang/include/clang/Options/Options.td b/clang/include/clang/Options/Options.td
+index b2b8dc5d4..0357f742d 100644
+--- a/clang/include/clang/Options/Options.td
++++ b/clang/include/clang/Options/Options.td
+@@ -6308,6 +6308,11 @@ def segs__read__only__addr : Separate<["-"], "segs_read_only_addr">;
+ def segs__read__write__addr : Separate<["-"], "segs_read_write_addr">;
+ def segs__read__ : Joined<["-"], "segs_read_">;
+ def shared_libgcc : Flag<["-"], "shared-libgcc">;
++def fshared_libgcc_helpers : Flag<["-"], "fshared-libgcc-helpers">,
++  Group<f_Group>, Visibility<[ClangOption]>,
++  HelpText<"Use libgcc_s for ARM dynamic-link runtime helpers before libgcc.a">;
++def fno_shared_libgcc_helpers : Flag<["-"], "fno-shared-libgcc-helpers">,
++  Group<f_Group>, Visibility<[ClangOption]>;
+ def shared : Flag<["-", "--"], "shared">, Group<Link_Group>,
+   Visibility<[ClangOption, FlangOption]>;
+ def single__module : Flag<["-"], "single_module">;
+diff --git a/clang/lib/Driver/ToolChains/CommonArgs.cpp b/clang/lib/Driver/ToolChains/CommonArgs.cpp
+index cd77f43b5..1e183fef1 100644
+--- a/clang/lib/Driver/ToolChains/CommonArgs.cpp
++++ b/clang/lib/Driver/ToolChains/CommonArgs.cpp
+@@ -2435,13 +2435,37 @@ static void AddUnwindLibrary(const ToolChain &TC, const Driver &D,
+ static void AddLibgcc(const ToolChain &TC, const Driver &D,
+                       ArgStringList &CmdArgs, const ArgList &Args) {
+   LibGccType LGT = getLibGccType(TC, D, Args);
++  const llvm::Triple &Triple = TC.getTriple();
++  // Opt in only for a dynamic ARM ELF link using libgcc. Keep static links and
++  // builds that deliberately suppress the default runtime libraries intact.
++  bool SharedHelpers =
++      Args.hasFlag(options::OPT_fshared_libgcc_helpers,
++                   options::OPT_fno_shared_libgcc_helpers, false) &&
++      (Triple.isARM() || Triple.isThumb()) && Triple.isOSBinFormatELF() &&
++      LGT != LibGccType::StaticLibGcc &&
++      !Args.hasArg(options::OPT_static, options::OPT_static_pie,
++                   options::OPT_static_libgcc, options::OPT_nostdlib,
++                   options::OPT_nodefaultlibs);
++  auto AddGccArchive = [&]() {
++    // Linux link jobs may call AddLibgcc once on each side of -lc. The helper
++    // group belongs only before the first archive, never before both.
++    if (SharedHelpers && !llvm::any_of(CmdArgs, [](const char *Arg) {
++          return StringRef(Arg) == "-lgcc";
++        })) {
++      CmdArgs.push_back("--push-state");
++      CmdArgs.push_back("--as-needed");
++      CmdArgs.push_back("-lgcc_s");
++      CmdArgs.push_back("--pop-state");
++    }
++    CmdArgs.push_back("-lgcc");
++  };
+   if (LGT == LibGccType::StaticLibGcc ||
+       (LGT == LibGccType::UnspecifiedLibGcc && !D.CCCIsCXX()))
+-    CmdArgs.push_back("-lgcc");
++    AddGccArchive();
+   AddUnwindLibrary(TC, D, CmdArgs, Args);
+   if (LGT == LibGccType::SharedLibGcc ||
+       (LGT == LibGccType::UnspecifiedLibGcc && D.CCCIsCXX()))
+-    CmdArgs.push_back("-lgcc");
++    AddGccArchive();
+   // compiler-rt is needed after libgcc for flang on AArch64 for the
+   // __trampoline_setup symbol
+   if (D.IsFlangMode() && TC.getArch() == llvm::Triple::aarch64) {
+diff --git a/clang/test/Driver/clang-shared-libgcc-helpers.c b/clang/test/Driver/clang-shared-libgcc-helpers.c
+new file mode 100644
+index 000000000..dec8d1d91
+--- /dev/null
++++ b/clang/test/Driver/clang-shared-libgcc-helpers.c
+@@ -0,0 +1,26 @@
++// RUN: %clang -### --target=armv7l-unknown-linux-gnueabihf --rtlib=libgcc -fshared-libgcc-helpers %s 2>&1 | FileCheck --check-prefix=ON %s
++// RUN: %clang -### --target=thumbv7l-unknown-linux-gnueabihf --rtlib=libgcc -fshared-libgcc-helpers %s 2>&1 | FileCheck --check-prefix=ON %s
++// RUN: %clang -### --target=armv7l-unknown-linux-gnueabihf --rtlib=libgcc -fshared-libgcc-helpers -shared %s 2>&1 | FileCheck --check-prefix=ON %s
++// ON: "--push-state" "--as-needed" "-lgcc_s" "--pop-state" "-lgcc"
++// ON-NOT: "--push-state"
++
++// RUN: %clang -### --target=armv7l-unknown-linux-gnueabihf --rtlib=libgcc %s 2>&1 | FileCheck --check-prefix=OFF --implicit-check-not="--push-state" %s
++// RUN: %clang -### --target=armv7l-unknown-linux-gnueabihf --rtlib=libgcc -fshared-libgcc-helpers -fno-shared-libgcc-helpers %s 2>&1 | FileCheck --check-prefix=OFF --implicit-check-not="--push-state" %s
++// OFF: "-lgcc"
++
++// RUN: %clang -### --target=armv7l-unknown-linux-gnueabihf --rtlib=libgcc -fshared-libgcc-helpers -static %s 2>&1 | FileCheck --check-prefix=STATIC --implicit-check-not="--push-state" %s
++// RUN: %clang -### --target=armv7l-unknown-linux-gnueabihf --rtlib=libgcc -fshared-libgcc-helpers -static-libgcc %s 2>&1 | FileCheck --check-prefix=STATIC --implicit-check-not="--push-state" %s
++// RUN: %clang -### --target=armv7l-unknown-linux-gnueabihf --rtlib=libgcc -fshared-libgcc-helpers -static-pie %s 2>&1 | FileCheck --check-prefix=STATIC --implicit-check-not="--push-state" %s
++// STATIC: "-lgcc"
++
++// RUN: %clang -### --target=armv7l-unknown-linux-gnueabihf --rtlib=libgcc -fshared-libgcc-helpers -nostdlib %s 2>&1 | FileCheck --check-prefix=NOSTDLIB --implicit-check-not="--push-state" %s
++// RUN: %clang -### --target=armv7l-unknown-linux-gnueabihf --rtlib=libgcc -fshared-libgcc-helpers -nodefaultlibs %s 2>&1 | FileCheck --check-prefix=NOSTDLIB --implicit-check-not="--push-state" %s
++// NOSTDLIB: "-o" "a.out"
++
++// RUN: %clang -### --target=armv7l-unknown-linux-gnueabihf --rtlib=compiler-rt -fshared-libgcc-helpers %s 2>&1 | FileCheck --check-prefix=COMPILERRT --implicit-check-not="--push-state" %s
++// COMPILERRT: "-o" "a.out"
++
++// RUN: %clang -### --target=x86_64-unknown-linux-gnu --rtlib=libgcc -fshared-libgcc-helpers %s 2>&1 | FileCheck --check-prefix=NONARM --implicit-check-not="--push-state" %s
++// NONARM: "-lgcc"
++
++int main(void) { return 0; }
