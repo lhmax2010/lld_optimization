@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "libinference-engine-tflite.so / libnnstreamer_filter_tensorflow2-lite.so": {
+      "SAME_SYMBOLIC_PC_TARGETS": 4097,
+      "EXACT_BYTES": 1665,
+      "UNRESOLVED_BYTE_DIFFERENCE": 2521,
+      "DISASSEMBLY_UNAVAILABLE": 3,
+      "DIFFERENT_FUNCTION_SIZE": 8
+    },
+    "libgrpc.so.51.0.0 / libgrpc_unsecure.so.51.0.0": {
+      "EXACT_BYTES": 954,
+      "UNRESOLVED_BYTE_DIFFERENCE": 11792,
+      "DIFFERENT_FUNCTION_SIZE": 5
+    }
+  },
+  "same_symbolic_target_rows": 4097,
+  "same_symbolic_target_csv_sha256": "a71f2d8029304137c6c7cbdd77e8d7b93bfb5f5cf369804795b1f4dd87125881"
+}

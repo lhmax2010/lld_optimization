@@ -1,0 +1,47 @@
+{
+  "pairs": [
+    {
+      "pair": "libinference-engine-tflite.so / libnnstreamer_filter_tensorflow2-lite.so",
+      "left_sha256": "dd3e3e693d32b23afb14f40f3acdb88659ddaf2223ddcd31d800c6f8c4da1062",
+      "right_sha256": "8f455e2d13345e804cffacff489742c946ea83869b7d8daee472dec121432dbd",
+      "left_package": "inference-engine-tflite.armv7l",
+      "right_package": "nnstreamer-tensorflow2-lite.armv7l",
+      "left_version": "0.0.9-0",
+      "right_version": "2.7.0-0",
+      "left_source_vcs": "platform/core/multimedia/inference-engine-tflite#e59b18b7575bf713023442a51d386bec006f2e16",
+      "right_source_vcs": "platform/upstream/nnstreamer#52db30a309878353f0282a2d781e82ebcb619f00",
+      "shared_unique_func_names": 8294,
+      "ambiguous_duplicate_names_left": 0,
+      "ambiguous_duplicate_names_right": 0,
+      "exact_function_bytes_union_left": 438088,
+      "exact_function_bytes_union_right": 438088,
+      "counts": {
+        "UNRESOLVED_BYTE_DIFFERENCE": 6621,
+        "EXACT_BYTES": 1665,
+        "DIFFERENT_FUNCTION_SIZE": 8
+      }
+    },
+    {
+      "pair": "libgrpc.so.51.0.0 / libgrpc_unsecure.so.51.0.0",
+      "left_sha256": "6c7ab6b2e6d4b4244c7e8fac3928dbb68e8855785cd098f94997f87e1cf0fd60",
+      "right_sha256": "37240e1d995c0fe05dbcc4cdbfcf49ccf50d13af7f6ec7517b5e42232b1eb97d",
+      "left_package": "libgrpc.armv7l",
+      "right_package": "libgrpc.armv7l",
+      "left_version": "1.76.0-0",
+      "right_version": "1.76.0-0",
+      "left_source_vcs": "platform/upstream/grpc#d9ec9f6b65fdebbc0177a97fa1d8ac3e9ea67f88",
+      "right_source_vcs": "platform/upstream/grpc#d9ec9f6b65fdebbc0177a97fa1d8ac3e9ea67f88",
+      "shared_unique_func_names": 12751,
+      "ambiguous_duplicate_names_left": 0,
+      "ambiguous_duplicate_names_right": 0,
+      "exact_function_bytes_union_left": 20720,
+      "exact_function_bytes_union_right": 20720,
+      "counts": {
+        "EXACT_BYTES": 954,
+        "UNRESOLVED_BYTE_DIFFERENCE": 11792,
+        "DIFFERENT_FUNCTION_SIZE": 5
+      }
+    }
+  ],
+  "per_symbol_csv_sha256": "6f2f46aa2efe3a888554ddd8076ace9c47fc0874e215f0a9a5558ba0eef5da89"
+}
