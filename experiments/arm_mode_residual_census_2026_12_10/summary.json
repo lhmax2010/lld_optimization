@@ -1,0 +1,12 @@
+{
+  "elf_count": 2837,
+  "sha_exact": 2837,
+  "elf_bytes": 636320284,
+  "text_bytes": 370472578,
+  "arm_exported_func_size_proxy": 41424468,
+  "thumb_exported_func_size_proxy": 70872764,
+  "nonalloc_section_bytes": 5444042,
+  "section_table_bytes": 3217200,
+  "symtab_elf_count": 3,
+  "per_elf_csv_sha256": "3607ac62f897a2364ae19b077dd1cf2f987aa74df1e8dd484f5a1d92e7a077e6"
+}
