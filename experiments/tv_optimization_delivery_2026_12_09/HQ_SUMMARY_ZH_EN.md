@@ -26,8 +26,8 @@
 |---|---|---|---|
 | Guarded RELR | **有效** | 实验镜像中 1,329 个 ELF 启用；重定位节 −6,918,456 B，配对 ELF −6,783,840 B；压缩下载包 +117,941 B（Base 输入有漂移） | 镜像配对（E3）；正式分支 LLD 回归 2,557 项，0 失败 |
 | Safe ICF + EHABI 修复 | **有效（修复后）** | 相对 `--icf=none`：GStreamer ELF −17,264 B；Dali3 ELF −171,056 B（`.text` −4.2%）。修复后保留了原收益的 98.1%（GStreamer）和 60.5%（Dali3）；**v2 原型**把 Dali3 提高到 98.95%（`.text` −119,104 B，原版 −120,364 B） | 169 个链接产物精确复现后重链（E2）；修复后 2,555/2,555、v2 3,167/3,167 折叠审计一致；原版 77 处错误折叠。v2：`check-lld` 2,560 项 0 失败；5 类负例不折叠；QEMU 中原版 catch 结果错误，修复版和 v2 正确 |
-| **运行库 helper 共享调用（新）** | **有效** | GStreamer 157 个 ELF：`.text` −137,584 B（−1.67%），加载段 −121,828 B（−0.89%）；不新增库依赖，导出符号不变。GBS RPM A/B：13 个运行时 RPM −17,556 B（−0.31%），主 RPM −2,084 B；QEMU 音频管线输出与 Baseline 逐字节一致。全镜像静态上限 735,400 B（594 个 ELF） | 157/157 精确复现后重链（E2）+ 单变量 GBS 包构建（E3，1304/1304 编译参数一致）；改为在链接行末尾注入后，GBS 包构建中 157/157 个 ELF 的 `DT_NEEDED` 集合和顺序都与 Baseline 一致，体积收益不变（E4）。产品化形态的 **Clang 驱动选项原型**（`-fshared-libgcc-helpers`，默认关闭）：5 个目标的重链结果与上述方案逐字节一致，Clang 驱动测试无新增失败；ARM 性能和 PSS 未测 |
-| ARM 硬件除法 | 小，需确认 CPU 范围 | GStreamer Core `.text` −744 B；全镜像 32 位除法 helper 上限 409,816 B | 组件重链（E2）；要求全部产品 CPU 支持 `idivt` |
+| **运行库 helper 共享调用（新）** | **有效** | GStreamer 157 个 ELF：`.text` −137,584 B（−1.67%），加载段 −121,828 B（−0.89%）；不新增库依赖，导出符号不变。GBS RPM A/B：13 个运行时 RPM −17,556 B（−0.31%），主 RPM −2,084 B；QEMU 音频管线输出与 Baseline 逐字节一致。全镜像静态上限 735,400 B（594 个 ELF） | 157/157 精确复现后重链（E2）+ 单变量 GBS 包构建（E3，1304/1304 编译参数一致）；改为在链接行末尾注入后，GBS 包构建中 157/157 个 ELF 的 `DT_NEEDED` 集合和顺序都与 Baseline 一致，体积收益不变（E4）。**RPi4 真机：** 每次除法的耗时与静态 helper 相比只差 0.4–0.7%；GStreamer 计算型管线的耗时无法区分，短 WAV 管线慢约 1.2%（CPU 频率在 0.6–1.5 GHz 间波动，证据偏弱）；单个进程 PSS −13 KiB，但 GStreamer 库的 Private Dirty +12 KiB，因为每个进程都要写新增的 GOT 项（E5）。产品化形态的 **Clang 驱动选项原型**（`-fshared-libgcc-helpers`，默认关闭）：5 个目标的重链结果与上述方案逐字节一致，Clang 驱动测试无新增失败；ARM 性能和 PSS 未测 |
+| ARM 硬件除法 | **体积小，性能收益大**；需确认 CPU 范围 | GStreamer Core `.text` −744 B；全镜像 32 位除法 helper 上限 409,816 B。**RPi4 真机：32 位除法耗时只有软件 helper 的约 10%**（约 6.3 ns 对 59–61 ns）；64 位除法仍走 helper，没有变化 | 组件重链（E2）+ 真机微基准（E5）；要求全部产品 CPU 支持 `idivt`（RPi4 支持） |
 | ThinLTO | **不能缩小体积** | 排除 helper 迁移后，GStreamer `.text` **+30,548 B（+0.37%）**；此前的 −107,556 B 来自除法 helper 改为动态调用 | 本地 LLD 原型恢复原生绑定后对比（E2） |
 | Machine Outliner | **不划算** | GStreamer ELF −2.07%，但主 RPM +2.24%，13 个运行时 RPM +125,692 B | 包级 A/B（E2） |
 | Global Function Merging | **无效** | Dali3 真实对象中分配节 +10,760 B | 对象级（E1） |
@@ -53,19 +53,21 @@
 
 已有 RPi4 Idle 快照（51 个常驻进程，PSS 共 270 MB）的离线拆分：ELF 文件映射占 48.5%（其中 Private Dirty 44 MB，占 16.4%），匿名内存（heap、栈、JIT）占 44.1%，设备和 GPU 占 6.9%。最大的单一 Private Dirty 来源是 Chromium 的 `libchromium-impl.so`（5.8 MB，其中 5.0 MB 落在重定位写入的 RELRO 区域）。RELR 的真机 A/B 受重启和显示状态干扰，暂不作为结论。
 
-重定位脏页普查（静态，E1）：`libchromium-impl.so` 加载时必然被重定位写到的页有 1,452 页（5,808 KiB），与 G0 实测的 Private Dirty（5,808 KiB）完全相同。由此可以判断，Chromium 的脏页基本都来自重定位，其中 947 页只含相对重定位。但 Chromium 用的是它自带的 LLD，这部分需要由 Chromium owner 在 Chromium 的构建中处理（例如采用相对布局的 vtable），不能算作 Tizen LLD 的收益。全镜像只由符号重定位造成的脏页仅 150 页，说明 `-Bsymbolic` 一类的绑定选项对运行时内存帮助很小，主要矛盾在相对重定位。下一阶段在同一镜像上做配对测量。
+重定位脏页普查（静态，E1）：`libchromium-impl.so` 加载时必然被重定位写到的页有 1,452 页（5,808 KiB），与 G0 实测的 Private Dirty（5,808 KiB）完全相同。由此可以判断，Chromium 的脏页基本都来自重定位，其中 947 页只含相对重定位。但 Chromium 用的是它自带的 LLD，这部分需要由 Chromium owner 在 Chromium 的构建中处理（例如采用相对布局的 vtable），不能算作 Tizen LLD 的收益。全镜像只由符号重定位造成的脏页仅 150 页，说明 `-Bsymbolic` 一类的绑定选项对运行时内存帮助很小。
+
+**同一镜像的真机验证（RT2c，E5）：** 在 RPi4 上取 Private Dirty 最大的 30 个库，并从设备上直接复制这些库计算。实测 Private Dirty 合计 17.5 MB，"重定位必然写到的页数 × 加载该库的进程数"合计 18.6 MB，逐库量级基本吻合。其中 27 个是小型基础库（libc、libglib、libz、libsystemd 等），每个只有 2–6 个页被重定位写到，但被 20–50 个进程分别加载，合计实测 13.9 MB。这说明 ELF 的私有脏页主要是"每个进程各自做一次重定位"的固定开销。一页里只要还有一个重定位就会被写脏，所以单纯减少重定位数量作用有限：只含符号重定位的页仅 41 页次，只含相对重定位的页也只占约一半。更有效的方向是减少每个库的可写页数，或让多个进程共享重定位后的页（例如类似 Android 的 RELRO 共享，或从预先初始化好的进程 fork），这需要加载器和启动方式配合，是下一阶段的研究课题。
 
 附带发现（非 LLVM，可转交 owner）：镜像中包含 .NET `crossgen2`（9.7 MB），这是一个构建期 AOT 编译工具，是否需要装在设备上待确认。
 
 ### 四、下一步（按优先级）
 
 1. 用包级 A/B 验证 gRPC 动态符号表瘦身。
-2. 运行库 helper 共享调用：包级 A/B 已完成，依赖顺序问题也已在包构建中解决（研究用的 shim 方式）；产品化形态建议在 Clang 驱动中加一个选项。板子到位后，在 RPi4 上测除法调用开销和 GStreamer 进程 PSS。
+2. 运行库 helper 共享调用：包级 A/B 已完成，依赖顺序问题也已在包构建中解决（研究用的 shim 方式）；产品化形态建议在 Clang 驱动中加一个选项（原型已完成）。RPi4 真机测试没有发现明显的性能代价；代价是每个进程多写几页 GOT。
 3. EHABI 感知 ICF v2：LLD 回归和 QEMU 异常测试已通过；下一步做组件级包构建和真机异常路径测试。是否向上游报告该缺陷，研究阶段结束后再定。
 4. 请 TFLite owner 确认两个库内嵌的 TFLite 版本是否相同；请 Chromium owner 评估减少重定位脏页的构建选项。
 5. unwind 表：GStreamer A/B 已完成，体积与栈回溯二选一，需要产品 owner 决定设备端回溯是否必需。
 6. 在内网执行 Kernel DCE 构建。
-7. 板子到位后：共享 helper 的除法性能、进程 PSS，以及同镜像的运行时内存配对测量。
+7. 运行时内存：评估"减少每个库的可写页数"和"跨进程共享重定位后的页"两类方案的可行性；确认产品 CPU 是否都支持硬件除法。
 8. 需要镜像级数字时，再用 sandbox 构建镜像。
 
 ## English
@@ -94,8 +96,8 @@
 |---|---|---|---|
 | Guarded RELR | **Effective** | 1,329 ELF gained RELR in the experimental image; relocation sections −6,918,456 B, paired ELF −6,783,840 B; compressed download +117,941 B (Base drift) | Paired image (E3); formal-branch LLD regression 2,557 tests, 0 failures |
 | Safe ICF + EHABI fix | **Effective after fix** | vs `--icf=none`: GStreamer ELF −17,264 B; Dali3 ELF −171,056 B (`.text` −4.2%). The fix keeps 98.1% (GStreamer) and 60.5% (Dali3) of the old saving; the **v2 prototype** raises Dali3 to 98.95% (`.text` −119,104 B vs −120,364 B original) | 169 exact-replay relinks (E2); 2,555/2,555 fixed and 3,167/3,167 v2 folds consistent; old linker: 77 wrong folds. v2: `check-lld` 2,560 tests, 0 failures; 5 negative-test classes not folded; under QEMU the original linker gives a wrong catch result while the repaired linker and v2 are correct |
-| **Shared runtime helpers (new)** | **Effective** | GStreamer, 157 ELF: `.text` −137,584 B (−1.67%), loadable segments −121,828 B (−0.89%); no new library dependency, exports unchanged. GBS RPM A/B: 13 runtime RPMs −17,556 B (−0.31%), main RPM −2,084 B; QEMU audio-pipeline output byte-identical to Baseline. Image-wide static ceiling 735,400 B in 594 ELF | 157/157 exact-replay relinks (E2) + single-variable GBS package build (E3, 1304/1304 compile argv identical); with injection at the end of the link line, the GBS package build keeps the `DT_NEEDED` set and order equal to Baseline in 157/157 ELF, with the same size saving (E4). A **Clang driver option prototype** for the product form (`-fshared-libgcc-helpers`, off by default): relinks of 5 targets are byte-identical to the above, with no new Clang driver test failures; ARM performance and PSS not tested |
-| ARM hardware divide | Small; CPU scope needed | GStreamer Core `.text` −744 B; image-wide 32-bit divide-helper ceiling 409,816 B | Component relink (E2); requires `idivt` on every product CPU |
+| **Shared runtime helpers (new)** | **Effective** | GStreamer, 157 ELF: `.text` −137,584 B (−1.67%), loadable segments −121,828 B (−0.89%); no new library dependency, exports unchanged. GBS RPM A/B: 13 runtime RPMs −17,556 B (−0.31%), main RPM −2,084 B; QEMU audio-pipeline output byte-identical to Baseline. Image-wide static ceiling 735,400 B in 594 ELF | 157/157 exact-replay relinks (E2) + single-variable GBS package build (E3, 1304/1304 compile argv identical); with injection at the end of the link line, the GBS package build keeps the `DT_NEEDED` set and order equal to Baseline in 157/157 ELF, with the same size saving (E4). **On RPi4:** per-divide time is within 0.4–0.7% of the static helper; GStreamer's compute pipeline time is indistinguishable, and a short WAV pipeline is ~1.2% slower (CPU frequency varied 0.6–1.5 GHz, weak evidence); process PSS −13 KiB, but GStreamer library Private Dirty +12 KiB because each process writes the extra GOT entries (E5). A **Clang driver option prototype** for the product form (`-fshared-libgcc-helpers`, off by default): relinks of 5 targets are byte-identical to the above, with no new Clang driver test failures; ARM performance and PSS not tested |
+| ARM hardware divide | **Small size gain, large speed gain**; CPU scope needed | GStreamer Core `.text` −744 B; image-wide 32-bit divide-helper ceiling 409,816 B. **On RPi4, a 32-bit divide takes ~10% of the software helper's time** (~6.3 ns vs 59–61 ns); 64-bit divide still uses a helper and is unchanged | Component relink (E2) + device microbenchmark (E5); requires `idivt` on every product CPU (RPi4 has it) |
 | ThinLTO | **No size reduction** | With helper migration removed, GStreamer `.text` **+30,548 B (+0.37%)**; the earlier −107,556 B came from division helpers moving to dynamic calls | Local LLD prototype restoring native binding (E2) |
 | Machine Outliner | **Not worthwhile** | GStreamer ELF −2.07% but main RPM +2.24%; 13 runtime RPMs +125,692 B | Package A/B (E2) |
 | Global Function Merging | **Ineffective** | Real Dali3 object: allocated sections +10,760 B | Object level (E1) |
@@ -121,17 +123,19 @@ Census scope: 2,837 ELF in the Baseline 1247737 rootfs, 636 MB in total.
 
 Offline split of the saved RPi4 idle snapshot (51 resident processes, 270 MB PSS): ELF file mappings 48.5% (Private Dirty 44 MB, 16.4%), anonymous memory (heap, stack, JIT) 44.1%, device and GPU 6.9%. The largest single Private Dirty source is Chromium's `libchromium-impl.so` (5.8 MB, 5.0 MB of it in relocation-written RELRO). The on-device RELR A/B was confounded by reboot and display state and is not used as a result.
 
-Relocation dirty-page census (static, E1): `libchromium-impl.so` has 1,452 pages (5,808 KiB) that relocation processing must write at load, exactly equal to its measured G0 Private Dirty (5,808 KiB). Chromium's dirty pages therefore come essentially from relocations, 947 pages of them relative-only. Chromium is linked by its own bundled LLD, so this belongs to the Chromium owners (for example, relative-layout vtables in the Chromium build) and is not a Tizen LLD gain. Image-wide, only 150 dirty pages come solely from symbol relocations, so `-Bsymbolic`-type binding options help runtime memory little; relative relocations are the main issue. Next phase: matched same-image measurement.
+Relocation dirty-page census (static, E1): `libchromium-impl.so` has 1,452 pages (5,808 KiB) that relocation processing must write at load, exactly equal to its measured G0 Private Dirty (5,808 KiB). Chromium's dirty pages therefore come essentially from relocations, 947 pages of them relative-only. Chromium is linked by its own bundled LLD, so this belongs to the Chromium owners (for example, relative-layout vtables in the Chromium build) and is not a Tizen LLD gain. Image-wide, only 150 dirty pages come solely from symbol relocations, so `-Bsymbolic`-type binding options help runtime memory little.
+
+**Same-image device check (RT2c, E5):** on RPi4 we took the 30 libraries with the most Private Dirty and analysed the copies pulled from the device. Measured Private Dirty totals 17.5 MB; "pages written by relocation × processes loading the library" totals 18.6 MB, matching library by library in magnitude. 27 of them are small base libraries (libc, libglib, libz, libsystemd, etc.) with only 2–6 relocation-written pages each, but loaded separately by 20–50 processes, 13.9 MB measured in total. ELF private dirty memory is therefore mainly the fixed cost of every process doing its own relocation. A page is dirtied as long as one relocation remains on it, so merely reducing relocation counts helps little: pages with only symbol relocations account for 41 page-process incidences, and pages with only relative relocations for about half. More effective directions are fewer writable pages per library, or sharing relocated pages across processes (for example Android-style RELRO sharing, or forking from a pre-initialised process); these need loader and launch-model support and are a next-phase research topic.
 
 Side finding outside LLVM, for the owner: the image ships .NET `crossgen2` (9.7 MB), a build-time AOT compiler; whether it is needed on the device is unconfirmed.
 
 ### 4. Next steps (by priority)
 
 1. Package A/B of gRPC dynamic symbol trimming.
-2. Shared runtime helpers: package A/B done, and the dependency-order issue is solved in a package build (research shim); the suggested product form is a Clang driver option. Once a board is available, measure division-call cost and GStreamer process PSS on RPi4.
+2. Shared runtime helpers: package A/B done, and the dependency-order issue is solved in a package build (research shim); the suggested product form is a Clang driver option (prototype done). RPi4 device tests found no clear performance cost; the cost is a few extra GOT pages written per process.
 3. EHABI-aware ICF v2: LLD regression and QEMU exception tests passed; next, a component package build and on-device exception-path tests. Whether to report the defect upstream is decided after the research phase.
 4. Ask the TFLite owners whether both libraries embed the same TFLite revision; ask the Chromium owners to evaluate build options that reduce relocation dirty pages.
 5. Unwind tables: GStreamer A/B done; size and backtraces are a trade-off, pending a product-owner decision on whether on-device backtraces are required.
 6. Kernel DCE build on the internal machine.
-7. Once a board is available: shared-helper division performance, process PSS, and matched same-image runtime-memory measurement.
+7. Runtime memory: assess the feasibility of fewer writable pages per library and of sharing relocated pages across processes; confirm hardware-divide support on every product CPU.
 8. Sandbox image build only where an image-level figure is required.
