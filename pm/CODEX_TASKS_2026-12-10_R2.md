@@ -143,3 +143,30 @@
 6. **产出：** `experiments/image_size_attribution_2026_12_10/REPORT.md`，以及脚本和汇总 CSV。最后附一张"候选方向表"：方向、涉及的 ELF/包、静态字节上限、证据、主要风险，按上限排序。
 
 **新执行顺序：** D1 → D2 → D6 → D4 → **D7** → D3 → D5。
+
+## D6b（P0，需要用户在场完成 GBS 认证）共享 helper 的 GStreamer RPM A/B
+
+**PM 授权：**
+- D6 重新链接中唯一的非 helper 变化，是 108 个 ELF 少了 `raise@GLIBC_2.4`。这个导入只来自 libgcc `_dvmd_lnx.o`（除零处理函数），改为共享后由 `libgcc_s` 提供，PM 判定为**预期变化，ABI 门槛视为通过**（见 PM_HANDOVER 中的 R2 审核记录）。
+- 本次包级构建获准执行，仅作为研究产物，不提交评审。
+
+1. **Baseline：** 复用已有的 `gstreamer-1.24.11-42.src.rpm` 隔离 GBS 构建结果（32 个 RPM），不重建。
+2. **Candidate：**
+   - 构建流程与 Machine Outliner A/B 完全一致：同一隔离入口、409 个依赖 NEVR 全部一致、`--threads=1`、`_smp_mflags -j1`、源码和其余文件逐字节相同；
+   - spec 唯一改动：在 LDFLAGS 末尾追加 `-Wl,--push-state,--as-needed,-lgcc_s,--pop-state`；
+   - 提交前给出完整 spec diff。
+3. **认证：** 隔离入口需要管理员权限，由用户在终端里输入密码。不得绕过或修改隔离方式；不保存、不记录密码。
+4. **构建后先证明单变量：**
+   - 实际编译 argv 全部与 Baseline 相同；
+   - 所有 `ld.lld` argv 只多了这一组参数，且位于驱动追加的 `-lgcc` 之前；
+   - 157 个 ELF 的 helper 绑定结果与 D6 的 R1 一致：helper 改为动态导入、无新增 `DT_NEEDED`、导出不变、非 helper 导入只少了 `raise`。
+5. **度量：** 与 Outliner 报告同口径：
+   - 157 个 RPM payload ELF 的字节、`.text`、PT_LOAD；
+   - 主 RPM、13 个运行时 RPM、13 个 debuginfo RPM 和全部 32 个 RPM 的**压缩后**字节；
+   - 主 RPM 的未压缩 cpio 字节。
+6. **功能冒烟：** 复用 `experiments/gstreamer_outliner_rpm/smoke_candidate.sh` 的隔离 QEMU 流程（WAV→44.1 kHz mono S16LE，以及 `gst-inspect-1.0`），输出哈希必须与 Baseline 一致。QEMU 结果不代表 ARM 性能。
+7. **停止条件：**
+   - 环境搭建类错误（例如源码未就位）允许修复后重试 1 次；
+   - 编译或链接失败则记为 FAIL，保留日志后停止，不调整其他参数；
+   - 内存 < 10 GiB 时等待，最多 2 小时。
+8. **产出：** 在 `experiments/shared_runtime_helpers_2026_12_10/` 下新增 `RPM_AB.md` 及汇总 CSV/JSON；结论只写组件静态结果。不修改 `TECH_MATRIX_15.md`、`DELIVERY_MATRIX.md`、`HQ_SUMMARY_ZH_EN.md`，修改建议写进报告末尾。完成后提交、推送，并核对本地 HEAD 与远端一致。
