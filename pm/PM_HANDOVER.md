@@ -89,6 +89,18 @@ Codex 推送到 `f2d34c8`。PM 已对照报告和原始数据复核：
 
 - 2026-12-10：真机仍未到位，下发全离线批次 [CODEX_TASKS_2026-12-10_R5.md](CODEX_TASKS_2026-12-10_R5.md)：C1（Clang 驱动选项原型）、M1（重定位脏页普查）、B1（`-Bsymbolic-functions` 重链）、A1（ARM/Thumb 模式与残留节普查）、D1（跨库重复代码的字节级证明）。任务书新增"门槛解释"规则，避免再因门槛字面要求出现假阴性。
 
+## PM 审核记录 R5（2026-12-10）
+
+| 任务 | Codex 结论 | PM 判断 | 要点 |
+|---|---|---|---|
+| C1 Clang 驱动选项 | PARTIAL | **采信** | 5/5 个目标的结果与 O1 R1 逐字节一致；Driver 测试的 36 项失败两侧相同，是环境问题，没有新增失败。PM 审阅补丁发现一处边界问题：判断"第一个 `-lgcc`"时检查的是整条 argv，用户自己在前面写了 `-lgcc` 时，这个选项会悄悄失效 |
+| M1 重定位脏页 | PARTIAL | **采信**，是本批最重要的发现 | Chromium impl 加载时必然被写的页 1,452 页（5,808 KiB），与 G0 实测的 Private Dirty（5,808 KiB）完全相等。全镜像只由符号重定位造成的脏页仅 150 页 |
+| B1 `-Bsymbolic-functions` | PARTIAL | **采信，暂停**；实验对象选错，责任在 PM | PM 核实：GStreamer 各子项目的 `meson.build` 本来就加了 `-Wl,-Bsymbolic-functions`，所以只有 CUDA 库有变化。若以后重启这个方向，应先普查哪些 ELF 没有开启这个选项 |
+| A1 ARM 模式与残留节 | PARTIAL | **采信** | 没有可以直接做的杠杆；Thumb-2 需要先拿到 OpenBLAS 的构建参数 |
+| D1 跨库重复代码 | PARTIAL | **采信** | 修正了汇报中的数字：TFLite 逐字节相同 438 KB（之前按同名符号估算 4.6 MB）；gRPC 仅 20 KB，不再作为方向 |
+
+- 已更新 HQ 汇报、`TECH_MATRIX_15.md` 第 5、16、17 行，并新增第 20 行（重定位脏页）。
+
 - 已应用的更新：
   - `TECH_MATRIX_15.md`：第 2、3、5、7、13 行，以及新增的第 16–19 行（共享 helper、跨库重复代码、unwind 表、EHABI 精确 ICF）；
   - `DELIVERY_MATRIX.md`：EHABI、ThinLTO 两行，正式评审一栏改为"暂缓"；
