@@ -1,0 +1,90 @@
+{
+  "g2_preflight_csv": {
+    "sha256": "2bc9980eb4fb8aec92b7cb85d4a09090c4c31a60731fe4213708c929790e537f",
+    "bytes": 2146
+  },
+  "g2_shim_script": {
+    "sha256": "12e6d9f60c723315217643bd2cc82bbc85c9fbb4f82abc318ca37795eea22d7d",
+    "bytes": 82
+  },
+  "libgstreamer-1.0.so.0.2411.0:R0.elf": {
+    "sha256": "cfa1e0ee37c256614b41909348fd9c3f84228c830586f0d83826055f310f0038",
+    "bytes": 3727220
+  },
+  "libgstreamer-1.0.so.0.2411.0:Rshim.elf": {
+    "sha256": "cfa1e0ee37c256614b41909348fd9c3f84228c830586f0d83826055f310f0038",
+    "bytes": 3727220
+  },
+  "libgstreamer-1.0.so.0.2411.0:Rshim.stdout": {
+    "sha256": "75c0681197780a1ce042d8caa0346100532a7a0481e38ef0bde1647d5640f90d",
+    "bytes": 7591
+  },
+  "libgstreamer-1.0.so.0.2411.0:Rshim.stderr": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "libgstbase-1.0.so.0.2411.0:R0.elf": {
+    "sha256": "110491f7648db593567087625be4575a82b75f3683a9d85bdffa5e1a66d36585",
+    "bytes": 1350160
+  },
+  "libgstbase-1.0.so.0.2411.0:Rshim.elf": {
+    "sha256": "110491f7648db593567087625be4575a82b75f3683a9d85bdffa5e1a66d36585",
+    "bytes": 1350160
+  },
+  "libgstbase-1.0.so.0.2411.0:Rshim.stdout": {
+    "sha256": "e8eb487da1b965e9c69210c945064996a79c37623586671f47294d1b8af9763a",
+    "bytes": 2571
+  },
+  "libgstbase-1.0.so.0.2411.0:Rshim.stderr": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "libgstaudio-1.0.so.0.2411.0:R0.elf": {
+    "sha256": "58cbfcc657d8b464e31e7823d52319cdfe2b638a167481adcc737122a0340c1f",
+    "bytes": 1430476
+  },
+  "libgstaudio-1.0.so.0.2411.0:Rshim.elf": {
+    "sha256": "58cbfcc657d8b464e31e7823d52319cdfe2b638a167481adcc737122a0340c1f",
+    "bytes": 1430476
+  },
+  "libgstaudio-1.0.so.0.2411.0:Rshim.stdout": {
+    "sha256": "3ab533f8c0022bd4be96aa4e96065271b3e88520856fb725e2c86b77f0d7789d",
+    "bytes": 4474
+  },
+  "libgstaudio-1.0.so.0.2411.0:Rshim.stderr": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "libgstaudioparsers.so:R0.elf": {
+    "sha256": "9121d9112b190172e3f6a6226c1aaf46112ee23104e8ec337223b591714659bd",
+    "bytes": 539388
+  },
+  "libgstaudioparsers.so:Rshim.elf": {
+    "sha256": "9121d9112b190172e3f6a6226c1aaf46112ee23104e8ec337223b591714659bd",
+    "bytes": 539388
+  },
+  "libgstaudioparsers.so:Rshim.stdout": {
+    "sha256": "b4a39d1df038b68ffdfaa76cc62d36f99b8c2c22937943d80149ebc583e04b6e",
+    "bytes": 2801
+  },
+  "libgstaudioparsers.so:Rshim.stderr": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "libgstvideotestsrc.so:R0.elf": {
+    "sha256": "2f3822b0ff31240e8c85a1457388c1d2b81db12d971265f68022b8daeb5c284d",
+    "bytes": 183164
+  },
+  "libgstvideotestsrc.so:Rshim.elf": {
+    "sha256": "2f3822b0ff31240e8c85a1457388c1d2b81db12d971265f68022b8daeb5c284d",
+    "bytes": 183164
+  },
+  "libgstvideotestsrc.so:Rshim.stdout": {
+    "sha256": "7fef1dfbd1228f1699322a32ad7c11912d0c3e604c8142909f2c902c7e9dde73",
+    "bytes": 1756
+  },
+  "libgstvideotestsrc.so:Rshim.stderr": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  }
+}
