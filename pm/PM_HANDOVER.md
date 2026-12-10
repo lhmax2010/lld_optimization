@@ -83,6 +83,7 @@ Codex 推送到 `f2d34c8`。PM 已对照报告和原始数据复核：
 |---|---|---|---|
 | G1 C 代码 `-fno-exceptions` | 推广 FAIL；构建 PASS | **采信**（CSV 重算的 ELF、exidx、extab、`.text`、PT_LOAD、32 个和 13 个运行时 RPM 合计全部一致） | 体积 −206,180 B 来自 unwind 条目被删除（19,392 个 inline 条目只剩 156 个），QEMU 回溯从 7 帧变成 1 帧。结论：这部分字节就是栈回溯能力本身。是否需要设备端回溯，要由产品 owner 决定 |
 | G2 libgcc shim | BLOCKED | **改判为假阴性，属于 PM 任务书的问题** | 预检把 `-L` 直接插在 LLD argv 中 GCC `-L` 之后；而实际经过 Clang 驱动程序时，用户 `-L` 会排在工具链 `-L` 之前（`Gnu.cpp` 第 438–440 行）。已发 G2r 重做预检 |
+| G2r | BLOCKED | **采信诊断** | Clang 驱动确实把 shim 的 `-L` 放在 GCC `-L` 之前（第 12 项对第 13 项）。崩溃（139）的原因是递归：shim 里的 `-lgcc_s` 找到 `libgcc_s.so` 链接脚本 `GROUP(libgcc_s.so.1 -lgcc)`，其中的 `-lgcc` 又找回 shim。PM 批准 G2r2：shim 改为直接写 `libgcc_s.so.1` 的绝对路径 |
 
 - 已应用的更新：
   - `TECH_MATRIX_15.md`：第 2、3、5、7、13 行，以及新增的第 16–19 行（共享 helper、跨库重复代码、unwind 表、EHABI 精确 ICF）；

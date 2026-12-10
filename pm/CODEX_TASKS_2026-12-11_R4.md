@@ -106,3 +106,21 @@
 3. **预检通过后：** 按 G2 原第 4–5 条做 GBS 构建、单变量证明、157 个 ELF 的对比和 QEMU 冒烟。用户会在场完成认证。
 4. **预检仍不通过：** 记为 BLOCKED 并停止，写明 LLD trace 中实际被选中的 `libgcc.a` 路径和 `-L` 顺序。
 5. 输出追加到 `G2_TAIL_INJECTION.md`，新加一节"G2r"，保留原 BLOCKED 记录。
+
+### G2r2（P0，PM 批准修改 shim 内容，2026-12-10）
+
+**PM 判断：** G2r 的诊断成立。目标环境中的 `libgcc_s.so` 是链接脚本 `GROUP ( libgcc_s.so.1 -lgcc )`。shim 里的 `-lgcc_s` 会经由这个脚本再找 `-lgcc`；而 shim 目录排在最前面，这个 `-lgcc` 又找回 shim，形成递归，链接器崩溃退出（139）。
+
+**批准的修改（只改 shim 内容，其余与 G2/G2r 相同）：**
+- shim 内容改为 `INPUT(AS_NEEDED(<目标 build root 中 libgcc_s.so.1 的绝对路径>) <真实 libgcc.a 的绝对路径>)`。
+- 不再使用 `-lgcc_s`，所以不会经过 `libgcc_s.so` 脚本，也就不会递归。
+- 等价性：D6b 的 `-lgcc_s` 展开后，本来也是先加载 `libgcc_s.so.1`，再加载 `libgcc.a`；`DT_NEEDED` 中记录的名字由 SONAME 决定，仍是 `libgcc_s.so.1`。
+
+1. **路径确认：** 两个绝对路径都从已保存的 LLD trace 或 build root 中确认，并在报告中写明。
+2. **预检：** 按 G2r 的方法，对 5 个目标逐一用 Clang 驱动的 `-###` 生成 LLD argv 后重链。通过标准不变，5/5 都要满足：
+   - LLD `--trace` 显示读取了 shim；
+   - `.text`、PT_LOAD、动态导入与 O1 的 R1 一致；
+   - `DT_NEEDED` 顺序与 Baseline 一致。
+3. **预检通过后：** 按 G2 第 4–5 条做 GBS 构建、单变量证明、157 个 ELF 的对比和 QEMU 冒烟。用户会在场完成认证。
+4. **预检仍不通过：** 记为 BLOCKED 并停止，不再自行尝试其他修改。
+5. 结果追加到 `G2_TAIL_INJECTION.md` 的新一节"G2r2"，保留 G2 和 G2r 的记录。
