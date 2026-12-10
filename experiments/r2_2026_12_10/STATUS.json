@@ -28,20 +28,24 @@
     "ended_at": "2026-12-09T19:05:47-08:00"
   },
   "D5": {
-    "status": "NOT_STARTED"
+    "status": "PASS",
+    "started_at": "2026-12-09T19:14:08-08:00",
+    "conclusion": "D1-D7 evidence and PM-owned matrix/HQ change suggestions consolidated; final remote SHA check pending",
+    "commit_sha": null,
+    "ended_at": "2026-12-09T19:14:53-08:00"
   },
   "D6": {
     "status": "FAIL",
     "started_at": "2026-12-09T19:05:47-08:00",
     "conclusion": "157/157 SHA-exact native replays; ELF -657040 B, but 108 non-helper raise imports removed; package build gated",
-    "commit_sha": "418cd458ba2d6cb47f65de8af92831a6957ad587",
-    "ended_at": "2026-12-09T19:10:36-08:00"
+    "commit_sha": "418cd45ce50ae05391ce47dc7bb26635acee8e81",
+    "ended_at": "2026-12-09T19:14:08-08:00"
   },
   "D7": {
     "status": "PASS",
     "started_at": "2026-12-09T19:10:46-08:00",
     "conclusion": "2837 ELF/636320284 B; 64.14 MB dynsym+dynstr; 66 DSO pairs >=500 shared exported names",
-    "commit_sha": null,
-    "ended_at": "2026-12-09T19:13:52-08:00"
+    "commit_sha": "8d1af27f8319dbbec4f8b00f0d4e5685e68c6e8b",
+    "ended_at": "2026-12-09T19:14:08-08:00"
   }
 }
