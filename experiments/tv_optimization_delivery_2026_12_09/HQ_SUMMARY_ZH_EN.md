@@ -44,7 +44,7 @@
 | 方向 | 规模（静态上限或代理值） | 下一步 |
 |---|---|---|
 | 动态符号表瘦身 | `.dynsym` + `.dynstr` 共 64.1 MB；其中在镜像内没有直接使用者的导出约 48.6 MB。最大的是 gRPC（3.9 MB）和 libfst（3.0 MB）。细分：3 个 gRPC 库外泄了约 5,900 个内嵌 absl 符号（约 1.4 MB）；全镜像前 30 个库中弱绑定的 C++ 导出约 20.7 MB，是 `-fvisibility-inlines-hidden` 的筛选上限（与前者重叠，不能相加） | 对 gRPC 做 version script 包级 A/B；需排除 dlsym、插件和 SDK 使用者 |
-| 异常展开表缩减 | `.ARM.exidx` + `.ARM.extab` 共 22.9 MB。Tizen ARM 默认编译参数对 C 代码也加 `-fexceptions`。没有 C++ 异常特征的 1,880 个 ELF 共 3.09 MB（其中 extab 只有 0.54 MB；exidx 要去掉需要连 unwind 表一起关，会影响崩溃栈回溯） | 先选 GStreamer Core（C 库，19,440 B）做单库 `-fno-exceptions` A/B，同时验证 backtrace 和线程取消 |
+| 异常展开表缩减 | `.ARM.exidx` + `.ARM.extab` 共 22.9 MB。Tizen ARM 默认编译参数对 C 代码也加 `-fexceptions`。没有 C++ 异常特征的 1,880 个 ELF 共 3.09 MB（其中 extab 只有 0.54 MB；exidx 要去掉需要连 unwind 表一起关，会影响崩溃栈回溯） | **已做 GStreamer 包级 A/B（E3/E4）：** C 代码加 `-fno-exceptions` 后，157 个 ELF 减少 206,180 B（−1.49%），13 个运行时 RPM 减少 90,648 B（−1.59%）；但 C 函数原有的 unwind 条目从 19,392 个降到 156 个，QEMU 中的栈回溯从 7 帧变成 1 帧。**结论：** 这部分体积就是栈回溯能力本身，只有在产品明确不需要设备端回溯时才可以考虑，需要产品 owner 决定 |
 | 跨库重复代码 | TFLite 两个库约 4.6 MB，OpenBLAS 两个变体约 8.9 MB，gRPC 两个变体约 2.0 MB（按重名导出符号估算） | 由 owner 确认同源后改为共享一个库 |
 | EHABI 精确 ICF | **已完成本地原型**：Dali3 因修复少省的 47,544 B `.text` 收回了 46,284 B | 已通过 `check-lld` 和 QEMU 异常测试；下一步做组件包构建 |
 | 编译开关候选 | `-fno-semantic-interposition`；`--fix-cortex-a8` 检查；ARM 模式代码改 Thumb-2（OpenBLAS 约 8.9 MB 为 ARM 模式） | 逐项做单包 A/B |
@@ -61,7 +61,7 @@
 2. 运行库 helper 共享调用：RPM A/B 已完成（E3）；下一步在 RPi4 上测除法 PLT 调用开销和 GStreamer 进程 PSS，并评估保持 `DT_NEEDED` 原有顺序的注入方式。
 3. EHABI 感知 ICF v2：LLD 回归和 QEMU 异常测试已通过；下一步做组件级包构建和真机异常路径测试。是否向上游报告该缺陷，研究阶段结束后再定。
 4. 与 TFLite、OpenBLAS、gRPC 的 owner 确认重复代码。
-5. GStreamer Core 的 C 代码 `-fno-exceptions` 单库 A/B。
+5. unwind 表：GStreamer A/B 已完成，体积与栈回溯二选一，需要产品 owner 决定设备端回溯是否必需。
 6. 在内网执行 Kernel DCE 构建。
 7. 板子到位后：共享 helper 的除法性能、进程 PSS，以及同镜像的运行时内存配对测量。
 8. 需要镜像级数字时，再用 sandbox 构建镜像。
@@ -110,7 +110,7 @@ Census scope: 2,837 ELF in the Baseline 1247737 rootfs, 636 MB in total.
 | Direction | Scale (static ceiling or proxy) | Next step |
 |---|---|---|
 | Dynamic symbol table trimming | `.dynsym` + `.dynstr` = 64.1 MB; about 48.6 MB belongs to exports with no direct importer in the image. Largest: gRPC (3.9 MB), libfst (3.0 MB). Breakdown: three gRPC libraries leak ~5,900 embedded absl symbols (~1.4 MB); weakly bound C++ exports in the top 30 libraries total ~20.7 MB, a screening ceiling for `-fvisibility-inlines-hidden` (overlaps the former; not additive) | gRPC version-script package A/B, after ruling out dlsym, plugin and SDK consumers |
-| Unwind table reduction | `.ARM.exidx` + `.ARM.extab` = 22.9 MB. Tizen's ARM default flags add `-fexceptions` to C code too. 1,880 ELF without C++ exception markers hold 3.09 MB (only 0.54 MB of it extab; removing exidx would mean dropping unwind tables entirely, which breaks crash backtraces) | Single-library `-fno-exceptions` A/B on GStreamer Core (C, 19,440 B), checking backtrace and thread cancellation |
+| Unwind table reduction | `.ARM.exidx` + `.ARM.extab` = 22.9 MB. Tizen's ARM default flags add `-fexceptions` to C code too. 1,880 ELF without C++ exception markers hold 3.09 MB (only 0.54 MB of it extab; removing exidx would mean dropping unwind tables entirely, which breaks crash backtraces) | **GStreamer package A/B done (E3/E4):** `-fno-exceptions` for C code cuts 157 ELF by 206,180 B (−1.49%) and 13 runtime RPMs by 90,648 B (−1.59%); but C functions' unwind entries drop from 19,392 to 156, and a QEMU backtrace shrinks from 7 frames to 1. **Conclusion:** these bytes are the backtrace capability itself; viable only if the product explicitly does not need on-device backtraces, which is a product-owner decision |
 | Cross-library duplicate code | TFLite pair ~4.6 MB, OpenBLAS variants ~8.9 MB, gRPC variants ~2.0 MB (estimated from same-name exports) | Owners confirm a common source, then share one library |
 | EHABI-precise ICF | **Local prototype done**: recovers 46,284 B of the 47,544 B Dali3 `.text` lost to the fix | `check-lld` and QEMU exception tests passed; next, a component package build |
 | Compiler/linker switch candidates | `-fno-semantic-interposition`; `--fix-cortex-a8` check; Thumb-2 for ARM-mode code (OpenBLAS ~8.9 MB is ARM mode) | Single-package A/B for each |
@@ -127,7 +127,7 @@ Side finding outside LLVM, for the owner: the image ships .NET `crossgen2` (9.7 
 2. Shared runtime helpers: RPM A/B done (E3); next, measure division PLT-call cost and GStreamer process PSS on RPi4, and evaluate an injection point that keeps the original `DT_NEEDED` order.
 3. EHABI-aware ICF v2: LLD regression and QEMU exception tests passed; next, a component package build and on-device exception-path tests. Whether to report the defect upstream is decided after the research phase.
 4. Confirm the TFLite, OpenBLAS and gRPC duplicates with their owners.
-5. Single-library `-fno-exceptions` A/B for GStreamer Core C code.
+5. Unwind tables: GStreamer A/B done; size and backtraces are a trade-off, pending a product-owner decision on whether on-device backtraces are required.
 6. Kernel DCE build on the internal machine.
 7. Once a board is available: shared-helper division performance, process PSS, and matched same-image runtime-memory measurement.
 8. Sandbox image build only where an image-level figure is required.

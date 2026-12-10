@@ -92,3 +92,17 @@
 6. **工具链形态（只写调研结论，不改工具链包）：** 说明正式产品化时，在 Clang 驱动程序中加一个选项（在第一个 `-lgcc` 前插入 `--as-needed -lgcc_s`）是否比 shim 更合适，指出需要修改的 Clang 源文件和函数，并估计改动的规模。
 
 输出：`experiments/shared_runtime_helpers_2026_12_10/G2_TAIL_INJECTION.md`，附 CSV 和 spec diff。
+
+### G2r（P0，重试 G2；PM 更正，2026-12-11）
+
+**PM 更正：** G2 的 BLOCKED 是假阴性，原因是任务书没有写清预检时 `-L` 应该放在哪里。预检把 `-L/var/tmp/shim` 直接插入了 **LLD argv** 中 `--push-state` 的位置，那里在驱动程序生成的 GCC `-L` 之后。但实际 GBS 中，`-L` 是通过 `LDFLAGS` 交给 **Clang 驱动程序**的，驱动程序会先输出用户的 `-L`，再输出工具链的 `-L`。见 `clang/lib/Driver/ToolChains/Gnu.cpp` 中 `gnutools::Linker::ConstructJob` 的第 438 行 `addAllArgs(OPT_L, OPT_u)` 和第 440 行 `AddFilePathLibArgs`。
+
+1. **预检重做（离线）：** 不要手工拼 LLD argv。对同样 5 个目标，在同一个只读 build root 中，用已保存的 **Clang 驱动程序**最终链接命令，按 spec 的方式追加 `-L<shim 目录>`，再加 `-###`，取得驱动程序实际生成的 LLD argv。然后用这条 argv 重链。
+   - 如果没有保存 Clang 驱动程序这一层的链接命令：就把 `-L<shim 目录>` 插在 LLD argv 中第一个由驱动程序生成的工具链 `-L` 之前，并在报告中说明依据是上面引用的 Clang 源码。
+2. **预检通过标准（5/5）：**
+   - LLD `--trace` 显示读取了 shim；
+   - `.text`、PT_LOAD、动态导入与 O1 的 R1 一致；
+   - `DT_NEEDED` 顺序与 Baseline 一致。
+3. **预检通过后：** 按 G2 原第 4–5 条做 GBS 构建、单变量证明、157 个 ELF 的对比和 QEMU 冒烟。用户会在场完成认证。
+4. **预检仍不通过：** 记为 BLOCKED 并停止，写明 LLD trace 中实际被选中的 `libgcc.a` 路径和 `-L` 顺序。
+5. 输出追加到 `G2_TAIL_INJECTION.md`，新加一节"G2r"，保留原 BLOCKED 记录。
