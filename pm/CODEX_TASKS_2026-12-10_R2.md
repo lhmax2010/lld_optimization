@@ -124,3 +124,22 @@
    - 运行时依赖 `libgcc_s` 的 `GCC_3.0`/`GCC_3.5` 版本，需在报告中列出并标记为 ABI 评审项；
    - D4 普查给出全镜像的静态上限后，在报告中引用该上限，但不得与 D6 的组件数字相加。
 4. **产出：** `experiments/shared_runtime_helpers_2026_12_10/REPORT.md`，以及脚本、逐 ELF CSV 和哈希。
+
+## D7（P0，只读，限时 2 小时；复用 D4 解开的 rootfs）全镜像体积归因普查
+
+**目的：** 不靠经验去猜方向，而是用数据找出镜像里体积最大、又还没人处理的部分。PM 已经从现有 inventory 看到的线索：
+- 2,837 个 rootfs ELF 合计 636 MB，其中 `.dynsym` + `.dynstr` 共 64 MB（10%）；`libgrpc.so` 10.9 MB 中有 3.99 MB 是动态符号表。
+- `libinference-engine-tflite.so` 和 `libnnstreamer_filter_tensorflow2-lite.so` 各约 8.24 MB，`.text` 都约 6.30 MB，疑似各自静态嵌入了一份 TFLite。
+- 未单独列出的节合计 70 MB（11%），尚未拆分。
+- 小于 16 KB 的 ELF 有 937 个。
+
+**全部是只读统计：** 不修改、不重建任何东西；所有数字都是静态上限，不能写成 PSS 或收益。
+
+1. **全节拆分：** 统计每个 ELF 的全部节，汇总出全镜像 Top 20 节和 Top 30 包。重点拆分 `.ARM.exidx`、`.ARM.extab`、`.data.rel.ro`、`.gnu.version*`、`.gnu.hash`、`.plt`/`.got`，以及各段之间的填充。
+2. **未被使用的导出：** 对每个 DSO，统计它定义并导出的符号中，没有被镜像内任何 ELF 导入的部分：个数，以及对应的 `.dynsym`/`.dynstr` 字节和符号自身的 `st_size` 合计；列出 Top 30。这里只能看到镜像内的直接链接，看不到 dlopen/dlsym、插件和 SDK 外部使用者，因此一律标注为"镜像内无直接消费者"，不得写成"可以安全删除"。
+3. **同一份代码被多个 DSO 重复嵌入：** 按"定义并导出的同名 FUNC/OBJECT 符号"比较 DSO 两两之间的重合度。列出重合符号数 ≥ 500 的 DSO 对，以及重合符号的 `st_size` 合计。PM 已怀疑的 tflite、grpc/grpc_unsecure、openblas 两个变体，必须在结果中给出结论。
+4. **ARM/Thumb 模式：** 按导出 FUNC 符号地址的最低位判断，统计每个 DSO 中 ARM 模式函数的字节占比，列出 ARM 模式代码最多的 Top 20。
+5. **页对齐浪费：** 统计每个 PT_LOAD 向上取整到 4 KiB 后多出的字节，给出全镜像合计、小 DSO（< 16 KB）合计，以及每个 DSO 的 PT_LOAD 个数分布。
+6. **产出：** `experiments/image_size_attribution_2026_12_10/REPORT.md`，以及脚本和汇总 CSV。最后附一张"候选方向表"：方向、涉及的 ELF/包、静态字节上限、证据、主要风险，按上限排序。
+
+**新执行顺序：** D1 → D2 → D6 → D4 → **D7** → D3 → D5。
