@@ -1,0 +1,11 @@
+{
+  "ranked_elf": 30,
+  "matched": 30,
+  "ambiguous_or_missing": 0,
+  "namespace_suspects": 8580,
+  "dynsym_bytes_proxy": 137280,
+  "dynstr_bytes_proxy": 1571233,
+  "gnu_hash_section_ceiling": 638740,
+  "weak_cpp_exports": 123019,
+  "weak_cpp_dynsym_dynstr_proxy": 20718259
+}
