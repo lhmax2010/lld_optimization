@@ -1,0 +1,59 @@
+{
+  "status": "BLOCKED",
+  "planned_targets": 5,
+  "completed_targets": 1,
+  "records": [
+    {
+      "target": "subprojects/gstreamer/gst/libgstreamer-1.0.so.0.2411.0",
+      "driver_one_variable": true,
+      "shim_L_before_toolchain_L": true,
+      "shim_L_index": 12,
+      "toolchain_L_index": 13,
+      "r0_returncode": 0,
+      "r0_exact": true,
+      "shim_returncode": 0,
+      "r1_sha256": "3eaaa6254e7eb099573a91c892ddbbc21ee89a2c1cfee5fef4c8a6aa69cb755f",
+      "shim_sha256": "3eaaa6254e7eb099573a91c892ddbbc21ee89a2c1cfee5fef4c8a6aa69cb755f",
+      "shim_read": false,
+      "text_equal": true,
+      "load_equal": true,
+      "imports_equal": true,
+      "needed_order_equal": true,
+      "status": "SHIM_EFFECT_MISMATCH"
+    }
+  ],
+  "hashes": {
+    "clang_driver_dry_run": {
+      "sha256": "9550aaa460e0613a5d97a770a8a35b177d2fe9c871a941f3a12356a6fe56079e",
+      "bytes": 7360
+    },
+    "r0_elf": {
+      "sha256": "cfa1e0ee37c256614b41909348fd9c3f84228c830586f0d83826055f310f0038",
+      "bytes": 3727220
+    },
+    "rshim_elf": {
+      "sha256": "3eaaa6254e7eb099573a91c892ddbbc21ee89a2c1cfee5fef4c8a6aa69cb755f",
+      "bytes": 3716568
+    },
+    "lld_trace": {
+      "sha256": "9a858a8f80492d5cd48c2c878e5194448cf477245cc1b91271b1b90b95c71274",
+      "bytes": 6967
+    },
+    "link_stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "shim_script": {
+      "sha256": "0d144fc1290e7930bc4660d8d393bc2bb3ef2f83ed4c25684c7e9c6a8fe4352a",
+      "bytes": 93
+    },
+    "target_libgcc_s": {
+      "sha256": "09b5d58eec3e8ebc9fe071f67b5e1570fbb4aaa08740e7ee9a3de11da3faa93c",
+      "bytes": 106212
+    },
+    "target_libgcc_archive": {
+      "sha256": "da79f0c5f62aee109eb85fbef8a3881fa38a33bd035d63dc176d223bee8c9fda",
+      "bytes": 7036104
+    }
+  }
+}

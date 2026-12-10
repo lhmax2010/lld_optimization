@@ -1,0 +1,2 @@
+driver_one_variable,imports_equal,load_equal,needed_order_equal,r0_exact,r0_returncode,r1_sha256,shim_L_before_toolchain_L,shim_L_index,shim_read,shim_returncode,shim_sha256,status,target,text_equal,toolchain_L_index
+True,True,True,True,True,0,3eaaa6254e7eb099573a91c892ddbbc21ee89a2c1cfee5fef4c8a6aa69cb755f,True,12,False,0,3eaaa6254e7eb099573a91c892ddbbc21ee89a2c1cfee5fef4c8a6aa69cb755f,SHIM_EFFECT_MISMATCH,subprojects/gstreamer/gst/libgstreamer-1.0.so.0.2411.0,True,13

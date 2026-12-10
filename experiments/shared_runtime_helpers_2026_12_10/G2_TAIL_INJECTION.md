@@ -51,3 +51,24 @@ The revised [preflight script](preflight_g2r_driver.py) first replayed R0 for li
 The first target failed the five-of-five gate, so the remaining links and GBS build were not run. A second saved Clang `-###` output exposed only shell escaping of `$ORIGIN` in this script's parser; the parser has been corrected, but no second Candidate link was attempted. The [G2r evidence summary](g2r-preflight.json) records the observed argv indices, R0 identity, return code and raw-log hashes. Raw `-###`, LLD stack dump and link outputs remain local.
 
 No G2r spec diff, RPM, 157-ELF result, `DT_NEEDED` 157/157 result, size comparison with D6b, or QEMU smoke result exists; each is **NOT_TESTED**. Rewriting the shim to bypass the nested `-lgcc` would change the approved mechanism and needs a separate decision. No alternate shim or build was attempted. The Clang driver option discussed above remains an independent, unimplemented proposal. No HQ or matrix file was modified.
+
+## G2r2 — absolute shared-runtime shim preflight
+
+**Status: BLOCKED at the literal `--trace` gate; E3 exact-input link and ELF evidence.** The PM-approved shim text is `INPUT(AS_NEEDED(/lib/libgcc_s.so.1) /usr/lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/libgcc.a)`. Both are absolute paths **inside the saved target build root**. The former is an ARM ELF with SONAME `libgcc_s.so.1`, SHA-256 `09b5d58eec3e8ebc9fe071f67b5e1570fbb4aaa08740e7ee9a3de11da3faa93c`; the latter is the real archive, SHA-256 `da79f0c5f62aee109eb85fbef8a3881fa38a33bd035d63dc176d223bee8c9fda`. This avoids the `libgcc_s.so` script and its nested `-lgcc`. No other shim or option was tried.
+
+The [G2r2 preflight script](preflight_g2r2_driver.py) reused the saved Clang final link command and requested `-###` after adding one spec-style `-L/var/tmp/shim`. For the first target, deleting that `-L` from Clang's generated LLD argv reproduced the saved LLD argv exactly. The shim `-L` was index **12**, preceding the first toolchain GCC `-L` at index **13**. R0 linked successfully with the original SHA. The shim link also succeeded, and its **entire ELF SHA-256 equaled the saved O1 R1**: `3eaaa6254e7eb099573a91c892ddbbc21ee89a2c1cfee5fef4c8a6aa69cb755f`. Consequently `.text`, PT_LOAD file bytes and the complete normalized dynamic import set match O1 R1; ordered `DT_NEEDED` matches Baseline. The LLD `--trace` output lists `/lib/libgcc_s.so.1`, the file named by the shim, but does **not** print `/var/tmp/shim/libgcc.a` itself.
+
+The literal trace requirement is not met. In the saved LLD source, `lld/ELF/Driver.cpp` handles an unknown-magic input through `readLinkerScript()` and returns before constructing an `InputFile` (around lines 247–263). `lld/ELF/InputFiles.cpp` prints `--trace` inside `doParseFile()` for `InputFile` objects (around line 318). Thus this LLD traces the script's resulting ELF inputs, but does not print the linker-script filename. This explains why `shim_read` in the [preflight CSV](g2r2-preflight.csv) is false despite the exact O1 R1 output; it is **not** direct `--trace` evidence of opening the shim. Raw Clang dry-run, LLD trace, outputs and their hashes remain local; selected hashes appear in [evidence JSON](g2r2-evidence.json).
+
+| G2r2 gate | Result |
+|---|---:|
+| Planned targets | 5 |
+| Completed before required stop | 1 |
+| Clang one-variable LLD argv; R0 original SHA | 1/1 each |
+| Shim link exit 0; full ELF SHA equals O1 R1 | 1/1 each |
+| `.text`, PT_LOAD, imports equal O1 R1 | 1/1 each |
+| Ordered `DT_NEEDED` equals Baseline | 1/1 |
+| LLD `--trace` prints shim script path | 0/1; this LLD does not trace scripts |
+| Other preflight targets | 4 NOT_TESTED under stop rule |
+
+The task explicitly requires **5/5 with LLD `--trace` showing shim read** and says to stop if preflight does not pass. Therefore GBS was not started, no authentication was requested, and there is no Candidate RPM or 157-ELF result. `DT_NEEDED` 157/157, D6b RPM size equality and QEMU smoke are **NOT_TESTED**. Accepting exact O1 R1 SHA plus the traced nested ELF, or a file-open trace, as an equivalent shim identity gate would require a revised PM instruction; this task did not substitute a different gate. The earlier G2 and G2r BLOCKED records remain intact. No HQ or matrix file was modified.
