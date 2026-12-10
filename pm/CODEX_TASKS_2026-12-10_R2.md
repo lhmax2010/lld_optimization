@@ -92,3 +92,35 @@
 ## D5 汇总
 
 生成 `experiments/r2_2026_12_10/SUMMARY.md`：每个任务一行，写明状态、提交、关键数字和剩余门槛，并单独列出建议对矩阵和 HQ 汇报稿做的修改。**不要直接修改** `TECH_MATRIX_15.md`、`DELIVERY_MATRIX.md`、`HQ_SUMMARY_ZH_EN.md`。最后核对本地 HEAD 与远端一致。
+
+---
+
+## 追加（2026-12-10，PM）：项目阶段调整与 D6
+
+**阶段调整（用户决定）：** 当前处于研究阶段，目标是找出所有对 Tizen 轻量化有效的方法，**暂不正式提交任何补丁**。验证方式以包级构建（GBS）或只重链为主；只有确实需要镜像级数字时，才由用户上传到 sandbox 做镜像编译。
+**新执行顺序：** D1 → D2 → **D6** → D4 → D3 → D5。D3 降为可选：它只用于精确量化 ThinLTO 的真实体积效果，而目前已经知道该效果不是缩小。如果 D3 已经在运行，跑完即可，不必中断。
+
+## D6（P0，周五用）新的轻量化方法：运行库 helper 改为共享调用
+
+**背景：**
+- T3/T5 发现：原生构建会把 `libgcc.a` 的除法和类型转换 helper 静态复制进**每一个** DSO；ThinLTO 产物里同样的 helper 改为从 `libgcc_s.so.1` 动态调用，因此 GStreamer 的 157 个 ELF 少了约 107 KB。
+- 这本身就是一个**独立于 ThinLTO 的去重方法**：GStreamer 157/157 个 ELF 原本就依赖 `libgcc_s`，所以改为共享调用不会新增库依赖，只增加 `GCC_*` 版本导入和 PLT 调用。
+- 这不属于 `-Oz`、MLGO 或 Orderfile 方案。
+
+**单一变量：** 在原生构建的链接参数中、编译器驱动自动追加的 `-lgcc` 之前，加入 `--push-state --as-needed -lgcc_s --pop-state`。对应的 GBS 写法是在 LDFLAGS 末尾追加 `-Wl,--push-state,--as-needed,-lgcc_s,--pop-state`。原理：`libgcc_s` 先于 `libgcc.a` 被读入，helper 引用就会绑定到共享定义，`libgcc.a` 成员不再被提取。
+
+1. **只重链（先做，轻量）：**
+   - 查找原生 Baseline GStreamer 已保存的最终链接 argv：`gstreamer_hwdiv_component` 用过 Core DSO 的那份，另外检查 Outliner/ThinLTO A/B 的 Baseline 构建根里是否保存了完整的链接 trace。
+   - 对能找到 argv 的输出：先做 R0 复现，SHA 必须与原产物一致；再做 R1 = R0 + 上述参数。
+   - 逐 ELF 统计以下各项：ELF 字节、`.text`、PT_LOAD、`.plt`、`.got`、`.rel.plt`、`.dynsym`、`.dynstr`、`.gnu.version_r`；helper 动态导入数；静态 `libgcc.a` 成员提取数（用 `--why-extract`）。
+   - 必须检查：非 helper 的导入和导出、`DT_NEEDED`、SONAME 不变。若 R1 让某个 ELF **新增**了 `libgcc_s` 依赖，单独列出。
+2. **包级 A/B（重链结果为净缩小时才做）：**
+   - 用 GStreamer 1.24.11 已匹配的 409 依赖 GBS 根做一次 Candidate 构建，唯一变量就是上面的 LDFLAGS 追加；Baseline 复用已有构建，不重建。
+   - 先从实际链接 argv 证明：这个参数位于驱动追加的 `-lgcc` 之前，且只多了这一处。
+   - 输出：157 个 ELF 的合计字节、主 RPM 和 13 个运行 RPM 的压缩后字节、helper 导入数、静态 ABI 和安全检查结果。
+   - 资源门禁同前：内存 ≥ 10 GiB；`--threads=1`；同一时间只跑一个重任务。
+3. **结论边界：**
+   - 这是静态体积结果；PLT 调用带来的性能代价、启动时多出的重定位、PSS 都记为 NOT_TESTED；
+   - 运行时依赖 `libgcc_s` 的 `GCC_3.0`/`GCC_3.5` 版本，需在报告中列出并标记为 ABI 评审项；
+   - D4 普查给出全镜像的静态上限后，在报告中引用该上限，但不得与 D6 的组件数字相加。
+4. **产出：** `experiments/shared_runtime_helpers_2026_12_10/REPORT.md`，以及脚本、逐 ELF CSV 和哈希。

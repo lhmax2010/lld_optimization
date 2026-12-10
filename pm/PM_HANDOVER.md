@@ -23,9 +23,13 @@
 | # | 事项 | PM 建议 |
 |---|---|---|
 | U1 | 在内网机器执行 Kernel DCE 的 `baseline` 和 `dce` 构建（[Guide](../build_guides/rpi4_kernel_dce_61280/README.md)） | 最高优先级，周五最缺的量化项 |
-| U2 | 按 OWNER_STEPS 正式提交评审 | **T1 已通过（2026-12-10）**：RELR 和 EHABI 现在都可以提交；ThinLTO 只提交 `base-default-off.patch`（以 master `998eedd` 为基线） |
+| U2 | ~~正式提交评审~~ **暂缓（用户 2026-12-10 决定：研究阶段不提交）** | 补丁和 `SUBMIT_MESSAGE.txt` 保留备用。需要镜像级数字时，用户可上传到 sandbox 做镜像编译 |
 | U3 | 是否给内核增加一个 `thumb2` 单变量 Candidate（复用 DCE 的 Baseline，不涉及 `-Oz` 或 Size 选项） | 建议在 DCE 结果回传后再决定 |
 | U4 | Chromium/CoreCLR 由 owner 补录与镜像匹配的最终链接 argv 和 rsp | 周五后执行；没有补录前不启动大型 Candidate |
+
+## 项目阶段（用户 2026-12-10 决定）
+
+当前是**研究阶段**：目标是找出所有对 Tizen 轻量化有效的方法，**暂不正式提交补丁**。验证方式以包级构建（GBS）或只重链为主；只有确实需要镜像级数字时，才请用户上传到 sandbox 做镜像编译。周五（2026-12-11）要拿出阶段性成果，因此不安排耗时长的镜像构建。
 
 ## PM 审核记录：夜间批次 T1–T7（2026-12-10）
 
