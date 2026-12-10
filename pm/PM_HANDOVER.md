@@ -101,6 +101,8 @@ Codex 推送到 `f2d34c8`。PM 已对照报告和原始数据复核：
 
 - 已更新 HQ 汇报、`TECH_MATRIX_15.md` 第 5、16、17 行，并新增第 20 行（重定位脏页）。
 
+- 2026-12-10：用户授权用 RPi4 `<device>`（即 12-03 做 G0 快照的那台机器）做真机验证，替代原 RT2 指定的 `.26`。任务书为 [CODEX_TASKS_2026-12-10_RT2_DEVICE.md](CODEX_TASKS_2026-12-10_RT2_DEVICE.md)：RT2a 除法微基准、RT2b GStreamer 共享 helper 的进程级 A/B、RT2c 同一镜像的重定位脏页验证。授权只覆盖任务书列出的操作：只在私有目录中操作，不刷机，不改系统，结束后执行 `sdb root off`。
+
 - 已应用的更新：
   - `TECH_MATRIX_15.md`：第 2、3、5、7、13 行，以及新增的第 16–19 行（共享 helper、跨库重复代码、unwind 表、EHABI 精确 ICF）；
   - `DELIVERY_MATRIX.md`：EHABI、ThinLTO 两行，正式评审一栏改为"暂缓"；
