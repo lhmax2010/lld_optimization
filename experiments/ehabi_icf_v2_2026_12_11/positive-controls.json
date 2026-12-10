@@ -1,0 +1,40 @@
+{
+  "controls": [
+    {
+      "component": "Dali3 3.0.0",
+      "target": "libdali3-adaptor-application-normal.so",
+      "pair_sha256": "f1f1d0a76361eb387ed7cf1d03b1472884259122328326d9c499e92cc9750156",
+      "old_status": "DIFFERENT",
+      "same_pair_folded_by_v2": false
+    },
+    {
+      "component": "Dali3 3.0.0",
+      "target": "libdali3-adaptor-gles.so",
+      "pair_sha256": "97b3f9ace506ce9d201fe17c835e145e9944e7d4b59283e8c502e1171981217f",
+      "old_status": "DIFFERENT",
+      "same_pair_folded_by_v2": false
+    },
+    {
+      "component": "Dali3 3.0.0",
+      "target": "libdali3-adaptor-gles.so",
+      "pair_sha256": "3ea9c4a4552f070ad3f70ae6ba3514b3549f9f64e0dcef24ada84c73cb37f7b2",
+      "old_status": "DIFFERENT",
+      "same_pair_folded_by_v2": false
+    },
+    {
+      "component": "Dali3 3.0.0",
+      "target": "libdali3-adaptor-gles.so",
+      "pair_sha256": "1349be69b6b3d050e4ec9904536c30384158d20538b614fdc7e6812333404b4d",
+      "old_status": "DIFFERENT",
+      "same_pair_folded_by_v2": false
+    },
+    {
+      "component": "Dali3 3.0.0",
+      "target": "libdali3-adaptor-gles.so",
+      "pair_sha256": "915c921c567da565377fbbf81fb4d2dc88317b52f223e3258ef0caf2b9c2b057",
+      "old_status": "DIFFERENT",
+      "same_pair_folded_by_v2": false
+    }
+  ],
+  "all_five_old_different_pairs_not_folded": true
+}

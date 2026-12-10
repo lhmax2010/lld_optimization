@@ -1,0 +1,12 @@
+{
+  "raw_local_evidence_sha256": {
+    "build.log": "63a03669f138688b4310b6f2a1cbb6ca564ab1f6414da7d4fc63b8a91ca317e5",
+    "focused-lit.log": "5f5d7bfd29958b439b9f770f527705e436b194d50c40c2c53fc7eaab9a7d7361",
+    "audit-r4.csv": "a636260ba095da5ba9baff7fa3be43d6faa27c513bebd097c90dc20fb2adae8c",
+    "compare-169.csv": "0c6cba63580ddb030f8869a145c93616c927dbf72b58144384cc368cc276377d",
+    "relinks.csv": "7fc1901bdb2adf6839e9a0faf4c01ac8760c53164047e85f710b42eb0e1f32d4",
+    "relink.log": "bdd7e67dab82a25c5004ef04d3c398fa438c4887c01389553fad9808a2710163",
+    "build-resources.txt": "00a98d98ee516b8e6e766feefb154b95c4bc262c3e7425f420ce7fecd75dc753"
+  },
+  "v2_lld_sha256": "b5ae2d4bf338300f939977e3946c1af5d5a6612716d55fcb4dd3685773ee1d90"
+}

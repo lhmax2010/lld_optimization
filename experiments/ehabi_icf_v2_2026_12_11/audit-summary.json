@@ -1,0 +1,10 @@
+{
+  "folds": 3167,
+  "counts": {
+    "SAME": 3167,
+    "DIFFERENT": 0,
+    "NO_EXIDX_BOTH": 0,
+    "UNPARSEABLE": 0
+  },
+  "extab_pairs": 592
+}
