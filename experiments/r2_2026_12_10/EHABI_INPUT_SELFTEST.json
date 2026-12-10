@@ -1,0 +1,8 @@
+{
+  "positive_old_linker_examples_checked": 5,
+  "positive_status": "PASS",
+  "prior_same_named_groups": 397,
+  "directly_mapped_negative_groups": 394,
+  "unmapped_named_groups": 3,
+  "direct_negative_status": "PASS"
+}
