@@ -1,0 +1,27 @@
+{
+  "baseline_compile_commands": 1304,
+  "candidate_compile_commands": 1304,
+  "paired_compile_commands": 1304,
+  "compile_argv_differences": 0,
+  "missing_baseline_compiles": 0,
+  "new_candidate_compiles": 0,
+  "baseline_link_commands": 159,
+  "candidate_link_commands": 159,
+  "paired_link_commands": 159,
+  "link_not_exact_single_insertion": 0,
+  "link_option_not_before_first_lgcc": 0,
+  "packaged_targets": 157,
+  "packaged_link_pairs": 157,
+  "packaged_link_exact_single_insertion": 157,
+  "link_option": [
+    "--push-state",
+    "--as-needed",
+    "-lgcc_s",
+    "--pop-state"
+  ],
+  "baseline_trace_sha256": "0cc5b46f5e64714407308e7283b5469c3da241923fd967bf87377c978ad4c5ec",
+  "candidate_trace_sha256": "1e74affbfdd6fcc1b6dbeabdbdd3b8cf4fffbfaa09932eed3559789b26c410a5",
+  "compile_mismatch_examples": [],
+  "link_mismatch_examples": [],
+  "option_position_examples": []
+}
