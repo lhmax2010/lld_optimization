@@ -1,0 +1,28 @@
+{
+  "raw_local_evidence_sha256": {
+    "check-lld-base-resource.txt": "0a1a8c0c56c356f10419c8eb24104daac519c87372183f9b0662d36fca52ebfa",
+    "check-lld-base.log": "652ba666a722ff9cbeeb651140ef565c597f542e32e429db74795c1c6fcad1cc",
+    "check-lld-v2-final-resource.txt": "6996d13ac2dbbf3b1f927e3752b58abf6eddbc2ed147261ad4388b5127b18b8a",
+    "check-lld-v2-final.log": "15a6d6956c482c85096cdef7310b60f651033168d7eb9b81ba0ab21a1798f436",
+    "check-lld-v2-resource.txt": "126ba34668cd9404f496da1a8d535983e0272c33a4bd4e211dbcf95d7d4a93b7",
+    "check-lld-v2.log": "4339ef6579d7657eeac614382bd44d581fb452da8cd21dc395510f3e66fffed1",
+    "negative-lit.log": "bd7134030d3643c1c60bef2e29c26c2f0616f9e789dadb1625b0f10a72100294",
+    "negative-mut.o": "6b8dcfdb1bbddc17877ae69a0302a409e03d82124b7587786091f3882c34feba",
+    "negative-original.so": "7777baea13d198768c8f8f961415f07884ff6470d1c4428bae1cf06c5e3c7899",
+    "negative-repaired.so": "be3c34510057f172e68952537e81cd37a80185f4540252092f47a21871bbc60b",
+    "negative-v2-all.so": "be3c34510057f172e68952537e81cd37a80185f4540252092f47a21871bbc60b",
+    "negative.so": "be3c34510057f172e68952537e81cd37a80185f4540252092f47a21871bbc60b",
+    "runtime/compile-c.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime/compile-cpp.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime/link-original.stdout": "566a0c02b7fdd4ed9c2773f8bd3dfa1c6f4142380bb4792e0ad9b11f13869253",
+    "runtime/link-plan.log": "40c48f7c7a64fe4fe281601623dd3b152edb1024244c6746715f02cb2d5e24c0",
+    "runtime/link-repaired.stdout": "2441dc5de31d28cc0279c242b40b213a32fcf8482503f268232e8fbcfda626d3",
+    "runtime/link-v2.stdout": "4665772c0df6f755d36ad7fdb9ebefdf082950572c1efc2b9480c776bb8aa448",
+    "runtime/loader-debug.stderr": "0e68ea08330383d57b04f5b8be3b54e215d113cbdd5c3b53d94588f580e2d311",
+    "runtime/loader-debug.stdout": "81fd05ba3ea89e285a0b4778b0689c29e0eb016c1cc281b552f0ab474aece792",
+    "runtime/probe-original": "bb3962a03a009a57714ada0895eeb8d45849d6be975b31257e8cdae1038dcdb0",
+    "runtime/probe-repaired": "f761cc05d15fe98b1263cd1a01c2c72a152a71f64f86809815056e944aad57dc",
+    "runtime/probe-v2": "d5c6d991ea7a9745094d88bc7844c2ceca7e04e14e8b0121aa84263d2786b1b8",
+    "runtime/runtime-results.csv": "6bc7b9f4b46f1e9835c4184088ee780ca600b1c8180de1046978f611767794d2"
+  }
+}

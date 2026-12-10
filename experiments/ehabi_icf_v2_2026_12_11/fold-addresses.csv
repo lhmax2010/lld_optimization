@@ -1,0 +1,4 @@
+variant,_ZL9catch_intv,_ZL10catch_longv,_ZL6same_av,_ZL6same_bv,catch_folded,same_folded
+original,00010b44,00010b44,00010b60,00010b60,True,True
+repaired,00010b54,00010b70,00010b8c,00010b9e,False,False
+v2,00010b4c,00010b68,00010b84,00010b84,False,True

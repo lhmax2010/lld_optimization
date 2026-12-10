@@ -1,0 +1,9 @@
+{
+  "qemu_sha256": "cdfc34eccbfd6d46bca8983713845aa04bfb9c5505abb6e6ae6ea85bed6ef22e",
+  "loader_sha256": "d7039e125c02fc92c2432474ff50c9f5eb487be08bda8013035677b8803bfe63",
+  "libc_sha256": "c81b7a9460550c3715e6ffdfd490b1afdb43fa7a4a12244fd1c9833c00d9fe97",
+  "probe_object_sha256": "2d999171549b3631f6f4f7d80928eef1463d18bda523ba9f45ebd4c2b3fa2ed6",
+  "callback_object_sha256": "f7a4dc32dbfdf4d4b60b7158f8a4190bc43591d5a8ac436a753b9717063c896a",
+  "libstdcxx_sha256": "62835d31fabe691427fc24b1cd3d19fcf8615192eeea038d0333542896ecd973",
+  "libgcc_s_sha256": "09b5d58eec3e8ebc9fe071f67b5e1570fbb4aaa08740e7ee9a3de11da3faa93c"
+}
