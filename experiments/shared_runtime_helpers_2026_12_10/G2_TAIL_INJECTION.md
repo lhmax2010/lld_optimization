@@ -72,3 +72,50 @@ The literal trace requirement is not met. In the saved LLD source, `lld/ELF/Driv
 | Other preflight targets | 4 NOT_TESTED under stop rule |
 
 The task explicitly requires **5/5 with LLD `--trace` showing shim read** and says to stop if preflight does not pass. Therefore GBS was not started, no authentication was requested, and there is no Candidate RPM or 157-ELF result. `DT_NEEDED` 157/157, D6b RPM size equality and QEMU smoke are **NOT_TESTED**. Accepting exact O1 R1 SHA plus the traced nested ELF, or a file-open trace, as an equivalent shim identity gate would require a revised PM instruction; this task did not substitute a different gate. The earlier G2 and G2r BLOCKED records remain intact. No HQ or matrix file was modified.
+
+## G2r3 — PM-approved SHA gate and isolated RPM Candidate
+
+**Status: PASS for the G2r3 research build and static gates; evidence E4 package build plus E3 exact-input relinks.** The earlier G2, G2r and G2r2 BLOCKED records remain unchanged. This result does not approve a product toolchain change or establish ARM device runtime compatibility.
+
+### Five-target preflight
+
+The PM replaced the incorrect requirement that LLD `--trace` print the linker-script filename with the exact-output gate. The G2r2 `libgstreamer` result was reused as 1/5; the other four targets were replayed from saved Clang final link commands. For each new target, Clang `-###` generated the actual LLD argv after one user `-L` addition. Removing that `-L` reproduced the saved Baseline LLD argv. The shim contents remained `INPUT(AS_NEEDED(/lib/libgcc_s.so.1) /usr/lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/libgcc.a)`, using absolute paths **inside the target build root**, with no `-lgcc_s` lookup. The target files' SHA-256 are recorded in the G2r2 section above. No alternative shim was tried.
+
+All **5/5** R0 outputs matched the original ELF SHA-256. All **5/5** shim outputs differed from R0 and matched the saved O1 R1 ELF **byte for byte**; therefore `.text`, PT_LOAD and dynamic imports matched R1. Ordered `DT_NEEDED` matched Baseline for 5/5. Per-target SHA and checks are in [G2r3 preflight CSV](g2r3-preflight.csv); the reproducible four-target driver replay is [here](preflight_g2r3_driver.py). Raw `-###`, linker traces and ELF files remain local.
+
+### Isolated GBS build and one-variable evidence
+
+The Candidate used the saved GStreamer 1.24.11-42 source archive (SHA-256 `a7b9bf0904d3ae103291fc586679f55bd78dd96a1e871d8a58acfae7c71c7105`) and the same four distribution patches, Base/Unified repository snapshots, 409 dependency NEVRs, package macros and frozen Baseline. The [complete spec diff](g2r3-spec.diff) only creates the approved shim within the build directory and appends `-L$PWD/.gcc-shim` to the existing `LDFLAGS` after `-pthread`. `CFLAGS` and `CXXFLAGS` were not changed. The usual isolated GBS entry was used after normal administrator authentication: `gbs build -A armv7l -P tizen_unified_standard --threads=1 --style tar --define '__make /usr/bin/make -j1 VERBOSE=1' --define '_smp_mflags -j1'`. The build exited **0** and emitted 32 RPMs; no second Candidate or Baseline build was started.
+
+Meson reported Clang 22.1.8 and ld.lld 22.1.8. The actual accelerator Clang SHA-256 was `a4503090eb8ae65bf9a26778cfb38d962b2ce719c79ed5385a888940835cf92a` and LLD SHA-256 was `16ca0f9ba691a4cd96e61bed60b3655dad146293b89a58778b61a6f58bf8309d`, matching the saved Baseline identities. The dependency build-log sequence matched **409/409**. The [execve audit](g2r3-argv-audit.json) found **1304/1304** identical compile argv and **159/159** final Clang and LLD link argv with exactly one additional shim `-L`, placed before the first toolchain GCC `-L`. Meson configure probes use random temporary names and were excluded from this stable-target argv comparison. Raw execve and build logs remain local; their hashes are in the [evidence manifest](g2r3-evidence-manifest.json).
+
+The build's `/usr/bin/time -v` recorded 16:08.66 elapsed and 263,804 KiB maximum resident set size for the traced command. The saved Baseline recorded 45:28.79 and 264,232 KiB, but different cache and host activity make elapsed-time attribution **INCONCLUSIVE**. These values are build resource observations, not target runtime memory measurements.
+
+### ELF and RPM results
+
+The [157-ELF comparison](g2r3-elf-comparison.csv), [32-RPM comparison](g2r3-rpm-comparison.csv), [aggregate](g2r3-summary.json) and [D6b cross-check](g2r3-compare-d6b.json) retain the raw paired values and hashes. All 157 G2r3 ELF match the D6b Candidate in **ELF byte size, `.text` byte size, PT_LOAD file byte sum and helper import count**. This is metric equality, not a claim of byte-identical ELF: link ordering changes dynamic content and the full ELF SHA differs from D6b.
+
+| Metric | Baseline | G2r3 | Delta | Versus D6b Candidate |
+|---|---:|---:|---:|---:|
+| 157 ELF file bytes | 13,866,904 | 13,745,088 | −121,816 (−0.878%) | equal, 157/157 |
+| `.text` bytes | 8,248,288 | 8,110,704 | −137,584 (−1.668%) | equal, 157/157 |
+| PT_LOAD file bytes | 13,639,036 | 13,517,208 | −121,828 (−0.893%) | equal, 157/157 |
+| Helper dynamic imports | 278 | 632 | +354 | equal, 157/157 |
+| Main RPM compressed bytes | 803,392 | 801,260 | −2,132 (−0.265%) | 48 fewer bytes |
+| 13 runtime RPM compressed bytes | 5,717,864 | 5,701,076 | −16,788 (−0.294%) | 768 more bytes |
+| All 32 RPM compressed bytes | 25,145,056 | 25,054,768 | −90,288 (−0.359%) | 436 fewer bytes |
+| Main RPM uncompressed cpio bytes | 1,947,192 | 1,938,000 | −9,192 | equal |
+
+RPM compressed sizes are **not exactly equal** to D6b, despite the equal 157-ELF size totals and equal main cpio byte count. The small 32-RPM total difference is −436 bytes; packaging metadata, timestamps and compression can affect these bytes. It is not attributed to a code-size mechanism without further evidence. ELF bytes and static PT_LOAD bytes are not PSS measurements.
+
+### ABI, security, and QEMU function check
+
+Across 157 ELF, exported symbols, SONAME, `DT_NEEDED` **set and order**, segment/security signatures and `readelf --unwind` parse all passed **157/157**. The candidate contains 354 more shared helper imports and removes `raise@GLIBC_2.4` in 108 ELF; the PM's D6 ABI review traced those removals to libgcc division-by-zero helpers. No other nonhelper import change was observed. The existing GCC symbol-version set remains `GCC_3.0`, `GCC_3.3.1`, `GCC_3.5`; no new `libgcc_s.so.1` dependency was added because it was already needed. These are static ABI checks, not complete exception-unwind or consumer testing.
+
+One isolated `qemu-arm-static` functional smoke ran the Candidate GStreamer runtime RPM payload with the saved target loader/libc and fixed WAV input. The process exited 0 and produced SHA-256 `4f4b7c1ba22a209f2c54b68aaff483955aeea47af96b00c45a156a628573c2e6`, matching the Baseline output. Loader diagnostics confirmed lookup under the private Candidate payload. QEMU timing and memory are **not** ARM performance or PSS evidence; hardware and broader pipeline behavior remain **NOT_TESTED**.
+
+### Product-form conclusion and PM edit suggestions
+
+The shim passes this research package gate, including the previously missing dependency **order**. It uses absolute target runtime/archive paths and a private `libgcc.a` script, so it is not a suitable unreviewed global configuration. A guarded Clang driver option at `clang/lib/Driver/ToolChains/CommonArgs.cpp::AddLibgcc`, reached from `Gnu.cpp::gnutools::Linker::ConstructJob`, would express the shared-runtime insertion before the first `-lgcc` without shadowing an archive. That option needs static/shared link guards, architecture/ABI review, Clang driver regression tests and a separately controlled package build; it was **not implemented here**.
+
+PM may update the technique ledger to distinguish this **G2r3 research PASS** from the old G2/G2r/G2r2 BLOCKED attempts, and cite the measured package deltas and 157/157 dependency-order result. Product adoption and ARM runtime performance remain pending. No HQ summary or matrix file was edited.

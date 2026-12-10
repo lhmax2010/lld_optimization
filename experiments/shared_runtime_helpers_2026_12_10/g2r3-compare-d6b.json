@@ -1,0 +1,61 @@
+{
+  "elf_count": 157,
+  "rpm_count": 32,
+  "full_elf_sha_match_count": 0,
+  "elf_bytes": {
+    "matching_elf": 157,
+    "d6b_total": 13745088,
+    "g2r3_total": 13745088,
+    "delta": 0
+  },
+  "text": {
+    "matching_elf": 157,
+    "d6b_total": 8110704,
+    "g2r3_total": 8110704,
+    "delta": 0
+  },
+  "load_file_bytes": {
+    "matching_elf": 157,
+    "d6b_total": 13517208,
+    "g2r3_total": 13517208,
+    "delta": 0
+  },
+  "helper_imports": {
+    "matching_elf": 157,
+    "d6b_total": 632,
+    "g2r3_total": 632,
+    "delta": 0
+  },
+  "needed_order_matches_baseline": 157,
+  "needed_set_matches_baseline": 157,
+  "rpm_compressed": {
+    "main": {
+      "rpm_count": 1,
+      "d6b_bytes": 801308,
+      "g2r3_bytes": 801260,
+      "delta": -48,
+      "exact_size_matches": 0
+    },
+    "runtime": {
+      "rpm_count": 13,
+      "d6b_bytes": 5700308,
+      "g2r3_bytes": 5701076,
+      "delta": 768,
+      "exact_size_matches": 1
+    },
+    "debuginfo": {
+      "rpm_count": 13,
+      "d6b_bytes": 12197616,
+      "g2r3_bytes": 12196336,
+      "delta": -1280,
+      "exact_size_matches": 1
+    },
+    "all": {
+      "rpm_count": 32,
+      "d6b_bytes": 25055204,
+      "g2r3_bytes": 25054768,
+      "delta": -436,
+      "exact_size_matches": 4
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "baseline_compiles": 1304,
+  "candidate_compiles": 1304,
+  "compile_targets_match": true,
+  "compile_argv_exact": 1304,
+  "baseline_lld_links": 159,
+  "candidate_lld_links": 159,
+  "lld_target_set_match": true,
+  "lld_exact_one_shim_L": 159,
+  "lld_shim_L_precedes_toolchain_L": 159,
+  "baseline_driver_links": 159,
+  "candidate_driver_links": 159,
+  "driver_target_set_match": true,
+  "driver_exact_one_shim_L": 159,
+  "compile_mismatch_examples": [],
+  "lld_mismatch_examples": [],
+  "driver_mismatch_examples": []
+}

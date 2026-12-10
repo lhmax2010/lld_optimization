@@ -1,0 +1,60 @@
+{
+  "baseline_execve_raw": {
+    "sha256": "0cc5b46f5e64714407308e7283b5469c3da241923fd967bf87377c978ad4c5ec",
+    "bytes": 25174967
+  },
+  "candidate_execve_raw": {
+    "sha256": "e5ab18b9ff64118418f068e7be32610e9b2c1e47105b334a1942449fd201ed33",
+    "bytes": 23411145
+  },
+  "baseline_build_raw": {
+    "sha256": "61ab14e18c50875a2e7867cb7588612cb3fd6c9efffbcec6cc8276857594dd35",
+    "bytes": 1073611
+  },
+  "candidate_build_raw": {
+    "sha256": "3b899e1b1a2c7de09f0e4ed783dcacd6c7fe41e2d7866210180328dcf1d715b7",
+    "bytes": 988897
+  },
+  "candidate_build_resources_raw": {
+    "sha256": "cc92fac4978adda8c1a672575d07e5a174c2f0229a0a92ca3c8de9cfe5241fa6",
+    "bytes": 1249
+  },
+  "candidate_spec_diff": {
+    "sha256": "95c1ac7adc969a28b3b18e4c868f276f2d05500762fd8f71f115fc3799767630",
+    "bytes": 454
+  },
+  "preflight_five_csv": {
+    "sha256": "5731675e4e116e60012b1e6ef1b08d4c8822fb8d6d889bcef9315ce49e317cde",
+    "bytes": 1737
+  },
+  "qemu_smoke_output": {
+    "sha256": "4f4b7c1ba22a209f2c54b68aaff483955aeea47af96b00c45a156a628573c2e6",
+    "bytes": 1058400
+  },
+  "qemu_smoke_loader_raw": {
+    "sha256": "356ad57a003b10dbffe0175b09ffe22fa5f52cb77722a5fcca900bb55e3da4de",
+    "bytes": 815691
+  },
+  "clang_22_accelerator": {
+    "sha256": "a4503090eb8ae65bf9a26778cfb38d962b2ce719c79ed5385a888940835cf92a",
+    "bytes": 141497504
+  },
+  "ld_lld_22_accelerator": {
+    "sha256": "16ca0f9ba691a4cd96e61bed60b3655dad146293b89a58778b61a6f58bf8309d",
+    "bytes": 84409520
+  },
+  "arm_loader": {
+    "sha256": "d7039e125c02fc92c2432474ff50c9f5eb487be08bda8013035677b8803bfe63",
+    "bytes": 191772
+  },
+  "arm_libc": {
+    "sha256": "c81b7a9460550c3715e6ffdfd490b1afdb43fa7a4a12244fd1c9833c00d9fe97",
+    "bytes": 1429532
+  },
+  "qemu_arm_static": {
+    "sha256": "cdfc34eccbfd6d46bca8983713845aa04bfb9c5505abb6e6ae6ea85bed6ef22e",
+    "bytes": 4216512
+  },
+  "source_archive_sha256": "a7b9bf0904d3ae103291fc586679f55bd78dd96a1e871d8a58acfae7c71c7105",
+  "baseline_source_commit": "dd00d971ecee1ba561e6ae377e3a37273d167092"
+}
