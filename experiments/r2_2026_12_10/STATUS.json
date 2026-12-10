@@ -1,0 +1,21 @@
+{
+  "D1": {
+    "status": "PARTIAL",
+    "started_at": "2026-12-09T18:13:11-08:00",
+    "conclusion": "169/169 R3 links; Dali3 .text savings retained 60.50%, GStreamer 98.10%; 37 named DIFFERENT old-only groups, unnamed folds pending D2",
+    "commit_sha": null,
+    "ended_at": "2026-12-09T18:19:22-08:00"
+  },
+  "D2": {
+    "status": "NOT_STARTED"
+  },
+  "D3": {
+    "status": "NOT_STARTED"
+  },
+  "D4": {
+    "status": "NOT_STARTED"
+  },
+  "D5": {
+    "status": "NOT_STARTED"
+  }
+}
