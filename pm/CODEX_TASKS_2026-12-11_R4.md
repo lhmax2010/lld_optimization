@@ -124,3 +124,21 @@
 3. **预检通过后：** 按 G2 第 4–5 条做 GBS 构建、单变量证明、157 个 ELF 的对比和 QEMU 冒烟。用户会在场完成认证。
 4. **预检仍不通过：** 记为 BLOCKED 并停止，不再自行尝试其他修改。
 5. 结果追加到 `G2_TAIL_INJECTION.md` 的新一节"G2r2"，保留 G2 和 G2r 的记录。
+
+### G2r3（P0，PM 更换"shim 被读取"的门槛，2026-12-10）
+
+**PM 判断：** G2r2 在 libgstreamer 上的结果是：R0 与原产物 SHA 一致；只多加 shim `-L` 的重链结果 SHA 为 `3eaaa625…`，与 O1 R1 **逐字节一致**，而与 R0（`cfa1e0ee…`）不同。两次链接只差这一个 `-L`，所以 shim 已经生效。LLD 的 `--trace` 只列出链接脚本展开后的输入，不列出链接脚本本身。原门槛"`--trace` 显示 shim 路径"是 PM 写错了，现作废。
+
+**新的"shim 生效"判据（每个目标都要满足）：**
+- Candidate 与 R0 的 SHA 不同；
+- Candidate 的 SHA 与 O1 R1 完全相同。如果不完全相同，则 `.text`、PT_LOAD、动态导入都与 O1 R1 一致，并说明不同的原因。
+
+文件打开记录（例如 `strace -e trace=openat` 中出现 shim 路径）可以作为补充证据，但不作为门槛。
+
+**通过标准：**
+- libgstreamer 已满足新判据，计为 1/5，不需要重做；
+- 其余 4 个目标按新判据完成预检，另需 R0 SHA 一致、`DT_NEEDED` 顺序与 Baseline 一致；
+- 共 5/5 通过后，按 G2 第 4–5 条做 GBS 构建。用户会在场完成认证。
+- GBS 阶段的"shim 生效"判据：157 个 ELF 的 `.text`、PT_LOAD、helper 导入数与 D6b Candidate 一致。
+
+**停止规则不变：** 预检不通过就记为 BLOCKED 并停止。结果追加到 `G2_TAIL_INJECTION.md` 的新一节"G2r3"。
