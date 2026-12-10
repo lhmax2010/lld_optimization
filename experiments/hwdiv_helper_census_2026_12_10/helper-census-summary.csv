@@ -1,0 +1,5 @@
+class,rootfs_elf_with_static_match,nonoverlapping_matched_text_bytes,rootfs_elf_with_dynamic_import
+32-bit division,448,409816,317
+64-bit division,357,129432,233
+integer/float conversion,210,196152,165
+any class deduplicated,594,735400,425

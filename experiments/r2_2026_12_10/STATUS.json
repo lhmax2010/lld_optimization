@@ -21,7 +21,11 @@
     "ended_at": "2026-12-09T18:56:19-08:00"
   },
   "D4": {
-    "status": "NOT_STARTED"
+    "status": "PASS",
+    "started_at": "2026-12-09T18:56:31-08:00",
+    "conclusion": "2837/2837 rootfs ELF hashes; 594 with selected static helpers, 735400 matched code bytes; 0 negative-control hits",
+    "commit_sha": null,
+    "ended_at": "2026-12-09T19:04:16-08:00"
   },
   "D5": {
     "status": "NOT_STARTED"

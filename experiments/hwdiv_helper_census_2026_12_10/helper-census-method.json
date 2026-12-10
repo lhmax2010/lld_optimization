@@ -1,0 +1,14 @@
+{
+  "image": "Baseline 1247737 rootfs.img",
+  "archive_sha256": "3a47ea9c7ea05c3f9756ecd265694996a04cc52e23e269c1f0ff93f46c536207",
+  "libgcc_archive_sha256": "da79f0c5f62aee109eb85fbef8a3881fa38a33bd035d63dc176d223bee8c9fda",
+  "rootfs_primary_elf": 2837,
+  "all_partition_inventory_elf": 2838,
+  "rootfs_elf_paths_including_hardlinks": 3000,
+  "verified_primary_elf_sha256_count": 2837,
+  "negative_control_hits": 0,
+  "per_elf_raw_csv_sha256": "2ace7d217c68e33904107560a330421b398486ecc1de8e914fb3c2fbbd90358a",
+  "local_summary_json_sha256": "4388618b808424c411d82f47f44020de9631577c8882759eeaa46c1562b6b05d",
+  "scope": "Static fingerprint census in executable PT_LOAD; no device measurement",
+  "unmeasured": ["ISA applicability", "runtime PSS", "runtime performance", "final relink size"]
+}
