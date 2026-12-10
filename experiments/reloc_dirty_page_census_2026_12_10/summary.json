@@ -1,0 +1,35 @@
+{
+  "elf_count": 2837,
+  "status_counts": {
+    "OK": 2837
+  },
+  "static_page_incidence_totals": {
+    "writable_load_pages": 24381,
+    "relro_writable_pages": 5982,
+    "reloc_target_pages_all": 10075,
+    "eager_reloc_target_pages": 9697,
+    "relative_pages": 9482,
+    "symbol_pages": 4592,
+    "jump_pages": 3231,
+    "other_pages": 175,
+    "exclusive_relative_pages": 3326,
+    "exclusive_symbol_pages": 150,
+    "data_pages": 3951,
+    "bss_pages": 16444,
+    "data_bss_overlap_pages": 2569,
+    "relative_targets": 2303744,
+    "symbol_targets": 307049,
+    "jump_targets": 463091,
+    "other_targets": 1366
+  },
+  "g0_identity_counts_for_mapped_paths": {
+    "UNKNOWN": 554,
+    "MISMATCH": 35,
+    "MATCH": 7
+  },
+  "g0_exact_weighted_eager_page_exposure": 1891,
+  "g0_exact_observed_private_dirty_kib": 6784,
+  "g0_path_only_unmatched_weighted_eager_page_exposure": 10541,
+  "g0_exact_weighted_exclusive_symbol_pages": 0,
+  "g0_exact_weighted_exclusive_relative_pages": 1158
+}

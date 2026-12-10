@@ -1,0 +1,8 @@
+path,g0_mapped_processes,g0_private_dirty_kib,eager_reloc_target_pages,eager_relro_target_pages,weighted_eager_page_exposure,exclusive_relative_pages,exclusive_symbol_pages,writable_load_pages
+/usr/lib/libicui18n.so.78.1,7,180,11,9,77,0,0,11
+/usr/lib/libicuuc.so.78.1,8,220,11,10,88,5,0,15
+/usr/share/chromium-efl/lib/libchromium-impl.so,1,5808,1452,1262,1452,947,0,2030
+/usr/share/chromium-efl/lib/libnode.so,1,172,43,39,43,26,0,67
+/usr/share/chromium-efl/lib/libv8.so,1,320,72,59,72,31,0,158
+/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libclrjit.so,3,0,6,4,18,3,0,39
+/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.10/libcoreclr.so,3,84,47,25,141,35,0,98
