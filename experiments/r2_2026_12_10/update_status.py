@@ -7,14 +7,14 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-if len(sys.argv) != 4 or sys.argv[1] not in {f"D{i}" for i in range(1, 6)}:
-    raise SystemExit("usage: update_status.py D1..D5 STATUS conclusion")
+if len(sys.argv) != 4 or sys.argv[1] not in {f"D{i}" for i in range(1, 8)}:
+    raise SystemExit("usage: update_status.py D1..D7 STATUS conclusion")
 task, status, conclusion = sys.argv[1:]
 if status not in {"RUNNING", "PASS", "PARTIAL", "FAIL", "BLOCKED", "SKIPPED"}:
     raise SystemExit("invalid status")
 path = Path(__file__).with_name("STATUS.json")
 data = json.loads(path.read_text()) if path.exists() else {f"D{i}": {"status": "NOT_STARTED"} for i in range(1, 6)}
-item = data[task]
+item = data.setdefault(task, {"status": "NOT_STARTED"})
 now = datetime.now(ZoneInfo("America/Los_Angeles")).isoformat(timespec="seconds")
 item["started_at" if status == "RUNNING" else "ended_at"] = now
 item["status"] = status
