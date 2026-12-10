@@ -37,9 +37,11 @@
   "D6": {
     "status": "FAIL",
     "started_at": "2026-12-09T19:05:47-08:00",
-    "conclusion": "157/157 SHA-exact native replays; ELF -657040 B, but 108 non-helper raise imports removed; package build gated",
+    "conclusion": "157 exact R0/R1 relinks, ELF -657040 B; 108 non-helper imports differ; conditional RPM stage BLOCKED_AUTH",
     "commit_sha": "418cd45ce50ae05391ce47dc7bb26635acee8e81",
-    "ended_at": "2026-12-09T19:14:08-08:00"
+    "ended_at": "2026-12-09T19:18:16-08:00",
+    "package_stage": "BLOCKED_AUTH",
+    "package_elf_rpm_abi": "NOT_TESTED"
   },
   "D7": {
     "status": "PASS",

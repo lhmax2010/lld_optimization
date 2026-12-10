@@ -1,6 +1,6 @@
 # D6: GStreamer native runtime helpers through existing libgcc_s
 
-**Status: FAIL for the stipulated ABI gate; package build NOT_TESTED.** The saved native GStreamer 1.24.11 linker inputs support a reproducible, single-option re-link and show a real static size decrease. However, 108/157 outputs lose the non-helper `raise@GLIBC_2.4` dynamic import. The task explicitly required non-helper imports to remain unchanged, so the proposed package-level candidate was not built or promoted. Runtime correctness and performance remain NOT_TESTED.
+**Status: FAIL for the stipulated ABI gate; package build BLOCKED at build admission.** The saved native GStreamer 1.24.11 linker inputs support a reproducible, single-option re-link and show a real static size decrease. However, 108/157 outputs lose the non-helper `raise@GLIBC_2.4` dynamic import. The task explicitly required non-helper imports to remain unchanged, so the candidate cannot be promoted. Runtime correctness and performance remain NOT_TESTED.
 
 ## Method and identity
 
@@ -27,3 +27,9 @@ The D4 Baseline rootfs census found up to **735,400 bytes** of selected static h
 ## Decision and next gate
 
 **NO-GO for package-level adoption of this exact option sequence now.** A future candidate may establish an explicit, reviewed contract for the removed `raise` import and target `GCC_*` version requirements, then repeat the exact-input ABI gate before spending resources on a GBS package build. Such a follow-up is a new experiment; it must not be represented as part of this single-variable A/B. The local raw CSV SHA-256 is `96fd9cd68c304b557e7d39d862ca27d8386556c48555f1d69949098b91844b9c`; the sanitized public CSV SHA-256 is `4434acf18ee67b79a13b8de3dfd54fd7f21fd85df814d5eab78240f169ca7470`.
+
+## R2 addendum: conditional GBS package stage
+
+The task-file condition for considering package A/B is a net shrink in exact-input re-links; this condition was met. The package stage was therefore checked separately. The established GStreamer GBS recipe uses a privileged `isolate-root.py` entry to create the private user/mount/PID build environment. At this follow-up, available memory was **11,769,512 KiB** (above the 10 GiB task gate), and the working volume reported **39 GiB** free. The process UID was 1000 and noninteractive `sudo -n -v` returned exit 1. No normal administrator authentication was available for an unattended build. The existing isolation method was not bypassed, and no new build root, source candidate or RPM was created. **Package build: BLOCKED_AUTH; RPM size, actual package linker argv and package ABI: NOT_TESTED.**
+
+This admission block does not change the re-link ABI result: 108 non-helper imports differ. Even if the package build later succeeds under the normal authorized GBS entry, the resulting RPM must remain a research artifact until that ABI difference and `GCC_*` version requirements are reviewed. No formal patch review or submission is proposed in this phase.
