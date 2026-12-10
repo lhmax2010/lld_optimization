@@ -1,0 +1,72 @@
+{
+  "target_count": 157,
+  "status_counts": {
+    "AUDITED": 157
+  },
+  "r0_exact_count": 157,
+  "candidate_link_success_count": 157,
+  "exported_symbols_equal_count": 157,
+  "needed_equal_count": 157,
+  "soname_equal_count": 157,
+  "security_equal_count": 157,
+  "candidate_changed_elf_count": 1,
+  "affected_exported_functions": 79,
+  "affected_functions_with_other_gstreamer_definition": 0,
+  "metrics": {
+    "elf_bytes": {
+      "baseline": 61239604,
+      "candidate": 61234012,
+      "delta": -5592
+    },
+    ".text": {
+      "baseline": 8248288,
+      "candidate": 8248252,
+      "delta": -36
+    },
+    "load_bytes": {
+      "baseline": 13639036,
+      "candidate": 13636784,
+      "delta": -2252
+    },
+    ".rel.dyn": {
+      "baseline": 149560,
+      "candidate": 149560,
+      "delta": 0
+    },
+    ".rel.plt": {
+      "baseline": 224240,
+      "candidate": 223608,
+      "delta": -632
+    },
+    ".got": {
+      "baseline": 8716,
+      "candidate": 8716,
+      "delta": 0
+    },
+    ".got.plt": {
+      "baseline": 114004,
+      "candidate": 113688,
+      "delta": -316
+    },
+    "jump_slot": {
+      "baseline": 28030,
+      "candidate": 27951,
+      "delta": -79
+    },
+    "glob_dat": {
+      "baseline": 1750,
+      "candidate": 1750,
+      "delta": 0
+    },
+    "writable_reloc_pages": {
+      "baseline": 396,
+      "candidate": 396,
+      "delta": 0
+    },
+    "eager_reloc_pages": {
+      "baseline": 371,
+      "candidate": 371,
+      "delta": 0
+    }
+  }
+}
