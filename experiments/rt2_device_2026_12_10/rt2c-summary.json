@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "evidence": "E5 smaps, E3 same-image ELF parse",
+  "snapshot_sha256": [
+    "36c4937f70471126b98f130e1b90e225d0895b40f2397ab9702c110452e6b1f3",
+    "6c33aa6affce47b26bd46d265a2daaa12028d96390ffc4498140ab30ce007965",
+    "159451526c6a0d25c82c1c7701dcf9bd4864b4346b2292d013c8295b583a7bfd"
+  ],
+  "snapshot_elapsed_s": [
+    15.787,
+    19.544,
+    16.083
+  ],
+  "stable_cohort_processes": 49,
+  "valid_user_processes": [
+    51,
+    50,
+    51
+  ],
+  "stable_cohort_pss_kib": [
+    174553,
+    174759,
+    175030
+  ],
+  "stable_cohort_private_dirty_kib": [
+    137916,
+    138148,
+    138412
+  ],
+  "mem_available_kib": [
+    7045604,
+    7042372,
+    7041492
+  ],
+  "top30_count": 30,
+  "top30_observed_private_dirty_kib": 17508.0,
+  "top30_weighted_eager_pages": 4660,
+  "top30_weighted_eager_kib": 18640,
+  "top30_relative_targets": 54928,
+  "top30_symbol_targets": 5977,
+  "top30_weighted_relative_pages": 4460,
+  "top30_weighted_symbol_pages": 1844,
+  "top30_weighted_relative_only_pages": 2237,
+  "top30_weighted_symbol_only_pages": 41,
+  "target_errors": 0,
+  "raw_hashes": {
+    "file_hotspots": "d0e5937b45a7a1a167fc4c4b857955ef8aa788e2bbf7c0f2fd2735e8820f8ee3",
+    "selected_manifest": "48d177749fd322e38dc0158d8fee68670de41cc80748827bccde52dab0376747",
+    "capture_manifest": "ce8ec80684b5679bab5d991eb71131f56c375da2953075e1951b60c4e7241ff2",
+    "aggregate": "05ef39506713a1f111fcccc47127263619ce3ef56284ce0de212010db542df2f",
+    "root_restore": "8a013297ec0ccbddd86baf6381f4504939005a270df2e4fe257f928a7eaba42e",
+    "end_before_cleanup": "85a7eb9d1955f358a2c2a9fd1ed5c787d44b18624a2b455533916aa718e6bfaf",
+    "end_after_cleanup": "e5cbd88872f71891d0535418f51a122c8601e54ea54ea85b6f58cc1777a6d583"
+  }
+}

@@ -1,4 +1,16 @@
-# RT2-D device admission — connection BLOCKED
+# RT2-D device retry — completed
+
+The retry after the target became reachable completed all three bounded subtasks. The prior connection failure is preserved below as a separate historical attempt.
+
+| Subtask | Retry status | Evidence | Result |
+|---|---|---|---|
+| [RT2a](RT2A.md) | **PASS** | E5 | Three division variants, 10 measured pairs per comparison; checksums equal. |
+| [RT2b](RT2B.md) | **PASS** | E5 | Private GStreamer A/B, two 10-pair timing workloads and three separate PLAYING-state memory samples per side. |
+| [RT2c](RT2C.md) | **PASS** | E5 smaps + E3 ELF | Three same-image snapshots and 30 SHA-verified ARM ELF page-exposure comparisons. |
+
+The session ended with unchanged boot/image, restored SDB UID 5001, no own test processes, and removal of the sole private device directory. Raw device evidence and copied binaries remain only on local NVMe. No product-level performance, PSS or deployment claim follows from these exploratory results.
+
+## Historical attempt: connection BLOCKED
 
 **Overall: BLOCKED. Evidence E0 (local SDB command responses only).** The requested `main` was fast-forward checked and contains `ac08095ea96e66abef5350b8d14a9e717e8aca1f`. The sole authorized target is identified here only as `<device>`. No target program, benchmark, memory capture, root debug mode, or device write was started.
 
