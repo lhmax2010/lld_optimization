@@ -1,0 +1,26 @@
+{
+  "g_autoptr": {
+    "occurrences": 9,
+    "files": 6,
+    "by_subproject": {
+      "gst-plugins-base": 2,
+      "gst-plugins-good": 1,
+      "gstreamer": 6
+    }
+  },
+  "g_autofree": {
+    "occurrences": 8,
+    "files": 1,
+    "by_subproject": {
+      "gst-rtsp-server": 8
+    }
+  },
+  "g_auto": {
+    "occurrences": 12,
+    "files": 5,
+    "by_subproject": {
+      "gst-plugins-base": 3,
+      "gstreamer": 9
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "argv": {
+    "baseline_compiles": 1304,
+    "candidate_compiles": 1304,
+    "paired_c_compiles": 1295,
+    "paired_cpp_compiles": 9,
+    "missing_compiles": 0,
+    "new_compiles": 0,
+    "c_only_one_added_flag": 1295,
+    "cpp_exact": 9,
+    "baseline_links": 159,
+    "candidate_links": 159,
+    "paired_links": 159,
+    "link_exact": 159,
+    "missing_links": 0,
+    "new_links": 0
+  },
+  "elf_count": 157,
+  "rpm_count": 32,
+  "runtime_rpm_count": 13,
+  "elf_bytes": {
+    "baseline": 13866904,
+    "candidate": 13660724,
+    "delta": -206180,
+    "percent": -1.48685
+  },
+  "text": {
+    "baseline": 8248288,
+    "candidate": 8247956,
+    "delta": -332,
+    "percent": -0.00403
+  },
+  "exidx": {
+    "baseline": 175704,
+    "candidate": 4152,
+    "delta": -171552,
+    "percent": -97.63693
+  },
+  "extab": {
+    "baseline": 9584,
+    "candidate": 1036,
+    "delta": -8548,
+    "percent": -89.19032
+  },
+  "load_file_bytes": {
+    "baseline": 13639036,
+    "candidate": 13437908,
+    "delta": -201128,
+    "percent": -1.47465
+  },
+  "main_rpm": {
+    "baseline": 803392,
+    "candidate": 788640,
+    "delta": -14752,
+    "percent": -1.83621
+  },
+  "runtime_rpms": {
+    "baseline": 5717864,
+    "candidate": 5627216,
+    "delta": -90648,
+    "percent": -1.58535
+  },
+  "all_rpms": {
+    "baseline": 25145056,
+    "candidate": 25046196,
+    "delta": -98860,
+    "percent": -0.39316
+  },
+  "abi": {
+    "soname_equal": 157,
+    "needed_order_equal": 5,
+    "needed_set_equal": 5,
+    "libgcc_s_removed": 152,
+    "exports_equal": 157,
+    "imports_equal": 2,
+    "security_equal": 157,
+    "unwind_parse_ok": 157
+  },
+  "personality_import_changed": 3,
+  "main_cpio_baseline": 1947192,
+  "main_cpio_candidate": 1912244
+}

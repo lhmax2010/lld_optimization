@@ -1,0 +1,11 @@
+diff --git a/packaging/gstreamer.spec b/packaging/gstreamer.spec
+index d01abf2..92c06d5 100644
+--- a/packaging/gstreamer.spec
++++ b/packaging/gstreamer.spec
+@@ -531,6 +531,7 @@ export CFLAGS="%{optflags} \
+   -Wno-declaration-after-statement\
+ %endif
+   -D_FORTIFY_SOURCE=2"
++export CFLAGS="$CFLAGS -fno-exceptions"
+ export CXXFLAGS="$CXXFLAGS -Wno-error"
+ export LDFLAGS="$LDFLAGS -pthread"

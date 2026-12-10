@@ -1,0 +1,38 @@
+{
+  "g1_attempt1_build_log": {
+    "sha256": "070613c069761e4fc8cfd685b12e3d4c93cec39616542b87d36e8da3a2ce7791",
+    "bytes": 2572
+  },
+  "g1_build_log": {
+    "sha256": "8a456978671a7864ff3238ef3816fa1b45a7e14660df840a9b4c916c684635bd",
+    "bytes": 989243
+  },
+  "g1_execve_trace": {
+    "sha256": "835d9e7900195d92c34edf46ca980e3f60bdaa04f07b8447e8ef8f9e5a5dbaaf",
+    "bytes": 23389721
+  },
+  "g1_build_resources": {
+    "sha256": "ad9280bb42ae67090d8a8a175d8b5ab93cd53b0e022d42ff72e9f55c98279c59",
+    "bytes": 1236
+  },
+  "g1_probe_elf": {
+    "sha256": "53f61d5e7015e25d1e835255d76f5cc990a03e7d97486e7238a43ec17a29a2d3",
+    "bytes": 11412
+  },
+  "g1_qemu_wav": {
+    "sha256": "4f4b7c1ba22a209f2c54b68aaff483955aeea47af96b00c45a156a628573c2e6",
+    "bytes": 1058400
+  },
+  "g1_qemu_plugin_list": {
+    "sha256": "4420bec91da8ae35b303db3d471930d99ed06051d5c007cb1b820ce24e9d2539",
+    "bytes": 22718
+  },
+  "g1_backtrace_baseline_stdout": {
+    "sha256": "5fb1c99f1d6c7c9125fbca9f601a7d0744e51f833c7032cad64e3d5fdbd33a24",
+    "bytes": 147
+  },
+  "g1_backtrace_candidate_stdout": {
+    "sha256": "fd0419c420d9ad1dade942a916fe070141e7f834398031bf6f18fbaa8cedf0cb",
+    "bytes": 45
+  }
+}
