@@ -87,6 +87,8 @@ Codex 推送到 `f2d34c8`。PM 已对照报告和原始数据复核：
 | G2r2 | BLOCKED（门槛的字面要求） | **改判为已证明 shim 生效** | libgstreamer：R0 与原产物一致；加 shim 后的结果 SHA `3eaaa625…` 与 O1 R1 逐字节一致，且与 R0 不同。LLD 的 `--trace` 本来就不列出链接脚本，所以"--trace 显示 shim"这个门槛是 PM 写错了。已发 G2r3，改用 SHA 作为判据 |
 | G2r3 | PASS（E4） | **采信**（CSV 复核：157/157 个 ELF 的 `DT_NEEDED` 集合和顺序与 Baseline 一致，与 D6b 的 `.text`、PT_LOAD、helper 导入数一致；预检 5/5；13 个运行时 RPM −16,788 B） | 依赖顺序问题在包级别解决。shim 只是研究手段，产品化形态应是 Clang 驱动中的一个选项（`AddLibgcc`），可作为下一阶段的 LLVM 改动项 |
 
+- 2026-12-10：真机仍未到位，下发全离线批次 [CODEX_TASKS_2026-12-10_R5.md](CODEX_TASKS_2026-12-10_R5.md)：C1（Clang 驱动选项原型）、M1（重定位脏页普查）、B1（`-Bsymbolic-functions` 重链）、A1（ARM/Thumb 模式与残留节普查）、D1（跨库重复代码的字节级证明）。任务书新增"门槛解释"规则，避免再因门槛字面要求出现假阴性。
+
 - 已应用的更新：
   - `TECH_MATRIX_15.md`：第 2、3、5、7、13 行，以及新增的第 16–19 行（共享 helper、跨库重复代码、unwind 表、EHABI 精确 ICF）；
   - `DELIVERY_MATRIX.md`：EHABI、ThinLTO 两行，正式评审一栏改为"暂缓"；
