@@ -1,0 +1,51 @@
+{
+  "status": "BLOCKED",
+  "planned_targets": 5,
+  "completed_targets": 1,
+  "preflight_passes": 0,
+  "records": [
+    {
+      "target": "subprojects/gstreamer/gst/libgstreamer-1.0.so.0.2411.0",
+      "driver_one_variable": true,
+      "shim_L_before_toolchain_L": true,
+      "shim_L_index": 12,
+      "toolchain_L_index": 13,
+      "r0_returncode": 0,
+      "r0_exact": true,
+      "shim_returncode": 139,
+      "status": "SHIM_LINK_FAILED"
+    }
+  ],
+  "evidence": {
+    "clang_driver_dry_run": {
+      "sha256": "9550aaa460e0613a5d97a770a8a35b177d2fe9c871a941f3a12356a6fe56079e",
+      "bytes": 7360
+    },
+    "r0_elf": {
+      "sha256": "cfa1e0ee37c256614b41909348fd9c3f84228c830586f0d83826055f310f0038",
+      "bytes": 3727220
+    },
+    "r0_link_stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "shim_link_stderr": {
+      "sha256": "a8562c1b860c58f09c65a2d750630faeee5481172cd86f5908ba23a0e27516b6",
+      "bytes": 32979
+    },
+    "shim_link_stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "shim_script": {
+      "sha256": "12e6d9f60c723315217643bd2cc82bbc85c9fbb4f82abc318ca37795eea22d7d",
+      "bytes": 82
+    },
+    "target_libgcc_s_script": {
+      "sha256": "69a56a9993b7729b29b274e65016031c81f2397f176ed5ad44d59bd50425e0bd",
+      "bytes": 132
+    }
+  },
+  "actual_shim_read_trace": "UNKNOWN: linker terminated before --trace flushed",
+  "libgcc_s_linker_script": "GROUP ( libgcc_s.so.1 -lgcc )"
+}

@@ -28,3 +28,26 @@ The saved Clang source places the first `-lgcc` in `clang/lib/Driver/ToolChains/
 ### PM matrix and HQ edit suggestions
 
 Record G2 as **BLOCKED at five-ELF preflight**: R0 5/5 exact, shim effect 0/5, GBS/RPM NOT_TESTED. Preserve D6b and O1 as prior independent evidence; do not claim their RPM bytes for G2. A Clang driver option can be reviewed as a separate future proposal. No matrix or HQ file was modified.
+
+## G2r — Clang driver order correction and retry
+
+**Status: BLOCKED at preflight; evidence E3 for the exact R0 replay and driver argv, E2 for the script recursion diagnosis.** This section preserves the original G2 record above. The PM correctly identified its `-L` placement error: in the saved Clang 22.1.8 source, `clang/lib/Driver/ToolChains/Gnu.cpp` adds user `OPT_L` arguments before toolchain library directories. The G2r script reused the saved **Clang driver** final link command, inserted one `-L/var/tmp/shim` after the spec's `-pthread` in `LDFLAGS`, and used `-###` to obtain the actual LLD argv. For `libgstreamer-1.0.so.0.2411.0`, deleting that single `-L` from the generated argv reproduced the saved LLD argv exactly. The user `-L` was argv index **12**, ahead of the first GCC toolchain `-L` at index **13**. The prior G2 inference about search order was therefore wrong.
+
+The revised [preflight script](preflight_g2r_driver.py) first replayed R0 for libgstreamer: exit 0 and SHA-256 exactly matched the original. The shim link then exited **139** before producing an ELF. Its saved LLD stack dump repeatedly alternates `readLinkerScript`, `addLibrary` and `addFile`. The target root's `libgcc_s.so` is itself a linker script containing `GROUP ( libgcc_s.so.1 -lgcc )`; the proposed shim contains `INPUT(AS_NEEDED(-lgcc_s) <real libgcc.a>)`. With the shim directory first, the nested `-lgcc` resolves back to the shim, causing recursive script processing. The generated LLD argv and the recursive stack support that diagnosis. **The failed link did not flush a usable `--trace` file-selection line**, so a direct trace confirmation of the selected archive is UNKNOWN. The first searched `libgcc.a` is `/var/tmp/shim/libgcc.a` by the observed `-L` order; the real archive named by the shim is `/usr/lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/libgcc.a`.
+
+| G2r gate | Result |
+|---|---:|
+| Planned preflight ELF | 5 |
+| Fully executed before mandatory stop | 1 |
+| Clang driver produces only one additional `-L` | 1/1 |
+| User `-L` before toolchain GCC `-L` | 1/1 |
+| R0 SHA-exact | 1/1 |
+| Shim link successful | 0/1; exit 139 |
+| `--trace` confirms shim | 0/1; no completed trace |
+| `.text`, PT_LOAD, dynamic imports match O1 R1 | NOT_TESTED; no Candidate ELF |
+| `DT_NEEDED` order matches Baseline | NOT_TESTED; no Candidate ELF |
+| Remaining preflight ELF | 4 NOT_TESTED under stop rule |
+
+The first target failed the five-of-five gate, so the remaining links and GBS build were not run. A second saved Clang `-###` output exposed only shell escaping of `$ORIGIN` in this script's parser; the parser has been corrected, but no second Candidate link was attempted. The [G2r evidence summary](g2r-preflight.json) records the observed argv indices, R0 identity, return code and raw-log hashes. Raw `-###`, LLD stack dump and link outputs remain local.
+
+No G2r spec diff, RPM, 157-ELF result, `DT_NEEDED` 157/157 result, size comparison with D6b, or QEMU smoke result exists; each is **NOT_TESTED**. Rewriting the shim to bypass the nested `-lgcc` would change the approved mechanism and needs a separate decision. No alternate shim or build was attempted. The Clang driver option discussed above remains an independent, unimplemented proposal. No HQ or matrix file was modified.
