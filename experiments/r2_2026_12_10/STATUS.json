@@ -16,9 +16,9 @@
   "D3": {
     "status": "FAIL",
     "started_at": "2026-12-09T18:24:26-08:00",
-    "conclusion": "P2 check-lld 2560/0 and 157 links PASS, but 2 helper-set mismatches, 110 nonhelper raise imports, +30548 B text vs native; NO-GO",
-    "commit_sha": null,
-    "ended_at": "2026-12-09T18:56:05-08:00"
+    "conclusion": "P2 full regression passed but binding/ABI and size gates failed; local prototype NO-GO",
+    "commit_sha": "7d57b0d66eabbd354394d3c734b480e97d7c6c24",
+    "ended_at": "2026-12-09T18:56:19-08:00"
   },
   "D4": {
     "status": "NOT_STARTED"
