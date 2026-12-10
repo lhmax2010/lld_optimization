@@ -14,7 +14,7 @@
    - ThinLTO 不能缩小体积：此前看到的缩小是一个副作用，实际 `.text` 反而 +0.37%；
    - Machine Outliner：ELF 变小但 RPM 变大；
    - Global Function Merging：对象反而变大。
-3. **找到并修复了 LLD 的一个真实正确性问题：** 原版 LLD 的 ICF 在 Dali3 中把 77 处异常展开信息不同的函数合并成了一份。修复版在正式分支上回归测试 0 失败，实际组件中的 2,555 处折叠全部审计一致。
+3. **找到并修复了 LLD 的一个真实正确性问题：** 原版 LLD 的 ICF 在 Dali3 中把 77 处异常展开信息不同的函数合并成了一份。修复版在正式分支上回归测试 0 失败，实际组件中的 2,555 处折叠全部审计一致。在此基础上，我们自研了 **EHABI 感知 ICF v2**：异常展开信息完全相同的函数仍可合并。v2 把 Dali3 的收益保留率从 60.5% 提高到 **99.0%**，3,167 处折叠全部通过输入级审计（本地原型，E4）。
 4. **通过全镜像数据普查找到新方向：**
    - 动态符号表占镜像 ELF 的 10.1%（64.1 MB）；
    - 异常展开表占 3.6%（22.9 MB）；
@@ -25,8 +25,8 @@
 | 方法 | 结论 | 关键数字（静态） | 证据 |
 |---|---|---|---|
 | Guarded RELR | **有效** | 实验镜像中 1,329 个 ELF 启用；重定位节 −6,918,456 B，配对 ELF −6,783,840 B；压缩下载包 +117,941 B（Base 输入有漂移） | 镜像配对（E3）；正式分支 LLD 回归 2,557 项，0 失败 |
-| Safe ICF + EHABI 修复 | **有效（修复后）** | 相对 `--icf=none`：GStreamer ELF −17,264 B；Dali3 ELF −171,056 B（`.text` −4.2%）。修复后保留了原收益的 98.1%（GStreamer）和 60.5%（Dali3） | 169 个链接产物精确复现后重链（E2）；修复后 2,555/2,555 折叠审计一致；原版 77 处错误折叠 |
-| **运行库 helper 共享调用（新）** | **有效** | GStreamer 157 个 ELF：`.text` −137,584 B（−1.67%），加载段 −121,828 B（−0.89%）；不新增库依赖，导出符号不变。GBS RPM A/B：13 个运行时 RPM −17,556 B（−0.31%），主 RPM −2,084 B；QEMU 音频管线输出与 Baseline 逐字节一致。全镜像静态上限 735,400 B（594 个 ELF） | 157/157 精确复现后重链（E2）+ 单变量 GBS 包构建（E3，1304/1304 编译参数一致）；`DT_NEEDED` 顺序改变待评审；ARM 性能和 PSS 未测 |
+| Safe ICF + EHABI 修复 | **有效（修复后）** | 相对 `--icf=none`：GStreamer ELF −17,264 B；Dali3 ELF −171,056 B（`.text` −4.2%）。修复后保留了原收益的 98.1%（GStreamer）和 60.5%（Dali3）；**v2 原型**把 Dali3 提高到 98.95%（`.text` −119,104 B，原版 −120,364 B） | 169 个链接产物精确复现后重链（E2）；修复后 2,555/2,555、v2 3,167/3,167 折叠审计一致；原版 77 处错误折叠。v2 待完整 LLD 回归和 ARM 异常运行测试 |
+| **运行库 helper 共享调用（新）** | **有效** | GStreamer 157 个 ELF：`.text` −137,584 B（−1.67%），加载段 −121,828 B（−0.89%）；不新增库依赖，导出符号不变。GBS RPM A/B：13 个运行时 RPM −17,556 B（−0.31%），主 RPM −2,084 B；QEMU 音频管线输出与 Baseline 逐字节一致。全镜像静态上限 735,400 B（594 个 ELF） | 157/157 精确复现后重链（E2）+ 单变量 GBS 包构建（E3，1304/1304 编译参数一致）；参数放在链接行末尾时，157/157 个 ELF 的 `DT_NEEDED` 顺序与原来一致（重链核实）；ARM 性能和 PSS 未测 |
 | ARM 硬件除法 | 小，需确认 CPU 范围 | GStreamer Core `.text` −744 B；全镜像 32 位除法 helper 上限 409,816 B | 组件重链（E2）；要求全部产品 CPU 支持 `idivt` |
 | ThinLTO | **不能缩小体积** | 排除 helper 迁移后，GStreamer `.text` **+30,548 B（+0.37%）**；此前的 −107,556 B 来自除法 helper 改为动态调用 | 本地 LLD 原型恢复原生绑定后对比（E2） |
 | Machine Outliner | **不划算** | GStreamer ELF −2.07%，但主 RPM +2.24%，13 个运行时 RPM +125,692 B | 包级 A/B（E2） |
@@ -43,11 +43,15 @@
 
 | 方向 | 规模（静态上限或代理值） | 下一步 |
 |---|---|---|
-| 动态符号表瘦身 | `.dynsym` + `.dynstr` 共 64.1 MB；其中在镜像内没有直接使用者的导出约 48.6 MB。最大的是 gRPC（3.9 MB）和 libfst（3.0 MB） | 对 gRPC 做 version script 包级 A/B；需排除 dlsym、插件和 SDK 使用者 |
-| 异常展开表缩减 | `.ARM.exidx` + `.ARM.extab` 共 22.9 MB | 统计纯 C 库所占比例，再做单包 A/B |
+| 动态符号表瘦身 | `.dynsym` + `.dynstr` 共 64.1 MB；其中在镜像内没有直接使用者的导出约 48.6 MB。最大的是 gRPC（3.9 MB）和 libfst（3.0 MB）。细分：3 个 gRPC 库外泄了约 5,900 个内嵌 absl 符号（约 1.4 MB）；全镜像前 30 个库中弱绑定的 C++ 导出约 20.7 MB，是 `-fvisibility-inlines-hidden` 的筛选上限（与前者重叠，不能相加） | 对 gRPC 做 version script 包级 A/B；需排除 dlsym、插件和 SDK 使用者 |
+| 异常展开表缩减 | `.ARM.exidx` + `.ARM.extab` 共 22.9 MB。Tizen ARM 默认编译参数对 C 代码也加 `-fexceptions`。没有 C++ 异常特征的 1,880 个 ELF 共 3.09 MB（其中 extab 只有 0.54 MB；exidx 要去掉需要连 unwind 表一起关，会影响崩溃栈回溯） | 先选 GStreamer Core（C 库，19,440 B）做单库 `-fno-exceptions` A/B，同时验证 backtrace 和线程取消 |
 | 跨库重复代码 | TFLite 两个库约 4.6 MB，OpenBLAS 两个变体约 8.9 MB，gRPC 两个变体约 2.0 MB（按重名导出符号估算） | 由 owner 确认同源后改为共享一个库 |
-| EHABI 精确 ICF | Dali3 因修复而少省的 47,544 B `.text`，大部分可以收回 | 本地 LLD 原型，用现有审计脚本验证 |
+| EHABI 精确 ICF | **已完成本地原型**：Dali3 因修复少省的 47,544 B `.text` 收回了 46,284 B | 完整 `check-lld`、ARM C++ 异常运行测试 |
 | 编译开关候选 | `-fno-semantic-interposition`；`--fix-cortex-a8` 检查；ARM 模式代码改 Thumb-2（OpenBLAS 约 8.9 MB 为 ARM 模式） | 逐项做单包 A/B |
+
+### 运行时内存（下一阶段）
+
+已有 RPi4 Idle 快照（51 个常驻进程，PSS 共 270 MB）的离线拆分：ELF 文件映射占 48.5%（其中 Private Dirty 44 MB，占 16.4%），匿名内存（heap、栈、JIT）占 44.1%，设备和 GPU 占 6.9%。最大的单一 Private Dirty 来源是 Chromium 的 `libchromium-impl.so`（5.8 MB，其中 5.0 MB 落在重定位写入的 RELRO 区域）。RELR 的真机 A/B 受重启和显示状态干扰，暂不作为结论。下一阶段在同一镜像上做配对测量，主攻重定位造成的脏页。
 
 附带发现（非 LLVM，可转交 owner）：镜像中包含 .NET `crossgen2`（9.7 MB），这是一个构建期 AOT 编译工具，是否需要装在设备上待确认。
 
@@ -55,11 +59,12 @@
 
 1. 用包级 A/B 验证 gRPC 动态符号表瘦身。
 2. 运行库 helper 共享调用：RPM A/B 已完成（E3）；下一步在 RPi4 上测除法 PLT 调用开销和 GStreamer 进程 PSS，并评估保持 `DT_NEEDED` 原有顺序的注入方式。
-3. EHABI 精确 ICF 原型。
+3. EHABI 感知 ICF v2：完整 LLD 回归和 ARM 异常运行测试。
 4. 与 TFLite、OpenBLAS、gRPC 的 owner 确认重复代码。
-5. 纯 C 库的 unwind 表 A/B。
+5. GStreamer Core 的 C 代码 `-fno-exceptions` 单库 A/B。
 6. 在内网执行 Kernel DCE 构建。
-7. 需要镜像级数字时，再用 sandbox 构建镜像。
+7. 板子到位后：共享 helper 的除法性能、进程 PSS，以及同镜像的运行时内存配对测量。
+8. 需要镜像级数字时，再用 sandbox 构建镜像。
 
 ## English
 
@@ -75,7 +80,7 @@
    - ThinLTO does not reduce size: the earlier reduction was a side effect, and true `.text` is +0.37%;
    - Machine Outliner: smaller ELF but larger RPM;
    - Global Function Merging: objects grow.
-3. **A real LLD correctness defect was found and fixed:** the original ARM ICF merged 77 functions with different exception-unwind descriptors in Dali3. The fix passes formal-branch regression with zero failures, and all 2,555 folds in real components audit as consistent.
+3. **A real LLD correctness defect was found and fixed:** the original ARM ICF merged 77 functions with different exception-unwind descriptors in Dali3. The fix passes formal-branch regression with zero failures, and all 2,555 folds in real components audit as consistent. Building on it, we developed **EHABI-aware ICF v2**: functions with identical unwind information may still fold. v2 raises Dali3 saving retention from 60.5% to **99.0%**, with all 3,167 folds passing the input-level audit (local prototype, E4).
 4. **A full-image census found new directions:**
    - dynamic symbol tables are 10.1% of rootfs ELF bytes (64.1 MB);
    - unwind tables are 3.6% (22.9 MB);
@@ -86,8 +91,8 @@
 | Method | Conclusion | Key figures (static) | Evidence |
 |---|---|---|---|
 | Guarded RELR | **Effective** | 1,329 ELF gained RELR in the experimental image; relocation sections −6,918,456 B, paired ELF −6,783,840 B; compressed download +117,941 B (Base drift) | Paired image (E3); formal-branch LLD regression 2,557 tests, 0 failures |
-| Safe ICF + EHABI fix | **Effective after fix** | vs `--icf=none`: GStreamer ELF −17,264 B; Dali3 ELF −171,056 B (`.text` −4.2%). The fix keeps 98.1% (GStreamer) and 60.5% (Dali3) of the old saving | 169 exact-replay relinks (E2); 2,555/2,555 fixed folds consistent; old linker: 77 wrong folds |
-| **Shared runtime helpers (new)** | **Effective** | GStreamer, 157 ELF: `.text` −137,584 B (−1.67%), loadable segments −121,828 B (−0.89%); no new library dependency, exports unchanged. GBS RPM A/B: 13 runtime RPMs −17,556 B (−0.31%), main RPM −2,084 B; QEMU audio-pipeline output byte-identical to Baseline. Image-wide static ceiling 735,400 B in 594 ELF | 157/157 exact-replay relinks (E2) + single-variable GBS package build (E3, 1304/1304 compile argv identical); `DT_NEEDED` order change needs review; ARM performance and PSS not tested |
+| Safe ICF + EHABI fix | **Effective after fix** | vs `--icf=none`: GStreamer ELF −17,264 B; Dali3 ELF −171,056 B (`.text` −4.2%). The fix keeps 98.1% (GStreamer) and 60.5% (Dali3) of the old saving; the **v2 prototype** raises Dali3 to 98.95% (`.text` −119,104 B vs −120,364 B original) | 169 exact-replay relinks (E2); 2,555/2,555 fixed and 3,167/3,167 v2 folds consistent; old linker: 77 wrong folds. v2 still needs full LLD regression and ARM exception runtime tests |
+| **Shared runtime helpers (new)** | **Effective** | GStreamer, 157 ELF: `.text` −137,584 B (−1.67%), loadable segments −121,828 B (−0.89%); no new library dependency, exports unchanged. GBS RPM A/B: 13 runtime RPMs −17,556 B (−0.31%), main RPM −2,084 B; QEMU audio-pipeline output byte-identical to Baseline. Image-wide static ceiling 735,400 B in 594 ELF | 157/157 exact-replay relinks (E2) + single-variable GBS package build (E3, 1304/1304 compile argv identical); placing the option at the end of the link line keeps `DT_NEEDED` order in 157/157 ELF (verified by relink); ARM performance and PSS not tested |
 | ARM hardware divide | Small; CPU scope needed | GStreamer Core `.text` −744 B; image-wide 32-bit divide-helper ceiling 409,816 B | Component relink (E2); requires `idivt` on every product CPU |
 | ThinLTO | **No size reduction** | With helper migration removed, GStreamer `.text` **+30,548 B (+0.37%)**; the earlier −107,556 B came from division helpers moving to dynamic calls | Local LLD prototype restoring native binding (E2) |
 | Machine Outliner | **Not worthwhile** | GStreamer ELF −2.07% but main RPM +2.24%; 13 runtime RPMs +125,692 B | Package A/B (E2) |
@@ -104,11 +109,15 @@ Census scope: 2,837 ELF in the Baseline 1247737 rootfs, 636 MB in total.
 
 | Direction | Scale (static ceiling or proxy) | Next step |
 |---|---|---|
-| Dynamic symbol table trimming | `.dynsym` + `.dynstr` = 64.1 MB; about 48.6 MB belongs to exports with no direct importer in the image. Largest: gRPC (3.9 MB), libfst (3.0 MB) | gRPC version-script package A/B, after ruling out dlsym, plugin and SDK consumers |
-| Unwind table reduction | `.ARM.exidx` + `.ARM.extab` = 22.9 MB | Measure the pure-C share, then a single-package A/B |
+| Dynamic symbol table trimming | `.dynsym` + `.dynstr` = 64.1 MB; about 48.6 MB belongs to exports with no direct importer in the image. Largest: gRPC (3.9 MB), libfst (3.0 MB). Breakdown: three gRPC libraries leak ~5,900 embedded absl symbols (~1.4 MB); weakly bound C++ exports in the top 30 libraries total ~20.7 MB, a screening ceiling for `-fvisibility-inlines-hidden` (overlaps the former; not additive) | gRPC version-script package A/B, after ruling out dlsym, plugin and SDK consumers |
+| Unwind table reduction | `.ARM.exidx` + `.ARM.extab` = 22.9 MB. Tizen's ARM default flags add `-fexceptions` to C code too. 1,880 ELF without C++ exception markers hold 3.09 MB (only 0.54 MB of it extab; removing exidx would mean dropping unwind tables entirely, which breaks crash backtraces) | Single-library `-fno-exceptions` A/B on GStreamer Core (C, 19,440 B), checking backtrace and thread cancellation |
 | Cross-library duplicate code | TFLite pair ~4.6 MB, OpenBLAS variants ~8.9 MB, gRPC variants ~2.0 MB (estimated from same-name exports) | Owners confirm a common source, then share one library |
-| EHABI-precise ICF | Recover most of the 47,544 B of Dali3 `.text` lost to the fix | Local LLD prototype, checked with the existing auditor |
+| EHABI-precise ICF | **Local prototype done**: recovers 46,284 B of the 47,544 B Dali3 `.text` lost to the fix | Full `check-lld`, ARM C++ exception runtime tests |
 | Compiler/linker switch candidates | `-fno-semantic-interposition`; `--fix-cortex-a8` check; Thumb-2 for ARM-mode code (OpenBLAS ~8.9 MB is ARM mode) | Single-package A/B for each |
+
+### Runtime memory (next phase)
+
+Offline split of the saved RPi4 idle snapshot (51 resident processes, 270 MB PSS): ELF file mappings 48.5% (Private Dirty 44 MB, 16.4%), anonymous memory (heap, stack, JIT) 44.1%, device and GPU 6.9%. The largest single Private Dirty source is Chromium's `libchromium-impl.so` (5.8 MB, 5.0 MB of it in relocation-written RELRO). The on-device RELR A/B was confounded by reboot and display state and is not used as a result. Next phase: matched same-image measurement, targeting relocation-induced dirty pages.
 
 Side finding outside LLVM, for the owner: the image ships .NET `crossgen2` (9.7 MB), a build-time AOT compiler; whether it is needed on the device is unconfirmed.
 
@@ -116,8 +125,9 @@ Side finding outside LLVM, for the owner: the image ships .NET `crossgen2` (9.7 
 
 1. Package A/B of gRPC dynamic symbol trimming.
 2. Shared runtime helpers: RPM A/B done (E3); next, measure division PLT-call cost and GStreamer process PSS on RPi4, and evaluate an injection point that keeps the original `DT_NEEDED` order.
-3. EHABI-precise ICF prototype.
+3. EHABI-aware ICF v2: full LLD regression and ARM exception runtime tests.
 4. Confirm the TFLite, OpenBLAS and gRPC duplicates with their owners.
-5. Unwind-table A/B for pure-C libraries.
+5. Single-library `-fno-exceptions` A/B for GStreamer Core C code.
 6. Kernel DCE build on the internal machine.
-7. Sandbox image build only where an image-level figure is required.
+7. Once a board is available: shared-helper division performance, process PSS, and matched same-image runtime-memory measurement.
+8. Sandbox image build only where an image-level figure is required.

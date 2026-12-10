@@ -57,6 +57,18 @@ Codex 推送到 `f2d34c8`。PM 已对照报告和原始数据复核：
 | D7 全镜像归因 | PASS | **采信** | 只读普查；`.dynsym` + `.dynstr` 为 64,137,961 B；exidx + extab 为 22.9 MB；TFLite、OpenBLAS、gRPC 存在重复嵌入 |
 | D6b 共享 helper RPM A/B | PASS（研究） | **采信**（PM 用 CSV 重算 32 个 RPM、13 个运行时 RPM 和 157 个 ELF 的 `.text`/PT_LOAD/`.rel.plt` 合计，全部一致） | 运行时 RPM −17,556 B（−0.31%），ELF −121,816 B；编译参数 1304/1304 一致。新发现：`LDFLAGS` 被 Meson 放在库列表之前，导致 157/157 个 ELF 的 `DT_NEEDED` 顺序改变（`libgcc_s` 排到最前），依赖集合不变。后续可试把参数放到链接行末尾以保持原顺序 |
 
+## PM 审核记录 R3（2026-12-11，全部离线）
+
+| 任务 | Codex 结论 | PM 判断 | 复核与要点 |
+|---|---|---|---|
+| RT1 运行时内存拆分 | PARTIAL | **采信** | 51 进程 PSS 270,484 KiB：ELF 映射 48.5%（Private Dirty 44,276 KiB，16.4%），匿名内存 44.1%，设备/GPU 6.9%。前 20 个 Private Dirty 热点中只有 5 个与静态 ELF 哈希匹配，其余来源不明。Chromium impl 的 5,808 KiB 中有 5,048 KiB 落在重定位写入的 RELRO 区域。注意：Chromium 使用自带的 LLD，Tizen LLD 的改动作用不到它。RELR 真机 A/B 判为无法下结论 |
+| O1 `DT_NEEDED` 顺序 | PASS | **采信**（CSV 复核：157/157 R0 一致，顺序、集合、`.text`、PT_LOAD、helper 数都一致） | 参数放在驱动程序的 `-lgcc` 之前（即链接行末尾）可保持原顺序。包级别或工具链级别的末尾注入方式还没有实现 |
+| O2 EHABI ICF v2 | PASS（E4） | **采信**（CSV 复核 Dali3 98.953%、GStreamer 98.103%；PM 审阅补丁：比较 extab 字节和重定位的偏移、类型、目标符号、加数，不认识的编码不折叠，属于保守实现） | 77 对错误配对只对应少折叠 35 个节，二者不矛盾：一个折叠类按 extab 拆成两类时，被折掉的节只少一个。待补：完整 `check-lld`；负例 lit（extab 字节相同但 typeinfo 目标不同）；ARM 异常运行测试 |
+| O3 unwind 普查 | PARTIAL（E1） | **采信**，有一处小的账目问题 | 分类表各行合计 22,886,488 B，比报告总数 22,856,722 B 多出 2 个调试副本的 29,766 B。关键事实：ARM `%__optflags` 含 `-fexceptions`，对 C 代码也生效。C 代码现实可去掉的主要是 extab（不超过 0.54 MB）；要去掉 exidx 必须关闭 unwind 表，会影响 backtrace |
+| O4 导出外泄普查 | PARTIAL（E1） | **采信** | 3 个 gRPC 库外泄 5,937 个 absl 导出，约 1.43 MB；弱绑定 C++ 导出的代理值 20.7 MB，与前者重叠，不能相加 |
+
+- 已更新 HQ 汇报（新增"运行时内存（下一阶段）"小节）和 `TECH_MATRIX_15.md` 第 5、16、18、19 行。
+
 - 已应用的更新：
   - `TECH_MATRIX_15.md`：第 2、3、5、7、13 行，以及新增的第 16–19 行（共享 helper、跨库重复代码、unwind 表、EHABI 精确 ICF）；
   - `DELIVERY_MATRIX.md`：EHABI、ThinLTO 两行，正式评审一栏改为"暂缓"；
