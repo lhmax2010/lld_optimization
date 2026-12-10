@@ -31,6 +31,25 @@
 
 当前是**研究阶段**：目标是找出所有对 Tizen 轻量化有效的方法，**暂不正式提交补丁**。验证方式以包级构建（GBS）或只重链为主；只有确实需要镜像级数字时，才请用户上传到 sandbox 做镜像编译。周五（2026-12-11）要拿出阶段性成果，因此不安排耗时长的镜像构建。
 
+## PM 审核记录：R2 批次 D1–D7（2026-12-10）
+
+Codex 推送到 `f2d34c8`。PM 已对照报告和原始数据复核：
+
+| 任务 | Codex 判定 | PM 判定 | 依据 |
+|---|---|---|---|
+| D1 修复代价 | PARTIAL | **采信** | 同一批 169 个输入：修复保留了 GStreamer 98.1%、Dali3 60.5% 的 `.text` 收益；原版 LLD 有真实错误折叠的反例 |
+| D2 输入级 EHABI 审计 | PASS | **采信** | 修复版 2,555/2,555 为 SAME；原版在 Dali3 中有 77 处 DIFFERENT；5/5 个正样本通过自测 |
+| D3 libcall 原型 v2 | FAIL | **改判为研究结论** | Codex 说的"新增 `raise`"是相对 E 而言，原生构建本来就有这个导入；helper 导入集合 155/157 与原生一致。关键数字：ThinLTO 相对原生 `.text` **+30,548 B（+0.37%）**，PT_LOAD +17,164 B |
+| D4 helper 普查 | PASS | **采信** | 2,837 个 ELF 哈希核验通过；静态上限 735,400 B，其中 32 位除法 409,816 B |
+| D6 共享 helper | FAIL（ABI） | **改判 ABI 门槛为通过** | 唯一的非 helper 变化是 108 个 ELF 少了 `raise@GLIBC_2.4`（CSV 已核实，没有任何新增）。PM 用 `nm` 确认 GCC 14.2.0 `libgcc.a` 中只有 `_dvmd_lnx.o`（`__aeabi_idiv0`/`__aeabi_ldiv0`，除零时调用 `raise(SIGFPE)`）引用 `raise`；改为共享后由 `libgcc_s` 提供，除零行为不变。FAIL 是因为 PM 任务书中"非 helper 导入不变"这条门槛写得过严。结果：`.text` −137,584 B，PT_LOAD −121,828 B。RPM 阶段 BLOCKED_AUTH，需要用户在场完成认证 |
+| D7 全镜像归因 | PASS | **采信** | 只读普查；`.dynsym` + `.dynstr` 为 64,137,961 B；exidx + extab 为 22.9 MB；TFLite、OpenBLAS、gRPC 存在重复嵌入 |
+
+- 已应用的更新：
+  - `TECH_MATRIX_15.md`：第 2、3、5、7、13 行，以及新增的第 16–19 行（共享 helper、跨库重复代码、unwind 表、EHABI 精确 ICF）；
+  - `DELIVERY_MATRIX.md`：EHABI、ThinLTO 两行，正式评审一栏改为"暂缓"；
+  - `HQ_SUMMARY_ZH_EN.md`：按"方法全景"结构**重写为周五汇报稿**（中文和英文）。
+- 待办：D6 的 GStreamer RPM A/B 需要用户在场认证 GBS。
+
 ## PM 审核记录：夜间批次 T1–T7（2026-12-10）
 
 Codex 夜间批次已推送到 `4820047`。PM 对照本地原始数据逐项复核，结论如下：
