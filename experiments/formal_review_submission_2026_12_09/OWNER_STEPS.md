@@ -1,5 +1,11 @@
 # Owner-only formal review steps: RELR, ARM EHABI ICF, ThinLTO
 
+> **2026-12-10 PM 更新（提交前先读）：**
+> - **EHABI 正式分支回归已完成**（[T1 报告](../formal_regression_2026_12_10/REPORT.md)）：在 `tizen_base` `d690b3a` 上，单独 EHABI 2,559 通过 / 0 失败，与 RELR 合并 2,560 通过 / 0 失败。下文第 2 节"提交前必须在正式分支回归"的要求已满足。
+> - 2026-12-10 只读查询远端 `tizen_base`，仍为 `d690b3a182db27ea100b574c5b31c352ffc90aef`。提交时请再执行一次 `git rev-parse HEAD`：若仍是 `d690b3a`，现有回归结果直接适用；若已变化，需要先重跑 check-lld。
+> - **提交说明请使用新版 `SUBMIT_MESSAGE.txt`**（[RELR](../comprehensive_delivery_batch_01/task_a_relr/SUBMIT_MESSAGE.txt)、[EHABI](../comprehensive_delivery_batch_01/task_b_ehabi/SUBMIT_MESSAGE.txt)、[ThinLTO](../comprehensive_delivery_batch_01/task_c_thinlto/SUBMIT_MESSAGE.txt)）。旧的 `REVIEW_MESSAGE.txt` 引用了研究仓库内部的 REPORT.md 和旧测试源码版本，不适合直接用作 Gerrit 提交说明，仅作归档保留。
+> - ThinLTO 配置补丁的评审基线已刷新到 `scm/meta/qb` master `998eedd`（[刷新记录](../comprehensive_delivery_batch_01/task_c_thinlto/REVIEW_BASE_REFRESH_2026-12-10.md)）。
+
 **No Gerrit or QB submission was performed here.** These are three independent reviews. The commands below use clean checkouts and require the owner to verify the current remote branch; the saved test counts are tied to their stated source revisions and must not be attached to a different HEAD as if rerun.
 
 ## 1. Guarded RELR for LLVM `tizen_base`

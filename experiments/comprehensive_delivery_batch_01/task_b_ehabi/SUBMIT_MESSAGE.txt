@@ -1,0 +1,24 @@
+[lld][ELF] ICF: do not fold ARM sections with different EHABI unwind data
+
+On ARM, ICF compared code bytes and relocations but not the associated
+.ARM.exidx entry, so two identical functions with different unwind
+descriptors or personality routines could be folded and one function's
+exception behavior silently replaced.
+
+For ARM executable sections, derive a comparable EHABI signature: no
+.ARM.exidx entry (linker-generated EXIDX_CANTUNWIND), or exactly one
+8-byte entry whose PREL31 word refers to the start of this section with
+a zero addend, and whose second word is EXIDX_CANTUNWIND or an inline
+unwind descriptor, together with any R_ARM_NONE personality marker.
+Sections fold only when these signatures are equal.
+
+Sections whose entry refers to .ARM.extab (personality/LSDA), that have
+more than one entry, an entry starting inside the section, or any other
+relocation shape are kept unique. Non-ARM targets and non-executable
+sections are unchanged. This change does not alter the default ICF mode.
+
+Tests: arm-icf-ehabi-descriptors.s, arm-icf-exidx-start-offset.s,
+icf-ehabi-non-arm.s; existing arm-icf-exidx.s still passes.
+Tested on tizen_base d690b3a1: check-lld 2559 passed, 624 unsupported,
+0 failed; together with the ARM RELR default change, 2560 passed,
+624 unsupported, 0 failed.

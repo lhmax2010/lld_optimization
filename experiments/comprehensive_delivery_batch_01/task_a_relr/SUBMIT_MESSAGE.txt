@@ -1,0 +1,21 @@
+[lld][ELF] Enable RELR by default for compatible ARM32 shared links
+
+Pack relative relocations into DT_RELR by default only for an ordinary
+ELF32 little-endian ARM -shared link whose needed libc.so.6 depends on
+ld-linux.so.3 and defines the GLIBC_ABI_DT_RELR version.
+
+The default is not applied to executables or PIE, -r, --emit-relocs,
+-N/-n, --oformat binary, -z rodynamic, -z notext, partitions,
+--section-start, filter/auxiliary links, linker scripts with SECTIONS,
+PHDRS or MEMORY, or links that pass --pack-dyn-relocs, --dynamic-linker,
+--no-dynamic-linker or the Android RELR tag options. An explicit
+-z pack-relative-relocs or -z nopack-relative-relocs keeps its existing
+meaning; -z nopack-relative-relocs is the per-link opt-out.
+
+When the default path emits .relr.dyn, also add a version need on
+libc.so.6 GLIBC_ABI_DT_RELR, even if no symbol imports that version, so an
+incompatible loader rejects the DSO instead of ignoring DT_RELR.
+
+Test: lld/test/ELF/tizen-arm-default-relr.s.
+Tested on tizen_base d690b3a1: check-lld 2557 passed, 624 unsupported,
+0 failed.
