@@ -1,0 +1,47 @@
+{
+  "stable_processes": 51,
+  "snapshot_evidence": {
+    "1": {
+      "snapshot_sha256": "ce6e277493572020194f9c819ab594ee3f9836ab633eeee792eb07d76d501d74",
+      "valid_processes": 52,
+      "exclusions": {
+        "kernel_or_empty_maps": 148,
+        "missing_or_failed_proc_read": 3
+      }
+    },
+    "2": {
+      "snapshot_sha256": "7ee07aaa48cd1effea6ca38d66da1b7ed12033fa2d700cdf8ae757e4c5a9ac77",
+      "valid_processes": 52,
+      "exclusions": {
+        "kernel_or_empty_maps": 152,
+        "missing_or_failed_proc_read": 3
+      }
+    },
+    "3": {
+      "snapshot_sha256": "2058e0520c3d9f40a7fd1b8383c012f162c9af4dcd8cca5a372dba116a95dc7b",
+      "valid_processes": 54,
+      "exclusions": {
+        "kernel_or_empty_maps": 152,
+        "missing_or_failed_proc_read": 1
+      }
+    }
+  },
+  "category_medians_kib": {
+    "elf_private_dirty_pss_kib": 44276,
+    "elf_other_pss_kib": 86929,
+    "anonymous_pss_kib": 119276,
+    "other_file_device_pss_kib": 18643,
+    "elf_shared_clean_observed_kib": 223912,
+    "elf_code_rss_observed_kib": 267268,
+    "elf_total_pss_kib": 131205,
+    "elf_private_dirty_observed_kib": 44276,
+    "rounding_or_nonatomic_residual_kib": 1355,
+    "rollup_pss_kib": 270484
+  },
+  "top20_exact_static_sha_matches": 5,
+  "classification_counts": {
+    "UNKNOWN": 17,
+    "relocation-associated RELRO VMA": 3
+  },
+  "notes": "Shared Clean and code RSS are mapping observations, not additive PSS categories."
+}
