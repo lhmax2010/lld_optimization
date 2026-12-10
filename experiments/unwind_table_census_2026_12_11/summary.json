@@ -1,0 +1,30 @@
+{
+  "rootfs_elf": 2837,
+  "inventory_sha256": "ee3048a8180688ad9af457535e8e46a9492db9a569055dc08253414b61fb5c85",
+  "classes": {
+    "C++/exception evidence": {
+      "elf": 957,
+      "exidx_bytes": 9377352,
+      "extab_bytes": 10422112
+    },
+    "no direct C++/exception marker": {
+      "elf": 1880,
+      "exidx_bytes": 2543792,
+      "extab_bytes": 543232
+    }
+  },
+  "strict_classes": {
+    "C++/exception evidence": {
+      "elf": 2821,
+      "exidx_bytes": 11788624,
+      "extab_bytes": 10917544
+    },
+    "no direct C++/exception marker": {
+      "elf": 16,
+      "exidx_bytes": 132520,
+      "extab_bytes": 47800
+    }
+  },
+  "extab_dynamic_personality_elf": 0,
+  "extab_unnamed_dynamic_relocs": 0
+}
