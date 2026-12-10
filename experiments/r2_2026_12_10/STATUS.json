@@ -2,16 +2,16 @@
   "D1": {
     "status": "PARTIAL",
     "started_at": "2026-12-09T18:13:11-08:00",
-    "conclusion": "169/169 R3 links; Dali3 .text savings retained 60.50%, GStreamer 98.10%; 37 named DIFFERENT old-only groups, unnamed folds pending D2",
-    "commit_sha": null,
-    "ended_at": "2026-12-09T18:19:22-08:00"
+    "conclusion": "169/169 R3 links; named old-only EHABI differences found; all-section classification continued in D2",
+    "commit_sha": "20c88bbb585fae1c169bc6b3b68ede74ce5bbe96",
+    "ended_at": "2026-12-09T18:24:03-08:00"
   },
   "D2": {
     "status": "PASS",
     "started_at": "2026-12-09T18:19:34-08:00",
-    "conclusion": "Input-level audit 2555/2555 repaired text folds SAME, 0 unparseable; original LLD 77 DIFFERENT; ARM exception runtime NOT_TESTED",
-    "commit_sha": null,
-    "ended_at": "2026-12-09T18:23:50-08:00"
+    "conclusion": "2555/2555 repaired text folds SAME, 0 unparseable; original LLD 77 DIFFERENT",
+    "commit_sha": "f1fe3c2fece14a37e8329d01c7afd6bcfffe46c7",
+    "ended_at": "2026-12-09T18:24:03-08:00"
   },
   "D3": {
     "status": "NOT_STARTED"
