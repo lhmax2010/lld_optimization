@@ -19,7 +19,7 @@ Dates: 2026-12-08 to 2026-12-09. Target: Tizen ARMv7l/Thumb-2, LLVM/Clang/LLD 22
 
 - Guarded RELR 1247737/1245047 headed-image pair: 1,329 newly RELR-enabled ELF; total paired ELF bytes −6,783,840 B; relocation sections −6,918,456 B. The downloadable image archive is **+117,941 B**, and Base environment drift limits whole-image attribution. On the earlier RPi4 A/B/A, geocoding target-library mapping PSS was **4,576→1,600 KiB (−65.03%)**. System PSS remained INCONCLUSIVE; the privilege integrity service discrepancy remains UNKNOWN/BLOCKED. This batch did not rerun device tests.
 - Corrected ARM EHABI ICF on **old LWE 1.5.11** saved object graph: ELF −420,064 B and `.text` −81,152 B versus ICF-none. This is neither current LWE 1.6.0 nor a whole-image result; real exception/handler behavior still needs component verification.
-- GStreamer 1.24.11 official-root ThinLTO: 157 paired ELF −107,556 B, `.text` −109,360 B; main RPM **+3,304 B**, 13 runtime RPMs −188 B. The lost weak `libgstcuda` export prevents ABI PASS even though saved direct-consumer indexes show no import. Real ARM speed/memory NOT_TESTED.
+- GStreamer 1.24.11 official-root ThinLTO: 157 paired ELF −107,556 B, `.text` −109,360 B ([attribution 2026-12-10: libgcc helper migration to dynamic imports, not ThinLTO optimization](../lld_libcall_static_binding_prototype_2026_12_10/REPORT.md)); main RPM **+3,304 B**, 13 runtime RPMs −188 B. The lost weak `libgstcuda` export prevents ABI PASS even though saved direct-consumer indexes show no import. Real ARM speed/memory NOT_TESTED.
 
 ## Formal handoff and stopping points
 

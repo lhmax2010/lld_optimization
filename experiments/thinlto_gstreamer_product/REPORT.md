@@ -1,5 +1,7 @@
 # GStreamer 1.24.11 ThinLTO 单包 A/B
 
+> **2026-12-10 PM 归因更正：** 本报告的测量数据保持有效。但 157 个 ELF 的 −107,556 B 主要来自 libgcc 除法 helper 由静态副本改为 `libgcc_s` 动态导入（[T3](../thinlto_runtime_helper_binding_2026_12_10/REPORT.md)），不是 ThinLTO 代码优化；本地原型恢复大部分静态绑定后 `.text` 比原生 +5,500 B（[T5](../lld_libcall_static_binding_prototype_2026_12_10/REPORT.md)）。
+
 **状态（2026-12-08）**：BUILD **PASS**；THINLTO_BACKEND **PASS**；静态体积 **已测量**；安全属性 **PASS（静态）**；严格导出 ABI **FAIL（1 个弱符号差异）**；基础管线 **PASS（隔离 QEMU 功能测试）**；ARM 真机性能/内存 **NOT_TESTED**。当前**不建议进入镜像级 QuickBuild**：先处理导出符号差异，再以私有载荷完成真机业务性能验证。
 
 本轮仅在工作区构建 GStreamer；未连接设备、修改系统配置、启动 QuickBuild、改动 LLVM 或重建旧 FFmpeg/HarfBuzz 产物。EFL 后备构建未启动，因为 GStreamer 构建成功。

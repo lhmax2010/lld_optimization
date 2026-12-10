@@ -13,7 +13,7 @@
 
 - Earlier matched-source Guarded RELR image comparison: **1,329** additional RELR ELF, **6,783,840 B** less paired ELF content and **6,918,456 B** less relocation section content. The downloadable archive was **117,941 B larger**, and Base environment differences prevent a strict single-variable image-size claim. Earlier RPi4 geocoding target mapping PSS fell from **4,576 to 1,600 KiB (65.03%)**; system PSS was inconclusive.
 - Earlier corrected ICF link of **LWE 1.5.11** saved objects: ELF **420,064 B** and `.text` **81,152 B** smaller than ICF-none. This is not a current LWE 1.6.0 or product-image benefit.
-- Existing GStreamer 1.24.11 ThinLTO package A/B: **157** paired ELF total **107,556 B** smaller and `.text` **109,360 B** smaller, while the main RPM is **3,304 B larger**. One weak `libgstcuda` export disappears; ABI acceptance is blocked pending owner review. Device performance and memory were not measured.
+- Existing GStreamer 1.24.11 ThinLTO package A/B: **157** paired ELF total **107,556 B** smaller and `.text` **109,360 B** smaller ([attribution 2026-12-10: libgcc helper migration to dynamic imports, not ThinLTO optimization](../lld_libcall_static_binding_prototype_2026_12_10/REPORT.md)), while the main RPM is **3,304 B larger**. One weak `libgstcuda` export disappears; ABI acceptance is blocked pending owner review. Device performance and memory were not measured.
 
 ## Application decisions
 

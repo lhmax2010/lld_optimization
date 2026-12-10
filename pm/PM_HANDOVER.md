@@ -23,9 +23,26 @@
 | # | 事项 | PM 建议 |
 |---|---|---|
 | U1 | 在内网机器执行 Kernel DCE 的 `baseline` 和 `dce` 构建（[Guide](../build_guides/rpi4_kernel_dce_61280/README.md)） | 最高优先级，周五最缺的量化项 |
-| U2 | 按 OWNER_STEPS 正式提交评审 | RELR 现在就可以提交；EHABI 等 T1 通过后提交；ThinLTO 只提交 `base-default-off.patch` |
+| U2 | 按 OWNER_STEPS 正式提交评审 | **T1 已通过（2026-12-10）**：RELR 和 EHABI 现在都可以提交；ThinLTO 只提交 `base-default-off.patch`（以 master `998eedd` 为基线） |
 | U3 | 是否给内核增加一个 `thumb2` 单变量 Candidate（复用 DCE 的 Baseline，不涉及 `-Oz` 或 Size 选项） | 建议在 DCE 结果回传后再决定 |
 | U4 | Chromium/CoreCLR 由 owner 补录与镜像匹配的最终链接 argv 和 rsp | 周五后执行；没有补录前不启动大型 Candidate |
+
+## PM 审核记录：夜间批次 T1–T7（2026-12-10）
+
+Codex 夜间批次已推送到 `4820047`。PM 对照本地原始数据逐项复核，结论如下：
+
+| 任务 | Codex 状态 | PM 复核 | PM 结论 |
+|---|---|---|---|
+| T1 正式分支回归 | PASS | scratch 中 E/C 树相对 `d690b3a` 的改动与两份已保存补丁一致（`git apply -R --check`）；`ld.lld` SHA 一致；PM 本地重跑 E 树 lit 结果为 2,559 PASS / 624 UNSUPPORTED / 0 FAIL | **采信**。EHABI 补丁升级为"正式分支已验证"，可以和 RELR 一起提交评审（U2） |
+| T2 修复后 Safe ICF | PARTIAL | `components.csv` 共 169 行，R0 全部 exact；各项求和与报告一致 | **采信组件数字**。修复前后**不是同一输入集合**，不能和旧镜像 −65,756 B 对比，修复的代价由 D1 补测 |
+| T3 helper 归因 | PASS | 99 个原生 ELF 含 `_udivmoddi4` 精确副本，Candidate 中为 0；两次重链均 R0 exact | **采信** |
+| T4 ThinLTO 配置基线 | PASS | master `998eedd`；两份 project_config 与上次评审时相同 | **采信** |
+| T5 libcall 原型 | PARTIAL；推广 NO-GO | 逐 ELF 拆分：原型未改动 helper 绑定的 44 个 ELF，ThinLTO 相对原生 `.text` 为 −744 B；被改动的 113 个 ELF 为 −108,616 B，原型改回静态后为 +6,244 B，此时仍有 265 个传递 helper 是动态导入 | **新增结论：GStreamer ThinLTO 的 −107,556 B 基本全部来自 helper 迁移，ThinLTO 本身的代码体积效果约为 0 到略增。** 已更正汇报稿和各矩阵。原型 v2 由 D3 跟进 |
+| T6 镜像 helper 普查 | BLOCKED | 属于 PM 任务书的前提错误：本地从未解包 rootfs | 在 D4 中授权，在 NVMe 上隔离解包本地已有的压缩包 |
+| T7 汇总 | PASS | 建议的修改都只写在 SUMMARY 里，没有直接修改矩阵 | PM 已按审核结果改写并应用，比 Codex 的建议多了 ThinLTO 归因更正 |
+
+- 已经应用的修改：`TECH_MATRIX_15.md` 第 2、3、7 行；`DELIVERY_MATRIX.md` 中 Safe ICF policy、ThinLTO Base、ThinLTO package 三行；`HQ_SUMMARY_ZH_EN.md` 的中英文段落；以及所有引用 −107,556 B 的交付文档（都加了归因链接）。原始实验报告和台账的数据保持不变，`thinlto_gstreamer_product/REPORT.md` 只在开头加了一条更正说明。
+- 下一批任务见 [CODEX_TASKS_2026-12-10_R2.md](CODEX_TASKS_2026-12-10_R2.md)：D1 测量修复代价并给出真实组件中的错误折叠反例，D2 做覆盖全部折叠的输入级 EHABI 审计，D3 做 libcall 原型 v2，D4 做镜像 helper 普查。
 
 ## 固定研发约束
 
@@ -40,7 +57,7 @@
 |---|---|---|---|
 | Guarded RELR | RPi4 实验镜像新增 1,329 个 RELR ELF；配对 ELF 合计 −6,783,840 B、动态重定位表 −6,918,456 B。镜像下载包 +117,941 B，存在 Base 输入漂移，不可归因为严格单变量镜像收益。 | 旧实验镜像与局部真机数据有效；正式 `tizen_base` 移植的本地 LLD 回归 2,557 项通过，尚未正式合入。 | [阶段报告](../experiments/tv_optimization_delivery_2026_12_09/REPORT.md)、[交付矩阵](../experiments/comprehensive_delivery_batch_01/DELIVERY_MATRIX.md) |
 | Safe ICF | 旧 RPi4 镜像 `.text` 合计 −2,613,884 B；下载包 +459,867 B。 | 旧收益先于 ARM EHABI 正确性修复；修复版镜像收益仍 UNKNOWN。独立正确性补丁本地 check-lld 2,559 项通过，尚未正式合入。 | [阶段报告](../experiments/tv_optimization_delivery_2026_12_09/REPORT.md)、[交付矩阵](../experiments/comprehensive_delivery_batch_01/DELIVERY_MATRIX.md) |
-| ThinLTO | GStreamer 1.24.11 的官方快照 GBS A/B 匹配 409/409 依赖；157 ELF −107,556 B，主 RPM +3,304 B。Dali3 新单变量 GBS A/B 匹配 459/459 依赖，454 个 bitcode 编译及 LLD backend 确认；核心 ELF −170,408 B，主 RPM +31,088 B，326 个弱导出消失。 | 平台默认关闭适配必须继续；Dali3 严格 ABI 未通过，不直接启用。 | [GStreamer A/B](../experiments/thinlto_gstreamer_product/REPORT.md)、[Dali3 ThinLTO](../experiments/dali3_multiopt_2026_12_09/THINLTO_RPM_REPORT.md) |
+| ThinLTO | GStreamer 1.24.11 的官方快照 GBS A/B 匹配 409/409 依赖；157 ELF −107,556 B（[2026-12-10 归因更正：主要是 libgcc helper 改为动态导入，非 ThinLTO 优化](../experiments/lld_libcall_static_binding_prototype_2026_12_10/REPORT.md)），主 RPM +3,304 B。Dali3 新单变量 GBS A/B 匹配 459/459 依赖，454 个 bitcode 编译及 LLD backend 确认；核心 ELF −170,408 B，主 RPM +31,088 B，326 个弱导出消失。 | 平台默认关闭适配必须继续；Dali3 严格 ABI 未通过，不直接启用。 | [GStreamer A/B](../experiments/thinlto_gstreamer_product/REPORT.md)、[Dali3 ThinLTO](../experiments/dali3_multiopt_2026_12_09/THINLTO_RPM_REPORT.md) |
 | 其他技术 | Dali3 Machine Outliner：核心 ELF −25,248 B、主 RPM +16,820 B，静态动态 ABI 相同但 EHABI 语义未验证。新 Dali3 GFM 真实对象 `.text` +7,952 B，分配节合计 +10,760 B；WPD 样本缺所需类型元数据。 | 均为 RPi4 包/对象静态结果；GFM 直接包级扩大停止，WPD 包级 NOT_TESTED。`-Oz` 只保留历史证据。 | [Outliner](../experiments/dali3_multiopt_2026_12_09/OUTLINER_RPM_REPORT.md)、[本轮报告](../experiments/friday_delivery_2026_12_09/REPORT.md) |
 
 ## 最新决策和当前任务
