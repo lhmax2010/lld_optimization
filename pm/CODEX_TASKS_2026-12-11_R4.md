@@ -23,7 +23,72 @@
 
 输出：`experiments/ehabi_icf_v2_2026_12_11/HARDENING.md`，附 lit 补丁、测试源码和结果 CSV。
 
-## B 组：需要用户在场完成 GBS 认证，未经用户明确通知不得执行
+## B 组：需要用户在场完成 GBS 认证（用户已于 2026-12-11 同意）
 
-- G1：GStreamer 单包 A/B。只在 `libgstreamer-1.0` 的 C 代码上去掉 `-fexceptions`。比较 exidx/extab、ELF、RPM、ABI，并在 QEMU 中跑 backtrace 和错误路径的冒烟测试。
-- G2：在 spec 中实现共享 helper 的末尾注入方式（O1 的包级实现），并验证 157/157 个 ELF 的 `DT_NEEDED` 顺序不变。
+两项共用的规则，与 D6b 相同：
+- **Baseline** 复用已保存的 `gstreamer-1.24.11-42` 隔离 GBS 构建结果（32 个 RPM），不重建。
+- **Candidate** 使用同一隔离入口；409 个依赖 NEVR 全部一致；`--threads=1`、`_smp_mflags -j1`；源码和其余文件逐字节相同。
+- **认证：** 隔离入口需要管理员权限，由用户在终端输入密码。不得绕过或修改隔离方式，不保存、不记录密码。
+- **单变量证明：** 用 `execve` 追踪实际执行的 argv，证明只有指定变化，并给出完整 spec diff。
+- **度量口径与 D6b 相同：**
+  - 157 个 payload ELF 的字节、`.text`、PT_LOAD、`.ARM.exidx`、`.ARM.extab`；
+  - 主 RPM、13 个运行时 RPM、13 个 debuginfo RPM 和全部 32 个 RPM 的压缩后字节。
+- **ABI 检查：** 导出符号、SONAME、`DT_NEEDED`（集合和顺序都要比）、RPM Requires、安全标志。
+- **功能冒烟：** 复用 D6b 的隔离 QEMU 流程（WAV 管线 + `gst-inspect-1.0`），输出哈希与 Baseline 比对。
+- **停止条件：**
+  - 环境类错误允许修复后重试 1 次；
+  - 编译或链接失败记为 FAIL，保留日志后停止，不调整其他参数；
+  - 内存小于 10 GiB 时等待，最多 2 小时。
+- G1 和 G2 分两次单独构建，不得合并成一个 Candidate。先做 G1，再做 G2。每项完成后提交并推送一次。
+- 不修改 HQ 汇报和矩阵，修改建议写在报告末尾。
+
+### G1（P0）GStreamer C 代码去掉 `-fexceptions`
+
+背景：O3 发现 Tizen ARM 默认的 `%__optflags` 对 C 代码也加了 `-fexceptions`。GStreamer 的 C 库在"无 C++ 异常特征"的一类中。
+
+1. **spec 唯一改动：** 只在 C 编译参数（CFLAGS）末尾追加 `-fno-exceptions`。C++ 的编译参数（CXXFLAGS）和链接参数必须保持不变。如果 spec 中 CXXFLAGS 是从 CFLAGS 派生的，要先处理好这一点，保证 C++ 编译的 argv 与 Baseline 完全相同。
+2. **单变量证明：**
+   - 所有 C 编译 argv 都只在末尾多了 `-fno-exceptions`；
+   - C++ 编译 argv 全部与 Baseline 相同；
+   - 链接 argv 全部与 Baseline 相同。
+3. **额外度量：**
+   - 每个 ELF 的 exidx 条目总数，按 CANTUNWIND、inline 和 extab 引用三类分别统计；
+   - personality 符号（如 `__gcc_personality_v0`）的导入变化；
+   - `.text` 的变化，因为去掉 cleanup landing pad 也可能缩小代码；
+   - `libgstreamer-1.0.so` 单独列一行。
+4. **backtrace 检查（QEMU）：**
+   - 自写一个小 C 程序链接 `libgstreamer-1.0`，用 `gst_debug_add_log_function` 注册一个回调；
+   - 回调中调用 glibc 的 `backtrace()`，记录栈帧数和每一帧所在的模块；
+   - 程序触发一条 GStreamer 调试日志，使调用链穿过 libgstreamer 的内部函数；
+   - 比较 Baseline 与 Candidate 的帧数和模块序列。如果 Candidate 的回溯在 libgstreamer 内截断，要明确写出来，这是该方向的主要代价。
+5. **风险说明：**
+   - GLib 的 `g_autoptr` / `g_autofree` 依赖 `cleanup` 属性。去掉 `-fexceptions` 后，C++ 异常或 `pthread_cancel` 强制 unwind 穿过这些 C 帧时，cleanup 不会执行；
+   - 统计 GStreamer 源码中这类用法的数量，并说明 GStreamer 是否有 C++ 插件可能把异常抛过 C 帧。
+
+输出：`experiments/gstreamer_no_c_exceptions_2026_12_11/REPORT.md`，附 CSV、JSON、spec diff 和测试源码。
+
+### G2（P0）共享 helper 的末尾注入：spec 级实现
+
+背景：O1 证明，`-lgcc_s` 放在驱动程序添加的第一个 `-lgcc` 之前时，`DT_NEEDED` 顺序不变。但 spec 的 `LDFLAGS` 会被 Meson 放在库列表之前。
+
+**方案（研究用途）：libgcc shim**
+
+1. 在构建目录内创建一个私有目录，放一个名为 `libgcc.a` 的 LLD 链接脚本，内容为：
+   `INPUT(AS_NEEDED(-lgcc_s) <真实 libgcc.a 的绝对路径>)`
+   真实路径从 D6b 的 `execve` 记录中确认。
+2. spec 唯一改动：在 `LDFLAGS` 中加入 `-L<shim 目录>`，并在 `%build` 中生成这个 shim 文件。不加 `-lgcc_s` 参数。
+3. **预检（GBS 之前，离线完成）：** 用已保存的精确复现输入，对至少 5 个 ELF（其中包括 `libgstreamer-1.0`）做重链。要求：
+   - R0 与原始 SHA 一致；
+   - 结果的 `.text`、PT_LOAD、helper 导入、`DT_NEEDED` 顺序都与 O1 的 R1 相同；
+   - 预检不通过就停止，记为 BLOCKED，不要尝试其他未经 PM 批准的方式。
+4. **单变量证明：**
+   - 编译 argv 全部与 Baseline 相同；
+   - 链接 argv 只多了 `-L<shim 目录>`；
+   - 链接时实际读取的是 shim（用 LLD `--trace` 或 `--why-extract` 在一个 ELF 上证明）。
+5. **通过标准：**
+   - 157 个 ELF 的 `.text`、PT_LOAD、helper 导入数与 D6b 的 Candidate 一致；
+   - `DT_NEEDED` 的集合和**顺序**都与 Baseline 一致；
+   - QEMU 冒烟输出的哈希与 Baseline 一致。
+6. **工具链形态（只写调研结论，不改工具链包）：** 说明正式产品化时，在 Clang 驱动程序中加一个选项（在第一个 `-lgcc` 前插入 `--as-needed -lgcc_s`）是否比 shim 更合适，指出需要修改的 Clang 源文件和函数，并估计改动的规模。
+
+输出：`experiments/shared_runtime_helpers_2026_12_10/G2_TAIL_INJECTION.md`，附 CSV 和 spec diff。
