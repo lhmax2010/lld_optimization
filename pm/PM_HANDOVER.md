@@ -85,6 +85,7 @@ Codex 推送到 `f2d34c8`。PM 已对照报告和原始数据复核：
 | G2 libgcc shim | BLOCKED | **改判为假阴性，属于 PM 任务书的问题** | 预检把 `-L` 直接插在 LLD argv 中 GCC `-L` 之后；而实际经过 Clang 驱动程序时，用户 `-L` 会排在工具链 `-L` 之前（`Gnu.cpp` 第 438–440 行）。已发 G2r 重做预检 |
 | G2r | BLOCKED | **采信诊断** | Clang 驱动确实把 shim 的 `-L` 放在 GCC `-L` 之前（第 12 项对第 13 项）。崩溃（139）的原因是递归：shim 里的 `-lgcc_s` 找到 `libgcc_s.so` 链接脚本 `GROUP(libgcc_s.so.1 -lgcc)`，其中的 `-lgcc` 又找回 shim。PM 批准 G2r2：shim 改为直接写 `libgcc_s.so.1` 的绝对路径 |
 | G2r2 | BLOCKED（门槛的字面要求） | **改判为已证明 shim 生效** | libgstreamer：R0 与原产物一致；加 shim 后的结果 SHA `3eaaa625…` 与 O1 R1 逐字节一致，且与 R0 不同。LLD 的 `--trace` 本来就不列出链接脚本，所以"--trace 显示 shim"这个门槛是 PM 写错了。已发 G2r3，改用 SHA 作为判据 |
+| G2r3 | PASS（E4） | **采信**（CSV 复核：157/157 个 ELF 的 `DT_NEEDED` 集合和顺序与 Baseline 一致，与 D6b 的 `.text`、PT_LOAD、helper 导入数一致；预检 5/5；13 个运行时 RPM −16,788 B） | 依赖顺序问题在包级别解决。shim 只是研究手段，产品化形态应是 Clang 驱动中的一个选项（`AddLibgcc`），可作为下一阶段的 LLVM 改动项 |
 
 - 已应用的更新：
   - `TECH_MATRIX_15.md`：第 2、3、5、7、13 行，以及新增的第 16–19 行（共享 helper、跨库重复代码、unwind 表、EHABI 精确 ICF）；

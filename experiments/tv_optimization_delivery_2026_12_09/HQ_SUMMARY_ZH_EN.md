@@ -26,7 +26,7 @@
 |---|---|---|---|
 | Guarded RELR | **有效** | 实验镜像中 1,329 个 ELF 启用；重定位节 −6,918,456 B，配对 ELF −6,783,840 B；压缩下载包 +117,941 B（Base 输入有漂移） | 镜像配对（E3）；正式分支 LLD 回归 2,557 项，0 失败 |
 | Safe ICF + EHABI 修复 | **有效（修复后）** | 相对 `--icf=none`：GStreamer ELF −17,264 B；Dali3 ELF −171,056 B（`.text` −4.2%）。修复后保留了原收益的 98.1%（GStreamer）和 60.5%（Dali3）；**v2 原型**把 Dali3 提高到 98.95%（`.text` −119,104 B，原版 −120,364 B） | 169 个链接产物精确复现后重链（E2）；修复后 2,555/2,555、v2 3,167/3,167 折叠审计一致；原版 77 处错误折叠。v2：`check-lld` 2,560 项 0 失败；5 类负例不折叠；QEMU 中原版 catch 结果错误，修复版和 v2 正确 |
-| **运行库 helper 共享调用（新）** | **有效** | GStreamer 157 个 ELF：`.text` −137,584 B（−1.67%），加载段 −121,828 B（−0.89%）；不新增库依赖，导出符号不变。GBS RPM A/B：13 个运行时 RPM −17,556 B（−0.31%），主 RPM −2,084 B；QEMU 音频管线输出与 Baseline 逐字节一致。全镜像静态上限 735,400 B（594 个 ELF） | 157/157 精确复现后重链（E2）+ 单变量 GBS 包构建（E3，1304/1304 编译参数一致）；参数放在链接行末尾时，157/157 个 ELF 的 `DT_NEEDED` 顺序与原来一致（重链核实）；ARM 性能和 PSS 未测 |
+| **运行库 helper 共享调用（新）** | **有效** | GStreamer 157 个 ELF：`.text` −137,584 B（−1.67%），加载段 −121,828 B（−0.89%）；不新增库依赖，导出符号不变。GBS RPM A/B：13 个运行时 RPM −17,556 B（−0.31%），主 RPM −2,084 B；QEMU 音频管线输出与 Baseline 逐字节一致。全镜像静态上限 735,400 B（594 个 ELF） | 157/157 精确复现后重链（E2）+ 单变量 GBS 包构建（E3，1304/1304 编译参数一致）；改为在链接行末尾注入后，GBS 包构建中 157/157 个 ELF 的 `DT_NEEDED` 集合和顺序都与 Baseline 一致，体积收益不变（E4）；ARM 性能和 PSS 未测 |
 | ARM 硬件除法 | 小，需确认 CPU 范围 | GStreamer Core `.text` −744 B；全镜像 32 位除法 helper 上限 409,816 B | 组件重链（E2）；要求全部产品 CPU 支持 `idivt` |
 | ThinLTO | **不能缩小体积** | 排除 helper 迁移后，GStreamer `.text` **+30,548 B（+0.37%）**；此前的 −107,556 B 来自除法 helper 改为动态调用 | 本地 LLD 原型恢复原生绑定后对比（E2） |
 | Machine Outliner | **不划算** | GStreamer ELF −2.07%，但主 RPM +2.24%，13 个运行时 RPM +125,692 B | 包级 A/B（E2） |
@@ -58,7 +58,7 @@
 ### 四、下一步（按优先级）
 
 1. 用包级 A/B 验证 gRPC 动态符号表瘦身。
-2. 运行库 helper 共享调用：RPM A/B 已完成（E3）；下一步在 RPi4 上测除法 PLT 调用开销和 GStreamer 进程 PSS，并评估保持 `DT_NEEDED` 原有顺序的注入方式。
+2. 运行库 helper 共享调用：包级 A/B 已完成，依赖顺序问题也已在包构建中解决（研究用的 shim 方式）；产品化形态建议在 Clang 驱动中加一个选项。板子到位后，在 RPi4 上测除法调用开销和 GStreamer 进程 PSS。
 3. EHABI 感知 ICF v2：LLD 回归和 QEMU 异常测试已通过；下一步做组件级包构建和真机异常路径测试。是否向上游报告该缺陷，研究阶段结束后再定。
 4. 与 TFLite、OpenBLAS、gRPC 的 owner 确认重复代码。
 5. unwind 表：GStreamer A/B 已完成，体积与栈回溯二选一，需要产品 owner 决定设备端回溯是否必需。
@@ -92,7 +92,7 @@
 |---|---|---|---|
 | Guarded RELR | **Effective** | 1,329 ELF gained RELR in the experimental image; relocation sections −6,918,456 B, paired ELF −6,783,840 B; compressed download +117,941 B (Base drift) | Paired image (E3); formal-branch LLD regression 2,557 tests, 0 failures |
 | Safe ICF + EHABI fix | **Effective after fix** | vs `--icf=none`: GStreamer ELF −17,264 B; Dali3 ELF −171,056 B (`.text` −4.2%). The fix keeps 98.1% (GStreamer) and 60.5% (Dali3) of the old saving; the **v2 prototype** raises Dali3 to 98.95% (`.text` −119,104 B vs −120,364 B original) | 169 exact-replay relinks (E2); 2,555/2,555 fixed and 3,167/3,167 v2 folds consistent; old linker: 77 wrong folds. v2: `check-lld` 2,560 tests, 0 failures; 5 negative-test classes not folded; under QEMU the original linker gives a wrong catch result while the repaired linker and v2 are correct |
-| **Shared runtime helpers (new)** | **Effective** | GStreamer, 157 ELF: `.text` −137,584 B (−1.67%), loadable segments −121,828 B (−0.89%); no new library dependency, exports unchanged. GBS RPM A/B: 13 runtime RPMs −17,556 B (−0.31%), main RPM −2,084 B; QEMU audio-pipeline output byte-identical to Baseline. Image-wide static ceiling 735,400 B in 594 ELF | 157/157 exact-replay relinks (E2) + single-variable GBS package build (E3, 1304/1304 compile argv identical); placing the option at the end of the link line keeps `DT_NEEDED` order in 157/157 ELF (verified by relink); ARM performance and PSS not tested |
+| **Shared runtime helpers (new)** | **Effective** | GStreamer, 157 ELF: `.text` −137,584 B (−1.67%), loadable segments −121,828 B (−0.89%); no new library dependency, exports unchanged. GBS RPM A/B: 13 runtime RPMs −17,556 B (−0.31%), main RPM −2,084 B; QEMU audio-pipeline output byte-identical to Baseline. Image-wide static ceiling 735,400 B in 594 ELF | 157/157 exact-replay relinks (E2) + single-variable GBS package build (E3, 1304/1304 compile argv identical); with injection at the end of the link line, the GBS package build keeps the `DT_NEEDED` set and order equal to Baseline in 157/157 ELF, with the same size saving (E4); ARM performance and PSS not tested |
 | ARM hardware divide | Small; CPU scope needed | GStreamer Core `.text` −744 B; image-wide 32-bit divide-helper ceiling 409,816 B | Component relink (E2); requires `idivt` on every product CPU |
 | ThinLTO | **No size reduction** | With helper migration removed, GStreamer `.text` **+30,548 B (+0.37%)**; the earlier −107,556 B came from division helpers moving to dynamic calls | Local LLD prototype restoring native binding (E2) |
 | Machine Outliner | **Not worthwhile** | GStreamer ELF −2.07% but main RPM +2.24%; 13 runtime RPMs +125,692 B | Package A/B (E2) |
@@ -124,7 +124,7 @@ Side finding outside LLVM, for the owner: the image ships .NET `crossgen2` (9.7 
 ### 4. Next steps (by priority)
 
 1. Package A/B of gRPC dynamic symbol trimming.
-2. Shared runtime helpers: RPM A/B done (E3); next, measure division PLT-call cost and GStreamer process PSS on RPi4, and evaluate an injection point that keeps the original `DT_NEEDED` order.
+2. Shared runtime helpers: package A/B done, and the dependency-order issue is solved in a package build (research shim); the suggested product form is a Clang driver option. Once a board is available, measure division-call cost and GStreamer process PSS on RPi4.
 3. EHABI-aware ICF v2: LLD regression and QEMU exception tests passed; next, a component package build and on-device exception-path tests. Whether to report the defect upstream is decided after the research phase.
 4. Confirm the TFLite, OpenBLAS and gRPC duplicates with their owners.
 5. Unwind tables: GStreamer A/B done; size and backtraces are a trade-off, pending a product-owner decision on whether on-device backtraces are required.
