@@ -1,0 +1,36 @@
+From 1c26a4781d7813abd9ab2fb4c3fad35c52ec8fc8 Mon Sep 17 00:00:00 2001
+From: liushanshan <[email-redacted]>
+Date: Wed, 25 Nov 2026 04:40:40 -0800
+Subject: [PATCH] kbuild: Remove redundant LD override in external modules
+
+The external module Makefile explicitly assigns LD to
+$(CROSS_COMPILE)ld, which can override the linker selected
+and exported by the top-level Kbuild system.
+
+When building with LLVM=1, this assignment may cause GNU
+BFD to be used for intermediate relocatable linking
+instead of the configured LLVM LLD linker.
+
+Remove the redundant LD assignment and allow external
+modules to inherit the linker selected by Kbuild.
+
+This preserves the caller's toolchain selection and
+improves build consistency across GCC and LLVM
+configurations.
+
+Change-Id: Ic0b9efb5c514bb6e18dbc270aa269211ec514375
+Signed-off-by: liushanshan <[email-redacted]>
+---
+ kernel/Makefile | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/kernel/Makefile b/kernel/Makefile
+index 13005c9..9ecc13c 100644
+--- a/kernel/Makefile
++++ b/kernel/Makefile
+@@ -1,5 +1,4 @@
+ PWD := $(shell pwd)
+-LD = ${CROSS_COMPILE}ld
+ 
+ LOGGER_MAIN_BUFFER_SIZE ?= 256
+ LOGGER_EVENTS_BUFFER_SIZE ?= 256

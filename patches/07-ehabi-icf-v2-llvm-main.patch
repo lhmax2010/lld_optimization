@@ -1,0 +1,317 @@
+--- a/lld/ELF/ICF.cpp
++++ b/lld/ELF/ICF.cpp
+@@ -91,9 +91,24 @@
+   struct ArmExidxSignature {
+     uint32_t unwind;
+     const Symbol *personality;
++    ArrayRef<uint8_t> extabContent;
++    struct ExtabReloc {
++      uint32_t offset;
++      uint32_t type;
++      const Symbol *target;
++      uint32_t implicitAddend;
++
++      bool operator==(const ExtabReloc &other) const {
++        return offset == other.offset && type == other.type &&
++               target == other.target && implicitAddend == other.implicitAddend;
++      }
++    };
++    SmallVector<ExtabReloc, 2> extabRelocs;
+ 
+     bool operator==(const ArmExidxSignature &other) const {
+-      return unwind == other.unwind && personality == other.personality;
++      return unwind == other.unwind && personality == other.personality &&
++             extabContent == other.extabContent &&
++             extabRelocs == other.extabRelocs;
+     }
+   };
+ 
+@@ -200,8 +215,8 @@
+ // An ARM executable section without an exidx entry gets a linker-generated
+ // CANTUNWIND entry. An input entry is comparable only if it contains one
+ // CANTUNWIND or inline-unwind descriptor for the start of this section.
+-// References into .ARM.extab can carry a personality and LSDA; keep those
+-// sections unique until their full EHABI semantics can be compared.
++// Compare supported .ARM.extab descriptions, including relocation targets.
++// Unknown encodings stay unique instead of risking a changed handler.
+ template <class ELFT>
+ std::optional<typename ICF<ELFT>::ArmExidxSignature>
+ ICF<ELFT>::armExidxUnwind(const InputSection *s) {
+@@ -219,8 +234,8 @@
+     return std::nullopt;
+ 
+   uint32_t unwind = read32(ctx, exidx->content().data() + 4);
+-  if (unwind != 1 && !(unwind & 0x80000000))
+-    return std::nullopt; // .ARM.extab reference or unknown encoding.
++  if (unwind != 1 && !(unwind & 0x80000000) && unwind != 0)
++    return std::nullopt; // Unknown descriptor encoding.
+ 
+   // The first word must refer to this code section. A relocation of the
+   // descriptor itself (other than the no-op personality marker) is not an
+@@ -230,6 +245,7 @@
+     return std::nullopt;
+   bool hasCodeReloc = false;
+   const Symbol *personality = nullptr;
++  const InputSection *extab = nullptr;
+   for (const auto &rel : rels.rels) {
+     uint32_t type = rel.getType(ctx.arg.isMips64EL);
+     if (type == R_ARM_NONE && rel.r_offset < 8) {
+@@ -240,16 +256,41 @@
+     }
+     if (rel.r_offset == 0 && type == R_ARM_PREL31 && !hasCodeReloc) {
+       auto *d = dyn_cast<Defined>(&exidx->file->getRelocTargetSym(rel));
+-      if (!d || d->section != s)
++      if (!d || d->section != s ||
++          (read32(ctx, exidx->content().data()) & 0x7fffffff) != 0)
+         return std::nullopt;
+       hasCodeReloc = true;
++    } else if (unwind == 0 && rel.r_offset == 4 &&
++               type == R_ARM_PREL31 && !extab) {
++      auto *d = dyn_cast<Defined>(&exidx->file->getRelocTargetSym(rel));
++      auto *sec = d ? dyn_cast_or_null<InputSection>(d->section) : nullptr;
++      if (!sec || !sec->name.starts_with(".ARM.extab") || d->value != 0 ||
++          !sec->isLive())
++        return std::nullopt;
++      extab = sec;
+     } else {
+       return std::nullopt;
+     }
+   }
+   if (!hasCodeReloc)
+     return std::nullopt;
+-  return ArmExidxSignature{unwind, personality};
++  if (unwind != 0)
++    return ArmExidxSignature{unwind, personality};
++  if (!extab)
++    return std::nullopt;
++  const RelsOrRelas<ELFT> extRels = extab->template relsOrRelas<ELFT>();
++  if (!extRels.areRelocsRel())
++    return std::nullopt;
++  ArmExidxSignature signature{unwind, personality, extab->content()};
++  for (const auto &rel : extRels.rels) {
++    if (rel.r_offset + 4 > extab->content().size())
++      return std::nullopt;
++    signature.extabRelocs.push_back(
++        {rel.r_offset, rel.getType(ctx.arg.isMips64EL),
++         &extab->file->getRelocTargetSym(rel),
++         read32(ctx, extab->content().data() + rel.r_offset)});
++  }
++  return signature;
+ }
+ 
+ // Split an equivalence class into smaller classes.
+--- a/lld/test/ELF/arm-icf-ehabi-descriptors.s
++++ b/lld/test/ELF/arm-icf-ehabi-descriptors.s
+@@ -8,8 +8,9 @@
+ # Equal CANTUNWIND and equal inline descriptors may still fold.
+ # FOLD-DAG: removing identical section {{.*}}:(.text.cant_b)
+ # FOLD-DAG: removing identical section {{.*}}:(.text.inline_b)
+-# An extab entry carries a personality/handler/LSDA and remains unique;
+-# the EHABI checks below require both names to retain entries.
++# Identical extab content and relocation targets may fold; a different
++# handler payload remains unique.
++# FOLD-DAG: removing identical section {{.*}}:(.text.extab_c)
+ 
+ # CANTUNWIND and inline-unwind code must keep different records.
+ # EHABI: FunctionName: cant_a
+@@ -90,6 +91,20 @@
+   .fnend
+ .size extab_b, .-extab_b
+ 
++.section .text.extab_c,"ax",%progbits
++.global extab_c
++.hidden extab_c
++.type extab_c,%function
++extab_c:
++  .fnstart
++  bx lr
++  .personality __gxx_personality_v0
++  .handlerdata
++  .long 1
++  .section .text.extab_c
++  .fnend
++.size extab_c, .-extab_c
++
+ .section .text.personality,"ax",%progbits
+ .global __gxx_personality_v0
+ .hidden __gxx_personality_v0
+--- /dev/null
++++ b/lld/test/ELF/arm-icf-ehabi-negative.s
+@@ -0,0 +1,94 @@
++# REQUIRES: arm
++# RUN: llvm-mc -filetype=obj -triple=armv7a-none-linux-gnueabi %s -o %t.o
++# RUN: %python %S/Inputs/arm-icf-ehabi-negative-mutate.py %t.o %t.mut.o
++# RUN: ld.lld -shared --icf=safe --no-merge-exidx-entries %t.mut.o -o %t.safe.so
++# RUN: %python %S/Inputs/arm-icf-ehabi-negative-check.py %t.safe.so
++# RUN: llvm-readelf --unwind %t.safe.so | FileCheck %s --check-prefix=KEEP
++# RUN: ld.lld -shared --icf=all --no-merge-exidx-entries %t.mut.o -o %t.all.so
++# RUN: %python %S/Inputs/arm-icf-ehabi-negative-check.py %t.all.so
++# RUN: llvm-readelf --unwind %t.all.so | FileCheck %s --check-prefix=KEEP
++
++# KEEP: FunctionName: type_a
++# KEEP: FunctionName: type_b
++# KEEP: FunctionName: personality_a
++# KEEP: FunctionName: personality_b
++# KEEP: FunctionName: lsda_a
++# KEEP: FunctionName: lsda_b
++# KEEP: FunctionName: offset_a
++# KEEP: FunctionName: offset_b
++# KEEP: FunctionName: rela_a
++# KEEP: FunctionName: rela_b
++
++.syntax unified
++.arm
++
++.macro FUN name, imm, pers, payload
++  .section .text.\name,"ax",%progbits
++  .global \name
++  .hidden \name
++  .type \name,%function
++\name:
++  .fnstart
++  mov r0, #\imm
++  bx lr
++  .personality \pers
++  .handlerdata
++  .word \payload
++  .section .text.\name
++  .fnend
++  .size \name, .-\name
++.endm
++
++# Equal raw extab bytes but different R_ARM_TARGET2 typeinfo targets.
++FUN type_a, 1, personality_main, _ZTIa(TARGET2)
++FUN type_b, 1, personality_main, _ZTIb(TARGET2)
++
++# Equal payload bytes but different personality relocation targets.
++FUN personality_a, 2, personality_one, 1
++FUN personality_b, 2, personality_two, 1
++
++# Same personality but different LSDA payload bytes.
++FUN lsda_a, 3, personality_main, 11
++FUN lsda_b, 3, personality_main, 12
++
++# Mutation: the second exidx descriptor has a nonzero implicit addend.
++FUN offset_a, 4, personality_main, 1
++FUN offset_b, 4, personality_main, 1
++
++# Mutation: the second exidx relocation section is SHT_RELA.
++FUN rela_a, 5, personality_main, 1
++FUN rela_b, 5, personality_main, 1
++
++.section .text.personality_main,"ax",%progbits
++.global personality_main
++.hidden personality_main
++.type personality_main,%function
++personality_main:
++  mov r0, #10
++  bx lr
++
++.section .text.personality_one,"ax",%progbits
++.global personality_one
++.hidden personality_one
++.type personality_one,%function
++personality_one:
++  mov r0, #11
++  bx lr
++
++.section .text.personality_two,"ax",%progbits
++.global personality_two
++.hidden personality_two
++.type personality_two,%function
++personality_two:
++  mov r0, #12
++  bx lr
++
++.section .rodata.typeinfo,"a",%progbits
++.global _ZTIa
++.hidden _ZTIa
++_ZTIa: .word 1
++.global _ZTIb
++.hidden _ZTIb
++_ZTIb: .word 2
++
++.addrsig
+--- /dev/null
++++ b/lld/test/ELF/Inputs/arm-icf-ehabi-negative-mutate.py
+@@ -0,0 +1,52 @@
++#!/usr/bin/env python3
++"""Construct bounded ELF32 ARM offset/RELA negative inputs for a lit test."""
++import struct
++import sys
++from pathlib import Path
++
++
++def main():
++    src, dst = map(Path, sys.argv[1:])
++    data = bytearray(src.read_bytes())
++    if data[:6] != b'\x7fELF\x01\x01' or struct.unpack_from('<H', data, 18)[0] != 40:
++        raise SystemExit('expected ELF32 little-endian ARM')
++    shoff = struct.unpack_from('<I', data, 32)[0]
++    entsize, count, strings_index = struct.unpack_from('<HHH', data, 46)
++    if entsize != 40:
++        raise SystemExit('unexpected ELF32 section header size')
++
++    def header(index):
++        return list(struct.unpack_from('<IIIIIIIIII', data, shoff + index * entsize))
++
++    shstr = header(strings_index)
++    names = data[shstr[4]:shstr[4] + shstr[5]]
++    sections = {}
++    for index in range(count):
++        h = header(index)
++        name = bytes(names[h[0]:]).split(b'\0', 1)[0].decode()
++        sections[name] = (index, h)
++
++    # Change only the implicit addend of the exidx pointer to its extab table.
++    _, exidx = sections['.ARM.exidx.text.offset_b']
++    if struct.unpack_from('<I', data, exidx[4] + 4)[0] != 0:
++        raise SystemExit('unexpected original extab addend')
++    struct.pack_into('<I', data, exidx[4] + 4, 4)
++
++    # Append well-formed SHT_RELA entries; the existing section-header table
++    # remains at its original offset and the section data may follow it.
++    index, rel = sections['.rel.ARM.exidx.text.rela_b']
++    if rel[1] != 9 or rel[5] % 8:
++        raise SystemExit('expected SHT_REL entries')
++    new = bytearray()
++    for pos in range(rel[4], rel[4] + rel[5], 8):
++        offset, info = struct.unpack_from('<II', data, pos)
++        new.extend(struct.pack('<IIi', offset, info, 0))
++    appended = len(data)
++    data.extend(new)
++    rel[1], rel[4], rel[5], rel[9] = 4, appended, len(new), 12
++    struct.pack_into('<IIIIIIIIII', data, shoff + index * entsize, *rel)
++    dst.write_bytes(data)
++
++
++if __name__ == '__main__':
++    main()
+--- /dev/null
++++ b/lld/test/ELF/Inputs/arm-icf-ehabi-negative-check.py
+@@ -0,0 +1,25 @@
++#!/usr/bin/env python3
++"""Assert each EHABI-negative function pair retained distinct code addresses."""
++import subprocess
++import sys
++
++
++def main():
++    output = subprocess.check_output(['llvm-nm', '--defined-only', sys.argv[1]], text=True)
++    symbols = {}
++    for line in output.splitlines():
++        parts = line.split()
++        if len(parts) == 3:
++            symbols[parts[2]] = int(parts[0], 16)
++    for left, right in [('type_a', 'type_b'), ('personality_a', 'personality_b'),
++                        ('lsda_a', 'lsda_b'), ('offset_a', 'offset_b'),
++                        ('rela_a', 'rela_b')]:
++        if left not in symbols or right not in symbols:
++            raise SystemExit(f'missing symbols: {left}, {right}')
++        if symbols[left] == symbols[right]:
++            raise SystemExit(f'unsafe fold: {left}, {right}')
++    print('five EHABI-negative pairs retained distinct addresses')
++
++
++if __name__ == '__main__':
++    main()

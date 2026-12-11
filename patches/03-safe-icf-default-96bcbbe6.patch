@@ -1,0 +1,114 @@
+From 96bcbbe63379f1cb45e1c08f3ff7aa98abcb6a90 Mon Sep 17 00:00:00 2001
+From: liushanshan <[email-redacted]>
+Date: Tue, 24 Nov 2026 23:34:03 -0800
+Subject: [PATCH] [LLD Optimization] Enable Safe ICF by default for eligible
+ ARM ELF links
+
+Select safe ICF for ordinary little-endian ARM ELF final links only when
+no ICF option is present. Retain existing command-line precedence and
+the existing conservative handling of missing address-significance data.
+
+Cover ARM/Thumb folding, address significance, explicit ICF modes, and
+partial and script-driven links.
+
+Change-Id: I89a7951ffeb3a752b2b2d26ee6ddc15304ba1e93
+---
+ lld/ELF/Driver.cpp                   | 11 +++++
+ lld/test/ELF/tizen-arm-default-icf.s | 63 ++++++++++++++++++++++++++++
+ 2 files changed, 74 insertions(+)
+ create mode 100644 lld/test/ELF/tizen-arm-default-icf.s
+
+diff --git a/lld/ELF/Driver.cpp b/lld/ELF/Driver.cpp
+index ee5a10171..165ac4478 100644
+--- a/lld/ELF/Driver.cpp
++++ b/lld/ELF/Driver.cpp
+@@ -1990,6 +1990,17 @@ static void setConfigs(Ctx &ctx, opt::InputArgList &args) {
+   ELFKind k = ctx.arg.ekind;
+   uint16_t m = ctx.arg.emachine;
+ 
++  // Only default this on for ordinary little-endian ARM ELF final links.
++  // Leave links with a custom layout and special output modes opt-in.
++  if (m == EM_ARM && k == ELF32LEKind && !ctx.arg.relocatable &&
++      !ctx.arg.oFormatBinary && !ctx.arg.emitRelocs && !ctx.arg.cmseImplib &&
++      !ctx.arg.nmagic && !ctx.arg.omagic &&
++      !args.hasArg(OPT_script, OPT_default_script) &&
++      !ctx.script->hasSectionsCommand && ctx.script->sectionCommands.empty() &&
++      !ctx.script->hasPhdrsCommands() && ctx.script->memoryRegions.empty() &&
++      !args.hasArg(OPT_icf_none, OPT_icf_safe, OPT_icf_all))
++    ctx.arg.icf = ICFLevel::Safe;
++
+   ctx.arg.copyRelocs = (ctx.arg.relocatable || ctx.arg.emitRelocs);
+   ctx.arg.is64 = (k == ELF64LEKind || k == ELF64BEKind);
+   ctx.arg.isLE = (k == ELF32LEKind || k == ELF64LEKind);
+diff --git a/lld/test/ELF/tizen-arm-default-icf.s b/lld/test/ELF/tizen-arm-default-icf.s
+new file mode 100644
+index 000000000..d73353c27
+--- /dev/null
++++ b/lld/test/ELF/tizen-arm-default-icf.s
+@@ -0,0 +1,63 @@
++# REQUIRES: arm
++# RUN: llvm-mc -filetype=obj -triple=armv7a-linux-gnueabihf %s -o %t.o
++# RUN: llvm-mc -filetype=obj -triple=armebv7a-linux-gnueabihf %s -o %t.be.o
++
++## Fold eligible ARM and Thumb functions, and preserve address-significant ones.
++# RUN: ld.lld %t.o -o %t --print-icf-sections | FileCheck %s --check-prefix=SAFE --implicit-check-not=.text.significant
++# RUN: ld.lld -shared %t.o -o %t --print-icf-sections | FileCheck %s --check-prefix=SAFE --implicit-check-not=.text.significant
++# RUN: ld.lld %t.o -o %t --icf=all --icf=safe --print-icf-sections | FileCheck %s --check-prefix=SAFE --implicit-check-not=.text.significant
++# RUN: ld.lld %t.o -o %t --icf=none --icf=all --print-icf-sections | FileCheck %s --check-prefix=ALL
++# RUN: ld.lld %t.o -o %t --icf=safe --icf=none --print-icf-sections | FileCheck %s --check-prefix=NONE --allow-empty
++
++## Links lacking address-significance data keep function identities.
++# RUN: llvm-objcopy --remove-section=.llvm_addrsig %t.o %t.noaddrsig.o
++# RUN: ld.lld %t.noaddrsig.o -o %t --print-icf-sections | FileCheck %s --check-prefix=NONE --allow-empty
++
++## Partial links, big-endian ARM, and custom layouts keep the old default.
++# RUN: ld.lld -r %t.o -o %t --print-icf-sections | FileCheck %s --check-prefix=NONE --allow-empty
++# RUN: ld.lld %t.be.o -o %t --print-icf-sections | FileCheck %s --check-prefix=NONE --allow-empty
++# RUN: echo 'SECTIONS { .text : { *(.text*) } }' > %t.lds
++# RUN: ld.lld -T %t.lds %t.o -o %t --print-icf-sections | FileCheck %s --check-prefix=NONE --allow-empty
++
++# SAFE-DAG: removing identical section {{.*}}:(.text.arm2)
++# SAFE-DAG: removing identical section {{.*}}:(.text.thumb2)
++# ALL: removing identical section {{.*}}:(.text.significant2)
++# NONE-NOT: removing identical section
++
++.syntax unified
++.arm
++.globl _start
++_start:
++  bl arm1
++  bl arm2
++  bl thumb1
++  bl thumb2
++  bx lr
++
++.macro arm_func name, body
++  .section .text.\name,"ax",%progbits
++  .type \name,%function
++\name:
++  \body
++  bx lr
++.endm
++
++arm_func arm1, nop
++arm_func arm2, nop
++arm_func significant1, "mov r0, r0"
++arm_func significant2, "mov r0, r0"
++
++.thumb
++.macro thumb_func name
++  .section .text.\name,"ax",%progbits
++  .thumb_func
++\name:
++  bx lr
++.endm
++
++thumb_func thumb1
++thumb_func thumb2
++
++.addrsig
++.addrsig_sym significant1
++.addrsig_sym significant2
+-- 
+2.43.0
+

@@ -1,0 +1,9 @@
+diff --git a/packaging/gstreamer.spec b/packaging/gstreamer.spec
+index d01abf2..e890621 100644
+--- a/packaging/gstreamer.spec
++++ b/packaging/gstreamer.spec
+@@ -535 +535,3 @@ export CXXFLAGS="$CXXFLAGS -Wno-error"
+-export LDFLAGS="$LDFLAGS -pthread"
++mkdir -p .gcc-shim
++printf '%s\n' 'INPUT(AS_NEEDED(/lib/libgcc_s.so.1) /usr/lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/libgcc.a)' > .gcc-shim/libgcc.a
++export LDFLAGS="$LDFLAGS -pthread -L$PWD/.gcc-shim"

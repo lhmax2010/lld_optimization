@@ -1,0 +1,189 @@
+diff --git a/lld/test/ELF/arm-icf-ehabi-negative.s b/lld/test/ELF/arm-icf-ehabi-negative.s
+new file mode 100644
+index 0000000..e90a60e
+--- /dev/null
++++ b/lld/test/ELF/arm-icf-ehabi-negative.s
+@@ -0,0 +1,94 @@
++# REQUIRES: arm
++# RUN: llvm-mc -filetype=obj -triple=armv7a-none-linux-gnueabi %s -o %t.o
++# RUN: %python %S/Inputs/arm-icf-ehabi-negative-mutate.py %t.o %t.mut.o
++# RUN: ld.lld -shared --icf=safe --no-merge-exidx-entries %t.mut.o -o %t.safe.so
++# RUN: %python %S/Inputs/arm-icf-ehabi-negative-check.py %t.safe.so
++# RUN: llvm-readelf --unwind %t.safe.so | FileCheck %s --check-prefix=KEEP
++# RUN: ld.lld -shared --icf=all --no-merge-exidx-entries %t.mut.o -o %t.all.so
++# RUN: %python %S/Inputs/arm-icf-ehabi-negative-check.py %t.all.so
++# RUN: llvm-readelf --unwind %t.all.so | FileCheck %s --check-prefix=KEEP
++
++# KEEP: FunctionName: type_a
++# KEEP: FunctionName: type_b
++# KEEP: FunctionName: personality_a
++# KEEP: FunctionName: personality_b
++# KEEP: FunctionName: lsda_a
++# KEEP: FunctionName: lsda_b
++# KEEP: FunctionName: offset_a
++# KEEP: FunctionName: offset_b
++# KEEP: FunctionName: rela_a
++# KEEP: FunctionName: rela_b
++
++.syntax unified
++.arm
++
++.macro FUN name, imm, pers, payload
++  .section .text.\name,"ax",%progbits
++  .global \name
++  .hidden \name
++  .type \name,%function
++\name:
++  .fnstart
++  mov r0, #\imm
++  bx lr
++  .personality \pers
++  .handlerdata
++  .word \payload
++  .section .text.\name
++  .fnend
++  .size \name, .-\name
++.endm
++
++# Equal raw extab bytes but different R_ARM_TARGET2 typeinfo targets.
++FUN type_a, 1, personality_main, _ZTIa(TARGET2)
++FUN type_b, 1, personality_main, _ZTIb(TARGET2)
++
++# Equal payload bytes but different personality relocation targets.
++FUN personality_a, 2, personality_one, 1
++FUN personality_b, 2, personality_two, 1
++
++# Same personality but different LSDA payload bytes.
++FUN lsda_a, 3, personality_main, 11
++FUN lsda_b, 3, personality_main, 12
++
++# Mutation: the second exidx descriptor has a nonzero implicit addend.
++FUN offset_a, 4, personality_main, 1
++FUN offset_b, 4, personality_main, 1
++
++# Mutation: the second exidx relocation section is SHT_RELA.
++FUN rela_a, 5, personality_main, 1
++FUN rela_b, 5, personality_main, 1
++
++.section .text.personality_main,"ax",%progbits
++.global personality_main
++.hidden personality_main
++.type personality_main,%function
++personality_main:
++  mov r0, #10
++  bx lr
++
++.section .text.personality_one,"ax",%progbits
++.global personality_one
++.hidden personality_one
++.type personality_one,%function
++personality_one:
++  mov r0, #11
++  bx lr
++
++.section .text.personality_two,"ax",%progbits
++.global personality_two
++.hidden personality_two
++.type personality_two,%function
++personality_two:
++  mov r0, #12
++  bx lr
++
++.section .rodata.typeinfo,"a",%progbits
++.global _ZTIa
++.hidden _ZTIa
++_ZTIa: .word 1
++.global _ZTIb
++.hidden _ZTIb
++_ZTIb: .word 2
++
++.addrsig
+diff --git a/lld/test/ELF/Inputs/arm-icf-ehabi-negative-mutate.py b/lld/test/ELF/Inputs/arm-icf-ehabi-negative-mutate.py
+new file mode 100644
+index 0000000..43de171
+--- /dev/null
++++ b/lld/test/ELF/Inputs/arm-icf-ehabi-negative-mutate.py
+@@ -0,0 +1,52 @@
++#!/usr/bin/env python3
++"""Construct bounded ELF32 ARM offset/RELA negative inputs for a lit test."""
++import struct
++import sys
++from pathlib import Path
++
++
++def main():
++    src, dst = map(Path, sys.argv[1:])
++    data = bytearray(src.read_bytes())
++    if data[:6] != b'\x7fELF\x01\x01' or struct.unpack_from('<H', data, 18)[0] != 40:
++        raise SystemExit('expected ELF32 little-endian ARM')
++    shoff = struct.unpack_from('<I', data, 32)[0]
++    entsize, count, strings_index = struct.unpack_from('<HHH', data, 46)
++    if entsize != 40:
++        raise SystemExit('unexpected ELF32 section header size')
++
++    def header(index):
++        return list(struct.unpack_from('<IIIIIIIIII', data, shoff + index * entsize))
++
++    shstr = header(strings_index)
++    names = data[shstr[4]:shstr[4] + shstr[5]]
++    sections = {}
++    for index in range(count):
++        h = header(index)
++        name = bytes(names[h[0]:]).split(b'\0', 1)[0].decode()
++        sections[name] = (index, h)
++
++    # Change only the implicit addend of the exidx pointer to its extab table.
++    _, exidx = sections['.ARM.exidx.text.offset_b']
++    if struct.unpack_from('<I', data, exidx[4] + 4)[0] != 0:
++        raise SystemExit('unexpected original extab addend')
++    struct.pack_into('<I', data, exidx[4] + 4, 4)
++
++    # Append well-formed SHT_RELA entries; the existing section-header table
++    # remains at its original offset and the section data may follow it.
++    index, rel = sections['.rel.ARM.exidx.text.rela_b']
++    if rel[1] != 9 or rel[5] % 8:
++        raise SystemExit('expected SHT_REL entries')
++    new = bytearray()
++    for pos in range(rel[4], rel[4] + rel[5], 8):
++        offset, info = struct.unpack_from('<II', data, pos)
++        new.extend(struct.pack('<IIi', offset, info, 0))
++    appended = len(data)
++    data.extend(new)
++    rel[1], rel[4], rel[5], rel[9] = 4, appended, len(new), 12
++    struct.pack_into('<IIIIIIIIII', data, shoff + index * entsize, *rel)
++    dst.write_bytes(data)
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/lld/test/ELF/Inputs/arm-icf-ehabi-negative-check.py b/lld/test/ELF/Inputs/arm-icf-ehabi-negative-check.py
+new file mode 100644
+index 0000000..7892d30
+--- /dev/null
++++ b/lld/test/ELF/Inputs/arm-icf-ehabi-negative-check.py
+@@ -0,0 +1,25 @@
++#!/usr/bin/env python3
++"""Assert each EHABI-negative function pair retained distinct code addresses."""
++import subprocess
++import sys
++
++
++def main():
++    output = subprocess.check_output(['llvm-nm', '--defined-only', sys.argv[1]], text=True)
++    symbols = {}
++    for line in output.splitlines():
++        parts = line.split()
++        if len(parts) == 3:
++            symbols[parts[2]] = int(parts[0], 16)
++    for left, right in [('type_a', 'type_b'), ('personality_a', 'personality_b'),
++                        ('lsda_a', 'lsda_b'), ('offset_a', 'offset_b'),
++                        ('rela_a', 'rela_b')]:
++        if left not in symbols or right not in symbols:
++            raise SystemExit(f'missing symbols: {left}, {right}')
++        if symbols[left] == symbols[right]:
++            raise SystemExit(f'unsafe fold: {left}, {right}')
++    print('five EHABI-negative pairs retained distinct addresses')
++
++
++if __name__ == '__main__':
++    main()

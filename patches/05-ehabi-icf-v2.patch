@@ -1,0 +1,132 @@
+--- a/lld/ELF/ICF.cpp
++++ b/lld/ELF/ICF.cpp
+@@ -105,9 +105,24 @@
+   struct ArmExidxSignature {
+     uint32_t unwind;
+     const Symbol *personality;
++    ArrayRef<uint8_t> extabContent;
++    struct ExtabReloc {
++      uint32_t offset;
++      uint32_t type;
++      const Symbol *target;
++      uint32_t implicitAddend;
++
++      bool operator==(const ExtabReloc &other) const {
++        return offset == other.offset && type == other.type &&
++               target == other.target && implicitAddend == other.implicitAddend;
++      }
++    };
++    SmallVector<ExtabReloc, 2> extabRelocs;
+ 
+     bool operator==(const ArmExidxSignature &other) const {
+-      return unwind == other.unwind && personality == other.personality;
++      return unwind == other.unwind && personality == other.personality &&
++             extabContent == other.extabContent &&
++             extabRelocs == other.extabRelocs;
+     }
+   };
+ 
+@@ -209,8 +224,8 @@
+ // An ARM executable section without an exidx entry gets a linker-generated
+ // CANTUNWIND entry. An input entry is comparable only if it contains one
+ // CANTUNWIND or inline-unwind descriptor for the start of this section.
+-// References into .ARM.extab can carry a personality and LSDA; keep those
+-// sections unique until their full EHABI semantics can be compared.
++// Compare supported .ARM.extab descriptions, including relocation targets.
++// Unknown encodings stay unique instead of risking a changed handler.
+ template <class ELFT>
+ std::optional<typename ICF<ELFT>::ArmExidxSignature>
+ ICF<ELFT>::armExidxUnwind(const InputSection *s) {
+@@ -228,8 +243,8 @@
+     return std::nullopt;
+ 
+   uint32_t unwind = read32(ctx, exidx->content().data() + 4);
+-  if (unwind != 1 && !(unwind & 0x80000000))
+-    return std::nullopt; // .ARM.extab reference or unknown encoding.
++  if (unwind != 1 && !(unwind & 0x80000000) && unwind != 0)
++    return std::nullopt; // Unknown descriptor encoding.
+ 
+   // The first word must refer to this code section. A relocation of the
+   // descriptor itself (other than the no-op personality marker) is not an
+@@ -239,6 +254,7 @@
+     return std::nullopt;
+   bool hasCodeReloc = false;
+   const Symbol *personality = nullptr;
++  const InputSection *extab = nullptr;
+   for (const auto &rel : rels.rels) {
+     uint32_t type = rel.getType(ctx.arg.isMips64EL);
+     if (type == R_ARM_NONE && rel.r_offset < 8) {
+@@ -256,13 +272,37 @@
+           (read32(ctx, exidx->content().data()) & 0x7fffffff) != 0)
+         return std::nullopt;
+       hasCodeReloc = true;
++    } else if (unwind == 0 && rel.r_offset == 4 &&
++               type == R_ARM_PREL31 && !extab) {
++      auto *d = dyn_cast<Defined>(&exidx->file->getRelocTargetSym(rel));
++      auto *sec = d ? dyn_cast_or_null<InputSection>(d->section) : nullptr;
++      if (!sec || !sec->name.starts_with(".ARM.extab") || d->value != 0 ||
++          !sec->isLive())
++        return std::nullopt;
++      extab = sec;
+     } else {
+       return std::nullopt;
+     }
+   }
+   if (!hasCodeReloc)
+     return std::nullopt;
+-  return ArmExidxSignature{unwind, personality};
++  if (unwind != 0)
++    return ArmExidxSignature{unwind, personality};
++  if (!extab)
++    return std::nullopt;
++  const RelsOrRelas<ELFT> extRels = extab->template relsOrRelas<ELFT>();
++  if (!extRels.areRelocsRel())
++    return std::nullopt;
++  ArmExidxSignature signature{unwind, personality, extab->content()};
++  for (const auto &rel : extRels.rels) {
++    if (rel.r_offset + 4 > extab->content().size())
++      return std::nullopt;
++    signature.extabRelocs.push_back(
++        {rel.r_offset, rel.getType(ctx.arg.isMips64EL),
++         &extab->file->getRelocTargetSym(rel),
++         read32(ctx, extab->content().data() + rel.r_offset)});
++  }
++  return signature;
+ }
+ 
+ // Split an equivalence class into smaller classes.
+--- a/lld/test/ELF/arm-icf-ehabi-descriptors.s
++++ b/lld/test/ELF/arm-icf-ehabi-descriptors.s
+@@ -8,8 +8,9 @@
+ # Equal CANTUNWIND and equal inline descriptors may still fold.
+ # FOLD-DAG: removing identical section {{.*}}:(.text.cant_b)
+ # FOLD-DAG: removing identical section {{.*}}:(.text.inline_b)
+-# An extab entry carries a personality/handler/LSDA and remains unique;
+-# the EHABI checks below require both names to retain entries.
++# Identical extab content and relocation targets may fold; a different
++# handler payload remains unique.
++# FOLD-DAG: removing identical section {{.*}}:(.text.extab_c)
+ 
+ # CANTUNWIND and inline-unwind code must keep different records.
+ # EHABI: FunctionName: cant_a
+@@ -90,6 +91,20 @@
+   .fnend
+ .size extab_b, .-extab_b
+ 
++.section .text.extab_c,"ax",%progbits
++.global extab_c
++.hidden extab_c
++.type extab_c,%function
++extab_c:
++  .fnstart
++  bx lr
++  .personality __gxx_personality_v0
++  .handlerdata
++  .long 1
++  .section .text.extab_c
++  .fnend
++.size extab_c, .-extab_c
++
+ .section .text.personality,"ax",%progbits
+ .global __gxx_personality_v0
+ .hidden __gxx_personality_v0
