@@ -225,3 +225,32 @@ D-7 选错了项目：`/snapshots/TIZEN/Tizen/Tizen-Unified` 是 GCC 项目，�
 4. **execve 门槛照旧**：编译器必须是 Clang，最终链接器必须是 LLD。记录可执行文件的 SHA，并与 GStreamer 环境的 `a4503090…` 和 `16ca0f9b…` 比较。
 5. **Baseline 额外核对**：把 Baseline 中 23 个 ELF 的 SHA 与镜像比较。逐字节一致最好，作为可重现性的证据；不一致时，报告 `.dynsym`、`.gnu.hash`、`.text` 等主要节的大小差异和导出集合差异（超过 1% 时按 D-8 标注）。然后按原流程进行 Candidate 构建和 G-3/D-5 的全部验证。
 6. Toolchain 快照对也不可用，或依赖无法解析时：记为 BLOCKED，按 D-7 第 6 条写出改到内网构建的输入清单，不再尝试其他组合。
+
+### D-11 白名单补上包内构建期使用者，Candidate 重建一次（2026-12-11，回应 fcec693）
+
+**审核结论。** D-10 的 Baseline 与镜像中的 23 个 ELF 逐字节一致（23/23），工具链实测是 Clang 22.1.8 + LLD 22.1.8，GNU ld 调用为 0。这是很强的可重现证据，Baseline 不需要重建。
+
+Candidate 链接 `grpc_cpp_plugin` 时失败。原因是 PM 在 D-2 定的白名单范围漏了两类：
+- 包内构建期的使用者，例如各个 `grpc_*_plugin`；
+- 不在镜像里的包内库，例如 `libgrpc_plugin_support.so`（属于 grpc-devel）。
+
+全局 LDFLAGS 让 version script 作用到了包里的每一次链接。这是 PM 的规格错误，不是执行问题。
+
+1. **白名单按机械规则补充**（门槛不变）：
+   a. 包内构建出的、不属于镜像 23 个 ELF 的共享库（如 `libgrpc_plugin_support.so`）：把它在 Baseline 中的全部动态导出都加入白名单，即不裁剪这些库。
+   b. Baseline 构建中**每一个 LLD 链接产物**，包括没有打包的中间工具和测试程序，按 execve 记录取全部 45 次链接的输出：凡是由包内库提供的未定义符号，全部加入白名单。
+   c. 原有的规则（D-2 的公开命名空间、镜像使用者、1,049 条绑定）保持不变。
+   d. 报告新增了多少名字、按来源分别多少，以及新的静态估算。估算低于 200 KB 时，按 D-4 停止。
+2. **重建前先做离线预检**（必须 PASS）：
+   - 用新的 map 对 Baseline 的 45 个链接产物和镜像的 37 个使用者 ELF 做静态解析模拟：每个由包内库提供的未定义符号都必须在 map 中；
+   - 写成一个脚本一次跑完，输出 PASS/FAIL 表；
+   - 有任何 FAIL 就停止，不构建。
+3. **Candidate 只重建 1 次**：spec diff 与 D-10 相同，只换 map 文件；继续使用同一构建根和同一快照对，不重建 Baseline。再次链接失败就记为 FAIL 并停止，不再改白名单。
+4. 构建成功后，按 G-3/D-5 完成全部验证：
+   - 单变量 argv 审计和参数作用范围；
+   - 依赖 NEVR 一致；
+   - 各节、ELF、RPM 的大小对比；
+   - ABI；
+   - 23 个库自身，以及镜像中依赖它们的 ELF，未定义符号 100% 能解析；
+   - helloworld 回环在 QEMU 中跑通。
+5. 遵守 `pm/CODEX_TOKEN_RULES.md`：等待构建用阻塞命令；日志只读摘要；最终回报不超过 15 行。
