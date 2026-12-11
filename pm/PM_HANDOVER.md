@@ -220,3 +220,4 @@ Codex 夜间批次已推送到 `4820047`。PM 对照本地原始数据逐项复�
   - 主要杠杆：相对 vtable（`-fexperimental-relative-c++-abi-vtables`，Chromium 在 Android 上已使用，不需要换工具链）；zygote 预初始化；RELR/ICF 等链接选项。结论交给 Chromium/WebEngine owner。
 - 其他待办（仍然有效）：ICF v2 组件包构建和真机异常路径测试；共享 helper 第二个组件，以及完整工具链回归；Kernel DCE 在内网构建；上游 ICF 报告的时机由用户在研究阶段结束后决定；"全局 LLD 覆盖"（排查其他 RPM 绕过 LLD、走 BFD 的中间链接）作为候选方向。
 - 等待 owner 的事项：产品是否需要设备端回溯、CPU 是否支持 idivt、TFLite 内嵌版本、Chromium 能否减少重定位、系统服务的启动模型、Kernel owner 审批 kdbus 改用 LLD。
+- 2026-12-11：领导汇报用的总结 md 放在仓库根目录 `LLVM_LLD_RESEARCH_SUMMARY_2026-12-11.md`，按体积、内存、性能、构建速度四类分开写，并列出后续研究。用户要求：一页 PPT 的形式不再使用；只写有效果的研究。
