@@ -181,3 +181,10 @@
 4. 工具链核对：构建实际执行的编译器必须是 Clang、链接器必须是 LLD，记录版本和 SHA。若使用 GNU ld，记为 BLOCKED 后停止。Clang/LLD 版本与 22.1.8 不同时继续，但要在报告中写明。
 5. Baseline 与 Candidate 都在这个构建根中完成，构建后证明两边依赖 NEVR 完全一致。原版 spec 不改。
 6. 如果找不到满足第 1 条的快照对，或者补齐后仍有依赖无法解析，记为 BLOCKED，并给出"改到内网机器构建"所需的输入清单：SRPM、spec、白名单、Candidate 的 spec diff、验证脚本、需要带回的脱敏结果格式。不要再尝试其他公开快照组合。
+
+### D-8 工具链覆盖与认证恢复（2026-12-11）
+
+- 公开构建日志显示本快照 gRPC 原本由 GNU 14.2.0 编译。允许 Baseline 与 Candidate 两边都使用同一个 gRPC 专用构建入口中的 `_toolchain_override clang` 宏；这一项不算 A/B 变量，但要在 GBS_AB.md 中写明 Baseline 已不是公开原版构建。
+- 是否真的用了 Clang + LLD，只以实际 execve/argv 记录为准。链接器若是 GNU ld，按 D-7 记为 BLOCKED。
+- Baseline 与镜像 23 个 ELF 的导出差异照常报告。如果差异超过 1%（按导出符号数计），Candidate 照样构建，但收益只能写成"Clang 构建下"的结果，不能直接换算到镜像。
+- 认证：由用户在终端重新输入密码后，从未改动的 Baseline 入口继续。快照对、SRPM、白名单都已冻结，不重新选择。
