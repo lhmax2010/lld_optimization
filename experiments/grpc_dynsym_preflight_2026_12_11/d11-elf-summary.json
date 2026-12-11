@@ -1,0 +1,10 @@
+{
+  "elf_count": 23,
+  "baseline_elf_bytes": 24201620,
+  "candidate_elf_bytes": 13742824,
+  "delta_bytes": -10458796,
+  "removed_exports": 46198,
+  "added_exports": 0,
+  "needed_changed": 1,
+  "sha_equal": 8
+}

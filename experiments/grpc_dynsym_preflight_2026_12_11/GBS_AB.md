@@ -575,3 +575,57 @@ admission threshold. The new hidden set is a subset of D-10's and the same
 37 ELF and 23 package ELF were used, so D-10's bounded 0-row dynamic-name
 lookup finding remains applicable. It does not establish global absence of
 `dlsym` risk. These are estimates, not measured Candidate savings.
+
+## D-11 stage 2: one Candidate build and static ELF comparison
+
+**Build: PASS. ABI: FAIL. Promotion checks: stopped on ABI difference.** The
+first isolation attempt was an environment failure because the copied D-10
+entry lacked the saved binfmt registration script. The summary and log were
+retained locally; the missing file was restored from the same D-10 root and
+the one permitted environment retry then completed. No experimental
+parameter changed. The D-11 GBS build exited **0** and produced five RPMs.
+Its [reduced summary](d11-candidate-build-summary.json) reports 1,848 compile
+driver calls, 45 successful LLD calls (23 shared links), 0 GNU ld calls, and
+the same Clang/LLD binary hashes as D-10 Baseline. Installed dependency
+NEVRAs are **159/159 equal**.
+
+The [23-ELF comparison](d11-elf-ab.csv) reports Candidate total ELF bytes
+**13,742,824**, down **10,458,796 B** from Baseline **24,201,620 B**. Removed
+dynamic export entries total **46,198**, with none added. Major ELF reductions
+include `libgrpc.so` −4,800,052 B, `libgrpc_unsecure.so` −3,484,732 B and
+`libgrpc_authorization_provider.so` −1,867,096 B. These are measured
+unstripped ELF file deltas; they do not imply equal installed image or memory
+benefit. RPM size comparison and section-level package accounting were not
+completed before the ABI gate failure.
+
+The hard ABI gate **fails**: `libgrpc_authorization_provider.so.1.76.0` changed
+its ordered `DT_NEEDED` sequence (the other 22 retained sequence). All 23
+libraries retained their Baseline SONAMEs; symbol version sections and
+security-property comparison were not completed. The version script removed
+symbols that passed static name-presence preflight but were needed to preserve
+the authorization-provider dependency ordering. The image binding model is
+not a substitute for runtime loader semantics.
+
+Per G-3, the ABI discrepancy blocks promotion. Full package and image symbol
+resolution proof, Candidate RPM/Provides/Requires accounting, Candidate
+`protoc`/`grpc_cpp_plugin` hello-world link and QEMU loopback were not run
+after this gate failed. This is **not a passing A/B optimization**, even
+though it produced a large ELF delta. Do not infer performance, PSS or product
+safety from file-size reduction.
+
+| Check | Result |
+|---|---|
+| D-11 map preflight | PASS, 82/82; 366 added names; 924,080 B static proxy |
+| Candidate build | PASS, 5 RPMs |
+| Compile/link tool identity | PASS, Clang/LLD hashes match D-10; GNU ld 0 |
+| Dependency NEVRA | PASS, 159/159 |
+| ELF file total | −10,458,796 B; Candidate 13,742,824 B |
+| Export entries | −46,198; 0 added |
+| SONAME | PASS, all 23 unchanged |
+| Ordered DT_NEEDED | FAIL, 1/23 changed |
+| Other ABI/security, exhaustive resolution, hello-world/QEMU | NOT_TESTED |
+
+The isolated D-11 Candidate root, RPMs, full logs and execve trace remain
+local. The report, ELF CSV, D-11 map, scripts and hash summaries are the
+published evidence. A new Candidate or revised whitelist requires a new PM
+task; no further link experiment was attempted.
