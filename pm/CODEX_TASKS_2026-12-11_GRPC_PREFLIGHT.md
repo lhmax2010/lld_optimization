@@ -111,3 +111,50 @@
 ### 输出
 
 在同一目录追加 `GBS_AB.md`，给出 Baseline 和 Candidate 的对比、ABI 和使用者检查、QEMU 结果和结论。每完成一个阶段就提交并推送一次。
+
+## PM 决定（2026-12-11，预检之后）：G-0、G-2 门槛的修订，进入 GBS 第二轮
+
+预检结论已采信（`cb408d6`）。下面两处阻塞由 PM 作出决定，作为研究实验的门槛定义：
+
+### D-1 源码和依赖（修订 G-0）
+
+- A/B 实验比较的是 Baseline 与 Candidate 两次构建，不要求与镜像中的那一版逐字节相同。**批准使用公开 SRPM `grpc-1.76.0-0.src.rpm`（Unified `20261203.225642` 快照）** 作为两边共同的源码输入；它的 NEVR 与镜像中的 `libgrpc 1.76.0-0` 相同。
+- 构建环境使用保存的 GBS 配置（Base `20261203.022926` / Unified `20261203.094314`）。依赖由 GBS 解析，**不要求事先核齐 158 项**；构建完成后证明 Baseline 与 Candidate 的依赖 NEVR 完全一致即可。若依赖无法解析，记为 BLOCKED 并回报缺失的包。
+- 构建完成后，比较 Baseline 的 23 个 ELF 与镜像中对应 ELF 的导出集合，报告差异规模（例如导出名的增减数）。这一项只用于说明代表性，不作为门槛。
+
+### D-2 "必须保留"的定义（修订 G-2 第 2 条）
+
+白名单 = 以下三类的并集，其余导出全部隐藏：
+1. **公开命名空间与前缀**（按 demangle 后的名字判断）：
+   - `grpc::`（含 `grpc::internal`、`grpc::experimental`）、`grpc_event_engine::`；
+   - C 接口 `grpc_*`、`gpr_*`、`census*`、`upb_*`、`_upb_*`、`address_sorting_*`；
+   - 上述命名空间中类的 vtable、typeinfo、typeinfo name、guard 变量和 thunk。
+2. **镜像中实际使用的符号**：任何 ELF 的未定义符号，只要按模型会绑定到这 23 个库就保留，包括 23 个库彼此之间的引用。
+3. 预检中 1,049 行绑定记录涉及的全部名字。
+
+另外：
+- 13 个"仅有同名符号"的潜在使用者，凡是不在 `DT_NEEDED` 中依赖当前 gRPC SONAME、并且自带旧版 gRPC 副本的，不在本次范围内，在报告中逐一列明。
+- 与独立 abseil/protobuf 库重名的 99 个符号：隐藏 gRPC 中的副本是允许的，因为 gRPC 内部会绑定自己的副本，外部使用者则会绑定独立库中的定义。报告中说明这是一项行为变化。
+- 对外 SDK 用户的接口约定交给 gRPC owner 确认，**不阻塞本次研究测量**。
+
+### D-3 机制和作用范围
+
+- 使用一个匿名 version script，格式为 `{ global: <白名单>; local: *; };`，通过 spec 的 `LDFLAGS` 统一传入。
+- 由于 LLD 默认会把"白名单中不存在的名字"当作错误，允许同时加 `-Wl,--undefined-version`。这两个参数合起来算作**一个链接改动**。
+- 编译参数不变。
+- 构建后用 argv 审计说明这两个参数实际作用到了哪些链接目标（23 个库和各个可执行文件）。可执行文件本来就不导出符号，所以不受影响，这一点也要验证。
+
+### D-4 Candidate 放行（替代原 G-2）
+
+按 D-2 生成白名单后，重新估算节省量：
+- 估算的 `.dynsym` + `.gnu.hash` 减少量不少于 200 KB，才构建 Candidate；
+- 动态查找检查仍然要求"未发现"涉及被隐藏名字的 `dlsym` 或同名字符串。
+
+### D-5 Candidate 的额外验证（追加到 G-3）
+
+1. **解析检查：** 对这 23 个库自身，以及镜像中依赖它们的 ELF，用 Candidate 的库重做符号解析，未定义符号必须 100% 能解析到。
+2. **公开接口实测：**
+   - 用 Candidate 构建产出的 `protoc` 和 `grpc_cpp_plugin`，加上 gRPC 上游 `examples/protos/helloworld.proto`，生成代码；
+   - 写一个使用 `grpc::CreateChannel`、`ServerBuilder`、同步 stub 的回环客户端/服务端；
+   - 分别链接到 Baseline 和 Candidate 的库，必须都能成功链接，并在 QEMU 中完成一次回环调用，两边输出一致。
+   - 如果 GBS 构建中没有产出可以在主机上运行的 `protoc` 和 `grpc_cpp_plugin`，可以用同版本的公开工具在主机上生成代码，并在报告中说明。
