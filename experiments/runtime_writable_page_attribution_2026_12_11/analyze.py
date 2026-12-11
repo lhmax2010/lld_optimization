@@ -66,16 +66,20 @@ def elf_layout(path):
         sections[target] = (bytes_, len(unique_pages))
     relro_pages = len(page_set(raddr, raddr + rmem))
     writable_pages = len(set().union(*(page_set(p[2], p[2] + p[5]) for p in loads)))
-    # This bound ignores mandatory alignment, mixed section pages and ABI constraints.
-    relro_bytes = sum(row[5] for row in sh if row[5] and row[2] & 1 and row[3] >= raddr and row[3] + row[5] <= raddr + rmem)
-    other_bytes = sum(row[5] for row in sh if row[5] and row[2] & 1 and any(p[2] <= row[3] and row[3] + row[5] <= p[2] + p[5] for p in loads) and not (row[3] >= raddr and row[3] + row[5] <= raddr + rmem))
-    ideal = (align_up(relro_bytes) + align_up(other_bytes)) // PAGE
+    # A strict capacity lower bound: every SHF_ALLOC|SHF_WRITE section byte
+    # needs address space. Ignore all alignment and protection boundaries.
+    # Rounding RELRO and non-RELRO groups separately is *not* a lower bound:
+    # LLD can move a BSS tail into existing file-backed page slack.
+    writable_section_bytes = sum(row[5] for row in sh if row[5] and (row[2] & 3) == 3)
+    ideal = align_up(writable_section_bytes) // PAGE
+    if ideal > writable_pages:
+        raise ValueError('writable sections exceed writable PT_LOAD capacity')
     return dict(relro_file_lo=rfile_lo, relro_file_hi=rfile_hi,
                 writable_pages=writable_pages, relro_pages=relro_pages,
                 bss_extension_bytes=sum(max(0, align_up(p[2] + p[5]) - align_up(p[2] + p[4])) for p in loads),
                 relro_end_padding_bytes=align_up(raddr + rmem) - (raddr + rmem),
-                ideal_pages_optimistic=ideal,
-                optimistic_reducible_pages=max(0, writable_pages - ideal),
+                min_writable_pages_bytes_only=ideal,
+                max_reducible_pages_bytes_only=writable_pages - ideal,
                 **{f'{s}_bytes': sections[s][0] for s in SECTIONS},
                 **{f'{s}_pages': sections[s][1] for s in SECTIONS})
 
