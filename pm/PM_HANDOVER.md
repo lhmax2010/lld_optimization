@@ -191,3 +191,12 @@ Codex 夜间批次已推送到 `4820047`。PM 对照本地原始数据逐项复�
 - 执行事件：Codex 在一次文件名枚举时误触 Orderfile 目录，收到权限拒绝；没有打开其中的文件，也没有修改目录或锁，之后已限定检索范围。PM 已记录在案，后续任务书继续明确禁止访问。
 
 - 2026-12-11 gRPC 预检（`cb408d6`）：采信。gRPC 的 23 个 ELF 中，`.dynsym` + `.dynstr` + `.gnu.hash` 约 9.40 MB，含 22,199 个 `grpc_core::` 内部导出；abseil 由动态库提供（`gRPC_ABSL_PROVIDER=package`）。Codex 判定 BLOCKED 的两条原因由 PM 作出决定：同 NEVR 的公开 SRPM 可以作为 A/B 的源码输入；必须保留的符号按"公开命名空间 + 实际使用"定义，并加做 helloworld 实测。决定已写入任务书"PM 决定"一节（`2220aaa`）。
+
+### Kernel LLD 专项并入周报（2026-12-11）
+
+- 来源：`lhmax2010/LLD-Image-Verify` 的 `kernel-result/`，固定提交 `9ba50d3c`。已读 FINAL_KERNEL_LLD_SUMMARY、SIDE_EFFECT_ROOT_CAUSE_SUMMARY，以及含 28 项的 OPTIMIZATION_DECISION_MATRIX。
+- 周报中新增两项（总数 24 → 26）：
+  - "Kernel 适配 LLD"：真机验证，E4 + E5（只到启动）。kdbus.o −20.22%，.debug_str −84.08%，kdbus.ko −0.79%；代价是链接 5.647 → 11.878 ms，峰值 RSS 7,700 → 53,348 KiB。
+  - "LLD 链接开销优化"：已排除。5 类原型都有得有失，保持默认配置。
+- 待办：Kernel owner 审批；Phase 16B 设备上的 kdbus 功能测试已暂缓，至今执行了 0 项。
+- 不再给 Codex 派 Kernel LLD 任务。LLVM 自身的 PGO/ThinLTO/BOLT 另立方向。
