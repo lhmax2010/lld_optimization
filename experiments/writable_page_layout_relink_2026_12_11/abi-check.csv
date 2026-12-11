@@ -1,0 +1,6 @@
+target,needed_soname_equal,version_names_equal,normalized_dynsym_equal
+subprojects/gst-plugins-base/gst-libs/gst/video/libgstvideo-1.0.so.0.2411.0,True,True,True
+subprojects/gstreamer/gst/libgstreamer-1.0.so.0.2411.0,True,True,True
+subprojects/gst-plugins-good/gst/effectv/libgsteffectv.so,True,True,True
+subprojects/gstreamer/plugins/elements/libgstcoreelements.so,True,True,True
+subprojects/gst-plugins-base/gst-libs/gst/audio/libgstaudio-1.0.so.0.2411.0,True,True,True
