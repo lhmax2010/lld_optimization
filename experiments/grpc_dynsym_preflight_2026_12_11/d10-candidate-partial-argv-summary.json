@@ -1,0 +1,16 @@
+{
+  "baseline_compile_count": 1848,
+  "baseline_link_count": 45,
+  "candidate_compile_argv_absent_from_baseline": 4,
+  "candidate_compile_count": 1834,
+  "candidate_link_argv_after_removing_two_flags_absent_from_baseline": 7,
+  "candidate_link_count": 43,
+  "candidate_link_flag_occurrences": {
+    "--undefined-version": 21,
+    "--version-script=": 21
+  },
+  "parse_failures": {
+    "baseline": 0,
+    "candidate": 0
+  }
+}

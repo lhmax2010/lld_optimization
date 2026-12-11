@@ -474,3 +474,63 @@ the other 14 consumer ELF are the same frozen image inputs. This is a
 bounded **"not found"** result, not proof that dynamic lookup never occurs.
 The D-4 200 KB estimate gate and lookup gate therefore both pass. The
 Candidate must still satisfy every G-3/D-5 measured ABI and function gate.
+
+## D-10 stage 3: Candidate link failure
+
+**Status: FAIL (link); stop at Candidate build.** The unchanged Baseline and
+Candidate used the same Toolchain snapshot pair, source inputs, `--threads=1`,
+`-j1`, and **159/159 identical installed dependency NEVRAs**. The Candidate
+[spec diff](d10-candidate-spec.diff) adds only the anonymous version map as
+`Source4` and appends `-Wl,--version-script=%{SOURCE4}` plus
+`-Wl,--undefined-version` to `LDFLAGS`. The map is the D-2 regenerated
+5,808-name file from stage 2. This is the approved one-variable link change;
+no C/C++ source or compile flags were intentionally changed.
+
+GBS exited **1**; no Candidate RPM was produced. The first LLD error occurred
+while linking `grpc_cpp_plugin`, immediately after linking
+`libgrpc_plugin_support.so`. LLD reported **25 distinct undefined symbols**,
+including `grpc_cpp_generator::GetHeaderPrologue`. The representative
+symbol is a `GLOBAL DEFAULT` dynamic export in the Baseline
+`libgrpc_plugin_support.so.1.76.0`, absent from the Candidate dynamic symbol
+table, and absent from the 5,808-name map. The version map therefore
+removed a build-time dependency that D-2's image-consumer whitelist did not
+cover. This is a direct failure of the proposed global version-script scope;
+it is not an environment or dependency-resolution error. The build was not
+retried and no alternate link parameters were tried.
+
+The [reduced build summary](d10-candidate-build-summary.json) records the raw
+build and execve log hashes, actual tool hashes, and **43** successful LLD
+execve events (including **21** shared links), with **0 GNU ld**. Clang and
+LLD hashes match the Baseline exactly. The
+[failure summary](d10-candidate-failure-summary.json) lists the 25 names and
+first diagnostic location. The
+[partial argv audit](d10-candidate-partial-argv-summary.json) saw **1,834**
+Candidate compile invocations and **21** successful link invocations carrying
+each of the two new flags. Four Candidate compile argv and seven normalized
+link argv were not identical to an original Baseline invocation, so the
+full G-3 single-variable argv gate is **not proven**. These may include
+configure-stage commands, but their cause was not established. The build
+failure itself already mandates stopping under G-3. The private complete
+logs, trace, build root, and partial ELF remain local; only reducers, hashes
+and summaries are published.
+
+| Check | D-10 result |
+|---|---|
+| Baseline build and image SHA comparison | PASS; 23/23 exact |
+| Candidate build | FAIL; `grpc_cpp_plugin` undefined symbols |
+| Candidate ELF/RPM size change | NOT_TESTED; no RPM |
+| G-3 ABI, dependency order, security and consumer resolution | NOT_TESTED |
+| D-5 helloworld link and QEMU loopback | NOT_TESTED |
+
+**Gate interpretation.** G-3 says a compile or link failure is FAIL and must
+stop without changing other parameters. Accordingly, missing plugin-support
+exports are recorded as a mechanism defect in this Candidate, not treated as
+an environment error eligible for a retry. A future PM-approved iteration
+would need to include build-time plugin support consumers in the retained
+symbol contract or narrow the version-script scope, then restart a fresh
+Baseline/Candidate audit. This is a recommendation only; it was not executed.
+
+**Suggested matrix/report update:** record the gRPC visibility Candidate as
+link FAIL, with no measured size or runtime benefit. Preserve the exact
+Baseline reproducibility and 929,340-byte static estimate as separate
+evidence; the latter is not an observed saving.

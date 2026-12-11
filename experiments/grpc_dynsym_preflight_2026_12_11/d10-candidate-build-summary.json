@@ -1,0 +1,21 @@
+{
+  "build_log_sha256": "8f89654b9ffc35af06625f8ef64b24a2490ed62be715d5e12ccf16eb4b0fc476",
+  "execve_counts": {
+    "clang_driver": 1871,
+    "compile_driver": 1834,
+    "host_accel_clang": 2,
+    "lld": 43,
+    "shared_lld": 21
+  },
+  "execve_log_sha256": "fcdda38ba9c79e800b5b73a970bb31cd31f2050cd95e7350ad951e2902a7964e",
+  "exit_code": 1,
+  "first_error_kind": "error:",
+  "last_build_percent": "99",
+  "resource_log_sha256": "b3f692c90f8f9df6d8c5a55b34826370548786665a785b153b4d14ff52c9c31f",
+  "rpm_artifacts": {},
+  "tool_hashes": {
+    "host_accel_clang": "531ec983e56ab39e4cde8a4aeeb3b22c458f347fb76613796fbc35c75daa4c51",
+    "target_clang": "c70200c0300fc5178f5ba7d15bbee37d38006e103b78d797831e3cd3d005e0bf",
+    "target_lld": "f31dd87b1262de96c418cb6cbfb1459279312d59afd79c25af454224044b4342"
+  }
+}
