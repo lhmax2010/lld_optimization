@@ -188,3 +188,18 @@
 - 是否真的用了 Clang + LLD，只以实际 execve/argv 记录为准。链接器若是 GNU ld，按 D-7 记为 BLOCKED。
 - Baseline 与镜像 23 个 ELF 的导出差异照常报告。如果差异超过 1%（按导出符号数计），Candidate 照样构建，但收益只能写成"Clang 构建下"的结果，不能直接换算到镜像。
 - 认证：由用户在终端重新输入密码后，从未改动的 Baseline 入口继续。快照对、SRPM、白名单都已冻结，不重新选择。
+
+### D-9 工具链来源（2026-12-11，回应 e98371b）
+
+背景：公开站上 20261210.120633 / 20261205.142324 这对快照的项目配置要求 gcc/gcc-c++，构建实际用的是 GCC 14.2.0 + GNU ld 2.43；`_toolchain_override clang` 没有任何作用。而之前 20261203 那对快照的公开 gRPC 构建日志显示用的是 Clang；GStreamer 的保存环境实测是 Clang 22.1.8 + LLD 22.1.8。做 A/B 的目的，是测量**和镜像一致的工具链**下的效果。
+
+1. **先确认镜像用的是什么工具链（离线，只读）。** 读取镜像中 23 个 gRPC ELF 的 `.comment` 节，以及能说明链接器身份的信息（LLD 会写入 `Linker: LLD x.y.z`），写进 GBS_AB.md。
+   - 23 个都是 Clang + LLD：走第 2 条。
+   - 23 个都是 GCC + GNU ld：D-7 里 LLD 的要求作废（那条是按"镜像由 LLD 链接"写的）。直接用 D-8 的 GCC 构建根做 Baseline 和 Candidate，结论标注"GCC/GNU ld，与镜像一致"。
+   - 两者混杂或无法判断：BLOCKED，报告具体情况。
+2. **移植工具链配置（两边同样处理）。** 把 GStreamer 保存环境（20261203 那对快照）的项目配置和 D-8 下载的项目配置（SHA `94dc8d3e…`）做 diff。只把与编译器、链接器选择有关的部分移植到 gRPC 专用根的本地项目配置里：Required/Preinstall/Substitute 中的 gcc → clang/lld 替换、选择 CC/CXX 和 `-fuse-ld=lld` 的宏、对应的 optflags 差异。其他内容不动。
+   - 把完整 diff 和移植后的配置 SHA 写进 GBS_AB.md，并逐行说明为什么要移植这一行。
+   - 所需的 clang、lld、compiler-rt 等包只能来自所选 Base/Unified 快照（Base 元数据中有 Clang 22.1.8-9.4）。不得从 20261203 的缓存中取包。
+   - 以 execve 为准核对：编译器必须是 Clang，最终链接器必须是 LLD。记录可执行文件的 SHA，并与 GStreamer 环境的 Clang `a4503090…` 和 LLD `16ca0f9b…` 比较；不同时写明差异，不算失败。
+   - 这一项算"环境修复"，最多尝试 1 次。移植后仍不是 Clang + LLD，或者需要的改动超出工具链选择的范围（例如要换掉大量其他包），记为 BLOCKED，并按 D-7 第 6 条写出改到内网机器构建的输入清单。
+3. 其余流程不变（Baseline → 与镜像的导出差异 → Candidate → G-3/D-5 验证）。导出差异超过 1% 时，按 D-8 标注。
