@@ -203,3 +203,25 @@
    - 以 execve 为准核对：编译器必须是 Clang，最终链接器必须是 LLD。记录可执行文件的 SHA，并与 GStreamer 环境的 Clang `a4503090…` 和 LLD `16ca0f9b…` 比较；不同时写明差异，不算失败。
    - 这一项算"环境修复"，最多尝试 1 次。移植后仍不是 Clang + LLD，或者需要的改动超出工具链选择的范围（例如要换掉大量其他包），记为 BLOCKED，并按 D-7 第 6 条写出改到内网机器构建的输入清单。
 3. 其余流程不变（Baseline → 与镜像的导出差异 → Candidate → G-3/D-5 验证）。导出差异超过 1% 时，按 D-8 标注。
+
+### D-10 链接器身份已有证据；改用 Toolchain 项目快照（2026-12-11，回应 d1aabb5）
+
+**PM 更正。** 镜像检查库 `/home/linhao/lss/LLD_Image_Check` 的 `TARGET-LINKER-EVIDENCE.tsv` 已按 METHODS.md 第 2 节（用 debuglink CRC 与 debuginfo 配对，读取其中的链接器标记）记录了 gRPC 的链接器身份。D-9 的 23 个镜像 ELF 按 SHA-256 与该表逐个对上（23/23），对应的都是：
+
+- 快照：公开 RBS 项目 `tizen-unified-toolchain_20261209.132643`
+- 包：`libgrpc-0:1.76.0-0.armv7l`
+- 链接器标记：`Linker: LLD 22.1.8`
+- 编译器：UNKNOWN（发布物中同时有 Clang 和 GCC 的 ident，不能证明前端）
+
+D-7 选错了项目：`/snapshots/TIZEN/Tizen/Tizen-Unified` 是 GCC 项目，而 LLVM/LLD 产物来自 `https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/` 及其配套的 `tizen-base-toolchain`。D-7 中的快照选择和 D-9 第 2 条（移植配置）作废；D-8 的 GCC 构建根只作历史记录，不再使用。
+
+1. **独立复核链接器和编译器身份（离线，只能用公开下载）。** 从 `tizen-unified-toolchain_20261209.132643` 的 debug 仓库下载 `libgrpc-debuginfo-1.76.0-0.armv7l.rpm`，按 debuglink CRC32 与 23 个 ELF 配对，读取：
+   - `.comment` 中的链接器标记；
+   - gRPC 自身编译单元的 `DW_AT_producer`，用来判定编译器。
+
+   23/23 都是 LLD，链接器门槛就算 PASS。编译器按 `DW_AT_producer` 判定，写进 GBS_AB.md。如果 gRPC 编译单元里有 GNU 的 producer，报告具体比例后停止。
+2. **构建环境改用 Toolchain 项目的快照对。** 首选 `tizen-unified-toolchain_20261209.132643`，Base 用它的 build.xml 指定的 `tizen-base-toolchain` 快照，两者都要能访问；不能访问时，改用当前能访问的最新一对 Toolchain 快照，并说明原因。不混用其他快照，也不改项目配置，用它原生的 Clang/LLD 选择。另建 gRPC 专用根，不动 GStreamer 环境和 D-8 的构建根。记录快照 ID、build.xml 的 SHA，以及每个已安装包的 NEVR、URL 和 SHA。
+3. **源码**用同一 Toolchain 快照里的 gRPC SRPM。如果它与已检查的 SRPM（SHA `3c409c07…`）字节相同，就沿用 5,808 个符号的白名单；不同则按 D-2 重新生成，并报告差异。
+4. **execve 门槛照旧**：编译器必须是 Clang，最终链接器必须是 LLD。记录可执行文件的 SHA，并与 GStreamer 环境的 `a4503090…` 和 `16ca0f9b…` 比较。
+5. **Baseline 额外核对**：把 Baseline 中 23 个 ELF 的 SHA 与镜像比较。逐字节一致最好，作为可重现性的证据；不一致时，报告 `.dynsym`、`.gnu.hash`、`.text` 等主要节的大小差异和导出集合差异（超过 1% 时按 D-8 标注）。然后按原流程进行 Candidate 构建和 G-3/D-5 的全部验证。
+6. Toolchain 快照对也不可用，或依赖无法解析时：记为 BLOCKED，按 D-7 第 6 条写出改到内网构建的输入清单，不再尝试其他组合。
