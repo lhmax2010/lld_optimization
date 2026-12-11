@@ -1,0 +1,4 @@
+kind,id,url,sha256
+unified-build,tizen-unified_20261210.120633,https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Unified/tizen-unified_20261210.120633/build.xml,389cffb835995213d257283a2c80344b5fff09146ac107d35eaf5a3c17842627
+base-build,tizen-base_20261205.142324,https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base/tizen-base_20261205.142324/build.xml,12dc5a987d9215357d8d1edb6ebcf0038e4ec432950b7e1cae2ed5e0d5a0ad19
+grpc-srpm,grpc-1.76.0-0,https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Unified/tizen-unified_20261210.120633/repos/standard/source/grpc-1.76.0-0.src.rpm,3c409c07534ed8006c4bad8324711e3c01ca82077cf5809f6db8d409401474ed

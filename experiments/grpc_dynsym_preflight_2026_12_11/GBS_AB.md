@@ -174,3 +174,26 @@ curl -LfsS <fallback-Unified-build.xml>  # read base_id
 curl -LfsS <public-repomd.xml>           # read primary location/checksum
 sha256sum <locally-saved-primary.xml.gz> # compare repomd checksum
 ```
+
+## D-7 current public snapshot pair
+
+D-7 supersedes D-6's snapshot requirement. The public Unified `latest`
+`build.xml` resolves to `tizen-unified_20261210.120633`; the snapshot's own
+`build.xml` names `tizen-base_20261205.142324` as its Base. Both matching
+binary repositories return HTTP 200 for `repodata/repomd.xml`. The selected
+pair, build metadata SHA-256 and source identity are frozen in
+[d7-inputs.csv](d7-inputs.csv). No third snapshot is configured for this A/B.
+
+The selected Unified source repository contains
+`grpc-1.76.0-0.src.rpm`, SHA-256
+`3c409c07534ed8006c4bad8324711e3c01ca82077cf5809f6db8d409401474ed`.
+That SHA matches the already inspected public SRPM, so the **5,808-name D-2
+whitelist is retained**. Its RPM header reports source architecture
+`aarch64`; the identical, architecture-independent SRPM payload is used to
+request an `armv7l` GBS build. This is not evidence that the resulting
+binary will use Clang/LLD; actual compiler/linker argv remains a hard gate.
+The new build root and repository cache are separate from GStreamer. At
+selection time NVMe had 161 GiB free and MemAvailable was about 16.7 GiB.
+
+**Snapshot/source selection: PASS.** Baseline build and package-identity
+collection are next. The earlier D-6 BLOCKED result remains historical.
