@@ -381,3 +381,39 @@ exit status/output hash and raw-log hashes. Keep internal paths, raw logs,
 RPMs and build roots on that machine. After toolchain identity is proven,
 the relevant D-9 route can be selected and the same Baseline/Candidate input
 conditions enforced.
+
+## D-10 stage 1: matched debuginfo identity
+
+**Linker gate: PASS. Compiler gate: PASS for gRPC source compilation units.**
+The official Toolchain Unified `20261209.132643` debug RPM
+`libgrpc-debuginfo-1.76.0-0.armv7l.rpm` has SHA-256
+`559164a4b5dc1a1819c27661c763880e4705dce55e4446fff5d3a57945fd4440`;
+this matches that repository's `primary.xml.gz` checksum entry. Its 23
+debug files match the 23 Baseline-image ELF by `.gnu_debuglink` CRC32
+**23/23**. Each matched `.comment` says `Linker: LLD 22.1.8`.
+
+DWARF compile-unit producer records from these debug files show **1,690
+Clang 22.1.8 gRPC-source CUs and 0 GNU gRPC-source CUs**. Another 55 GNU
+producer CUs are outside the gRPC source tree (runtime/startup material);
+they are retained in the count rather than interpreted as the gRPC
+front end. The per-ELF CRC, linker marker and producer counts are in
+[d10-debuglink-producers.csv](d10-debuglink-producers.csv), SHA-256
+`48a952b749dbab97a8c072f2c6dffafb0f2174adc57b37b298038dbafe929696`.
+The [read-only checker](check_d10_debuginfo.py) has SHA-256
+`d8cd00b8bfc8b34f78848e7f31edd21d9865536731ebfeefe043e1c7fd590d37`.
+It does not execute image code or publish raw DWARF paths. This directly
+resolves D-9's absent stripped-file `.comment` marker; D-9's historical
+BLOCKED result remains unchanged.
+
+The Unified Toolchain snapshot's `build.xml` is accessible and has SHA-256
+`cc91a5b4edd06666fb9064f24c54356a88ff29b784f351353ca2c2f9be926d7f`.
+It names Base Toolchain `20261208.114415`, whose accessible `build.xml`
+has SHA-256
+`9628dbff1e056792a8a68a3b8e6b17a52b04a982e6eaea7f64315f3b7150a842`.
+The same Unified snapshot's `grpc-1.76.0-0.src.rpm` is accessible, with
+SHA-256 `6ad4f039de1b26fe43847fe857fd8460ea2b9da83e0e6b22dec9af6536305139`.
+Although its NEVR and VCS match the prior SRPM, it is **not byte-identical**
+to the earlier `3c409c07…` source RPM; D-10 therefore requires a fresh D-2
+whitelist from the new Baseline exports. No new Baseline or Candidate was
+built in this stage. The build toolchain still requires actual `execve`
+verification.
