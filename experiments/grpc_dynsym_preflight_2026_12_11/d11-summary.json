@@ -1,0 +1,23 @@
+{
+  "absent_probe_outputs": 15,
+  "added_extra_exports": 366,
+  "added_from_b_only": 0,
+  "added_link_imports": 25,
+  "added_names": 366,
+  "added_overlap_a_b": 25,
+  "combined_proxy_bytes": 924080,
+  "dynsym_proxy_bytes": 739264,
+  "extra_libraries": {
+    "libgrpc_plugin_support.so.1.76.0": 366
+  },
+  "final_names": 6174,
+  "gnu_hash_proxy_bytes": 184816,
+  "image_consumers": 37,
+  "link_outputs": 45,
+  "lookup_risk_reuse": "MONOTONIC_SUBSET_OF_D10_HIDDEN_SET",
+  "map_sha256": "bce401273ccecbabcf208286b660b7b8e2db8a5be7d47653d26e8a3b6893cba4",
+  "original_names": 5808,
+  "preflight_fail": 0,
+  "preflight_pass": 82,
+  "present_link_outputs": 30
+}

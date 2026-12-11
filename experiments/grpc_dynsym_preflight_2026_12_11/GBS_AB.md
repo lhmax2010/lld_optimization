@@ -534,3 +534,44 @@ Baseline/Candidate audit. This is a recommendation only; it was not executed.
 link FAIL, with no measured size or runtime benefit. Preserve the exact
 Baseline reproducibility and 929,340-byte static estimate as separate
 evidence; the latter is not an observed saving.
+
+## D-11 stage 1: package-build consumer closure
+
+**Preflight: PASS; Candidate build: NOT_TESTED at this stage.** D-10's
+byte-identical Baseline, source, Toolchain snapshot pair and 159-package
+dependency set were reused without rebuilding. The saved Baseline `ld.lld`
+execve trace contains 45 link invocations. Thirty final ELF files remain in
+the isolated build tree. Fifteen deleted CMake/driver probe outputs have no
+package DSO or archive reference in their saved link argv, so their package
+provider use is zero under this bounded model. Separately, the 14 non-package
+image consumers were extracted by a userspace ext4 reader from the saved
+Baseline rootfs (SHA-256
+`5fd26cb6344603ad62b297c86cf3f1b31b45ee51373d1d31c3b5a86ec09517c6`);
+all 14 match the frozen ELF inventory SHA. No mount or image modification was
+used.
+
+The [D-11 generator and preflight](d11_allowlist_preflight.py) adds **366
+unique names** to D-2's 5,808, yielding a [6,174-name map](d11-allowlist.map)
+(SHA-256 `bce401273ccecbabcf208286b660b7b8e2db8a5be7d47653d26e8a3b6893cba4`).
+All 366 additions are dynamic exports from the one package-built DSO absent
+from the image's 23 gRPC ELF, `libgrpc_plugin_support.so.1.76.0`. The 45-link
+scan found **25** package-provided imports not already in D-2; all 25 overlap
+those 366 names, leaving **0 names unique to rule (b)**. D-2's names and
+binding rules remain in the map. The [new-name list](d11-added-names.txt) and
+[source/estimate summary](d11-summary.json) preserve those counts.
+
+The [one-shot resolution table](d11-preflight.csv) has **82/82 PASS** rows:
+45 Baseline link invocations plus 37 image ELF. For existing link outputs,
+every undefined dynamic name also exported by a package DSO is retained; for
+the 15 deleted probes, the link argv contain no package DSO/archive input.
+For image ELF, the frozen 1,049-row breadth-first `DT_NEEDED` binding model
+was checked against the actual undefined-symbol tables; private older gRPC
+copies with only same-name collisions are not treated as consumers of the
+current package. This is a static resolution model, not a target loader run.
+
+The [D-4 section proxy](d11-estimate.csv) is **739,264 B** `.dynsym` plus
+**184,816 B** `.gnu.hash`, **924,080 B** total, still above the 200,000 B
+admission threshold. The new hidden set is a subset of D-10's and the same
+37 ELF and 23 package ELF were used, so D-10's bounded 0-row dynamic-name
+lookup finding remains applicable. It does not establish global absence of
+`dlsym` risk. These are estimates, not measured Candidate savings.
