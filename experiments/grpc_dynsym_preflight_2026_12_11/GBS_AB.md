@@ -245,3 +245,74 @@ Resume from the unchanged Baseline entry when normal authentication is
 available. The pair and source are frozen; no alternate repository or
 package mix is needed. The numeric D-4 projection remains a static model,
 not a measured size or memory result.
+
+## D-8 Baseline retry: actual toolchain gate
+
+The normal authentication succeeded. The first fresh-root attempt resolved
+the package dependencies but stopped at 0 seconds because GBS expected the
+SRPM's six files in its local source directory, which the fresh root had not
+populated. No compiler or linker ran in that attempt. This was treated as
+the one allowed **environment** repair: a new gRPC-only root was prepared
+with those six **byte-identical** original SRPM files. The spec SHA-256
+remained `55aa3ab22c9f4297acf65eae55fbca6f8eea5ab9252a98ceab0ab68e83f02f9c`;
+the source tar SHA-256 remained
+`db1bb7207b088a10bf343407bd570d40b10d029b36d5a7a477298c53733ba740`.
+The first attempt's local raw log SHA-256 is
+`20b2f18d8963ebec9a18308906e37defbfc1375a92130c8ab7c6807ba7ccc823`.
+The selected Base/Unified pair, `--threads=1`, `-j1`, isolation and
+`_toolchain_override clang` request were unchanged.
+
+The environment retry installed **153** build-root RPMs, **136** from the
+selected Base and **17** from the selected Unified repository. The
+[full installed-package manifest](d8-baseline-dependencies.csv) gives each
+NEVRA, exact public download URL and downloaded RPM SHA-256. All **153/153**
+cached RPM SHA-256 values match their respective official primary repository
+metadata. The [manifest generator](record_gbs_packages.py) takes private
+paths as arguments and writes no private path to its output. Manifest
+SHA-256: `7532afa4f4251b01736f3e802447b00e0eb2df2e1ce894782fcf0435e8537251`.
+
+**The actual compiler/linker gate failed.** CMake identified GNU **14.2.0**
+for both C and C++. The `execve` trace shows `/bin/c++` compiling gRPC files
+and the GCC `collect2` driver invoking
+`/usr/armv7l-tizen-linux-gnueabi/bin/ld` during a CMake link probe. The
+installed linker is binutils **2.43**, not LLD. Paths below are paths
+*inside the isolated ARM build root*, not host locations:
+
+| Executed tool | Identity | SHA-256 |
+|---|---|---|
+| `/bin/cc` | GCC 14.2.0 | `d9acc2337e2d3c830178e3b9460067f69937f24d801c10a3ce79530e725b9a0e` |
+| `/bin/c++` | GCC 14.2.0 | `2fd1a49303ae6b282712c0fdd9cc8af191877ab321f9cb07b5b73da780e27a5c` |
+| `/usr/armv7l-tizen-linux-gnueabi/bin/ld` | GNU binutils 2.43 | `b80046e74868f5b8f8b3f6c22fa8122ae951a32e8672a2075698c6f75087649a` |
+
+The standard snapshot's downloaded project configuration (SHA-256
+`94dc8d3e2f4e85f5138ea9fe4124f370af9c6cf68ef5331e42135e691963bc8f`)
+requires `gcc`/`gcc-c++` and has no `_toolchain_override` definition.
+Although the GBS argv **did** carry `_toolchain_override clang`, the macro
+had no effect on its tool selection. This is why a package-index listing
+Clang 22.1.8 cannot establish a Clang build.
+
+After observing the actual GNU compiler and linker, we terminated only the
+user-owned `make -j1` node of this gRPC process tree. GBS then exited; no
+experiment build or stop process remains. The raw build/execve logs remain
+local, with SHA-256 respectively
+`e0cddad32005d5cf11311544cbadd5513a8224881bc7a6fa5ab685b8729c431a`
+and `956c32caf55cfdff6408cd166c81e72001373f4b4aafc540268ff6e566cb0bf0`.
+The interrupted attempt took 14:36.83 elapsed with 1,323,456 KiB peak
+host RSS. GBS's nonzero exit is the deliberate hard-gate stop, **not** a
+source compilation failure. No Baseline RPM was produced.
+
+| D-8 validation | Status |
+|---|---|
+| Authentication and paired-repository dependency resolution | **PASS** |
+| Installed package NEVR/URL/SHA identity | **PASS**, 153/153 |
+| Actual Clang + LLD identity | **BLOCKED**; GNU 14.2.0 + GNU ld 2.43 executed |
+| Baseline RPM and 23-ELF export comparison | **NOT_TESTED** |
+| Candidate and single-variable argv/NEVR/size/ABI checks | **NOT_TESTED** |
+| Consumer resolution, helloworld and QEMU | **NOT_TESTED** |
+
+**Stop condition:** D-7 explicitly requires Clang and LLD. A new local
+build-configuration mechanism would be needed to select both tools in this
+standard snapshot; that mechanism is outside D-8's approved
+`_toolchain_override clang` entry. No Candidate build, snapshot switch or
+spec workaround was attempted. The 929,340 B size figure remains a static
+projection from the earlier image, not a Clang A/B measurement.
