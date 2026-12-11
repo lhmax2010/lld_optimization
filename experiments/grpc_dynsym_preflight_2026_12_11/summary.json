@@ -1,0 +1,15 @@
+{
+  "inventory_elf": 2837,
+  "grpc_elf": 23,
+  "direct_consumers": 1,
+  "modeled_bindings": 1049,
+  "whitelist_symbols": 4714,
+  "provisional_hidden_symbols": 24889,
+  "naive_dynsym_plus_hash_upper_bytes": 984560,
+  "dynsym_candidate_bytes": 787648,
+  "dynstr_naive_ceiling_bytes": 7406941,
+  "grpc_sha_verified": 23,
+  "all_public_interface_covered": "UNKNOWN",
+  "exact_loader_binding_proven": "UNKNOWN",
+  "risk_rows": 0
+}

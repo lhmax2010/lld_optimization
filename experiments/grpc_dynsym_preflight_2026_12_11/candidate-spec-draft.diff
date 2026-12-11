@@ -1,0 +1,8 @@
+--- a/grpc.spec
++++ b/grpc.spec
+@@ -105,4 +105,5 @@ cd cmake/build
+             -DgRPC_BUILD_CSHARP_EXT=ON           \
+             -DBUILD_SHARED_LIBS=ON               \
++            -DCMAKE_SHARED_LINKER_FLAGS="-Wl,--version-script=@FROZEN_ABSOLUTE_VERSION_MAP@" \
+             -DgRPC_INSTALL=ON                    \
+             -DgRPC_ABSL_PROVIDER=package         \
