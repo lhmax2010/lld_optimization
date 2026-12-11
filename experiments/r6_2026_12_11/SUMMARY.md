@@ -1,0 +1,19 @@
+# R6 offline LLVM/LLD batch — summary
+
+All five tasks used saved or public inputs. No device, GBS, QuickBuild, Gerrit or upstream submission was used. The table separates observed bytes and virtual pages from runtime memory.
+
+| Task | Status / evidence | Key result | Unmeasured or unresolved | Next gate | Commit |
+|---|---|---|---|---|---|
+| [L1: ARM EHABI ICF](../ehabi_icf_upstream_check_2026_12_11/REPORT.md) | PASS / E4 | Fixed LLVM main reproduced wrong `CATCH=11,11`; formal and v2 local ports restored `CATCH=11,22`. Unpatched `check-lld`: 2,645 passed, 0 failed, 668 unsupported; each port: 2,648 passed, 0 failed, 668 unsupported. Five EHABI-negative pairs were protected in both Safe/All ICF. | Representative component and real-device exception coverage NOT_TESTED. | Maintainer review, then component EHABI and runtime regression before product use. | `870ea49` |
+| [L2: writable-page attribution](../runtime_writable_page_attribution_2026_12_11/REPORT.md) | PASS / E4 smaps, E3 ELF | Thirty ELF across three saved snapshots: per-snapshot median GNU_RELRO VMA Private Dirty 11,984 KiB, file-backed RW 5,524 KiB, exact adjacent anonymous BSS candidate 1,080 KiB. Bytes-only writable capacity: 294 current pages versus 265 minimum, at most 29 **virtual** pages. | Anonymous BSS provenance for 306 non-exact VMAs UNKNOWN; a realizable PSS reduction NOT_TESTED. | Require layout-preserving R0 relinks and device memory measurement. | `fb420b0`, correction `8796181` |
+| [L3: guarded layout relink](../writable_page_layout_relink_2026_12_11/REPORT.md) | PASS for bounded static experiment / E3 | Five exact R0 SHA matches; adding only `-z separate-loadable-segments` changed writable PT_LOAD virtual pages 38→31 and eager-relocation target pages 31→27, while ELF bytes rose 9,096,500→9,126,412 (+29,912). Security properties checked unchanged 5/5. | Full addend semantics, package size, load/function, PSS and Private Dirty NOT_TESTED. | Do not promote until a package and runtime benefit justifies the file-size regression. | `90b232a` |
+| [L4: shared-helper rollout map](../shared_helper_rollout_map_2026_12_11/REPORT.md) | PARTIAL / E3 fingerprint, E4 mapping, E2 model | 594 of 2,837 ELF have static helper fingerprints; nonoverlapping matched bytes total 735,400 B. Only 136/594 appear in saved idle mappings. The one-binding-per-member GOT proxy is 7,584 B; 1,010 page-process incidences are a loose virtual-exposure ceiling, **not PSS**. | Actual helper call sites, linked byte savings and runtime dirty-page cost NOT_VERIFIED. | Validate exact call targets and package links on selected high-value components. | `ea24b9a` |
+| [L5: Clang libgcc boundary](../clang_shared_libgcc_option_2026_12_10/REPORT.md#l5--explicit--lgcc-boundary-fix-r6) | PARTIAL / E3 relink, E2 local Driver | Explicit user `-lgcc` no longer suppresses the driver opt-in group; focused lit 1/1. Five frozen R0 and Candidate outputs are byte-exact against C1/O1. Driver suite has the same 36 missing-tool failures as before, with zero new failing names. | Fully provisioned Driver suite, package-wide ABI and runtime behavior NOT_TESTED. | Run complete supported Driver suite and package consumer checks before formal review. | `bc1ec2c` |
+
+## Weekly progress text
+
+在固定的 LLVM 主线版本上复现了 ARM EHABI ICF 错误；两套本地修复均通过新增负例、标准 `check-lld` 和限定范围的 QEMU 异常测试。对 30 个已保存的系统 ELF 与三轮内存快照完成了可写映射归因，给出严格区分于 PSS 的 29 页静态虚拟布局上界。五个 GStreamer DSO 的精确重链显示可写映射减少 7 页，但 ELF 合计增加 29,912 字节，因此该布局参数暂不推广。共享 libgcc helper 的镜像覆盖清单和 Clang 显式 `-lgcc` 边界修复已完成，后者在五个冻结链接目标上保持逐字节一致。
+
+## PM edit suggestions
+
+Keep image and package benefits separate from these R6 offline results. Record L1 as a correctness candidate requiring component/device gates; L3 as a static virtual-page reduction with a file-size regression; L4 as a ceiling model; and L5 as a default-off Clang prototype with incomplete standard regression environment. No HQ summary, weekly report or capability/delivery matrix was changed here.
