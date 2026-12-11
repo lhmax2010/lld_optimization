@@ -6,6 +6,53 @@
 
 > 图表使用 Mermaid 绘制，在 GitHub、GitLab 或装有 Mermaid 插件的编辑器中可以直接显示；每张图下方都附有数据表。
 
+## 优化方案说明（改了什么）
+
+下面逐项说明每个有效方案解决的问题、具体改动（补丁、编译或链接选项）和改动位置；各方案的效果数据见下一节"有效优化方案总览"。补丁都保存在研究仓库中，研究阶段暂不提交正式评审。
+
+### 1. Guarded RELR（LLD 下游补丁）
+
+- **问题：** ARM32 共享库里有大量相对重定位（`R_ARM_RELATIVE`），每条在 `.rel.dyn` 中占 8 字节。RELR 格式可以把它们压缩成位图，但只有支持 `DT_RELR` 的 glibc（2.36 及以上）加载器才认识；直接全局加 `-z pack-relative-relocs` 有兼容风险。
+- **改动：** 在 LLD 中加一个"守卫"：链接 ARM32 共享库时，只有确认链接输入中的 `libc.so.6` 定义了 `GLIBC_ABI_DT_RELR` 版本（即运行时加载器支持 RELR），才自动启用 RELR 压缩，否则保持原样；可执行文件暂不启用。软件包的构建脚本和编译选项都不用改。
+- **补丁：** LLD 下游提交 `3bf2e511`，已移植到 tizen_base（HEAD `d690b3a`），`check-lld` 2,557 项 0 失败。
+
+### 2. Safe ICF（LLD 默认启用 `--icf=safe`）
+
+- **问题：** 不同函数编译出的机器码完全相同（模板实例化、简单包装函数等），链接后各占一份。
+- **改动：** Tizen LLD 下游补丁在 `lld/ELF/Driver.cpp` 中，满足条件时默认启用 `--icf=safe`。Safe 模式只合并地址没有被取用的函数（依据编译器生成的地址重要性表 `.llvm_addrsig`），不改变函数指针比较的语义。
+- **补丁：** LLD 下游提交 `96bcbbe6`（`Driver.cpp` 11 行）。原版 ICF 在 ARM32 上有异常处理误合并缺陷，必须和下面第 3 项的修复一起使用。
+
+### 3. EHABI 感知 ICF v2（自研 LLD 补丁）
+
+- **要解决的问题：** ARM32 的异常展开信息不在函数代码里，而是放在单独的 `.ARM.exidx` / `.ARM.extab` 节中。上游 LLD 的 ICF 只比较函数代码及其直接重定位，不比较这些展开信息。于是两个函数代码完全相同、但 catch 子句或清理动作不同时，也会被合并成一份；合并后只剩其中一份的展开表，异常从另一个函数抛出时就会走错处理逻辑。Dali3 中有 77 处这样的错误合并，最小 C++ 程序在 QEMU 中复现出了错误的 catch 结果；LLVM 最新主线同样存在这个缺陷。
+- **第一步：正确性修复**（`arm-ehabi-icf-correctness.patch`）：函数只要引用了 `.ARM.extab`（带 personality 和 LSDA 的展开信息）就一律不合并，只合并展开信息为 CANTUNWIND 或内联描述且完全相同的函数。结果正确，但过于保守：Dali3 只保留了 60.5% 的 ICF 收益。
+- **v2**（`ehabi-icf-v2.patch`）：对引用 `.ARM.extab` 的函数，进一步逐字节比较 extab 内容，以及其中每个重定位的偏移、类型、目标符号和加数；完全相同才允许合并，无法判断的编码仍然拒绝合并。
+- **改动位置：** 只改 `lld/ELF/ICF.cpp` 和 ARM lit 测试。
+
+### 4. 共享运行库 helper（自研 Clang 选项 `-fshared-libgcc-helpers`）
+
+- **问题：** ARM32 对除法等部分运算没有对应指令，编译器会调用 `__aeabi_*` 运行库 helper。现在每个共享库都从静态 `libgcc.a` 复制一份 helper 代码，全镜像 594 个 ELF 合计重复约 735 KB。
+- **改动：** 动态链接时让这些 helper 优先绑定到共享的 `libgcc_s.so.1`，不再复制到每个库中。产品形态是新的 Clang 驱动选项 `-fshared-libgcc-helpers`（默认关闭）：在 ARM 动态链接中，于驱动生成的第一个 `-lgcc` 之前插入 `--push-state --as-needed -lgcc_s --pop-state`。研究阶段的 GStreamer 包级验证，是在 LDFLAGS 中加一个 `-L` 指向私有链接脚本 `INPUT(AS_NEEDED(/lib/libgcc_s.so.1) <libgcc.a>)`，效果相同。
+- **补丁：** `clang-shared-libgcc-helpers.patch`，只改驱动选项表、`CommonArgs.cpp` 中的 `AddLibgcc` 和一个 lit 测试。
+
+### 5. ARM 硬件除法（编译选项 `-mhwdiv=thumb`）
+
+- **问题：** Tizen ARM 构建使用 `-march=armv7-a`，默认不假定 CPU 有除法指令，所有 32 位除法都调用软件 helper，每次约 60 ns。
+- **改动：** 编译选项追加 `-mhwdiv=thumb`，让 Thumb-2 代码直接使用 `sdiv` / `udiv` 指令；其他参数（`-march=armv7-a -mtune=cortex-a8 -mfpu=neon -mfloat-abi=softfp`）和浮点 ABI 不变。在 GStreamer Core 中，39 处 32 位除法 helper 调用变成了 34 条 `sdiv` 和 5 条 `udiv`；64 位除法没有对应指令，仍走 helper。
+- **前提：** 全部产品 CPU 都支持硬件除法（`idivt`）；RPi4 支持。
+
+### 6. unwind 表缩减（C 代码 `-fno-exceptions`）
+
+- **问题：** Tizen ARM 的 `%__optflags` 对 C 代码也加了 `-fexceptions`，纯 C 函数也会生成 `.ARM.exidx` / `.ARM.extab` 展开信息；全镜像 exidx + extab 共 22.9 MB。
+- **改动：** 在 GStreamer 的 spec 中给 C 代码的 CFLAGS 追加 `-fno-exceptions`，C++ 代码不变。
+- **代价：** C 函数不再有展开信息，设备端 `backtrace()` 从 7 帧降到 1 帧；如果有 C++ 异常穿过 C 函数，或依赖 `pthread_cancel` 的清理处理，也会受影响。需要产品确认后才能采用。
+
+### 7. Kernel 适配 LLD（删除一行链接器覆盖）
+
+- **问题：** 内核已经用 LLVM 工具链构建，但 kdbus 模块的 Makefile 写死了 `LD = ${CROSS_COMPILE}ld`，导致 `kdbus.o` 的中间链接仍由 GNU BFD 完成，内核链接没有完全切换到 LLD。
+- **改动：** 在 `platform/kernel/linux-tizen-modules-source` 的 `kernel/Makefile` 中删除这一行，改由 Kbuild 统一提供链接器（LLVM 构建用 `ld.lld`，GCC 构建仍用 BFD）。
+- **提交：** `1c26a478`，已进入新 QB `20261125.130358`；GCC/BFD 构建的产物逐字节不变。
+
 ## 有效优化方案总览
 
 目前共有 7 项方案取得实测效果：6 项改善体积，1 项改善性能（ARM 硬件除法）。整镜像层面，Guarded RELR 和 Safe ICF 分别让镜像 ELF 减少 6.78 MB 和 5.57 MB。运行时内存本周完成了真机归因（见"运行时内存"一节），还没有方案测出内存下降。
@@ -120,6 +167,8 @@ xychart-beta horizontal
 ## 重点成果数据
 
 ### ICF：正确性与收益兼得
+
+**要解决的问题：** ICF（Identical Code Folding）把机器码相同的函数合并成一份来缩小代码。在 ARM32 上，异常展开信息存放在代码之外的 `.ARM.exidx` / `.ARM.extab` 中，而上游 LLD 合并时不比较这部分，会把"代码相同、异常处理不同"的函数错误地合并，导致异常被错误的 catch 处理。只修正确性的版本通过"不合并任何带 extab 的函数"避开了错误，但损失了约 40% 的收益；v2 比较 extab 内容和重定位，异常处理完全相同的函数仍可合并。具体改动见"优化方案说明"第 3 项。
 
 ```mermaid
 xychart-beta horizontal

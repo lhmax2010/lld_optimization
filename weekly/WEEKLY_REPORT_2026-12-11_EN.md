@@ -13,6 +13,61 @@ The validation platform is Tizen headed RPi4 (ARMv7l). The TV image has not yet 
 
 > Charts use Mermaid and render directly on GitHub, GitLab or in editors with a Mermaid plugin. Each chart is followed by its data table.
 
+## What Each Optimization Changes
+
+For each effective scheme: the problem it solves, the concrete change (patch, compiler or linker option) and where the change lives. The measured effect of each is in the next section, "Overview of Effective Optimizations". All patches are kept in the research repository and are not submitted for formal review during the research phase.
+
+### 1. Guarded RELR (downstream LLD patch)
+
+- **Problem:** ARM32 shared libraries carry many relative relocations (`R_ARM_RELATIVE`), 8 bytes each in `.rel.dyn`. The RELR format compresses them into a bitmap, but only glibc loaders that support `DT_RELR` (glibc 2.36 and later) understand it, so adding `-z pack-relative-relocs` globally is a compatibility risk.
+- **Change:** a guard in LLD. When linking an ARM32 shared library, LLD enables RELR automatically only if the `libc.so.6` among the link inputs defines the `GLIBC_ABI_DT_RELR` version, which proves the runtime loader supports RELR. Otherwise the output is unchanged. Executables are not covered yet. No package build script or compiler option changes.
+- **Patch:** downstream LLD commit `3bf2e511`, ported to tizen_base (HEAD `d690b3a`); `check-lld` 2,557 tests, 0 failures.
+
+### 2. Safe ICF (LLD enables `--icf=safe` by default)
+
+- **Problem:** different functions often compile to identical machine code (template instances, thin wrappers), and each keeps its own copy after linking.
+- **Change:** a Tizen downstream LLD patch in `lld/ELF/Driver.cpp` enables `--icf=safe` by default when its conditions hold. Safe mode folds only functions whose address is never taken (from the compiler's address-significance table `.llvm_addrsig`), so function-pointer comparisons keep their meaning.
+- **Patch:** downstream LLD commit `96bcbbe6` (11 lines in `Driver.cpp`). The original ICF has an ARM32 exception-handling mis-merge bug and must be used together with the fix in item 3.
+
+### 3. EHABI-aware ICF v2 (in-house LLD patch)
+
+- **Problem it solves:**
+  - On ARM32, exception unwind information is not part of a function's code; it lives in separate `.ARM.exidx` / `.ARM.extab` sections.
+  - Upstream LLD's ICF compares only a function's code and its direct relocations, not this unwind information. So two functions with identical code but different catch clauses or cleanups are still merged into one, and only one of the two unwind tables survives. An exception thrown from the other function then takes the wrong handling path.
+  - Dali3 has 77 such wrong merges, and a minimal C++ program reproduced the wrong catch result under QEMU. The latest LLVM main has the same bug.
+- **Step 1, correctness fix** (`arm-ehabi-icf-correctness.patch`): never fold a function that references `.ARM.extab` (unwind information with a personality routine and LSDA); fold only functions whose unwind entry is CANTUNWIND or an identical inline descriptor. This is correct but too conservative: Dali3 keeps only 60.5% of the ICF gain.
+- **v2** (`ehabi-icf-v2.patch`): for functions that reference `.ARM.extab`, also compare the extab bytes and every relocation in it (offset, type, target symbol, addend). Fold only if all are identical; encodings it cannot analyze still refuse folding.
+- **Where:** only `lld/ELF/ICF.cpp` and the ARM lit tests.
+
+### 4. Shared runtime helpers (in-house Clang option `-fshared-libgcc-helpers`)
+
+- **Problem:** ARM32 lacks instructions for some operations, such as division, so the compiler calls `__aeabi_*` runtime helpers. Today every shared library copies these helpers from the static `libgcc.a`; across the image, 594 ELF duplicate about 735 KB.
+- **Change:** in dynamic links, bind these helpers to the shared `libgcc_s.so.1` first instead of copying them.
+  - Product form: a new Clang driver option, `-fshared-libgcc-helpers` (off by default). In ARM dynamic links it inserts `--push-state --as-needed -lgcc_s --pop-state` before the first driver-generated `-lgcc`.
+  - Research package build of GStreamer: the same effect came from adding one `-L` to LDFLAGS that points at a private linker script, `INPUT(AS_NEEDED(/lib/libgcc_s.so.1) <libgcc.a>)`.
+- **Patch:** `clang-shared-libgcc-helpers.patch`, touching only the driver option table, `AddLibgcc` in `CommonArgs.cpp`, and one lit test.
+
+### 5. ARM hardware division (compiler option `-mhwdiv=thumb`)
+
+- **Problem:** Tizen ARM builds use `-march=armv7-a`, which does not assume a division instruction, so every 32-bit division calls a software helper at about 60 ns each.
+- **Change:** add `-mhwdiv=thumb` to the compiler flags so Thumb-2 code uses the `sdiv` / `udiv` instructions.
+  - Other flags (`-march=armv7-a -mtune=cortex-a8 -mfpu=neon -mfloat-abi=softfp`) and the floating-point ABI stay the same.
+  - In GStreamer Core, 39 calls to 32-bit division helpers became 34 `sdiv` and 5 `udiv` instructions.
+  - 64-bit division has no instruction and still uses helpers.
+- **Precondition:** every product CPU must support hardware division (`idivt`); RPi4 does.
+
+### 6. Unwind table reduction (`-fno-exceptions` for C code)
+
+- **Problem:** Tizen ARM `%__optflags` adds `-fexceptions` to C code too, so plain C functions also get `.ARM.exidx` / `.ARM.extab` unwind entries; across the image, exidx + extab total 22.9 MB.
+- **Change:** in the GStreamer spec, append `-fno-exceptions` to the CFLAGS for C code; C++ code is unchanged.
+- **Cost:** C functions lose their unwind information, so on-device `backtrace()` drops from 7 frames to 1. C++ exceptions passing through C frames, and `pthread_cancel` cleanup, are also affected. Adoption needs product confirmation.
+
+### 7. Kernel built with LLD (remove one linker override)
+
+- **Problem:** the kernel is already built with the LLVM toolchain, but the kdbus module Makefile hard-codes `LD = ${CROSS_COMPILE}ld`. The intermediate link of `kdbus.o` therefore still uses GNU BFD, and the kernel is not fully linked by LLD.
+- **Change:** delete that line from `kernel/Makefile` in `platform/kernel/linux-tizen-modules-source`, so Kbuild provides the linker (`ld.lld` for LLVM builds, BFD for GCC builds).
+- **Commit:** `1c26a478`, included in the new QB `20261125.130358`; GCC/BFD build outputs are byte-identical to before.
+
 ## Overview of Effective Optimizations
 
 Seven schemes have measured results so far: six reduce size and one improves performance (ARM hardware division). At the whole-image level, Guarded RELR and Safe ICF reduce the image's ELF bytes by 6.78 MB and 5.57 MB respectively. For runtime memory, this week produced an on-device attribution (see "Runtime Memory"). No scheme has yet shown a measured memory reduction.
@@ -155,6 +210,8 @@ Eight schemes have reached component-level validation or beyond. All 11 surveyed
 ## Key Results
 
 ### ICF: correctness without giving up the gain
+
+**Problem it solves:** ICF (Identical Code Folding) shrinks code by merging functions with identical machine code. On ARM32, exception unwind information is stored outside the code, in `.ARM.exidx` / `.ARM.extab`, and upstream LLD does not compare it when merging. It therefore wrongly merges functions with the same code but different exception handling, and exceptions end up in the wrong catch handler. The correctness-only fix avoids this by never folding functions that have extab entries, but loses about 40% of the gain. v2 compares the extab contents and relocations, so functions with truly identical exception handling can still be merged. See item 3 of "What Each Optimization Changes" for the exact change.
 
 ```mermaid
 xychart-beta horizontal

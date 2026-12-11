@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLVM/LLD weekly report</title>
-<meta name="claude:search" content="An English weekly research report on Tizen LLVM/LLD lightweighting for 7 to 11 December 2026. It opens with the effective optimizations and their measured size and performance results, then lists the week's progress, the status of 26 schemes, key result charts, an image census, runtime memory findings and next week's plan. It reads like a newspaper-style status report with bar charts and ruled tables.">
+<meta name="claude:search" content="An English weekly research report on Tizen LLVM/LLD lightweighting for 7 to 11 December 2026. It first explains what each optimization changes (patches and compiler or linker options), then the effective optimizations and their measured size and performance results, then lists the week's progress, the status of 26 schemes, key result charts, an image census, runtime memory findings and next week's plan. It reads like a newspaper-style status report with bar charts and ruled tables.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
 <style>
@@ -64,6 +64,9 @@ ol.prog{padding-left:1.4em;max-width:80ch}
 ol.prog li{margin-bottom:12px}
 ul{max-width:80ch}
 code{font-size:.92em;overflow-wrap:anywhere}
+.sol h3{margin-top:26px}
+.sol ul{max-width:90ch}
+.sol li{margin-bottom:6px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
 footer{color:var(--soft);font-size:14px}
 @media(max-width:600px){table{font-size:13px}.bar{grid-template-columns:minmax(0,1fr) 6.5em}.bar .track{grid-column:1/-1;order:3}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);white-space:normal}.stack td:empty{display:none}}
@@ -84,7 +87,69 @@ footer{color:var(--soft);font-size:14px}
 <div class="fig1"><b>≈10%</b><span>of the time: 32-bit division with the hardware instruction</span></div>
 </div></section>
 
-<nav class="nav" aria-label="Sections"><a href="#effective">Effective optimizations</a><a href="#progress">Progress this week</a><a href="#landscape">Scheme landscape</a><a href="#table">Full progress table</a><a href="#results">Key results</a><a href="#census">Image census</a><a href="#memory">Runtime memory</a><a href="#inhouse">In-house changes</a><a href="#plan">Next week</a><a href="#risks">Risks and support</a><a href="#evidence">Evidence levels</a></nav>
+<nav class="nav" aria-label="Sections"><a href="#changes">What each change does</a><a href="#effective">Effective optimizations</a><a href="#progress">Progress this week</a><a href="#landscape">Scheme landscape</a><a href="#table">Full progress table</a><a href="#results">Key results</a><a href="#census">Image census</a><a href="#memory">Runtime memory</a><a href="#inhouse">In-house changes</a><a href="#plan">Next week</a><a href="#risks">Risks and support</a><a href="#evidence">Evidence levels</a></nav>
+
+<section class="band" id="changes"><div class="wrap sol">
+<h2>What Each Optimization Changes</h2>
+<p>For each effective scheme: the problem it solves, the concrete change (patch, compiler or linker option) and where the change lives. The measured effect of each is in the next section, "Overview of Effective Optimizations". All patches are kept in the research repository and are not submitted for formal review during the research phase.</p>
+<h3>1. Guarded RELR (downstream LLD patch)</h3>
+<ul>
+<li><b>Problem:</b> ARM32 shared libraries carry many relative relocations (<code>R_ARM_RELATIVE</code>), 8 bytes each in <code>.rel.dyn</code>. The RELR format compresses them into a bitmap, but only glibc loaders that support <code>DT_RELR</code> (glibc 2.36 and later) understand it, so adding <code>-z pack-relative-relocs</code> globally is a compatibility risk.
+</li><li><b>Change:</b> a guard in LLD. When linking an ARM32 shared library, LLD enables RELR automatically only if the <code>libc.so.6</code> among the link inputs defines the <code>GLIBC_ABI_DT_RELR</code> version, which proves the runtime loader supports RELR. Otherwise the output is unchanged. Executables are not covered yet. No package build script or compiler option changes.
+</li><li><b>Patch:</b> downstream LLD commit <code>3bf2e511</code>, ported to tizen_base (HEAD <code>d690b3a</code>); <code>check-lld</code> 2,557 tests, 0 failures.
+</li></ul>
+<h3>2. Safe ICF (LLD enables <code>--icf=safe</code> by default)</h3>
+<ul>
+<li><b>Problem:</b> different functions often compile to identical machine code (template instances, thin wrappers), and each keeps its own copy after linking.
+</li><li><b>Change:</b> a Tizen downstream LLD patch in <code>lld/ELF/Driver.cpp</code> enables <code>--icf=safe</code> by default when its conditions hold. Safe mode folds only functions whose address is never taken (from the compiler's address-significance table <code>.llvm_addrsig</code>), so function-pointer comparisons keep their meaning.
+</li><li><b>Patch:</b> downstream LLD commit <code>96bcbbe6</code> (11 lines in <code>Driver.cpp</code>). The original ICF has an ARM32 exception-handling mis-merge bug and must be used together with the fix in item 3.
+</li></ul>
+<h3>3. EHABI-aware ICF v2 (in-house LLD patch)</h3>
+<ul>
+<li><b>Problem it solves:</b>
+<ul>
+<li>On ARM32, exception unwind information is not part of a function's code; it lives in separate <code>.ARM.exidx</code> / <code>.ARM.extab</code> sections.
+</li><li>Upstream LLD's ICF compares only a function's code and its direct relocations, not this unwind information. So two functions with identical code but different catch clauses or cleanups are still merged into one, and only one of the two unwind tables survives. An exception thrown from the other function then takes the wrong handling path.
+</li><li>Dali3 has 77 such wrong merges, and a minimal C++ program reproduced the wrong catch result under QEMU. The latest LLVM main has the same bug.
+</li></ul>
+</li><li><b>Step 1, correctness fix</b> (<code>arm-ehabi-icf-correctness.patch</code>): never fold a function that references <code>.ARM.extab</code> (unwind information with a personality routine and LSDA); fold only functions whose unwind entry is CANTUNWIND or an identical inline descriptor. This is correct but too conservative: Dali3 keeps only 60.5% of the ICF gain.
+</li><li><b>v2</b> (<code>ehabi-icf-v2.patch</code>): for functions that reference <code>.ARM.extab</code>, also compare the extab bytes and every relocation in it (offset, type, target symbol, addend). Fold only if all are identical; encodings it cannot analyze still refuse folding.
+</li><li><b>Where:</b> only <code>lld/ELF/ICF.cpp</code> and the ARM lit tests.
+</li></ul>
+<h3>4. Shared runtime helpers (in-house Clang option <code>-fshared-libgcc-helpers</code>)</h3>
+<ul>
+<li><b>Problem:</b> ARM32 lacks instructions for some operations, such as division, so the compiler calls <code>__aeabi_*</code> runtime helpers. Today every shared library copies these helpers from the static <code>libgcc.a</code>; across the image, 594 ELF duplicate about 735 KB.
+</li><li><b>Change:</b> in dynamic links, bind these helpers to the shared <code>libgcc_s.so.1</code> first instead of copying them.
+<ul>
+<li>Product form: a new Clang driver option, <code>-fshared-libgcc-helpers</code> (off by default). In ARM dynamic links it inserts <code>--push-state --as-needed -lgcc_s --pop-state</code> before the first driver-generated <code>-lgcc</code>.
+</li><li>Research package build of GStreamer: the same effect came from adding one <code>-L</code> to LDFLAGS that points at a private linker script, <code>INPUT(AS_NEEDED(/lib/libgcc_s.so.1) &lt;libgcc.a&gt;)</code>.
+</li></ul>
+</li><li><b>Patch:</b> <code>clang-shared-libgcc-helpers.patch</code>, touching only the driver option table, <code>AddLibgcc</code> in <code>CommonArgs.cpp</code>, and one lit test.
+</li></ul>
+<h3>5. ARM hardware division (compiler option <code>-mhwdiv=thumb</code>)</h3>
+<ul>
+<li><b>Problem:</b> Tizen ARM builds use <code>-march=armv7-a</code>, which does not assume a division instruction, so every 32-bit division calls a software helper at about 60 ns each.
+</li><li><b>Change:</b> add <code>-mhwdiv=thumb</code> to the compiler flags so Thumb-2 code uses the <code>sdiv</code> / <code>udiv</code> instructions.
+<ul>
+<li>Other flags (<code>-march=armv7-a -mtune=cortex-a8 -mfpu=neon -mfloat-abi=softfp</code>) and the floating-point ABI stay the same.
+</li><li>In GStreamer Core, 39 calls to 32-bit division helpers became 34 <code>sdiv</code> and 5 <code>udiv</code> instructions.
+</li><li>64-bit division has no instruction and still uses helpers.
+</li></ul>
+</li><li><b>Precondition:</b> every product CPU must support hardware division (<code>idivt</code>); RPi4 does.
+</li></ul>
+<h3>6. Unwind table reduction (<code>-fno-exceptions</code> for C code)</h3>
+<ul>
+<li><b>Problem:</b> Tizen ARM <code>%__optflags</code> adds <code>-fexceptions</code> to C code too, so plain C functions also get <code>.ARM.exidx</code> / <code>.ARM.extab</code> unwind entries; across the image, exidx + extab total 22.9 MB.
+</li><li><b>Change:</b> in the GStreamer spec, append <code>-fno-exceptions</code> to the CFLAGS for C code; C++ code is unchanged.
+</li><li><b>Cost:</b> C functions lose their unwind information, so on-device <code>backtrace()</code> drops from 7 frames to 1. C++ exceptions passing through C frames, and <code>pthread_cancel</code> cleanup, are also affected. Adoption needs product confirmation.
+</li></ul>
+<h3>7. Kernel built with LLD (remove one linker override)</h3>
+<ul>
+<li><b>Problem:</b> the kernel is already built with the LLVM toolchain, but the kdbus module Makefile hard-codes <code>LD = ${CROSS_COMPILE}ld</code>. The intermediate link of <code>kdbus.o</code> therefore still uses GNU BFD, and the kernel is not fully linked by LLD.
+</li><li><b>Change:</b> delete that line from <code>kernel/Makefile</code> in <code>platform/kernel/linux-tizen-modules-source</code>, so Kbuild provides the linker (<code>ld.lld</code> for LLVM builds, BFD for GCC builds).
+</li><li><b>Commit:</b> <code>1c26a478</code>, included in the new QB <code>20261125.130358</code>; GCC/BFD build outputs are byte-identical to before.
+</li></ul>
+</div></section>
 
 <section class="band" id="effective"><div class="wrap">
 <h2>Six schemes reduce size and one improves performance</h2>
@@ -143,7 +208,7 @@ footer{color:var(--soft);font-size:14px}
 <section class="band" id="results"><div class="wrap">
 <h2>Key results</h2>
 <div class="two">
-<div class="panel"><h3>ICF v2 recovers almost all of the ICF gain while staying correct</h3><div class="leg"><span><i style="background:var(--grey)"></i>Fix-only</span><span><i style="background:var(--green)"></i>v2 (in-house)</span></div><div class="bars" id="c-icf"></div><p class="src">169 link outputs relinked after exact replay; <code>.text</code> saved relative to <code>--icf=none</code>, with the original LLD saving (which includes incorrect merges) as 100%. All 3,167 v2 merges pass the audit.</p></div>
+<div class="panel"><h3>ICF v2 recovers almost all of the ICF gain while staying correct</h3><p><b>Problem it solves:</b> ICF merges functions with identical machine code. On ARM32, exception unwind information lives outside the code, in <code>.ARM.exidx</code> / <code>.ARM.extab</code>, and upstream LLD does not compare it, so it wrongly merges functions with the same code but different exception handling, and exceptions reach the wrong catch handler. The correctness-only fix never folds functions with extab entries and loses about 40% of the gain; v2 compares extab contents and relocations so truly identical functions can still fold.</p><div class="leg"><span><i style="background:var(--grey)"></i>Fix-only</span><span><i style="background:var(--green)"></i>v2 (in-house)</span></div><div class="bars" id="c-icf"></div><p class="src">169 link outputs relinked after exact replay; <code>.text</code> saved relative to <code>--icf=none</code>, with the original LLD saving (which includes incorrect merges) as 100%. All 3,167 v2 merges pass the audit.</p></div>
 <div class="panel"><h3>Hardware division cuts 32-bit division from about 60 ns to about 6 ns</h3><div class="leg"><span><i style="background:var(--grey)"></i>Static helper (current)</span><span><i style="background:var(--grey);opacity:.6"></i>Shared helper</span><span><i style="background:var(--green)"></i>Hardware division</span></div><div class="bars" id="c-div"></div><p class="src">RPi4 on-device microbenchmark, Tizen Clang/LLD 22.1.8, median of 10 interleaved runs. 64-bit division has no hardware instruction, so all three variants call a helper. The open question is whether every product CPU supports <code>idivt</code>.</p></div>
 <div class="panel"><h3>GStreamer packages: two methods shrink the RPMs, Outliner grows them</h3><div class="bars" id="c-gst"></div><p class="src">GStreamer 1.24.11 single-variable GBS package A/B; change in compressed bytes of 13 runtime RPMs. <code>-fno-exceptions</code> saves most but loses on-device backtraces (7 frames to 1), which needs a product decision.</p></div>
 <div class="panel"><h3>Kernel with LLD: kdbus.o shrinks 20.2%, almost all from <code>.debug_str</code></h3><div class="leg"><span><i style="background:var(--grey)"></i>GNU BFD 2.43</span><span><i style="background:var(--green)"></i>LLD 22.1.8</span></div><div class="bars" id="c-kern"></div><p class="src">Kernel LLD closing report (LLD-Image-Verify kernel-result, commit 9ba50d3), RPi4 ARMv7l kernel 6.12.80, fixed-input A/B. The stripped kdbus.ko is 0.79% smaller (81 fewer redundant ARM mapping symbols); <code>.text</code>, <code>.rodata</code>, <code>.data</code> and <code>.bss</code> are unchanged. Cost: median link time 5.647 → 11.878 ms and peak RSS 7,700 → 53,348 KiB, traced to loading the shared libLLVM (about 79% of the RSS gap) and debug-string merging; the default configuration is kept.</p></div>
