@@ -60,3 +60,62 @@ boundary, while SDK/product ABI remains owner review work.
 
 **Stage result: PASS for the revised static Candidate size/lookup gate, E2
 model.** Baseline GBS and its source-dependent export comparison follow.
+
+### G-1 Baseline dependency resolution
+
+The unmodified public SRPM inputs were staged in a fresh copy of the same
+GStreamer user-namespace/Bubblewrap GBS entry. Source tar SHA-256:
+`db1bb7207b088a10bf343407bd570d40b10d029b36d5a7a477298c53733ba740`;
+unmodified spec SHA-256:
+`55aa3ab22c9f4297acf65eae55fbca6f8eea5ab9252a98ceab0ab68e83f02f9c`.
+The build requested `armv7l`, the saved `tizen_unified_standard` profile,
+`--threads=1`, `_smp_mflags -j1`, and `__make /usr/bin/make -j1 VERBOSE=1`.
+Administrator authentication used the normal isolated entry; no password
+was logged or saved.
+
+GBS 2.1.1 resolved **zero** packages and exited with code **1** before a
+compiler or linker ran. Its dependency resolver reported the following eight
+missing providers ([machine-readable list](gbs-missing-providers.csv)):
+
+| Required provider | Resolution |
+|---|---|
+| `python-cython` | missing |
+| `pkgconfig(protobuf)` | missing |
+| `pkgconfig(re2)` | missing |
+| `pkgconfig(libsystemd)` | missing |
+| `protobuf-devel` | missing |
+| `protobuf-lite-devel` | missing |
+| `protobuf-lite-static` | missing |
+| `protobuf-static` | missing |
+
+The complete raw log and execve trace remain in the local scratch area;
+their SHA-256 values are respectively
+`cafb2a0a1c3f25e51f125b9cb10454ddd867830ff9557f43f962a918184a15cc`
+and `b7e801a6e23aa071c62730b728d13062517b5305005630e2009dcfa2e84c4532`.
+The resolver took 6.29 seconds and peaked at 62,820 KiB host RSS. There is
+no Baseline ELF or RPM from this attempt, so the 23-ELF export comparison is
+**NOT_TESTED**. Candidate is **BLOCKED**: the static gate passing does not
+override a missing Baseline or the A/B dependency identity requirement. No
+Candidate source or spec modification was applied, and no QEMU run occurred.
+
+### Gate interpretation and minimum unblock
+
+D-1 explicitly removes the earlier exact-image-source and preverified
+158-dependency requirements. It also explicitly says to use the saved GBS
+repositories and classify unresolved dependencies as **BLOCKED**. Therefore
+the eight missing providers are an environment block, not a compiler or
+linker FAIL. The minimum unblock is an authorized matching RPM repository or
+local RPM cache supplying these eight providers for the frozen Base/Unified
+setup. Once GBS resolves them, build the original Baseline first, compare its
+23 exports with the image, then recheck the whitelist/size gate against the
+new Baseline before any Candidate build. Do not substitute a different
+snapshot without recording and approving its dependency identity.
+
+| Deliverable | Status |
+|---|---|
+| D-2 whitelist and D-4 static estimate | **PASS**, E2 model |
+| G-1 Baseline RPM | **BLOCKED**, dependency resolution |
+| Image-vs-Baseline export delta | **NOT_TESTED** |
+| G-2 Candidate release and build | **BLOCKED** by G-1 |
+| Single-variable argv, dependency NEVR, ELF/RPM size | **NOT_TESTED** |
+| ABI, consumer resolution, helloworld link/QEMU | **NOT_TESTED** |

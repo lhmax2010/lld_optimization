@@ -1,0 +1,9 @@
+provider,status
+python-cython,missing
+pkgconfig(protobuf),missing
+pkgconfig(re2),missing
+pkgconfig(libsystemd),missing
+protobuf-devel,missing
+protobuf-lite-devel,missing
+protobuf-lite-static,missing
+protobuf-static,missing
