@@ -1,0 +1,40 @@
+{
+  "cpu": "max",
+  "failure_site": "libabsl_time.so.2508.0.0+0x324c",
+  "input_hashes": {
+    "grpc_cpp_plugin": "28ffc1bbcf73431235172dda76a96636cb31c4f776145ad28084d73f8507d5cb",
+    "helloworld.grpc.pb.cc": "738d2ab9a111935900f7993b6014eaf34c38e2980d6d28998d0e1a62bbc16933",
+    "helloworld.pb.cc": "d5c578d40937ce57dc7eef0866c5a117fba7668a0b1f2659d3b9753498edfb0e",
+    "helloworld.proto": "cbf621784fba1edc1f52459a420d2f4ec1694eddee4301e9c25d2dee234a5fc0",
+    "libabsl_time": "4df94c5321e940215593a2c1db693e3b084f3aceba17028c421428f44e96acc9",
+    "libc": "9f2ae4ee0d10374c7681a33b09b5a84dbfca82c3d1bc012edf81483f11202b96",
+    "loader": "b3965aa7c6075447c2456b0a28ed7e377239ed9686a5baac7c7cea3f2ad37f78",
+    "protoc": "f1019d0dbe1f02cd63868bd980658787faa8b718d48f5ab7d7ea1d35b0690863"
+  },
+  "instruction": "strexd r2, r1, r1, [r0]",
+  "loopback": "FAIL_BOTH_SIGILL",
+  "network": "private loopback",
+  "protoc_version": "libprotoc 33.1",
+  "qemu_sha256": "cdfc34eccbfd6d46bca8983713845aa04bfb9c5505abb6e6ae6ea85bed6ef22e",
+  "qemu_version": "qemu-arm version 5.2.0",
+  "runs": {
+    "baseline": {
+      "duplicate_metric_diagnostics": 0,
+      "executable_sha256": "eaa07b8e2b7612329c720230e8abce726a203f71090d5c11fcdeb9c43c227d9b",
+      "exit_code": 132,
+      "linked": true,
+      "loader_mapping_verified": true,
+      "qemu_log_sha256": "4ddfa0da7fa3fc8663c03fda2e84a4a2b7e76c1a2874c43a203a219cfdaf21e1",
+      "stdout_bytes": 0
+    },
+    "candidate": {
+      "duplicate_metric_diagnostics": 5,
+      "executable_sha256": "55774ebcf59aef17017e8ca5369cb5b6b7617b65658426f4c1bbee8b665deaf8",
+      "exit_code": 132,
+      "linked": true,
+      "loader_mapping_verified": true,
+      "qemu_log_sha256": "b52d27ae584a707292815e4d1136e9eb0890bb7591639b005387933581a46775",
+      "stdout_bytes": 0
+    }
+  }
+}

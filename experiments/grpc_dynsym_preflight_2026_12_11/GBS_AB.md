@@ -594,17 +594,15 @@ The [23-ELF comparison](d11-elf-ab.csv) reports Candidate total ELF bytes
 dynamic export entries total **46,198**, with none added. Major ELF reductions
 include `libgrpc.so` −4,800,052 B, `libgrpc_unsecure.so` −3,484,732 B and
 `libgrpc_authorization_provider.so` −1,867,096 B. These are measured
-unstripped ELF file deltas; they do not imply equal installed image or memory
+ELF file deltas from the packaged runtime RPM; they do not imply equal installed image or memory
 benefit. RPM size comparison and section-level package accounting were not
 completed before the ABI gate failure.
 
 The hard ABI gate **fails**: `libgrpc_authorization_provider.so.1.76.0` changed
 its ordered `DT_NEEDED` sequence (the other 22 retained sequence). All 23
 libraries retained their Baseline SONAMEs; symbol version sections and
-security-property comparison were not completed. The version script removed
-symbols that passed static name-presence preflight but were needed to preserve
-the authorization-provider dependency ordering. The image binding model is
-not a substitute for runtime loader semantics.
+security-property comparison were not completed. The version map also changed the dependency set. Stage 3 identifies the
+removed entries and measures the other ABI checks.
 
 Per G-3, the ABI discrepancy blocks promotion. Full package and image symbol
 resolution proof, Candidate RPM/Provides/Requires accounting, Candidate
@@ -629,3 +627,87 @@ The isolated D-11 Candidate root, RPMs, full logs and execve trace remain
 local. The report, ELF CSV, D-11 map, scripts and hash summaries are the
 published evidence. A new Candidate or revised whitelist requires a new PM
 task; no further link experiment was attempted.
+
+## D-11 stage 3: complete checks on the existing Candidate
+
+G-3 stops the build sequence on compilation or link failure. Both RPM builds
+completed. The earlier ABI failure blocks promotion, and the remaining
+measurements below use the existing RPMs and build roots.
+
+### Link scope and attribution
+
+- All 1,848 compile argv match after normalizing four CMake probe invocations
+  with generated temporary identifiers. There are 45 LLD execve records per
+  side. The 44 direct records per side match after dropping the approved two
+  flags and normalizing the same temporary identifiers. The remaining record
+  per side refers to a temporary response file. The original response files
+  were unavailable, so their byte identity is unverified.
+- All 31 saved CMake link commands match once the two map flags are removed.
+  Flags occur on 24 DSO targets in those commands. They appear directly in
+  23 LLD execve records. Seven plugin executables carry neither flag and keep
+  their dynamic export and dependency lists. The
+  [argv scope table](d11-argv-targets.csv) and
+  [executable checks](d11-plugin-executables.csv) identify the targets.
+  RPM database identities match for 159/159 dependencies.
+
+### Measured size
+
+These are the 23 packaged runtime ELF files and compressed RPMs. The
+[D-4 proxy](d11-estimate.csv) estimated 924,080 B for the two symbol tables.
+Their measured combined reduction is 1,083,396 B, a difference of 159,316 B
+from the proxy. The remaining ELF change includes strings, code, read-only
+data, relocations, and alignment. See the [full totals](d11-verification.json)
+and [individual RPMs](d11-rpm-ab.csv).
+
+| Metric | Baseline B | Candidate B | Delta B |
+|---|---:|---:|---:|
+| Runtime ELF files | 24,201,620 | 13,742,824 | −10,458,796 |
+| PT_LOAD file bytes | 24,168,452 | 13,709,652 | −10,458,800 |
+| .text | 7,671,920 | 6,922,900 | −749,020 |
+| .rodata | 3,974,314 | 3,480,839 | −493,475 |
+| .data.rel.ro | 185,044 | 163,984 | −21,060 |
+| .dynsym | 950,160 | 209,216 | −740,944 |
+| .dynstr | 8,036,030 | 917,595 | −7,118,435 |
+| .gnu.hash | 411,268 | 68,816 | −342,452 |
+| .gnu.version | 118,760 | 26,142 | −92,618 |
+| .gnu.version_r | 4,240 | 4,176 | −64 |
+| .gnu.version_d | 0 | 0 | 0 |
+| .rel.dyn | 406,600 | 364,960 | −41,640 |
+| Runtime RPM | 5,158,004 | 3,299,580 | −1,858,424 |
+| Both debuginfo RPMs | 71,797,592 | 71,347,532 | −450,060 |
+| All five RPMs | 79,946,572 | 77,637,976 | −2,308,596 |
+
+### ABI, consumer resolution, and QEMU
+
+- **ABI FAIL.** All 9,771 allowlisted export entries in the 23 runtime
+  libraries are retained with the same name, type, binding and visibility.
+  SONAME and checked hardening flags match 23/23. Version requirements
+  differ in four libraries. The
+  [dependency diff](d11-needed-difference.json) shows that
+  `libgrpc_authorization_provider.so.1.76.0` dropped
+  `libupb_reflection_lib.so.51`, `libupb_textformat_lib.so.51`, and
+  `libz.so.1`. The relative order of the remaining dependencies is unchanged.
+  RPM Provides match 5/5. Requires match 4/5, with the runtime RPM dropping
+  `libstdc++.so.6(GLIBCXX_3.4.26)`. The
+  [per-library ABI table](d11-abi-checks.csv) and
+  [export changes](d11-export-differences.csv.gz) preserve the exact findings.
+- **Static resolution.** Across the 23 libraries and the one frozen image
+  executable with a dependency on this gRPC package, 3,545 imports resolve
+  in the Candidate model. All strong imports resolve (24/24 ELF), with zero
+  modeled provider changes for symbols resolved in both variants. The
+  remaining 81 imports are weak in both variants and may remain unbound.
+  The model uses versioned symbol names, a breadth-first DT_NEEDED search,
+  and saved image symlinks for provider aliases. The
+  [resolution table](d11-resolution.csv) records the cross-check. The 13
+  private or same-name-only image entries were covered in the D-11 preflight
+  and are outside the actual current-package consumer closure.
+- **HelloWorld linking PASS, QEMU loopback FAIL on both sides.** Snapshot
+  ARM `protoc` and the Candidate ARM `grpc_cpp_plugin` generated the same test
+  sources for both links. In QEMU with private loopback and the saved target
+  loader/libc, each loader mapping selected the intended gRPC libraries.
+  Both runs exited 132 with SIGILL in the shared snapshot
+  `libabsl_time.so.2508.0.0+0x324c`. Baseline instruction tracing printed
+  `strexd r2, r1, r1, [r0]` at that site. Candidate printed five duplicate metric
+  registration diagnostics before the trap, while Baseline printed zero.
+  The test never exchanged a reply. Simulator inputs, result hashes, and exit
+  codes are recorded in the [QEMU summary](d11-helloworld-summary.json).

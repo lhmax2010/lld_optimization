@@ -1,0 +1,156 @@
+{
+  "abi": {
+    "missing_allowlisted": 0,
+    "missing_public": 0,
+    "needed_order_equal": 22,
+    "needed_set_equal": 22,
+    "retained_allowlisted": 9771,
+    "security_equal": 23,
+    "soname_equal": 23,
+    "version_records_equal": 19
+  },
+  "argv": {
+    "cmake_affected": 24,
+    "compile_after_probe_normalization": true,
+    "compile_baseline": 1848,
+    "compile_candidate": 1848,
+    "compile_exact": false,
+    "direct_link_after_normalization": true,
+    "directly_affected": 23,
+    "directly_affected_executables": 0,
+    "links_baseline": 45,
+    "links_candidate": 45,
+    "parse_failures": 0,
+    "plugin_executables_unchanged": 7,
+    "response_calls": [
+      1,
+      1
+    ],
+    "saved_cmake_link_differences": 0,
+    "saved_cmake_links": 31
+  },
+  "elf_bytes": {
+    "data_rel_ro": [
+      185044,
+      163984
+    ],
+    "dynstr": [
+      8036030,
+      917595
+    ],
+    "dynsym": [
+      950160,
+      209216
+    ],
+    "elf_bytes": [
+      24201620,
+      13742824
+    ],
+    "exports": [
+      55975,
+      9777
+    ],
+    "gnu_hash": [
+      411268,
+      68816
+    ],
+    "gnu_version": [
+      118760,
+      26142
+    ],
+    "gnu_version_d": [
+      0,
+      0
+    ],
+    "gnu_version_r": [
+      4240,
+      4176
+    ],
+    "load_filesz": [
+      24168452,
+      13709652
+    ],
+    "rel_dyn": [
+      406600,
+      364960
+    ],
+    "rela_dyn": [
+      0,
+      0
+    ],
+    "relr_dyn": [
+      0,
+      0
+    ],
+    "rodata": [
+      3974314,
+      3480839
+    ],
+    "text": [
+      7671920,
+      6922900
+    ]
+  },
+  "resolution": {
+    "changed_provider": 0,
+    "passing_strong": 24,
+    "resolved": 3545,
+    "targets": 24,
+    "unresolved_strong": 0,
+    "unresolved_weak": 81
+  },
+  "rpm": {
+    "deps": [
+      159,
+      159
+    ],
+    "deps_equal": true,
+    "rpm_rows": [
+      {
+        "baseline": 2618640,
+        "candidate": 2618472,
+        "delta": -168,
+        "kind": "debugsource",
+        "provides_equal": true,
+        "requires_equal": true,
+        "rpm": "grpc-debugsource-1.76.0-0.armv7l.rpm"
+      },
+      {
+        "baseline": 372336,
+        "candidate": 372392,
+        "delta": 56,
+        "kind": "devel",
+        "provides_equal": true,
+        "requires_equal": true,
+        "rpm": "grpc-devel-1.76.0-0.armv7l.rpm"
+      },
+      {
+        "baseline": 1063864,
+        "candidate": 1063468,
+        "delta": -396,
+        "kind": "debuginfo",
+        "provides_equal": true,
+        "requires_equal": true,
+        "rpm": "grpc-devel-debuginfo-1.76.0-0.armv7l.rpm"
+      },
+      {
+        "baseline": 5158004,
+        "candidate": 3299580,
+        "delta": -1858424,
+        "kind": "runtime",
+        "provides_equal": true,
+        "requires_equal": false,
+        "rpm": "libgrpc-1.76.0-0.armv7l.rpm"
+      },
+      {
+        "baseline": 70733728,
+        "candidate": 70284064,
+        "delta": -449664,
+        "kind": "debuginfo",
+        "provides_equal": true,
+        "requires_equal": true,
+        "rpm": "libgrpc-debuginfo-1.76.0-0.armv7l.rpm"
+      }
+    ]
+  }
+}

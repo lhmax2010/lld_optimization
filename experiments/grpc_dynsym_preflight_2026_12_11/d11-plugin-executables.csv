@@ -1,0 +1,8 @@
+baseline_exports,candidate_exports,exports_equal,needed_equal,target
+164,164,True,True,grpc_cpp_plugin
+13,13,True,True,grpc_csharp_plugin
+13,13,True,True,grpc_node_plugin
+15,15,True,True,grpc_objective_c_plugin
+13,13,True,True,grpc_php_plugin
+2,2,True,True,grpc_python_plugin
+4,4,True,True,grpc_ruby_plugin
