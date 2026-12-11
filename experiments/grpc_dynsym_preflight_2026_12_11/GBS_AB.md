@@ -197,3 +197,51 @@ selection time NVMe had 161 GiB free and MemAvailable was about 16.7 GiB.
 
 **Snapshot/source selection: PASS.** Baseline build and package-identity
 collection are next. The earlier D-6 BLOCKED result remains historical.
+
+### D-7 GBS start and authentication gate
+
+An independent gRPC-only GBS root and cache were prepared from the selected
+pair. The original SRPM spec and tarball SHA-256 match the frozen source
+records above. A matching-Base `qemu-linux-user-cross` RPM was downloaded
+only to stage the binfmt registration text in the private namespace; its
+NEVR, URL and SHA are in [d7-inputs.csv](d7-inputs.csv). The private
+namespace was **not** entered and the helper was **not** activated because
+authentication did not complete.
+
+The public buildlog for this snapshot identifies its original C and C++
+compiler as GNU 14.2.0 (local raw log SHA-256
+`c67b1e53f70f50b1c03cdcadd4a7f5ab5a1f9a13d9a47d8fe421c9fdb8e3ea07`).
+The new gRPC-only entry was prepared with the existing
+`_toolchain_override clang` GBS macro so both future variants would request
+Clang without touching the SRPM, global configuration or isolation mode.
+The selected Base metadata lists Clang 22.1.8-9.4, but **no compiler or
+linker actually ran**, so their executable paths, versions and SHA-256 are
+**NOT_TESTED**. GNU versus LLD must still be decided from the future
+`execve` trace, not from package presence or this public buildlog.
+
+The first normal sudo terminal reported one incorrect password attempt; an
+allowed retry reported that a password was required. Both were stopped
+before GBS started. No password was saved or logged. Local raw authentication
+logs have SHA-256
+`1030f7eb62932c3e94ae5dca7a3f0a75bea71668452dae44eff02941653db499`
+and `9b3a3b7a78f239c4473bb193476b1a860c91f1c2b4fab9c7639eceea414a60fb`.
+The GBS build log has no dependency-resolution, compiler, linker or RPM
+events. The pending sudo/build process tree was terminated and checked
+absent.
+
+| D-7 stage | Status |
+|---|---|
+| Current matched public snapshot pair | **PASS** |
+| Same-snapshot gRPC SRPM, version 1.76.0 | **PASS** |
+| 5,808-name whitelist reuse | **PASS** as a prepared input |
+| Separate gRPC build root/cache | **PASS** as preparation |
+| Baseline GBS | **BLOCKED** at administrator authentication |
+| Actual Clang/LLD identity and installed-package NEVR/URL/SHA manifest | **NOT_TESTED** |
+| Baseline-vs-image 23-ELF export delta | **NOT_TESTED** |
+| Candidate, section/ELF/RPM A/B, ABI and consumer checks | **NOT_TESTED** |
+| helloworld linkage and isolated QEMU | **NOT_TESTED** |
+
+Resume from the unchanged Baseline entry when normal authentication is
+available. The pair and source are frozen; no alternate repository or
+package mix is needed. The numeric D-4 projection remains a static model,
+not a measured size or memory result.
