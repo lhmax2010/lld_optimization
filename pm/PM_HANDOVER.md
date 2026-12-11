@@ -189,3 +189,5 @@ Codex 夜间批次已推送到 `4820047`。PM 对照本地原始数据逐项复�
 | L5 驱动选项边界修复 | PARTIAL | **采信** |
 
 - 执行事件：Codex 在一次文件名枚举时误触 Orderfile 目录，收到权限拒绝；没有打开其中的文件，也没有修改目录或锁，之后已限定检索范围。PM 已记录在案，后续任务书继续明确禁止访问。
+
+- 2026-12-11 gRPC 预检（`cb408d6`）：采信。gRPC 的 23 个 ELF 中，`.dynsym` + `.dynstr` + `.gnu.hash` 约 9.40 MB，含 22,199 个 `grpc_core::` 内部导出；abseil 由动态库提供（`gRPC_ABSL_PROVIDER=package`）。Codex 判定 BLOCKED 的两条原因由 PM 作出决定：同 NEVR 的公开 SRPM 可以作为 A/B 的源码输入；必须保留的符号按"公开命名空间 + 实际使用"定义，并加做 helloworld 实测。决定已写入任务书"PM 决定"一节（`2220aaa`）。
