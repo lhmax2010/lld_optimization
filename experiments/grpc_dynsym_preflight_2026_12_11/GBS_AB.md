@@ -417,3 +417,60 @@ to the earlier `3c409c07…` source RPM; D-10 therefore requires a fresh D-2
 whitelist from the new Baseline exports. No new Baseline or Candidate was
 built in this stage. The build toolchain still requires actual `execve`
 verification.
+
+## D-10 stage 2: exact Baseline and Candidate admission
+
+**Baseline: PASS. Candidate admission: PASS. Candidate build: NOT_TESTED at
+this stage.** The isolated Baseline used the unmodified `grpc.spec` (SHA-256
+`55aa3ab22c9f4297acf65eae55fbca6f8eea5ab9252a98ceab0ab68e83f02f9c`),
+the Unified Toolchain `20261209.132643`/Base Toolchain `20261208.114415`
+pair, their unmodified downloaded project configuration (SHA-256
+`4f9f17e1e3aa7d97b4018c7925491502882c3c1b767735e7b8bb3df1b9d4d489`),
+`--threads=1`, and `-j1`. Both the new SRPM and the old SRPM contain the
+same six source/spec files by SHA-256; the enclosing SRPM byte hashes
+differ, so the D-10 whitelist regeneration was performed anyway.
+
+GBS exited 0 and wrote five RPMs. The [build summary](d10-baseline-build-summary.json)
+records the raw build/execve/resource log hashes, RPM sizes/hashes and
+actual tool hashes. The execve reducer counted **1,848 compilation driver
+calls, 45 successful LLD invocations including 23 shared links, and zero
+GNU ld invocations**. Formal `libgpr.so`/gRPC library link calls used
+`/usr/bin/ld.lld`; this is more specific than a CMake configure probe.
+The build took **36:37.18** wall time with **2,145,616 KiB** maximum host
+RSS. The executed target Clang SHA-256 is
+`c70200c0300fc5178f5ba7d15bbee37d38006e103b78d797831e3cd3d005e0bf`,
+the host accelerator Clang SHA-256 is
+`531ec983e56ab39e4cde8a4aeeb3b22c458f347fb76613796fbc35c75daa4c51`,
+and target LLD SHA-256 is
+`f31dd87b1262de96c418cb6cbfb1459279312d59afd79c25af454224044b4342`.
+All differ from the saved GStreamer `a4503090…`/`16ca0f9b…` tool binaries;
+both D-10 tools report version 22.1.8. The full logs and RPMs remain local.
+The [dependency manifest](d10-baseline-dependencies.csv), SHA-256
+`3b68c2415ead0f1776f39db05be731d296882137c858a45ba808d6891e58d16f`,
+records **159/159** installed package NEVRAs, exact public download URLs and
+cached RPM SHA-256.
+
+The installed `libgrpc` RPM's 23 ELF have **23/23 exact SHA-256 matches**
+against the frozen Baseline image. Consequently the 23 ELF sizes, all
+sections, ordered `DT_NEEDED`, SONAME and exported-symbol sets are identical;
+the [per-file comparison](d10-image-vs-baseline.csv), SHA-256
+`0529fe9d15a6ae4c8c01f31415d6865bbb6b464304b7fab22cc807a6081446f4`,
+shows **0 added and 0 removed export entries**. This is a stronger
+reproducibility result than D-10 required; the D-8 >1% drift label is not
+needed for this Baseline.
+
+The [D-2 regeneration script](regenerate_d10_allowlist.py) used the new
+Baseline exports and the frozen 1,049 binding rows. It produced the same
+[5,808-name anonymous version map](d10-allowlist.map) as before, with
+**0 added and 0 removed names** (map SHA-256
+`29d5f8f6006a7407c65bee56194e1a17116144fd78fe69ab86e1da3399c3bfa7`).
+Its [D-4 summary](d10-allowlist-summary.json) estimates **743,472 B**
+`.dynsym` plus **185,868 B** `.gnu.hash` reduction, **929,340 B** combined;
+this is a static table proxy, not an observed ELF or RPM benefit. The
+dynamic-lookup risk check has **0 rows** in the bounded 37-ELF scope. It
+was safely reused because all 23 new Baseline ELF are byte-identical to the
+previously scanned image libraries, the hidden-name set is identical, and
+the other 14 consumer ELF are the same frozen image inputs. This is a
+bounded **"not found"** result, not proof that dynamic lookup never occurs.
+The D-4 200 KB estimate gate and lookup gate therefore both pass. The
+Candidate must still satisfy every G-3/D-5 measured ABI and function gate.

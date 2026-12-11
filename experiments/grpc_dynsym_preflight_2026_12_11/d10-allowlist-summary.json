@@ -1,0 +1,15 @@
+{
+  "baseline_elf": 23,
+  "binding_rows": 1049,
+  "baseline_unique_exports": 29603,
+  "public_names": 5694,
+  "binding_names": 468,
+  "allowlist_names": 5808,
+  "hidden_unique_names": 23795,
+  "added_vs_previous": 0,
+  "removed_vs_previous": 0,
+  "dynsym_proxy_bytes": 743472,
+  "gnu_hash_proxy_bytes": 185868,
+  "lookup_risks": 0,
+  "risk_reused_exact": true
+}

@@ -1,0 +1,42 @@
+{
+  "build_log_sha256": "ab2708c7a1cdbb61e02d7947ce4b9e1881ddcdb4fef913e0cebddd2db466073e",
+  "execve_counts": {
+    "clang_driver": 1887,
+    "compile_driver": 1848,
+    "host_accel_clang": 2,
+    "lld": 45,
+    "shared_lld": 23
+  },
+  "execve_log_sha256": "f6b279e427f7818b586630661d138b3ac94a454f7f28903fcacd33716240407e",
+  "exit_code": 0,
+  "first_error_kind": null,
+  "last_build_percent": "100",
+  "resource_log_sha256": "3b5182777d9f17974605f2c88edb80fffce37bc62f89eaf3f7b1baebbf246812",
+  "rpm_artifacts": {
+    "grpc-debugsource-1.76.0-0.armv7l.rpm": {
+      "bytes": 2618640,
+      "sha256": "91dc070912684f6f247d0779f6030ffe63d1712a2b9dc611cbaf6576750666f1"
+    },
+    "grpc-devel-1.76.0-0.armv7l.rpm": {
+      "bytes": 372336,
+      "sha256": "32f7d18c05fd58dc87670a9cf41a6d589aeb14d57f57d22716149b41b5d6c898"
+    },
+    "grpc-devel-debuginfo-1.76.0-0.armv7l.rpm": {
+      "bytes": 1063864,
+      "sha256": "c0deb2e88d538ae91ec5c25dac464416f725873f6094521cc2de7d35fff2b4fc"
+    },
+    "libgrpc-1.76.0-0.armv7l.rpm": {
+      "bytes": 5158004,
+      "sha256": "5615bd59a7987658881954743af4973b20b7310cda1ce7213778c82941167d81"
+    },
+    "libgrpc-debuginfo-1.76.0-0.armv7l.rpm": {
+      "bytes": 70733728,
+      "sha256": "c4737a4e95c4fb7982d6a797b98b1fe0e2548822eb5772528947c5f79e704717"
+    }
+  },
+  "tool_hashes": {
+    "host_accel_clang": "531ec983e56ab39e4cde8a4aeeb3b22c458f347fb76613796fbc35c75daa4c51",
+    "target_clang": "c70200c0300fc5178f5ba7d15bbee37d38006e103b78d797831e3cd3d005e0bf",
+    "target_lld": "f31dd87b1262de96c418cb6cbfb1459279312d59afd79c25af454224044b4342"
+  }
+}
