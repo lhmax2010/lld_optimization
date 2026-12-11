@@ -1,0 +1,6 @@
+snapshot,role,url,http_status,interpretation
+20261203.022926,original-base-toolchain,https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/,200,primary-metadata-has-zero-of-eight-providers
+20261203.094314,original-unified-toolchain,https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261203.094314/repos/standard/packages/,404,unavailable
+20261203.094314,original-unified-toolchain-alternate,https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261203.094314/repos/standard/packages/,404,unavailable
+20261203.225642,fallback-unified,https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Unified/tizen-unified_20261203.225642/repos/standard/packages/,200,all-eight-providers-indexed
+20261130.045135,fallback-declared-base,https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base/tizen-base_20261130.045135/repos/standard/packages/,404,unavailable

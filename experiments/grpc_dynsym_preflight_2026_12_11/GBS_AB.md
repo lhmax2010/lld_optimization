@@ -119,3 +119,58 @@ snapshot without recording and approving its dependency identity.
 | G-2 Candidate release and build | **BLOCKED** by G-1 |
 | Single-variable argv, dependency NEVR, ELF/RPM size | **NOT_TESTED** |
 | ABI, consumer resolution, helloworld link/QEMU | **NOT_TESTED** |
+
+## D-6 dependency unblock attempt
+
+**D-6: BLOCKED at snapshot availability. No new RPM was downloaded or added,
+and no GBS process was started in this round.** The saved GStreamer build
+environment was not modified. The D-2 whitelist of 5,808 names and its
+929,340 B `.dynsym + .gnu.hash` proxy remain the frozen research inputs;
+neither number is an observed candidate gain.
+
+The exact Base Toolchain `20261203.022926` public package repository and its
+`repomd.xml` are accessible. Its verified primary metadata (SHA-256
+`90443aa7a5ef4901a3f004b8adcbac2055f8a5183bfe82c247afd8993054e992`)
+contains **none** of the eight missing provider names. The paired original
+Unified Toolchain `20261203.094314` public repository returns HTTP **404** at
+both its saved RBS location and the corresponding snapshots location. Thus
+neither the D-6 “download into a local repository” option nor the “use both
+remote repositories” option can complete the original pair.
+
+The D-6 fallback Unified `20261203.225642` exists. Its primary metadata
+(SHA-256
+`bd1fe7f2bf0edf924eda2bae0d18e73af15b2897936fbfc3e63ac93fbd528938`)
+indexes ARMv7l packages for **all eight** providers; these are index records,
+**not downloaded RPMs**. However, [its official build.xml](https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Unified/tizen-unified_20261203.225642/build.xml)
+identifies the corresponding Base as `tizen-base_20261130.045135`, whose
+public snapshot directory and `repomd.xml` currently return HTTP **404**.
+[Snapshot checks](d6-snapshot-availability.csv) and [provider index](d6-provider-index.csv)
+retain the bounded observations. A different available Base Toolchain
+snapshot is not this declared Base, so substituting it would change the
+approved build environment.
+
+### D-6 gate interpretation and resumption condition
+
+The instruction permits changing to the later Unified snapshot only **with
+its corresponding Base snapshot**. The identity is taken from that Unified
+snapshot's own `build.xml`, rather than inferred from timestamps. Because
+that Base is unavailable publicly and no exact local cache has been
+identified, dependency completion is **BLOCKED**, not a compiler/linker
+FAIL. No package has a newly recorded RPM SHA-256 because no package was
+downloaded. To resume, supply the exact Base `tizen-base_20261130.045135`
+repository/cache, or restore the original Unified Toolchain
+`20261203.094314` package repository. Then use a new gRPC-only build root,
+record all newly fetched package NEVR/URL/SHA-256 and transitive closure,
+and start again with the unchanged Baseline spec. The 23-ELF export delta,
+Candidate build, argv/NEVR/size/ABI/consumer checks and QEMU helloworld
+remain **NOT_TESTED**.
+
+Evidence commands (read-only HTTP GET; response bodies discarded for 404
+tests):
+
+```text
+curl -L -sS -o /dev/null -w '%{http_code}\n' <snapshot-package-URL>
+curl -LfsS <fallback-Unified-build.xml>  # read base_id
+curl -LfsS <public-repomd.xml>           # read primary location/checksum
+sha256sum <locally-saved-primary.xml.gz> # compare repomd checksum
+```

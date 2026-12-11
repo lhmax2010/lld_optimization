@@ -1,0 +1,9 @@
+required_provider,armv7l_package,version,release,source_snapshot,status
+python-cython,python-cython,0.29.21,0,unified-20261203.225642,INDEX_ONLY_NOT_DOWNLOADED
+pkgconfig(protobuf),protobuf-devel,33.1,1,unified-20261203.225642,INDEX_ONLY_NOT_DOWNLOADED
+pkgconfig(re2),re2-devel,20250812,1,unified-20261203.225642,INDEX_ONLY_NOT_DOWNLOADED
+pkgconfig(libsystemd),systemd-devel,244,0,unified-20261203.225642,INDEX_ONLY_NOT_DOWNLOADED
+protobuf-devel,protobuf-devel,33.1,1,unified-20261203.225642,INDEX_ONLY_NOT_DOWNLOADED
+protobuf-lite-devel,protobuf-lite-devel,33.1,1,unified-20261203.225642,INDEX_ONLY_NOT_DOWNLOADED
+protobuf-lite-static,protobuf-lite-static,33.1,1,unified-20261203.225642,INDEX_ONLY_NOT_DOWNLOADED
+protobuf-static,protobuf-static,33.1,1,unified-20261203.225642,INDEX_ONLY_NOT_DOWNLOADED
