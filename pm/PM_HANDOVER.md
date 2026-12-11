@@ -226,3 +226,6 @@ Codex 夜间批次已推送到 `4820047`。PM 对照本地原始数据逐项复�
   - Candidate 链接 grpc_cpp_plugin 失败，原因是 PM 在 D-2 定的白名单漏了包内构建期使用者和非镜像库（libgrpc_plugin_support）。这是 PM 的规格错误。
   - 已下发 D-11：机械补充白名单 → 离线预检 → Candidate 只重建 1 次。
   - 教训：以后用全局 LDFLAGS 加 version script 时，白名单必须先覆盖该包全部链接产物的导入，并在构建前做静态预检。
+- 2026-12-11 周报（Claude Doc LLHf93SFWJgoJXoEhVxuxo，rev 30）改版：
+  - 标题之后新增"有效优化方案总览"：7 项有效方案的汇总表，以及两张新图（整镜像 RELR −6.78 MB / Safe ICF −5.57 MB；组件级体积减少 0.79%–4.2%）。
+  - "本周进展摘要"改名为"本周工作进展"，并新增 unwind 包级验证、gRPC 符号表包级验证（Baseline 与镜像逐字节一致）、Chromium/WebEngine 方向评估。
