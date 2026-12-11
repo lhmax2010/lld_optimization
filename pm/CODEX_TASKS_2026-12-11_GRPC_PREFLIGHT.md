@@ -254,3 +254,34 @@ Candidate 链接 `grpc_cpp_plugin` 时失败。原因是 PM 在 D-2 定的白名
    - 23 个库自身，以及镜像中依赖它们的 ELF，未定义符号 100% 能解析；
    - helloworld 回环在 QEMU 中跑通。
 5. 遵守 `pm/CODEX_TOKEN_RULES.md`：等待构建用阻塞命令；日志只读摘要；最终回报不超过 15 行。
+
+### D-12 保留多处定义的符号、修复 QEMU 环境，Candidate 再建一次（2026-12-11，回应 b3c9911）
+
+**审核结论（PM 已对照 CSV 复算）。** 23 个 ELF 合计 24,201,620 → 13,742,824 B（−10,458,796 B，−43.2%）。其中：
+- `.dynstr` −7,118,435 B；
+- `.dynsym` + `.gnu.hash` −1,083,396 B；
+- `.text` −749,020 B、`.rodata` −493,475 B，来自导出被隐藏后 gc-sections 回收的代码；
+- 运行时 RPM −1,858,424 B（−36.0%）。
+
+体积效果远超 D-4 的估算，原因是 PM 的代理指标漏掉了 `.dynstr` 和代码回收。
+
+但 Candidate 多出 5 条"指标重复注册"诊断，Baseline 为 0。这说明隐藏符号改变了运行行为：原来多个 DSO 中同名定义的全局对象，靠符号抢占（interposition）统一成一份；隐藏后变成每个库各有一份。PM 在 D-2 允许隐藏碰撞符号，没有考虑包内多个库之间的同名定义，这是 PM 的规格错误。修正之前，这个方案不能算有效。
+
+QEMU 两边都在 `libabsl_time` 的同一条指令（`strexd`）上 SIGILL，qemu-arm 是 5.2.0。这判定为环境问题（INCONCLUSIVE），不归因于 Candidate。
+
+1. **离线诊断（不构建）。** 从 D-11 Candidate 的 QEMU 日志中列出 5 个重复注册的指标名。找到注册它们的代码，以及进程里实际加载的、含该代码的库，指出是哪些被隐藏的符号导致出现多份。一个脚本完成，写成表。
+2. **白名单新规则 D-12：** Baseline 中，凡是同一个名字在包内 2 个及以上 DSO（23 个运行时库加上 `libgrpc_plugin_support`）中都作为动态导出定义的，全部保留为 global，以保持原来的抢占语义。其余规则（D-2、D-11）不变。
+   - 报告新增名字数，并按类型（对象、函数、TLS、guard 变量、vtable/typeinfo 等）分类。
+   - 新的静态估算这次必须把 `.dynstr` 计入。估算低于 200 KB 时停止。
+3. **预检**：D-11 的 82 行全部要过，另加一行"多处定义的符号 100% 保留"。全部 PASS 才构建。
+4. **Candidate 只重建 1 次**，只换 map 文件，沿用 D-10/D-11 的构建根，不重建 Baseline。
+5. **QEMU 环境修复（算环境修复，1 次）。**
+   - 从公开的发行版软件仓库（Debian 或 Ubuntu 官方归档）只读下载一个较新版本（8.2 及以上）的 `qemu-user-static` 包，解压到私有目录后直接调用。不安装、不注册 binfmt、不改宿主机。记录 URL、SHA 和版本。
+   - 先跑 Baseline helloworld 回环，必须 PASS；仍然 SIGILL 时记为 BLOCKED_ENV，等真机验证，不再换其他模拟器。
+   - Baseline 通过后再跑 Candidate：回环必须 PASS，并且重复注册诊断条数必须与 Baseline 相同。
+6. **ABI 双重报告，不改原门槛的结论。**
+   - 严格口径（`DT_NEEDED` 有序完全一致、version 需求一致、RPM Requires 一致）照实报告 PASS/FAIL。
+   - 另外给出"依赖减少分析"：对每一项被删除的 `DT_NEEDED`，证明 Candidate 库没有任何符号从它导入；镜像使用者强符号 100% 能解析；回环 PASS。
+   - 是否接受依赖减少，由 PM 审核后决定，Codex 不得自行把 FAIL 改写成 PASS。
+7. **体积 A/B**：表格格式同 D-11。另外单独列出 `.dynstr`、`.text` 和 `.rodata` 的变化。
+8. 遵守 `pm/CODEX_TOKEN_RULES.md`。

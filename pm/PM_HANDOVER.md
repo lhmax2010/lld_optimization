@@ -230,3 +230,10 @@ Codex 夜间批次已推送到 `4820047`。PM 对照本地原始数据逐项复�
   - 标题之后新增"有效优化方案总览"：7 项有效方案的汇总表，以及两张新图（整镜像 RELR −6.78 MB / Safe ICF −5.57 MB；组件级体积减少 0.79%–4.2%）。
   - "本周进展摘要"改名为"本周工作进展"，并新增 unwind 包级验证、gRPC 符号表包级验证（Baseline 与镜像逐字节一致）、Chromium/WebEngine 方向评估。
 - 2026-12-11 英文版周报（Claude Doc）：https://claude.ai/artifact/JP8M322TGaNHKN7ZT1g5NK 。结构与中文周报 rev 30 一致，10 张图全部重画为英文，明细表带 Stage 下拉。另有英文 HTML 页 https://claude.ai/artifact/LuiRmCxBf9kXb2SMYaYsNt ，以及 md/HTML 文件 weekly/WEEKLY_REPORT_2026-12-11_{CN,EN}.md 和 _EN.html。
+- 2026-12-11 gRPC D-11 审核（`b3c9911`）：
+  - 构建 PASS；23 个 ELF −10,458,796 B（−43.2%），已复算；运行时 RPM −1,858,424 B（−36.0%）。
+  - 严格 ABI 门槛 FAIL：authorization_provider 少了 3 个 DT_NEEDED（upb_reflection、upb_textformat、libz），RPM Requires 少了 GLIBCXX_3.4.26，均属依赖减少。
+  - Candidate 多出 5 条指标重复注册诊断，是真实的行为变化。原因是 PM 在 D-2 允许隐藏包内多处定义的符号，这是 PM 的规格错误。
+  - QEMU 5.2.0 两边都在 strexd 上 SIGILL，属于环境问题。
+  - 已下发 D-12：保留多处定义的符号；静态估算计入 .dynstr；改用较新的 qemu-user，先证明 Baseline 能通过；ABI 按严格口径和依赖减少分析两种口径报告。
+  - 在 D-12 回环 PASS 之前，体积数字不进周报。
