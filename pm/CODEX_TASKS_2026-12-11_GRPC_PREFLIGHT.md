@@ -95,7 +95,7 @@
 
 ### G-3 Candidate 构建与验证
 
-- 与 Baseline 相比只差 spec 中的这一处链接改动：409 类依赖 NEVR 一致，并行度相同，源码和其余文件逐字节相同。
+- 与 Baseline 相比只差 spec 中的这一处链接改动：依赖 NEVR 与 Baseline 完全一致，并行度相同，源码和其余文件逐字节相同。
 - 单变量证明：编译 argv 全部相同；链接 argv 只多出指定参数，且只出现在目标库的链接命令中。
 - 度量：各 ELF 的 `.dynsym`、`.dynstr`、`.gnu.hash`、`.gnu.version*`、`.text`、PT_LOAD，以及 ELF 合计；全部 RPM 的压缩后字节，运行时 RPM 和 debuginfo 分开统计；与静态估算对比。
 - ABI 检查：
