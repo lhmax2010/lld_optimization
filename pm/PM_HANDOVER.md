@@ -200,3 +200,23 @@ Codex 夜间批次已推送到 `4820047`。PM 对照本地原始数据逐项复�
   - "LLD 链接开销优化"：已排除。5 类原型都有得有失，保持默认配置。
 - 待办：Kernel owner 审批；Phase 16B 设备上的 kdbus 功能测试已暂缓，至今执行了 0 项。
 - 不再给 Codex 派 Kernel LLD 任务。LLVM 自身的 PGO/ThinLTO/BOLT 另立方向。
+
+## 状态快照与待办（2026-12-11，供会话中断后恢复）
+
+**进行中**
+- gRPC 动态符号表 A/B：已按 D-10（`cd0c637`）把 prompt 交给 Codex。镜像里的 23 个 gRPC ELF 与 RBS `tizen-unified-toolchain_20261209.132643` 中的 libgrpc 1.76.0-0 armv7l 按 SHA 一致，链接器标记为 `Linker: LLD 22.1.8`（来自 LLD_Image_Check 的 TARGET-LINKER-EVIDENCE.tsv）。构建改用 Toolchain 项目快照对；需要用户输入一次 sudo 密码。白名单 5,808 项，静态估算 −929,340 B。收到回报后，按 GBS_AB.md 审核。
+- Codex token 控制：本仓库 `pm/CODEX_TOKEN_RULES.md`（`b36fd3b`）；Orderfile 用 `Orderfile/CODEX_TOKEN_RULES_CN.md` v2。之后每份 prompt 都要引用。
+
+**已完成的节点（本周）**
+- Kernel LLD 专项结项（LLD-Image-Verify `9ba50d3c`），已并入周报；周报方案数 24 → 26。
+- 周报（Claude Doc）：https://claude.ai/artifact/LLHf93SFWJgoJXoEhVxuxo
+- 给领导的一页 PPT：https://claude.ai/artifact/TUFY3cDMZUATv6vEpSBQTZ ，含 5 张数据卡、普查柱状图和下一步方向。
+
+**未来计划（用户已确认"先记下，暂不做"）**
+- **Chromium/WebEngine 内存**（2026-12-11 讨论）。结论：值得研究，但不做"整体替换成我们的工具链"。Chromium 自带的 LLD 是 22.0.0，与我们的 22.1.8 同代；它跟随上游 Clang 主干，依赖自带的 libc++ 和插件，并开了 -Werror，替换代价高。链接器方向的上限也有限：libchromium-impl 的重定位脏页为 1,452 页 = 5,808 KiB/进程（RPi4 Idle 时只有 1 个进程），RELR 不能减少这些脏页；大头内存在 V8、Blink 等的堆上。正确的问法是"由编译和链接决定的内存有多大、哪些选项能降"。分三步，每步都可以单独停：
+  1. 离线摸底（E1）：取出 chromium-efl 的 GN args（ICF、RELR、LTO、相对 vtable、unwind、symbol_level）；按 vtable、类型信息、函数指针、字符串指针分类统计 libchromium-impl 的脏页来源。
+  2. 只重链实验（E2）：用原始链接输入，换我们的 LLD 加 RELR/ICF 重链，量化文件大小和脏页的静态变化；不重新编译，因此避开 Clang 版本问题。
+  3. 真机测量（需要设备，最好是 TV 或能跑多进程 WebEngine 的环境）：进程数、各进程 PSS 和 Private Dirty 的构成、是否从 zygote fork。
+  - 主要杠杆：相对 vtable（`-fexperimental-relative-c++-abi-vtables`，Chromium 在 Android 上已使用，不需要换工具链）；zygote 预初始化；RELR/ICF 等链接选项。结论交给 Chromium/WebEngine owner。
+- 其他待办（仍然有效）：ICF v2 组件包构建和真机异常路径测试；共享 helper 第二个组件，以及完整工具链回归；Kernel DCE 在内网构建；上游 ICF 报告的时机由用户在研究阶段结束后决定；"全局 LLD 覆盖"（排查其他 RPM 绕过 LLD、走 BFD 的中间链接）作为候选方向。
+- 等待 owner 的事项：产品是否需要设备端回溯、CPU 是否支持 idivt、TFLite 内嵌版本、Chromium 能否减少重定位、系统服务的启动模型、Kernel owner 审批 kdbus 改用 LLD。
