@@ -1,0 +1,14 @@
+{
+  "allowlist_unique_names": 5808,
+  "binding_rows": 1049,
+  "binding_unique_names": 468,
+  "combined_proxy_bytes": 929340,
+  "dynsym_proxy_bytes": 743472,
+  "gnu_hash_proxy_bytes": 185868,
+  "grpc_elf_count": 23,
+  "hidden_export_entries": 46467,
+  "hidden_unique_names": 23795,
+  "lookup_risk_rows": 0,
+  "public_unique_names": 5694,
+  "scanned_elf": 37
+}
