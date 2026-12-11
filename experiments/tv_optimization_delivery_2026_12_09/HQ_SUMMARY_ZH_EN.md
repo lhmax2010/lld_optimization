@@ -14,7 +14,7 @@
    - ThinLTO 不能缩小体积：此前看到的缩小是一个副作用，实际 `.text` 反而 +0.37%；
    - Machine Outliner：ELF 变小但 RPM 变大；
    - Global Function Merging：对象反而变大。
-3. **找到并修复了 LLD 的一个真实正确性问题：** 原版 LLD 的 ICF 在 Dali3 中把 77 处异常展开信息不同的函数合并成了一份。修复版在正式分支上回归测试 0 失败，实际组件中的 2,555 处折叠全部审计一致。在此基础上，我们自研了 **EHABI 感知 ICF v2**：异常展开信息完全相同的函数仍可合并。v2 把 Dali3 的收益保留率从 60.5% 提高到 **99.0%**，3,167 处折叠全部通过输入级审计。v2 通过完整 LLD 回归（2,560 项，0 失败）和 5 类新增负例测试。我们还写了一个最小 C++ 程序，在 QEMU ARM 中复现了这个缺陷造成的**运行时错误**：上游 LLD 22.1.8 把只有 catch 类型不同的两个函数合并后，`catch (long)` 接住了 `int` 异常；修复版和 v2 结果正确（本地原型，E4）。公开检索未见上游有该问题的已知报告。
+3. **找到并修复了 LLD 的一个真实正确性问题：** 原版 LLD 的 ICF 在 Dali3 中把 77 处异常展开信息不同的函数合并成了一份。修复版在正式分支上回归测试 0 失败，实际组件中的 2,555 处折叠全部审计一致。在此基础上，我们自研了 **EHABI 感知 ICF v2**：异常展开信息完全相同的函数仍可合并。v2 把 Dali3 的收益保留率从 60.5% 提高到 **99.0%**，3,167 处折叠全部通过输入级审计。v2 通过完整 LLD 回归（2,560 项，0 失败）和 5 类新增负例测试。我们还写了一个最小 C++ 程序，在 QEMU ARM 中复现了这个缺陷造成的**运行时错误**：上游 LLD 22.1.8 把只有 catch 类型不同的两个函数合并后，`catch (long)` 接住了 `int` 异常；修复版和 v2 结果正确（本地原型，E4）。**LLVM 最新主线（2026-12-10）上同样能复现**；两套补丁已移植到主线，`check-lld` 2,648 项 0 失败。公开检索未见上游有该问题的已知报告，上游复现材料已准备好。
 4. **通过全镜像数据普查找到新方向：**
    - 动态符号表占镜像 ELF 的 10.1%（64.1 MB）；
    - 异常展开表占 3.6%（22.9 MB）；
@@ -84,7 +84,7 @@
    - ThinLTO does not reduce size: the earlier reduction was a side effect, and true `.text` is +0.37%;
    - Machine Outliner: smaller ELF but larger RPM;
    - Global Function Merging: objects grow.
-3. **A real LLD correctness defect was found and fixed:** the original ARM ICF merged 77 functions with different exception-unwind descriptors in Dali3. The fix passes formal-branch regression with zero failures, and all 2,555 folds in real components audit as consistent. Building on it, we developed **EHABI-aware ICF v2**: functions with identical unwind information may still fold. v2 raises Dali3 saving retention from 60.5% to **99.0%**, with all 3,167 folds passing the input-level audit. v2 passes the full LLD regression (2,560 tests, 0 failures) and 5 new classes of negative tests. A minimal C++ program reproduces the defect's **runtime failure** under QEMU ARM: upstream LLD 22.1.8 folds two functions that differ only in catch type, so `catch (long)` catches an `int` exception; the repaired linker and v2 behave correctly (local prototype, E4). A public search found no known upstream report of this defect.
+3. **A real LLD correctness defect was found and fixed:** the original ARM ICF merged 77 functions with different exception-unwind descriptors in Dali3. The fix passes formal-branch regression with zero failures, and all 2,555 folds in real components audit as consistent. Building on it, we developed **EHABI-aware ICF v2**: functions with identical unwind information may still fold. v2 raises Dali3 saving retention from 60.5% to **99.0%**, with all 3,167 folds passing the input-level audit. v2 passes the full LLD regression (2,560 tests, 0 failures) and 5 new classes of negative tests. A minimal C++ program reproduces the defect's **runtime failure** under QEMU ARM: upstream LLD 22.1.8 folds two functions that differ only in catch type, so `catch (long)` catches an `int` exception; the repaired linker and v2 behave correctly (local prototype, E4). **It also reproduces on current LLVM main (2026-12-10)**; both patches port to main with `check-lld` 2,648 passed, 0 failed. A public search found no known upstream report, and an upstream reproducer package is prepared.
 4. **A full-image census found new directions:**
    - dynamic symbol tables are 10.1% of rootfs ELF bytes (64.1 MB);
    - unwind tables are 3.6% (22.9 MB);
