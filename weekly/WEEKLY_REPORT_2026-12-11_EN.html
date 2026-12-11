@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLVM/LLD weekly report</title>
+<meta name="claude:search" content="An English weekly research report on Tizen LLVM/LLD lightweighting for 7 to 11 December 2026. It opens with the effective optimizations and their measured size and performance results, then lists the week's progress, the status of 26 schemes, key result charts, an image census, runtime memory findings and next week's plan. It reads like a newspaper-style status report with bar charts and ruled tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE work: a research status report for colleagues and managers
+   IDEA a product changelog: what shipped measurably this week, then the full ledger
+   PICTURE whole-image and component size bars beside the headline figures
+   COLOUR white ground, ink, signal green band for the headline numbers, mist panels
+   TYPE Space Grotesk headings + Inter text
+   LAYOUT title across, figures band, two charts side by side; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--soft:light-dark(#4a5560,#a9bdb2);--rule:light-dark(#dfe5e2,#1f3329);--mist:light-dark(#eafaf2,#0d2219);--green:light-dark(#00a862,#2fd28a);--band:light-dark(#00a862,#0f3a27);--bandink:light-dark(#ffffff,#e8f3ec);--grey:light-dark(#b9c4bf,#3d5248);--red:light-dark(#c2410c,#f08a5d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,48px);margin:0 0 12px;max-width:22ch}
+h2{font-size:clamp(24px,2.6vw,32px);margin:0 0 14px}
+h3{font-size:20px;margin:22px 0 10px}
+p{max-width:72ch;margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.meta{color:var(--soft);margin:0 0 6px}
+.lead{font-size:17px}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-block:1px solid var(--rule);background:var(--bg);font-size:14px;white-space:nowrap}
+.nav a{color:var(--ink);text-decoration:none;flex:none}
+.nav a:hover,.nav a:focus-visible{color:var(--green);text-decoration:underline}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:2}}
+.figs{background:var(--band);color:var(--bandink)}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:20px}
+.fig1 b{display:block;font:700 clamp(30px,3.6vw,44px)/1.05 'Space Grotesk',Arial,sans-serif;white-space:nowrap}
+.fig1 span{font-size:15px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.panel{background:var(--mist);border-radius:10px;padding:20px}
+.panel h3{margin-top:0}
+.src{font-size:13px;color:var(--soft);margin:10px 0 0}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em;gap:10px;align-items:center}
+.bar .lab{font-size:14px;line-height:1.3}
+.bar .lab small{display:block;color:var(--soft);font-size:13px}
+.track{height:22px;position:relative}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--green);border-radius:2px}
+.fill.q{background:var(--grey)}
+.fill.r{background:var(--red)}
+.bar .v{font-size:14px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.leg{display:flex;gap:16px;font-size:13px;color:var(--soft);margin:0 0 10px;flex-wrap:wrap}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:13px;white-space:nowrap;background:var(--mist)}
+.tag.dev{background:var(--green);color:#fff}
+.tag.off{background:transparent;border:1px solid var(--grey);color:var(--soft)}
+ol.prog{padding-left:1.4em;max-width:80ch}
+ol.prog li{margin-bottom:12px}
+ul{max-width:80ch}
+code{font-size:.92em;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.bar{grid-template-columns:minmax(0,1fr) 6.5em}.bar .track{grid-column:1/-1;order:3}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<p class="meta">Tizen LLVM/LLD lightweighting research · Weekly report · 7–11 December 2026</p>
+<h1>Seven optimizations now have measured results; RELR and Safe ICF shrink the whole image by 6.78 MB and 5.57 MB</h1>
+<p class="lead">This week we tracked 26 schemes: 3 validated on a real device, 4 at package or prototype level, 1 at component level, 11 surveyed and 7 excluded or paused. All validation runs on Tizen headed RPi4 (ARMv7l). The TV image has not been adapted to LLD yet, so no result here is a TV product acceptance result. Runtime memory was attributed on device this week; no scheme has shown a measured memory reduction yet.</p>
+</div></header>
+
+<section class="band figs" aria-label="Headline figures"><div class="wrap figrow">
+<div class="fig1"><b>−6.78 MB</b><span>Guarded RELR, whole-image ELF (−1.07%)</span></div>
+<div class="fig1"><b>−5.57 MB</b><span>Safe ICF, whole-image ELF (−0.88%)</span></div>
+<div class="fig1"><b>98.95%</b><span>of the ICF gain kept by in-house ICF v2 in Dali3</span></div>
+<div class="fig1"><b>≈10%</b><span>of the time: 32-bit division with the hardware instruction</span></div>
+</div></section>
+
+<nav class="nav" aria-label="Sections"><a href="#effective">Effective optimizations</a><a href="#progress">Progress this week</a><a href="#landscape">Scheme landscape</a><a href="#table">Full progress table</a><a href="#results">Key results</a><a href="#census">Image census</a><a href="#memory">Runtime memory</a><a href="#inhouse">In-house changes</a><a href="#plan">Next week</a><a href="#risks">Risks and support</a><a href="#evidence">Evidence levels</a></nav>
+
+<section class="band" id="effective"><div class="wrap">
+<h2>Six schemes reduce size and one improves performance</h2>
+<div class="charts">
+<div class="panel"><h3>Whole image: ELF bytes saved</h3><div class="bars" id="c-image"></div><p class="src">Three RPi4 images built from the same sources (Baseline 1247737); 2,838 rootfs ELF compared file by file; baseline ELF total 636.33 MB. Measured in separate images, so not additive. Uncompressed ELF bytes.</p></div>
+<div class="panel"><h3>Representative components: size reduction</h3><div class="bars" id="c-comp"></div><p class="src">Dali3 exact-replay relinks; GStreamer 1.24.11 single-variable GBS package A/B; Kernel LLD closing report (fixed-input A/B). Each relative to its own Baseline; components and metrics differ, so the figures cannot be added.</p></div>
+</div>
+<h3>All effective schemes</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Scheme</th><th>Category</th><th>Key data</th><th>Validation</th></tr></thead><tbody>
+<tr><td>Guarded RELR</td><td>Size</td><td>Whole-image ELF −6.78 MB (−1.07%), enabled in 1,329 ELF; dynamic relocation tables −6.92 MB</td><td>Paired whole images (E3)</td></tr>
+<tr><td>Safe ICF</td><td>Size</td><td>Whole-image ELF −5.57 MB (−0.88%), of which <code>.text</code> −2.61 MB</td><td>Paired whole images (E3)</td></tr>
+<tr><td>EHABI-aware ICF v2 (in-house)</td><td>Size, correctness</td><td>Keeps 98.95% of the ICF gain in Dali3 (the correctness-only fix keeps 60.5%); fixes an ARM exception-handling mis-merge bug</td><td>Package + QEMU (E4)</td></tr>
+<tr><td>Shared runtime helpers (with in-house Clang option)</td><td>Size</td><td>GStreamer, 157 ELF: <code>.text</code> −137,584 B (−1.67%); image-wide ceiling 735 KB; no measurable performance cost on device</td><td>Package + device (E4 + E5)</td></tr>
+<tr><td>ARM hardware division</td><td>Performance</td><td>32-bit division takes 6.3 ns vs. 59–61 ns with the software helper, about 10% of the time</td><td>Device (E5)</td></tr>
+<tr><td>Unwind table reduction</td><td>Size</td><td>GStreamer ELF −206,180 B (−1.49%), 13 runtime RPMs −90,648 B. Cost: stack backtraces drop from 7 frames to 1</td><td>Package (E3 + E4)</td></tr>
+<tr><td>Kernel built with LLD</td><td>Size, toolchain</td><td>Kernel and 59/59 modules linked by LLD; kdbus intermediate object −20.22%, final module −0.79%</td><td>Device boot (E5)</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="progress" style="background:var(--mist)"><div class="wrap">
+<h2>Progress this week</h2>
+<ol class="prog">
+<li><b>Shared runtime helper calls passed package-level and on-device validation.</b> <code>.text</code> across 157 GStreamer ELF shrank by 1.67% (−137,584 B), with the set and order of library dependencies unchanged. On RPi4, per-division time differs by only 0.4–0.7% and pipeline run times are indistinguishable. A product-form Clang driver option prototype is done.</li>
+<li><b>ICF: found and fixed an ARM correctness bug in upstream LLD.</b> In Dali3 the original ICF merged 77 functions whose exception handling differs, and a minimal C++ program reproduced the wrong catch result under QEMU. In-house EHABI-aware ICF v2 stays correct while keeping 98.95% of the ICF gain in Dali3; the correctness-only fix keeps 60.5%. The bug also reproduces on the latest LLVM main (2026-12-10). Both fixes are ported to main, with <code>check-lld</code> at 2,648 tests and 0 failures, and upstream reproduction material is ready.</li>
+<li><b>ARM hardware division:</b> on RPi4, 32-bit division takes about 10% of the software helper's time. The image-wide static ceiling for 32-bit division helpers is 409,816 B.</li>
+<li><b>Building the kernel with LLD reached engineering closure.</b> After removing one linker override line from the kdbus module Makefile, the RPi4 kernel, ARM decompressor and all 59 modules are linked by LLD. The kdbus intermediate object shrank by 20.22% (−506,628 B, almost entirely from <code>.debug_str</code> deduplication) and the final module by 0.79%. Three GCC/BFD build comparisons are byte-identical; the new QB kernel boots normally on the device, and 59/59 module SHAs match. Higher link time and peak memory were traced to loading the shared libLLVM and to debug-string merging; none of five improvement prototypes removed the cost without side effects, so the default configuration is kept.</li>
+<li><b>Unwind table reduction passed package-level validation.</b> With <code>-fno-exceptions</code> for C code, GStreamer ELF shrank by 206,180 B (−1.49%) and the 13 runtime RPMs by 90,648 B (−1.59%). The cost is that on-device backtraces drop from 7 frames to 1, so adoption needs product confirmation.</li>
+<li><b>Dynamic symbol table trimming entered gRPC package-level validation.</b> The Baseline built on the same Toolchain snapshot as the image is byte-identical to the image's 23 gRPC libraries (Clang/LLD 22.1.8), which makes the comparison trustworthy. The whitelist has 5,808 symbols with an estimated static saving of 929 KB; Candidate package validation is in progress.</li>
+<li><b>Whole-image validation:</b> Guarded RELR cuts image ELF bytes by 6.78 MB (enabled in 1,329 ELF; relocation sections −6,918,456 B) and Safe ICF by 5.57 MB (<code>.text</code> −2.61 MB), both measured on paired images built from the same sources.</li>
+<li><b>A whole-image census (2,837 ELF, 636 MB) sized the new directions:</b> dynamic symbol tables 64.1 MB, unwind tables 22.9 MB, and two TFLite libraries share 438 KB of byte-identical function bodies.</li>
+<li><b>On-device runtime memory analysis on the same image is complete.</b> The 30 ELF with the most Private Dirty total 17.5 MB measured, mainly a fixed cost of small base libraries being relocated separately in every process. About 15 MB of it sits in services started directly by systemd and cannot be shared across processes.</li>
+<li><b>Assessed the Chromium/WebEngine memory direction.</b> The part a linker can influence is mainly about 5.8 MB of relocation-dirty pages per process in <code>libchromium-impl.so</code>. The main levers are relative vtable layouts and the way processes are started; replacing Chromium's bundled toolchain is not needed. A three-step plan is ready: identify the build flags and sources of the dirty pages, relink with our LLD, then measure multi-process runs on a device.</li>
+<li><b>ThinLTO, Machine Outliner and Global Function Merging are excluded as size techniques</b>, each backed by package-level or object-level data.</li>
+</ol>
+</div></section>
+
+<section class="band" id="landscape"><div class="wrap">
+<h2>Eight schemes have reached component validation or beyond</h2>
+<div class="bars" id="c-land"></div>
+<div class="scroll" style="margin-top:18px"><table class="stack"><thead><tr><th>Stage</th><th>Schemes</th></tr></thead><tbody>
+<tr><td>Device validation</td><td>Shared helpers, ARM hardware division, Kernel built with LLD</td></tr>
+<tr><td>Package/prototype validation</td><td>Guarded RELR, ICF v2 (in-house), Clang driver option (in-house), unwind table reduction</td></tr>
+<tr><td>Component validation</td><td>Safe ICF + fix</td></tr>
+<tr><td>Survey/mechanism</td><td>Dynamic symbol table trimming, cross-library duplicate code, writable page/RELRO sharing, Chromium relocation-dirty pages, ARM code to Thumb-2, residual section cleanup, DSO dependency trimming, runtime library replacement, WPD, Kernel DCE, Kernel CodeGen</td></tr>
+<tr><td>Excluded/paused</td><td>ThinLTO, Machine Outliner, Function Merging, Bsymbolic/visibility, Kernel ThinLTO, Balanced Partitioning, LLD link-overhead optimization</td></tr>
+</tbody></table></div>
+<p class="src">All 11 surveyed schemes already have whole-image size data; the best will move into component validation by gain and risk.</p>
+</div></section>
+
+<section class="band" id="table" style="background:var(--mist)"><div class="wrap">
+<h2>Full progress table</h2>
+<p>26 schemes, ordered by stage. Key data are static bytes or measurements in a stated scenario; figures with different bases cannot be added. Evidence levels are defined at the end.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Scheme</th><th>Area</th><th>Stage</th><th>Key data</th><th>Evidence</th><th>Next step</th></tr></thead><tbody id="t-full"></tbody></table></div>
+</div></section>
+
+<section class="band" id="results"><div class="wrap">
+<h2>Key results</h2>
+<div class="two">
+<div class="panel"><h3>ICF v2 recovers almost all of the ICF gain while staying correct</h3><div class="leg"><span><i style="background:var(--grey)"></i>Fix-only</span><span><i style="background:var(--green)"></i>v2 (in-house)</span></div><div class="bars" id="c-icf"></div><p class="src">169 link outputs relinked after exact replay; <code>.text</code> saved relative to <code>--icf=none</code>, with the original LLD saving (which includes incorrect merges) as 100%. All 3,167 v2 merges pass the audit.</p></div>
+<div class="panel"><h3>Hardware division cuts 32-bit division from about 60 ns to about 6 ns</h3><div class="leg"><span><i style="background:var(--grey)"></i>Static helper (current)</span><span><i style="background:var(--grey);opacity:.6"></i>Shared helper</span><span><i style="background:var(--green)"></i>Hardware division</span></div><div class="bars" id="c-div"></div><p class="src">RPi4 on-device microbenchmark, Tizen Clang/LLD 22.1.8, median of 10 interleaved runs. 64-bit division has no hardware instruction, so all three variants call a helper. The open question is whether every product CPU supports <code>idivt</code>.</p></div>
+<div class="panel"><h3>GStreamer packages: two methods shrink the RPMs, Outliner grows them</h3><div class="bars" id="c-gst"></div><p class="src">GStreamer 1.24.11 single-variable GBS package A/B; change in compressed bytes of 13 runtime RPMs. <code>-fno-exceptions</code> saves most but loses on-device backtraces (7 frames to 1), which needs a product decision.</p></div>
+<div class="panel"><h3>Kernel with LLD: kdbus.o shrinks 20.2%, almost all from <code>.debug_str</code></h3><div class="leg"><span><i style="background:var(--grey)"></i>GNU BFD 2.43</span><span><i style="background:var(--green)"></i>LLD 22.1.8</span></div><div class="bars" id="c-kern"></div><p class="src">Kernel LLD closing report (LLD-Image-Verify kernel-result, commit 9ba50d3), RPi4 ARMv7l kernel 6.12.80, fixed-input A/B. The stripped kdbus.ko is 0.79% smaller (81 fewer redundant ARM mapping symbols); <code>.text</code>, <code>.rodata</code>, <code>.data</code> and <code>.bss</code> are unchanged. Cost: median link time 5.647 → 11.878 ms and peak RSS 7,700 → 53,348 KiB, traced to loading the shared libLLVM (about 79% of the RSS gap) and debug-string merging; the default configuration is kept.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="census" style="background:var(--mist)"><div class="wrap">
+<h2>Besides <code>.text</code>, dynamic symbol tables are the largest part of the image's ELF</h2>
+<div class="bars" id="c-census"></div>
+<p class="src">Section census of all ELF in the RPi4 Baseline rootfs: 2,837/2,837 files SHA-verified, 636.3 MB in total. Symbol and unwind tables together are about 87 MB. Two TFLite libraries share 438 KB of byte-identical function bodies, and about 41.4 MB of exported functions are ARM mode (estimate).</p>
+</div></section>
+
+<section class="band" id="memory"><div class="wrap">
+<h2>Private Dirty in ELF comes mainly from every process relocating the same small libraries</h2>
+<p>This week the work extended from static size to runtime memory, focusing on per-process Private Dirty that cannot be shared.</p>
+<div class="two">
+<div class="panel"><h3>Idle PSS: ELF-mapping Private Dirty is 16.4%</h3><div class="bars" id="c-pss"></div><p class="src">RPi4 idle smaps snapshot, 51 stable processes, median of 3 rounds; total PSS 270,484 KiB.</p></div>
+<div class="panel"><h3>Relocation estimates match measured Private Dirty (top 10 of 30)</h3><div class="leg"><span><i style="background:var(--green)"></i>Measured</span><span><i style="background:var(--grey)"></i>Estimated from relocations</span></div><div class="bars" id="c-reloc"></div><p class="src">Same image, three idle snapshots; 30/30 ELF copied read-only from the device and SHA-verified. Estimate = pages relocation must write at load × processes loading the library × 4 KiB. Top 30 total: 17,508 KiB measured, 18,640 KiB estimated.</p></div>
+</div>
+<ul>
+<li><b>Finding:</b> of the top 30 libraries, 27 are small base libraries. Relocation writes only 2–6 pages in each, but 20–50 processes load each one separately.</li>
+<li><b>What it means:</b> a page becomes dirty as long as it holds one relocation, so cutting the relocation count alone frees few pages. Services started directly by systemd hold about 15.0 MB, all private; applications forked after launchpad pre-start hold only 3.0 MB, and another 1.7 MB is already shared. Changing the link layout can save at most 29 virtual pages. The main lever is to fork resident services from a pre-initialized process so relocated pages are shared, which concerns how the system starts processes and needs evaluation by the system owner.</li>
+<li><b>Chromium:</b> relocation writes 1,452 pages (5,808 KiB) of <code>libchromium-impl.so</code>, exactly its measured Private Dirty. Chromium uses its own bundled LLD, so this must be handled in Chromium's build.</li>
+<li><b>Runtime cost of shared helpers:</b> the code segment shrinks, but each process writes a few more GOT entries; a single GStreamer process measured Private Dirty +12 KiB.</li>
+</ul>
+</div></section>
+
+<section class="band" id="inhouse" style="background:var(--mist)"><div class="wrap">
+<h2>Four in-house toolchain changes</h2>
+<p>All are kept in the research repository; none is submitted for formal review during the research phase.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Change</th><th>Purpose</th><th>Validation</th></tr></thead><tbody>
+<tr><td>LLD ARM EHABI ICF correctness fix</td><td>No longer merges ARM functions whose exception handling differs</td><td>LLD regression 2,559 tests, 0 failures; 2,555/2,555 folds in real components pass audit</td></tr>
+<tr><td>LLD EHABI-aware ICF v2</td><td>Functions with identical unwind information can still be merged, recovering the size lost to the fix</td><td><code>check-lld</code> 2,560 tests, 0 failures; 3,167 folds pass audit; 5 negative-case classes; QEMU exception test</td></tr>
+<tr><td>Clang driver option <code>-fshared-libgcc-helpers</code></td><td>In dynamic links, runtime helpers bind to the shared <code>libgcc_s</code> first instead of being copied into every library</td><td>Relinks of 5/5 targets byte-identical; no new driver test failures</td></tr>
+<tr><td>Guarded RELR</td><td>Enables RELR compression of relative relocations where compatibility is assured</td><td>LLD regression 2,557 tests, 0 failures; paired image comparison</td></tr>
+</tbody></table></div>
+<p class="src">Supporting tools: exact-replay relinking (reproduce the original output's SHA, then change one variable), EHABI input-level fold audit, whole-image ELF census, relocation-dirty-page analysis.</p>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap two">
+<div><h2>Plan for next week</h2>
+<ol class="prog">
+<li><b>Shared helpers:</b> finish the Clang driver option and run a full toolchain regression; assess rollout on a second component.</li>
+<li><b>EHABI-aware ICF v2:</b> component package build and on-device tests of C++ exception paths.</li>
+<li><b>Runtime memory:</b> with the system owner, assess forking resident services from a pre-initialized process (about 15 MB of private dirty pages). Link layout has a small gain and is not pursued for now.</li>
+<li><b>Dynamic symbol tables:</b> version-script package A/B on gRPC.</li>
+<li><b>Kernel DCE:</b> same-source build, compare vmlinux size.</li>
+<li><b>Upstream report of the ICF bug:</b> material and mainline patches are ready; submission will be decided after the research phase.</li>
+<li><b>Kernel built with LLD:</b> engineering is closed and goes to the Kernel owner for approval; the on-device kdbus functional test follows the owner's schedule.</li>
+</ol></div>
+<div id="risks"><h2>Risks and support needed</h2>
+<ul>
+<li><b>Validation platform:</b> the TV image is not yet adapted to LLD; all results are from Tizen headed RPi4 and need re-checking on TV.</li>
+<li><b>Owner decisions or confirmations:</b>
+<ul>
+<li>Does the product need on-device backtraces? (Decides whether unwind table reduction can proceed.)</li>
+<li>Do all product CPUs support hardware division (<code>idivt</code>)?</li>
+<li>Do the two TFLite libraries embed the same TFLite version?</li>
+<li>Can Chromium's build adopt options that reduce relocations? (It uses its own bundled LLD.)</li>
+<li>Can resident services be forked from a pre-initialized process so relocated pages are shared? (System owner; about 15 MB.)</li>
+<li>Can the kdbus intermediate link switch to LLD be merged, and is the small-link time and memory cost acceptable? (Kernel owner.)</li>
+</ul></li>
+<li><b>Resources:</b> Kernel DCE must be built on the large intranet machine; device validation needs a fixed RPi4 time window.</li>
+</ul></div>
+</div></section>
+
+<section class="band" id="evidence" style="background:var(--mist)"><div class="wrap">
+<h2>Evidence levels</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Level</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>E1</td><td>Mechanism, source code, or whole-image static census</td></tr>
+<tr><td>E2</td><td>Controlled component A/B: exactly reproduce the original output, then relink changing only one variable</td></tr>
+<tr><td>E3</td><td>Package build, or static comparison of paired images</td></tr>
+<tr><td>E4</td><td>Package build plus isolated QEMU functional validation, or a local prototype plus full regression tests</td></tr>
+<tr><td>E5</td><td>Paired measurement on a real RPi4</td></tr>
+</tbody></table></div>
+<footer><p>No scheme has reached TV product acceptance yet. Chinese version and Markdown copies: research repository, weekly/WEEKLY_REPORT_2026-12-11_CN.md and _EN.md.</p></footer>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('en-US');
+const bars=(id,rows,max)=>{const el=document.getElementById(id);if(!el)return;el.innerHTML=rows.map(r=>`<div class="bar"><div class="lab">${r.l}${r.s?`<small>${esc(r.s)}</small>`:''}</div><div class="track"><div class="fill ${r.c||''}" style="width:${Math.max(.6,Math.abs(r.v)/max*100).toFixed(2)}%"></div></div><div class="v">${esc(r.t)}</div></div>`).join('')};
+const img=[{l:'Guarded RELR',s:'RELR in 1,329 ELF',v:6783840},{l:'Safe ICF',s:'of which .text −2.61 MB',v:5569788}];
+const base=636332664;
+bars('c-image',img.map(r=>({...r,t:`−${(r.v/1e6).toFixed(2)} MB (−${(r.v/base*100).toFixed(2)}%)`})),Math.max(...img.map(r=>r.v)));
+const comp=[{l:'Safe ICF + fix',s:'Dali3 .text vs. no ICF',v:4.2},{l:'Shared helpers',s:'GStreamer 157 ELF .text',v:1.67},{l:'Unwind reduction',s:'GStreamer 157 ELF total',v:1.49},{l:'Kernel with LLD',s:'kdbus.ko final module',v:0.79}];
+bars('c-comp',comp.map(r=>({...r,t:`−${r.v}%`})),Math.max(...comp.map(r=>r.v)));
+const land=[{l:'Device validation',v:3},{l:'Package/prototype',v:4},{l:'Component',v:1},{l:'Survey/mechanism',v:11,c:'q'},{l:'Excluded/paused',v:7,c:'q'}];
+bars('c-land',land.map(r=>({...r,t:`${r.v} schemes`})),11);
+const icf=[{l:'Dali3 3.0.0',s:'fix-only',v:72820,o:120364,c:'q'},{l:'Dali3 3.0.0',s:'v2',v:119104,o:120364},{l:'GStreamer 1.24.11',s:'fix-only',v:14892,o:15180,c:'q'},{l:'GStreamer 1.24.11',s:'v2',v:14892,o:15180}];
+bars('c-icf',icf.map(r=>({...r,t:`${(r.v/r.o*100).toFixed(2)}%`,v:r.v/r.o*100})),100);
+const dv=[{l:'32-bit unsigned',s:'static helper',v:59.35,c:'q'},{l:'32-bit unsigned',s:'shared helper',v:59.70,c:'q'},{l:'32-bit unsigned',s:'hardware',v:6.32},{l:'32-bit signed',s:'static helper',v:61.41,c:'q'},{l:'32-bit signed',s:'shared helper',v:61.66,c:'q'},{l:'32-bit signed',s:'hardware',v:6.31},{l:'64-bit unsigned',s:'static helper',v:302.80,c:'q'},{l:'64-bit unsigned',s:'shared helper',v:304.76,c:'q'},{l:'64-bit unsigned',s:'hardware (helper)',v:305.71,c:'q'}];
+bars('c-div',dv.map(r=>({...r,t:`${r.v.toFixed(1)} ns`})),Math.max(...dv.map(r=>r.v)));
+const gst=[{l:'Shared helper calls',s:'validated on device',v:-16788},{l:'C code -fno-exceptions',s:'backtraces 7 → 1 frame',v:-90648},{l:'Machine Outliner',s:'compressed RPMs grow',v:125692,c:'r'}];
+bars('c-gst',gst.map(r=>({...r,t:`${r.v>0?'+':'−'}${fmt(Math.abs(r.v))} B`})),Math.max(...gst.map(r=>Math.abs(r.v))));
+const kd=[['kdbus.o',2505192,1998564],['.debug_str',601961,95814],['kdbus.ko (stripped)',162584,161292]];
+bars('c-kern',kd.flatMap(([n,b,l])=>[{l:esc(n),s:'BFD',v:b,c:'q',t:`${fmt(b)} B`},{l:esc(n),s:`LLD, ${((l-b)/b*100).toFixed(2).replace('-','−')}%`,v:l,t:`${fmt(l)} B`}]),2505192);
+const cen=[['.text code',370472578,'shared helpers, ICF, division, duplicates','q'],['.dynsym + .dynstr',64137961,'48.6 MB with no direct user',''],['.ARM.exidx + .ARM.extab',22856722,'unwind reduction (backtrace trade-off)','q'],['Non-ALLOC sections',5444042,'mostly tizen-debug','q'],['Section headers',3217200,'low priority','q']];
+const ct=636320284;
+bars('c-census',cen.map(([n,v,s,c])=>({l:esc(n),s,v,c,t:`${(v/1e6).toFixed(1)} MB · ${(v/ct*100).toFixed(1)}%`})),370472578);
+const pss=[['Anonymous (heap, stack, JIT)',119276,'q'],['ELF mappings: other PSS',86934,'q'],['ELF mappings: Private Dirty',44276,''],['Other files, devices, GPU',18643,'q'],['Rounding residual',1355,'q']];
+const pt=pss.reduce((s,r)=>s+r[1],0);
+bars('c-pss',pss.map(([n,v,c])=>({l:esc(n),v,c,t:`${(v/pt*100).toFixed(1)}%`,s:`${fmt(v)} KiB`})),119276);
+const rl=[['libcrypto',2088,2784,'58 × 12'],['libstdc++',1124,1032,'6 × 43'],['libgallium',1088,1072,'67 × 4'],['libxml2',932,888,'6 × 37'],['libgio-2.0',848,936,'6 × 39'],['libblkid',784,860,'5 × 43'],['libcynara-commons',596,656,'4 × 41'],['libsystemd',592,640,'4 × 40'],['libc',580,612,'3 × 51'],['ld-linux',580,612,'3 × 51']];
+bars('c-reloc',rl.flatMap(([n,m,e,pp])=>[{l:esc(n),s:`measured; pages × procs ${pp}`,v:m,t:`${fmt(m)} KiB`},{l:esc(n),s:'estimated',v:e,c:'q',t:`${fmt(e)} KiB`}]),2784);
+const T=[
+['Shared runtime helper calls (new)','Size','dev','Device validation','GStreamer, 157 ELF: .text −137,584 B (−1.67%), ELF −121,816 B, 13 runtime RPMs −16,788 B; dependency set and order unchanged; per-division time within 0.4–0.7%; pipeline time indistinguishable; Private Dirty +12 KiB per process; image-wide ceiling 735,400 B (594 ELF)','E4 + E5','Clang driver option as product form; assess a second component'],
+['ARM hardware division','Size, performance','dev','Device validation','GStreamer Core .text −744 B; image-wide 32-bit division helper ceiling 409,816 B; 32-bit division takes about 10% of the software helper\'s time','E2 + E5','Confirm all product CPUs support idivt'],
+['Kernel built with LLD (kdbus link fix)','Size, toolchain','dev','Device validation','Kernel, decompressor and 59 modules linked by LLD; kdbus.o −506,628 B (−20.22%), of which .debug_str −506,147 B; kdbus.ko −1,292 B (−0.79%); three GCC/BFD comparisons byte-identical; new QB boots, 59/59 module SHAs match. Cost: link 5.6 → 11.9 ms, peak RSS 7,700 → 53,348 KiB','E4 + E5 (boot)','Kernel owner approval; on-device kdbus functional test'],
+['Guarded RELR','Size','','Package/prototype','Enabled in 1,329 ELF; relocation sections −6,918,456 B, paired ELF −6,783,840 B; LLD regression 2,557 tests, 0 failures','E3','Re-measure memory on device with the same image'],
+['EHABI-aware ICF v2 (in-house)','Size, correctness','','Package/prototype','Dali3 retention 98.95% (fix-only 60.5%); 3,167/3,167 folds pass audit; check-lld 2,560 tests, 0 failures; no false merges in 5 negative classes; QEMU exception test correct; bug reproduces on LLVM main, ported patch passes 2,648 tests','E4','Component package build; on-device C++ exception test'],
+['Clang driver option -fshared-libgcc-helpers (in-house)','Toolchain','','Package/prototype','Off by default; 5/5 relinks byte-identical to the research scheme; no new driver test failures; correct when the user passes -lgcc','E3','Full toolchain regression'],
+['Unwind table reduction (C -fno-exceptions)','Size','','Package/prototype','Image-wide exidx + extab 22.9 MB; GStreamer: ELF −206,180 B (−1.49%), 13 runtime RPMs −90,648 B (−1.59%). Cost: backtraces 7 → 1 frame','E3 + E4','Product owner decides whether backtraces are required'],
+['Safe ICF + EHABI correctness fix','Size, correctness','','Component','vs. --icf=none: GStreamer ELF −17,264 B, Dali3 ELF −171,056 B (.text −4.2%); LLD regression 2,559 tests, 0 failures; 2,555/2,555 folds pass audit','E2','Superseded by v2'],
+['Dynamic symbol table trimming','Size','','Survey/mechanism','.dynsym + .dynstr 64.1 MB, about 48.6 MB with no direct user; 3 gRPC libraries leak about 5,900 embedded absl exports (about 1.43 MB)','E1','gRPC version-script package A/B'],
+['Cross-library duplicate code','Size','','Survey/mechanism','Two TFLite libraries: 438,088 B byte-identical function bodies, up to 2.02 MB more differing only in addresses; two OpenBLAS variants about 8.9 MB (estimate)','E1 + E2','TFLite owner confirms embedded version'],
+['Fewer writable pages / shared relocated pages','Runtime memory','','Survey/mechanism','Top 30 ELF Private Dirty: 17.5 MB measured, 18.6 MB estimated; 27 small base libraries 13.9 MB; systemd-started services 15.0 MB, all private; link layout saves at most 29 virtual pages','E5 (measurement)','Feasibility assessment'],
+['Chromium relocation-dirty pages','Runtime memory','','Survey/mechanism','Relocation writes 1,452 pages (5,808 KiB) of libchromium-impl.so, equal to measured Private Dirty','E1 + E3','Chromium owner evaluates build options'],
+['ARM-mode code to Thumb-2','Size','','Survey/mechanism','About 41.4 MB of exported functions are ARM mode (estimate); hand-written assembly not yet separated','E1','Obtain OpenBLAS build flags'],
+['Residual non-ALLOC section cleanup','Size','','Survey/mechanism','Non-ALLOC sections 5.44 MB, section headers 3.22 MB, mostly in tizen-debug','E1','Low priority'],
+['DSO dependency trimming','Size, startup','','Survey/mechanism','GStreamer and GLib have widely spread users; DT_NEEDED does not reflect dynamic loading','E1','Component owners evaluate'],
+['Runtime library replacement (compiler-rt / libunwind)','Size','','Survey/mechanism','2,352/2,838 ELF depend directly on libgcc_s','E1','Advance shared helpers first'],
+['Whole Program Devirtualization','Size, performance','','Survey/mechanism','Dali3 bitcode has no type metadata; whole-program-vtables not enabled','E1','Prove a closed ABI first'],
+['Kernel DCE','Kernel size','','Survey/mechanism','Supported but not enabled in the official RPi4 kernel config; build plan ready','E1','Same-source build comparison'],
+['Kernel CodeGen optimization','Kernel','','Survey/mechanism','Currently CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE','E1','Single-variable A/B after a hotspot profile'],
+['ThinLTO','Size','off','Excluded/paused','Real effect .text +30,548 B (+0.37%); the apparent shrink came from helper binding, which led to the shared-helper scheme','E2','Not used as a size technique'],
+['Machine Outliner','Size','off','Excluded/paused','GStreamer ELF −2.07%, but main RPM +2.24% and 13 runtime RPMs +125,692 B','E2','Not pursued'],
+['Global Function Merging','Size','off','Excluded/paused','Dali3 real-object allocated sections +10,760 B','E1','Not pursued'],
+['-Bsymbolic-functions / symbol visibility','Size, runtime','off','Excluded/paused','Already default in GStreamer; adding it changes only the CUDA library (−5,592 B); image-wide only 150 dirty pages removable','E3','Paused'],
+['Kernel ThinLTO','Kernel','off','Excluded/paused','This ARM32 kernel config does not support Clang LTO','E1','ARM32 LTO support needed first'],
+['Balanced Partitioning','Size','off','Excluded/paused','Historical LWE: RPM −3.77%, but link time +122.5% and peak memory +15.4%','E2','Paused'],
+['LLD link-overhead optimization (kernel case)','Build performance','off','Excluded/paused','Root causes: shared libLLVM load and residency (about 79% of the RSS gap), .debug_str merging, parallelism. Five prototypes all trade one cost for another, e.g. static linking 22% faster but peak memory +15% and install size +37%','E2','Closed, defaults kept; LLVM PGO/ThinLTO/BOLT is a separate direction']];
+document.getElementById('t-full').innerHTML=T.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><span class="tag ${r[2]}">${esc(r[3])}</span></td><td>${esc(r[4])}</td><td>${esc(r[5])}</td><td>${esc(r[6])}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
