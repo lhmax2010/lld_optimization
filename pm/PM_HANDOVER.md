@@ -229,3 +229,4 @@ Codex 夜间批次已推送到 `4820047`。PM 对照本地原始数据逐项复�
 - 2026-12-11 周报（Claude Doc LLHf93SFWJgoJXoEhVxuxo，rev 30）改版：
   - 标题之后新增"有效优化方案总览"：7 项有效方案的汇总表，以及两张新图（整镜像 RELR −6.78 MB / Safe ICF −5.57 MB；组件级体积减少 0.79%–4.2%）。
   - "本周进展摘要"改名为"本周工作进展"，并新增 unwind 包级验证、gRPC 符号表包级验证（Baseline 与镜像逐字节一致）、Chromium/WebEngine 方向评估。
+- 2026-12-11 英文版周报（Claude Doc）：https://claude.ai/artifact/JP8M322TGaNHKN7ZT1g5NK 。结构与中文周报 rev 30 一致，10 张图全部重画为英文，明细表带 Stage 下拉。另有英文 HTML 页 https://claude.ai/artifact/LuiRmCxBf9kXb2SMYaYsNt ，以及 md/HTML 文件 weekly/WEEKLY_REPORT_2026-12-11_{CN,EN}.md 和 _EN.html。
