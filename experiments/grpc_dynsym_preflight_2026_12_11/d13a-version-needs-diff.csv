@@ -1,0 +1,5 @@
+library,change,provider,version
+libgpr.so.51.0.0,removed,libc.so.6,GLIBC_2.38
+libgrpc.so.51.0.0,removed,libstdc++.so.6,GLIBCXX_3.4.26
+libgrpc_authorization_provider.so.1.76.0,removed,libstdc++.so.6,GLIBCXX_3.4.26
+libgrpc_unsecure.so.51.0.0,removed,libstdc++.so.6,GLIBCXX_3.4.26

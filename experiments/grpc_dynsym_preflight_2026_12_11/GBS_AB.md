@@ -938,3 +938,19 @@ the deleted edge has static validation only. D-11 also removed the two
 upb dependencies that D-13a retains. The strict ABI disposition remains
 FAIL and acceptance of this dependency reduction is for PM review.
 [Exact DT_NEEDED comparison](d13a-needed-difference.json) · [Static proof](d13a-verification.json)
+
+## D-13a stage 4 — GNU version requirements
+
+**PASS.** Comparing provider and version pairs in `.gnu.version_r` for the
+four affected ELF files found zero additions and four removals.
+
+| Library | Provider | Removed version |
+|---|---|---|
+| libgpr | libc.so.6 | GLIBC_2.38 |
+| libgrpc | libstdc++.so.6 | GLIBCXX_3.4.26 |
+| libgrpc_authorization_provider | libstdc++.so.6 | GLIBCXX_3.4.26 |
+| libgrpc_unsecure | libstdc++.so.6 | GLIBCXX_3.4.26 |
+
+This satisfies the PM's condition on version requirements for accepting the
+dependency reduction. The strict ABI comparison remains FAIL as recorded
+in stage 3. [Pair comparison](d13a-version-needs-diff.csv)
