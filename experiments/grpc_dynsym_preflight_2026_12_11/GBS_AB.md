@@ -711,3 +711,32 @@ and [individual RPMs](d11-rpm-ab.csv).
   registration diagnostics before the trap, while Baseline printed zero.
   The test never exchanged a reply. Simulator inputs, result hashes, and exit
   codes are recorded in the [QEMU summary](d11-helloworld-summary.json).
+
+## D-12 stage 1 — Duplicate registrations and revised map
+
+The saved D-11 log contains five duplicate-registration diagnostics. All five
+names originate from static inline registrations in
+`src/core/lib/resource_quota/telemetry.h`. Each metric has a weak exported
+object and initialization guard in both Baseline `libgrpc++.so.1.76` and
+`libgrpc.so.51`, the two gRPC DSOs in the saved Candidate loader listing.
+D-11 localized both definitions in each DSO. The two local guards allow the
+same metric initializer to run once per DSO and reach the duplicate-name check
+in `InstrumentIndex::Register`. The table identifies the exact object and
+guard for each metric. [Diagnosis](d12-duplicate-metrics.csv)
+
+There are 18,434 names defined as dynamic exports by at least two of the 24
+package DSOs. D-12 retains all of them and adds 16,026 names to D-11 for a
+22,200-name map. Additions comprise 12,379 functions, 1,623 objects, 150
+guards, 476 vtable/VTT names, 1,385 typeinfo names, 11 TLS names, and two
+NOTYPE names. The per-library estimate for 23 runtime ELF files is 123,136 B
+in `.dynsym`, 30,784 B in `.gnu.hash`, and 906,388 B in `.dynstr`,
+totaling 1,060,308 B. The string proxy counts unique hidden names absent
+from that DSO's imports. String suffix sharing, linker packing, and section
+GC can change the actual result. [Names](d12-added-names.csv.gz) ·
+[Estimate](d12-estimate.csv)
+
+**Preflight PASS, 83/83.** The script replayed D-11's 82 checks and verified
+that the D-12 map contains every name from that replay. The additional row
+checks retention of all 18,434 multiply defined names. D-11's 15 deleted
+configure outputs retain the same link-argv-only coverage described in
+stage 1. [Preflight](d12-preflight.csv) · [Summary and hashes](d12-preflight-summary.json)

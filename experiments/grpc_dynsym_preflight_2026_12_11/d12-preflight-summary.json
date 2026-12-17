@@ -1,0 +1,26 @@
+{
+  "added_by_type": {
+    "NOTYPE": 2,
+    "TLS": 11,
+    "function": 12379,
+    "guard variable": 150,
+    "object": 1623,
+    "typeinfo/typeinfo name": 1385,
+    "vtable/VTT": 476
+  },
+  "added_names": 16026,
+  "allowlist": 22200,
+  "checks": 83,
+  "diagnostic_log_sha256": "b52d27ae584a707292815e4d1136e9eb0890bb7591639b005387933581a46775",
+  "diagnostics": 5,
+  "duplicates": 18434,
+  "loader_list_sha256": "1cabff1f0ba917148b414ac48ff856e6b624cb59fd9b9c441ba9f1310963f3f6",
+  "map_sha256": "b13da60cfffc580c443d70bb44671b8c46307e591363d696553164db120a43a7",
+  "pass_rows": 83,
+  "proxy_bytes": {
+    "dynstr": 906388,
+    "dynsym": 123136,
+    "gnu_hash": 30784
+  },
+  "total_proxy_bytes": 1060308
+}
