@@ -285,3 +285,31 @@ QEMU 两边都在 `libabsl_time` 的同一条指令（`strexd`）上 SIGILL，qe
    - 是否接受依赖减少，由 PM 审核后决定，Codex 不得自行把 FAIL 改写成 PASS。
 7. **体积 A/B**：表格格式同 D-11。另外单独列出 `.dynstr`、`.text` 和 `.rodata` 的变化。
 8. 遵守 `pm/CODEX_TOKEN_RULES.md`。
+
+### D-13 只保留多处定义的"非函数"符号，修复构建根后 Candidate 建一次（2026-12-16，回应 7e8d8d6）
+
+**审核结论（PM 已对照 `d12-*.csv/json` 复算）。**
+- 重复注册根因成立：`telemetry.h` 中 5 个 `ResourceQuotaDomain` 指标对象及其 guard，在 `libgrpc++` 和 `libgrpc` 中都是弱定义导出；D-11 把它们本地化后，两个库各初始化一份。根因在**数据对象和 guard**，不在函数。
+- **D-12 规则过宽，是 PM 的规格错误。** "多处定义一律保留"把 12,379 个函数也保留了，隐藏条目从 D-11 的 46,204 降到 7,696（只剩 17%）。D-11 实测收益 10,458,796 B，按此比例 D-12 即使构建成功，收益也会大幅缩水。构建失败反而避免了一次低价值构建。
+- 函数在多个 DSO 中各留一份本地副本，代码相同，语义不变；唯一差别是跨 DSO 的函数地址比较。数据对象、guard、TLS、typeinfo、vtable 则必须全局唯一。
+- PM 另查到：`provider-collisions.csv` 的 203 个与包外库（absl、protobuf）同名的符号中，D-12 map 仍隐藏 21 个，其中 4 个是 `std::vector<std::string>` 等的 typeinfo（`libabsl_flags_parse`）。这类非函数符号也必须保留。
+- **构建失败判定为环境问题，map 未进入任何链接，不计为 Candidate 的一次尝试。** D-12 使用了 `--noinit` 复用旧构建根。宿主机 ARM binfmt 的解释器为 `/usr/bin/qemu-arm-binfmt`、flags 只有 `P`（无 `F`），因此解释器必须存在于构建根内部；该注册的时间为 12-14，晚于 D-11。PM 推测：构建根内缺这个解释器，或挂载不全，导致链接时执行 ARM 程序报 ENOENT。这只是假设，需由第 1 步核实。
+- QEMU 8.2.2 私有二进制上 Baseline 回环 PASS、0 条诊断，QEMU 环境问题已解决。
+
+1. **只读环境诊断（不构建，一个脚本）。**
+   - 从 D-12 的 CMake 配置日志中找出失败的那条测试链接命令，列出 argv[0] 及其在构建根内是否存在。
+   - 列出宿主 binfmt `arm` 条目的解释器路径和 flags，以及该路径在 D-12 构建根内是否存在。
+   - 列出构建根的 `/proc`、`/dev` 是否已挂载。
+   - 结果写成表，给出缺失的确切路径。仍查不到时写 UNKNOWN，照样进入第 4 步。
+2. **白名单新规则 D-13 = D-11 map ∪ 以下"非函数"名字。**
+   - 范围：OBJECT、TLS、COMMON、NOTYPE，以及 guard（`_ZGV`）、函数内静态（`_ZZ`）、typeinfo 和 typeinfo name（`_ZTI`/`_ZTS`）、vtable/VTT/构造 vtable（`_ZTV`/`_ZTT`/`_ZTC`）。
+   - 条件：在 Baseline 中被包内 2 个及以上 DSO（24 个）动态导出定义，**或**同时被镜像中任何包外 DSO 定义。
+   - 多处定义的**函数**按 D-11 处理，允许隐藏。
+   - 报告：新增名字数，按类型分类；静态估算须计入 `.dynstr`；隐藏条目数，与 D-11 的 46,204 和 D-12 的 7,696 对比。**隐藏条目低于 23,102（D-11 的一半）时停止**，回报 PM，不构建。
+   - 另列出"被隐藏的多处定义函数"的数量，作为剩余风险：跨 DSO 函数地址比较的语义可能改变。
+3. **预检。** D-12 的 82 行照旧，第 83 行改为"多处定义的非函数符号 100% 保留"，再加第 84 行"与包外 DSO 同名的非函数符号 100% 保留"。全部 PASS 才构建。
+4. **Candidate 构建 1 次。** 不用 `--noinit`，使用 D-11 构建成功时的同一启动方式和参数、同一冻结仓库配置、同一快照对，只换 map 文件。构建根由 GBS 自己初始化，不手工修改宿主机或 binfmt。失败就记为 FAIL 并停止。不重建 Baseline。
+5. **QEMU。** 用 D-12 已校验的 8.2.2 私有二进制（SHA 同 `d12-qemu-summary.json`）跑 Candidate helloworld 回环：必须 PASS，重复注册诊断条数必须与 Baseline 相同（0）。
+6. **ABI 双重报告**，同 D-12 第 6 步：严格口径照实报告；另给出依赖减少分析。Codex 不得自行把 FAIL 改写为 PASS。
+7. **体积 A/B**，同 D-11 表格格式；单独列出 `.dynstr`、`.text`、`.rodata` 的变化，并与 D-11 对比。
+8. 遵守 `pm/CODEX_TOKEN_RULES.md`。
