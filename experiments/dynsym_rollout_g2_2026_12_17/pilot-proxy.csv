@@ -1,0 +1,2 @@
+elf,sha256,base_exports,hide_entries,dynsym_proxy,dynstr_proxy,gnu_hash_proxy,total_proxy
+/usr/lib/libinference-engine-tflite.so,dd3e3e693d32b23afb14f40f3acdb88659ddaf2223ddcd31d800c6f8c4da1062,9195,7338,117408,794266,29352,941026

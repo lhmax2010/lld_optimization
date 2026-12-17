@@ -1,0 +1,34 @@
+{
+  "build_admission": "DO_NOT_BUILD",
+  "byte_proxy": {
+    "dynstr_proxy": 794266,
+    "dynsym_proxy": 117408,
+    "gnu_hash_proxy": 29352,
+    "total_proxy": 941026
+  },
+  "configured_runtime_closure": "UNKNOWN",
+  "direct_elf_count": 0,
+  "elf_count": 1,
+  "hidden_entries": 7338,
+  "hidden_functions_also_defined_by_outside_dso": 7333,
+  "hidden_multi_defined_functions": 0,
+  "hidden_names": 7338,
+  "interface_importer_count": 1,
+  "package": "inference-engine-tflite.armv7l",
+  "package_build_time_use": "UNKNOWN",
+  "retain_by_rule": {
+    "D13_EXTERNAL_DSO_NONFUNCTION": 881,
+    "D2_ALL_C_LINKAGE_NAMES": 925,
+    "D2_CONFIG_LOADER_ENTRY": 2,
+    "D2_CPP_INFERENCE_NAMESPACE": 25,
+    "D2_IMAGE_UNDEFINED_NAME": 30
+  },
+  "retain_by_type": {
+    "FUNC": 1026,
+    "OBJECT": 829,
+    "TLS": 2
+  },
+  "retain_names": 1857,
+  "sdk_contract": "UNKNOWN",
+  "verified_own_sdk_headers": 0
+}

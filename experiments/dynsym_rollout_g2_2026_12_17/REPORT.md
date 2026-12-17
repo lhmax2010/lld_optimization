@@ -100,3 +100,76 @@ version-script inputs are checked. No RPM payload was downloaded.
 [Feasibility gates by package](feasibility.csv) ·
 [Snapshot and RPM SHA comparison](snapshot-matches.csv) ·
 [Build requirements and provider locations](direct-build-requires.csv)
+
+## Step 3. Pilot allowlist preflight
+
+**Do not build.** The pilot's tentative metadata proxy is **941,026 bytes**,
+above the **500,000-byte** gate. The runtime and build-time consumer
+closures remain incomplete.
+
+The installed backend DSO contains 9,195 dynamic export names. An
+independent `readelf --dyn-syms --wide` comparison matched all 9,195 names
+to the allowlist and conditional-hide partition. The screen retains 1,857
+names and provisionally marks 7,338 entries for hiding.
+
+| Screen result | Count or bytes |
+|---|---:|
+| Retained FUNC names | 1,026 |
+| Retained OBJECT names | 829 |
+| Retained TLS names | 2 |
+| Baseline dynamic export entries selected for conditional hiding | 7,338 |
+| .dynsym proxy | 117,408 |
+| .dynstr proxy | 794,266 |
+| .gnu.hash proxy | 29,352 |
+| Total proxy | 941,026 |
+| Hidden function names multiply defined **inside the package** | 0 |
+| Hidden function names also defined by an **outside DSO** | 7,333 |
+
+The D-2 screen retains all 30 export names with an undefined-name match
+in the image, all 925 non-Itanium-mangled exports, the two observed factory
+names, and the 25 C++ exports matching `InferenceEngineInterface` or
+`InferenceEngineImpl` mangled namespace components. These groups overlap.
+The all-C retention rule conservatively covers C declarations even where
+an exact SDK header set has not been established. The C++ rule covers
+the observed interface and backend namespaces. It does not certify the
+public namespace boundary for any SDK or embedded third-party code.
+
+D-13 further retains non-functions defined by two package DSOs or any
+outside image DSO. The screen preserves 881 names via the outside-DSO
+rule. It treats OBJECT, TLS, COMMON and NOTYPE as non-functions and also
+applies the guard, local-data, RTTI and vtable prefixes from D-13.
+Because there is one packaged DSO, the within-package duplicate-function
+count is zero. The 7,333 outside DSO matches include names in the
+NNStreamer TensorFlow Lite filter. Name overlap is evidence for checking
+preemption and co-loading, without resolving process load order or
+proving that all definitions are ABI- or behavior-equivalent.
+
+The dynstr proxy counts the union of hidden string byte ranges, excluding
+bytes shared by retained dynamic symbols, loader strings and version
+names. The GNU hash proxy uses four bytes per hidden symbol capped by the
+section size. Actual final table layout, hash resizing, code/data GC,
+ELF and RPM changes remain unmeasured.
+
+The rootfs has zero DT_NEEDED users of the pilot DSO. The SHA-checked
+interface DSO imports `dlopen` and `dlsym` and contains factory and
+configuration-path strings. `libmv_inference.so` has a direct dependency
+on that interface DSO. Neither of the two named configuration files is
+present at those paths in the extracted rootfs. Runtime backend selection
+and alternate plugin lookup paths remain UNKNOWN. D-11's unshipped
+build-time link outputs and final argv are unavailable in the input set.
+The pilot would need the exact source/package contract, backend settings
+and tests, and build-time link outputs to establish the closure.
+
+[Allowlist screen](pilot-allowlist-screen.csv) · [Per-ELF proxy](pilot-proxy.csv) ·
+[Consumer evidence](pilot-consumer-evidence.csv) · [Summary](pilot-summary.json)
+
+## Reproduction entry points
+
+- `census.py --help` describes the saved D7, O4, ELF inventory, linker
+  evidence, rootfs and frozen repository inputs. Its per-symbol index is local.
+- `snapshot_metadata.py --help` records public metadata requests and hashes.
+  `feasibility.py --help` combines its local catalog with retained Baseline
+  metadata. The latter uses the host Python RPM binding for EVR comparisons.
+- `whitelist_preflight.py --help` consumes the verified local index, ELF
+  inventory and extracted rootfs. It verifies the pilot and interface ELF
+  SHA before scanning them.
