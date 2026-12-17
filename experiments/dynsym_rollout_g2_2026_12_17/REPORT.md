@@ -33,3 +33,70 @@ do not establish archive provenance.
 [Package rollup](packages.csv) · [Per-ELF proxies](elf-proxies.csv) ·
 [Direct dependency and import edges](needed-consumers.csv) ·
 [Lookup candidates](dynamic-lookup-literals.csv) · [Identity hashes](census-summary.json)
+
+## Step 2. Feasibility and trial selection
+
+**0/10 cleared the build gates.** Exact file evidence confirms the 22.1.8
+LLD marker for five packages. The published-payload records do not identify
+the linker executable SHA or establish that it was the Tizen build of LLD.
+The other five packages lack a conclusive exact-file linker identification.
+The nntrainer Meson probe is not a final-link record.
+
+The public RBS indices exposed four Unified and ten Base snapshots. All
+28 source/binary primary records passed the repomd checksum check. All ten
+source packages have current metadata matching the Baseline source NEVR
+and VCS. Nine have four matching Unified snapshots. ICU has nine matching
+Base snapshots out of ten with ICU metadata. Four Base snapshots list the
+same published libicu RPM SHA as the retained Baseline record. The other
+nine packages have no matching RPM SHA in the catalog. Metadata therefore
+establishes public source availability and four existing ICU RPM matches.
+Rebuilt ELF byte identity remains **UNKNOWN** for all ten.
+
+| Rank | Installed package | Proxy, bytes | Exact linker evidence | Source matches / matching binary RPM SHA | Consumer and spec feasibility |
+|---:|---|---:|---|---:|---|
+| 1 | openusd | 5,891,397 | 19 LLD 22.1.8 markers | 4 / 0 | 19 direct importers, one external. CMake. SDK and plugin scope open. |
+| 2 | org.tizen.vc-engine-default | 3,645,084 | UNKNOWN for five ELF | 4 / 0 | Private app with two direct importers and one lookup candidate. CMake. Rebuild versus prebuilt staging UNKNOWN. |
+| 3 | nnfw | 2,255,713 | UNKNOWN for six ELF | 4 / 0 | Six direct importers, dynamic backend and SDK scope open. CMake. |
+| 4 | org.tizen.stt-engine-default | 2,207,962 | UNKNOWN for 17 ELF | 4 / 0 | Private app with 15 direct importers. CMake. Vendor binary and dynamic paths still open. |
+| 5 | webapi-plugins-profile_common | 1,570,491 | 45 LLD 22.1.8 markers | 4 / 0 | 46 direct importers, two external lookup candidates. Ninja present, frontend and targeted hook UNKNOWN. |
+| 6 | nntrainer-core | 1,304,905 | UNKNOWN for one ELF | 4 / 0 | Four external importers and devel siblings. Meson. Setup-time LDFLAGS alone would leave target granularity unproven. |
+| 7 | inference-engine-tflite | 1,081,268 | One LLD 22.1.8 marker | 4 / 0 | One CMake backend. Config-driven loader evidence. A target-specific spec hook is plausible and remains unverified. |
+| 8 | nnstreamer-tensorflow2-lite | 1,075,399 | One LLD 22.1.8 marker | 4 / 0 | Named plugin directory, source also delivers other filters and SDK packages. Meson. Requires filter-only scope. |
+| 9 | libicu | 925,048 | UNKNOWN for six ELF | 9 / 4 | Header-confirmed SDK and 20 external direct importers. Autoconf requirement. Existing version/export controls to check. |
+| 10 | dali3-ui-foundation | 670,008 | One LLD 22.1.8 marker | 4 / 0 | Eight external direct importers, multiple devel siblings. CMake. Candidate would need a targeted hook and ABI list. |
+
+The provider tables check direct SRPM requirements against armv7l/noarch
+binary metadata, including version constraints where an exact provider
+version is listed. For the latest matching Unified snapshot
+`20261214.135307`, the **pilot lacks `cmake` and `python` in Unified
+itself**, with both found in Base metadata. The backup lacks ten
+providers within Unified itself. `pkgconfig(edgetpu)` is the only
+direct requirement for the ten packages without a matching provider
+in any of the examined public metadata. A presence in another snapshot
+is evidence of availability, and the correct Base pairing, transitive
+dependency resolution, project macros and full build inputs remain UNKNOWN.
+
+**Trial to investigate first** `inference-engine-tflite`. One packaged
+DSO, 7 direct source requirements, and a narrow observed backend interface.
+The interface DSO contains `EngineCommonInit`, `EngineCommonDestroy`,
+and configuration-file paths alongside the loader imports. This is a
+smaller closure to confirm than a public SDK or a source package with
+multiple output plugins. Its exact linker identity and full consumer
+closure remain open.
+
+**Backup** `nnstreamer-tensorflow2-lite`. One plugin DSO and a similar
+metadata proxy. It ranks second because the producer also builds other
+filters and SDK packages, making a package-wide LDFLAGS injection too broad
+until the plugin target can be isolated. The missing `pkgconfig(edgetpu)`
+provider is a separate unresolved metadata dependency.
+
+An anonymous version script plus `--undefined-version` is a possible
+link-time mechanism. For every row, spec-only injectability remains
+UNKNOWN until the exact spec, the target link command, and any original
+version-script inputs are checked. No RPM payload was downloaded.
+
+[Public requests and metadata hashes](metadata-access.csv) ·
+[Repository completeness](metadata-repositories.csv) ·
+[Feasibility gates by package](feasibility.csv) ·
+[Snapshot and RPM SHA comparison](snapshot-matches.csv) ·
+[Build requirements and provider locations](direct-build-requires.csv)
