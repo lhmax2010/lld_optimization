@@ -1,0 +1,40 @@
+{
+  "baseline": {
+    "diagnostics": 0,
+    "exit_code": 0,
+    "loader_list_sha256": "2a832099978981dd1adc28506f53df906e1f04287e29a92b641f39d33e09eeab",
+    "probe_sha256": "eaa07b8e2b7612329c720230e8abce726a203f71090d5c11fcdeb9c43c227d9b",
+    "qemu_log_sha256": "a32df056286296addb300c88ba43aeae644122dc9487b34b921d8e49bd6c1660",
+    "response": "Hello Tizen",
+    "status": "PASS"
+  },
+  "candidate": {
+    "diagnostics": 0,
+    "exit_code": 0,
+    "loader_list_sha256": "db305a9f1827b768099b5bd29d6415fdc8d58040c2c46af35de576821a640996",
+    "log_sha256": "22fc2ea0ab7adfaea292d26a50277d56a213200aabda48f77ae5bdbf912159a4",
+    "package_sonames": [
+      "libaddress_sorting.so.51",
+      "libgpr.so.51",
+      "libgrpc++.so.1.76",
+      "libgrpc.so.51",
+      "libupb_base_lib.so.51",
+      "libupb_hash_lib.so.51",
+      "libupb_json_lib.so.51",
+      "libupb_lex_lib.so.51",
+      "libupb_mem_lib.so.51",
+      "libupb_message_lib.so.51",
+      "libupb_mini_descriptor_lib.so.51",
+      "libupb_mini_table_lib.so.51",
+      "libupb_reflection_lib.so.51",
+      "libupb_textformat_lib.so.51",
+      "libupb_wire_lib.so.51",
+      "libutf8_range_lib.so.51"
+    ],
+    "probe_sha256": "eaa07b8e2b7612329c720230e8abce726a203f71090d5c11fcdeb9c43c227d9b",
+    "response": "Hello Tizen",
+    "status": "PASS"
+  },
+  "qemu_sha256": "3e9b54467ec0bce360fc7faa11ab8fc40fa99c2fc6be3e6a1cc6bf5502d4a636",
+  "version": "qemu-arm version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+}

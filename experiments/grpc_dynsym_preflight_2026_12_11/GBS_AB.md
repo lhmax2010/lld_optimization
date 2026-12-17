@@ -874,3 +874,67 @@ after normalizing its filename. Its archived bytes are unavailable.
 All 31 verbose final Clang driver link commands match, covering the
 arguments from which the driver generated that file.
 [Identity evidence](d13a-identity.json)
+
+## D-13a stage 3 — Measured size, loopback, and ABI
+
+All size deltas use the 23 packaged runtime ELF files and the compressed
+RPM files. Holding the D-13 non-function exports increased runtime ELF
+size by 1,792,644 B versus D-11. It preserved an 8,666,152 B reduction
+versus Baseline, and the runtime RPM is 1,585,476 B smaller than Baseline.
+[Per-file ELF comparison](d13a-elf-ab.csv) · [Size table](d13a-size-ab.csv)
+
+| Metric | Baseline B | D-11 B | D-13a B | D-13a minus Baseline B | D-13a minus D-11 B |
+|---|---:|---:|---:|---:|---:|
+| Runtime ELF files | 24,201,620 | 13,742,824 | 15,535,468 | −8,666,152 | +1,792,644 |
+| PT_LOAD file bytes | 24,168,452 | 13,709,652 | 15,502,300 | −8,666,152 | +1,792,648 |
+| .dynsym | 950,160 | 209,216 | 361,104 | −589,056 | +151,888 |
+| .dynstr | 8,036,030 | 917,595 | 2,048,125 | −5,987,905 | +1,130,530 |
+| .gnu.hash | 411,268 | 68,816 | 137,224 | −274,044 | +68,408 |
+| .gnu.version | 118,760 | 26,142 | 45,128 | −73,632 | +18,986 |
+| .gnu.version_r | 4,240 | 4,176 | 4,176 | −64 | 0 |
+| .gnu.version_d | 0 | 0 | 0 | 0 | 0 |
+| .text | 7,671,920 | 6,922,900 | 7,157,688 | −514,232 | +234,788 |
+| .rodata | 3,974,314 | 3,480,839 | 3,582,638 | −391,676 | +101,799 |
+| .data.rel.ro | 185,044 | 163,984 | 175,740 | −9,304 | +11,756 |
+| .rel.dyn | 406,600 | 364,960 | 384,944 | −21,656 | +19,984 |
+| Runtime RPM | 5,158,004 | 3,299,580 | 3,572,528 | −1,585,476 | +272,948 |
+| Both debuginfo RPMs | 71,797,592 | 71,347,532 | 71,479,988 | −317,604 | +132,456 |
+| All five RPMs | 79,946,572 | 77,637,976 | 78,043,312 | −1,903,260 | +405,336 |
+
+**QEMU loopback PASS.** The private QEMU 8.2.2 binary and saved D-12 probe
+match their recorded SHA-256 hashes. The loader selected the Candidate
+gRPC DSOs with the same saved target loader and libc. The isolated
+loopback exited 0 and returned `Hello Tizen`. Baseline and Candidate
+each emitted zero duplicate-registration diagnostics.
+[QEMU results](d13a-qemu-summary.json)
+
+**Consumer resolution PASS for strong references.** An inventory pass
+checked the 2,815 package-external dynamic or executable ELF files
+against their frozen image hashes, with all 23 package ELF verified in
+the Baseline. It found one external consumer, `aurum-bootstrap`. The
+versioned static lookup model resolves all strong undefined symbols
+across the 23 libraries and that consumer. It resolves 3,556 imports,
+leaves 81 optional weak references unbound as in Baseline, and finds zero
+changes in provider for imports resolved on both sides.
+[Resolution table](d13a-resolution.csv) · [Weak reference details](d13a-resolution-unresolved.csv)
+
+**Strict ABI FAIL.** SONAME and the checked security flags match 23/23.
+All 19,259 allowlisted export entries match the required name, version,
+type, binding and visibility. Four libraries have different version
+requirements. The ordered dependency list differs 1/23. All five RPMs
+keep their Provides and four keep their Requires. The runtime RPM
+drops `libstdc++.so.6(GLIBCXX_3.4.26)`.
+[ABI checks](d13a-abi-checks.csv) · [Export differences](d13a-export-differences.csv.gz) ·
+[RPM checks](d13a-rpm-ab.csv)
+
+**Dependency reduction criteria PASS.** The single removed
+`DT_NEEDED` entry is `libz.so.1` in
+`libgrpc_authorization_provider.so.1.76.0`. Its Candidate imports have no
+name-and-version match to the frozen zlib provider exports, no version
+need on zlib, and zero modeled bindings to zlib. All strong references
+in the affected DSO and the image consumer closure resolve. HelloWorld
+passed, and its loader list excludes the authorization-provider DSO, so
+the deleted edge has static validation only. D-11 also removed the two
+upb dependencies that D-13a retains. The strict ABI disposition remains
+FAIL and acceptance of this dependency reduction is for PM review.
+[Exact DT_NEEDED comparison](d13a-needed-difference.json) · [Static proof](d13a-verification.json)

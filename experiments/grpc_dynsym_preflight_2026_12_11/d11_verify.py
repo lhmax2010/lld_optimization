@@ -160,10 +160,11 @@ def rpm_report(attempts, roots, output):
                 rpm_rows=rows)
 
 
-def abi_report(paths, trees, output):
+def abi_report(paths, trees, output, allow=None):
     rows = []
     diff = []
-    allow = set((HERE / 'd11-allowlist.txt').read_text().splitlines())
+    if allow is None:
+        allow = set((HERE / 'd11-allowlist.txt').read_text().splitlines())
     exports = {name: [elf(root / name.lstrip('/')) for root in trees] for name in paths}
     pretty = demangle({x[0].split('@', 1)[0] for pair in exports.values() for x in pair[0]['exports']})
     for name, (left, right) in exports.items():
@@ -191,7 +192,7 @@ def abi_report(paths, trees, output):
             if key.endswith('_equal') or key.startswith(('missing_', 'retained_'))}
 
 
-def resolution(paths, trees, image, inventory, cache, output):
+def resolution(paths, trees, image, inventory, cache, output, consumers=None, removed_edges=None):
     records = {r['path']: r['sha256'] for r in csv.DictReader(inventory.open())}
     aliases = defaultdict(list)
     for name in records:
@@ -261,10 +262,28 @@ def resolution(paths, trees, image, inventory, cache, output):
         strong = {s for s, bind in imports if s not in best and bind != 'WEAK'}
         return found, weak, strong, unresolved_deps
 
-    consumers = sorted({x['consumer'] for x in csv.DictReader((HERE / 'consumer-bindings.csv').open())} - set(paths))
+    if consumers is None:
+        consumers = sorted({x['consumer'] for x in csv.DictReader((HERE / 'consumer-bindings.csv').open())} - set(paths))
     rows, anomalies = [], []
     for name in paths + consumers:
         left, right = (check(name, side) for side in (0, 1))
+        if removed_edges is not None and name in paths:
+            left_elf, right_elf = (lookup(name, side) for side in (0, 1))
+            for removed in sorted(set(left_elf['needed']) - set(right_elf['needed'])):
+                old_provider = provider(removed)
+                version_refs = sorted({version for soname, version, _ in right_elf['version'][0]
+                                       if soname == removed})
+                exports = lookup(old_provider, 0)['exports'] if old_provider else set()
+                compatible = {symbol.replace('@@', '@') for symbol, *_ in exports}
+                compatible.update(symbol.split('@@', 1)[0] for symbol, *_ in exports if '@@' in symbol)
+                common = sorted({symbol for symbol, _ in right_elf['imports']} & compatible)
+                modeled = sorted(symbol for symbol, target in right[0].items() if target == old_provider)
+                removed_edges.append(dict(path=name, removed_soname=removed,
+                                          baseline_provider=old_provider or 'UNKNOWN',
+                                          candidate_version_needs=version_refs, candidate_symbols_matching_exports=common,
+                                          candidate_modeled_imports=modeled, candidate_unresolved_strong=sorted(right[2]),
+                                          no_imports_proven=bool(old_provider) and not
+                                          (version_refs or common or modeled or right[2] or right[3])))
         rows.append(dict(path=name, baseline_resolved=len(left[0]), candidate_resolved=len(right[0]),
                          baseline_weak_unresolved=len(left[1]), candidate_weak_unresolved=len(right[1]),
                          baseline_strong_unresolved=len(left[2]), candidate_strong_unresolved=len(right[2]),

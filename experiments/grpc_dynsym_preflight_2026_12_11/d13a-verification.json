@@ -1,0 +1,159 @@
+{
+  "abi": {
+    "missing_allowlisted": 0,
+    "missing_public": 0,
+    "needed_order_equal": 22,
+    "needed_set_equal": 22,
+    "retained_allowlisted": 19259,
+    "security_equal": 23,
+    "soname_equal": 23,
+    "version_records_equal": 19
+  },
+  "dependency_reduction": "PASS",
+  "elf_bytes": {
+    "data_rel_ro": [
+      185044,
+      175740
+    ],
+    "dynstr": [
+      8036030,
+      2048125
+    ],
+    "dynsym": [
+      950160,
+      361104
+    ],
+    "elf_bytes": [
+      24201620,
+      15535468
+    ],
+    "exports": [
+      55975,
+      19259
+    ],
+    "gnu_hash": [
+      411268,
+      137224
+    ],
+    "gnu_version": [
+      118760,
+      45128
+    ],
+    "gnu_version_d": [
+      0,
+      0
+    ],
+    "gnu_version_r": [
+      4240,
+      4176
+    ],
+    "load_filesz": [
+      24168452,
+      15502300
+    ],
+    "rel_dyn": [
+      406600,
+      384944
+    ],
+    "rela_dyn": [
+      0,
+      0
+    ],
+    "relr_dyn": [
+      0,
+      0
+    ],
+    "rodata": [
+      3974314,
+      3582638
+    ],
+    "text": [
+      7671920,
+      7157688
+    ]
+  },
+  "image_consumers": {
+    "direct": [
+      "/usr/apps/org.tizen.aurum-bootstrap/bin/aurum-bootstrap"
+    ],
+    "elf_scanned": 2815,
+    "transitive_only": []
+  },
+  "removed_dependencies": [
+    {
+      "baseline_provider": "/usr/lib/libz.so.1.3.1",
+      "candidate_modeled_imports": [],
+      "candidate_symbols_matching_exports": [],
+      "candidate_unresolved_strong": [],
+      "candidate_version_needs": [],
+      "no_imports_proven": true,
+      "path": "/usr/lib/libgrpc_authorization_provider.so.1.76.0",
+      "qemu_helloworld": "PASS",
+      "removed_soname": "libz.so.1",
+      "tested_library_in_helloworld_closure": false
+    }
+  ],
+  "resolution": {
+    "changed_provider": 0,
+    "passing_strong": 24,
+    "resolved": 3556,
+    "targets": 24,
+    "unresolved_strong": 0,
+    "unresolved_weak": 81
+  },
+  "rpm": {
+    "deps": [
+      159,
+      159
+    ],
+    "deps_equal": true,
+    "rpm_rows": [
+      {
+        "baseline": 2618640,
+        "candidate": 2618460,
+        "delta": -180,
+        "kind": "debugsource",
+        "provides_equal": true,
+        "requires_equal": true,
+        "rpm": "grpc-debugsource-1.76.0-0.armv7l.rpm"
+      },
+      {
+        "baseline": 372336,
+        "candidate": 372336,
+        "delta": 0,
+        "kind": "devel",
+        "provides_equal": true,
+        "requires_equal": true,
+        "rpm": "grpc-devel-1.76.0-0.armv7l.rpm"
+      },
+      {
+        "baseline": 1063864,
+        "candidate": 1063544,
+        "delta": -320,
+        "kind": "debuginfo",
+        "provides_equal": true,
+        "requires_equal": true,
+        "rpm": "grpc-devel-debuginfo-1.76.0-0.armv7l.rpm"
+      },
+      {
+        "baseline": 5158004,
+        "candidate": 3572528,
+        "delta": -1585476,
+        "kind": "runtime",
+        "provides_equal": true,
+        "requires_equal": false,
+        "rpm": "libgrpc-1.76.0-0.armv7l.rpm"
+      },
+      {
+        "baseline": 70733728,
+        "candidate": 70416444,
+        "delta": -317284,
+        "kind": "debuginfo",
+        "provides_equal": true,
+        "requires_equal": true,
+        "rpm": "libgrpc-debuginfo-1.76.0-0.armv7l.rpm"
+      }
+    ]
+  },
+  "strict_abi": "FAIL"
+}

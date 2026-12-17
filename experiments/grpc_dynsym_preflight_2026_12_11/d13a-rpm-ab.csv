@@ -1,0 +1,6 @@
+baseline,candidate,delta,kind,provides_equal,requires_equal,rpm
+2618640,2618460,-180,debugsource,True,True,grpc-debugsource-1.76.0-0.armv7l.rpm
+372336,372336,0,devel,True,True,grpc-devel-1.76.0-0.armv7l.rpm
+1063864,1063544,-320,debuginfo,True,True,grpc-devel-debuginfo-1.76.0-0.armv7l.rpm
+5158004,3572528,-1585476,runtime,True,False,libgrpc-1.76.0-0.armv7l.rpm
+70733728,70416444,-317284,debuginfo,True,True,libgrpc-debuginfo-1.76.0-0.armv7l.rpm
