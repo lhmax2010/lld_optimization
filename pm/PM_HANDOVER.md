@@ -266,3 +266,10 @@ Codex 夜间批次已推送到 `4820047`。PM 对照本地原始数据逐项复�
 - L6（`fa3424b`、`074cc0d`、`44f9496`、`632e5cf`）：gRPC version 需求只删 4 项、没有新增，gRPC 依赖减少被接受。
 - 共享 helper Clang 选项：Driver 套件新增失败为 0（剩下 7 个失败都是缺 `llvm-dis`/`llvm-objcopy`）；边界矩阵 112/112 PASS，L6 修复了 `-Wl,-Bstatic` 下的问题；回放 180/181，剩下 1 条是原始响应文件已删除（INCONCLUSIVE）。`patches/08c` 替代 08b。**研究阶段完成。**
 - 下一项：`pm/CODEX_TASKS_2026-12-17_DYNSYM_G2.md`，把 gRPC 动态符号裁剪推广到第二个包。本轮只读：按包汇总、可行性门槛、试点包白名单预检。候选包括 libfst（vc-engine 应用私有库）、OpenUSD、nnfw、nntrainer、TFLite；V8 排除。
+
+### G-2 审核与 G-3 决策（2026-12-17）
+
+- G-2（`cfedcae`、`837c05c`、`53f648f`）：按包统计的代理值前 10 名是 OpenUSD 5.89 MB、vc-engine 3.65 MB、nnfw 2.26 MB、stt-engine 2.21 MB、WebAPI 1.57 MB、nntrainer、两个 TFLite 包、ICU、Dali3 UI。0/10 通过准入。试点 `inference-engine-tflite`：单一 DSO，代理值 941 KB，保留 1,857 个名字，隐藏 7,338 个条目。
+- **PM 决定改变 Baseline 规则：** A/B 改为对齐"同一个现存快照已发布的 RPM"，不再要求与镜像一致。镜像对应的快照已滚动下架，无法复现；门槛本身不放宽。新快照的输入下载后立即冻结到本地仓库。
+- G-3 见 `pm/CODEX_TASKS_2026-12-17_DYNSYM_G3.md`：用源码确认 `dlsym` 闭包 → 冻结 `tizen-unified-toolchain_20261214.135307` 的输入 → Baseline 构建（必须与已发布 RPM 一致）→ Candidate 构建 → 体积、ABI、符号解析、QEMU（`dlopen` 入口、与 NNStreamer TFLite 共存加载）。
+- OpenUSD（公开 SDK，19 个导入者）留到以后；vc-engine 和 stt-engine 可能是预编译库，排除。
