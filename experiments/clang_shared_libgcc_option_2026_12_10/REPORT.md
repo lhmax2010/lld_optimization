@@ -42,3 +42,37 @@ The frozen five-target replay then verified **5/5** unchanged default driver arg
 ### Gate interpretation and remaining work
 
 “Check only the driver-generated span” is implemented by explicit state owned by the GNU linker driver, not by trying to infer provenance from identical `-lgcc` strings. The warning covers callers where that state is unavailable; no warning is needed for an explicit user `-lgcc` when the generated boundary is known. The five exact relinks show this boundary repair preserves C1's target output, but do not establish package-wide or runtime compatibility. For review, rerun the standard Driver suite in a complete toolchain test build and test package-level argv for uncommon explicit runtime-library options. **PM/HQ edit suggestion:** retain C1/L5 as a default-off driver prototype with an exact five-target replay; do not label the 36 baseline environment failures as candidate regressions or the static byte result as PSS. No HQ or matrix file was modified.
+
+## L6
+
+### Step 1. Driver suite with the restored auxiliary tools
+
+The single Ninja repair round built `clang-linker-wrapper`,
+`clang-offload-bundler`, `llvm-ar`, `llvm-lto`, `llvm-lto2`,
+`llvm-objdump`, `llvm-offload-binary`, `llvm-profdata`, `llvm-readobj`,
+`obj2yaml`, `split-file`, and `yaml2obj` in the original LLVM 22.1.8 build
+from `d690b3a`. Both full Driver runs used this build tree and the same lit
+configuration. The Baseline compiler was rebuilt with the L5 patch reversed.
+The L5 compiler retained its recorded SHA-256.
+
+| Driver build | Discovered | PASS | FAIL | XFAIL | Unsupported |
+|---|---:|---:|---:|---:|---:|
+| Baseline | 1,402 | 1,220 | 7 | 1 | 174 |
+| L5 | 1,403 | 1,221 | 7 | 1 | 174 |
+
+**Regression gate PASS, zero new failures.** The all-green goal remains
+unmet. Each of the seven failures occurs in both runs with the same
+first missing tool and without the opt-in flag. The repair exposed two
+further missing executables. This run used the one permitted repair round.
+
+| Test | Root cause in both runs |
+|---|---|
+| arm-float-abi-lto.c | `llvm-dis` missing |
+| clang-offload-bundler.c | `llvm-objcopy` missing |
+| clang-offload-bundler-asserts-on.c | Bundler cannot find `llvm-objcopy` |
+| clang-offload-bundler-standardize.c | Bundler cannot find `llvm-objcopy` |
+| clang-offload-bundler-zlib.c | Bundler cannot find `llvm-objcopy`, then FileCheck fails |
+| fat-archive-unbundle-ext.c | Bundler cannot find `llvm-objcopy` |
+| hip-offload-compress-zlib.hip | Bundler cannot find `llvm-objcopy`, then FileCheck fails |
+
+[Same-configuration Driver result and lit JSON hashes](l6-driver-l5-comparison.json)
