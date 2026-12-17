@@ -1,0 +1,32 @@
+{
+  "added_by_type": {
+    "NOTYPE": 2,
+    "TLS": 11,
+    "function-local static": 755,
+    "guard variable": 150,
+    "object": 1345,
+    "typeinfo/typeinfo name": 1435,
+    "vtable/VTT": 497
+  },
+  "added_names": 4195,
+  "added_overlap": 177,
+  "allowlist": 10369,
+  "checks": 84,
+  "estimate_bytes": 6718768,
+  "external_collision_names": 665,
+  "hidden_gate": 23102,
+  "hidden_multiply_defined_function_names": 11911,
+  "image_et_dyn_scanned": 2808,
+  "image_external_dsos": 2037,
+  "map_sha256": "530ddfe2a52b0addbd9ffe59a33aae2efc16b9b0a7c23345ca3c81ffe9cd0b5d",
+  "new_external_collision_names": 257,
+  "new_package_duplicate_names": 4115,
+  "package_duplicate_data_names": 4806,
+  "pass_rows": 84,
+  "totals": {
+    "dynstr": 5984448,
+    "dynsym": 587456,
+    "gnu_hash": 146864,
+    "hidden_entries": 36716
+  }
+}

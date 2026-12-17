@@ -1,0 +1,6 @@
+check,path,status,note
+failing CMake test argv[0],/bin/armv7l-tizen-linux-gnueabi-clang,YES,CMakeConfigureLog.yaml line 138. Guest resolution /usr/bin/clang-22
+host ARM binfmt interpreter in guest,/usr/bin/qemu-arm-binfmt,YES,Host flags P. Guest resolution /usr/bin/qemu-binfmt
+guest /proc mount in current namespace,/proc,NO,The failed build mount namespace has exited. Its mount state is UNKNOWN.
+guest /dev mount in current namespace,/dev,NO,The failed build mount namespace has exited. Its mount state is UNKNOWN.
+exact path responsible for failed exec,UNKNOWN,UNKNOWN,CMake reported ENOENT without a pathname. Host binfmt and current mount state do not prove job-time state.

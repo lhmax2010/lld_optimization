@@ -774,3 +774,41 @@ diagnostics. The Candidate smoke test needs a new D-12 RPM.
 | Candidate HelloWorld and diagnostic count | NOT_TESTED |
 | Strict ABI | NOT_TESTED |
 | Dependency reduction and Candidate symbol resolution | NOT_TESTED |
+
+## D-13 stage 1 — Read-only diagnosis and preflight
+
+The saved CMake log identifies `/bin/armv7l-tizen-linux-gnueabi-clang` as
+the failing test link's argv[0]. It resolves to the existing
+`/usr/bin/clang-22` inside the saved build root. The host ARM binfmt entry
+uses `/usr/bin/qemu-arm-binfmt` with flag `P`. In the saved root that path
+resolves to the existing `/usr/bin/qemu-binfmt`. The saved root's `/proc`
+and `/dev` have no mounts in the current mount namespace. Mount and binfmt
+state at the time of the failure and the exact path that caused ENOENT
+are UNKNOWN. [Environment diagnosis](d13-environment.csv)
+
+The script verified the 23 Baseline runtime hashes and inspected the
+Baseline plugin support DSO. It also verified and classified 2,808
+package-external ET_DYN files from the two saved image filesystems.
+2,037 are DSOs by the program-header and SONAME check. The D-13 map
+retains 4,806 multiply defined non-function names and 665 non-function
+names also defined in an external image DSO. This adds 4,195 distinct
+names to D-11, resulting in a map of 10,369 names. The additions include
+1,345 objects, 11 TLS, two NOTYPE, 150 guards, 755 function-local statics,
+1,435 typeinfo or typeinfo names, and 497 vtable or VTT names.
+[Added names](d13-added-names.csv.gz) · [Map](d13-allowlist.map)
+
+The 23 runtime ELF files would hide 36,716 dynamic export entries by
+this model, versus 46,204 for D-11 and 7,696 for D-12. This clears the
+23,102-entry threshold. The static estimate is 6,718,768 B, comprising
+587,456 B in `.dynsym`, 146,864 B in `.gnu.hash`, and 5,984,448 B in
+`.dynstr`. The string estimate uses distinct removed names after
+subtracting retained imports. It does not account for suffix sharing
+or code and read-only data removed by linker GC. The map leaves 11,911
+multiply defined function names hidden. Cross-DSO function address
+identity and interposition remain at risk.
+[Estimate](d13-estimate.csv) · [Counts and hashes](d13-preflight-summary.json)
+
+**Preflight PASS, 84/84.** The script replayed D-11's 82 checks and
+verified that the new map is a superset of the tested D-11 names. The
+two additional rows check 100% retention of each D-13 name set.
+[Preflight](d13-preflight.csv)
