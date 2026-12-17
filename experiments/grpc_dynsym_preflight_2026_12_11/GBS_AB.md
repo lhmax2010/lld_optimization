@@ -812,3 +812,28 @@ identity and interposition remain at risk.
 verified that the new map is a superset of the tested D-11 names. The
 two additional rows check 100% retention of each D-13 name set.
 [Preflight](d13-preflight.csv)
+
+## D-13 stage 2 — Build admission blocked by repository transport
+
+All 159 dependency RPMs in the saved Candidate cache match the frozen
+Baseline manifest by SHA-256. The saved GBS project configuration also
+matches the Baseline configuration SHA. The D-12 private QEMU 8.2.2 binary
+matches its recorded SHA. [Build admission evidence](d13-build-admission.json)
+
+The requested D-11 normal initialization supplies the two remote repository
+URLs. Local GBS code in `prepare_repos_and_build_conf` allocates a fresh
+repository metadata cache. Its `RepoParser.is_standard_repo` fetches
+`repodata/repomd.xml` with `no_cache=True`, then reads the selected build
+configuration and index from the repository. The 159 cached RPMs satisfy
+package content identity. The unchanged command still requires network reads
+during metadata discovery.
+
+**Candidate build BLOCKED before launch.** Running that command would exceed
+the current no-download instruction. Reusing the cached RPMs through a
+local repository would require a different repository argument. Permission
+is pending for either reading the two frozen repositories' metadata or
+using a local repository with the byte-identical RPMs and saved project
+configuration. The single Candidate attempt remains available.
+
+Candidate ELF and RPM sizes, measured differences from D-11, strict ABI,
+the dependency-reduction analysis, and the QEMU loopback are **NOT_TESTED**.

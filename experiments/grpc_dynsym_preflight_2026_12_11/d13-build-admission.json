@@ -1,0 +1,10 @@
+{
+  "expected_dependencies": 159,
+  "cached_rpm_identity_matches": 159,
+  "missing_or_changed": [],
+  "project_config_sha256": "4f9f17e1e3aa7d97b4018c7925491502882c3c1b767735e7b8bb3df1b9d4d489",
+  "gbs_repo_input": "remote frozen snapshot URLs",
+  "gbs_normal_init_requires_external_metadata": true,
+  "gbs_metadata_reason": "prepare_repos_and_build_conf allocates a fresh cache and invokes RepoParser; is_standard_repo fetches repodata/repomd.xml with no_cache=True",
+  "candidate_build_started": false
+}
