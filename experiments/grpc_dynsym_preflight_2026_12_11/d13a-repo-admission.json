@@ -1,0 +1,19 @@
+{
+  "rpm_count": 159,
+  "repositories": [
+    "base",
+    "unified"
+  ],
+  "per_repository": {
+    "base": 142,
+    "unified": 17
+  },
+  "project_config_sha256": "4f9f17e1e3aa7d97b4018c7925491502882c3c1b767735e7b8bb3df1b9d4d489",
+  "metadata_sha256": {
+    "base": "89218143e8b4bdf3c97c4eff3142337a748f5061a1dff2f057e7ffcec9be86b6",
+    "unified": "fc8dc060dbee4073103b491cf1723b2ada5cacb3335bfa070e5a9ee001e9e494"
+  },
+  "rpm_sha_matches": 159,
+  "rpm_nevra_matches": 159,
+  "status": "PASS"
+}

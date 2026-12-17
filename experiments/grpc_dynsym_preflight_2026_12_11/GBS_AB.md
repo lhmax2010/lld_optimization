@@ -837,3 +837,21 @@ configuration. The single Candidate attempt remains available.
 
 Candidate ELF and RPM sizes, measured differences from D-11, strict ABI,
 the dependency-reduction analysis, and the QEMU loopback are **NOT_TESTED**.
+
+## D-13a stage 1 — Frozen local repositories
+
+The local Base and Unified repositories contain the 142 and 17 RPMs from
+their respective snapshots. All 159 package SHA-256 and NEVRA records
+match the frozen Baseline manifest. `createrepo_c` generated repository
+metadata from hard links to the saved payloads. The project configuration
+matches SHA-256 `4f9f17e1e3aa7d97b4018c7925491502882c3c1b767735e7b8bb3df1b9d4d489`.
+[Manifest](d13a-local-rpms.csv) · [Admission result](d13a-repo-admission.json)
+
+The Candidate uses a fresh GBS root, local Base then local Unified, and an
+explicit `-D` with the saved project configuration. `--skip-conf-repos`
+and a private network namespace keep the build on those local inputs.
+The D-11 launcher specifies `--threads=1`, `-j1`, and the snapshot's
+toolchain configuration. Its recorded command has no separate
+`_toolchain_override` argument. The D-13a launcher follows that command
+for compiler selection to preserve the actual D-11 inputs. The source
+spec retains its original map filename with the D-13 map contents.
