@@ -260,3 +260,9 @@ Codex 夜间批次已推送到 `4820047`。PM 对照本地原始数据逐项复�
 - 剩余风险：11,911 个被隐藏的多处定义函数；去掉 zlib 依赖只有静态证据；无真机。
 - 可以进入周报，标注"主机构建 + QEMU 回环，未上真机"。
 - 下一项：`pm/CODEX_TASKS_2026-12-17_SHARED_HELPER_L6.md`（gRPC 收尾 + 共享 helper Clang 选项完整回归）。
+
+### L6 审核：共享 helper Clang 选项研究阶段完成；下发 G-2（2026-12-17）
+
+- L6（`fa3424b`、`074cc0d`、`44f9496`、`632e5cf`）：gRPC version 需求只删 4 项、没有新增，gRPC 依赖减少被接受。
+- 共享 helper Clang 选项：Driver 套件新增失败为 0（剩下 7 个失败都是缺 `llvm-dis`/`llvm-objcopy`）；边界矩阵 112/112 PASS，L6 修复了 `-Wl,-Bstatic` 下的问题；回放 180/181，剩下 1 条是原始响应文件已删除（INCONCLUSIVE）。`patches/08c` 替代 08b。**研究阶段完成。**
+- 下一项：`pm/CODEX_TASKS_2026-12-17_DYNSYM_G2.md`，把 gRPC 动态符号裁剪推广到第二个包。本轮只读：按包汇总、可行性门槛、试点包白名单预检。候选包括 libfst（vc-engine 应用私有库）、OpenUSD、nnfw、nntrainer、TFLite；V8 排除。
