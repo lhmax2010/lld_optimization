@@ -1,0 +1,44 @@
+{
+  "backend_lookup_calls": [],
+  "exports_checked": 9195,
+  "image_direct_dso_users": 0,
+  "image_lookup_literal_hits": [],
+  "lookups": [
+    {
+      "file": "src/inference_engine_common_impl.cpp",
+      "in_g2_allowlist": true,
+      "in_image_exports": true,
+      "line": 304,
+      "name": "EngineCommonInit"
+    },
+    {
+      "file": "src/inference_engine_common_impl.cpp",
+      "in_g2_allowlist": true,
+      "in_image_exports": true,
+      "line": 457,
+      "name": "EngineCommonDestroy"
+    }
+  ],
+  "open_calls": [
+    {
+      "file": "src/inference_engine_common_impl.cpp",
+      "line": 294
+    }
+  ],
+  "recipes": {
+    "CMakeLists.txt": {
+      "policy_hits": 0,
+      "sha256": "6e05670ddb76e4c6c2f6065eece21d03c6e52968b490051c95efc1ea10fa66be",
+      "targets": [
+        "include(FindPkgConfig)",
+        "add_library(${fw_name} SHARED ${SOURCES})"
+      ]
+    },
+    "packaging/inference-engine-tflite.spec": {
+      "policy_hits": 0,
+      "sha256": "a6455ec92568920211bd8f014ac808f0c69ea5186b2417b9ab20973d2651476d",
+      "targets": []
+    }
+  },
+  "status": "PASS"
+}

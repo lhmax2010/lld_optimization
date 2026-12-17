@@ -1,0 +1,3 @@
+item	url	http	sha256
+inference-engine-interface-0.5.2-0.src.rpm	https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/inference-engine-interface-0.5.2-0.src.rpm	200	5e321909862b907cf8bd916c39ce58cf163a40cc8d2223c1ecf8545eabef60cf
+inference-engine-tflite-0.0.9-0.src.rpm	https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/inference-engine-tflite-0.0.9-0.src.rpm	200	9c545c609f99b440a2038621ae573208876e49844a74e258eb754e0f0c89c887
