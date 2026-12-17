@@ -1,0 +1,27 @@
+{
+  "build_log_sha256": "e4a6b5f992fb54b00b07c0eaa795bd478806308d5f13e0f982bb26498f975649",
+  "diagnostic": "Error running link command: no such file or directory",
+  "elf_rpm_abi_status": "NOT_TESTED",
+  "exact_missing_path": "UNKNOWN",
+  "execve_counts": {
+    "clang_driver": 6,
+    "compile_driver": 2,
+    "host_accel_clang": 2,
+    "lld": 2
+  },
+  "execve_log_sha256": "513bdb229dbe97a56d771dcc4851157325b1729f5fb9ce0ae92b94a79f27cd92",
+  "exit_code": 1,
+  "first_error_kind": "error:",
+  "last_build_percent": null,
+  "link_map_application": "NOT_REACHED",
+  "new_rpms": 0,
+  "resource_log_sha256": "150e5cf517601506112ff01b6c1cb6281a51339abedbd8cb4b08fcd8de8f2c5c",
+  "reused_d11_rpms": 5,
+  "rpm_build_status": "FAIL",
+  "stage": "CMake C compiler test link",
+  "tool_hashes": {
+    "host_accel_clang": "531ec983e56ab39e4cde8a4aeeb3b22c458f347fb76613796fbc35c75daa4c51",
+    "target_clang": "c70200c0300fc5178f5ba7d15bbee37d38006e103b78d797831e3cd3d005e0bf",
+    "target_lld": "f31dd87b1262de96c418cb6cbfb1459279312d59afd79c25af454224044b4342"
+  }
+}

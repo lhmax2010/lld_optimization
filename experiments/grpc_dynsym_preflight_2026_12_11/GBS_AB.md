@@ -740,3 +740,37 @@ that the D-12 map contains every name from that replay. The additional row
 checks retention of all 18,434 multiply defined names. D-11's 15 deleted
 configure outputs retain the same link-argv-only coverage described in
 stage 1. [Preflight](d12-preflight.csv) · [Summary and hashes](d12-preflight-summary.json)
+
+## D-12 stage 2 — Candidate build failure and Baseline QEMU result
+
+The one Candidate attempt reused the saved D-11 Candidate build root and its
+frozen repository configuration. The source commit replaced only the contents
+of the version map. The spec and toolchain inputs matched D-11. The launcher
+used GBS `--noinit` to build offline with the installed dependencies. Baseline
+was reused. GBS exited 1 during the CMake C compiler sanity check. Clang
+produced the test object, then CMake reported
+`Error running link command: no such file or directory`. The saved execve
+records show earlier LLD compiler-identification probes. They do not show an
+LLD launch for the failing test link. The missing path is UNKNOWN, and the
+new map did not reach a package DSO link. The five RPM files left in the
+repository match the archived D-11 RPMs by SHA-256. **Build FAIL, zero new
+RPMs.** The single-attempt gate stops this build sequence.
+[Build and log hashes](d12-build-summary.json)
+
+The emulator package came from the Ubuntu Noble archive. Its SHA-256
+`e94a0792dcb65442162635e5c59edde797de30e883e3b6f41927cb9fcdd1dcb2`
+matched the locally cached archive metadata. The 8.2.2 binary ran directly
+from the extracted private directory with the frozen ARM loader and libc
+and a private loopback network namespace. The same Baseline HelloWorld ELF
+used in D-11 exited 0 with `Hello Tizen` and zero duplicate-registration
+diagnostics. The Candidate smoke test needs a new D-12 RPM.
+[QEMU source, hashes, and result](d12-qemu-summary.json)
+
+| Check | D-12 result |
+|---|---|
+| Candidate build | FAIL in CMake compiler test link |
+| ELF, RPM, .dynstr, .text, .rodata | NOT_TESTED |
+| Baseline HelloWorld on QEMU 8.2.2 | PASS, 0 duplicate diagnostics |
+| Candidate HelloWorld and diagnostic count | NOT_TESTED |
+| Strict ABI | NOT_TESTED |
+| Dependency reduction and Candidate symbol resolution | NOT_TESTED |

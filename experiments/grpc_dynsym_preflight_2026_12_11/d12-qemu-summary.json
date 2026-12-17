@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "diagnostics": 0,
+    "exit_code": 0,
+    "loader_list_sha256": "2a832099978981dd1adc28506f53df906e1f04287e29a92b641f39d33e09eeab",
+    "probe_sha256": "eaa07b8e2b7612329c720230e8abce726a203f71090d5c11fcdeb9c43c227d9b",
+    "qemu_log_sha256": "a32df056286296addb300c88ba43aeae644122dc9487b34b921d8e49bd6c1660",
+    "response": "Hello Tizen",
+    "status": "PASS"
+  },
+  "candidate": {
+    "diagnostics": null,
+    "reason": "D-12 did not produce a Candidate RPM",
+    "status": "NOT_TESTED"
+  },
+  "deb_sha256": "e94a0792dcb65442162635e5c59edde797de30e883e3b6f41927cb9fcdd1dcb2",
+  "qemu_sha256": "3e9b54467ec0bce360fc7faa11ab8fc40fa99c2fc6be3e6a1cc6bf5502d4a636",
+  "url": "https://archive.ubuntu.com/ubuntu/pool/universe/q/qemu/qemu-user-static_8.2.2+ds-0ubuntu1.20_amd64.deb",
+  "version": "qemu-arm version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+}

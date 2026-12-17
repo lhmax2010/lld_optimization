@@ -3,7 +3,6 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -51,10 +50,6 @@ def diagnostics(source, runtime, definitions, d11, out):
             by_soname[elf(path)['soname']] = path
     mapped = {soname: by_soname[soname] for soname in sorted(loaded & by_soname.keys())}
     d11_local = {}
-    for soname, path in mapped.items():
-        d11_local[soname] = {name for typ, bind, vis, index, name in
-                            symbols(source / 'cmake/build' / path.name, '--syms')
-                            if bind == 'LOCAL' and typ == 'OBJECT' and index != 'UND'}
     rows = []
     for name in names:
         registration = re.search(r'\b(k\w+)\s*=\s*(Register\w+)\(\s*"' +
@@ -66,6 +61,11 @@ def diagnostics(source, runtime, definitions, d11, out):
         guard = f'_ZGV{obj[2:]}'
         providers = [soname for soname, path in mapped.items()
                      if path in definitions[obj] and path in definitions[guard]]
+        for soname in providers:
+            if soname not in d11_local:
+                path = source / 'cmake/build' / mapped[soname].name
+                d11_local[soname] = {raw for typ, bind, _, index, raw in symbols(path, '--syms')
+                                    if bind == 'LOCAL' and typ == 'OBJECT' and index != 'UND'}
         if len(providers) < 2 or {obj, guard} & d11 or any(
                 {obj, guard} - d11_local[soname] for soname in providers):
             raise ValueError('local object/guard evidence incomplete: ' + name)
@@ -85,6 +85,8 @@ def main():
     p = argparse.ArgumentParser()
     for name in ('d10', 'd11', 'output'):
         p.add_argument('--' + name, type=Path, required=True)
+    p.add_argument('--d11-source', type=Path,
+                   help='Archived D-11 telemetry header and CMake output tree')
     a = p.parse_args()
     out = a.output
     out.mkdir(parents=True, exist_ok=True)
@@ -102,7 +104,8 @@ def main():
 
     duplicates = {name for name, defs in definitions.items() if len(defs) >= 2}
     d11 = set((HERE / 'd11-allowlist.txt').read_text().splitlines())
-    summary = diagnostics(a.d11 / 'candidate' / SRC, a.d11 / 'analysis/helloworld-measured',
+    source = a.d11_source or a.d11 / 'candidate' / SRC
+    summary = diagnostics(source, a.d11 / 'analysis/helloworld-measured',
                           definitions, d11, out)
     added = duplicates - d11
     allow = d11 | duplicates
