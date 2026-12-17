@@ -109,3 +109,30 @@ Focused lit log SHA-256
 [L5 matrix](l5-boundary-matrix.csv) · [L6 matrix](l6-boundary-matrix.csv) ·
 [Driver comparison](l6-driver-comparison.json) ·
 [L6 patch replacing 08b](../../patches/08c-clang-fshared-libgcc-helpers-l6.patch)
+
+### Step 3. Saved GStreamer and gRPC link command replay
+
+The replay ran the same saved driver commands through the local L6
+driver inside a read-only view of each target root. Both runs use
+`-###`. The test compares individual tokens, including the order of any
+user-supplied options, then checks insertion immediately before the first
+generated `-lgcc`. The 157 GStreamer jobs are the C driver subset of the
+D6b package. The saved gRPC 24 DSO jobs comprise 13 C and 11 C++ driver
+invocations. The replay preserves each recorded driver mode. The
+GStreamer D6b inputs already have their spec-provided helper group.
+The comparison measures one additional L6 group with the opt-in flag.
+
+| Saved package inputs | Jobs | Exact off argv and expected on difference | FAIL | Expected option-on delta |
+|---|---:|---:|---:|---:|
+| GStreamer D6b C | 157 | 157 | 0 | 157 |
+| gRPC D-13a | 24 | 23 | 1 | 24 |
+| Total | 181 | 180 | 1 | 181 |
+
+The single strict FAIL is `libgrpc.so.51.0.0`. The archived LLD execve
+contains only an `@/tmp/response-*.txt` argument. The original response
+file was removed. The saved CMake driver input and its object response
+file still let L6 generate the baseline and option-on expanded commands.
+Those commands differ by the expected four tokens. The archived original
+LLD token sequence cannot be certified for that target. No linker was
+invoked during this step.
+[Replay table](l6-replay.csv) · [Summary and raw evidence hash](l6-replay-summary.json)
