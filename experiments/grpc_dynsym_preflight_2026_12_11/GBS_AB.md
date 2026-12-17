@@ -855,3 +855,22 @@ toolchain configuration. Its recorded command has no separate
 `_toolchain_override` argument. The D-13a launcher follows that command
 for compiler selection to preserve the actual D-11 inputs. The source
 spec retains its original map filename with the D-13 map contents.
+
+## D-13a stage 2 — Candidate build and input identity
+
+**Build PASS.** The first attempt exited 0 and produced five RPMs. Local
+GBS initialized the new root. The installed RPM database matches 159/159
+Baseline NEVRAs, and 159/159 installed header and payload digests match
+the local RPMs whose file SHA-256 hashes were verified before the build.
+All three tool hashes match D-11, including target Clang, target LLD, and
+host accelerator Clang. [Build summary](d13a-build-summary.json)
+
+**Single-variable gate PASS.** The six packaging inputs other than the map
+match byte for byte. The installed map source hash matches the D-13
+preflight. The 1,848 Clang compile argv and 44 direct LLD argv per side
+match after normalizing generated CMake temporary identifiers. The one
+temporary response file per side matches at the execve command level
+after normalizing its filename. Its archived bytes are unavailable.
+All 31 verbose final Clang driver link commands match, covering the
+arguments from which the driver generated that file.
+[Identity evidence](d13a-identity.json)

@@ -1,0 +1,45 @@
+{
+  "approved_map_matches": true,
+  "argv_gate": true,
+  "compile_count": [
+    1848,
+    1848
+  ],
+  "compile_matches": true,
+  "deps_pass": true,
+  "direct_link_count": [
+    44,
+    44
+  ],
+  "direct_links_match": true,
+  "exact_compile_argv": false,
+  "installed_count": 159,
+  "installed_header_and_payload_digest_matches": 159,
+  "installed_nevra_matches": 159,
+  "links_using_temporary_response": [
+    1,
+    1
+  ],
+  "local_rpm_sha_matches": 159,
+  "project_config_matches": true,
+  "response_command_skeleton_match": true,
+  "tool_gate": true,
+  "tool_matches": {
+    "host_accel_clang": true,
+    "target_clang": true,
+    "target_lld": true
+  },
+  "unchanged_packaging_inputs": [
+    "0001-Bump-to-1.76.0.patch",
+    "disable_download_archive_sse2_option.patch",
+    "grpc.manifest",
+    "grpc.spec",
+    "support_lib64_directory.patch",
+    "v1.76.0.tar.gz"
+  ],
+  "verbose_final_driver_links": [
+    31,
+    31
+  ],
+  "verbose_final_driver_links_match": true
+}
