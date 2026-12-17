@@ -1,0 +1,18 @@
+{
+  "base": "tizen-base-toolchain_20261214.053108",
+  "binary_build_dependency_rpms": 149,
+  "buildxml_sha256": "0c29872bbc0dfc69af82947aa5958e5a94217fb050e9982a33402a864e8b6ea5",
+  "frozen_local_solver_set_matches_public_metadata": true,
+  "project_conf_sha256": "4f9f17e1e3aa7d97b4018c7925491502882c3c1b767735e7b8bb3df1b9d4d489",
+  "published_elf": {
+    "bytes": 8244356,
+    "sha256": "dd3e3e693d32b23afb14f40f3acdb88659ddaf2223ddcd31d800c6f8c4da1062"
+  },
+  "published_reference_rpms": 1,
+  "solver_inputs_by_repo": {
+    "base": 126,
+    "unified": 23
+  },
+  "source_rpms": 2,
+  "unified": "tizen-unified-toolchain_20261214.135307"
+}
