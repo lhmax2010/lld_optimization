@@ -76,3 +76,36 @@ further missing executables. This run used the one permitted repair round.
 | hip-offload-compress-zlib.hip | Bundler cannot find `llvm-objcopy`, then FileCheck fails |
 
 [Same-configuration Driver result and lit JSON hashes](l6-driver-l5-comparison.json)
+
+### Step 2. Boundary matrix and L6 correction
+
+The matrix compares 112 flag-off/flag-on pairs across ARM, Thumb, AArch64,
+and x86-64 with both Clang drivers. It checks the complete final linker
+argv and distinguishes a user `-lgcc` from the first generated archive.
+Both invocations use the same explicit path to the saved local LLD.
+An initial harness invocation with `-fuse-ld=lld` found no LLD on the host
+PATH and produced no usable matrix.
+
+L5 passed 108/112 pairs. Its four failures were the ARM and Thumb cases
+with each driver and `-Wl,-Bstatic`. That flag makes the library search
+archive-only at the insertion point, even in a link that can produce a
+dynamic binary. L5 still inserted `-lgcc_s` there. L6 checks the
+effective library search state at the first generated archive, including
+the GNU-style aliases and nested push/pop state, before it considers
+inserting the four helper tokens. The focused test also checks that
+insertion resumes if the user restores dynamic search first.
+
+**L6 matrix 112 PASS, 0 FAIL.** Focused lit passed 1/1. The repeat full
+Driver suite again returned Baseline 1,220 PASS and 7 FAIL, and L6 1,221
+PASS and 7 FAIL. The seven missing-tool causes match Step 1 with zero new
+failures. The one environment repair round remains the one recorded there.
+
+Clang L6 SHA-256
+`154577b8ae4be566cbe7a4d0949b15f0e64a08352e3637885756ccae835440da`.
+Incremental build log SHA-256
+`959b869d523f3d5e474226db5e2399c0e856d2e9da363dc415be360dcf90f728`.
+Focused lit log SHA-256
+`09eb87647727ae9cade85fab771eb2eb4eaf9f398d1df7313e077909f28e77ed`.
+[L5 matrix](l5-boundary-matrix.csv) · [L6 matrix](l6-boundary-matrix.csv) ·
+[Driver comparison](l6-driver-comparison.json) ·
+[L6 patch replacing 08b](../../patches/08c-clang-fshared-libgcc-helpers-l6.patch)

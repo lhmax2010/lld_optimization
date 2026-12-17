@@ -1,0 +1,176 @@
+{
+  "baseline": {
+    "counts": {
+      "FAIL": 7,
+      "PASS": 1220,
+      "UNSUPPORTED": 174,
+      "XFAIL": 1
+    },
+    "failures": {
+      "Clang :: Driver/arm-float-abi-lto.c": {
+        "has_opt_in": false,
+        "missing_tools": [
+          "llvm-dis"
+        ],
+        "status": "FAIL"
+      },
+      "Clang :: Driver/clang-offload-bundler-asserts-on.c": {
+        "has_opt_in": false,
+        "missing_tools": [
+          "llvm-objcopy"
+        ],
+        "status": "FAIL"
+      },
+      "Clang :: Driver/clang-offload-bundler-standardize.c": {
+        "has_opt_in": false,
+        "missing_tools": [
+          "llvm-objcopy"
+        ],
+        "status": "FAIL"
+      },
+      "Clang :: Driver/clang-offload-bundler-zlib.c": {
+        "has_opt_in": false,
+        "missing_tools": [
+          "llvm-objcopy"
+        ],
+        "status": "FAIL"
+      },
+      "Clang :: Driver/clang-offload-bundler.c": {
+        "has_opt_in": false,
+        "missing_tools": [
+          "llvm-objcopy"
+        ],
+        "status": "FAIL"
+      },
+      "Clang :: Driver/fat-archive-unbundle-ext.c": {
+        "has_opt_in": false,
+        "missing_tools": [
+          "llvm-objcopy"
+        ],
+        "status": "FAIL"
+      },
+      "Clang :: Driver/hip-offload-compress-zlib.hip": {
+        "has_opt_in": false,
+        "missing_tools": [
+          "llvm-objcopy"
+        ],
+        "status": "FAIL"
+      }
+    },
+    "raw_lit_json_sha256": "c89625566b0a05ec09ecd88908fadb41ca95dd0cec0dd6b7576e422db7e9e6fe",
+    "total": 1402
+  },
+  "candidate": {
+    "counts": {
+      "FAIL": 7,
+      "PASS": 1221,
+      "UNSUPPORTED": 174,
+      "XFAIL": 1
+    },
+    "failures": {
+      "Clang :: Driver/arm-float-abi-lto.c": {
+        "has_opt_in": false,
+        "missing_tools": [
+          "llvm-dis"
+        ],
+        "status": "FAIL"
+      },
+      "Clang :: Driver/clang-offload-bundler-asserts-on.c": {
+        "has_opt_in": false,
+        "missing_tools": [
+          "llvm-objcopy"
+        ],
+        "status": "FAIL"
+      },
+      "Clang :: Driver/clang-offload-bundler-standardize.c": {
+        "has_opt_in": false,
+        "missing_tools": [
+          "llvm-objcopy"
+        ],
+        "status": "FAIL"
+      },
+      "Clang :: Driver/clang-offload-bundler-zlib.c": {
+        "has_opt_in": false,
+        "missing_tools": [
+          "llvm-objcopy"
+        ],
+        "status": "FAIL"
+      },
+      "Clang :: Driver/clang-offload-bundler.c": {
+        "has_opt_in": false,
+        "missing_tools": [
+          "llvm-objcopy"
+        ],
+        "status": "FAIL"
+      },
+      "Clang :: Driver/fat-archive-unbundle-ext.c": {
+        "has_opt_in": false,
+        "missing_tools": [
+          "llvm-objcopy"
+        ],
+        "status": "FAIL"
+      },
+      "Clang :: Driver/hip-offload-compress-zlib.hip": {
+        "has_opt_in": false,
+        "missing_tools": [
+          "llvm-objcopy"
+        ],
+        "status": "FAIL"
+      }
+    },
+    "raw_lit_json_sha256": "32ff6de9e87377b27050c0d9aeb024e6769f666e32878cb54aaf8860e83e77a5",
+    "total": 1403
+  },
+  "new_failures": [],
+  "same_unrelated_failure_causes": {
+    "Clang :: Driver/arm-float-abi-lto.c": {
+      "has_opt_in": false,
+      "missing_tools": [
+        "llvm-dis"
+      ],
+      "status": "FAIL"
+    },
+    "Clang :: Driver/clang-offload-bundler-asserts-on.c": {
+      "has_opt_in": false,
+      "missing_tools": [
+        "llvm-objcopy"
+      ],
+      "status": "FAIL"
+    },
+    "Clang :: Driver/clang-offload-bundler-standardize.c": {
+      "has_opt_in": false,
+      "missing_tools": [
+        "llvm-objcopy"
+      ],
+      "status": "FAIL"
+    },
+    "Clang :: Driver/clang-offload-bundler-zlib.c": {
+      "has_opt_in": false,
+      "missing_tools": [
+        "llvm-objcopy"
+      ],
+      "status": "FAIL"
+    },
+    "Clang :: Driver/clang-offload-bundler.c": {
+      "has_opt_in": false,
+      "missing_tools": [
+        "llvm-objcopy"
+      ],
+      "status": "FAIL"
+    },
+    "Clang :: Driver/fat-archive-unbundle-ext.c": {
+      "has_opt_in": false,
+      "missing_tools": [
+        "llvm-objcopy"
+      ],
+      "status": "FAIL"
+    },
+    "Clang :: Driver/hip-offload-compress-zlib.hip": {
+      "has_opt_in": false,
+      "missing_tools": [
+        "llvm-objcopy"
+      ],
+      "status": "FAIL"
+    }
+  }
+}

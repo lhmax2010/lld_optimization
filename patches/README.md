@@ -14,6 +14,7 @@
 | `07-ehabi-icf-v2-llvm-main.patch` | ICF v2（主线版） | 在 06 之上 | 05 移植到上游主线；06 + 07 回归 2,648 项 0 失败 | 同上 |
 | `08-clang-fshared-libgcc-helpers.patch` | 共享运行库 helper | Clang 22.1.8 | 初版 Clang 驱动选项 `-fshared-libgcc-helpers` | `experiments/clang_shared_libgcc_option_2026_12_10/` |
 | `08b-clang-fshared-libgcc-helpers-l5.patch` | 共享运行库 helper | Clang 22.1.8 | **完整的更新版，替代 08**：修复了用户显式写 `-lgcc` 时选项不生效的问题 | 同上 |
+| `08c-clang-fshared-libgcc-helpers-l6.patch` | 共享运行库 helper | Clang 22.1.8 `d690b3a` | **完整更新版，替代 08b**。库搜索为静态时跳过共享 helper。 | `experiments/clang_shared_libgcc_option_2026_12_10/` |
 | `09-gstreamer-shared-helpers-spec.diff` | 共享运行库 helper（包级验证） | GStreamer 1.24.11 spec | 研究阶段的等效做法：在 LDFLAGS 中加 `-L`，指向私有链接脚本 | `experiments/shared_runtime_helpers_2026_12_10/` |
 | `10-gstreamer-c-no-exceptions-spec.diff` | unwind 表缩减 | GStreamer 1.24.11 spec | 给 C 代码的 CFLAGS 追加 `-fno-exceptions` | `experiments/gstreamer_no_c_exceptions_2026_12_11/` |
 | `11-kernel-kdbus-remove-ld-override-1c26a478.patch` | Kernel 适配 LLD | `platform/kernel/linux-tizen-modules-source` | 提交 `1c26a478`：删除 `kernel/Makefile` 中的 `LD = ${CROSS_COMPILE}ld`；已进入 QB `20261125.130358` | LLD-Image-Verify：`kernel-result/history/phase10_kdbus_sandbox/evidence/` |
@@ -23,4 +24,4 @@
 **应用顺序：**
 - **Tizen LLVM**：03 → 04 → 05 → 05b；RELR 在正式分支上用 02。
 - **LLVM 主线**：06 → 07。
-- **Clang**：只用 08b。
+- **Clang**：只用 08c。
