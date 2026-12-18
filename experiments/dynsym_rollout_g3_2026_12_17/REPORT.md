@@ -86,3 +86,27 @@ The target packages are Clang and LLVM `22.1.8-1.7.armv7l`.
 The [build summary](baseline-summary.json) records the target and
 accelerator binary hashes and local logs' SHA-256. Wall time was 1:20.58,
 and the recorded peak RSS for the timed build command was 319,472 KiB.
+
+## Step 4. Candidate build and argv audit — PASS
+
+The original tarball is unchanged. The private spec appends the
+generated anonymous map and a `target_link_options` rule to the build-local
+CMake source before its original `%cmake` invocation. The only target
+given the new flags is `inference-engine-tflite`. Both factory names were
+already retained by G-2, giving 1,857 map names and no build-time additions.
+
+Candidate GBS exited 0 on its single build. All 149 installed NEVRA,
+header digests and payload digests match Baseline. The target and
+accelerator Clang/LLD hashes and project configuration match.
+The trace has 8 compile argv and 32 auxiliary-link argv on each side,
+with identical tokens after normalization of CMake probe temporary names.
+The one final DSO link appears at four execve layers (the target driver,
+accelerated driver, target LLD, accelerated LLD). At each layer the
+only new inputs are `--version-script` and `--undefined-version`, with
+the compiler driver forwarding both through `-Xlinker`.
+The Candidate additionally invokes a standalone `clang --version`
+query. It does not produce an object or ELF. No final link uses a
+response file.
+
+[Spec mechanism and map hash](candidate-spec-identity.json) ·
+[Build summary](candidate-summary.json) · [Input and argv audit](candidate-audit.json)

@@ -1,0 +1,12 @@
+{
+  "CMake_rule": "target_link_options(inference-engine-tflite PRIVATE\n  \"LINKER:--version-script=${CMAKE_CURRENT_SOURCE_DIR}/g3-allowlist.map\"\n  \"LINKER:--undefined-version\")\n",
+  "base_spec_sha256": "627adee1b006e8bfb28c1bb507eed211507e7c452d85dd9915801cdbefa4efa4",
+  "candidate_spec_sha256": "2df826be8f63ffaab0a0cd6cb26d54ff09b159b9cbd92a894d71893296217b27",
+  "map_names": 1857,
+  "map_sha256": "bc0e426f9d0f266bc4b2e358bc95165c928f89283c2e4e689dbd3959e7286e2b",
+  "options": [
+    "--version-script=<source>/g3-allowlist.map",
+    "--undefined-version"
+  ],
+  "scope": "inference-engine-tflite sole CMake DSO target"
+}

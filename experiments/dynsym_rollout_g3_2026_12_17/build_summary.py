@@ -24,7 +24,7 @@ def read_trace(path):
     trace=[]
     for line in path.read_text(errors='replace').splitlines():
         match = EXECUTE.search(line)
-        if match and TOOL.search(ast.literal_eval(match[1]).rsplit('/',1)[-1]):
+        if match and TOOL.fullmatch(ast.literal_eval(match[1]).rsplit('/',1)[-1]):
             try:
                 trace.append((ast.literal_eval(match[1]), ast.literal_eval(match[2])))
             except (SyntaxError, ValueError):

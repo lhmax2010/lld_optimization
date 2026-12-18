@@ -18,12 +18,9 @@
     "/bin/armv7l-tizen-linux-gnueabi-clang++": 7,
     "/bin/clang": 2,
     "/bin/ld.lld": 3,
-    "/bin/rpmbuild": 1,
     "/emul//usr/bin/clang-22": 13,
     "/emul//usr/bin/lld": 14,
-    "/emul//usr/bin/rpmbuild": 1,
     "/emul/usr/bin/clang-22": 2,
-    "/usr/bin/build": 1,
     "/usr/bin/ld.lld": 11
   },
   "elf": {
