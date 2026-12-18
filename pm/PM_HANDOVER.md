@@ -318,3 +318,12 @@ spec-only post-GYP Ninja edit; 637/637 deps from Unified 20261214.135307 / Base
 20261214.053108. G-6 = Baseline (must match published RPM) + Candidate on the 40
 leaves; functional gates: desc_gentool output identical in-build and under QEMU,
 RTLD_NOW dlopen of all 40 after the 3 global preloads.
+
+### 2026-12-17 G-6 accepted (webapi-plugins); G-7 plugin inventory issued
+
+G-6 accepted: 40 leaves, 45 ELF −1,538,900 B (−10.72%), RPM −222,620 B (−8.93%),
+Baseline 45/45 identical to published, strict ABI PASS, desc_gentool identical.
+Bluetooth RTLD_NOW fail on both arms is a pre-existing component defect (picojson
+`is<long>/get<long>` never defined; lazy JUMP_SLOT) → owner item.
+Dynsym valid on 4 packages. G-7 = read-only image-wide inventory of dlopen-only plugin
+DSOs to choose the next batch (remaining G-2 top-10 are SDK/prebuilt).
