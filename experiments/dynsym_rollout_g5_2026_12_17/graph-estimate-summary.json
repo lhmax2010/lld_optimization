@@ -1,0 +1,54 @@
+{
+  "additional_global_preload_exclusions": 3,
+  "direct_provider_count": 2,
+  "eligible_leaf_count": 40,
+  "proxy_totals": {
+    "dynstr_proxy": 976217,
+    "dynsym_proxy": 170016,
+    "eligible_proxy_bytes": 1188737,
+    "gnu_hash_proxy": 42504
+  },
+  "top10": [
+    {
+      "bytes": 348863,
+      "dso": "libtizen_bluetooth.so"
+    },
+    {
+      "bytes": 99263,
+      "dso": "libtizen_calendar.so"
+    },
+    {
+      "bytes": 59489,
+      "dso": "libtizen_ml.so"
+    },
+    {
+      "bytes": 56881,
+      "dso": "libtizen_mediacontroller.so"
+    },
+    {
+      "bytes": 54129,
+      "dso": "libtizen_contact.so"
+    },
+    {
+      "bytes": 52875,
+      "dso": "libtizen_iotcon.so"
+    },
+    {
+      "bytes": 43497,
+      "dso": "libtizen_systeminfo.so"
+    },
+    {
+      "bytes": 40826,
+      "dso": "libtizen_callhistory.so"
+    },
+    {
+      "bytes": 39257,
+      "dso": "libtizen_archive.so"
+    },
+    {
+      "bytes": 36386,
+      "dso": "libtizen_content.so"
+    }
+  ],
+  "zero_dt_needed_count": 43
+}

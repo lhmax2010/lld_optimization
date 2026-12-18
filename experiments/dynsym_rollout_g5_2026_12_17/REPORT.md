@@ -36,3 +36,53 @@ globally visible. Their exports warrant protection independent of
 the fixed Crosswalk lookup. The vendor linker used by Chromium
 itself pertains to the consumer ELF. [Lookup evidence](closure.json) ·
 [Public inputs, URLs and SHA](public-inputs.tsv)
+
+## Steps 3–5. Dependency graph, injection and size proxy
+
+**40 leaves are eligible for a future experiment.** There are 43
+DSOs with zero image DT_NEEDED users. Two providers are held out:
+`libtizen_common.so` has 46 users (44 inside the package and two
+Cordova DSOs outside it), and `libtizen_notification.so` has one
+(`libtizen_alarm.so`). Three more zero-user DSOs are protected by
+the Chromium global-preload evidence: `libtizen.so`,
+`libtizen_application.so`, and `libtizen_utils.so`.
+All 40 leaves import names from common through a direct dependency.
+Alarm also imports names from notification. The edge CSV lists the
+matched import names for each dependent leaf. The devel RPM ships
+32 headers under `src/common` and has no leaf headers.
+
+**Spec-only injection is feasible** through edge-local flags in the
+generated Ninja files. The workflow needs a generated-graph check and
+final execve audit in the future A/B. [Target-specific injection](injection.md)
+
+The proxy retains `XW_Initialize`, names imported by any image ELF,
+and multi-DSO or external same-name non-functions under D-13, including
+guards, RTTI, and vtables. The source-declared build-time
+`desc_gentool` use retains the fixed entry point. Non-mangled names
+are conservatively retained. No unshipped linked outputs were generated.
+The proxy uses the SHA-matched published ELF. String removal counts
+distinct hidden byte ranges after retaining overlap with live dynamic
+strings. The GNU hash component uses a capped four-byte per entry
+approximation.
+
+| Leaf rank | DSO | Metadata proxy B |
+|---:|---|---:|
+| 1 | libtizen_bluetooth.so | 348,863 |
+| 2 | libtizen_calendar.so | 99,263 |
+| 3 | libtizen_ml.so | 59,489 |
+| 4 | libtizen_mediacontroller.so | 56,881 |
+| 5 | libtizen_contact.so | 54,129 |
+| 6 | libtizen_iotcon.so | 52,875 |
+| 7 | libtizen_systeminfo.so | 43,497 |
+| 8 | libtizen_callhistory.so | 40,826 |
+| 9 | libtizen_archive.so | 39,257 |
+| 10 | libtizen_content.so | 36,386 |
+
+The 40-leaf static estimate totals **1,188,737 B**. This comprises
+170,016 B in `.dynsym`, 976,217 B in `.dynstr`, and 42,504 B in
+`.gnu.hash`. Protected DSOs contribute zero to that total. Actual
+ELF/RPM deltas require a controlled build.
+
+[Graph and image users](dso-graph.csv) ·
+[Protected-provider imports](protected-provider-imports.csv) ·
+[Per-DSO static estimate](estimate.csv) · [40 eligible targets](leaf-targets.txt)
