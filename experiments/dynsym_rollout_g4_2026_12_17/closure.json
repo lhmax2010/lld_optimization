@@ -1,0 +1,13 @@
+{
+  "backend_lookup_names": [
+    "onert_backend_create",
+    "onert_backend_destroy"
+  ],
+  "dt_needed_users": {
+    "libbackend_cpu.so": 1,
+    "libbackend_ruy.so": 0,
+    "libbackend_train.so": 0
+  },
+  "status": "PASS",
+  "total_image_elf": 2837
+}
