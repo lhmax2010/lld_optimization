@@ -295,3 +295,16 @@ issued G-4b (fixed-seed input + train factory dlopen RTLD_NOW probe, no rebuild)
 Train step blocked by component (`TrainInfoLoader.cc:73–75`, unsupported loss in
 the only example) — owner item, not ours. Dynsym now holds on 3 packages
 (gRPC, TFLite backend, nnfw backends) pending G-4b.
+
+### 2026-12-17 G-4b accepted; G-5 webapi-plugins preflight
+
+G-4b (`ae5a6d1`) PASS, verified against `g4b-trials.csv`/`g4b-summary.json`: seed
+20261217 input SHA `db042aa1…`, CPU and ruy 4/4 each byte-identical across arms and
+repeats (output `185172dc…`, differs from zero-input `fa72f470…`); train factory
+dlopen RTLD_NOW 4/4, 44/44 train→CPU bindings. Candidate ELF SHAs differ from
+Baseline (right RPMs). nnfw backends dynsym = valid (host + QEMU). Training step
+still blocked by component (owner item).
+Dynsym method now holds on 3 packages: gRPC (23 ELF −8.67 MB, −35.8%), TFLite
+backend (−1.19 MB, −14.4%), nnfw backends (−1.50 MB, −40.2%).
+Next: G-5 read-only preflight of webapi-plugins (plugin-style, proxy 1.57 MB),
+leaf plugins only; common libraries untouched.
