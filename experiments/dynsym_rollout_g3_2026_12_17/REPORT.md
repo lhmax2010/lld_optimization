@@ -110,3 +110,62 @@ response file.
 
 [Spec mechanism and map hash](candidate-spec-identity.json) ·
 [Build summary](candidate-summary.json) · [Input and argv audit](candidate-audit.json)
+
+## Step 5. Size, ABI and runtime — PARTIAL
+
+All sizes are measured Baseline/Candidate bytes. The RPM row is the
+compressed runtime package. The candidate build took 1:30.95 with 319,316
+KiB timed-command peak RSS. One build per arm cannot establish a build
+performance effect.
+
+| Metric | Baseline B | Candidate B | Delta B | Change |
+|---|---:|---:|---:|---:|
+| ELF | 8,244,356 | 7,058,952 | −1,185,404 | −14.38% |
+| .dynsym | 152,656 | 35,200 | −117,456 | −76.94% |
+| .dynstr | 908,254 | 113,907 | −794,347 | −87.46% |
+| .gnu.hash | 62,372 | 13,396 | −48,976 | −78.52% |
+| .text | 6,303,704 | 6,232,160 | −71,544 | −1.14% |
+| .rodata | 277,732 | 277,732 | 0 | 0.00% |
+| Runtime RPM | 2,276,292 | 2,085,796 | −190,496 | −8.37% |
+
+**Strict ABI fields PASS.** SONAME, all six ordered DT_NEEDED entries,
+version needs, RPM Provides and RPM Requires match. No dependency was
+added or removed. Exports drop from 9,195 to 1,857. Every allowlisted
+name retains its ELF symbol type, binding and visibility. Both factory
+names remain GLOBAL DEFAULT FUNC. The private QEMU loader records 339
+of 341 Baseline strong imports and 336 of 338 Candidate strong imports
+as resolved. The remaining two per arm are `__aeabi_unwind_cpp_pr0/1`
+at `GCC_3.5`. They have no dynamic relocation, and the unchanged direct
+dependency `libgcc_s.so.1` exports both at the requested version.
+Strong symbol resolution therefore passes 341/341 and 338/338. This
+is a provider and loader check, with no exception-unwind workload.
+
+**QEMU 8.2.2 loader and coexistence PASS.** The saved QEMU SHA matches
+D-12. The self-written probe uses `RTLD_NOW | RTLD_GLOBAL`, verifies the
+factory providers with `dladdr`, calls both factories, and unloads the
+handles. Both arms exit zero with identical stdout for backend-only,
+backend-first, and filter-first. The frozen build root provides the
+loader and primary libraries. The saved image supplies the NNStreamer
+TFLite plugin and any dependencies absent in the build root. Both
+cross-DSO binding directions remain observable. The recorded bindings
+fall from 7,622 to 1,618 for backend-first and from 7,621 to 1,615
+for filter-first. These are loader binding records, with repeat records
+counted, and coexistence smoke does not establish inference correctness.
+
+**Inference FAIL on both arms.** The probe selected the smallest existing
+image Conformer TFLite model. Both backends return `-27066365`
+(`INFERENCE_ENGINE_ERROR_INVALID_DATA`) from the loading path, before
+inference can produce output. The model's first eight bytes are
+`20 00 00 00 54 46 4c 33`. In
+`src/inference_engine_tflite.cpp`, `Load` checks for `TFL3` at offsets
+0–3. All six existing model files place it at offsets 4–7. The
+unchanged check explains the common failure. The original model was
+used verbatim.
+
+**Recommendation:** retain the Candidate as a verified size result.
+Keep product promotion blocked until the component owner resolves the
+model header check and both arms can compare actual inference outputs.
+Re-run with both plugin load orders for the inference workload.
+
+[Measured sizes](size-ab.csv) · [ABI, bindings and runtime evidence](validation-summary.json) ·
+[Verification script](verify_ab.py) · [Probe and isolated runner](loader_probe.cpp)

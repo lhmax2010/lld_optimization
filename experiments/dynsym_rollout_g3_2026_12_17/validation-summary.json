@@ -1,0 +1,276 @@
+{
+  "abi": {
+    "added_dependencies": [],
+    "allowlist_missing_or_changed": [],
+    "allowlist_names": 1857,
+    "callbacks_global": {
+      "EngineCommonDestroy": true,
+      "EngineCommonInit": true
+    },
+    "exported_names_after": 1857,
+    "exported_names_before": 9195,
+    "matched_allowlist_entries": 1857,
+    "ordered_dt_needed": true,
+    "removed_dependencies": [],
+    "rpm_provides": true,
+    "rpm_requires": true,
+    "soname": true,
+    "strict_pass": true,
+    "version_needs": true
+  },
+  "comparisons": {
+    "backend-first": {
+      "both_exit_zero": true,
+      "stdout_matches": true
+    },
+    "backend-only": {
+      "both_exit_zero": true,
+      "stdout_matches": true
+    },
+    "filter-first": {
+      "both_exit_zero": true,
+      "stdout_matches": true
+    },
+    "inference": {
+      "both_exit_zero": false,
+      "output_matches": false,
+      "stdout_matches": true
+    }
+  },
+  "libc_sha256": "9f2ae4ee0d10374c7681a33b09b5a84dbfca82c3d1bc012edf81483f11202b96",
+  "libgcc_provider_sha256": "904b67964d3e751b9d9213fdb0b7643bf18d5e15294a0fb50782c580610cdb25",
+  "loader_sha256": "b3965aa7c6075447c2456b0a28ed7e377239ed9686a5baac7c7cea3f2ad37f78",
+  "model_prefix_hex": "2000000054464c33",
+  "model_sha256": "682808bf1df69dc647befb550d1aba61b1c36571014a0a00ca415b5470fa463f",
+  "nnstreamer_filter_sha256": "8f455e2d13345e804cffacff489742c946ea83869b7d8daee472dec121432dbd",
+  "probe_sha256": "df12bd5784ca94ae75abf16bf641aa9f45499c89d3a4b94584ffa672415b8712",
+  "qemu_sha256": "3e9b54467ec0bce360fc7faa11ab8fc40fa99c2fc6be3e6a1cc6bf5502d4a636",
+  "scenario": {
+    "baseline": {
+      "backend-first": {
+        "cross_dso_bindings": {
+          "filter_to_backend": 7622
+        },
+        "entry_outputs_equal_expected": true,
+        "exit": 0,
+        "failure": [],
+        "inference_output_sha256": null,
+        "loader_log_sha256": "5d9f88b8696a00314d9d0108f5da2ae013b49aaeefc05546950299a3db5287fb",
+        "stdout_sha256": "1390d98abaf3b9b74ccd7ab89a57967a16e14e80a1c09b72f66d3376b8843683",
+        "strong_bound": 339,
+        "strong_needed": 341,
+        "strong_not_observed": [
+          [
+            "__aeabi_unwind_cpp_pr0",
+            "GCC_3.5"
+          ],
+          [
+            "__aeabi_unwind_cpp_pr1",
+            "GCC_3.5"
+          ]
+        ]
+      },
+      "backend-only": {
+        "cross_dso_bindings": {},
+        "entry_outputs_equal_expected": true,
+        "exit": 0,
+        "failure": [],
+        "inference_output_sha256": null,
+        "loader_log_sha256": "f34788a6fbe7752b97c67f8094a5e81b9d0494d121dc31381d85b521edf1e45d",
+        "stdout_sha256": "1390d98abaf3b9b74ccd7ab89a57967a16e14e80a1c09b72f66d3376b8843683",
+        "strong_bound": 339,
+        "strong_needed": 341,
+        "strong_not_observed": [
+          [
+            "__aeabi_unwind_cpp_pr0",
+            "GCC_3.5"
+          ],
+          [
+            "__aeabi_unwind_cpp_pr1",
+            "GCC_3.5"
+          ]
+        ]
+      },
+      "filter-first": {
+        "cross_dso_bindings": {
+          "backend_to_filter": 7621
+        },
+        "entry_outputs_equal_expected": true,
+        "exit": 0,
+        "failure": [],
+        "inference_output_sha256": null,
+        "loader_log_sha256": "b2b1b94843f531c77cf682f3f49941de8a0d8d2b332e0df5ed4ff7a207536f35",
+        "stdout_sha256": "1390d98abaf3b9b74ccd7ab89a57967a16e14e80a1c09b72f66d3376b8843683",
+        "strong_bound": 339,
+        "strong_needed": 341,
+        "strong_not_observed": [
+          [
+            "__aeabi_unwind_cpp_pr0",
+            "GCC_3.5"
+          ],
+          [
+            "__aeabi_unwind_cpp_pr1",
+            "GCC_3.5"
+          ]
+        ]
+      },
+      "inference": {
+        "cross_dso_bindings": {},
+        "entry_outputs_equal_expected": true,
+        "exit": 7,
+        "failure": [
+          "configure/load model error: -27066365"
+        ],
+        "inference_output_sha256": null,
+        "loader_log_sha256": "8883fc956c482bd12c32fc942f75bb51c525e73aec5ec159c9d76a1cb9029306",
+        "stdout_sha256": "1390d98abaf3b9b74ccd7ab89a57967a16e14e80a1c09b72f66d3376b8843683",
+        "strong_bound": 339,
+        "strong_needed": 341,
+        "strong_not_observed": [
+          [
+            "__aeabi_unwind_cpp_pr0",
+            "GCC_3.5"
+          ],
+          [
+            "__aeabi_unwind_cpp_pr1",
+            "GCC_3.5"
+          ]
+        ]
+      }
+    },
+    "candidate": {
+      "backend-first": {
+        "cross_dso_bindings": {
+          "filter_to_backend": 1618
+        },
+        "entry_outputs_equal_expected": true,
+        "exit": 0,
+        "failure": [],
+        "inference_output_sha256": null,
+        "loader_log_sha256": "8060e9230c6b7569f9f1a2d36f4cd4f504d0055ec267e3df8f676d18c96ec95e",
+        "stdout_sha256": "1390d98abaf3b9b74ccd7ab89a57967a16e14e80a1c09b72f66d3376b8843683",
+        "strong_bound": 336,
+        "strong_needed": 338,
+        "strong_not_observed": [
+          [
+            "__aeabi_unwind_cpp_pr0",
+            "GCC_3.5"
+          ],
+          [
+            "__aeabi_unwind_cpp_pr1",
+            "GCC_3.5"
+          ]
+        ]
+      },
+      "backend-only": {
+        "cross_dso_bindings": {},
+        "entry_outputs_equal_expected": true,
+        "exit": 0,
+        "failure": [],
+        "inference_output_sha256": null,
+        "loader_log_sha256": "0bc9b75e8de4511ed71e27f70165d21a77c1b724c68225c2fc50eddbf5199b69",
+        "stdout_sha256": "1390d98abaf3b9b74ccd7ab89a57967a16e14e80a1c09b72f66d3376b8843683",
+        "strong_bound": 336,
+        "strong_needed": 338,
+        "strong_not_observed": [
+          [
+            "__aeabi_unwind_cpp_pr0",
+            "GCC_3.5"
+          ],
+          [
+            "__aeabi_unwind_cpp_pr1",
+            "GCC_3.5"
+          ]
+        ]
+      },
+      "filter-first": {
+        "cross_dso_bindings": {
+          "backend_to_filter": 1615
+        },
+        "entry_outputs_equal_expected": true,
+        "exit": 0,
+        "failure": [],
+        "inference_output_sha256": null,
+        "loader_log_sha256": "5de8cfe8f5dc83be787f8ebb800416bb6d59491737a185e3df3b4a4d542b8860",
+        "stdout_sha256": "1390d98abaf3b9b74ccd7ab89a57967a16e14e80a1c09b72f66d3376b8843683",
+        "strong_bound": 336,
+        "strong_needed": 338,
+        "strong_not_observed": [
+          [
+            "__aeabi_unwind_cpp_pr0",
+            "GCC_3.5"
+          ],
+          [
+            "__aeabi_unwind_cpp_pr1",
+            "GCC_3.5"
+          ]
+        ]
+      },
+      "inference": {
+        "cross_dso_bindings": {},
+        "entry_outputs_equal_expected": true,
+        "exit": 7,
+        "failure": [
+          "configure/load model error: -27066365"
+        ],
+        "inference_output_sha256": null,
+        "loader_log_sha256": "89c0cfe913cec8d1b15c0ba2c0d54310138889ba053bd9bee4173a2faea4e79a",
+        "stdout_sha256": "1390d98abaf3b9b74ccd7ab89a57967a16e14e80a1c09b72f66d3376b8843683",
+        "strong_bound": 336,
+        "strong_needed": 338,
+        "strong_not_observed": [
+          [
+            "__aeabi_unwind_cpp_pr0",
+            "GCC_3.5"
+          ],
+          [
+            "__aeabi_unwind_cpp_pr1",
+            "GCC_3.5"
+          ]
+        ]
+      }
+    }
+  },
+  "strong_resolution": {
+    "baseline": {
+      "pass_all": true,
+      "provider_only": [
+        {
+          "dynamic_relocation_present": false,
+          "name": "__aeabi_unwind_cpp_pr0",
+          "provider": "libgcc_s.so.1",
+          "version": "GCC_3.5"
+        },
+        {
+          "dynamic_relocation_present": false,
+          "name": "__aeabi_unwind_cpp_pr1",
+          "provider": "libgcc_s.so.1",
+          "version": "GCC_3.5"
+        }
+      ],
+      "runtime_bindings": 339,
+      "strong_total": 341,
+      "unresolved": []
+    },
+    "candidate": {
+      "pass_all": true,
+      "provider_only": [
+        {
+          "dynamic_relocation_present": false,
+          "name": "__aeabi_unwind_cpp_pr0",
+          "provider": "libgcc_s.so.1",
+          "version": "GCC_3.5"
+        },
+        {
+          "dynamic_relocation_present": false,
+          "name": "__aeabi_unwind_cpp_pr1",
+          "provider": "libgcc_s.so.1",
+          "version": "GCC_3.5"
+        }
+      ],
+      "runtime_bindings": 336,
+      "strong_total": 338,
+      "unresolved": []
+    }
+  }
+}
