@@ -67,3 +67,22 @@ build entry uses the frozen repositories and project config.
 [Freeze summary](freeze-summary.json) · [149 dependency RPM identities and URLs](frozen-inputs.csv) ·
 [Public metadata, source and published reference URLs](metadata-and-reference-urls.tsv) ·
 [Freeze script](freeze_repos.py)
+
+## Step 3. Original GBS Baseline — PASS
+
+The first authenticated attempt entered the isolated GBS path and exited
+before `%build`. The `--style tar` entry expects the original spec and
+tarball pre-exported under the GBS source directory. Its missing export
+was reproduced from the original SRPM files with a byte comparison.
+The sole environment retry in a fresh root retained the same spec,
+snapshot configuration, local dependency repositories, and serial build
+settings.
+
+GBS exited 0. The original-spec run produced three RPMs. The extracted
+runtime DSO is **byte-for-byte identical** to the selected snapshot RPM
+(8,244,356 bytes). The final DSO execve goes through the target Clang
+driver and `/usr/bin/ld.lld`, which starts the accelerated LLD executable.
+The target packages are Clang and LLVM `22.1.8-1.7.armv7l`.
+The [build summary](baseline-summary.json) records the target and
+accelerator binary hashes and local logs' SHA-256. Wall time was 1:20.58,
+and the recorded peak RSS for the timed build command was 319,472 KiB.
