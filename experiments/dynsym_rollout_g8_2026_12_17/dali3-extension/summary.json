@@ -1,0 +1,15 @@
+{
+  "nevr_vcs_dso_matches": 5,
+  "solver_selected": 479,
+  "missing": [],
+  "edgetpu_provider_arches": [],
+  "spec_warnings": [],
+  "graph": {
+    "OUT_OF_SCOPE": 4,
+    "LEAF": 1
+  },
+  "classification": {
+    "DALI_PLUGIN": 5
+  },
+  "leaf_proxy_bytes": 61415
+}

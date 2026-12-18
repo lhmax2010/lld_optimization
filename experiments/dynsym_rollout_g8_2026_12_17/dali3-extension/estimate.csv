@@ -1,0 +1,6 @@
+path,role,lookup_names,retained_names,c_names,d13_names,hidden_entries,dynsym_proxy,dynstr_proxy,gnu_hash_proxy,hypothetical_proxy,leaf_proxy
+/usr/lib/libdali3-camera-player-plugin.so.0.0.0,OUT_OF_SCOPE,CreateCameraPlayerPlugin;DestroyCameraPlayerPlugin,16,2,14,34,544,1843,136,2523,0
+/usr/lib/libdali3-key-extension.so.0.0.0,OUT_OF_SCOPE,CreateKeyExtensionPlugin;DestroyKeyExtensionPlugin,2,2,0,14,224,526,56,806,0
+/usr/lib/libdali3-vector-animation-renderer-plugin.so.0.0.0,OUT_OF_SCOPE,CreateVectorAnimationRendererPlugin,10,1,9,108,1728,11728,432,13888,0
+/usr/lib/libdali3-video-player-plugin.so.0.0.0,OUT_OF_SCOPE,CreateVideoPlayerPlugin;CreateVideoPlayerPluginBySource;DestroyVideoPlayerPlugin,23,3,20,227,3632,15488,908,20028,0
+/usr/lib/libdali3-web-engine-chromium-plugin.so.0.0.0,LEAF,CreateWebEnginePlugin;DestroyWebEnginePlugin;GetWebEngineContext;GetWebEngineCookieManager,15,4,11,638,10208,48655,2552,61415,61415
