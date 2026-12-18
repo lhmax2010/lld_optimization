@@ -13,3 +13,20 @@ from G-5. The local build keeps the snapshot project configuration
 and the publication's eight Ninja jobs.
 
 [URL and SHA ledger](frozen-inputs.csv) · [Freeze summary](freeze-summary.json)
+
+## Step 2. Unmodified Baseline — PASS
+
+The first isolated GBS build exited 0. All **45/45 ELF** in the common
+runtime RPM are byte-identical to the selected snapshot's publication.
+The execve trace shows every target's `/usr/bin/ld.lld` invocation
+and the corresponding accelerated `/emul//usr/bin/lld` invocation.
+The target LLD SHA-256 is
+`f31dd87b1262de96c418cb6cbfb1459279312d59afd79c25af454224044b4342`.
+Both target and accelerated Clang/LLD identities are recorded.
+
+The actual `desc_gentool` input list, 45 input ELF, binary, argv and
+generated output are retained locally. The generated and packaged
+`plugins.json` are byte-identical, SHA-256
+`6391fea94b3fe32fb2921134df711ca11250a82731c7126621a5dda769787193`.
+
+[Payload comparison](baseline-elf.csv) · [Execve and descriptor summary](baseline-summary.json)
