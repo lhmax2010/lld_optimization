@@ -1,0 +1,254 @@
+{
+  "build_linked_elf": [
+    "desc_gentool",
+    "libtizen.so",
+    "libtizen_account.so",
+    "libtizen_alarm.so",
+    "libtizen_application.so",
+    "libtizen_archive.so",
+    "libtizen_badge.so",
+    "libtizen_bluetooth.so",
+    "libtizen_calendar.so",
+    "libtizen_callhistory.so",
+    "libtizen_common.so",
+    "libtizen_contact.so",
+    "libtizen_content.so",
+    "libtizen_datacontrol.so",
+    "libtizen_download.so",
+    "libtizen_exif.so",
+    "libtizen_feedback.so",
+    "libtizen_filesystem.so",
+    "libtizen_fmradio.so",
+    "libtizen_inputdevice.so",
+    "libtizen_iotcon.so",
+    "libtizen_keymanager.so",
+    "libtizen_mediacontroller.so",
+    "libtizen_mediakey.so",
+    "libtizen_messageport.so",
+    "libtizen_metadata.so",
+    "libtizen_ml.so",
+    "libtizen_networkbearerselection.so",
+    "libtizen_notification.so",
+    "libtizen_package.so",
+    "libtizen_playerutil.so",
+    "libtizen_power.so",
+    "libtizen_ppm.so",
+    "libtizen_preference.so",
+    "libtizen_push.so",
+    "libtizen_rpcport.so",
+    "libtizen_secureelement.so",
+    "libtizen_sensor.so",
+    "libtizen_sound.so",
+    "libtizen_systeminfo.so",
+    "libtizen_systemsetting.so",
+    "libtizen_time.so",
+    "libtizen_utils.so",
+    "libtizen_voicecontrol.so",
+    "libtizen_websetting.so",
+    "libtizen_widgetservice.so"
+  ],
+  "source_diff_scope": "common post-GYP spec heredoc",
+  "spec_sha256": "f1191b9804e7e6cff83c8d2b94a9b76a31b663a1307977182ce0adc193955b9f",
+  "targets": {
+    "libtizen_account.so": {
+      "exported": 101,
+      "map_sha256": "f477e7966fa0fe52ae47828f8fbe532b8fe172eaf56d15e6e3b18d202d034202",
+      "retained": 11
+    },
+    "libtizen_alarm.so": {
+      "exported": 129,
+      "map_sha256": "dc0757fd084070a6a8025bbec3c2b32190e0685a320c430c0d6ca3728f2149b2",
+      "retained": 12
+    },
+    "libtizen_archive.so": {
+      "exported": 380,
+      "map_sha256": "d30f9f698bfe6b312c05fb1c4fd546c7be5b0ffa6c5b2273a085c95be49a8a47",
+      "retained": 19
+    },
+    "libtizen_badge.so": {
+      "exported": 131,
+      "map_sha256": "f4e1623945db7a6be491255677581d998daa823002a37f9dafc8b9f6045d22a5",
+      "retained": 7
+    },
+    "libtizen_bluetooth.so": {
+      "exported": 2883,
+      "map_sha256": "8044a3f682601da62011d927e87417f5ba7a10ca4d5c8fb5c704f7c78529ee7c",
+      "retained": 86
+    },
+    "libtizen_calendar.so": {
+      "exported": 694,
+      "map_sha256": "3b6a2e3ec366adb7ac286bf0b3ee7bdf1bb6677668ba1f38bf6040c921b08bad",
+      "retained": 15
+    },
+    "libtizen_callhistory.so": {
+      "exported": 384,
+      "map_sha256": "7626a9727c68afe1054ad5338f9551aa7d9224ce16eba81e7c436deafe4c6988",
+      "retained": 30
+    },
+    "libtizen_contact.so": {
+      "exported": 582,
+      "map_sha256": "6bb16da5df4987ee30471e46a122b7a2370ac32ea9a0947ffe6e961f7730729a",
+      "retained": 15
+    },
+    "libtizen_content.so": {
+      "exported": 302,
+      "map_sha256": "eeb0d16c2598d954a1f5a34340a767a71a860c1e1154e36b30b841944acdf5dc",
+      "retained": 13
+    },
+    "libtizen_datacontrol.so": {
+      "exported": 169,
+      "map_sha256": "0ec96ffca93aeac464cab6a0061d465da5318d153cf28aafdbe02512fb69a045",
+      "retained": 15
+    },
+    "libtizen_download.so": {
+      "exported": 167,
+      "map_sha256": "4b1848952c34baa87f64102f6bf8008554ffbf09bf612f882915036c78415610",
+      "retained": 18
+    },
+    "libtizen_exif.so": {
+      "exported": 219,
+      "map_sha256": "a73318801464f3ff2ae8a48700b42adbf0e4f2f2ac930824bbef5a5b160d2dbd",
+      "retained": 12
+    },
+    "libtizen_feedback.so": {
+      "exported": 68,
+      "map_sha256": "f477e7966fa0fe52ae47828f8fbe532b8fe172eaf56d15e6e3b18d202d034202",
+      "retained": 11
+    },
+    "libtizen_filesystem.so": {
+      "exported": 362,
+      "map_sha256": "f2a55412d16af90c431189a3260535bf5e6cefe0cb8b0b811b76b2d6bd95b15d",
+      "retained": 24
+    },
+    "libtizen_fmradio.so": {
+      "exported": 138,
+      "map_sha256": "9984149a4400dd07f0fa4819b572951fedfbacea4f3fa86cb333fa49f9aae7ad",
+      "retained": 9
+    },
+    "libtizen_inputdevice.so": {
+      "exported": 10,
+      "map_sha256": "74ea025cce905724e1eb12b325e07d75fd869136f898f2af3e393fe89657234e",
+      "retained": 3
+    },
+    "libtizen_iotcon.so": {
+      "exported": 585,
+      "map_sha256": "b57e715a989709c26cbe9b20df56d02dd911661b3da4afac241dd179591012da",
+      "retained": 14
+    },
+    "libtizen_keymanager.so": {
+      "exported": 117,
+      "map_sha256": "7e3f712b6328842fa9fc816f93debc531298cc5f18d314845d91ea146010a4dc",
+      "retained": 13
+    },
+    "libtizen_mediacontroller.so": {
+      "exported": 424,
+      "map_sha256": "afc24711ab7dcdcbdcc9d9ce1be3df9f03c60011750623faf298f1821b234e69",
+      "retained": 15
+    },
+    "libtizen_mediakey.so": {
+      "exported": 77,
+      "map_sha256": "f137c27f49811ef78756385ecf555570b33037c12d3f0750e9523ac2dac7f719",
+      "retained": 6
+    },
+    "libtizen_messageport.so": {
+      "exported": 119,
+      "map_sha256": "648b1291e68c18b24850ded15223650bc41a3d5590f7cfc96431312849500ce0",
+      "retained": 8
+    },
+    "libtizen_metadata.so": {
+      "exported": 114,
+      "map_sha256": "f137c27f49811ef78756385ecf555570b33037c12d3f0750e9523ac2dac7f719",
+      "retained": 6
+    },
+    "libtizen_ml.so": {
+      "exported": 577,
+      "map_sha256": "15397ae39dd992a553a7b853080c502f6242fadad7ed0a154edd2a8d1b1cd096",
+      "retained": 18
+    },
+    "libtizen_networkbearerselection.so": {
+      "exported": 253,
+      "map_sha256": "2a6e3233adcb32591398d919a44a29335c5b583eaf5881553d139f3987051461",
+      "retained": 8
+    },
+    "libtizen_package.so": {
+      "exported": 180,
+      "map_sha256": "b4ab3fa7fe1aa74d8e118e843e47b61ccc921d9c39b7145dc34280d4c7cee639",
+      "retained": 13
+    },
+    "libtizen_playerutil.so": {
+      "exported": 10,
+      "map_sha256": "74ea025cce905724e1eb12b325e07d75fd869136f898f2af3e393fe89657234e",
+      "retained": 3
+    },
+    "libtizen_power.so": {
+      "exported": 80,
+      "map_sha256": "f137c27f49811ef78756385ecf555570b33037c12d3f0750e9523ac2dac7f719",
+      "retained": 6
+    },
+    "libtizen_ppm.so": {
+      "exported": 125,
+      "map_sha256": "4ad30ed302902b778964aaa83f678e3c4f25be84a954003ced7a4bf4365d5d95",
+      "retained": 8
+    },
+    "libtizen_preference.so": {
+      "exported": 120,
+      "map_sha256": "3d69e54b5701b13ec927fba021fce2e886d63762dd4abb1190844f99c607398a",
+      "retained": 7
+    },
+    "libtizen_push.so": {
+      "exported": 81,
+      "map_sha256": "f137c27f49811ef78756385ecf555570b33037c12d3f0750e9523ac2dac7f719",
+      "retained": 6
+    },
+    "libtizen_rpcport.so": {
+      "exported": 312,
+      "map_sha256": "b86d02f6627851537ff28c16835a139c17ca5cadce1b23cc44c6f9cc05607d1e",
+      "retained": 12
+    },
+    "libtizen_secureelement.so": {
+      "exported": 75,
+      "map_sha256": "62e3b1baa21743615e96376b50e469e609f1e39adc587aa2a41c7091e17706ce",
+      "retained": 5
+    },
+    "libtizen_sensor.so": {
+      "exported": 188,
+      "map_sha256": "f477e7966fa0fe52ae47828f8fbe532b8fe172eaf56d15e6e3b18d202d034202",
+      "retained": 11
+    },
+    "libtizen_sound.so": {
+      "exported": 96,
+      "map_sha256": "2a6e3233adcb32591398d919a44a29335c5b583eaf5881553d139f3987051461",
+      "retained": 8
+    },
+    "libtizen_systeminfo.so": {
+      "exported": 436,
+      "map_sha256": "88c81926c078d8e2dd9ad353bc73b08ad053241dcea76c038a9d5a57dee49529",
+      "retained": 20
+    },
+    "libtizen_systemsetting.so": {
+      "exported": 86,
+      "map_sha256": "02b4c2fef0470066ed41c3e17b6b8ed99847596038b073e32dfcbe31203e61d9",
+      "retained": 10
+    },
+    "libtizen_time.so": {
+      "exported": 132,
+      "map_sha256": "4879148bab4e958f59d6f5fd7992312ad760ec991d87ebdbc4748691c0181aef",
+      "retained": 16
+    },
+    "libtizen_voicecontrol.so": {
+      "exported": 76,
+      "map_sha256": "f137c27f49811ef78756385ecf555570b33037c12d3f0750e9523ac2dac7f719",
+      "retained": 6
+    },
+    "libtizen_websetting.so": {
+      "exported": 10,
+      "map_sha256": "74ea025cce905724e1eb12b325e07d75fd869136f898f2af3e393fe89657234e",
+      "retained": 3
+    },
+    "libtizen_widgetservice.so": {
+      "exported": 162,
+      "map_sha256": "f137c27f49811ef78756385ecf555570b33037c12d3f0750e9523ac2dac7f719",
+      "retained": 6
+    }
+  }
+}

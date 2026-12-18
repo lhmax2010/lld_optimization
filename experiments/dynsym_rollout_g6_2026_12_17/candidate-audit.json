@@ -1,0 +1,39 @@
+{
+  "argv": {
+    "compile": {
+      "baseline": 606,
+      "candidate": 606,
+      "match": true
+    },
+    "link": {
+      "baseline": 184,
+      "candidate": 184,
+      "match": true
+    }
+  },
+  "build_log_sha256": "695d7e86a0bc78ac8c9006dbcf4eb0e1e869ae34bb64c33466d36c92ca68cd34",
+  "build_trace_sha256": "dc41c13472e54ab8787c1f62996524a0ba7bdea45c09e0b7cb17c090941d6929",
+  "controls_count": 6,
+  "controls_identical": 6,
+  "exit": 0,
+  "extra_version_queries": [
+    14,
+    14
+  ],
+  "installed_rpms": 637,
+  "linker_layer_coverage": {
+    "/emul//usr/bin/lld": true,
+    "/usr/bin/ld.lld": true
+  },
+  "modified_dso_count": 40,
+  "pass": true,
+  "requested_injection_pass": true,
+  "rpm_identity_pass": true,
+  "source_tarball_identical": true,
+  "tool_identity": {
+    "emul/usr/bin/clang-22": true,
+    "emul/usr/bin/lld": true,
+    "usr/bin/clang-22": true,
+    "usr/bin/lld": true
+  }
+}

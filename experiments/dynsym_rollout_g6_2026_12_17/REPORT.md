@@ -30,3 +30,24 @@ generated output are retained locally. The generated and packaged
 `6391fea94b3fe32fb2921134df711ca11250a82731c7126621a5dda769787193`.
 
 [Payload comparison](baseline-elf.csv) · [Execve and descriptor summary](baseline-summary.json)
+
+## Step 3. Scoped Candidate — PASS
+
+The Candidate built once with the original tarball and exactly the
+same 637 installed RPM identities and four Clang/LLD binary hashes.
+The spec alone adds a post-GYP edit matched against the 40 selected
+Ninja module edges. A dry run against a copy of the original generated
+graph found exactly 40 edges. Each leaf receives its own anonymous
+version map and `--undefined-version`. Maps include `XW_Initialize`,
+imports from the image and 46 Baseline build ELF, and the D-13
+non-function requirements.
+
+The actual execve audit matched 606 compile and 184 link-layer
+records per arm after removing only the two approved flags from
+the selected edges. Exact map scope is present at both the target
+and accelerated LLD layers. All six protected or other packaged
+ELF are byte-identical, including the five protected DSOs and
+`desc_gentool`.
+
+[Argv audit](candidate-audit.json) · [Control ELF](control-elf.csv) ·
+[Map identity](candidate-map-summary.json)
