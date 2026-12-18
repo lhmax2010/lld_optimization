@@ -279,3 +279,9 @@ Codex 夜间批次已推送到 `4820047`。PM 对照本地原始数据逐项复�
 - G-3（`79b4ffb` 到 `15ff9bc`）：`inference-engine-tflite` 的 Baseline 与快照 `20261214.135307` 已发布的 RPM 逐字节一致。Candidate 只差 map 参数。ELF −1,185,404 B（−14.38%），RPM −190,496 B（−8.37%），`.dynstr` −794,347 B。严格 ABI PASS，没有依赖变化。QEMU 中入口调用和两种共存加载顺序 PASS。
 - 推理两边都 FAIL：后端在偏移 0–3 检查 `TFL3`，而 FlatBuffer 的文件标识在偏移 4–7。这是组件已发布版本本身的缺陷，**由用户转给组件 owner**。
 - G-3b：两边都加同一个只用于测试的修复，重建 B'/C'，比较推理输出（三种加载场景）。
+
+### G-3b 审核：TFLite 后端判为有效；下发 G-4 nnfw 后端（2026-12-17）
+
+- G-3b（`389386d`、`724912b`、`7391ed3`）：两边都加同一个只用于测试的 `TFL3` 偏移修复（补丁 SHA `622d2374…068b`），B' 和 C' 之间只差 map。三种加载场景 × 两边 × 两次，共 12 次运行，输出张量全部一致，SHA `0912d02c…e412`（20,656 B）。**动态符号裁剪在 `inference-engine-tflite` 上判为有效**（主机构建 + QEMU）。
+- 组件缺陷：`src/inference_engine_tflite.cpp:139` 在偏移 0–3 检查 `TFL3`，依据 `flatbuffers/buffer.h:160–164`，文件标识应在偏移 4–7。**由用户转给组件 owner。**
+- G-4 见 `pm/CODEX_TASKS_2026-12-17_DYNSYM_G4.md`：nnfw 的 3 个后端插件（cpu、ruy、train），核心库和 SDK 库不动；验证用 nnfw API 在 QEMU 中跑推理。
