@@ -1,0 +1,65 @@
+{
+  "approved_flags": [
+    {
+      "exe": "/bin/armv7l-tizen-linux-gnueabi-clang++",
+      "kind": "link",
+      "maps": 1,
+      "output": "ext/nnstreamer/tensor_filter/libnnstreamer_filter_tensorflow2-lite.so",
+      "versions": 1
+    },
+    {
+      "exe": "/emul//usr/bin/clang-22",
+      "kind": "link",
+      "maps": 1,
+      "output": "ext/nnstreamer/tensor_filter/libnnstreamer_filter_tensorflow2-lite.so",
+      "versions": 1
+    },
+    {
+      "exe": "/usr/bin/ld.lld",
+      "kind": "link",
+      "maps": 1,
+      "output": "ext/nnstreamer/tensor_filter/libnnstreamer_filter_tensorflow2-lite.so",
+      "versions": 1
+    },
+    {
+      "exe": "/emul//usr/bin/lld",
+      "kind": "link",
+      "maps": 1,
+      "output": "ext/nnstreamer/tensor_filter/libnnstreamer_filter_tensorflow2-lite.so",
+      "versions": 1
+    }
+  ],
+  "argv": {
+    "compile": {
+      "baseline": 653,
+      "candidate": 653,
+      "equal": true
+    },
+    "link": {
+      "baseline": 524,
+      "candidate": 524,
+      "equal": true
+    }
+  },
+  "build_exit": 0,
+  "build_log_sha256": "c885997b5b908958dc174d2186762dad8a10152856acf98980a82c3feb9db8f3",
+  "controls": 103,
+  "filter_changed": true,
+  "identical_controls": 103,
+  "installed_count": 345,
+  "pass": true,
+  "rpm_identity_pass": true,
+  "scope_pass": true,
+  "source_identity": {
+    "nnstreamer-2.7.0.tar": true,
+    "nnstreamer.manifest": true
+  },
+  "tool_identity": {
+    "emul/usr/bin/clang-22": true,
+    "emul/usr/bin/lld": true,
+    "usr/bin/clang-22": true,
+    "usr/bin/lld": true
+  },
+  "tool_queries_equal": true,
+  "trace_sha256": "e06325e0d49c0849b044dbcc6ee35e30ae1e46e6b8fcdd8839e15c68b99cbfbe"
+}

@@ -1,0 +1,23 @@
+{
+  "candidate_spec_sha256": "de57a4ca8f9b320282be54b74e6441c70891c0a8427b388cd4f861a93c4925a6",
+  "filter_sha256": "8f455e2d13345e804cffacff489742c946ea83869b7d8daee472dec121432dbd",
+  "hidden": 7365,
+  "image_elf_inputs": 2837,
+  "kept": 1856,
+  "map_sha256": "e1e74a02ed82969f3c4391f064fe4df69ede1c5ad76cefc573ced2f4b8476c7a",
+  "ninja_preflight_changed_edges": 1,
+  "optional_hooks": [],
+  "original_spec_sha256": "b937caedb4d0f1f08e755e534a81a750abae6fd9a7133813bd404c2e87277852",
+  "overlap_tensorflow_archive": 9137,
+  "package_elf_inputs": 458,
+  "reasons": {
+    "D11_PACKAGE_IMPORT": 9,
+    "D13_FROZEN_TENSORFLOW2_LITE_ARCHIVE": 882,
+    "D13_IMAGE_DSO": 474,
+    "D13_INFERENCE_ENGINE_TFLITE": 879,
+    "D13_OTHER_NNSTREAMER_ELF": 6,
+    "D2_C_LINKAGE": 946,
+    "D2_IMAGE_IMPORT": 39
+  },
+  "tensorflow_archive_sha256": "9752b1e5b1f0ea7dfd0c590861933ac266a62e4a6641f04bb293c27a21737038"
+}

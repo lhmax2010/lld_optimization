@@ -15,3 +15,13 @@ Unified `20261214.135307` 的 build.xml 指向 Base `20261214.053108`。按 G-8 
 本地构建与公开快照的 **29/29 非调试 RPM** 包名集合一致，**104/104 ELF** 逐字节一致，覆盖测试 RPM 的 ELF。filter 最终链接各有一次 target `/usr/bin/ld.lld` 和 accelerator `/emul//usr/bin/lld` execve。Meson 识别 Clang/LLD 22.1.8。目标 LLD SHA 为 `f31dd87b1262de96c418cb6cbfb1459279312d59afd79c25af454224044b4342`，加速 LLD SHA 为 `95c7d1dad5a48978671416e329a63ba3140a40818f8cfa30394319c0667d2792`。目标与加速 Clang 的哈希也已记录。
 
 [ELF 对照](baseline-elf.csv) · [工具链与构建摘要](baseline-summary.json)
+
+## 3. Candidate 单变量审计 — PASS
+
+Candidate 构建一次，退出 0。原始 tar 和 manifest、345 个已安装包及四个 Clang/LLD 二进制哈希均一致。spec 在 Meson 生成 Ninja 后仅给 TFLite filter 的那条 `cpp_LINKER` 边增加匿名 map 和 `--undefined-version`。两个参数在 target/accelerator 的 Clang 和 LLD 四层均各出现一次，其输出均为该 filter。
+
+653 条编译和 524 条链接记录做多重集逐 token 对比。只归一化 Meson 与 Clang 配置探针已确认的随机临时目录/文件名，并从唯一批准链接的四层 argv 中剔除这两个新增参数。其余 token 一致，其他 **103/103 ELF** 字节完全一致。
+
+白名单保留 **1,856** 个名字，拟隐藏 **7,365** 个。按 2,837 个镜像 ELF 和 458 个原构建 ARM ELF（包括测试）登记导入、公共 C 名及 D-13 非函数同名定义，显式覆盖镜像 `libinference-engine-tflite.so`。冻结依赖实际提供 `libtensorflow2-lite.a`，将其非函数同名定义也纳入保护；原 filter 中两个可选 GModule hook 都缺省。
+
+[spec diff](nnstreamer-spec.diff) · [白名单](filter-allowlist.csv) · [map 摘要](map-summary.json) · [argv 审计](candidate-audit.json) · [对照 ELF](control-elf.csv)
