@@ -327,3 +327,13 @@ Bluetooth RTLD_NOW fail on both arms is a pre-existing component defect (picojso
 `is<long>/get<long>` never defined; lazy JUMP_SLOT) → owner item.
 Dynsym valid on 4 packages. G-7 = read-only image-wide inventory of dlopen-only plugin
 DSOs to choose the next batch (remaining G-2 top-10 are SDK/prebuilt).
+
+### 2026-12-17 G-7 accepted as ranking; G-8 preflight of 3 packages
+
+G-7 (`c5b4c84`): strict admission 0/0 because Tizen-LLD provenance can't be proven
+read-only (PM spec flaw) → provenance moves to each Baseline gate as in G-6.
+≥50 KB candidates: 6 packages, proxy 1,742,071 B (nnstreamer 1,009,539; openusd SDK
+deferred; eventsystem 194,500; singleo skipped, loader unknown; dali3-extension 99,210).
+G-8 = read-only preflight of nnstreamer, eventsystem, dali3-extension Web Engine plugin.
+Plan: dynsym potential is now small; close the rollout after G-8/G-9 builds and write
+the method summary (whitelist rules D-2/D-11/D-13, Baseline==published rule, gates).
