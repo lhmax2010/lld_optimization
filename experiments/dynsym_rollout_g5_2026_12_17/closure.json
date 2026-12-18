@@ -1,0 +1,76 @@
+{
+  "coverage": "sha-checked image literal screen and published-source Crosswalk call sites",
+  "expected_loaders_with_literal": [
+    "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so",
+    "/usr/lib/tizen-extensions-crosswalk/libnode-runtime.so",
+    "/usr/share/chromium-efl/lib/libchromium-impl.so"
+  ],
+  "image_xw_loader_literals": [
+    {
+      "path": "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so",
+      "sha256": "82fc3cd6ba1f7b2dbf40b35fba072b61a4a6734039dc1f663ae5fd5121aec391",
+      "source": "platform/upstream/lightweight-web-engine#d3b1e22a50d4d20af5f4f72ff6de1b9bff980dce"
+    },
+    {
+      "path": "/usr/lib/tizen-extensions-crosswalk/libnode-runtime.so",
+      "sha256": "d4bad36100e8095ab8dad21eaf2e86f987937dea6ea10fe9a90759a56f4f7326",
+      "source": "platform/framework/web/chromium-efl#ddd1009452ea79f932dc850582fdaa3e9980effb"
+    },
+    {
+      "path": "/usr/share/chromium-efl/lib/libchromium-impl.so",
+      "sha256": "a9bfe6fd60e1fa695904a22fef8fa02f9e79983424f08a715098926f3563b1ad",
+      "source": "platform/framework/web/chromium-efl#ddd1009452ea79f932dc850582fdaa3e9980effb"
+    }
+  ],
+  "lookup_names": [
+    "XW_Initialize"
+  ],
+  "names_status": "PASS",
+  "other_loader_literal_candidates": [],
+  "source_lookup_sites": {
+    "chromium": {
+      "file": "tizen_src/chromium_impl/components/xwalk_extensions/browser/xwalk_extension.cc",
+      "lookup": [
+        {
+          "handle": "handle_",
+          "line": 472,
+          "name": "XW_Initialize"
+        }
+      ],
+      "source_sha256": "3a1407ad8c46a1377e868832a2aa9027b2cbde61251763d1950923fe817ed87e"
+    },
+    "desc_gentool": {
+      "file": "src/tool/desc_gentool.cc",
+      "lookup": [
+        {
+          "handle": "handle",
+          "line": 198,
+          "name": "XW_Initialize"
+        }
+      ],
+      "source_sha256": "9b54535a37a6db3fcd65d75a19b96283cb068677d50a7980b06c540350e33eb2"
+    },
+    "lwe": {
+      "file": "third_party/deviceapi/src/Extension.cpp",
+      "lookup": [
+        {
+          "handle": "handle_",
+          "line": 95,
+          "name": "XW_Initialize"
+        }
+      ],
+      "source_sha256": "da43ad96c656058bf3918eed7d213e207452f78535574064a36033ce64ed63d2"
+    },
+    "wrt_node": {
+      "file": "wrt/src/service/node/xwalk_extension_node.cc",
+      "lookup": [
+        {
+          "handle": "lib_handle_",
+          "line": 560,
+          "name": "XW_Initialize"
+        }
+      ],
+      "source_sha256": "48b402353a4aa1f851895561dd686243efb2a550f0e12bf2a3d24732a8f022a6"
+    }
+  }
+}

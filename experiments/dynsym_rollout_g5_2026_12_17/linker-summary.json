@@ -1,0 +1,18 @@
+{
+  "build_log_sha256": "1f39542cfc8348fc571f3039cc4739fff34ee1bf99c76f4b1c7706c9d12d1a5e",
+  "debug_build_ids": 0,
+  "debug_crc_pairs": 45,
+  "elfs": 45,
+  "exact_linker_execve": "NOT_PUBLISHED",
+  "image_sha_matches": 45,
+  "package_provenance_count": 45,
+  "published_link_actions": 45,
+  "runtime_build_ids": 0,
+  "toolchain_dependency_records": [
+    "[   18s] [94/637] keeping clang-accel-x86_64-armv7l-0.4-1.2",
+    "[   18s] [160/637] keeping libllvm-22.1.8-1.7",
+    "[   18s] [324/637] keeping llvm-22.1.8-1.7",
+    "[   18s] [331/637] keeping clang-22.1.8-1.7"
+  ],
+  "vendor_or_other_marker": 0
+}

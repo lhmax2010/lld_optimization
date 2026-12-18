@@ -1,0 +1,4 @@
+repo,name,epoch,version,release,arch,sha256,url,verified
+base,clang,0,22.1.8,1.7,armv7l,2f7fdc0f9cb51c9b40d8df1a521c1d2bc42edafe8ba4b0f9dc917d056d3556f3,https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/armv7l/clang-22.1.8-1.7.armv7l.rpm,PASS
+base,clang-accel-x86_64-armv7l,0,0.4,1.2,armv7l,7b2c0cda2fd56b89cfaf00a55f67fb431a9549cac08e381bbbb8699df6a1591b,https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/armv7l/clang-accel-x86_64-armv7l-0.4-1.2.armv7l.rpm,PASS
+base,llvm,0,22.1.8,1.7,armv7l,1a9ecd8d130798d1dd8ca54d71127682a0ed7ac495d28e8ecfc2af3a949111ad,https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/armv7l/llvm-22.1.8-1.7.armv7l.rpm,PASS
