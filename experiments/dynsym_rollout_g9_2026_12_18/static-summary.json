@@ -1,0 +1,73 @@
+{
+  "abi": {
+    "PT_LOAD_permissions": true,
+    "bind_now": true,
+    "kept_exports_exact": true,
+    "needed": true,
+    "no_new_strong_undefined": true,
+    "relro": true,
+    "rpm--provides": true,
+    "rpm--requires": true,
+    "runpath": true,
+    "soname": true,
+    "stack": true,
+    "textrel": true,
+    "version": true
+  },
+  "added_strong_undefined": [],
+  "constructor_pass": true,
+  "removed_strong_undefined": [
+    [
+      "_ZNSt17bad_function_callD1Ev",
+      "GLIBCXX_3.4.15"
+    ],
+    [
+      "_ZTISt17bad_function_call",
+      "GLIBCXX_3.4.15"
+    ],
+    [
+      "_ZTVSt17bad_function_call",
+      "GLIBCXX_3.4.15"
+    ]
+  ],
+  "sides": {
+    "baseline": {
+      "exports": 9221,
+      "init_array": {
+        "constructor_slots": [
+          {
+            "relocation": "R_ARM_ABS32",
+            "slot": 1
+          }
+        ],
+        "entry_count": 4
+      },
+      "missing_dt_needed": [],
+      "reachable_providers": 41,
+      "resolved": 367,
+      "sha256": "8f455e2d13345e804cffacff489742c946ea83869b7d8daee472dec121432dbd",
+      "strong_imports": 367,
+      "unresolved": []
+    },
+    "candidate": {
+      "exports": 1856,
+      "init_array": {
+        "constructor_slots": [
+          {
+            "relocation": "R_ARM_ABS32",
+            "slot": 1
+          }
+        ],
+        "entry_count": 4
+      },
+      "missing_dt_needed": [],
+      "reachable_providers": 41,
+      "resolved": 364,
+      "sha256": "6f54b6c93406a2980ad75421f881151c0348220fbe1b527bcd459ecbe2dcd1c4",
+      "strong_imports": 364,
+      "unresolved": []
+    }
+  },
+  "strict_abi_pass": true,
+  "strong_resolution_pass": true
+}

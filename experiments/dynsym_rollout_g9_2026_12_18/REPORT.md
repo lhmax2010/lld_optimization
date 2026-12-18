@@ -25,3 +25,19 @@ Candidate 构建一次，退出 0。原始 tar 和 manifest、345 个已安装�
 白名单保留 **1,856** 个名字，拟隐藏 **7,365** 个。按 2,837 个镜像 ELF 和 458 个原构建 ARM ELF（包括测试）登记导入、公共 C 名及 D-13 非函数同名定义，显式覆盖镜像 `libinference-engine-tflite.so`。冻结依赖实际提供 `libtensorflow2-lite.a`，将其非函数同名定义也纳入保护；原 filter 中两个可选 GModule hook 都缺省。
 
 [spec diff](nnstreamer-spec.diff) · [白名单](filter-allowlist.csv) · [map 摘要](map-summary.json) · [argv 审计](candidate-audit.json) · [对照 ELF](control-elf.csv)
+
+## 4. 静态检查 — PASS
+
+| 指标 | Baseline B | Candidate B | 差值 B |
+|---|---:|---:|---:|
+| filter ELF | 8,243,264 | 7,060,964 | −1,182,300 |
+| .dynsym | 153,488 | 35,600 | −117,888 |
+| .dynstr | 902,784 | 112,409 | −790,375 |
+| .gnu.hash | 62,504 | 13,392 | −49,112 |
+| .text | 6,305,668 | 6,233,952 | −71,716 |
+| .rodata | 278,452 | 278,452 | 0 |
+| filter 运行时 RPM | 2,277,252 | 2,086,564 | −190,688 |
+
+ELF 减少 **14.34%**，运行时 RPM 减少 **8.37%**。严格 ABI PASS，含 SONAME、顺序一致的 DT_NEEDED、版本需求、RUNPATH、RPM Requires/Provides、受保留导出及硬化属性。Candidate 去除三个 `std::bad_function_call` 的 GLIBCXX_3.4.15 强导入，没有新增强导入；Baseline **367/367**、Candidate **364/364** 均在各自 DT_NEEDED 闭包解析。两边 `.init_array` 均为 **4** 项，索引 1 的 `R_ARM_ABS32` 仍指向 `init_filter_tflite`。尺寸为静态文件数据。
+
+[字节明细](size-ab.csv) · [ABI、构造器和版本化解析](static-summary.json)
