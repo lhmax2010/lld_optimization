@@ -1,0 +1,40 @@
+{
+  "in_scope_reference_elf": {
+    "nnfw-1.28.0-1/usr/lib/libneuralnetworks.so": {
+      "bytes": 135316,
+      "sha256": "0445d5511d95db735acb920d36de6a6bd5a380552edd54ab61486c82f56f92d4"
+    },
+    "nnfw-1.28.0-1/usr/lib/libnnfw-dev.so": {
+      "bytes": 111028,
+      "sha256": "8b18d7eb5510dabe9a978fcd5c9090cab09144bf9ffe5be20fc14f4783a7a01e"
+    },
+    "nnfw-1.28.0-1/usr/lib/libonert_core.so": {
+      "bytes": 2549568,
+      "sha256": "177cedc7d73c5c18a24540723c8a176cc19b8eed8045b3f3dad64e2d3ed1a7c8"
+    },
+    "nnfw-1.28.0-1/usr/lib/nnfw/backend/libbackend_cpu.so": {
+      "bytes": 1859620,
+      "sha256": "4e5927f8d196713c8f5d73ea0d892dfee36d05d0574f4bf081c47569a1676067"
+    },
+    "nnfw-1.28.0-1/usr/lib/nnfw/backend/libbackend_ruy.so": {
+      "bytes": 121580,
+      "sha256": "116a6d7bc0ada55a4ccd69ccd2fa34701cbdad84d9b839683408d7260826deaf"
+    },
+    "nnfw-1.28.0-1/usr/lib/nnfw/backend/libbackend_train.so": {
+      "bytes": 1763864,
+      "sha256": "e3a726246528908afd4371ce36ba54aa41a427cc17bface43d62aa6a1539c914"
+    },
+    "nnfw-minimal-app-1.28.0-1/usr/bin/onert-minimal-app": {
+      "bytes": 5924,
+      "sha256": "9d73544dd345042e6f5d110311b3a7d2be2a04aed6904d160ee75016a83941b9"
+    }
+  },
+  "new_dependency_rpms": 0,
+  "new_reference_binary_rpms": 4,
+  "project_config_sha256": "4f9f17e1e3aa7d97b4018c7925491502882c3c1b767735e7b8bb3df1b9d4d489",
+  "repomd_from": "G-3 ca1ffeb",
+  "reused_by_repo": {
+    "base": 117
+  },
+  "reused_dependencies": 117
+}

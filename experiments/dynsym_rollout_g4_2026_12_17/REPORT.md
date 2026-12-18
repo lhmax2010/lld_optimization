@@ -33,3 +33,19 @@ recipes or the release spec. Baseline execve will provide a separate
 check of effective inputs.
 
 [Closure summary](closure.json) · [Image dependency edges](image-link-edges.csv)
+
+## Step 2. Frozen inputs — PASS
+
+The G-3 pair, Unified `20261214.135307` and Base `20261214.053108`,
+resolves all 117 nnfw build dependencies from the existing local
+cache. The local solver and saved public-metadata solver returned the
+same package identities. All 117 local RPM hashes were verified against
+the frozen ledger. **Zero additional dependency RPMs** were needed.
+One SRPM and four published binary RPMs were downloaded for the source
+and admission references. Those references contain seven runtime ELF,
+including the minimal application. The unmodified G-3 project config
+and isolated GBS entry will be used. Package workers are set to one
+and compile jobs are capped at four in both arms.
+
+[Input ledger](build-inputs.csv) · [Reference URLs and SHA](rpm-requests.tsv) ·
+[Published ELF identities](freeze-summary.json)

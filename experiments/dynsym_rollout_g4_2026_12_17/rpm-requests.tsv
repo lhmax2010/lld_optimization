@@ -1,0 +1,6 @@
+item	url	http	sha256
+nnfw-1.28.0-1.src.rpm	https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/nnfw-1.28.0-1.src.rpm	200	b3671d633afc2803a265f6d260c28ef60aa9a1627ec134b016bee3b8337a79bf
+nnfw-1.28.0-1.armv7l.rpm	https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/armv7l/nnfw-1.28.0-1.armv7l.rpm	200	d4da58e1c70e3faa5740f92d6c10ce3f0567e98d2eff167c9b418790b3aaa32e
+nnfw-minimal-app-1.28.0-1.armv7l.rpm	https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/armv7l/nnfw-minimal-app-1.28.0-1.armv7l.rpm	200	198d2f6f8b009467ce0847ef7f8983a8d608f81903dbfaa6c69916a152446e8d
+nnfw-devel-1.28.0-1.armv7l.rpm	https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/armv7l/nnfw-devel-1.28.0-1.armv7l.rpm	200	b58afa11a7e5fe52053bc1c41e8fd9f293eb0920acf6abdb8f5ada14ceb35c9d
+nnfw-plugin-devel-1.28.0-1.armv7l.rpm	https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/armv7l/nnfw-plugin-devel-1.28.0-1.armv7l.rpm	200	d0e9d07a1a93837a80a2a78d7acce00b231073e192f0f8a578971d8c2b871a6a
