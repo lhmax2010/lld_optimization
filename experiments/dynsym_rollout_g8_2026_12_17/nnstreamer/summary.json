@@ -1,0 +1,23 @@
+{
+  "nevr_vcs_dso_matches": 19,
+  "solver_selected": 345,
+  "missing": [],
+  "edgetpu_provider_arches": [
+    "aarch64",
+    "x86_64"
+  ],
+  "spec_warnings": [
+    "Warning: spec file parser line 230: can't expand %(...)"
+  ],
+  "graph": {
+    "LEAF": 17,
+    "HELPER_PROTECTED": 1,
+    "DT_NEEDED_PROVIDER": 1
+  },
+  "classification": {
+    "GSTREAMER_PLUGIN": 2,
+    "OTHER_SHARED_HELPER": 1,
+    "CONSTRUCTOR_SUBPLUGIN": 16
+  },
+  "leaf_proxy_bytes": 954594
+}

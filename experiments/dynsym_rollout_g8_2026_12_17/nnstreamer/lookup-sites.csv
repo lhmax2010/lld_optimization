@@ -1,0 +1,15 @@
+source,file,line,api,literal
+nnstreamer-2.7.0-0,ext/nnstreamer/extra/nnstreamer_grpc_common.cc,57,g_module_symbol,
+nnstreamer-2.7.0-0,ext/nnstreamer/tensor_filter/tensor_filter_qnn.cc,262,g_module_symbol,QnnInterface_getProviders
+nnstreamer-2.7.0-0,ext/nnstreamer/tensor_filter/tensor_filter_qnn.cc,311,g_module_symbol,QnnModel_composeGraphs
+nnstreamer-2.7.0-0,ext/nnstreamer/tensor_filter/tensor_filter_qnn.cc,400,g_module_symbol,QnnModel_freeGraphsInfo
+nnstreamer-2.7.0-0,ext/nnstreamer/tensor_filter/vivante/tensor_filter_vivante.c,96,dlsym,
+nnstreamer-2.7.0-0,gst/nnstreamer/tensor_filter/tensor_filter_custom.c,104,g_module_symbol,NNStreamer_custom
+nnstreamer-2.7.0-0,tools/development/confchk/confchk.c,44,dlsym,nnsconf_dump
+nnstreamer-2.7.0-0,tools/development/confchk/confchk.c,51,dlsym,nnsconf_subplugin_dump
+gstreamer-1.24.11-42,subprojects/gstreamer/gst/gst.c,635,g_module_symbol,gst_init_static_plugins
+gstreamer-1.24.11-42,subprojects/gstreamer/gst/gstandroid.c,45,g_module_symbol,signal
+gstreamer-1.24.11-42,subprojects/gstreamer/gst/gstandroid.c,50,g_module_symbol,bsd_signal
+gstreamer-1.24.11-42,subprojects/gstreamer/gst/gstinfo.c,3319,g_module_symbol,
+gstreamer-1.24.11-42,subprojects/gstreamer/gst/gstplugin.c,898,g_module_symbol,
+gstreamer-1.24.11-42,subprojects/gstreamer/gst/gstplugin.c,906,g_module_symbol,gst_plugin_desc

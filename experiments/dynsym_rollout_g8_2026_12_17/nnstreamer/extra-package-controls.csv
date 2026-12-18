@@ -1,0 +1,6 @@
+path,decision,image_dt_needed_users
+/usr/lib/gstreamer-1.0/libnnstreamer.so,HAS_DT_NEEDED,20
+/usr/lib/libnnstreamer-converter-util.so,HAS_DT_NEEDED,3
+/usr/lib/libnnstreamer-decoder-util.so,HAS_DT_NEEDED,10
+/usr/lib/libnnstreamer-single.so,HAS_DT_NEEDED,26
+/usr/lib/libnnstreamer_protobuf.so,HAS_DT_NEEDED,2

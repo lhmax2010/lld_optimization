@@ -1,0 +1,5 @@
+name,url,sha256
+nnstreamer-2.7.0-0.src.rpm,https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/nnstreamer-2.7.0-0.src.rpm,9a73447933a772d2640581d7b6fb0f50fef3e7a0f4208d1b75a13e017ff4c665
+gstreamer-1.24.11-42.src.rpm,https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/gstreamer-1.24.11-42.src.rpm,a933ec42a690ad0db5ff8ea4ef3ca59fbf6d284a8515c8283cbb5791dc3efc21
+nnstreamer-unittests-2.7.0-0.armv7l.rpm,https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/armv7l/nnstreamer-unittests-2.7.0-0.armv7l.rpm,3d2307bac67afe6cc5977a804b1900ed8691c6f4713db4c639c348aef3a6af84
+nnstreamer-tensorflow2-lite-2.7.0-0.armv7l.rpm,https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/armv7l/nnstreamer-tensorflow2-lite-2.7.0-0.armv7l.rpm,98cd72f61d21e1e79788d3a4b6af156e04a15d23db7fc1f8d1b0c025b8b66b52
