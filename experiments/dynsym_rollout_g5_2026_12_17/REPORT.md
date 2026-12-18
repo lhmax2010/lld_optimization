@@ -86,3 +86,39 @@ ELF/RPM deltas require a controlled build.
 [Graph and image users](dso-graph.csv) ·
 [Protected-provider imports](protected-provider-imports.csv) ·
 [Per-DSO static estimate](estimate.csv) · [40 eligible targets](leaf-targets.txt)
+
+## Steps 6–7. Baseline feasibility and decision
+
+**Input feasibility PASS.** Live Unified
+`tizen-unified-toolchain_20261214.135307` pairs with
+`tizen-base-toolchain_20261214.053108` according to the downloaded,
+SHA-checked `build.xml`. Both package repository metadata endpoints
+responded and the Unified SRPM and released RPM matched their
+published hashes. The pair has `webapi-plugins-2.92-0` at the image's
+source VCS. The saved matched metadata resolves the original spec
+with OBS `expanddeps` for ARMv7l. The SRPM metadata records 78 direct
+requirements. The combined Base and Unified repositories resolve the
+637-package build closure with **zero missing providers**. All 637
+resolver NVRs match the public build log's initial package list. The
+resolver's line-440 shell macro warning concerns `%build`. The public
+run independently shows `-Dclang=1` and the ARM common profile.
+
+**Baseline byte equality NOT_TESTED.** Same SRPM, project config and
+dependency versions make a reproduction plausible. Retain the actual
+snapshot config and RPM content hashes, Clang and LLD binaries,
+profile/feature macros, accelerator, and build tool. The published
+recipe used `ninja -j8` and generated module metadata with
+`desc_gentool`. Generated inputs, exact tool execution and strip or
+debuglink handling can still cause byte drift. Require an unmodified
+Baseline to match all the published ELF SHA values before starting
+any Candidate. A mismatch stops the A/B.
+
+**Decision: BUILD in a subsequent experiment, limited to the
+[40 leaf modules](leaf-targets.txt).** Keep the two DT_NEEDED providers
+and the three additional global preloads out of the maps. Archive the
+Baseline's build-time consumer argv and confirm that the fixed entry
+point rule covers the generated metadata tool. Any failed linker,
+provider, generated-edge or byte-identity check stops the Candidate.
+No package was built, relinked or run in this preflight.
+
+[Dependency result](baseline-admission.json) · [637 public inputs](baseline-dependencies.csv)

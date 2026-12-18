@@ -1,0 +1,16 @@
+{
+  "base": "tizen-base-toolchain_20261214.053108",
+  "baseline_exact_bytes": "NOT_TESTED",
+  "build_xml_sha256": "0c29872bbc0dfc69af82947aa5958e5a94217fb050e9982a33402a864e8b6ea5",
+  "metadata_solver_selected": 637,
+  "missing_provider_diagnostics": [],
+  "published_log_nevr_matches": 637,
+  "solver_warnings": [
+    "Warning: spec file parser line 440: can't expand %(...)"
+  ],
+  "source_metadata_sha256": "afe2facf86923e9b7ba9954d4c97147075605c41924d53e38679e4ca69131f9e",
+  "source_nevr": "webapi-plugins-2.92-0",
+  "source_requires_count": 78,
+  "source_vcs": "platform/core/api/webapi-plugins#b1ba483c08d7203ebdbf4f5fc898c9554febd420",
+  "unified": "tizen-unified-toolchain_20261214.135307"
+}
