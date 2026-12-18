@@ -337,3 +337,11 @@ deferred; eventsystem 194,500; singleo skipped, loader unknown; dali3-extension 
 G-8 = read-only preflight of nnstreamer, eventsystem, dali3-extension Web Engine plugin.
 Plan: dynsym potential is now small; close the rollout after G-8/G-9 builds and write
 the method summary (whitelist rules D-2/D-11/D-13, Baseline==published rule, gates).
+
+### 2026-12-18 G-8 accepted; G-9 nnstreamer TFLite filter A/B (last build)
+
+G-8: nnstreamer BUILD for one leaf (TFLite2 filter, proxy 937,594 B; constructor-
+registered subplugin opened BIND_LOCAL; 0 missing providers; edgetpu off on ARMv7l;
+in-package unittests usable). eventsystem NOT_BUILD (0 B), dali3-extension NOT_BUILD
+(61 KB, no device-free test). G-9 = A/B on the filter with Baseline==published +
+unittests pass-set equality under QEMU. Rollout closes after G-9; then method summary.
