@@ -68,3 +68,36 @@ PM 已核对 `g3b-inference-trials.csv`：12 次运行全部得到同一个输�
 - 只允许从上述两个公开快照只读下载所需的 RPM 和元数据，从公开 Git 或 SRPM 只读获取源码；记录全部 URL 和 SHA。
 - 不连接设备；不启动 QuickBuild；不提交 Gerrit 或上游；不上传任何内容；不读写 Orderfile 的目录和锁。
 - 不修改 HQ 汇报、周报、矩阵和研究总结。
+
+---
+
+## PM audit of G-4 (2026-12-17) and G-4b
+
+Audited against `size-ab.csv`, `baseline-elf-admission.csv`, `candidate-audit.json`,
+`static-verification.json`, `qemu-verification.json` (commit `eff7d5b`).
+
+- Accepted: closure (2 dlsym names), Baseline 7/7 byte-identical to published RPM,
+  single-variable argv (only 3 backend links changed), sizes
+  (three backends ELF 3,745,064 → 2,240,336 B, −1,504,728 B, −40.18%;
+  runtime RPM 1,348,948 → 1,241,716 B, −107,232 B, −7.95%), strict ABI,
+  strong-undefined resolution 197/197, 117/117, 196/196, factories global.
+- Weakness (PM spec allowed it): CPU/ruy inference used all-zero input on a single
+  Conv2D model, so the output is bias-only; CPU and ruy produced the same SHA
+  `fa72f470…`. This proves load/bind/prepare/execute, not kernel data paths.
+- Train: the only shipped example is rejected by the component
+  (`TrainInfoLoader.cc:73–75`, `sparse_categorical_crossentropy`); factory runtime
+  NOT_TESTED. Build ships no nnfw test binaries.
+
+### G-4b (no rebuild; reuse G-4 Baseline/Candidate RPMs and QEMU 8.2.2)
+
+1. CPU and ruy: rerun the same model with a fixed-seed non-zero input
+   (e.g. seed 20261217, uniform floats in [-1,1], input bytes SHA recorded).
+   Gate: the output SHA differs from the zero-input SHA; Baseline == Candidate
+   byte-identical per backend; 2 repeats each. CPU vs ruy may differ; record only.
+2. Train backend factory: a probe that `dlopen("/usr/lib/nnfw/backend/libbackend_train.so",
+   RTLD_NOW|RTLD_LOCAL)` (after loading `libonert_core` as the runtime does), then
+   `dlsym` both factory names, calls `onert_backend_create()` and
+   `onert_backend_destroy()` once. Both arms, 2 repeats. RTLD_NOW proves the 44
+   imports from `libbackend_cpu.so` resolve at runtime. Training step stays BLOCKED
+   (component limitation); do not write or modify models.
+3. Output: append `g4b-*` files and a G-4b section in `REPORT.md`; one commit.

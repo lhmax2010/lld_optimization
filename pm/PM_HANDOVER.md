@@ -285,3 +285,13 @@ Codex 夜间批次已推送到 `4820047`。PM 对照本地原始数据逐项复�
 - G-3b（`389386d`、`724912b`、`7391ed3`）：两边都加同一个只用于测试的 `TFL3` 偏移修复（补丁 SHA `622d2374…068b`），B' 和 C' 之间只差 map。三种加载场景 × 两边 × 两次，共 12 次运行，输出张量全部一致，SHA `0912d02c…e412`（20,656 B）。**动态符号裁剪在 `inference-engine-tflite` 上判为有效**（主机构建 + QEMU）。
 - 组件缺陷：`src/inference_engine_tflite.cpp:139` 在偏移 0–3 检查 `TFL3`，依据 `flatbuffers/buffer.h:160–164`，文件标识应在偏移 4–7。**由用户转给组件 owner。**
 - G-4 见 `pm/CODEX_TASKS_2026-12-17_DYNSYM_G4.md`：nnfw 的 3 个后端插件（cpu、ruy、train），核心库和 SDK 库不动；验证用 nnfw API 在 QEMU 中跑推理。
+
+### 2026-12-17 G-4 audit (nnfw backends)
+
+G-4 accepted for size/ABI/load: three dlopen'd backends ELF −1,504,728 B (−40.18%),
+runtime RPM −107,232 B (−7.95%), Baseline 7/7 identical to published RPM, argv
+single-variable, strict ABI PASS. Inference used zero input (bias-only output) →
+issued G-4b (fixed-seed input + train factory dlopen RTLD_NOW probe, no rebuild).
+Train step blocked by component (`TrainInfoLoader.cc:73–75`, unsupported loss in
+the only example) — owner item, not ours. Dynsym now holds on 3 packages
+(gRPC, TFLite backend, nnfw backends) pending G-4b.
