@@ -273,3 +273,9 @@ Codex 夜间批次已推送到 `4820047`。PM 对照本地原始数据逐项复�
 - **PM 决定改变 Baseline 规则：** A/B 改为对齐"同一个现存快照已发布的 RPM"，不再要求与镜像一致。镜像对应的快照已滚动下架，无法复现；门槛本身不放宽。新快照的输入下载后立即冻结到本地仓库。
 - G-3 见 `pm/CODEX_TASKS_2026-12-17_DYNSYM_G3.md`：用源码确认 `dlsym` 闭包 → 冻结 `tizen-unified-toolchain_20261214.135307` 的输入 → Baseline 构建（必须与已发布 RPM 一致）→ Candidate 构建 → 体积、ABI、符号解析、QEMU（`dlopen` 入口、与 NNStreamer TFLite 共存加载）。
 - OpenUSD（公开 SDK，19 个导入者）留到以后；vc-engine 和 stt-engine 可能是预编译库，排除。
+
+### G-3 审核：第二个包的体积结果有效；下发 G-3b（2026-12-17）
+
+- G-3（`79b4ffb` 到 `15ff9bc`）：`inference-engine-tflite` 的 Baseline 与快照 `20261214.135307` 已发布的 RPM 逐字节一致。Candidate 只差 map 参数。ELF −1,185,404 B（−14.38%），RPM −190,496 B（−8.37%），`.dynstr` −794,347 B。严格 ABI PASS，没有依赖变化。QEMU 中入口调用和两种共存加载顺序 PASS。
+- 推理两边都 FAIL：后端在偏移 0–3 检查 `TFL3`，而 FlatBuffer 的文件标识在偏移 4–7。这是组件已发布版本本身的缺陷，**由用户转给组件 owner**。
+- G-3b：两边都加同一个只用于测试的修复，重建 B'/C'，比较推理输出（三种加载场景）。
