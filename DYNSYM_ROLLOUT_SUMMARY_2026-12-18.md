@@ -63,7 +63,7 @@ D-13 来自 gRPC 的教训：两个 DSO 各自隐藏了同一个静态对象及�
 
 ## 6. 后续线索
 
-- `libinference-engine-tflite.so` 与 `libnnstreamer_filter_tensorflow2-lite.so` 各约 8.2 MB，各自静态嵌入一份 TensorFlow Lite（`.text` 各约 6.3 MB）。两份副本合并为共享运行库的收益可能大于本次 dynsym 推广，需要先做只读核查（来源、版本是否一致、是否有共享库包）。
+- `libinference-engine-tflite.so` 与 `libnnstreamer_filter_tensorflow2-lite.so` 各约 8.2 MB，各自静态嵌入一份 TensorFlow Lite（`.text` 各约 6.3 MB）。2026-12-11 的全镜像普查发现两者逐字节相同的函数体只有 438,088 B，另有最多 2.02 MB 仅地址不同，说明两份的版本或编译参数可能不同。改用共享运行库的实际收益需要先做只读核查（来源、版本、编译参数、是否有共享库包）后才能估计，不能直接按 6 MB 计。
 - 真机：本次未上真机。符号表缩小对加载时间和内存的影响需要在真机上测量。
 - 正式评审前需补齐：每个包的 spec 补丁整理、白名单生成脚本整理为可复用工具。
 
