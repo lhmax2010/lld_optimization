@@ -355,3 +355,14 @@ identical pass sets). Rollout closed with 5 packages: ELF −14,077,484 B, runti
 items). New lead: libinference-engine-tflite.so and the nnstreamer TFLite filter each
 embed a static TFLite copy (~6.3 MB .text each) → candidate read-only check of a shared
 TFLite runtime; not started, needs user decision.
+
+### 2026-12-18 Next plan reviewed; I-1 ICF v2 package build issued
+
+User asked for a follow-up plan from last week's "下周计划": done = dynsym (exceeded), Clang
+option regression; not advanced = ICF v2 package build, shared helper 2nd component,
+Kernel DCE; waiting = owners (fork launch model, kdbus), user (ICF upstream, research end).
+Order agreed: I-1 ICF v2 package build first (user wants it finished today), then TFLite
+duplicate read-only check; device items batched into one future window (ask user first).
+I-1 = `pm/CODEX_TASKS_2026-12-18_ICF_V2_PACKAGE.md`: dali3-adaptor (source of all 10 O2 Dali3
+inputs); stock LLD identity → Baseline==published → static L0/L2 LLD → L0 relink equivalence
+gate → Candidate via `--ld-path` → fold audit, ABI, QEMU dlopen, H1 probe with L2.

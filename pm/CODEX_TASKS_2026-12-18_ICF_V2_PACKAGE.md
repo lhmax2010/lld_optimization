@@ -1,0 +1,87 @@
+# I-1: EHABI-aware ICF v2 — dali3-adaptor package build A/B (target: finish 2026-12-18)
+
+## Background (PM-verified)
+
+- Patches: `patches/03-safe-icf-default-96bcbbe6.patch` → `04-ehabi-icf-correctness.patch`
+  → `05-ehabi-icf-v2.patch` → `05b-ehabi-icf-v2-negative-lit.patch` (Tizen LLVM order).
+- Done so far (E4, no package build): O2 relink of 169 inputs
+  (`experiments/ehabi_icf_v2_2026_12_11/`): Dali3 v2 keeps 98.95% of the original ICF
+  `.text` saving (−119,104 B vs −120,364 B; repaired-only 60.5%); input-level audit
+  3,167/3,167 SAME; H1: `check-lld` 2,560 pass / 0 fail, 5/5 negative lit, QEMU C++ probe
+  (`runtime/ehabi_icf_probe.cpp`) correct for v2, wrong catch for the original linker.
+- All 10 Dali3 inputs of O2 come from one source package, **dali3-adaptor**
+  (`platform/core/uifw/dali-adaptor`); largest folds: `libdali3-adaptor.so.3.0.0`
+  (v2 `.text` −70,336 B), `libdali3-adaptor-gles.so` (−26,076), `-vulkan.so` (−21,004).
+- Open gates named in O2/H1: representative package build under the corrected linker,
+  ABI/security comparison, package-built exception behavior. This task closes the first two
+  and re-checks exception behavior with the exact injected binary. No device.
+
+## Snapshot and Baseline rule
+
+Use Unified `20261214.135307` / Base `20261214.053108` (already partly frozen in the local
+repo from G-3..G-9). Baseline must be byte-identical to the published dali3-adaptor RPMs of
+that snapshot; provenance = captured linker execve + LLD SHA (expected stock
+`f31dd87b…` for the target LLD).
+
+## Steps
+
+0. **Stock LLD identity (read-only).** Identify the RPM + SRPM + VCS that provide the stock
+   target LLD used in GBS (`/emul/usr/bin/lld`, SHA `f31dd87b…`) in Base `20261214.053108`.
+   From that source decide, per patch 03/04/05/05b, whether it is already present
+   (grep `Driver.cpp` ICF default, `ICF.cpp` extab comparison). Record the result as a
+   table. If the source cannot be identified → STOP.
+1. **Inputs.** Extend and freeze the local repo with the dali3-adaptor build closure
+   (read-only from the two snapshots; URL + SHA).
+2. **In parallel:**
+   a. **Baseline build** of dali3-adaptor, unmodified, 1 build. Gate: every ELF in the
+      runtime RPMs byte-identical to the published RPMs; capture all final-link argv and the
+      linker execve. One environment fix before `%build`; mismatch → list and STOP.
+      Keep the build tree (objects + response files) for step 3.
+   b. **Local LLD builds on the host** from the step-0 source: x86-64, fully static
+      (so it runs inside the GBS build root without extra libraries), same version and as
+      close to the stock CMake options as the spec shows.
+      - `L0` = stock source, no patches.
+      - `L2` = stock source + the missing patches among 03/04/05/05b, in that order
+        (incremental rebuild of the `lld` target in the same tree).
+      Run `check-lld` for `L2` only if time permits; H1 already passed it on the same
+      patch stack.
+3. **Equivalence gate (no package build).** Replay the captured Baseline final links for all
+   dali3-adaptor ELFs with `L0` only swapped in. Gate: 100% byte-identical to Baseline.
+   This proves our build of LLD behaves exactly like the stock one. Fail → STOP.
+4. **Candidate build**, 1 build. Spec-only change: ship `L2` as an extra Source and add
+   `--ld-path=<that file>` to LDFLAGS so every final link uses it. Argv audit: compile argv
+   identical; link argv differ only in the linker path; link count equal to Baseline;
+   every final link executed `L2` (execve trace).
+5. **Checks.**
+   - Size A/B per ELF and total (ELF, `.text`, `.ARM.exidx`, `.ARM.extab`, PT_LOAD file
+     bytes) and runtime RPM delta.
+   - Fold audit with `experiments/ehabi_icf_v2_2026_12_11/audit_v2.py` on the
+     Candidate: every selected/removed pair `SAME`; `DIFFERENT=0`; `UNPARSEABLE=0`; all
+     unwind tables parse. Report fold counts vs O2.
+   - Strict ABI (SONAME, DT_NEEDED order, version needs, exported symbols and their
+     versions, RPM Requires/Provides, RELRO/BIND_NOW/NX/TEXTREL); strong undefined 100%
+     resolvable from the snapshot.
+   - QEMU 8.2.2 private binary, both arms, 2 repeats: `dlopen(RTLD_NOW)` of every
+     dali3-adaptor DSO in dependency order (exits 0, no unresolved symbol).
+   - Exception check with the exact injected binary: relink the H1 probe
+     (`runtime/ehabi_icf_probe.cpp`, `callback.c`, same objects) with `L2` and run it in
+     QEMU; expected `CATCH=11,22`, `SAME=33,33`, `CALLBACK=44`, `TERMINATE=86`,
+     `CANCEL=1,1`.
+   - No GL/display run (needs a device); mark component rendering NOT_TESTED.
+
+## Interpretation (pre-decided)
+
+- If step 0 shows stock already defaults to Safe ICF without the EHABI fix, Candidate vs
+  Baseline = "fix the shipped bug": expect a small size change and a correctness gain;
+  also report the Baseline's own fold audit (count `DIFFERENT` pairs in the shipped
+  binaries) — that is a product defect finding.
+- If stock has no ICF default, Candidate vs Baseline = "Safe ICF + v2" saving.
+
+## Time rules (finish today)
+
+Start 2a and 2b at once. Single blocking wait per build. No re-runs except the one allowed
+environment fix. If the Baseline gate fails, stop and report — no investigation beyond
+listing differing ELFs/sections.
+
+Output: `experiments/icf_v2_package_2026_12_18/`; commit + push after steps 0, 3, 4, 5;
+no binaries in git (manifests, SHA, summaries only); report ≤ 15 lines.
