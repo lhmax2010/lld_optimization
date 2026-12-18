@@ -1,0 +1,115 @@
+{
+  "argv": {
+    "backend-link": {
+      "baseline": 12,
+      "candidate": 12,
+      "match": true
+    },
+    "compile": {
+      "baseline": 798,
+      "candidate": 798,
+      "match": true
+    },
+    "other": {
+      "baseline": 6,
+      "candidate": 6,
+      "match": true
+    },
+    "other-link": {
+      "baseline": 56,
+      "candidate": 56,
+      "match": true
+    }
+  },
+  "cmake_link_recipe_count": 17,
+  "exact_tool_sha_match": {
+    "emul/usr/bin/clang-22": true,
+    "emul/usr/bin/lld": true,
+    "usr/bin/clang-22": true,
+    "usr/bin/lld": true
+  },
+  "injection_trace": [
+    [
+      "/bin/armv7l-tizen-linux-gnueabi-clang++",
+      "libbackend_ruy.so",
+      1,
+      1
+    ],
+    [
+      "/emul//usr/bin/clang-22",
+      "libbackend_ruy.so",
+      1,
+      1
+    ],
+    [
+      "/usr/bin/ld.lld",
+      "libbackend_ruy.so",
+      1,
+      1
+    ],
+    [
+      "/emul//usr/bin/lld",
+      "libbackend_ruy.so",
+      1,
+      1
+    ],
+    [
+      "/bin/armv7l-tizen-linux-gnueabi-clang++",
+      "libbackend_cpu.so",
+      1,
+      1
+    ],
+    [
+      "/emul//usr/bin/clang-22",
+      "libbackend_cpu.so",
+      1,
+      1
+    ],
+    [
+      "/usr/bin/ld.lld",
+      "libbackend_cpu.so",
+      1,
+      1
+    ],
+    [
+      "/emul//usr/bin/lld",
+      "libbackend_cpu.so",
+      1,
+      1
+    ],
+    [
+      "/bin/armv7l-tizen-linux-gnueabi-clang++",
+      "libbackend_train.so",
+      1,
+      1
+    ],
+    [
+      "/emul//usr/bin/clang-22",
+      "libbackend_train.so",
+      1,
+      1
+    ],
+    [
+      "/usr/bin/ld.lld",
+      "libbackend_train.so",
+      1,
+      1
+    ],
+    [
+      "/emul//usr/bin/lld",
+      "libbackend_train.so",
+      1,
+      1
+    ]
+  ],
+  "installed_count": 117,
+  "installed_nevra_payload_identical": true,
+  "modified_ld_lld_outputs": {
+    "libbackend_cpu.so": 1,
+    "libbackend_ruy.so": 1,
+    "libbackend_train.so": 1
+  },
+  "non_spec_input_hashes_match": true,
+  "normalized_cmake_link_recipes_match": true,
+  "pass_gate": true
+}

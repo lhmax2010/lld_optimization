@@ -61,3 +61,19 @@ target and accelerated LLD binaries match the G-3 tool hashes.
 The successful `ld.lld` execve records include one final link for each
 backend. [Byte admission](baseline-elf-admission.csv) ·
 [Tool and trace identities](baseline-summary.json)
+
+## Step 4. Backend-only Candidate — PASS
+
+The Candidate built successfully on its sole attempt. Only the spec
+generates the three anonymous maps and inserts a target-private linker
+rule inside each backend's CMake recipe. The CPU map has 186 names
+including the 44 train imports, ruy has 49, and train has 98. Each
+map retains both factory functions.
+
+All 117 installed package identities and four tool hashes match.
+All non-spec packaging files match. The normalized execve audit
+matched 798 compile and 56 other link-layer records per arm. For the
+three backend final links, the only new inputs are the corresponding
+map and `--undefined-version`, forwarded by the driver. All 17 saved
+CMake link recipes also match once those additions are removed.
+[Map counts and SHA](candidate-map-summary.json) · [Argv audit](candidate-audit.json)

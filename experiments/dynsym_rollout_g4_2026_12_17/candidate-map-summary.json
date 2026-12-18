@@ -1,0 +1,45 @@
+{
+  "baseline_spec_sha256": "971bcff2f23a4bcbbd7ac8bec23e7c150a68b661d9066a7a2b91a99991980d2b",
+  "build_elf_inputs": [
+    "obj/CMakeFiles/3.31.2/CompilerIdC/a.out",
+    "obj/CMakeFiles/3.31.2/CompilerIdCXX/a.out",
+    "obj/runtime/onert/api/nnapi/libneuralnetworks.so",
+    "obj/runtime/onert/api/nnfw/libnnfw-dev.so",
+    "obj/runtime/onert/backend/cpu/libbackend_cpu.so",
+    "obj/runtime/onert/backend/ruy/libbackend_ruy.so",
+    "obj/runtime/onert/backend/train/libbackend_train.so",
+    "obj/runtime/onert/core/libonert_core.so",
+    "obj/runtime/onert/sample/minimal/onert-minimal-app",
+    "out/bin/onert-minimal-app",
+    "out/lib/libneuralnetworks.so",
+    "out/lib/libnnfw-dev.so",
+    "out/lib/libonert_core.so",
+    "out/lib/nnfw/backend/libbackend_cpu.so",
+    "out/lib/nnfw/backend/libbackend_ruy.so",
+    "out/lib/nnfw/backend/libbackend_train.so"
+  ],
+  "candidate_spec_sha256": "33ee848700b752ae45b82ff9202f709ba8893c81adebac2147d29e41355e522b",
+  "targets": {
+    "cpu": {
+      "direct_image_or_build_import_names": 44,
+      "exported_names": 2716,
+      "multi_provider_nonfunctions": 140,
+      "retained_names": 186,
+      "sha256": "9c7350a4d190883f56e9a26f2dfb53cbd763c0b8adf6127b803a43724ac0cb28"
+    },
+    "ruy": {
+      "direct_image_or_build_import_names": 0,
+      "exported_names": 320,
+      "multi_provider_nonfunctions": 47,
+      "retained_names": 49,
+      "sha256": "c4cd4263e76257954e18ce88951168f78b559feeb78a275cc24062506b905e93"
+    },
+    "train": {
+      "direct_image_or_build_import_names": 0,
+      "exported_names": 2086,
+      "multi_provider_nonfunctions": 96,
+      "retained_names": 98,
+      "sha256": "b9272486dca0736b20c19d3e1d71f3cdedfd7d79bc51e7966a82ff73f7ac172b"
+    }
+  }
+}
