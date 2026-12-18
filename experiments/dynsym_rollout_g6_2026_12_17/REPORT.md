@@ -88,3 +88,37 @@ copy. SHA-256
 
 [Size by DSO](size-ab.csv) · [ABI](abi.csv) · [Imports](resolution.csv) ·
 [Residual names](loader-only-symbols.csv) · [Static summary](static-summary.json)
+
+## Step 5. QEMU 8.2.2 — PARTIAL
+
+The first sandbox layout used a target prefix. The frozen
+`libnnstreamer.so` is an absolute symlink to
+`/usr/lib/gstreamer-1.0/libnnstreamer.so`. Prefixing the open left that
+absolute symlink resolving in the wrong filesystem, blocking ML and
+`desc_gentool` on both sides. The single environment correction bound
+the frozen target library tree at its guest absolute path in the same
+private sandbox. It changed neither RPM nor any library bytes.
+
+After the correction, both arms ran twice. All three protected
+global preloads succeeded and **39/40** leaves passed `RTLD_NOW`
+and `dlsym("XW_Initialize")` in every run. Bluetooth failed on the
+same `picojson::value::is<long>()` undefined symbol in all four
+runs. This is the first of the two shared Baseline residual imports
+from Step 4. The probe checked symbol ownership with `dladdr`
+and did not implement an XW host or invoke a factory.
+
+**QEMU desc_gentool PASS.** Each original build tool scanned all
+45 module files with its own arm's RPM and the recipe's media-library
+preload. All four runs exited zero with byte-identical 6,858-byte
+output matching the build-time descriptor. There are 44 emitted
+entries in every output. The common support DSO is visited but excluded
+from the JSON by the tool's namespace filter, as in the publication.
+This tool uses `RTLD_LAZY` and its descriptor checks do not exercise
+Bluetooth listener handling.
+
+The size and scoped ABI results are valid. The full 40-leaf
+strong-import and immediate-load gates remain **FAIL** due to the
+shared ARM32 Bluetooth defect. Keep full-scope promotion blocked
+pending component-owner resolution and a repeat of those gates.
+
+[Repeat-by-repeat QEMU results](qemu-trials.csv) · [QEMU evidence summary](qemu-summary.json)

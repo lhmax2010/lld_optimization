@@ -1,0 +1,36 @@
+{
+  "all_descriptor_bytes_equal": true,
+  "descriptor_sha256": "6391fea94b3fe32fb2921134df711ca11250a82731c7126621a5dda769787193",
+  "dlopen_all_pass": false,
+  "failure_modules": "libtizen_bluetooth.so",
+  "initial_environment_attempt": [
+    {
+      "descriptor_exit": 255,
+      "nnstreamer_absolute_symlink_failure": true,
+      "repeat": 1,
+      "side": "baseline"
+    },
+    {
+      "descriptor_exit": 255,
+      "nnstreamer_absolute_symlink_failure": true,
+      "repeat": 1,
+      "side": "candidate"
+    },
+    {
+      "descriptor_exit": 255,
+      "nnstreamer_absolute_symlink_failure": true,
+      "repeat": 2,
+      "side": "baseline"
+    },
+    {
+      "descriptor_exit": 255,
+      "nnstreamer_absolute_symlink_failure": true,
+      "repeat": 2,
+      "side": "candidate"
+    }
+  ],
+  "probe_sha256": "7524f6c8a8a3bf25662047ed9e057ea425f953330e2aa81206189886aca56925",
+  "qemu_sha256": "3e9b54467ec0bce360fc7faa11ab8fc40fa99c2fc6be3e6a1cc6bf5502d4a636",
+  "runs": 4,
+  "same_leaf_failures": true
+}
