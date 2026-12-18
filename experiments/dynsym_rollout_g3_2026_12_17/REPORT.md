@@ -186,7 +186,7 @@ In the frozen build root, `flatbuffers/buffer.h:160–164` defines
 defines `uoffset_t` as `uint32_t`, and line 358 defines a four-byte file
 identifier. The ordinary-model identifier therefore occupies offsets
 4–7. The TFLite devel header
-`tensorflow2/compiler/mlir/lite/schema/schema_generated.h` defines the
+`tensorflow2/compiler/mlir/lite/schema/schema_generated.h:24935` defines the
 model identifier as `TFL3`. The selected original model's prefix is
 `20 00 00 00 54 46 4c 33`.
 
@@ -215,3 +215,31 @@ standalone tool version query on B′, with no build output.
 [Patch application proof](g3b-patch-build-proof.json) ·
 [Argv audit](g3b-argv-audit.json) ·
 [B′ build](g3b-b-prime-build.json) · [C′ build](g3b-c-prime-build.json)
+
+### Step 3. QEMU inference equivalence — PASS
+
+The QEMU 8.2.2 binary, probe binary and unmodified Conformer model match
+the hashes in G-3. The probe zeroes every byte of each backend-provided
+input tensor and writes the output tensor bytes in name order. On each
+side, each scenario ran twice in isolated processes.
+
+| Scenario | B′ calls | C′ calls | B′ repeat | C′ repeat | B′/C′ equality |
+|---|---:|---:|---|---|---|
+| backend-only | 2/2 | 2/2 | Exact | Exact | Exact |
+| backend-first | 2/2 | 2/2 | Exact | Exact | Exact |
+| filter-first | 2/2 | 2/2 | Exact | Exact | Exact |
+
+All 12 executions exited zero. The loader traces show the backend in
+all executions and the NNStreamer TFLite filter in both coexistence
+scenarios. Each execution produced one 20,656-byte tensor. Direct byte
+comparison showed identical output across all executions. Its SHA-256
+is `0912d02c9e1687b3e319fd645808909ac74575dcdce038ceac67db8a4eafe412`.
+
+This is a functional PASS for the selected model, input and loading
+orders on the symmetrically patched pair. The unpatched published RPM
+still requires the component owner's model-header fix. The G-3 size
+measurements continue to use the original, unpatched G-3 pair.
+
+[Per-trial evidence](g3b-inference-trials.csv) ·
+[Inference summary](g3b-inference-summary.json) ·
+[Byte comparison script](g3b_inference_results.py)

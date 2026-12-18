@@ -1,0 +1,28 @@
+{
+  "all_outputs_identical": true,
+  "comparisons": {
+    "backend-first": {
+      "ab_identical_both_repetitions": true,
+      "b_prime_repeat_identical": true,
+      "c_prime_repeat_identical": true
+    },
+    "backend-only": {
+      "ab_identical_both_repetitions": true,
+      "b_prime_repeat_identical": true,
+      "c_prime_repeat_identical": true
+    },
+    "filter-first": {
+      "ab_identical_both_repetitions": true,
+      "b_prime_repeat_identical": true,
+      "c_prime_repeat_identical": true
+    }
+  },
+  "input_pattern": "all-zero bytes in backend-provided input tensors",
+  "model_sha256": "682808bf1df69dc647befb550d1aba61b1c36571014a0a00ca415b5470fa463f",
+  "probe_sha256": "df12bd5784ca94ae75abf16bf641aa9f45499c89d3a4b94584ffa672415b8712",
+  "qemu_sha256": "3e9b54467ec0bce360fc7faa11ab8fc40fa99c2fc6be3e6a1cc6bf5502d4a636",
+  "runs": 12,
+  "status": "PASS",
+  "successful_runs": 12,
+  "trace_gates_pass": true
+}
