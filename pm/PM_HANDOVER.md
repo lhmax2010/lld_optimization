@@ -345,3 +345,13 @@ registered subplugin opened BIND_LOCAL; 0 missing providers; edgetpu off on ARMv
 in-package unittests usable). eventsystem NOT_BUILD (0 B), dali3-extension NOT_BUILD
 (61 KB, no device-free test). G-9 = A/B on the filter with Baseline==published +
 unittests pass-set equality under QEMU. Rollout closes after G-9; then method summary.
+
+### 2026-12-18 G-9 accepted; dynsym rollout closed
+
+G-9 nnstreamer TFLite filter PASS (ELF −1,182,300 B, RPM −190,688 B; 31/31 unittests
+identical pass sets). Rollout closed with 5 packages: ELF −14,077,484 B, runtime RPM
+−2,296,512 B (E4, host + QEMU, no device). Method summary:
+`DYNSYM_ROLLOUT_SUMMARY_2026-12-18.md` (solution first; rules, gates, results, 3 owner
+items). New lead: libinference-engine-tflite.so and the nnstreamer TFLite filter each
+embed a static TFLite copy (~6.3 MB .text each) → candidate read-only check of a shared
+TFLite runtime; not started, needs user decision.

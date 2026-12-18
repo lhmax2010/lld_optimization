@@ -43,3 +43,13 @@ After G-9 the dynsym rollout closes; PM writes the method summary.
 
 Output: `experiments/dynsym_rollout_g9_2026_12_18/`; commit + push after each step;
 report ≤ 15 lines.
+
+---
+
+## PM audit of G-9 (2026-12-18, `6aa7573`): ACCEPTED
+
+Verified from `baseline-elf.csv` (104/104 identical), `size-ab.csv`, `qemu-cases.csv`
+(124 PASS rows; the pass set is the same 31 cases in all 4 side×repeat runs; 5 fixed-model
+inference + 1 XNNPACK 4-thread case) and `qemu-trials.csv` (12/12 loader mapping PASS;
+Baseline filter `8f455e2d…`, Candidate `6f54b6c9…`). Filter ELF −1,182,300 B (−14.34%),
+runtime RPM −190,688 B (−8.37%). Rollout closed; see `DYNSYM_ROLLOUT_SUMMARY_2026-12-18.md`.
