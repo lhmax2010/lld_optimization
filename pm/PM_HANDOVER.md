@@ -308,3 +308,13 @@ Dynsym method now holds on 3 packages: gRPC (23 ELF −8.67 MB, −35.8%), TFLit
 backend (−1.19 MB, −14.4%), nnfw backends (−1.50 MB, −40.2%).
 Next: G-5 read-only preflight of webapi-plugins (plugin-style, proxy 1.57 MB),
 leaf plugins only; common libraries untouched.
+
+### 2026-12-17 G-5 accepted; G-6 webapi-plugins A/B issued
+
+G-5 (`fb33d77`) read-only preflight accepted: only `XW_Initialize` is looked up
+(Chromium, LWE, WRT Node, desc_gentool); 40 leaf plugins eligible, 5 DSOs protected
+(2 DT_NEEDED providers + 3 Chromium RTLD_GLOBAL preloads); proxy 1,188,737 B;
+spec-only post-GYP Ninja edit; 637/637 deps from Unified 20261214.135307 / Base
+20261214.053108. G-6 = Baseline (must match published RPM) + Candidate on the 40
+leaves; functional gates: desc_gentool output identical in-build and under QEMU,
+RTLD_NOW dlopen of all 40 after the 3 global preloads.
