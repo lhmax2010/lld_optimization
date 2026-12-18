@@ -1,0 +1,32 @@
+{
+  "baseline_elf": 7,
+  "build_log_sha256": "6d1c061bee4d28adf2adfffd9f08e4d18187c494eeb923840fa8c27d5a3755d0",
+  "elf_byte_matches": 7,
+  "exit_code": 0,
+  "final_lld_targets": {
+    "libbackend_cpu.so": 1,
+    "libbackend_ruy.so": 1,
+    "libbackend_train.so": 1,
+    "libneuralnetworks.so": 1,
+    "libnnfw-dev.so": 1,
+    "libonert_core.so": 1
+  },
+  "published_elf": 7,
+  "tool_sha256": {
+    "emul/usr/bin/clang-22": "dc0ca13db5f3110f12da16f2bac905e20baa4ecec012bc7a9e2f3fb2fbbebc97",
+    "emul/usr/bin/lld": "95c7d1dad5a48978671416e329a63ba3140a40818f8cfa30394319c0667d2792",
+    "usr/bin/clang-22": "c70200c0300fc5178f5ba7d15bbee37d38006e103b78d797831e3cd3d005e0bf",
+    "usr/bin/lld": "f31dd87b1262de96c418cb6cbfb1459279312d59afd79c25af454224044b4342"
+  },
+  "tools": {
+    "/bin/armv7l-tizen-linux-gnueabi-clang": 21,
+    "/bin/armv7l-tizen-linux-gnueabi-clang++": 363,
+    "/bin/clang": 3,
+    "/bin/ld.lld": 4,
+    "/emul//usr/bin/clang-22": 390,
+    "/emul//usr/bin/lld": 23,
+    "/emul/usr/bin/clang-22": 2,
+    "/usr/bin/ld.lld": 19
+  },
+  "trace_sha256": "e80b48716d8c75106e1427e55a150e56023b33be26a6a1cdff9a9df580bc67ad"
+}

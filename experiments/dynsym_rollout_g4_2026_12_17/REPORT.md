@@ -49,3 +49,15 @@ and compile jobs are capped at four in both arms.
 
 [Input ledger](build-inputs.csv) · [Reference URLs and SHA](rpm-requests.tsv) ·
 [Published ELF identities](freeze-summary.json)
+
+## Step 3. Original Baseline — PASS
+
+The first isolated build of the unmodified SRPM exited 0. All seven
+runtime ELF from the four reference packages are byte-identical to
+the selected snapshot's published payloads, including the three
+backend DSOs, three other runtime DSOs and the minimal application.
+Clang/LLD 22.1.8 executed the build. The runtime Clang driver and
+target and accelerated LLD binaries match the G-3 tool hashes.
+The successful `ld.lld` execve records include one final link for each
+backend. [Byte admission](baseline-elf-admission.csv) ·
+[Tool and trace identities](baseline-summary.json)
