@@ -1,0 +1,31 @@
+{
+  "candidate_only_failures": [],
+  "cpu_xnnpack_4_threads": {
+    "PASS": 4
+  },
+  "equal_pass_sets": true,
+  "expected_filter_mapped": 12,
+  "fixed_model_inference": true,
+  "fixtures": 63,
+  "identity": {
+    "config_sha256": "ce50fb44a57b3faf4ca3841d7e3eec1616d8c961b1a3dd7df402f808a1f1106b",
+    "filter_sha256": {
+      "baseline": "8f455e2d13345e804cffacff489742c946ea83869b7d8daee472dec121432dbd",
+      "candidate": "6f54b6c93406a2980ad75421f881151c0348220fbe1b527bcd459ecbe2dcd1c4"
+    },
+    "loader_sha256": "b3965aa7c6075447c2456b0a28ed7e377239ed9686a5baac7c7cea3f2ad37f78"
+  },
+  "pass": true,
+  "physical_accelerators": "NOT_TESTED",
+  "qemu_sha256": "3e9b54467ec0bce360fc7faa11ab8fc40fa99c2fc6be3e6a1cc6bf5502d4a636",
+  "qemu_version": "qemu-arm version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+  "repeat_stable": true,
+  "same_fixtures": true,
+  "shared_failures": [],
+  "tests": [
+    "unittest_tizen_tensorflow2_lite",
+    "unittest_tizen_tensorflow2_lite-set",
+    "unittest_filter_tensorflow2_lite"
+  ],
+  "trials": 12
+}
