@@ -1,0 +1,118 @@
+{
+  "abi": {
+    "libbackend_cpu.so": {
+      "changed_retained_exports": 0,
+      "exported_after": 186,
+      "exported_before": 2716,
+      "factory_global": {
+        "onert_backend_create": true,
+        "onert_backend_destroy": true
+      },
+      "new_exports": [],
+      "strict": {
+        "bind_now": true,
+        "needed": true,
+        "relro": true,
+        "runpath": true,
+        "soname": true,
+        "stack": true,
+        "textrel": true,
+        "version": true
+      },
+      "strong_resolution": {
+        "baseline": {
+          "missing_dependencies": [],
+          "needed_names": 198,
+          "resolved_names": 198,
+          "unresolved": []
+        },
+        "candidate": {
+          "missing_dependencies": [],
+          "needed_names": 197,
+          "resolved_names": 197,
+          "unresolved": []
+        }
+      }
+    },
+    "libbackend_ruy.so": {
+      "changed_retained_exports": 0,
+      "exported_after": 49,
+      "exported_before": 320,
+      "factory_global": {
+        "onert_backend_create": true,
+        "onert_backend_destroy": true
+      },
+      "new_exports": [],
+      "strict": {
+        "bind_now": true,
+        "needed": true,
+        "relro": true,
+        "runpath": true,
+        "soname": true,
+        "stack": true,
+        "textrel": true,
+        "version": true
+      },
+      "strong_resolution": {
+        "baseline": {
+          "missing_dependencies": [],
+          "needed_names": 117,
+          "resolved_names": 117,
+          "unresolved": []
+        },
+        "candidate": {
+          "missing_dependencies": [],
+          "needed_names": 117,
+          "resolved_names": 117,
+          "unresolved": []
+        }
+      }
+    },
+    "libbackend_train.so": {
+      "changed_retained_exports": 0,
+      "exported_after": 98,
+      "exported_before": 2086,
+      "factory_global": {
+        "onert_backend_create": true,
+        "onert_backend_destroy": true
+      },
+      "new_exports": [],
+      "strict": {
+        "bind_now": true,
+        "needed": true,
+        "relro": true,
+        "runpath": true,
+        "soname": true,
+        "stack": true,
+        "textrel": true,
+        "version": true
+      },
+      "strong_resolution": {
+        "baseline": {
+          "missing_dependencies": [],
+          "needed_names": 199,
+          "resolved_names": 199,
+          "unresolved": []
+        },
+        "candidate": {
+          "missing_dependencies": [],
+          "needed_names": 196,
+          "resolved_names": 196,
+          "unresolved": []
+        }
+      }
+    }
+  },
+  "controls_byte_identical": {
+    "nnfw-1.28.0-1/usr/lib/libneuralnetworks.so": true,
+    "nnfw-1.28.0-1/usr/lib/libnnfw-dev.so": true,
+    "nnfw-1.28.0-1/usr/lib/libonert_core.so": true,
+    "nnfw-minimal-app-1.28.0-1/usr/bin/onert-minimal-app": true
+  },
+  "rpm_abi": {
+    "--provides": true,
+    "--requires": true
+  },
+  "strict_pass": true,
+  "symbol_gates_pass": true
+}

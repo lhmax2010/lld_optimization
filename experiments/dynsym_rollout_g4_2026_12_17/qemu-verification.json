@@ -1,0 +1,134 @@
+{
+  "compared_outputs_identical": {
+    "cpu": true,
+    "ruy": true,
+    "train": false
+  },
+  "loader_sha256": "b3965aa7c6075447c2456b0a28ed7e377239ed9686a5baac7c7cea3f2ad37f78",
+  "models": {
+    "conv/metadata/MANIFEST": "c0f4f11ce6309c5f244e4c8d33d6d27d53c8b981216bf31cf87d0c89279c83dc",
+    "conv/mv1.0.tflite": "ab25b7b3e085da71dc02f9214461f89a0e9f08c2c59ea1edf371edeef96e9f46",
+    "train/metadata/MANIFEST": "7c626e424b377842a43d2661008ea5ea1015d20da9f1f5e64ae5c38d4da7db89",
+    "train/sample_tparam.circle": "8f839e8b49b5a8cfdfe1770ce2fd3bf026f02e905f755a0c862a99ee5ef7b75f"
+  },
+  "probe_sha256": "68508f1d15dd4fe6c71b5ff7fd663a74b17ab66bc69174f07115987e093f4621",
+  "qemu_sha256": "3e9b54467ec0bce360fc7faa11ab8fc40fa99c2fc6be3e6a1cc6bf5502d4a636",
+  "trials": [
+    {
+      "backend": "cpu",
+      "error": [],
+      "factory_evidence": true,
+      "loader_log_sha256": "59ceb43725542e17842a89cbcb325443da34e4dad73da95153f7bbcafc64275b",
+      "output_bytes": 1605632,
+      "output_sha256": "fa72f47009a03c666e628b1aa9208767e39045acac6cd2102163ff22b97c951d",
+      "repeat": "1",
+      "side": "baseline",
+      "status": 0
+    },
+    {
+      "backend": "cpu",
+      "error": [],
+      "factory_evidence": true,
+      "loader_log_sha256": "1824d656ff56beef469aa24a8b0aa864446c7de3665488b4b34810f38dd6959b",
+      "output_bytes": 1605632,
+      "output_sha256": "fa72f47009a03c666e628b1aa9208767e39045acac6cd2102163ff22b97c951d",
+      "repeat": "1",
+      "side": "candidate",
+      "status": 0
+    },
+    {
+      "backend": "cpu",
+      "error": [],
+      "factory_evidence": true,
+      "loader_log_sha256": "59ceb43725542e17842a89cbcb325443da34e4dad73da95153f7bbcafc64275b",
+      "output_bytes": 1605632,
+      "output_sha256": "fa72f47009a03c666e628b1aa9208767e39045acac6cd2102163ff22b97c951d",
+      "repeat": "2",
+      "side": "baseline",
+      "status": 0
+    },
+    {
+      "backend": "cpu",
+      "error": [],
+      "factory_evidence": true,
+      "loader_log_sha256": "1824d656ff56beef469aa24a8b0aa864446c7de3665488b4b34810f38dd6959b",
+      "output_bytes": 1605632,
+      "output_sha256": "fa72f47009a03c666e628b1aa9208767e39045acac6cd2102163ff22b97c951d",
+      "repeat": "2",
+      "side": "candidate",
+      "status": 0
+    },
+    {
+      "backend": "ruy",
+      "error": [],
+      "factory_evidence": true,
+      "loader_log_sha256": "f58141e3a93b8e8b981512e90a9c43c2274346a97605893aa206614f1838e93b",
+      "output_bytes": 1605632,
+      "output_sha256": "fa72f47009a03c666e628b1aa9208767e39045acac6cd2102163ff22b97c951d",
+      "repeat": "1",
+      "side": "baseline",
+      "status": 0
+    },
+    {
+      "backend": "ruy",
+      "error": [],
+      "factory_evidence": true,
+      "loader_log_sha256": "c14889ce5fa1ae2a4f2eab0365fae39d6adc19696f622ee7afa365fc86c75fca",
+      "output_bytes": 1605632,
+      "output_sha256": "fa72f47009a03c666e628b1aa9208767e39045acac6cd2102163ff22b97c951d",
+      "repeat": "1",
+      "side": "candidate",
+      "status": 0
+    },
+    {
+      "backend": "ruy",
+      "error": [],
+      "factory_evidence": true,
+      "loader_log_sha256": "f58141e3a93b8e8b981512e90a9c43c2274346a97605893aa206614f1838e93b",
+      "output_bytes": 1605632,
+      "output_sha256": "fa72f47009a03c666e628b1aa9208767e39045acac6cd2102163ff22b97c951d",
+      "repeat": "2",
+      "side": "baseline",
+      "status": 0
+    },
+    {
+      "backend": "ruy",
+      "error": [],
+      "factory_evidence": true,
+      "loader_log_sha256": "c14889ce5fa1ae2a4f2eab0365fae39d6adc19696f622ee7afa365fc86c75fca",
+      "output_bytes": 1605632,
+      "output_sha256": "fa72f47009a03c666e628b1aa9208767e39045acac6cd2102163ff22b97c951d",
+      "repeat": "2",
+      "side": "candidate",
+      "status": 0
+    },
+    {
+      "backend": "train",
+      "error": [
+        "Error during model loading : 'sparse_categorical_crossentropy' is not supported yet",
+        "load_model_from_file status=1"
+      ],
+      "factory_evidence": false,
+      "loader_log_sha256": "1cf073b447d6f2aa704ab6535e5bcd0aeb81369169a8312f20ba8c4b267803e7",
+      "output_bytes": 0,
+      "output_sha256": null,
+      "repeat": "1",
+      "side": "baseline",
+      "status": 2
+    },
+    {
+      "backend": "train",
+      "error": [
+        "Error during model loading : 'sparse_categorical_crossentropy' is not supported yet",
+        "load_model_from_file status=1"
+      ],
+      "factory_evidence": false,
+      "loader_log_sha256": "1cf073b447d6f2aa704ab6535e5bcd0aeb81369169a8312f20ba8c4b267803e7",
+      "output_bytes": 0,
+      "output_sha256": null,
+      "repeat": "1",
+      "side": "candidate",
+      "status": 2
+    }
+  ]
+}

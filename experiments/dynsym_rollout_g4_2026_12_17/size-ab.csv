@@ -1,0 +1,26 @@
+scope,metric,baseline_bytes,candidate_bytes,delta_bytes,delta_pct
+libbackend_cpu.so,ELF,1859620,1230736,-628884,-33.8179
+libbackend_cpu.so,.dynsym,46704,6208,-40496,-86.7078
+libbackend_cpu.so,.dynstr,547503,24387,-523116,-95.5458
+libbackend_cpu.so,.gnu.hash,17692,1456,-16236,-91.7703
+libbackend_cpu.so,.text,1056212,1050044,-6168,-0.5840
+libbackend_cpu.so,.rodata,53930,53802,-128,-0.2373
+libbackend_ruy.so,ELF,121580,79256,-42324,-34.8116
+libbackend_ruy.so,.dynsym,7072,2736,-4336,-61.3122
+libbackend_ruy.so,.dynstr,34407,8012,-26395,-76.7140
+libbackend_ruy.so,.gnu.hash,2128,388,-1740,-81.7669
+libbackend_ruy.so,.text,52976,45860,-7116,-13.4325
+libbackend_ruy.so,.rodata,6350,6350,0,0.0000
+libbackend_train.so,ELF,1763864,930344,-833520,-47.2553
+libbackend_train.so,.dynsym,36640,4784,-31856,-86.9432
+libbackend_train.so,.dynstr,766554,17843,-748711,-97.6723
+libbackend_train.so,.gnu.hash,14540,760,-13780,-94.7730
+libbackend_train.so,.text,784784,782048,-2736,-0.3486
+libbackend_train.so,.rodata,55655,55655,0,0.0000
+three_backends,ELF,3745064,2240336,-1504728,-40.1790
+three_backends,.dynsym,90416,13728,-76688,-84.8168
+three_backends,.dynstr,1348464,50242,-1298222,-96.2741
+three_backends,.gnu.hash,34360,2604,-31756,-92.4214
+three_backends,.text,1893972,1877952,-16020,-0.8458
+three_backends,.rodata,115935,115807,-128,-0.1104
+nnfw,Runtime RPM,1348948,1241716,-107232,-7.9493
