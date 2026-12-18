@@ -1,0 +1,25 @@
+{
+  "source": {
+    "repo": "unified",
+    "name": "nnstreamer",
+    "epoch": "0",
+    "version": "2.7.0",
+    "release": "0",
+    "arch": "src",
+    "vcs": "platform/upstream/nnstreamer#52db30a309878353f0282a2d781e82ebcb619f00",
+    "srpm": "",
+    "sha256": "9a73447933a772d2640581d7b6fb0f50fef3e7a0f4208d1b75a13e017ff4c665",
+    "href": "nnstreamer-2.7.0-0.src.rpm",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/nnstreamer-2.7.0-0.src.rpm"
+  },
+  "published_log_sha256": "782489b7ce5cded157018784c4bad623a891f202f5d67a925c5d72b36e8ec93d",
+  "build_xml_sha256": "0c29872bbc0dfc69af82947aa5958e5a94217fb050e9982a33402a864e8b6ea5",
+  "project_config_sha256": "4f9f17e1e3aa7d97b4018c7925491502882c3c1b767735e7b8bb3df1b9d4d489",
+  "closure": 345,
+  "matches_published_log": 345,
+  "reused": 290,
+  "downloaded": 55,
+  "reference_count": 29,
+  "reference_downloaded": 21,
+  "failures": []
+}
