@@ -1,0 +1,56 @@
+{
+  "artifacts": {
+    "baseline": {
+      "elf_sha256": {
+        "usr/lib/libonert_core.so": "177cedc7d73c5c18a24540723c8a176cc19b8eed8045b3f3dad64e2d3ed1a7c8",
+        "usr/lib/nnfw/backend/libbackend_cpu.so": "4e5927f8d196713c8f5d73ea0d892dfee36d05d0574f4bf081c47569a1676067",
+        "usr/lib/nnfw/backend/libbackend_ruy.so": "116a6d7bc0ada55a4ccd69ccd2fa34701cbdad84d9b839683408d7260826deaf",
+        "usr/lib/nnfw/backend/libbackend_train.so": "e3a726246528908afd4371ce36ba54aa41a427cc17bface43d62aa6a1539c914"
+      },
+      "runtime_rpm_sha256": "bbd5121e3e078933146c1425eab7086110c4f60a9ac532fc09626942386d75b0"
+    },
+    "candidate": {
+      "elf_sha256": {
+        "usr/lib/libonert_core.so": "177cedc7d73c5c18a24540723c8a176cc19b8eed8045b3f3dad64e2d3ed1a7c8",
+        "usr/lib/nnfw/backend/libbackend_cpu.so": "bd7b2456098dab8f7f7da7bd64d5f7ca2470643dbf895a03f99d18b03ab6aea7",
+        "usr/lib/nnfw/backend/libbackend_ruy.so": "567e4a9ae243d9365b2113503b4fb82cbce10f4f42329728a1b3ad247bb3b677",
+        "usr/lib/nnfw/backend/libbackend_train.so": "8bcd189d45e4412d8ee393a6f615899727bc87958b4a66f0e7e6a73599523e02"
+      },
+      "runtime_rpm_sha256": "17a0cbec6048acae2cb96c469cc04fd57ddaf3a0e07e6b8888753fa642f70b27"
+    }
+  },
+  "cpu_vs_ruy_output_differs": false,
+  "gates": {
+    "ab_and_repeat_bytes_match": {
+      "cpu": true,
+      "ruy": true
+    },
+    "different_from_zero_output": {
+      "cpu": true,
+      "ruy": true
+    },
+    "inference_exit_and_bindings": {
+      "cpu": true,
+      "ruy": true
+    },
+    "same_nonzero_input": true,
+    "train_factory": true
+  },
+  "input_max": 0.9999980926513672,
+  "input_min": -0.9999803304672241,
+  "loader_sha256": "b3965aa7c6075447c2456b0a28ed7e377239ed9686a5baac7c7cea3f2ad37f78",
+  "model_sha256": {
+    "metadata/MANIFEST": "c0f4f11ce6309c5f244e4c8d33d6d27d53c8b981216bf31cf87d0c89279c83dc",
+    "mv1.0.tflite": "ab25b7b3e085da71dc02f9214461f89a0e9f08c2c59ea1edf371edeef96e9f46"
+  },
+  "nonzero_float_count": 150528,
+  "probe_sha256": {
+    "inference-probe": "928ca4614d656b404755f9f9433662eb52d61a90d93b678d1182788fb4f5a928",
+    "train-factory": "9600b0a4ad2b4999b447fe942d1df01aafadd41ee3950bc0ba0c270a40770016"
+  },
+  "qemu_sha256": "3e9b54467ec0bce360fc7faa11ab8fc40fa99c2fc6be3e6a1cc6bf5502d4a636",
+  "seed": 20261217,
+  "status": "PASS",
+  "train_step": "BLOCKED",
+  "zero_input_output_sha256": "fa72f47009a03c666e628b1aa9208767e39045acac6cd2102163ff22b97c951d"
+}

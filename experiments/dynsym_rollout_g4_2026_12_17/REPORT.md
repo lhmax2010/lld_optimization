@@ -132,3 +132,40 @@ workload or component-owner resolution.
 
 [Per-DSO sizes](size-ab.csv) · [Static ABI and providers](static-verification.json) ·
 [QEMU trials and input hashes](qemu-verification.json)
+
+## G-4b. Non-zero inference and train factory — PASS
+
+The exact G-4 runtime RPMs were re-extracted and checked against the
+retained G-4 ELF. The existing `mv1.0.tflite`, NNPackage manifest,
+private QEMU 8.2.2 and target loader also match the G-4 hashes.
+Only the two test probes were compiled.
+
+The inference probe uses MT19937 seed 20261217 and maps each draw's top
+24 bits onto a uniform float32 grid in `[-1, 1)`. The same 602,112
+input bytes, with 150,528 nonzero float32 values, reached all eight
+runs. Input SHA-256:
+`db042aa1e959a1f6e3dded15a823f23c1a561c693daac033b8a5506b20396145`.
+
+| Selected backend | Baseline | Candidate | A/B and repeat byte comparison |
+|---|---:|---:|---|
+| CPU | 2/2 | 2/2 | Identical |
+| Ruy | 2/2 | 2/2 | Identical |
+
+Each run produced 1,605,632 bytes with SHA-256
+`185172dcb0249b5c82e7cb6c18e88512a3c0ebdd4f841959813a2fcf50bff26f`.
+Both backends differ from the G-4 zero-input output `fa72f470…`.
+The CPU and ruy outputs also happen to match each other on this model.
+The loader traces confirm both factory bindings from each selected
+backend's private DSO.
+
+**Train factory PASS, 4/4.** Each probe first loads
+`libonert_core.so`. It then loads the guest path
+`/usr/lib/nnfw/backend/libbackend_train.so` with
+`RTLD_NOW | RTLD_LOCAL`. The private QEMU prefix supplies this path
+from the corresponding G-4 RPM. Both factory addresses resolve to that
+DSO and the create and destroy calls each complete once per process.
+Every loader trace confirms 44/44 required train-to-CPU bindings.
+The training step remains **BLOCKED** for the component limitation
+documented in G-4. No training model was changed.
+
+[Trial evidence](g4b-trials.csv) · [Identity and gate summary](g4b-summary.json)
