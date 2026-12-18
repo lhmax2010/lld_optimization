@@ -1,0 +1,16 @@
+{
+  "b-prime": {
+    "exit": 0,
+    "matches_public_patch": true,
+    "only_spec_patch_staging_added": true,
+    "patch_apply_messages": 1,
+    "patch_sha256": "622d23744b3e32be45d5b7b34a667bab48dd7222a86b825c6071d0346dd3068b"
+  },
+  "c-prime": {
+    "exit": 0,
+    "matches_public_patch": true,
+    "only_spec_patch_staging_added": true,
+    "patch_apply_messages": 1,
+    "patch_sha256": "622d23744b3e32be45d5b7b34a667bab48dd7222a86b825c6071d0346dd3068b"
+  }
+}

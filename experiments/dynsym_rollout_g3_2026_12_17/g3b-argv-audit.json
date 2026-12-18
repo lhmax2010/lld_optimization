@@ -1,0 +1,70 @@
+{
+  "argv": {
+    "aux-link": {
+      "baseline": 32,
+      "candidate": 32,
+      "normalized_identical": true
+    },
+    "compile": {
+      "baseline": 8,
+      "candidate": 8,
+      "normalized_identical": true
+    },
+    "final-link": {
+      "baseline": 4,
+      "candidate": 4,
+      "normalized_identical": true
+    },
+    "other": {
+      "baseline": 6,
+      "candidate": 6,
+      "normalized_identical": true
+    }
+  },
+  "final_links_use_response_files": false,
+  "identical_installed_nevra_header_payload": true,
+  "injected": [
+    {
+      "final": true,
+      "map_count": 1,
+      "tool": "/bin/armv7l-tizen-linux-gnueabi-clang++",
+      "undefined_version_count": 1
+    },
+    {
+      "final": true,
+      "map_count": 1,
+      "tool": "/emul//usr/bin/clang-22",
+      "undefined_version_count": 1
+    },
+    {
+      "final": true,
+      "map_count": 1,
+      "tool": "/usr/bin/ld.lld",
+      "undefined_version_count": 1
+    },
+    {
+      "final": true,
+      "map_count": 1,
+      "tool": "/emul//usr/bin/lld",
+      "undefined_version_count": 1
+    }
+  ],
+  "ld_only_expected_new_flags": true,
+  "original_archive_unchanged": true,
+  "package_counts": [
+    149,
+    149
+  ],
+  "pass": true,
+  "project_config_unchanged": true,
+  "tool_only_version_queries": [
+    5,
+    4
+  ],
+  "tool_sha_matches": {
+    "accelerator_clang": true,
+    "accelerator_lld": true,
+    "lld": true,
+    "target_clang": true
+  }
+}

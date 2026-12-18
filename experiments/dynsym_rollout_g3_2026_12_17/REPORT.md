@@ -196,3 +196,22 @@ condition, checking the length before reading offsets 4–7.
 size conclusion remain in G-3.
 
 Patch SHA-256 `622d23744b3e32be45d5b7b34a667bab48dd7222a86b825c6071d0346dd3068b`.
+
+### Step 2. B′ and C′ isolated builds — PASS
+
+B′ and C′ each completed one GBS build from the G-3 frozen repository.
+Both builds applied the same SHA-verified patch exactly once. Relative to
+their corresponding original specs, both add only the same RPM patch
+declaration and application in `%prep`.
+
+The installed identities match 149/149 by NEVRA, RPM header digest and
+payload digest. Target and accelerated Clang/LLD hashes match. Eight
+compile argv and 32 auxiliary link argv match after normalizing temporary
+CMake probe names. Only the single final DSO link receives the map and
+`--undefined-version` across the four captured execve layers. There
+are no final linker response files. The trace also contains one extra
+standalone tool version query on B′, with no build output.
+
+[Patch application proof](g3b-patch-build-proof.json) ·
+[Argv audit](g3b-argv-audit.json) ·
+[B′ build](g3b-b-prime-build.json) · [C′ build](g3b-c-prime-build.json)

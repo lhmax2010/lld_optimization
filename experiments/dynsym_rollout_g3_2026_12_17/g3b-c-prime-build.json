@@ -1,0 +1,52 @@
+{
+  "accelerator_clang": {
+    "path": "/emul/usr/bin/clang-22",
+    "sha256": "dc0ca13db5f3110f12da16f2bac905e20baa4ecec012bc7a9e2f3fb2fbbebc97"
+  },
+  "accelerator_lld": {
+    "path": "/emul/usr/bin/lld",
+    "sha256": "95c7d1dad5a48978671416e329a63ba3140a40818f8cfa30394319c0667d2792"
+  },
+  "actual_final_tools": [
+    "/bin/armv7l-tizen-linux-gnueabi-clang++",
+    "/emul//usr/bin/clang-22",
+    "/usr/bin/ld.lld",
+    "/emul//usr/bin/lld"
+  ],
+  "actual_tool_execve": {
+    "/bin/armv7l-tizen-linux-gnueabi-clang": 3,
+    "/bin/armv7l-tizen-linux-gnueabi-clang++": 7,
+    "/bin/clang": 2,
+    "/bin/ld.lld": 3,
+    "/emul//usr/bin/clang-22": 12,
+    "/emul//usr/bin/lld": 14,
+    "/emul/usr/bin/clang-22": 2,
+    "/usr/bin/ld.lld": 11
+  },
+  "elf": {
+    "bytes": 7058968,
+    "sha256": "eca04471b6f4e8cb38621eb7c71b5a6b5e975f84e8b0feaf0b7dcff4f1c6b6c2"
+  },
+  "exit_code": 0,
+  "lld": {
+    "path": "/usr/bin/ld.lld",
+    "rpm": "llvm-22.1.8-1.7.armv7l",
+    "sha256": "f31dd87b1262de96c418cb6cbfb1459279312d59afd79c25af454224044b4342"
+  },
+  "log_sha256": "89a501358431352a9572947d1e6836804439989f5b4816d5f5e841235d0baa18",
+  "published": {
+    "bytes": 8244356,
+    "sha256": "dd3e3e693d32b23afb14f40f3acdb88659ddaf2223ddcd31d800c6f8c4da1062"
+  },
+  "resources": {
+    "Elapsed (wall clock) time (h:mm:ss or m:ss)": "1:32.23",
+    "Maximum resident set size (kbytes)": "318744"
+  },
+  "same_elf_as_published": false,
+  "target_clang": {
+    "path": "/usr/bin/clang-22",
+    "rpm": "clang-22.1.8-1.7.armv7l",
+    "sha256": "c70200c0300fc5178f5ba7d15bbee37d38006e103b78d797831e3cd3d005e0bf"
+  },
+  "trace_sha256": "f1156d216250315fa2850c567b01599df2fe62b068eea044a3f4e1d33e5b34aa"
+}
