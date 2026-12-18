@@ -1,0 +1,11 @@
+--- a/src/inference_engine_tflite.cpp
++++ b/src/inference_engine_tflite.cpp
+@@ -136,7 +136,7 @@
+ 		file.close();
+ 
+ 		// Verify TFLite magic number (TFL3)
+-		if (buffer[0] != 'T' || buffer[1] != 'F' || buffer[2] != 'L' || buffer[3] != '3') {
++		if (buffer.size() < 8 || buffer[4] != 'T' || buffer[5] != 'F' || buffer[6] != 'L' || buffer[7] != '3') {
+ 			LOGE("Invalid TFLite magic number in %s", mWeightFile.c_str());
+ 			return INFERENCE_ENGINE_ERROR_INVALID_DATA;
+ 		}

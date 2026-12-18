@@ -169,3 +169,30 @@ Re-run with both plugin load orders for the inference workload.
 
 [Measured sizes](size-ab.csv) · [ABI, bindings and runtime evidence](validation-summary.json) ·
 [Verification script](verify_ab.py) · [Probe and isolated runner](loader_probe.cpp)
+
+## G-3b. Symmetric inference-only experiment
+
+### Step 1. Format evidence and test patch
+
+Original SRPM source `src/inference_engine_tflite.cpp:139`:
+
+```cpp
+if (buffer[0] != 'T' || buffer[1] != 'F' || buffer[2] != 'L' || buffer[3] != '3') {
+```
+
+In the frozen build root, `flatbuffers/buffer.h:160–164` defines
+`GetBufferIdentifier(buf, size_prefixed = false)` by adding
+`sizeof(uoffset_t)` for the ordinary buffer. `flatbuffers/base.h:328`
+defines `uoffset_t` as `uint32_t`, and line 358 defines a four-byte file
+identifier. The ordinary-model identifier therefore occupies offsets
+4–7. The TFLite devel header
+`tensorflow2/compiler/mlir/lite/schema/schema_generated.h` defines the
+model identifier as `TFL3`. The selected original model's prefix is
+`20 00 00 00 54 46 4c 33`.
+
+The [test patch](test-only-tfl3-offset.patch) replaces just that
+condition, checking the length before reading offsets 4–7.
+**仅用于测试，不是本项目的交付。** The original RPM results and
+size conclusion remain in G-3.
+
+Patch SHA-256 `622d23744b3e32be45d5b7b34a667bab48dd7222a86b825c6071d0346dd3068b`.
