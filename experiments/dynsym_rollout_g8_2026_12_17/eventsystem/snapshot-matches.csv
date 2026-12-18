@@ -1,0 +1,3 @@
+path,rpm,repo,version,vcs,rpm_sha256,rpm_href
+/etc/package-manager/parserlib/metadata/libeventsystem-plugin.so,eventsystem.armv7l,unified,0.1.63-1,platform/core/appfw/libeventsystem#5ef57381a56393ec8fb579ac54f3849dba834327,d383c130efd12238806ec069c75e082a76fe428d64c6cd36a28de9de24a23f74,armv7l/eventsystem-0.1.63-1.armv7l.rpm
+/usr/share/esd/mod/libesd-mod-group.so,esd-mod-group.armv7l,unified,0.1.63-1,platform/core/appfw/libeventsystem#5ef57381a56393ec8fb579ac54f3849dba834327,4e94c004560a3b169a5e6d665f7cb1614c056d6ade1be32ef9526418d4dc2a4b,armv7l/esd-mod-group-0.1.63-1.armv7l.rpm

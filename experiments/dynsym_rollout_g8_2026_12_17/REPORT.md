@@ -5,6 +5,7 @@
 | 源码包 | 预检结论 | 叶子 | 叶子静态代理值 | ARMv7l 依赖解析 |
 |---|---|---:|---:|---:|
 | [nnstreamer](nnstreamer/REPORT.md) | BUILD，仅 TFLite filter | 17 | 954,594 B（首个目标 937,594 B） | 345，缺失 0 |
+| [eventsystem](eventsystem/REPORT.md) | NOT_BUILD，ESD group 需保护，metadata 无节省 | 1 | 0 B | 231，缺失 0 |
 
 BUILD 表示可进入后续构建批次。首道门槛是未修改的 Baseline ELF 与同快照发布 RPM 逐字节一致，并从实际 execve 和二进制 SHA 核对 Tizen LLD。候选随后须证明只改指定最终链接、严格 ABI、强符号解析和 A/B 功能门槛。
 

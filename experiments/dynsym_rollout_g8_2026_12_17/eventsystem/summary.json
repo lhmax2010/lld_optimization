@@ -1,0 +1,16 @@
+{
+  "nevr_vcs_dso_matches": 2,
+  "solver_selected": 231,
+  "missing": [],
+  "edgetpu_provider_arches": [],
+  "spec_warnings": [],
+  "graph": {
+    "LEAF": 1,
+    "GLOBAL_AND_DT_NEEDED_PROVIDER": 1
+  },
+  "classification": {
+    "METADATA_PLUGIN": 1,
+    "ESD_GROUP": 1
+  },
+  "leaf_proxy_bytes": 0
+}
