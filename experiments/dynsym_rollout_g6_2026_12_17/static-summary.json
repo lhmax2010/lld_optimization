@@ -1,0 +1,78 @@
+{
+  "closure_pass": false,
+  "desc_gentool_build_output_matches": true,
+  "desc_gentool_in_build": {
+    "baseline": {
+      "build_sha256": "6391fea94b3fe32fb2921134df711ca11250a82731c7126621a5dda769787193",
+      "installed_matches": true,
+      "packed_sha256": "6391fea94b3fe32fb2921134df711ca11250a82731c7126621a5dda769787193",
+      "size": 6858
+    },
+    "candidate": {
+      "build_sha256": "6391fea94b3fe32fb2921134df711ca11250a82731c7126621a5dda769787193",
+      "installed_matches": true,
+      "packed_sha256": "6391fea94b3fe32fb2921134df711ca11250a82731c7126621a5dda769787193",
+      "size": 6858
+    }
+  },
+  "global_leaf_entries": 40,
+  "imports": {
+    "baseline": {
+      "needed_preloads": 5894,
+      "strong": 5896
+    },
+    "candidate": {
+      "needed_preloads": 5894,
+      "strong": 5896
+    }
+  },
+  "loader_only_lists_equal": true,
+  "loader_only_symbols": 2,
+  "rpm_abi": {
+    "--provides": true,
+    "--requires": true
+  },
+  "strict_abi_pass": true,
+  "top5_elf": [
+    {
+      "baseline_bytes": 1593684,
+      "candidate_bytes": 1151388,
+      "delta_bytes": -442296,
+      "delta_pct": "-27.7531",
+      "dso": "libtizen_bluetooth.so",
+      "metric": "ELF"
+    },
+    {
+      "baseline_bytes": 621448,
+      "candidate_bytes": 499264,
+      "delta_bytes": -122184,
+      "delta_pct": "-19.6612",
+      "dso": "libtizen_calendar.so",
+      "metric": "ELF"
+    },
+    {
+      "baseline_bytes": 1144876,
+      "candidate_bytes": 1067128,
+      "delta_bytes": -77748,
+      "delta_pct": "-6.7910",
+      "dso": "libtizen_ml.so",
+      "metric": "ELF"
+    },
+    {
+      "baseline_bytes": 797372,
+      "candidate_bytes": 725360,
+      "delta_bytes": -72012,
+      "delta_pct": "-9.0312",
+      "dso": "libtizen_contact.so",
+      "metric": "ELF"
+    },
+    {
+      "baseline_bytes": 649636,
+      "candidate_bytes": 578484,
+      "delta_bytes": -71152,
+      "delta_pct": "-10.9526",
+      "dso": "libtizen_iotcon.so",
+      "metric": "ELF"
+    }
+  ]
+}

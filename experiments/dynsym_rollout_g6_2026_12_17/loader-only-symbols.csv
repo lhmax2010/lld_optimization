@@ -1,0 +1,5 @@
+dso,side,symbol,version,resolves_from_image_loader
+libtizen_bluetooth.so,baseline,_ZN8picojson5value3getIlEERT_v,,False
+libtizen_bluetooth.so,baseline,_ZNK8picojson5value2isIlEEbv,,False
+libtizen_bluetooth.so,candidate,_ZN8picojson5value3getIlEERT_v,,False
+libtizen_bluetooth.so,candidate,_ZNK8picojson5value2isIlEEbv,,False

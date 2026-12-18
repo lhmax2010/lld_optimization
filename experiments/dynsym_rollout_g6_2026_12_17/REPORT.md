@@ -51,3 +51,40 @@ ELF are byte-identical, including the five protected DSOs and
 
 [Argv audit](candidate-audit.json) · [Control ELF](control-elf.csv) ·
 [Map identity](candidate-map-summary.json)
+
+## Step 4. Static size, ABI and generated descriptor
+
+| ELF reduction rank | DSO | Baseline B | Candidate B | Delta B |
+|---:|---|---:|---:|---:|
+| 1 | libtizen_bluetooth.so | 1,593,684 | 1,151,388 | −442,296 |
+| 2 | libtizen_calendar.so | 621,448 | 499,264 | −122,184 |
+| 3 | libtizen_ml.so | 1,144,876 | 1,067,128 | −77,748 |
+| 4 | libtizen_contact.so | 797,372 | 725,360 | −72,012 |
+| 5 | libtizen_iotcon.so | 649,636 | 578,484 | −71,152 |
+
+The 45-ELF total is 14,357,856 → 12,818,956 B, **−1,538,900 B
+(−10.72%)**. The runtime RPM is 2,493,088 → 2,270,468 B,
+**−222,620 B (−8.93%)**. `.dynsym` falls 170,016 B, `.dynstr`
+976,217 B, and `.gnu.hash` 78,048 B. The `.text` and `.rodata`
+sizes are unchanged. Per-DSO data covers all requested sections.
+
+**Strict ABI PASS.** SONAME, ordered DT_NEEDED, version needs,
+RPM Requires/Provides, runpaths and checked hardening indicators
+match. Every selected leaf retains GLOBAL DEFAULT `XW_Initialize`.
+**Strong resolution FAIL on both arms.** The published dependency
+closure, frozen loader directories and three global preloads supply
+**5,894/5,896** strong imports per arm. The two residual names are
+identical on both sides and absent from the inspected Chromium, LWE
+and WRT Node loader exports. In `src/bluetooth/bluetooth_util.cc:36–42`,
+`GetListenerHandle` invokes `picojson::value::is<long>()` and
+`get<long>()`. Those are the two undefined symbols. The SRPM's
+`src/common/picojson.h:340–380` specializes int64_t conditionally and
+has no explicit long specialization for this ARM32 case.
+
+**In-build desc_gentool PASS.** Both original build tools generated
+the same 6,858-byte `plugins.json`, also byte-identical to each package's
+copy. SHA-256
+`6391fea94b3fe32fb2921134df711ca11250a82731c7126621a5dda769787193`.
+
+[Size by DSO](size-ab.csv) · [ABI](abi.csv) · [Imports](resolution.csv) ·
+[Residual names](loader-only-symbols.csv) · [Static summary](static-summary.json)
