@@ -366,3 +366,11 @@ duplicate read-only check; device items batched into one future window (ask user
 I-1 = `pm/CODEX_TASKS_2026-12-18_ICF_V2_PACKAGE.md`: dali3-adaptor (source of all 10 O2 Dali3
 inputs); stock LLD identity → Baseline==published → static L0/L2 LLD → L0 relink equivalence
 gate → Candidate via `--ld-path` → fold audit, ABI, QEMU dlopen, H1 probe with L2.
+
+### 2026-12-18 Same-day batch replaces I-1 for today
+
+User: I-1 (dali3-adaptor builds) won't finish today; wants tasks that can land in this
+week's report. Issued `pm/CODEX_TASKS_2026-12-18_TODAY.md` in the one LLVM/LLD session,
+sequential: T1 duplicate static TFLite read-only check; T2 = I-1 step 0 (does the shipped
+LLD default to Safe ICF without the EHABI fix?); T3 Clang option all-green (llvm-dis,
+llvm-objcopy) + export 5 dynsym spec patches to patches/12–16. I-1 builds move to next week.
