@@ -1,0 +1,75 @@
+{
+  "image_elf": 2837,
+  "image_dso": 2059,
+  "devel": [
+    {
+      "repository": "base",
+      "devel_rpms": 122,
+      "so_filenames": 426,
+      "pc_filenames": 396
+    },
+    {
+      "repository": "unified",
+      "devel_rpms": 699,
+      "so_filenames": 1622,
+      "pc_filenames": 1217
+    }
+  ],
+  "decision_counts": {
+    "LLD_MARKER_ORIGIN_UNKNOWN": 405,
+    "SDK_FILENAME_HIT": 555,
+    "HAS_DT_NEEDED": 849,
+    "SOURCE_RPM_UNKNOWN": 1,
+    "LINKER_UNKNOWN": 173,
+    "ALREADY_DONE": 75,
+    "BUNDLED_TOOLCHAIN_EXCLUDED": 1
+  },
+  "eligible": {
+    "source_packages": 0,
+    "dso_count": 0,
+    "dynsym": 0,
+    "dynstr": 0,
+    "gnu_hash": 0,
+    "hidden_entries": 0,
+    "dynsym_proxy": 0,
+    "dynstr_proxy": 0,
+    "gnu_hash_proxy": 0,
+    "total_proxy": 0
+  },
+  "held": {
+    "source_packages": 89,
+    "dso_count": 405,
+    "dynsym": 1181264,
+    "dynstr": 3374538,
+    "gnu_hash": 187084,
+    "hidden_entries": 23397,
+    "dynsym_proxy": 374352,
+    "dynstr_proxy": 1905919,
+    "gnu_hash_proxy": 93588,
+    "total_proxy": 2373859
+  },
+  "eligible_above_50000": {
+    "source_packages": 0,
+    "dso_count": 0,
+    "dynsym": 0,
+    "dynstr": 0,
+    "gnu_hash": 0,
+    "hidden_entries": 0,
+    "dynsym_proxy": 0,
+    "dynstr_proxy": 0,
+    "gnu_hash_proxy": 0,
+    "total_proxy": 0
+  },
+  "held_above_50000": {
+    "source_packages": 6,
+    "dso_count": 50,
+    "dynsym": 325728,
+    "dynstr": 1730951,
+    "gnu_hash": 112136,
+    "hidden_entries": 14507,
+    "dynsym_proxy": 232112,
+    "dynstr_proxy": 1451931,
+    "gnu_hash_proxy": 58028,
+    "total_proxy": 1742071
+  }
+}
