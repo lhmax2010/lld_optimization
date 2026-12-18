@@ -1,0 +1,28 @@
+{
+  "build_exit": 0,
+  "build_log_sha256": "109be6b3e3582f7cfece10c3a625b48fecbd1325f2791af802476e38eeb74dee",
+  "built_rpms": 29,
+  "elf_count": 104,
+  "execve_sha256": "b73f84bd16dd1fc1f4017b83438bc9b4f4f41e1883ca6887acdf0695caf621d1",
+  "extra_rpms": [],
+  "filter_link_exec_counts": {
+    "/emul//usr/bin/lld": 1,
+    "/usr/bin/ld.lld": 1
+  },
+  "identical": 104,
+  "missing_rpms": [],
+  "pass": true,
+  "reference_rpms": 29,
+  "tool_exec_counts": {
+    "/emul//usr/bin/clang-22": 534,
+    "/emul//usr/bin/lld": 141,
+    "/emul/usr/bin/clang-22": 17,
+    "/usr/bin/ld.lld": 141
+  },
+  "toolchain_hashes": {
+    "emul/usr/bin/clang-22": "dc0ca13db5f3110f12da16f2bac905e20baa4ecec012bc7a9e2f3fb2fbbebc97",
+    "emul/usr/bin/lld": "95c7d1dad5a48978671416e329a63ba3140a40818f8cfa30394319c0667d2792",
+    "usr/bin/clang-22": "c70200c0300fc5178f5ba7d15bbee37d38006e103b78d797831e3cd3d005e0bf",
+    "usr/bin/lld": "f31dd87b1262de96c418cb6cbfb1459279312d59afd79c25af454224044b4342"
+  }
+}
