@@ -85,3 +85,27 @@ listing differing ELFs/sections.
 
 Output: `experiments/icf_v2_package_2026_12_18/`; commit + push after steps 0, 3, 4, 5;
 no binaries in git (manifests, SHA, summaries only); report ≤ 15 lines.
+
+---
+
+## PM update after T2 (2026-12-18, `ad4f98f`) — supersedes step 0 and parts of steps 2–4
+
+Step 0 is DONE (T2). Facts:
+- Official Base `20261214.053108` LLD has none of 03/04/05/05b: **ICF is off by default**.
+  Shipped packages therefore do not carry the EHABI misfold (unless a package passes `--icf`
+  explicitly); the ICF saving is not in the official toolchain yet.
+- The linker that actually runs in GBS is the **accelerated x86 `/emul/usr/bin/lld`**
+  (`95c7d1da…`, from `clang-accel-x86_64-armv7l-0.4-1.2`, copied from host
+  `llvm-22.1.8-1.8.x86_64`; same source tarball and the same 4 packaging patches as the ARM
+  `llvm-22.1.8-1.7`). `f31dd87b…` is the ARM `/usr/bin/lld`, not the executing binary.
+
+Changes to the plan:
+- Step 2b: build L0/L2 as x86-64 static LLD from `llvm-22.1.8-1.8.src.rpm` with its 4 packaging
+  patches applied in spec order. L2 = L0 + 03 + 04 + 05 + 05b.
+- Step 3 gate unchanged (replay Baseline links with L0 → byte-identical). Also confirm the
+  Baseline execve trace shows `/emul/usr/bin/lld` `95c7d1da…` for every final link.
+- New optional step 3b (relink only, no package build): replay Baseline links with
+  L1 = L0 + 03 only (Safe ICF default, no EHABI fix) and run `audit_v2.py`; report the
+  number of DIFFERENT pairs. This shows at package level why 03 must ship with 04/05.
+- Interpretation: Baseline has no ICF, so Candidate vs Baseline = the full "Safe ICF + v2"
+  saving for dali3-adaptor.

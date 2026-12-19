@@ -374,3 +374,18 @@ week's report. Issued `pm/CODEX_TASKS_2026-12-18_TODAY.md` in the one LLVM/LLD s
 sequential: T1 duplicate static TFLite read-only check; T2 = I-1 step 0 (does the shipped
 LLD default to Safe ICF without the EHABI fix?); T3 Clang option all-green (llvm-dis,
 llvm-objcopy) + export 5 dynsym spec patches to patches/12–16. I-1 builds move to next week.
+
+### 2026-12-18 T1–T3 accepted
+
+- T1 (`e50e4f0`): SAME_SOURCE — both TFLite plugins link the same
+  `tensorflow2-lite-devel 2.18.0-1` static archive (SHA `9752b1e5…`), 1,040 shared members
+  (~6.29 MB .text each); no shared TFLite runtime is published; net estimate of one shared
+  runtime ≈ 4,440,271 B (static scenario, generous 1.9 MB overhead reserve). Owners:
+  tensorflow2 (add shared runtime + SONAME), inference-engine-tflite (`CMakeLists.txt:13`),
+  nnstreamer (`tensor_filter/meson.build:190,249–254`).
+- T2 (`ad4f98f`): official LLD has none of 03/04/05/05b; ICF off by default → shipped
+  products not exposed to the EHABI misfold; ICF gain not in official toolchain. Executing
+  GBS linker is accel x86 `/emul/usr/bin/lld` `95c7d1da…`. I-1 task updated (L0/L2 from
+  llvm-22.1.8-1.8 SRPM; optional 3b counts misfolds with 03-only).
+- T3 (`b557ee3`): Clang option all-green — Baseline and L6 both 1,227 PASS / 0 FAIL on 1,402
+  Driver tests; option test 1/1. Dynsym patches exported as `patches/12–16`, 46 maps SHA-checked.
