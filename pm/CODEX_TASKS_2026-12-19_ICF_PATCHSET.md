@@ -69,3 +69,12 @@ such tests. Mainline (06/07) is unaffected by this because it does not change th
 
 Output: `experiments/icf_v2_package_2026_12_18/i2b-*`, `patches/03a`, README; one commit;
 report ≤ 6 lines.
+
+---
+
+## PM audit of I-2b (`16ff7b6`) — ACCEPTED
+
+- Symbol audit: all 7 folded filler sections (`.text.4/.5`, `.text.03–.07`) carry no symbol entries at all (stricter than required); STOP condition not hit. This confirms the 2 I-2 failures were test-layout assumptions, not wrong folds.
+- `patches/03a` touches only 5 `ld.lld` RUN lines (arm-bl-v6.s L3/10/16, arm-thunk-multipass-plt.s L3/9), each appending `--icf=none`; full `lld/test` tree diff shows no other change. README order 03→03a→04→04a→05→05a→05b.
+- check-lld: 3,184 discovered, 2,559 pass / 0 fail / 625 unsupported (= I-2 2,557 + the 2 fixed); discovered/unsupported unchanged; linker SHA `09c2918f…` = I-1b L2 = I-2.
+- Status: Tizen ICF v2 patch set is self-contained (applies, builds with host Clang, check-lld green, dali3-adaptor −219,616 B with 0 wrong folds). Remaining before any adoption: device C++ exception-path test in the next device window. Mainline 06/07 gaps (prerequisite, `d->value==0`, narrowing) stay open, fix only if an upstream report is decided.

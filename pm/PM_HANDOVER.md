@@ -413,3 +413,7 @@ Object-identical relink A/B on 14 dali3-adaptor links: ICF v2 (03+04+05+05b) vs 
 arms (pre-existing: feedback plugin missing libfeedback DT_NEEDED; 2 imports hidden in main lib)
 → owner item. Our patch set is not self-contained: 05 needs a prerequisite missing from 04, and
 05 has a narrowing conversion Clang rejects → I-2 adds 04a/05a, full check-lld, replay identity.
+
+### 2026-12-18 — I-2b accepted (`16ff7b6`)
+- 03a pins `--icf=none` in 5 RUN lines of 2 ARM layout tests; folded filler sections had no symbols. check-lld 2,559/0/625. ICF v2 patch stack 03→03a→04→04a→05→05a→05b is self-contained and green.
+- Next: ICF v2 device exception-path test joins the next device window (user books board). Then next-week items: TFLite shared-lib proposal, 4-item defect handoff, shared helper 2nd component, dynsym allowlist tool.
