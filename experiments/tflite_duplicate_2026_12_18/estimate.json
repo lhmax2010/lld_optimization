@@ -1,0 +1,23 @@
+{
+  "bytes_removed": 12687960,
+  "existing_wrappers": [
+    "/usr/lib/libinference-engine-tflite.so",
+    "/usr/lib/nnstreamer/filters/libnnstreamer_filter_tensorflow2-lite.so"
+  ],
+  "image_index_sha256": "c330b23bfaf12ab23939af46a90bd2e758e7f2d7f62fa36c643af9b09d4f5945",
+  "model_net_saving": 4440271,
+  "net_before_overhead": 6341911,
+  "new_shared_file_estimate": 8247689,
+  "overhead_proxy": 1901640,
+  "removable": {
+    "inference": 6342716,
+    "nnstreamer": 6345244
+  },
+  "shared_runtime_rpm_candidates": 0,
+  "shared_union_text_rodata": 6346049,
+  "wrapper_bytes": {
+    "inference": 8244356,
+    "nnstreamer": 8243264
+  },
+  "wrapper_c_exports": 88
+}

@@ -1,0 +1,3 @@
+side,dso,archive,rpm,srpm,vcs,archive_sha256,byte_equal
+inference,libinference-engine-tflite.so,/usr/lib/libtensorflow2-lite.a,tensorflow2-lite-devel-2.18.0-1.armv7l,tensorflow2-2.18.0-1.src.rpm,platform/upstream/tensorflow2#ea3f134d35fc64667c2eebd72992bbb3c8e0069d,9752b1e5b1f0ea7dfd0c590861933ac266a62e4a6641f04bb293c27a21737038,True
+nnstreamer,libnnstreamer_filter_tensorflow2-lite.so,/usr/lib/libtensorflow2-lite.a,tensorflow2-lite-devel-2.18.0-1.armv7l,tensorflow2-2.18.0-1.src.rpm,platform/upstream/tensorflow2#ea3f134d35fc64667c2eebd72992bbb3c8e0069d,9752b1e5b1f0ea7dfd0c590861933ac266a62e4a6641f04bb293c27a21737038,True

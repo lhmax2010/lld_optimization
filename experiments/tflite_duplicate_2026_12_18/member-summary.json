@@ -1,0 +1,36 @@
+{
+  "archive_member_count": 1348,
+  "same_input_section_bytes": {
+    ".rodata": 54207,
+    ".text": 6287704
+  },
+  "shared_extractions": 1040,
+  "sides": {
+    "inference": {
+      "common": {
+        ".rodata": 54248,
+        ".text": 6288468
+      },
+      "extractions": 1040,
+      "unattributed": [],
+      "unique": {
+        ".rodata": 0,
+        ".text": 0
+      },
+      "unique_members": 0
+    },
+    "nnstreamer": {
+      "common": {
+        ".rodata": 54208,
+        ".text": 6288348
+      },
+      "extractions": 1042,
+      "unattributed": [],
+      "unique": {
+        ".rodata": 0,
+        ".text": 2688
+      },
+      "unique_members": 2
+    }
+  }
+}

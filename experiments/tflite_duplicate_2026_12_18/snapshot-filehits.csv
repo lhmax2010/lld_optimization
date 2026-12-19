@@ -1,0 +1,13 @@
+snapshot,name,arch,source,version,path,rpm_sha256,role
+unified,inference-engine-tflite,aarch64,inference-engine-tflite-0.0.9-0.src.rpm,0.0.9-0,/usr/lib64/libinference-engine-tflite.so,33e4ddfdca1154d9b9c93ed4927095964889bcfad904e07d4f71372ea1300e8d,COMPONENT_PLUGIN_OR_WRAPPER
+unified,inference-engine-tflite,armv7l,inference-engine-tflite-0.0.9-0.src.rpm,0.0.9-0,/usr/lib/libinference-engine-tflite.so,f3cbe1905bf1632858d90df5bc9f8b4d97047068803525ec7d595c516e5241cd,COMPONENT_PLUGIN_OR_WRAPPER
+unified,inference-engine-tflite,x86_64,inference-engine-tflite-0.0.9-0.src.rpm,0.0.9-0,/usr/lib64/libinference-engine-tflite.so,429de90dc4475f937bd5e717ff74ea6b358a4740ce63addc16644e4944069f81,COMPONENT_PLUGIN_OR_WRAPPER
+unified,nnstreamer-devel-static,aarch64,nnstreamer-2.7.0-0.src.rpm,2.7.0-0,/usr/lib64/libnnstreamer_filter_tensorflow2-lite.a,987ff66c18df395383ddddc95b9ab35dd41c9a6dcdfdc34112fdaa85b286ffe5,COMPONENT_PLUGIN_OR_WRAPPER
+unified,nnstreamer-devel-static,armv7l,nnstreamer-2.7.0-0.src.rpm,2.7.0-0,/usr/lib/libnnstreamer_filter_tensorflow2-lite.a,2c4feaf74481ed43048366c9735e2bc5a4c83261ff4eb3c98b42f36481050010,COMPONENT_PLUGIN_OR_WRAPPER
+unified,nnstreamer-devel-static,x86_64,nnstreamer-2.7.0-0.src.rpm,2.7.0-0,/usr/lib64/libnnstreamer_filter_tensorflow2-lite.a,55744c485c7118daf9a468be234d00d21c47853d40b8e39ee0b91c70d6a1558a,COMPONENT_PLUGIN_OR_WRAPPER
+unified,nnstreamer-tensorflow2-lite,aarch64,nnstreamer-2.7.0-0.src.rpm,2.7.0-0,/usr/lib/nnstreamer/filters/libnnstreamer_filter_tensorflow2-lite.so,e450b86855f8ba5c6a7a473c98dd6eeb989db301a6dfc648cd9fbff6abd61e93,COMPONENT_PLUGIN_OR_WRAPPER
+unified,nnstreamer-tensorflow2-lite,armv7l,nnstreamer-2.7.0-0.src.rpm,2.7.0-0,/usr/lib/nnstreamer/filters/libnnstreamer_filter_tensorflow2-lite.so,98cd72f61d21e1e79788d3a4b6af156e04a15d23db7fc1f8d1b0c025b8b66b52,COMPONENT_PLUGIN_OR_WRAPPER
+unified,nnstreamer-tensorflow2-lite,x86_64,nnstreamer-2.7.0-0.src.rpm,2.7.0-0,/usr/lib/nnstreamer/filters/libnnstreamer_filter_tensorflow2-lite.so,522f2a329f707aa40bd42917d3e0e2bf71efddcdba0b35e47625d6e209824e57,COMPONENT_PLUGIN_OR_WRAPPER
+unified,tensorflow2-lite-devel,aarch64,tensorflow2-2.18.0-1.src.rpm,2.18.0-1,/usr/lib64/libtensorflow2-lite.a,8d6229adc1eb13cba233a07f81f8728dbca307bd6991a784ddb2a1d8f4354d2c,STATIC_ARCHIVE
+unified,tensorflow2-lite-devel,armv7l,tensorflow2-2.18.0-1.src.rpm,2.18.0-1,/usr/lib/libtensorflow2-lite.a,ea15c2cd28792c537e6ba11a3d9287b1c2db310789fc3b6b67351ee168f83503,STATIC_ARCHIVE
+unified,tensorflow2-lite-devel,x86_64,tensorflow2-2.18.0-1.src.rpm,2.18.0-1,/usr/lib64/libtensorflow2-lite.a,7a05d27f0cff417d4e795f041e44c56a9b079013ac4d5833f196a8f0da4df092,STATIC_ARCHIVE
