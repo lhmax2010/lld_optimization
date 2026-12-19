@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "exit": 0,
+  "discovered": 3184,
+  "counts": {
+    "Unsupported": 625,
+    "Passed": 2559,
+    "Failed": 0
+  },
+  "same_discovery_and_unsupported_as_i2": true,
+  "same_linker_as_i2": true,
+  "linker_sha256": "09c2918f339e3ac7cebb55841cdba521ed4401d4339a1937e0e665543d4e6e34",
+  "changed_tests": [
+    {
+      "test": "arm-bl-v6.s",
+      "lines": [
+        3,
+        10,
+        16
+      ],
+      "original_sha256": "10e69c9b52364dbac9e90357457251cb8b91763c8989ea2bf7b8cf2390239b9b",
+      "patched_sha256": "9d8f67cad671e82bcd475f5eb504ae77d8fb968c816f735cfe265764244d68bf"
+    },
+    {
+      "test": "arm-thunk-multipass-plt.s",
+      "lines": [
+        3,
+        9
+      ],
+      "original_sha256": "b11537d3817ba290a4460b02ff5c84d1f868777d017ca0aa12bf15de6529fcb6",
+      "patched_sha256": "46833aea5a555cb9ffaf2e71e1b869a92f845a2ecb2f6110b6f949a24c2d04ef"
+    }
+  ],
+  "patch_sha256": "c6eb594846f483524f7331197be6bbe1ac9feb7c992fd051057e180e338e9ccf",
+  "check_lld_log_sha256": "315ca874b32514aacb3aafcbdd2dd2ad99a550227102b63e7383d096f0634bd5"
+}

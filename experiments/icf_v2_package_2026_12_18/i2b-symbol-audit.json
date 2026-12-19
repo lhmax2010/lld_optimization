@@ -1,0 +1,69 @@
+{
+  "llvm_readelf_sha256": "273993fc32d36a5d4afd624da697eb2f30019e97f7b14a424448e9e5418c45e8",
+  "inspected_sections": 7,
+  "sections_without_named_symbols": 7,
+  "tests": {
+    "arm-bl-v6.s": {
+      "object_sha256": "ec4411b3856eb521a303440ad546a08a0e388831fb4de4af882d385a210f56c7",
+      "symbol_table_entries": 7,
+      "sections": [
+        {
+          "section": ".text.4",
+          "index": 7,
+          "permitted_symbols": [],
+          "unexpected_symbols": [],
+          "status": "PASS"
+        },
+        {
+          "section": ".text.5",
+          "index": 8,
+          "permitted_symbols": [],
+          "unexpected_symbols": [],
+          "status": "PASS"
+        }
+      ]
+    },
+    "arm-thunk-multipass-plt.s": {
+      "object_sha256": "125ea9d4e41949f306bf0c5999198939bc7e6429f664ad3f1d68082779cea3cc",
+      "symbol_table_entries": 6,
+      "sections": [
+        {
+          "section": ".text.03",
+          "index": 6,
+          "permitted_symbols": [],
+          "unexpected_symbols": [],
+          "status": "PASS"
+        },
+        {
+          "section": ".text.04",
+          "index": 7,
+          "permitted_symbols": [],
+          "unexpected_symbols": [],
+          "status": "PASS"
+        },
+        {
+          "section": ".text.05",
+          "index": 8,
+          "permitted_symbols": [],
+          "unexpected_symbols": [],
+          "status": "PASS"
+        },
+        {
+          "section": ".text.06",
+          "index": 9,
+          "permitted_symbols": [],
+          "unexpected_symbols": [],
+          "status": "PASS"
+        },
+        {
+          "section": ".text.07",
+          "index": 10,
+          "permitted_symbols": [],
+          "unexpected_symbols": [],
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,28 @@
+--- a/lld/test/ELF/arm-bl-v6.s
++++ b/lld/test/ELF/arm-bl-v6.s
+@@ -2,3 +2,3 @@
+ // RUN: llvm-mc -arm-add-build-attributes -filetype=obj -triple=armv6-none-linux-gnueabi %s -o %t
+-// RUN: ld.lld %t -o %t2
++// RUN: ld.lld %t -o %t2 --icf=none
+ // RUN: llvm-objdump --no-print-imm-hex -d --triple=armv6-none-linux-gnueabi --start-address=0x21000 --stop-address=0x21008 %t2 | FileCheck --check-prefix=CHECK-ARM1 %s
+@@ -9,3 +9,3 @@
+ // RUN: llvm-mc -arm-add-build-attributes -filetype=obj -triple=armv6eb-none-linux-gnueabi %s -o %t
+-// RUN: ld.lld %t -o %t2
++// RUN: ld.lld %t -o %t2 --icf=none
+ // RUN: llvm-objdump --no-print-imm-hex -d --triple=armv6eb-none-linux-gnueabi --start-address=0x21000 --stop-address=0x21008 %t2 | FileCheck --check-prefix=CHECK-ARM1 %s
+@@ -16,2 +16,2 @@
+-// RUN: ld.lld --be8 %t -o %t2
++// RUN: ld.lld --be8 %t -o %t2 --icf=none
+ // RUN: llvm-objdump --no-print-imm-hex -d --triple=armv6eb-none-linux-gnueabi --start-address=0x21000 --stop-address=0x21008 %t2 | FileCheck --check-prefix=CHECK-ARM1 %s
+--- a/lld/test/ELF/arm-thunk-multipass-plt.s
++++ b/lld/test/ELF/arm-thunk-multipass-plt.s
+@@ -2,3 +2,3 @@
+ // RUN: llvm-mc -arm-add-build-attributes -filetype=obj -triple=armv5-none-linux-gnueabi %s -o %t
+-// RUN: ld.lld %t -o %t2 --shared
++// RUN: ld.lld %t -o %t2 --shared --icf=none
+ // RUN: llvm-objdump --no-print-imm-hex --no-show-raw-insn --start-address=0x70000c --stop-address=0x700010 --triple=armv5-none-linux-gnueabi -d %t2 | FileCheck %s
+@@ -8,3 +8,3 @@
+ // RUN: llvm-mc -arm-add-build-attributes -filetype=obj -triple=armv5eb-none-linux-gnueabi %s -o %t
+-// RUN: ld.lld %t -o %t2 --shared
++// RUN: ld.lld %t -o %t2 --shared --icf=none
+ // RUN: llvm-objdump --no-print-imm-hex --no-show-raw-insn --start-address=0x70000c --stop-address=0x700010 --triple=armv5eb-none-linux-gnueabi -d %t2 | FileCheck %s
