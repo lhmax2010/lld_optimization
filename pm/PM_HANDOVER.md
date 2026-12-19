@@ -389,3 +389,9 @@ llvm-objcopy) + export 5 dynsym spec patches to patches/12–16. I-1 builds move
   llvm-22.1.8-1.8 SRPM; optional 3b counts misfolds with 03-only).
 - T3 (`b557ee3`): Clang option all-green — Baseline and L6 both 1,227 PASS / 0 FAIL on 1,402
   Driver tests; option test 1/1. Dynsym patches exported as `patches/12–16`, 46 maps SHA-checked.
+
+### 2026-12-18 Weekly frozen; I-1 issued
+
+User: the 12-18 weekly content is final; everything from now on counts toward next week's
+report (12-25). I-1 (ICF v2 dali3-adaptor package build, `pm/CODEX_TASKS_2026-12-18_ICF_V2_PACKAGE.md`
+with the T2 update `82cfb75`) issued now to the LLVM/LLD Codex session.
