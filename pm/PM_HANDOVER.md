@@ -403,3 +403,13 @@ I-1 (`148b0bc`): 9/10 ELF identical to published; `libdali3-adaptor.so.3.0.0` di
 I-1b: diagnose the difference with published debuginfo (A nondeterminism / B input / C link);
 stop on B/C; on A switch to object-identical relink A/B on a kept Baseline build root
 (9 other ELF identical to published + L0 replay identical for all 14 links), then L2 (and L1).
+
+### 2026-12-19 I-1b accepted; I-2 patch-set cleanup issued
+
+I-1b: Baseline drift = `__DATE__/__TIME__` in `dali-adaptor-version.cpp:31` (class A).
+Object-identical relink A/B on 14 dali3-adaptor links: ICF v2 (03+04+05+05b) vs official
+(ICF off) ELF −219,616 B (.text −115,232; extab −91,072; exidx −13,072); 2,311 folds all SAME;
+03-only gives 36 wrong merges; strict ELF ABI 14/14; H1 test PASS. QEMU RTLD_NOW 7/10 on both
+arms (pre-existing: feedback plugin missing libfeedback DT_NEEDED; 2 imports hidden in main lib)
+→ owner item. Our patch set is not self-contained: 05 needs a prerequisite missing from 04, and
+05 has a narrowing conversion Clang rejects → I-2 adds 04a/05a, full check-lld, replay identity.
