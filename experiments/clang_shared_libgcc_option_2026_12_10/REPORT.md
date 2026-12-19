@@ -45,6 +45,25 @@ The frozen five-target replay then verified **5/5** unchanged default driver arg
 
 ## L6
 
+### L6 all-green
+
+**PASS.** Ninja built `llvm-dis` and `llvm-objcopy` in the existing
+LLVM 22.1.8 build tree at `d690b3a`. The compiler path, lit
+configuration and auxiliary tools were identical for the two runs.
+Both arms ran the same 1,402 Driver tests. The additional option-specific
+test ran separately with L6 as it exercises the new option.
+
+| Driver run | Discovered | PASS | FAIL | XFAIL | Unsupported |
+|---|---:|---:|---:|---:|---:|
+| Baseline shared set | 1,402 | 1,227 | 0 | 1 | 174 |
+| L6 shared set | 1,402 | 1,227 | 0 | 1 | 174 |
+| L6 option test | 1 | 1 | 0 | 0 | 0 |
+
+The seven prior failures are resolved on both arms. Zero tests that
+passed on Baseline failed on L6, and the L6-specific test passed 1/1.
+The saved Clang hashes were verified and the build tree retains the L6
+binary. [Counts and SHA-256](l6-all-green.json) · [Repeatable command](l6_all_green.sh)
+
 ### Step 1. Driver suite with the restored auxiliary tools
 
 The single Ninja repair round built `clang-linker-wrapper`,

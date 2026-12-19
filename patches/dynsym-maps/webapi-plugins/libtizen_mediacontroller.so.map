@@ -1,0 +1,19 @@
+{
+  global:
+    "XW_Initialize";
+    "_ZNKSt9type_infoeqERKS_";
+    "_ZNSt12placeholders2_1E";
+    "_ZNSt12placeholders2_2E";
+    "_ZSt19piecewise_construct";
+    "_ZTISt11_Mutex_baseILN9__gnu_cxx12_Lock_policyE2EE";
+    "_ZTISt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE";
+    "_ZTISt19_Sp_make_shared_tag";
+    "_ZTSSt11_Mutex_baseILN9__gnu_cxx12_Lock_policyE2EE";
+    "_ZTSSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE";
+    "_ZTSSt19_Sp_make_shared_tag";
+    "_ZTVSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE";
+    "_ZZNSt19_Sp_make_shared_tag5_S_tiEvE5__tag";
+    "_ZZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tagEN6_GuardC2EPS4_";
+    "_ZZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tagEN6_GuardD2Ev";
+  local: *;
+};

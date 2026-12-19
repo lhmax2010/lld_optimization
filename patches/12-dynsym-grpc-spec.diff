@@ -1,0 +1,6 @@
+--- a/packaging/grpc.spec
++++ b/packaging/grpc.spec
+@@ -34,0 +35 @@
++Source4:       d10-allowlist.map
+@@ -91,0 +93 @@
++export LDFLAGS="${LDFLAGS:-} -Wl,--version-script=%{SOURCE4} -Wl,--undefined-version"

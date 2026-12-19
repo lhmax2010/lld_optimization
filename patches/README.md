@@ -18,6 +18,15 @@
 | `09-gstreamer-shared-helpers-spec.diff` | 共享运行库 helper（包级验证） | GStreamer 1.24.11 spec | 研究阶段的等效做法：在 LDFLAGS 中加 `-L`，指向私有链接脚本 | `experiments/shared_runtime_helpers_2026_12_10/` |
 | `10-gstreamer-c-no-exceptions-spec.diff` | unwind 表缩减 | GStreamer 1.24.11 spec | 给 C 代码的 CFLAGS 追加 `-fno-exceptions` | `experiments/gstreamer_no_c_exceptions_2026_12_11/` |
 | `11-kernel-kdbus-remove-ld-override-1c26a478.patch` | Kernel 适配 LLD | `platform/kernel/linux-tizen-modules-source` | 提交 `1c26a478`：删除 `kernel/Makefile` 中的 `LD = ${CROSS_COMPILE}ld`；已进入 QB `20261125.130358` | LLD-Image-Verify：`kernel-result/history/phase10_kdbus_sandbox/evidence/` |
+| `12-dynsym-grpc-spec.diff` | 动态导出裁剪 | `grpc-1.76.0-0` | D-13a 匿名 version script；`Source4` 使用该轮已核验 map | `experiments/grpc_dynsym_preflight_2026_12_11/` |
+| `13-dynsym-inference-engine-tflite-spec.diff` | 动态导出裁剪 | `inference-engine-tflite-0.0.9-0` | G-3 仅向后端 CMake 目标注入版本脚本；保持生产实验原有 TFL3 检查 | `experiments/dynsym_rollout_g3_2026_12_17/` |
+| `14-dynsym-nnfw-spec.diff` | 动态导出裁剪 | `nnfw-1.28.0-1` | G-4 仅 cpu、ruy、train 三个后端 | `experiments/dynsym_rollout_g4_2026_12_17/` |
+| `15-dynsym-webapi-plugins-spec.diff` | 动态导出裁剪 | `webapi-plugins-2.92-0`，common profile | G-6 在 GYP 生成后限定 40 个叶子链接 | `experiments/dynsym_rollout_g6_2026_12_17/` |
+| `16-dynsym-nnstreamer-spec.diff` | 动态导出裁剪 | `nnstreamer-2.7.0-0` | G-9 只改 Meson 生成的 TFLite filter 链接边 | `experiments/dynsym_rollout_g9_2026_12_18/` |
+
+12–16 为已执行 Candidate 的原样 spec 改动。导出的 46 份 [map 和校验清单](dynsym-maps/SHA256SUMS) 与对应构建中的内容逐字节一致。[输入清单](dynsym-maps/inputs.csv) 记录原 SRPM URL 与 SHA、两侧 spec SHA 和 diff SHA。
+
+从相应 SRPM 导入原始 spec 到 `packaging/`，核实其 SHA 后用 `git apply --unidiff-zero <spec.diff>`。gRPC 还需把 `dynsym-maps/grpc/d10-allowlist.map` 作为 `packaging/d10-allowlist.map` 提供给 Source4。其余四个 spec 在构建中生成所需 map，附带的副本用于对账。验证和推广状态以各原始报告为准。
 
 **ARM 硬件除法没有补丁文件。** 它只是在编译选项中追加 `-mhwdiv=thumb`，其余参数（`-march=armv7-a -mtune=cortex-a8 -mfpu=neon -mfloat-abi=softfp`）不变。做法和验证见 `experiments/gstreamer_hwdiv_component/REPORT.md`。
 

@@ -1,0 +1,43 @@
+{
+  "baseline": {
+    "counts": {
+      "PASS": 1227,
+      "UNSUPPORTED": 174,
+      "XFAIL": 1
+    },
+    "discovered": 1402,
+    "exit": 0,
+    "json_sha256": "1bf9df8500066914af5c8a958802f5b3be6fdb4f611ba882b0d0a132c37987e1",
+    "log_sha256": "e1101cae6fb17509f1ef61f8bdc5b4dc588ced7f420eeede3ee2e49a4025714a"
+  },
+  "baseline_pass_l6_failures": [],
+  "common_set_equal": true,
+  "focused_l6": {
+    "counts": {
+      "PASS": 1
+    },
+    "discovered": 1,
+    "exit": 0,
+    "json_sha256": "5d7c2b43b4ff4d6bfb438b472010518329f6804162fc4ed356aebab8e78b4b0c",
+    "log_sha256": "d2e202733c98a1d1948bea9d97635ca3ed21163098a2479031d3ad5a7e81d7ad"
+  },
+  "l6": {
+    "counts": {
+      "PASS": 1227,
+      "UNSUPPORTED": 174,
+      "XFAIL": 1
+    },
+    "discovered": 1402,
+    "exit": 0,
+    "json_sha256": "ca4d70cc0b9c280aa9f0cb781425bc727ede27bdaa86737a9d6ebfd94f6c6c6d",
+    "log_sha256": "0d40b72378e7ba8d2e955666fc81c74ab650a11125722083bf1bbf30984ac2a4"
+  },
+  "l6_failures": [],
+  "ninja_exit": 0,
+  "ninja_log_sha256": "f203713651a640b26c5b5a24c16f22e69fb91f679e70358f511f0c1008a1c7b7",
+  "pass_gate": true,
+  "tool_sha256": {
+    "llvm-dis": "f8e83f19759dd14851a0c40409df28a9603771a02d8726276abd2ef1e693a5e0",
+    "llvm-objcopy": "850c61d5ec3202428df9b239ebc2b8bc82a80e3685550fe3bcf264aaf9c52127"
+  }
+}
