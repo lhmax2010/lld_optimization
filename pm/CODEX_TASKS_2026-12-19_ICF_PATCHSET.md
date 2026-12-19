@@ -39,3 +39,33 @@
 
 Output: `experiments/icf_v2_package_2026_12_18/i2-*`, `patches/04a`, `patches/05a`, README;
 one commit; report ≤ 8 lines.
+
+---
+
+## PM audit of I-2 (`340f253`) and I-2b
+
+Accepted except the regression gate. 03→04→04a→05→05a→05b apply cleanly; host Clang builds with
+no `-Wno-error`; resulting LLD SHA equals the I-1b L2 linker (`09c2918f…`); Dali 14/14 identical.
+`check-lld` 2,557 pass / **2 fail** / 625 unsupported: `arm-bl-v6.s` (folded `.text.4`,
+`.text.5`) and `arm-thunk-multipass-plt.s` (folded `.text.03`–`.text.07`). Both pass on stock L0
+and with `--icf=none`.
+
+PM reading: these tests use symbol-less filler sections to force branch-range thunks. Safe ICF
+legitimately folds identical sections that carry no address-significant symbol, so the default
+from patch 03 removes the filler and the expected layout disappears. The ICF behavior is correct;
+the tests assume the upstream default (ICF off). Any downstream that changes a default must pin
+such tests. Mainline (06/07) is unaffected by this because it does not change the default.
+
+### I-2b steps
+
+1. Confirm with `llvm-readelf -s` on the test objects that every folded section has no symbol
+   other than mapping symbols (`$a`/`$t`/`$d`) and section symbols. If any folded section carries
+   a named symbol, STOP and report it (that would be a real problem in 03).
+2. Add `patches/03a-tizen-default-icf-pin-layout-tests.patch`: append `--icf=none` only to the
+   `ld.lld` RUN lines of these two tests whose FileCheck expectations depend on the filler layout;
+   change nothing else. README order becomes 03 → 03a → 04 → 04a → 05 → 05a → 05b, with one line
+   on why.
+3. Full `check-lld` again. Gate: 0 failures; discovered/unsupported counts unchanged.
+
+Output: `experiments/icf_v2_package_2026_12_18/i2b-*`, `patches/03a`, README; one commit;
+report ≤ 6 lines.
