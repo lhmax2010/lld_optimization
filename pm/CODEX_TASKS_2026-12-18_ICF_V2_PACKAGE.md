@@ -126,11 +126,11 @@ generation). This must be shown, not assumed.
 
 ### I-1b steps
 
-1. **Diagnose the one difference (read-only, no build, ≤ 1 h).** Compare published and
+1. **Explain the one reproducibility difference (read-only, no build, ≤ 1 h).** Compare published and
    Baseline `libdali3-adaptor.so.3.0.0`: per-section sizes; using the published
    `dali3-adaptor-debuginfo` RPM (same snapshot, read-only download) and the Baseline
-   debug info, find the first differing functions/data symbols and the source/object files
-   they come from. Classify the cause:
+   debug info, list which functions/data differ and which source or object files
+   they come from (reproducible-build analysis). Classify the cause:
    - **A. build nondeterminism** (generated content, timestamps, build paths, ordering) —
      show the generator/source and why it varies;
    - **B. input difference** (header/library version, macro, flag) — show it;
@@ -139,7 +139,7 @@ generation). This must be shown, not assumed.
 2. **If A: switch to an object-identical relink A/B** (PM decision: for a linker-only change,
    attribution needs both arms to link identical objects with identical argv; that is
    stronger than package-to-package). Rebuild the Baseline once with the GBS build root kept
-   (no cleanup) and the execve trace on, so that all 14 final links have their full input
+   (no cleanup) and linker-invocation logging on, so that all 14 final links have their full input
    closure preserved. Gates:
    - the 9 other ELF again byte-identical to published (environment check);
    - L0 replay of all 14 final links byte-identical to this Baseline's own outputs.
@@ -149,7 +149,7 @@ generation). This must be shown, not assumed.
    repacking the Baseline RPM payload with the Candidate ELFs (stripped exactly as the spec
    strips, same compression), or NOT_TESTED if that is not reproducible; `audit_v2.py`
    (DIFFERENT=0, UNPARSEABLE=0) for L2, and the DIFFERENT count for L1; strict ABI; QEMU
-   `dlopen(RTLD_NOW)` of every DSO, both arms, 2 repeats; H1 exception probe linked with L2.
+   `dlopen(RTLD_NOW)` of every DSO, both arms, 2 repeats; H1 exception-handling test program (`runtime/ehabi_icf_probe.cpp`) rebuilt with L2.
 4. Resume the L0/L1/L2 host LLD build (interrupted at 1869/2205) in the same tree.
 
 Output: append to `experiments/icf_v2_package_2026_12_18/`; commit after steps 1, 2, 3.
