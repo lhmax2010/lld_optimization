@@ -419,3 +419,9 @@ arms (pre-existing: feedback plugin missing libfeedback DT_NEEDED; 2 imports hid
 - Next: ICF v2 device exception-path test joins the next device window (user books board). Then next-week items: TFLite shared-lib proposal, 4-item defect handoff, shared helper 2nd component, dynsym allowlist tool.
 - Y-1 issued (dynsym allowlist tool): one script + per-package configs must regenerate all 46 published maps byte-identically; step 0 inventories private inputs, STOP if a rebuild would be needed. Task: `pm/CODEX_TASKS_2026-12-19_DYNSYM_TOOL.md`. In parallel PM writes the TFLite shared-lib proposal and the 4-item defect handoff note.
 - PM drafts (uncommitted, awaiting user OK to commit/relay): `proposals/TFLITE_SHARED_RUNTIME_PROPOSAL_EN.md` (≈4.44 MB static estimate, not additive with dynsym), `proposals/COMPONENT_DEFECTS_HANDOFF_EN.md` (4 items: tflite TFL3 offset, nnfw loss, webapi picojson long, dali3 3 plugins).
+
+### 2026-12-19 — Gerrit sandbox `lld-qb-icf` vs our ICF v2 stack (PM read-only check)
+- Live heads (ls-remote 12-19): `sandbox/liushanshan/lld-qb-icf` = `96bcbbe6` (on `2c661e1c`); `sandbox/liushanshan/lld` = `084458e8` (2 Orderfile commits on `2c661e1c`); `tizen_base` = `67192b4e`.
+- `96bcbbe6` changed lines are identical to `patches/03` (only the format-patch `--` trailer differs). The branch has **only 03**: none of 03a/04/04a/05/05a/05b. That is the I-1b "L1" configuration (dali3-adaptor: 36 wrong folds) and the one QB-built in Nov (Base 20261125.131555, QB 1246356; LWE EHABI audit 12-03: 35 groups with mixed unwind entries).
+- `lld/ELF` is identical between `2c661e1c` and `tizen_base` `67192b4e` (only lld CMake hybrid-link changes). The full stack 03→05b applies cleanly (`git apply --cached`) on both `lld-qb-icf` and `tizen_base`.
+- Y-1 not yet sent to Codex (user, 12-19). Next: user decides whether to QB-build ICF v2 (new sandbox branch = lld-qb-icf + 03a..05b, push by user).
