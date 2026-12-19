@@ -38,6 +38,18 @@ L0 逐字节等价重放、可选 L1 误合并审计、Candidate RPM 构建及 a
 | `.rodata` `0xaaa81` | `ADAPTOR_BUILD_DATE` 指向的字符串进入常量池 | `dali/public-api/dali-adaptor-version.cpp:31` |
 | `.text` `0xdb0e4` | `TtsPlayerTizen` 析构函数范围内的字面量池 | `dali/internal/accessibility/tizen/tts-player-impl-tizen.cpp.o` |
 | `.data.rel.ro` `0x20c608` | `gSingletonTypeInfoId` 的指针指向 `Dali::UiContext` | `dali/internal/adaptor/common/ui-context-impl.cpp:40` |
-| `.data` `0x21558c` | `KeyLookupTable` 的首个字符串指针指向 `Menu` | `dali/internal/input/generic/key-mapping-generic.cpp:31` |
+| `.data` `0x21558c` | `KeyLookupTable` 的首个字符串指针指向 `Menu` | `dali/internal/input/tizen-wayland/ecore/key-mapping-ecore-wl.cpp.o` |
 
 发布 debuginfo RPM 来自同一 Unified 快照，其 SHA-256 与 debug 仓库元数据一致。两侧调试 ELF 均匹配各自的 `.gnu_debuglink` CRC32（发布 `6272fc38`，本地 `f8a7e3e5`）。本次诊断仅比较留存产物与下载的调试文件。由时间戳触发的差异满足 A 类放行条件，后续仍须单独通过 9 ELF 环境门槛与 14 条 L0 等价重放。[下载 URL 与 SHA-256](i1b-debug-inputs.tsv)
+
+## I-1b 第 2 步 · 环境与 L0 等价门槛 PASS
+
+用同一快照和原版 spec 在新隔离 GBS 根重建一次，退出码为 0。9/9 对照 ELF 再次与发布 RPM 字节一致。主库仍出现预期的时间戳相关差异。新增识别 CMake 子目录各自的工作目录后，14/14 最终链接的产物和 argv 均可定位。ARM wrapper 与真实的 14 条加速链接逐一对应，执行的 LLD SHA-256 为 `95c7d1dad5a48978671416e329a63ba3140a40818f8cfa30394319c0667d2792`。实际 LLD argv 已展开输入，本次记录中的 `@` 响应文件数为 0。[环境对照](i1b-baseline-elf.csv) · [链接输入登记](i1b-baseline-link-inventory.csv) · [构建及跟踪摘要](i1b-baseline-summary.json)
+
+从原中断位置增量编译的 x86-64 静态 L0（SHA-256 `e1d80f8bbeb79dfd437fe50efd98c8ad2fb73897ac5b31de0ad2592a810f521b`）在同一只读 GBS 根中重放，14/14 输出与此次 Baseline 的原始未 strip ELF 逐字节一致。只替换链接器及输出位置，依赖文件写入隔离输出目录。[L0 重放摘要](l0-replay-summary.json) · [逐链接 SHA](l0-replay.csv)
+
+第二次构建的主库调试信息与对应 CRC 匹配，字符串改为 `Dec 19 2026 03:04:22`。删去两个时间戳后，`.rodata` 再次字节一致。L1 和 L2 对同一只读输入均成功重链 14/14。L1 和 L2 重链时额外打开 `--print-icf-sections` 以保存合并组。[二次时间戳核验](i1b-second-timestamp.json) · [L1 重链](l1-replay-summary.json) · [L2 重链](l2-replay-summary.json)
+
+## I-1b 第 4 步 · L0、L1、L2 编译 PASS
+
+三个版本在原构建树依次生成，均为无 `PT_INTERP`、无 `DT_NEEDED` 的 x86-64 LLD 22.1.8。05 假定 04 的源码已有对第一个 `R_ARM_PREL31` 的 `d->value` 和隐式 addend 零值检查，公开的 04 缺这段历史前置条件。原补丁文件保持原样。补入 H1 已验证的前置检查后，L2 的 `ICF.cpp` 和相关测试文件与留存 H1 源码逐字节相同。宿主 Clang 对 `r_offset` 的 ELF64 模板实例化默认报窄化错误，H1 的 GCC 配置在此处发出警告。唯一一次宿主编译环境修复是在私有 CMake 构建中只为 `ICF.cpp` 追加 `-Wno-error=c++11-narrowing`，保留诊断与原来的 C++ 源码。[前置补丁](i1b-h1-exidx-prerequisite.patch) · [H1 源码核验](i1b-h1-source-match.tsv) · [宿主构建、版本与哈希](i1b-host-linkers.json)

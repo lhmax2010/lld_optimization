@@ -1,0 +1,24 @@
+{
+  "accel_lld_sha256": "95c7d1dad5a48978671416e329a63ba3140a40818f8cfa30394319c0667d2792",
+  "actual_final_link_counts": {
+    "/emul//usr/bin/lld": 14
+  },
+  "build_exit": 0,
+  "build_log_sha256": "3c915f6ead475735445b4118d399b58042dac70236d147205c82643daa6404ee",
+  "built_rpms": 10,
+  "elf_count": 10,
+  "environment_elf_count": 9,
+  "environment_exact_elf": 9,
+  "environment_pass": true,
+  "exact_elf": 9,
+  "execve_sha256": "d8da9e7dbea832dddebfba10193181c930d454b4d68adac56650fc5d085ec259",
+  "explicit_icf_count": 0,
+  "extra_rpms": [],
+  "missing_rpms": [],
+  "paired_target_and_accel": true,
+  "pass": true,
+  "preserved_final_links": 14,
+  "reference_rpms": 10,
+  "target_lld_sha256": "f31dd87b1262de96c418cb6cbfb1459279312d59afd79c25af454224044b4342",
+  "unresolved_link_inputs": []
+}

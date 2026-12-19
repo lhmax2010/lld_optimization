@@ -18,6 +18,7 @@ section_hashes = base.section_hashes
 ACCEL_SHA = '95c7d1dad5a48978671416e329a63ba3140a40818f8cfa30394319c0667d2792'
 BUILD_ROOT = Path('home/abuild/rpmbuild/BUILD/dali3-adaptor-3.0.0')
 ICF_ARGS = ('--icf=safe','--icf=all')
+TIMESTAMP_ELF = 'usr/lib/libdali3-adaptor.so.3.0.0'
 
 
 def rpms(root):
@@ -30,6 +31,9 @@ def registry(attempt,work):
     build = root/BUILD_ROOT
     directories = {build/'build/tizen'}
     directories.update(p.parent for p in build.rglob('CMakeCache.txt'))
+    # Make's CMake subdirectory targets have a link.txt but no local cache.
+    directories.update(p.parents[2] for p in build.rglob('link.txt')
+                       if p.parent.parent.name=='CMakeFiles')
     links = []
     unresolved = []
     actual_paths = Counter()
@@ -86,6 +90,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for key in ('attempt','reference','scratch','output'):
         p.add_argument('--'+key,type=Path,required=True)
+    p.add_argument('--i1b',action='store_true',help='Apply the nine-control-ELF environment gate')
     a = p.parse_args()
     original = rpms(a.reference)
     current = rpms(a.attempt/base.RPM_DIR)
@@ -93,10 +98,11 @@ def main():
     rows = base.compare(original,current,a.scratch/'payloads')
     if not rows:
         raise ValueError('no runtime ELF rows')
-    write_csv(a.output/'baseline-elf.csv',rows)
+    prefix = 'i1b-' if a.i1b else ''
+    write_csv(a.output/f'{prefix}baseline-elf.csv',rows)
     public,issues,actual,paired = registry(a.attempt,a.scratch)
     if public:
-        write_csv(a.output/'baseline-link-inventory.csv',public)
+        write_csv(a.output/f'{prefix}baseline-link-inventory.csv',public)
     digest = sha(a.attempt/base.GUEST/'emul/usr/bin/lld')
     logs = a.attempt/'logs'
     summary = dict(build_exit=int((logs/'exit-code.txt').read_text()),reference_rpms=len(original),
@@ -106,12 +112,20 @@ def main():
                    actual_final_link_counts=actual,paired_target_and_accel=paired,unresolved_link_inputs=issues,
                    explicit_icf_count=sum(r['explicit_icf'] for r in public),
                    execve_sha256=sha(logs/'execve.log'),build_log_sha256=sha(logs/'build.log'))
-    summary['pass'] = (summary['build_exit']==0 and summary['exact_elf']==summary['elf_count']
+    controls = [r for r in rows if not a.i1b or r['elf']!=TIMESTAMP_ELF]
+    environment_pass = all(r['equal'] for r in controls)
+    if a.i1b:
+        environment_pass &= len(controls)==9 and len(rows)==10
+        summary.update(environment_elf_count=len(controls),
+                       environment_exact_elf=sum(r['equal'] for r in controls),
+                       preserved_final_links=len(public),environment_pass=environment_pass)
+    summary['pass'] = (summary['build_exit']==0 and environment_pass
                        and not summary['missing_rpms'] and not summary['extra_rpms']
-                       and bool(public) and not issues and paired and digest==ACCEL_SHA
+                       and (len(public)==14 if a.i1b else bool(public))
+                       and not issues and paired and digest==ACCEL_SHA
                        and {re.sub(r'/+', '/', path) for path in actual}=={'/emul/usr/bin/lld'}
                        and not summary['explicit_icf_count'])
-    (a.output/'baseline-summary.json').write_text(json.dumps(summary,indent=2,sort_keys=True)+'\n')
+    (a.output/f'{prefix}baseline-summary.json').write_text(json.dumps(summary,indent=2,sort_keys=True)+'\n')
     print(json.dumps(summary,sort_keys=True))
     for row in rows:
         if not row['equal']:

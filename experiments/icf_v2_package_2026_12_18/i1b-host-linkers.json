@@ -1,0 +1,38 @@
+{
+  "L0": {
+    "sha256": "e1d80f8bbeb79dfd437fe50efd98c8ad2fb73897ac5b31de0ad2592a810f521b",
+    "bytes": 79481752,
+    "exit": 0,
+    "static_x86_64": true,
+    "elapsed": "8:13.10",
+    "peak_rss_kib": 1056040,
+    "build_log_sha256": "53852ad42bb1a9efe4abb5263f204f58b51b3f3fae1cb8f939dfe2dcd8f6bb43"
+  },
+  "L1": {
+    "sha256": "59684728c04de1c1fc5bf6c922de60f84bac4c581701d3dd4588976f4f16d026",
+    "bytes": 79481944,
+    "exit": 0,
+    "static_x86_64": true,
+    "elapsed": "5:59.68",
+    "peak_rss_kib": 1079620,
+    "build_log_sha256": "3692478d52da848aed2dd98c0e9e338830677bfdd3b9ef6b7a55260fc6d6d4ee"
+  },
+  "L2": {
+    "sha256": "09c2918f339e3ac7cebb55841cdba521ed4401d4339a1937e0e665543d4e6e34",
+    "bytes": 79498984,
+    "exit": 0,
+    "static_x86_64": true,
+    "elapsed": "5:21.73",
+    "peak_rss_kib": 1078956,
+    "build_log_sha256": "fbcab99fc4d269dc4aa0bd7a4035e07fd7bc46e94898bca4bb5067f33806175c",
+    "host_warning_override": "ICF.cpp only: -Wno-error=c++11-narrowing"
+  },
+  "patch-05": {
+    "exit": 1,
+    "log_sha256": "8daaf078da93451c2d059325fb6539aecdf8bdf206ae3a9804505d19687deb8b"
+  },
+  "L2-narrowing": {
+    "exit": 1,
+    "log_sha256": "09531b120afbe3db0327d81e9ef14d2aecf2ff3a460c7a1cb5ea75b22cb9fafb"
+  }
+}

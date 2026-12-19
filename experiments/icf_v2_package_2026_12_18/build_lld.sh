@@ -28,7 +28,18 @@ patches=(
     0003-packaging-split-tool-subpackages-into-a-standalone-l.patch
     0004-Select-Clang-PGO-profiles-from-the-toolchain.patch
 )
-if [[ ${8:-} == --resume-configure ]]; then
+if [[ ${8:-} == --resume-build ]]; then
+    test -d "$src"
+    test -f "$build/build.ninja"
+    test "$(cat "$logs/configure.exit")" = 0
+    test "$(cat "$logs/L0.exit")" = 130
+    for i in "${!patches[@]}"; do test "$(cat "$logs/packaging-$i.exit")" = 0; done
+    test ! -e "$logs/patch-03.exit"
+    for suffix in log exit resources; do
+        test ! -e "$logs/L0-interrupted.$suffix"
+        cp "$logs/L0.$suffix" "$logs/L0-interrupted.$suffix"
+    done
+elif [[ ${8:-} == --resume-configure ]]; then
     test -d "$src"
     test "$(cat "$logs/extract.exit")" = 0
     for i in "${!patches[@]}"; do test "$(cat "$logs/packaging-$i.exit")" = 0; done
@@ -48,6 +59,7 @@ else
     done
 fi
 
+if [[ ${8:-} != --resume-build ]]; then
 run configure "$cmake" -G Ninja -S "$src/llvm" -B "$build" \
     -DCMAKE_MAKE_PROGRAM="$ninja" -DCMAKE_C_COMPILER="$clang" -DCMAKE_CXX_COMPILER="$clangxx" \
     -DCMAKE_BUILD_TYPE=Release \
@@ -59,6 +71,7 @@ run configure "$cmake" -G Ninja -S "$src/llvm" -B "$build" \
     -DLLVM_ENABLE_ZLIB=ON -DZLIB_USE_STATIC_LIBS=ON -DLLVM_ENABLE_ZSTD=OFF \
     -DLLVM_ENABLE_LIBXML2=OFF -DLLVM_ENABLE_TERMINFO=OFF -DLLVM_ENABLE_LIBEDIT=OFF \
     -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_TESTS=ON
+fi
 
 build_linker() {
     local label="$1" dest="$work/linkers/$1"
