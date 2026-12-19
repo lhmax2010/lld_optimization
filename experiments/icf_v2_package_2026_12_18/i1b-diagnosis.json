@@ -1,0 +1,43 @@
+{
+  "debuglink": [
+    {
+      "crc32": "6272fc38",
+      "sha256": "9742e9b25fbc620c36cec73c428f740487ccb9d61485ac9444b528b950e94343"
+    },
+    {
+      "crc32": "f8a7e3e5",
+      "sha256": "0a335a0ca9a68da587e6613fd7878bd35906103c3144839cf079c9be5784d077"
+    }
+  ],
+  "build_dates": [
+    {
+      "symbol_vaddr": "0x20e9e4",
+      "timestamp_vaddr": "0xb8b9d",
+      "timestamp": "Dec 14 2026 15:53:21",
+      "storage_bytes": 21
+    },
+    {
+      "symbol_vaddr": "0x20e9e4",
+      "timestamp_vaddr": "0xaaa80",
+      "timestamp": "Dec 19 2026 02:24:13",
+      "storage_bytes": 21
+    }
+  ],
+  "rodata_equal_after_timestamp_removal": true,
+  "changed_word_deltas": {
+    ".data": {
+      "21": 16
+    },
+    ".data.rel.ro": {
+      "-57629": 1,
+      "21": 221
+    },
+    ".text": {
+      "21": 3296
+    }
+  },
+  "elf_size": [
+    2205408,
+    2205408
+  ]
+}

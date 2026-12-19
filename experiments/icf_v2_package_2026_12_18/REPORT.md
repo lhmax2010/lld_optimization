@@ -28,3 +28,16 @@ Baseline 使用原版 spec、ARMv7l、单个 GBS 包构建线程、原发布的 
 ## 4–5. Candidate 与验证 · NOT_TESTED
 
 L0 逐字节等价重放、可选 L1 误合并审计、Candidate RPM 构建及 argv 审计、体积 A/B、合并审计、严格 ABI、强符号解析、QEMU 双次 `dlopen`、H1 异常探针及组件渲染均为 `NOT_TESTED`。本轮没有形成可归因的 Safe ICF v2 包级收益。
+
+## I-1b 第 1 步 · A 类，编译时钟使 Baseline 不可复现
+
+`dali/public-api/dali-adaptor-version.cpp:31` 把 `__DATE__ " " __TIME__` 写入 `Dali::ADAPTOR_BUILD_DATE`，对应 `dali-adaptor-version.cpp.o`。两侧符号地址同为 `0x20e9e4`，所指 C 字符串均为 21 字节（含 NUL），发布版是 `Dec 14 2026 15:53:21`（`0xb8b9d`），本地是 `Dec 19 2026 02:24:13`（`0xaaa80`）。从两侧 `.rodata` 各删除该符号所指的字符串后，剩余字节完全一致。字符串在合并池中的位置改变，使两处之间的常量移动 21 字节。`.text` 的 3,296 个改动字、`.data` 的 16 个改动字和 `.data.rel.ro` 的 221 个改动字均为 `+21`，`.data.rel.ro` 另有一个直接指向时间戳的指针改动。两侧主库均为 2,205,408 字节，各节尺寸一致。[机器核验](i1b-diagnosis.json) · [完整节对比](i1b-sections.csv)
+
+| 首个区段改动 | 双侧 debuginfo 定位 | 源文件或目标文件 |
+|---|---|---|
+| `.rodata` `0xaaa81` | `ADAPTOR_BUILD_DATE` 指向的字符串进入常量池 | `dali/public-api/dali-adaptor-version.cpp:31` |
+| `.text` `0xdb0e4` | `TtsPlayerTizen` 析构函数范围内的字面量池 | `dali/internal/accessibility/tizen/tts-player-impl-tizen.cpp.o` |
+| `.data.rel.ro` `0x20c608` | `gSingletonTypeInfoId` 的指针指向 `Dali::UiContext` | `dali/internal/adaptor/common/ui-context-impl.cpp:40` |
+| `.data` `0x21558c` | `KeyLookupTable` 的首个字符串指针指向 `Menu` | `dali/internal/input/generic/key-mapping-generic.cpp:31` |
+
+发布 debuginfo RPM 来自同一 Unified 快照，其 SHA-256 与 debug 仓库元数据一致。两侧调试 ELF 均匹配各自的 `.gnu_debuglink` CRC32（发布 `6272fc38`，本地 `f8a7e3e5`）。本次诊断仅比较留存产物与下载的调试文件。由时间戳触发的差异满足 A 类放行条件，后续仍须单独通过 9 ELF 环境门槛与 14 条 L0 等价重放。[下载 URL 与 SHA-256](i1b-debug-inputs.tsv)
