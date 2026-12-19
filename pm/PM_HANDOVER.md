@@ -417,3 +417,4 @@ arms (pre-existing: feedback plugin missing libfeedback DT_NEEDED; 2 imports hid
 ### 2026-12-18 — I-2b accepted (`16ff7b6`)
 - 03a pins `--icf=none` in 5 RUN lines of 2 ARM layout tests; folded filler sections had no symbols. check-lld 2,559/0/625. ICF v2 patch stack 03→03a→04→04a→05→05a→05b is self-contained and green.
 - Next: ICF v2 device exception-path test joins the next device window (user books board). Then next-week items: TFLite shared-lib proposal, 4-item defect handoff, shared helper 2nd component, dynsym allowlist tool.
+- Y-1 issued (dynsym allowlist tool): one script + per-package configs must regenerate all 46 published maps byte-identically; step 0 inventories private inputs, STOP if a rebuild would be needed. Task: `pm/CODEX_TASKS_2026-12-19_DYNSYM_TOOL.md`. In parallel PM writes the TFLite shared-lib proposal and the 4-item defect handoff note.
