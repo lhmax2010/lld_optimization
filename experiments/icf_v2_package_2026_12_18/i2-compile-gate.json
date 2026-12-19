@@ -1,0 +1,8 @@
+{
+  "clang_version": "clang version 22.1.8",
+  "clang_sha256": "154577b8ae4be566cbe7a4d0949b15f0e64a08352e3637885756ccae835440da",
+  "icf_command_sha256": "b2c63996ce6dc3f2574b75070fdd01af326138c090cea1821f5ce997d0a62203",
+  "no_wno_error": true,
+  "audited_lld_commands": 2205,
+  "clang_revision": "d690b3a182db27ea100b574c5b31c352ffc90aef"
+}

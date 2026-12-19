@@ -1,0 +1,26 @@
+{
+  "lld": {
+    "exit": 0,
+    "log_sha256": "4f77f494ef468b332f8012a802a4e76f852babd6de7cc7350920f9ade7216cbe",
+    "ninja_peak_rss_kib": 1082472,
+    "elapsed": "5:05.37"
+  },
+  "check-lld": {
+    "exit": 1,
+    "log_sha256": "363b55d7ff5066072d291bfe7f39ace8097772f00fe8f19a21d4c5c261ab1be5",
+    "ninja_peak_rss_kib": 1088788,
+    "elapsed": "18:50.21",
+    "discovered": 3184,
+    "lit_counts": {
+      "Unsupported": 625,
+      "Passed": 2557,
+      "Failed": 2
+    },
+    "full_suite_zero_failures": false
+  },
+  "linker": {
+    "sha256": "09c2918f339e3ac7cebb55841cdba521ed4401d4339a1937e0e665543d4e6e34",
+    "bytes": 79498984,
+    "version": "LLD 22.1.8 (compatible with GNU linkers)"
+  }
+}

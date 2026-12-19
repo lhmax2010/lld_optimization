@@ -1,0 +1,27 @@
+{
+  "exact_single_cast": true,
+  "full_lld_test_tree_identical": true,
+  "driver_identical": true,
+  "files": {
+    "lld/ELF/ICF.cpp": {
+      "i1b_sha256": "7be6d22cc66e1eed92d3146e67dd0bbb00383ef0056565fab02c7c48b0bbdab1",
+      "i2_sha256": "2bf8d6f2d09e974d84339ec22cb04a078ef4cd64272836e62df0bee2fe31e7da"
+    },
+    "lld/test/ELF/arm-icf-ehabi-descriptors.s": {
+      "i1b_sha256": "aa659ae8427a68f7a4438b117303caebdf2100f579e6b06864defe56025beed0",
+      "i2_sha256": "aa659ae8427a68f7a4438b117303caebdf2100f579e6b06864defe56025beed0"
+    },
+    "lld/test/ELF/arm-icf-ehabi-negative.s": {
+      "i1b_sha256": "1ada83af22439d27146b6e7df2fec3d0da44f06ed514be9fe9c5c3115250f1e6",
+      "i2_sha256": "1ada83af22439d27146b6e7df2fec3d0da44f06ed514be9fe9c5c3115250f1e6"
+    },
+    "lld/test/ELF/Inputs/arm-icf-ehabi-negative-mutate.py": {
+      "i1b_sha256": "03951a4d26b5dacb441a9af2330a36ae3d729b75f6b68be3a958cb7c51883977",
+      "i2_sha256": "03951a4d26b5dacb441a9af2330a36ae3d729b75f6b68be3a958cb7c51883977"
+    },
+    "lld/test/ELF/Inputs/arm-icf-ehabi-negative-check.py": {
+      "i1b_sha256": "c2503be8ea550d81a36fcc82c6173df8cfd8f81450bc547614eda9528736ccf3",
+      "i2_sha256": "c2503be8ea550d81a36fcc82c6173df8cfd8f81450bc547614eda9528736ccf3"
+    }
+  }
+}

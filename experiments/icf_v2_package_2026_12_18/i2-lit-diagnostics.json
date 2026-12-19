@@ -1,0 +1,59 @@
+[
+  {
+    "test": "arm-bl-v6.s",
+    "variant": "stock-L0",
+    "source_sha256": "10e69c9b52364dbac9e90357457251cb8b91763c8989ea2bf7b8cf2390239b9b",
+    "status": "PASS",
+    "folded_sections": []
+  },
+  {
+    "test": "arm-bl-v6.s",
+    "variant": "I2-default",
+    "source_sha256": "10e69c9b52364dbac9e90357457251cb8b91763c8989ea2bf7b8cf2390239b9b",
+    "status": "FAIL",
+    "run_line": 5,
+    "tool": "FileCheck",
+    "exit": 1,
+    "folded_sections": [
+      ".text.4",
+      ".text.5"
+    ]
+  },
+  {
+    "test": "arm-bl-v6.s",
+    "variant": "I2-icf-none-control",
+    "source_sha256": "10e69c9b52364dbac9e90357457251cb8b91763c8989ea2bf7b8cf2390239b9b",
+    "status": "PASS",
+    "folded_sections": []
+  },
+  {
+    "test": "arm-thunk-multipass-plt.s",
+    "variant": "stock-L0",
+    "source_sha256": "b11537d3817ba290a4460b02ff5c84d1f868777d017ca0aa12bf15de6529fcb6",
+    "status": "PASS",
+    "folded_sections": []
+  },
+  {
+    "test": "arm-thunk-multipass-plt.s",
+    "variant": "I2-default",
+    "source_sha256": "b11537d3817ba290a4460b02ff5c84d1f868777d017ca0aa12bf15de6529fcb6",
+    "status": "FAIL",
+    "run_line": 4,
+    "tool": "FileCheck",
+    "exit": 1,
+    "folded_sections": [
+      ".text.03",
+      ".text.04",
+      ".text.05",
+      ".text.06",
+      ".text.07"
+    ]
+  },
+  {
+    "test": "arm-thunk-multipass-plt.s",
+    "variant": "I2-icf-none-control",
+    "source_sha256": "b11537d3817ba290a4460b02ff5c84d1f868777d017ca0aa12bf15de6529fcb6",
+    "status": "PASS",
+    "folded_sections": []
+  }
+]

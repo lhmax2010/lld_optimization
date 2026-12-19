@@ -1,0 +1,7 @@
+patch	sha256	check	apply
+03-safe-icf-default-96bcbbe6.patch	b2a4aab6526a14c2f48c7030cbc2fcc109a6161cdb0856e770b1fef65d4d6f2f	PASS	PASS
+04-ehabi-icf-correctness.patch	85c398dc01c954127dc410232b5f4f061046d1f8e727c59e552548293193e635	PASS	PASS
+04a-ehabi-icf-exidx-prerequisite.patch	83485688590885f3caf0aee0f532f2bf3a1364073e9cf2236901ab9c1e8ff9da	PASS	PASS
+05-ehabi-icf-v2.patch	017a1adb23486efa677e808d51d07c0bb1541e81af19d3d07ee1d23ae75ced3e	PASS	PASS
+05a-ehabi-icf-v2-narrowing-fix.patch	8999e99e6ef771f2dc1ac8c54553355d1dd68239dcf00280e8c8cfea0902fcb4	PASS	PASS
+05b-ehabi-icf-v2-negative-lit.patch	dcf77092b73ca2efc146a29dfbd327ab66db00e34581467b4848df00717fbffa	PASS	PASS

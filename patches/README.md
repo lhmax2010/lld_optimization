@@ -8,8 +8,10 @@
 | `02-guarded-relr-tizen_base-d690b3a.patch` | Guarded RELR | 正式 `tizen_base` HEAD `d690b3a` | 移植到正式分支的版本，`check-lld` 2,557 项 0 失败 | `experiments/comprehensive_delivery_batch_01/task_a_relr/` |
 | `03-safe-icf-default-96bcbbe6.patch` | Safe ICF | Tizen LLVM sandbox，父提交 `2c661e1c` | 提交 `96bcbbe6`：符合条件的 ARM ELF 链接默认启用 `--icf=safe`（`Driver.cpp` 11 行，另加 1 个 lit 测试）；用 `git format-patch` 从本地仓库导出 | 本地 Tizen LLVM 仓库 |
 | `04-ehabi-icf-correctness.patch` | ICF 正确性修复 | 在 03 之上（`ICF.cpp` 与父提交相同） | 引用 `.ARM.extab` 的函数一律不合并 | `experiments/ehabi_icf_fix/` |
-| `05-ehabi-icf-v2.patch` | EHABI 感知 ICF v2 | **在 04 之上** | 逐字节比较 extab 内容及其重定位，完全相同才合并 | `experiments/ehabi_icf_v2_2026_12_11/` |
-| `05b-ehabi-icf-v2-negative-lit.patch` | ICF v2 测试 | 在 05 之上 | 新增负例 lit 测试 | 同上 |
+| `04a-ehabi-icf-exidx-prerequisite.patch` | ARM exidx 前置检查 | 在 04 之上 | 核对代码符号值和第一个 `R_ARM_PREL31` 隐式 addend 都为零 | `experiments/icf_v2_package_2026_12_18/` |
+| `05-ehabi-icf-v2.patch` | EHABI 感知 ICF v2 | 在 04a 之上 | 逐字节比较 extab 内容及其重定位，完全相同才合并 | `experiments/ehabi_icf_v2_2026_12_11/` |
+| `05a-ehabi-icf-v2-narrowing-fix.patch` | 宿主 Clang 编译兼容性 | 在 05 之上 | 显式转换 `r_offset` 为 `uint32_t` | `experiments/icf_v2_package_2026_12_18/` |
+| `05b-ehabi-icf-v2-negative-lit.patch` | ICF v2 测试 | 在 05a 之上 | 新增负例 lit 测试 | `experiments/ehabi_icf_v2_2026_12_11/` |
 | `06-ehabi-icf-correctness-llvm-main.patch` | ICF 正确性修复（主线版） | LLVM main `3acf22533a7a` | 04 移植到上游主线 | `experiments/ehabi_icf_upstream_check_2026_12_11/` |
 | `07-ehabi-icf-v2-llvm-main.patch` | ICF v2（主线版） | 在 06 之上 | 05 移植到上游主线；06 + 07 回归 2,648 项 0 失败 | 同上 |
 | `08-clang-fshared-libgcc-helpers.patch` | 共享运行库 helper | Clang 22.1.8 | 初版 Clang 驱动选项 `-fshared-libgcc-helpers` | `experiments/clang_shared_libgcc_option_2026_12_10/` |
@@ -31,6 +33,6 @@
 **ARM 硬件除法没有补丁文件。** 它只是在编译选项中追加 `-mhwdiv=thumb`，其余参数（`-march=armv7-a -mtune=cortex-a8 -mfpu=neon -mfloat-abi=softfp`）不变。做法和验证见 `experiments/gstreamer_hwdiv_component/REPORT.md`。
 
 **应用顺序：**
-- **Tizen LLVM**：03 → 04 → 05 → 05b；RELR 在正式分支上用 02。
+- **Tizen LLVM**：03 → 04 → 04a → 05 → 05a → 05b。04a 补齐 05 所需的 exidx 起始地址检查，05a 让宿主 Clang 直接编译 v2。RELR 在正式分支上用 02。
 - **LLVM 主线**：06 → 07。
 - **Clang**：只用 08c。
