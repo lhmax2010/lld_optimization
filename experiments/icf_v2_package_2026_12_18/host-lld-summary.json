@@ -1,0 +1,43 @@
+{
+  "phases": {
+    "L0": {
+      "exit": 130,
+      "log_sha256": "ea10e8c7c24ed584f0a2d27688fb4d6a06154a8b56743fe04a631ed32ea4e190",
+      "last_reported_ninja_step": 1869,
+      "ninja_total_steps": 2205
+    },
+    "configure": {
+      "exit": 0,
+      "log_sha256": "2d63fc6e6f00638dbaaf731bd792b41eded21a3e3f8abc9b4ea3b704ed93aaa6"
+    },
+    "extract": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "first-configure": {
+      "exit": 1,
+      "log_sha256": "ff5cb4b234f4a36a75901fdb839ad049bd8e472a8fc8cc0408ee1acc77a670fe"
+    },
+    "initial-compiler-probe": {
+      "exit": 1,
+      "log_sha256": "14964893aac64a68ce2e95bfaa65fa906920958f8924a7805541fdcf3556191d"
+    },
+    "packaging-0": {
+      "exit": 0,
+      "log_sha256": "ea8a2ed056c00bdc81cb8c65c7b17c2401ea1a39edc95f0553c1074d98c6abc0"
+    },
+    "packaging-1": {
+      "exit": 0,
+      "log_sha256": "e1860e4236e2811d15b1967d053183965e3b9af40f73bbe709fe8030df26ca74"
+    },
+    "packaging-2": {
+      "exit": 0,
+      "log_sha256": "0f98229518eda5116258c61c40726223a2fbd73f901cda12ccafa434dbe6da13"
+    },
+    "packaging-3": {
+      "exit": 0,
+      "log_sha256": "25c8b29d94e0b7d21e7a4b579903c4e63f9ee98fc1c8ab5bfea29d47a0be287a"
+    }
+  },
+  "stop_reason": "Baseline publication SHA gate failed"
+}

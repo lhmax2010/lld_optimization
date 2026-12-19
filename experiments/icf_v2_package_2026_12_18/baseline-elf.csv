@@ -1,0 +1,11 @@
+rpm,elf,published_sha256,baseline_sha256,equal,changed_sections,changed_segments
+dali3-adaptor-3.0.0-1.armv7l.rpm,usr/lib/libdali3-adaptor-application-component-based.so,dc8aa5d035d47e6fc95edaef692147560aaa8ca02b9c41d3ec4612c7f42536d8,dc8aa5d035d47e6fc95edaef692147560aaa8ca02b9c41d3ec4612c7f42536d8,True,,
+dali3-adaptor-3.0.0-1.armv7l.rpm,usr/lib/libdali3-adaptor-application-normal.so,497bf7766fe3a077e5d9f59d666e69759b392ce4955680e11c9185d6600a7a93,497bf7766fe3a077e5d9f59d666e69759b392ce4955680e11c9185d6600a7a93,True,,
+dali3-adaptor-3.0.0-1.armv7l.rpm,usr/lib/libdali3-adaptor-application-widget.so,40e1bfa2546cc355a83a18e87bf48f68b51f17090712f317e8f8f10e3a0dd3e4,40e1bfa2546cc355a83a18e87bf48f68b51f17090712f317e8f8f10e3a0dd3e4,True,,
+dali3-adaptor-3.0.0-1.armv7l.rpm,usr/lib/libdali3-adaptor-gl-window-addon.so,5ee23d66202e60f3a8bca302162e93d94f27a163bea3fe919c702c37b4c25b47,5ee23d66202e60f3a8bca302162e93d94f27a163bea3fe919c702c37b4c25b47,True,,
+dali3-adaptor-3.0.0-1.armv7l.rpm,usr/lib/libdali3-adaptor-gles.so,bdc529658505bd3c76f2f02c0fe8000283eaebb65ce94d84e4ca367ba8f81c90,bdc529658505bd3c76f2f02c0fe8000283eaebb65ce94d84e4ca367ba8f81c90,True,,
+dali3-adaptor-3.0.0-1.armv7l.rpm,usr/lib/libdali3-adaptor.so.3.0.0,f1717b80eef15532583e60fb8f940e3edf930f7c8594794601c14a743b77f5ec,7c3b55b9d8ac4a2aa9e3d4aa6426d53cd8e379c282d1eacaf4de36c61243db40,False,.data;.data.rel.ro;.gnu_debuglink;.rodata;.text,1:LOAD;2:LOAD;3:LOAD;4:LOAD;7:GNU_RELRO
+dali3-adaptor-3.0.0-1.armv7l.rpm,usr/lib/libdali3-file-download-plugin-curl.so,224857a8b82df430a69602dd98e43d1dee46eed4cf7bd3ff8f25ba7ede70b284,224857a8b82df430a69602dd98e43d1dee46eed4cf7bd3ff8f25ba7ede70b284,True,,
+dali3-adaptor-3.0.0-1.armv7l.rpm,usr/lib/libdali3-file-download-plugin-download-api.so,04ef349bee54f4c91e30507220db90b724101ba68e6ce555e52b7df503489ea6,04ef349bee54f4c91e30507220db90b724101ba68e6ce555e52b7df503489ea6,True,,
+dali3-adaptor-dali3-feedback-plugin-3.0.0-1.armv7l.rpm,usr/lib/libdali3-feedback-plugin.so,f4ff3e3ff5e8d1c6a0e0853f2da5d4d52a83836c8eb3fd8a99d6cc61e1d261f1,f4ff3e3ff5e8d1c6a0e0853f2da5d4d52a83836c8eb3fd8a99d6cc61e1d261f1,True,,
+dali3-adaptor-vulkan-3.0.0-1.armv7l.rpm,usr/lib/libdali3-adaptor-vulkan.so,a08c458f2ea234cf9b863581d45463e698d329731e30e7890ebaff38c8742e7f,a08c458f2ea234cf9b863581d45463e698d329731e30e7890ebaff38c8742e7f,True,,

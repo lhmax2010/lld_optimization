@@ -1,0 +1,8 @@
+elf,original_unstripped_sha256,argc,response_files,response_hashes,explicit_icf
+libdali3-adaptor.so.3.0.0,e05998cfa2a432eac19979a071631a148309504adbe1c388201c441005cafaa5,656,0,,False
+linker-test,ac2f10d031614a5688a4452d23daf3eb229d98d4f53027b5b28805614cf2cb08,213,0,,False
+libdali3-adaptor-gles.so,95d74b02b44350925f5acedb26281bc6bd82c58b543bfe06d1b975be183bf38a,256,0,,False
+linker-test-gles,24abe18cf8d914bf027b7f475db8e7658e91fd0189215f89ada024d4edf08dfc,396,0,,False
+libdali3-adaptor-gl-window-addon.so,49d8c46c723a7060247f9ca17e963def23cd154d3507f4d1ef7d039ccebde9fe,210,0,,False
+libdali3-adaptor-vulkan.so,378ba495593e9b6c37ef2547be4e5224d2c28bd3da684231cb539f2d67645620,270,0,,False
+linker-test-vulkan,4f1e1004606f2f84356805e91a0bbc5eaf92273c912a4c6b1b24708f3e4e17f5,405,0,,False

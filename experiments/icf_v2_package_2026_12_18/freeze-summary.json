@@ -1,0 +1,25 @@
+{
+  "build_xml_sha256": "0c29872bbc0dfc69af82947aa5958e5a94217fb050e9982a33402a864e8b6ea5",
+  "dependency_count": 459,
+  "dependency_downloaded": 29,
+  "dependency_reused": 430,
+  "failures": [],
+  "project_config_sha256": "4f9f17e1e3aa7d97b4018c7925491502882c3c1b767735e7b8bb3df1b9d4d489",
+  "published_build_log_sha256": "c28fb63419c6c72bfe8d8b1b24013e08c21adb8a68a99045ec6f6c7576d079a2",
+  "reference_count": 10,
+  "reference_downloaded": 10,
+  "same_public_nvr_count": 459,
+  "source": {
+    "arch": "src",
+    "epoch": "0",
+    "href": "dali3-adaptor-3.0.0-1.src.rpm",
+    "name": "dali3-adaptor",
+    "release": "1",
+    "repo": "unified",
+    "sha256": "6e28ce9733a4970b2b5f1bc47397e3f69a43349767d563324368f4cae7b43780",
+    "srpm": "",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/dali3-adaptor-3.0.0-1.src.rpm",
+    "vcs": "platform/core/uifw/dali-adaptor#d83b5df23341f62d9860d1fd5eff81c8a8f592d9",
+    "version": "3.0.0"
+  }
+}

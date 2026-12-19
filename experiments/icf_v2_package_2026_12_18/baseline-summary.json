@@ -1,0 +1,49 @@
+{
+  "accel_lld_sha256": "95c7d1dad5a48978671416e329a63ba3140a40818f8cfa30394319c0667d2792",
+  "actual_final_link_counts": {
+    "/emul//usr/bin/lld": 14
+  },
+  "build_exit": 0,
+  "build_log_sha256": "ded58117796b8b19b304835818ad823e899f52d744ca1831a0998080128d529d",
+  "built_rpms": 10,
+  "elf_count": 10,
+  "exact_elf": 9,
+  "execve_sha256": "d6d0941ede55741b07151cf89a234b1f996e4227edfaf391be20e11b6feabab1",
+  "explicit_icf_count": 0,
+  "extra_rpms": [],
+  "missing_rpms": [],
+  "paired_target_and_accel": false,
+  "pass": false,
+  "reference_rpms": 10,
+  "target_lld_sha256": "f31dd87b1262de96c418cb6cbfb1459279312d59afd79c25af454224044b4342",
+  "unresolved_link_inputs": [
+    {
+      "output": "libdali3-feedback-plugin.so",
+      "reason": "output_not_preserved"
+    },
+    {
+      "output": "libdali3-file-download-plugin-download-api.so",
+      "reason": "output_not_preserved"
+    },
+    {
+      "output": "libdali3-adaptor-application-component-based.so",
+      "reason": "output_not_preserved"
+    },
+    {
+      "output": "libdali3-file-download-plugin-curl.so",
+      "reason": "output_not_preserved"
+    },
+    {
+      "output": "libdali3-adaptor-application-normal.so",
+      "reason": "output_not_preserved"
+    },
+    {
+      "output": "libdali3-adaptor-application-widget.so",
+      "reason": "output_not_preserved"
+    },
+    {
+      "output": "linker-test-curl",
+      "reason": "output_not_preserved"
+    }
+  ]
+}
