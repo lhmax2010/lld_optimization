@@ -1,0 +1,61 @@
+{
+  "anchors": {
+    "lld/ELF/Driver.cpp": [
+      "lld/ELF/Driver.cpp:80",
+      "lld/ELF/Driver.cpp:872",
+      "lld/ELF/Driver.cpp:875",
+      "lld/ELF/Driver.cpp:1442",
+      "lld/ELF/Driver.cpp:1989"
+    ],
+    "lld/ELF/ICF.cpp": [
+      "lld/ELF/ICF.cpp:113",
+      "lld/ELF/ICF.cpp:162",
+      "lld/ELF/ICF.cpp:216",
+      "lld/ELF/ICF.cpp:316",
+      "lld/ELF/ICF.cpp:482"
+    ]
+  },
+  "package_patches_touching_targets": {
+    "0002-x86_64-hybrid-linkage-BOLT-clang-fixed-flags-and-arc.patch": [],
+    "0003-packaging-split-tool-subpackages-into-a-standalone-l.patch": [],
+    "0004-Select-Clang-PGO-profiles-from-the-toolchain.patch": [],
+    "1334c36-to-61ef5d3.diff": []
+  },
+  "patch_fingerprint_locations": {
+    "03": [],
+    "04": [],
+    "05": []
+  },
+  "raw_source_and_patch_stack_equal": true,
+  "stack": {
+    "0002-x86_64-hybrid-linkage-BOLT-clang-fixed-flags-and-arc.patch": {
+      "arm_sha256": "2335010c6616a2e6651e3bca15f7e16b604b90b9445588ae20cdd5e52cbda5e1",
+      "native_sha256": "2335010c6616a2e6651e3bca15f7e16b604b90b9445588ae20cdd5e52cbda5e1"
+    },
+    "0003-packaging-split-tool-subpackages-into-a-standalone-l.patch": {
+      "arm_sha256": "c52f26d6da7a473e3687eac9b8186ac0fb898af5fa743eba088fa8879d028165",
+      "native_sha256": "c52f26d6da7a473e3687eac9b8186ac0fb898af5fa743eba088fa8879d028165"
+    },
+    "0004-Select-Clang-PGO-profiles-from-the-toolchain.patch": {
+      "arm_sha256": "91bba11635f847b281149e4770064e5e52d6773d66690a2982ca8dc479638db0",
+      "native_sha256": "91bba11635f847b281149e4770064e5e52d6773d66690a2982ca8dc479638db0"
+    },
+    "1334c36-to-61ef5d3.diff": {
+      "arm_sha256": "da40620369e0a90783d37995cbebaaa8df816ddc9d79e74a3a338dae5fc8753f",
+      "native_sha256": "da40620369e0a90783d37995cbebaaa8df816ddc9d79e74a3a338dae5fc8753f"
+    },
+    "llvm-22.1.8.tar.gz": {
+      "arm_sha256": "1f5fe8da0a18255a63cde36f1570c88265bb8ffc6458deae06d04e77abc6f7d2",
+      "native_sha256": "1f5fe8da0a18255a63cde36f1570c88265bb8ffc6458deae06d04e77abc6f7d2"
+    }
+  },
+  "stock_default_off": true,
+  "tests_present": {
+    "lld/test/ELF/Inputs/arm-icf-ehabi-negative-check.py": false,
+    "lld/test/ELF/Inputs/arm-icf-ehabi-negative-mutate.py": false,
+    "lld/test/ELF/arm-icf-ehabi-descriptors.s": false,
+    "lld/test/ELF/arm-icf-ehabi-negative.s": false,
+    "lld/test/ELF/icf-ehabi-non-arm.s": false,
+    "lld/test/ELF/tizen-arm-default-icf.s": false
+  }
+}
