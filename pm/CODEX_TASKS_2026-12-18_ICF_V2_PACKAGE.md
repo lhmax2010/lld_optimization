@@ -109,3 +109,47 @@ Changes to the plan:
   number of DIFFERENT pairs. This shows at package level why 03 must ship with 04/05.
 - Interpretation: Baseline has no ICF, so Candidate vs Baseline = the full "Safe ICF + v2"
   saving for dali3-adaptor.
+
+---
+
+## PM audit of I-1 Baseline (`148b0bc`) and I-1b
+
+Baseline gate FAIL: 9/10 runtime ELF byte-identical to the published RPMs; only
+`libdali3-adaptor.so.3.0.0` differs (.text, .rodata, .data, .data.rel.ro, .gnu_debuglink).
+All 14 final links ran the accel LLD `95c7d1da…`; no explicit `--icf`. 7 link outputs were not
+preserved. Inputs: 459/459 dependency NVRs match the official build log.
+
+PM reading: 9/10 identical (same toolchain, same deps) makes an environment mismatch unlikely;
+a difference confined to one large DSO points to build nondeterminism in that DSO's inputs
+(generated sources such as embedded shader strings, timestamps, paths, or unordered
+generation). This must be shown, not assumed.
+
+### I-1b steps
+
+1. **Diagnose the one difference (read-only, no build, ≤ 1 h).** Compare published and
+   Baseline `libdali3-adaptor.so.3.0.0`: per-section sizes; using the published
+   `dali3-adaptor-debuginfo` RPM (same snapshot, read-only download) and the Baseline
+   debug info, find the first differing functions/data symbols and the source/object files
+   they come from. Classify the cause:
+   - **A. build nondeterminism** (generated content, timestamps, build paths, ordering) —
+     show the generator/source and why it varies;
+   - **B. input difference** (header/library version, macro, flag) — show it;
+   - **C. link-order/linker difference** — show it.
+   Stop and report if B or C.
+2. **If A: switch to an object-identical relink A/B** (PM decision: for a linker-only change,
+   attribution needs both arms to link identical objects with identical argv; that is
+   stronger than package-to-package). Rebuild the Baseline once with the GBS build root kept
+   (no cleanup) and the execve trace on, so that all 14 final links have their full input
+   closure preserved. Gates:
+   - the 9 other ELF again byte-identical to published (environment check);
+   - L0 replay of all 14 final links byte-identical to this Baseline's own outputs.
+   Then relink the same 14 links with L2 (Candidate) and, optionally, L1 (03 only).
+3. **Checks on the relinked outputs** (same as original step 5): size A/B per ELF and total
+   (ELF, .text, .ARM.exidx, .ARM.extab, PT_LOAD file bytes); runtime RPM delta computed by
+   repacking the Baseline RPM payload with the Candidate ELFs (stripped exactly as the spec
+   strips, same compression), or NOT_TESTED if that is not reproducible; `audit_v2.py`
+   (DIFFERENT=0, UNPARSEABLE=0) for L2, and the DIFFERENT count for L1; strict ABI; QEMU
+   `dlopen(RTLD_NOW)` of every DSO, both arms, 2 repeats; H1 exception probe linked with L2.
+4. Resume the L0/L1/L2 host LLD build (interrupted at 1869/2205) in the same tree.
+
+Output: append to `experiments/icf_v2_package_2026_12_18/`; commit after steps 1, 2, 3.

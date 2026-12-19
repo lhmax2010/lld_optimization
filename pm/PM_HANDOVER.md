@@ -395,3 +395,11 @@ llvm-objcopy) + export 5 dynsym spec patches to patches/12–16. I-1 builds move
 User: the 12-18 weekly content is final; everything from now on counts toward next week's
 report (12-25). I-1 (ICF v2 dali3-adaptor package build, `pm/CODEX_TASKS_2026-12-18_ICF_V2_PACKAGE.md`
 with the T2 update `82cfb75`) issued now to the LLVM/LLD Codex session.
+
+### 2026-12-18 I-1 Baseline gate FAIL → I-1b
+
+I-1 (`148b0bc`): 9/10 ELF identical to published; `libdali3-adaptor.so.3.0.0` differs in
+.text/.rodata/.data/.data.rel.ro; 14 links all accel LLD 95c7d1da; 7 link outputs not kept.
+I-1b: diagnose the difference with published debuginfo (A nondeterminism / B input / C link);
+stop on B/C; on A switch to object-identical relink A/B on a kept Baseline build root
+(9 other ELF identical to published + L0 replay identical for all 14 links), then L2 (and L1).
