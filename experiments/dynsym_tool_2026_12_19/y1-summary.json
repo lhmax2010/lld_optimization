@@ -1,0 +1,884 @@
+{
+  "evidence": {
+    "grpc": {
+      "inputs": {
+        "binding_consumer": {
+          "count": 17,
+          "sha256": "6d5b8f1e869a3982682c4c9a12e3769d7bcabcc0f17c39ef9f0818c98e4a6b2d"
+        },
+        "build_elf": {
+          "count": 30,
+          "sha256": "7b63e11ebf11eecd45e7b94c5e8bc99bad9782d9d32ca5a1a448865e5ec119af"
+        },
+        "build_only_dso": {
+          "count": 1,
+          "sha256": "50e58d0a42d8453923bdaa07e514ed8d6ffdc6c26734fb8d702ef8ba21788dd9"
+        },
+        "config": {
+          "count": 1,
+          "sha256": "6d9f893a0bcd657be73c3581cea80854cf453b19efebe3c1b704888c04d65246"
+        },
+        "image_bindings": {
+          "count": 1,
+          "sha256": "94a42e8290251875a89b47f6ab360f8e829db4ead85351850067726b08005b82"
+        },
+        "image_elf": {
+          "count": 2808,
+          "sha256": "6e2c29a2e65fa52059bac997d7905cd8a13f18afc12d88248b6d950cbfd5998a"
+        },
+        "image_inventory": {
+          "count": 1,
+          "sha256": "1f5150301e878a31ac556a857f9e6da2055f222aa0a61c4ab279d27d4c116213"
+        },
+        "lld_execve": {
+          "count": 1,
+          "sha256": "7cebf1c43335c929e170cc22bf658dc6daa69f08c4c0ea352cf6c5a751ec197d"
+        },
+        "target_elf": {
+          "count": 23,
+          "sha256": "554cecb26cd1c4c6cdd4baaa386a15b588e05b67621a14be922f0db75f07f6bf"
+        }
+      },
+      "llvm_readelf_sha256": "273993fc32d36a5d4afd624da697eb2f30019e97f7b14a424448e9e5418c45e8",
+      "llvm_readelf_tool": "llvm-readelf",
+      "private_summaries_identical": true,
+      "targets": [
+        {
+          "exported_local": 19527,
+          "global_names": 10369,
+          "map_sha256": "530ddfe2a52b0addbd9ffe59a33aae2efc16b9b0a7c23345ca3c81ffe9cd0b5d",
+          "rules": {
+            "D11": 481,
+            "D11_exports": 366,
+            "D13_image": 665,
+            "D13_package": 4806,
+            "D2_image": 468,
+            "D2_public": 5686,
+            "entry": 0
+          },
+          "target": "d10-allowlist.map"
+        }
+      ],
+      "tool_sha256": "49a0c5b4ea8cb1824259807193b028c90a1e85d25e92119534625f086b4c23f7"
+    },
+    "inference-engine-tflite": {
+      "inputs": {
+        "config": {
+          "count": 1,
+          "sha256": "85a93de3d702897dc2244e6c4b19f5823a04029ce82face3f0670903fa7080d0"
+        },
+        "frozen_image_index": {
+          "count": 1,
+          "sha256": "234670c528bab335c3494aed292482608c47c5e1f4d5d7aec239580a61360b14"
+        },
+        "image_target_elf": {
+          "count": 1,
+          "sha256": "9eac04df643a92fd1cd3c1fe9b7db389a7b64ba81e172d9625c0facb62394898"
+        },
+        "target_elf": {
+          "count": 1,
+          "sha256": "ac787cc3e581b477179a10d22a433f2a221b0ed9af207201b4850cd89a3883d7"
+        }
+      },
+      "llvm_readelf_sha256": "273993fc32d36a5d4afd624da697eb2f30019e97f7b14a424448e9e5418c45e8",
+      "llvm_readelf_tool": "llvm-readelf",
+      "private_summaries_identical": true,
+      "targets": [
+        {
+          "exported_local": 7338,
+          "global_names": 1857,
+          "map_sha256": "bc0e426f9d0f266bc4b2e358bc95165c928f89283c2e4e689dbd3959e7286e2b",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 881,
+            "D13_package": 0,
+            "D2_image": 30,
+            "D2_public": 950,
+            "entry": 2
+          },
+          "target": "g3-allowlist.map"
+        }
+      ],
+      "tool_sha256": "49a0c5b4ea8cb1824259807193b028c90a1e85d25e92119534625f086b4c23f7"
+    },
+    "nnfw": {
+      "inputs": {
+        "build_elf": {
+          "count": 16,
+          "sha256": "aafd0524c3cc46a43ca4180ce2e711184dc6d1af736c00081ad5ddce3b11fb59"
+        },
+        "config": {
+          "count": 1,
+          "sha256": "5d1f008baafa4b4a342d0c8bcc85944853b9e62be9c2271b5caf9b166ac88bf3"
+        },
+        "frozen_image_index": {
+          "count": 1,
+          "sha256": "234670c528bab335c3494aed292482608c47c5e1f4d5d7aec239580a61360b14"
+        },
+        "image_target_elf": {
+          "count": 3,
+          "sha256": "f6ab7a82edcb858259c3ed6de0173191c1d9339feac4fe278dad2a867a09fea4"
+        },
+        "target_elf": {
+          "count": 3,
+          "sha256": "a65717ee9b3cfd6f3187488f4333228285a8340b6b64c47ddc3a4972aef165a2"
+        }
+      },
+      "llvm_readelf_sha256": "273993fc32d36a5d4afd624da697eb2f30019e97f7b14a424448e9e5418c45e8",
+      "llvm_readelf_tool": "llvm-readelf",
+      "private_summaries_identical": true,
+      "targets": [
+        {
+          "exported_local": 2530,
+          "global_names": 186,
+          "map_sha256": "9c7350a4d190883f56e9a26f2dfb53cbd763c0b8adf6127b803a43724ac0cb28",
+          "rules": {
+            "D11": 44,
+            "D13_archive": 0,
+            "D13_image": 140,
+            "D13_package": 0,
+            "D2_image": 44,
+            "D2_public": 0,
+            "entry": 2
+          },
+          "target": "cpu/g4-exports.map"
+        },
+        {
+          "exported_local": 271,
+          "global_names": 49,
+          "map_sha256": "c4cd4263e76257954e18ce88951168f78b559feeb78a275cc24062506b905e93",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 47,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 0,
+            "entry": 2
+          },
+          "target": "ruy/g4-exports.map"
+        },
+        {
+          "exported_local": 1988,
+          "global_names": 98,
+          "map_sha256": "b9272486dca0736b20c19d3e1d71f3cdedfd7d79bc51e7966a82ff73f7ac172b",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 96,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 0,
+            "entry": 2
+          },
+          "target": "train/g4-exports.map"
+        }
+      ],
+      "tool_sha256": "49a0c5b4ea8cb1824259807193b028c90a1e85d25e92119534625f086b4c23f7"
+    },
+    "nnstreamer": {
+      "inputs": {
+        "build_elf": {
+          "count": 356,
+          "sha256": "6b13ab2f309d0ca71d1523f95925f4b171ffb02676cca9642964d99a827e757c"
+        },
+        "config": {
+          "count": 1,
+          "sha256": "9e4f947959970bdb1380295c7c3d49b13abc5507e8bca3946a64657767c3807a"
+        },
+        "frozen_image_index": {
+          "count": 1,
+          "sha256": "234670c528bab335c3494aed292482608c47c5e1f4d5d7aec239580a61360b14"
+        },
+        "frozen_static_archive": {
+          "count": 1,
+          "sha256": "86dfa04f3629791d2e515c73aeedce8846984f92cdedbdaceba456db26baa658"
+        },
+        "image_target_elf": {
+          "count": 1,
+          "sha256": "ae7a08f270e47457cfd7da7d3a137fa0c097a5d05457badf22d88afda6313702"
+        },
+        "ninja": {
+          "count": 1,
+          "sha256": "5ab02cb85c4bf558fb38f83b96ec19776dc8f5c8afdecb103a07fe0599251039"
+        },
+        "payload_consumer": {
+          "count": 102,
+          "sha256": "b9e883ac735d5aa4634c5ca6ee4845b74a8518553355083de500b2c8733aae90"
+        },
+        "target_elf": {
+          "count": 1,
+          "sha256": "52b4120e6458bfb2242264bf3d5153ea3353d256d82203ec4cfa0752ec542e6f"
+        }
+      },
+      "llvm_readelf_sha256": "273993fc32d36a5d4afd624da697eb2f30019e97f7b14a424448e9e5418c45e8",
+      "llvm_readelf_tool": "llvm-readelf",
+      "private_summaries_identical": true,
+      "targets": [
+        {
+          "exported_local": 7365,
+          "global_names": 1856,
+          "map_sha256": "e1e74a02ed82969f3c4391f064fe4df69ede1c5ad76cefc573ced2f4b8476c7a",
+          "rules": {
+            "D11": 9,
+            "D13_archive": 882,
+            "D13_image": 882,
+            "D13_package": 882,
+            "D2_image": 39,
+            "D2_public": 946,
+            "entry": 0
+          },
+          "target": "g9-tflite.map"
+        }
+      ],
+      "tool_sha256": "49a0c5b4ea8cb1824259807193b028c90a1e85d25e92119534625f086b4c23f7"
+    },
+    "webapi-plugins": {
+      "inputs": {
+        "build_elf": {
+          "count": 46,
+          "sha256": "63870f5dee7b71d5d9ac96827cf56ca1d92a160721c646f8762f9d3afceff489"
+        },
+        "config": {
+          "count": 1,
+          "sha256": "0e37ca2086413bbe6f928e7a2e7ebf6cc689b538e7e5476569e219f591ee3ab2"
+        },
+        "frozen_image_index": {
+          "count": 1,
+          "sha256": "234670c528bab335c3494aed292482608c47c5e1f4d5d7aec239580a61360b14"
+        },
+        "image_target_elf": {
+          "count": 40,
+          "sha256": "421b3da3f9216ca899a2a92b7620eb3f361ca5fecf5bf556a4a8ea57053bf24d"
+        },
+        "ninja": {
+          "count": 48,
+          "sha256": "ef16b7ac10ddc4e8f25e09abbf996323be13817ec9663a51eebf91ec5c278073"
+        },
+        "target_elf": {
+          "count": 40,
+          "sha256": "7c30d1011e64ef4067b37fe595ce0e15c04d6646c6b5426715cfcc9f9286eade"
+        }
+      },
+      "llvm_readelf_sha256": "273993fc32d36a5d4afd624da697eb2f30019e97f7b14a424448e9e5418c45e8",
+      "llvm_readelf_tool": "llvm-readelf",
+      "private_summaries_identical": true,
+      "targets": [
+        {
+          "exported_local": 90,
+          "global_names": 11,
+          "map_sha256": "f477e7966fa0fe52ae47828f8fbe532b8fe172eaf56d15e6e3b18d202d034202",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 10,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_account.so.map"
+        },
+        {
+          "exported_local": 117,
+          "global_names": 12,
+          "map_sha256": "dc0757fd084070a6a8025bbec3c2b32190e0685a320c430c0d6ca3728f2149b2",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 11,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_alarm.so.map"
+        },
+        {
+          "exported_local": 361,
+          "global_names": 19,
+          "map_sha256": "d30f9f698bfe6b312c05fb1c4fd546c7be5b0ffa6c5b2273a085c95be49a8a47",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 17,
+            "D13_package": 0,
+            "D2_image": 1,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_archive.so.map"
+        },
+        {
+          "exported_local": 124,
+          "global_names": 7,
+          "map_sha256": "f4e1623945db7a6be491255677581d998daa823002a37f9dafc8b9f6045d22a5",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 6,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_badge.so.map"
+        },
+        {
+          "exported_local": 2797,
+          "global_names": 86,
+          "map_sha256": "8044a3f682601da62011d927e87417f5ba7a10ca4d5c8fb5c704f7c78529ee7c",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 84,
+            "D13_package": 0,
+            "D2_image": 1,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_bluetooth.so.map"
+        },
+        {
+          "exported_local": 679,
+          "global_names": 15,
+          "map_sha256": "3b6a2e3ec366adb7ac286bf0b3ee7bdf1bb6677668ba1f38bf6040c921b08bad",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 14,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_calendar.so.map"
+        },
+        {
+          "exported_local": 354,
+          "global_names": 30,
+          "map_sha256": "7626a9727c68afe1054ad5338f9551aa7d9224ce16eba81e7c436deafe4c6988",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 26,
+            "D13_package": 0,
+            "D2_image": 3,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_callhistory.so.map"
+        },
+        {
+          "exported_local": 567,
+          "global_names": 15,
+          "map_sha256": "6bb16da5df4987ee30471e46a122b7a2370ac32ea9a0947ffe6e961f7730729a",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 14,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_contact.so.map"
+        },
+        {
+          "exported_local": 289,
+          "global_names": 13,
+          "map_sha256": "eeb0d16c2598d954a1f5a34340a767a71a860c1e1154e36b30b841944acdf5dc",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 12,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_content.so.map"
+        },
+        {
+          "exported_local": 154,
+          "global_names": 15,
+          "map_sha256": "0ec96ffca93aeac464cab6a0061d465da5318d153cf28aafdbe02512fb69a045",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 14,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_datacontrol.so.map"
+        },
+        {
+          "exported_local": 149,
+          "global_names": 18,
+          "map_sha256": "4b1848952c34baa87f64102f6bf8008554ffbf09bf612f882915036c78415610",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 17,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_download.so.map"
+        },
+        {
+          "exported_local": 207,
+          "global_names": 12,
+          "map_sha256": "a73318801464f3ff2ae8a48700b42adbf0e4f2f2ac930824bbef5a5b160d2dbd",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 11,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_exif.so.map"
+        },
+        {
+          "exported_local": 57,
+          "global_names": 11,
+          "map_sha256": "f477e7966fa0fe52ae47828f8fbe532b8fe172eaf56d15e6e3b18d202d034202",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 10,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_feedback.so.map"
+        },
+        {
+          "exported_local": 338,
+          "global_names": 24,
+          "map_sha256": "f2a55412d16af90c431189a3260535bf5e6cefe0cb8b0b811b76b2d6bd95b15d",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 22,
+            "D13_package": 0,
+            "D2_image": 1,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_filesystem.so.map"
+        },
+        {
+          "exported_local": 129,
+          "global_names": 9,
+          "map_sha256": "9984149a4400dd07f0fa4819b572951fedfbacea4f3fa86cb333fa49f9aae7ad",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 8,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_fmradio.so.map"
+        },
+        {
+          "exported_local": 7,
+          "global_names": 3,
+          "map_sha256": "74ea025cce905724e1eb12b325e07d75fd869136f898f2af3e393fe89657234e",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 2,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_inputdevice.so.map"
+        },
+        {
+          "exported_local": 571,
+          "global_names": 14,
+          "map_sha256": "b57e715a989709c26cbe9b20df56d02dd911661b3da4afac241dd179591012da",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 12,
+            "D13_package": 0,
+            "D2_image": 1,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_iotcon.so.map"
+        },
+        {
+          "exported_local": 104,
+          "global_names": 13,
+          "map_sha256": "7e3f712b6328842fa9fc816f93debc531298cc5f18d314845d91ea146010a4dc",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 12,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_keymanager.so.map"
+        },
+        {
+          "exported_local": 409,
+          "global_names": 15,
+          "map_sha256": "afc24711ab7dcdcbdcc9d9ce1be3df9f03c60011750623faf298f1821b234e69",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 13,
+            "D13_package": 0,
+            "D2_image": 1,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_mediacontroller.so.map"
+        },
+        {
+          "exported_local": 71,
+          "global_names": 6,
+          "map_sha256": "f137c27f49811ef78756385ecf555570b33037c12d3f0750e9523ac2dac7f719",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 5,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_mediakey.so.map"
+        },
+        {
+          "exported_local": 111,
+          "global_names": 8,
+          "map_sha256": "648b1291e68c18b24850ded15223650bc41a3d5590f7cfc96431312849500ce0",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 7,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_messageport.so.map"
+        },
+        {
+          "exported_local": 108,
+          "global_names": 6,
+          "map_sha256": "f137c27f49811ef78756385ecf555570b33037c12d3f0750e9523ac2dac7f719",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 5,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_metadata.so.map"
+        },
+        {
+          "exported_local": 559,
+          "global_names": 18,
+          "map_sha256": "15397ae39dd992a553a7b853080c502f6242fadad7ed0a154edd2a8d1b1cd096",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 16,
+            "D13_package": 0,
+            "D2_image": 1,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_ml.so.map"
+        },
+        {
+          "exported_local": 245,
+          "global_names": 8,
+          "map_sha256": "2a6e3233adcb32591398d919a44a29335c5b583eaf5881553d139f3987051461",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 7,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_networkbearerselection.so.map"
+        },
+        {
+          "exported_local": 167,
+          "global_names": 13,
+          "map_sha256": "b4ab3fa7fe1aa74d8e118e843e47b61ccc921d9c39b7145dc34280d4c7cee639",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 12,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_package.so.map"
+        },
+        {
+          "exported_local": 7,
+          "global_names": 3,
+          "map_sha256": "74ea025cce905724e1eb12b325e07d75fd869136f898f2af3e393fe89657234e",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 2,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_playerutil.so.map"
+        },
+        {
+          "exported_local": 74,
+          "global_names": 6,
+          "map_sha256": "f137c27f49811ef78756385ecf555570b33037c12d3f0750e9523ac2dac7f719",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 5,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_power.so.map"
+        },
+        {
+          "exported_local": 117,
+          "global_names": 8,
+          "map_sha256": "4ad30ed302902b778964aaa83f678e3c4f25be84a954003ced7a4bf4365d5d95",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 7,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_ppm.so.map"
+        },
+        {
+          "exported_local": 113,
+          "global_names": 7,
+          "map_sha256": "3d69e54b5701b13ec927fba021fce2e886d63762dd4abb1190844f99c607398a",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 6,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_preference.so.map"
+        },
+        {
+          "exported_local": 75,
+          "global_names": 6,
+          "map_sha256": "f137c27f49811ef78756385ecf555570b33037c12d3f0750e9523ac2dac7f719",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 5,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_push.so.map"
+        },
+        {
+          "exported_local": 300,
+          "global_names": 12,
+          "map_sha256": "b86d02f6627851537ff28c16835a139c17ca5cadce1b23cc44c6f9cc05607d1e",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 11,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_rpcport.so.map"
+        },
+        {
+          "exported_local": 70,
+          "global_names": 5,
+          "map_sha256": "62e3b1baa21743615e96376b50e469e609f1e39adc587aa2a41c7091e17706ce",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 4,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_secureelement.so.map"
+        },
+        {
+          "exported_local": 177,
+          "global_names": 11,
+          "map_sha256": "f477e7966fa0fe52ae47828f8fbe532b8fe172eaf56d15e6e3b18d202d034202",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 10,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_sensor.so.map"
+        },
+        {
+          "exported_local": 88,
+          "global_names": 8,
+          "map_sha256": "2a6e3233adcb32591398d919a44a29335c5b583eaf5881553d139f3987051461",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 7,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_sound.so.map"
+        },
+        {
+          "exported_local": 416,
+          "global_names": 20,
+          "map_sha256": "88c81926c078d8e2dd9ad353bc73b08ad053241dcea76c038a9d5a57dee49529",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 19,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_systeminfo.so.map"
+        },
+        {
+          "exported_local": 76,
+          "global_names": 10,
+          "map_sha256": "02b4c2fef0470066ed41c3e17b6b8ed99847596038b073e32dfcbe31203e61d9",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 9,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_systemsetting.so.map"
+        },
+        {
+          "exported_local": 116,
+          "global_names": 16,
+          "map_sha256": "4879148bab4e958f59d6f5fd7992312ad760ec991d87ebdbc4748691c0181aef",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 15,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_time.so.map"
+        },
+        {
+          "exported_local": 70,
+          "global_names": 6,
+          "map_sha256": "f137c27f49811ef78756385ecf555570b33037c12d3f0750e9523ac2dac7f719",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 5,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_voicecontrol.so.map"
+        },
+        {
+          "exported_local": 7,
+          "global_names": 3,
+          "map_sha256": "74ea025cce905724e1eb12b325e07d75fd869136f898f2af3e393fe89657234e",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 2,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_websetting.so.map"
+        },
+        {
+          "exported_local": 156,
+          "global_names": 6,
+          "map_sha256": "f137c27f49811ef78756385ecf555570b33037c12d3f0750e9523ac2dac7f719",
+          "rules": {
+            "D11": 0,
+            "D13_archive": 0,
+            "D13_image": 5,
+            "D13_package": 0,
+            "D2_image": 0,
+            "D2_public": 1,
+            "entry": 1
+          },
+          "target": "libtizen_widgetservice.so.map"
+        }
+      ],
+      "tool_sha256": "49a0c5b4ea8cb1824259807193b028c90a1e85d25e92119534625f086b4c23f7"
+    }
+  },
+  "package_equal": {
+    "grpc": 1,
+    "inference-engine-tflite": 1,
+    "nnfw": 3,
+    "nnstreamer": 1,
+    "webapi-plugins": 40
+  },
+  "reference_equal": 46,
+  "repeat_equal": 46,
+  "repeat_identical_summaries": 5,
+  "status": "PASS",
+  "total": 46
+}

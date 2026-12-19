@@ -29,6 +29,8 @@
 
 12–16 为已执行 Candidate 的原样 spec 改动。导出的 46 份 [map 和校验清单](dynsym-maps/SHA256SUMS) 与对应构建中的内容逐字节一致。[输入清单](dynsym-maps/inputs.csv) 记录原 SRPM URL 与 SHA、两侧 spec SHA 和 diff SHA。
 
+用 [dynsym 白名单重放工具](../tools/dynsym_allowlist/README.md) 从冻结输入重建这 46 份 map。
+
 从相应 SRPM 导入原始 spec 到 `packaging/`，核实其 SHA 后用 `git apply --unidiff-zero <spec.diff>`。gRPC 还需把 `dynsym-maps/grpc/d10-allowlist.map` 作为 `packaging/d10-allowlist.map` 提供给 Source4。其余四个 spec 在构建中生成所需 map，附带的副本用于对账。验证和推广状态以各原始报告为准。
 
 **ARM 硬件除法没有补丁文件。** 它只是在编译选项中追加 `-mhwdiv=thumb`，其余参数（`-march=armv7-a -mtune=cortex-a8 -mfpu=neon -mfloat-abi=softfp`）不变。做法和验证见 `experiments/gstreamer_hwdiv_component/REPORT.md`。

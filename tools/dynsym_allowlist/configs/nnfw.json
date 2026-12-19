@@ -1,0 +1,38 @@
+{
+  "targets": [
+    {
+      "path": "usr/lib/nnfw/backend/libbackend_cpu.so",
+      "image": "/usr/lib/nnfw/backend/libbackend_cpu.so",
+      "map": "cpu/g4-exports.map"
+    },
+    {
+      "path": "usr/lib/nnfw/backend/libbackend_ruy.so",
+      "image": "/usr/lib/nnfw/backend/libbackend_ruy.so",
+      "map": "ruy/g4-exports.map"
+    },
+    {
+      "path": "usr/lib/nnfw/backend/libbackend_train.so",
+      "image": "/usr/lib/nnfw/backend/libbackend_train.so",
+      "map": "train/g4-exports.map"
+    }
+  ],
+  "entries": [
+    {
+      "name": "onert_backend_create",
+      "source": "runtime/onert/core/src/compiler/BackendManager.cc",
+      "line": 80
+    },
+    {
+      "name": "onert_backend_destroy",
+      "source": "runtime/onert/core/src/compiler/BackendManager.cc",
+      "line": 91
+    }
+  ],
+  "consumers": {
+    "mode": "linked-elf-exclude-cmake"
+  },
+  "rules": {
+    "image_collision": "target-type",
+    "public_names": "none"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "targets": [
+    {
+      "path": "usr/lib/libinference-engine-tflite.so",
+      "image": "/usr/lib/libinference-engine-tflite.so",
+      "map": "g3-allowlist.map"
+    }
+  ],
+  "entries": [
+    {
+      "name": "EngineCommonInit",
+      "source": "src/inference_engine_common_impl.cpp",
+      "line": 304
+    },
+    {
+      "name": "EngineCommonDestroy",
+      "source": "src/inference_engine_common_impl.cpp",
+      "line": 457
+    }
+  ],
+  "consumers": {
+    "mode": "none"
+  },
+  "rules": {
+    "image_collision": "inference-pilot",
+    "public_names": "inference-public"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "targets": [
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_account.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_account.so",
+      "map": "libtizen_account.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_alarm.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_alarm.so",
+      "map": "libtizen_alarm.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_archive.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_archive.so",
+      "map": "libtizen_archive.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_badge.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_badge.so",
+      "map": "libtizen_badge.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_bluetooth.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_bluetooth.so",
+      "map": "libtizen_bluetooth.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_calendar.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_calendar.so",
+      "map": "libtizen_calendar.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_callhistory.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_callhistory.so",
+      "map": "libtizen_callhistory.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_contact.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_contact.so",
+      "map": "libtizen_contact.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_content.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_content.so",
+      "map": "libtizen_content.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_datacontrol.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_datacontrol.so",
+      "map": "libtizen_datacontrol.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_download.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_download.so",
+      "map": "libtizen_download.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_exif.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_exif.so",
+      "map": "libtizen_exif.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_feedback.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_feedback.so",
+      "map": "libtizen_feedback.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_filesystem.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_filesystem.so",
+      "map": "libtizen_filesystem.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_fmradio.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_fmradio.so",
+      "map": "libtizen_fmradio.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_inputdevice.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_inputdevice.so",
+      "map": "libtizen_inputdevice.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_iotcon.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_iotcon.so",
+      "map": "libtizen_iotcon.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_keymanager.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_keymanager.so",
+      "map": "libtizen_keymanager.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_mediacontroller.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_mediacontroller.so",
+      "map": "libtizen_mediacontroller.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_mediakey.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_mediakey.so",
+      "map": "libtizen_mediakey.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_messageport.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_messageport.so",
+      "map": "libtizen_messageport.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_metadata.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_metadata.so",
+      "map": "libtizen_metadata.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_ml.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_ml.so",
+      "map": "libtizen_ml.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_networkbearerselection.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_networkbearerselection.so",
+      "map": "libtizen_networkbearerselection.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_package.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_package.so",
+      "map": "libtizen_package.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_playerutil.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_playerutil.so",
+      "map": "libtizen_playerutil.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_power.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_power.so",
+      "map": "libtizen_power.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_ppm.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_ppm.so",
+      "map": "libtizen_ppm.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_preference.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_preference.so",
+      "map": "libtizen_preference.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_push.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_push.so",
+      "map": "libtizen_push.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_rpcport.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_rpcport.so",
+      "map": "libtizen_rpcport.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_secureelement.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_secureelement.so",
+      "map": "libtizen_secureelement.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_sensor.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_sensor.so",
+      "map": "libtizen_sensor.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_sound.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_sound.so",
+      "map": "libtizen_sound.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_systeminfo.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_systeminfo.so",
+      "map": "libtizen_systeminfo.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_systemsetting.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_systemsetting.so",
+      "map": "libtizen_systemsetting.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_time.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_time.so",
+      "map": "libtizen_time.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_voicecontrol.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_voicecontrol.so",
+      "map": "libtizen_voicecontrol.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_websetting.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_websetting.so",
+      "map": "libtizen_websetting.so.map"
+    },
+    {
+      "path": "usr/lib/tizen-extensions-crosswalk/common/libtizen_widgetservice.so",
+      "image": "/usr/lib/tizen-extensions-crosswalk/common/libtizen_widgetservice.so",
+      "map": "libtizen_widgetservice.so.map"
+    }
+  ],
+  "entries": [
+    {
+      "name": "XW_Initialize",
+      "source": "src/tool/desc_gentool.cc",
+      "line": 198
+    }
+  ],
+  "consumers": {
+    "mode": "linked-elf",
+    "ninja": "gyp"
+  },
+  "rules": {
+    "image_collision": "target-type",
+    "public_names": "c-linkage"
+  }
+}

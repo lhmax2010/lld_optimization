@@ -1,0 +1,32 @@
+{
+  "targets": [
+    {
+      "path": "nnstreamer-tensorflow2-lite-2.7.0-0.armv7l.rpm/usr/lib/nnstreamer/filters/libnnstreamer_filter_tensorflow2-lite.so",
+      "image": "/usr/lib/nnstreamer/filters/libnnstreamer_filter_tensorflow2-lite.so",
+      "map": "g9-tflite.map"
+    }
+  ],
+  "entries": [
+    {
+      "name": "g_module_check_init",
+      "source": "glib-2.0/gmodule.h",
+      "line": 71,
+      "optional": true
+    },
+    {
+      "name": "g_module_unload",
+      "source": "glib-2.0/gmodule.h",
+      "line": 72,
+      "optional": true
+    }
+  ],
+  "consumers": {
+    "mode": "all-arm-elf",
+    "ninja": "meson"
+  },
+  "rules": {
+    "image_collision": "merge_provider_types",
+    "public_names": "c-linkage",
+    "archive_collision": true
+  }
+}

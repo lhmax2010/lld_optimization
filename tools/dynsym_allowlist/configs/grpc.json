@@ -1,0 +1,41 @@
+{
+  "targets": [
+    {
+      "map": "d10-allowlist.map",
+      "paths": [
+        "/usr/lib/libaddress_sorting.so.51.0.0",
+        "/usr/lib/libgpr.so.51.0.0",
+        "/usr/lib/libgrpc++.so.1.76.0",
+        "/usr/lib/libgrpc++_alts.so.1.76.0",
+        "/usr/lib/libgrpc++_error_details.so.1.76.0",
+        "/usr/lib/libgrpc++_reflection.so.1.76.0",
+        "/usr/lib/libgrpc++_unsecure.so.1.76.0",
+        "/usr/lib/libgrpc.so.51.0.0",
+        "/usr/lib/libgrpc_authorization_provider.so.1.76.0",
+        "/usr/lib/libgrpc_unsecure.so.51.0.0",
+        "/usr/lib/libgrpcpp_channelz.so.1.76.0",
+        "/usr/lib/libupb_base_lib.so.51.0.0",
+        "/usr/lib/libupb_hash_lib.so.51.0.0",
+        "/usr/lib/libupb_json_lib.so.51.0.0",
+        "/usr/lib/libupb_lex_lib.so.51.0.0",
+        "/usr/lib/libupb_mem_lib.so.51.0.0",
+        "/usr/lib/libupb_message_lib.so.51.0.0",
+        "/usr/lib/libupb_mini_descriptor_lib.so.51.0.0",
+        "/usr/lib/libupb_mini_table_lib.so.51.0.0",
+        "/usr/lib/libupb_reflection_lib.so.51.0.0",
+        "/usr/lib/libupb_textformat_lib.so.51.0.0",
+        "/usr/lib/libupb_wire_lib.so.51.0.0",
+        "/usr/lib/libutf8_range_lib.so.51.0.0"
+      ]
+    }
+  ],
+  "entries": [],
+  "consumers": {
+    "mode": "lld-trace",
+    "link_count": 45
+  },
+  "rules": {
+    "image_collision": "d13-package-and-image",
+    "public_names": "grpc-public"
+  }
+}
