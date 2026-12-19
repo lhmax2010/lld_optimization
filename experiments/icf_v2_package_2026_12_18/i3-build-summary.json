@@ -1,0 +1,35 @@
+{
+  "lld": {
+    "exit": 0,
+    "log_sha256": "8d360eeac7f8332d02d2cb02cc1c8508c19a7802a77bc05b7ab5f3a0dd631911",
+    "ninja_peak_rss_kib": 1159184,
+    "elapsed": "16:43.59"
+  },
+  "check-lld": {
+    "exit": 0,
+    "log_sha256": "3d3ac4cb027d708e074b520d3a11e44d610f4bd37a9baf1e445db250af9ab93d",
+    "ninja_peak_rss_kib": 1070608,
+    "elapsed": "18:17.56",
+    "discovered": 3184,
+    "lit_counts": {
+      "Unsupported": 625,
+      "Passed": 2559
+    },
+    "full_suite_zero_failures": true
+  },
+  "source_commit": "ad5c49d75026de0e8d8276be05f6ce58b4f70700",
+  "source_commit_verified": true,
+  "append_vcs_revision_off": true,
+  "host_clang_sha256": "154577b8ae4be566cbe7a4d0949b15f0e64a08352e3637885756ccae835440da",
+  "same_host_clang_as_i2": true,
+  "first_compile_interrupted_to_match_release_version": 130,
+  "linker": {
+    "sha256": "636cbe4b48f4200acc54cc3a0357c8f1e0feaa66dcd741755bc331cc80b94cfc",
+    "bytes": 79502376,
+    "version": "LLD 22.1.8",
+    "version_matches_release": true
+  },
+  "linker_matches_tested_binary": true,
+  "same_test_coverage_as_i2b": true,
+  "gate_pass": true
+}

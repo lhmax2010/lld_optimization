@@ -1,0 +1,9 @@
+ lld/ELF/ICF.cpp                                    | 119 ++++++++++++++++++++-
+ .../ELF/Inputs/arm-icf-ehabi-negative-check.py     |  25 +++++
+ .../ELF/Inputs/arm-icf-ehabi-negative-mutate.py    |  52 +++++++++
+ lld/test/ELF/arm-bl-v6.s                           |   6 +-
+ lld/test/ELF/arm-icf-ehabi-descriptors.s           | 115 ++++++++++++++++++++
+ lld/test/ELF/arm-icf-ehabi-negative.s              |  94 ++++++++++++++++
+ lld/test/ELF/arm-thunk-multipass-plt.s             |   4 +-
+ lld/test/ELF/icf-ehabi-non-arm.s                   |  21 ++++
+ 8 files changed, 430 insertions(+), 6 deletions(-)

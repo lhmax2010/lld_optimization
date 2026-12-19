@@ -1,0 +1,9 @@
+{
+  "branch": "refs/heads/sandbox/liushanshan/lld-qb-icf",
+  "remote_head_before": "96bcbbe63379f1cb45e1c08f3ff7aa98abcb6a90",
+  "local_head": "ad5c49d75026de0e8d8276be05f6ce58b4f70700",
+  "push_exit": 128,
+  "push_log_sha256": "c179efab89641113cc8854d2048bc130c857f3e5fc9bd99a10f928866310b591",
+  "status": "REJECTED",
+  "remote_head_after": "NOT_VERIFIED"
+}

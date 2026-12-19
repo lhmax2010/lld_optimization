@@ -1,0 +1,59 @@
+{
+  "initial_head": "96bcbbe63379f1cb45e1c08f3ff7aa98abcb6a90",
+  "local_head": "ad5c49d75026de0e8d8276be05f6ce58b4f70700",
+  "commits": [
+    {
+      "patch": "03a-tizen-default-icf-pin-layout-tests.patch",
+      "patch_sha256": "c6eb594846f483524f7331197be6bbe1ac9feb7c992fd051057e180e338e9ccf",
+      "parent": "96bcbbe63379f1cb45e1c08f3ff7aa98abcb6a90",
+      "commit": "0fd931df58abfb5bd23324b6b486b0c621f361e0",
+      "subject": "[LLD Optimization] Pin ICF off in two ARM layout tests"
+    },
+    {
+      "patch": "04-ehabi-icf-correctness.patch",
+      "patch_sha256": "85c398dc01c954127dc410232b5f4f061046d1f8e727c59e552548293193e635",
+      "parent": "0fd931df58abfb5bd23324b6b486b0c621f361e0",
+      "commit": "a6900e7a996dfb69a88b4e70bf5fb6cd37a657d4",
+      "subject": "[LLD Optimization] Keep ARM sections with different EHABI unwind data apart in ICF"
+    },
+    {
+      "patch": "04a-ehabi-icf-exidx-prerequisite.patch",
+      "patch_sha256": "83485688590885f3caf0aee0f532f2bf3a1364073e9cf2236901ab9c1e8ff9da",
+      "parent": "a6900e7a996dfb69a88b4e70bf5fb6cd37a657d4",
+      "commit": "b2f820b01953a309e7bb1cb083e76fe4bddc8ffe",
+      "subject": "[LLD Optimization] Require EHABI entries to describe the section start"
+    },
+    {
+      "patch": "05-ehabi-icf-v2.patch",
+      "patch_sha256": "017a1adb23486efa677e808d51d07c0bb1541e81af19d3d07ee1d23ae75ced3e",
+      "parent": "b2f820b01953a309e7bb1cb083e76fe4bddc8ffe",
+      "commit": "69fd328b6ebc96a70b86a77a915782fc5b8f6ad8",
+      "subject": "[LLD Optimization] Fold ARM sections with identical .ARM.extab data"
+    },
+    {
+      "patch": "05a-ehabi-icf-v2-narrowing-fix.patch",
+      "patch_sha256": "8999e99e6ef771f2dc1ac8c54553355d1dd68239dcf00280e8c8cfea0902fcb4",
+      "parent": "69fd328b6ebc96a70b86a77a915782fc5b8f6ad8",
+      "commit": "d7f1bdbc195e9e14d1ab2381a0e05bce4c9767de",
+      "subject": "[LLD Optimization] Avoid narrowing r_offset in the EHABI ICF signature"
+    },
+    {
+      "patch": "05b-ehabi-icf-v2-negative-lit.patch",
+      "patch_sha256": "dcf77092b73ca2efc146a29dfbd327ab66db00e34581467b4848df00717fbffa",
+      "parent": "d7f1bdbc195e9e14d1ab2381a0e05bce4c9767de",
+      "commit": "ad5c49d75026de0e8d8276be05f6ce58b4f70700",
+      "subject": "[LLD Optimization] Add negative EHABI ICF test"
+    }
+  ],
+  "paths": [
+    "lld/ELF/ICF.cpp",
+    "lld/test/ELF/Inputs/arm-icf-ehabi-negative-check.py",
+    "lld/test/ELF/Inputs/arm-icf-ehabi-negative-mutate.py",
+    "lld/test/ELF/arm-bl-v6.s",
+    "lld/test/ELF/arm-icf-ehabi-descriptors.s",
+    "lld/test/ELF/arm-icf-ehabi-negative.s",
+    "lld/test/ELF/arm-thunk-multipass-plt.s",
+    "lld/test/ELF/icf-ehabi-non-arm.s"
+  ],
+  "boundary": "PASS"
+}

@@ -1,0 +1,7 @@
+{
+  "linker_sha256": "636cbe4b48f4200acc54cc3a0357c8f1e0feaa66dcd741755bc331cc80b94cfc",
+  "expected": 14,
+  "linked": 14,
+  "byte_equal": 14,
+  "status": "PASS"
+}
