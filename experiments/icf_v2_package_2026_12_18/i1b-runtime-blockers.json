@@ -1,0 +1,145 @@
+{
+  "failures_identical": true,
+  "failures": [
+    {
+      "variant": "baseline",
+      "repeat": 1,
+      "failures": [
+        {
+          "dso": "libdali3-feedback-plugin.so",
+          "symbol": "feedback_initialize"
+        },
+        {
+          "dso": "libdali3-adaptor-application-normal.so",
+          "symbol": "_ZN4Dali13TizenPlatform7Network28DownloadRemoteFileIntoMemoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERNS_6VectorIhLb1EEERjj"
+        },
+        {
+          "dso": "libdali3-adaptor-gl-window-addon.so",
+          "symbol": "_ZN4Dali8Internal7Adaptor12WindowSystem13GetScreenSizeERiS3_"
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "repeat": 2,
+      "failures": [
+        {
+          "dso": "libdali3-feedback-plugin.so",
+          "symbol": "feedback_initialize"
+        },
+        {
+          "dso": "libdali3-adaptor-application-normal.so",
+          "symbol": "_ZN4Dali13TizenPlatform7Network28DownloadRemoteFileIntoMemoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERNS_6VectorIhLb1EEERjj"
+        },
+        {
+          "dso": "libdali3-adaptor-gl-window-addon.so",
+          "symbol": "_ZN4Dali8Internal7Adaptor12WindowSystem13GetScreenSizeERiS3_"
+        }
+      ]
+    },
+    {
+      "variant": "L2",
+      "repeat": 1,
+      "failures": [
+        {
+          "dso": "libdali3-feedback-plugin.so",
+          "symbol": "feedback_initialize"
+        },
+        {
+          "dso": "libdali3-adaptor-application-normal.so",
+          "symbol": "_ZN4Dali13TizenPlatform7Network28DownloadRemoteFileIntoMemoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERNS_6VectorIhLb1EEERjj"
+        },
+        {
+          "dso": "libdali3-adaptor-gl-window-addon.so",
+          "symbol": "_ZN4Dali8Internal7Adaptor12WindowSystem13GetScreenSizeERiS3_"
+        }
+      ]
+    },
+    {
+      "variant": "L2",
+      "repeat": 2,
+      "failures": [
+        {
+          "dso": "libdali3-feedback-plugin.so",
+          "symbol": "feedback_initialize"
+        },
+        {
+          "dso": "libdali3-adaptor-application-normal.so",
+          "symbol": "_ZN4Dali13TizenPlatform7Network28DownloadRemoteFileIntoMemoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERNS_6VectorIhLb1EEERjj"
+        },
+        {
+          "dso": "libdali3-adaptor-gl-window-addon.so",
+          "symbol": "_ZN4Dali8Internal7Adaptor12WindowSystem13GetScreenSizeERiS3_"
+        }
+      ]
+    }
+  ],
+  "symbol_providers": {
+    "baseline": {
+      "libdali3-adaptor.so.3.0.0": {
+        "_ZN4Dali13TizenPlatform7Network28DownloadRemoteFileIntoMemoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERNS_6VectorIhLb1EEERjj": {
+          "binding": "LOCAL",
+          "visibility": "HIDDEN"
+        },
+        "_ZN4Dali8Internal7Adaptor12WindowSystem13GetScreenSizeERiS3_": {
+          "binding": "LOCAL",
+          "visibility": "HIDDEN"
+        }
+      },
+      "libfeedback.so.0": {
+        "feedback_deinitialize": {
+          "binding": "GLOBAL",
+          "visibility": "DEFAULT"
+        },
+        "feedback_play_type": {
+          "binding": "GLOBAL",
+          "visibility": "DEFAULT"
+        },
+        "feedback_initialize": {
+          "binding": "GLOBAL",
+          "visibility": "DEFAULT"
+        }
+      }
+    },
+    "L2": {
+      "libdali3-adaptor.so.3.0.0": {
+        "_ZN4Dali13TizenPlatform7Network28DownloadRemoteFileIntoMemoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERNS_6VectorIhLb1EEERjj": {
+          "binding": "LOCAL",
+          "visibility": "HIDDEN"
+        },
+        "_ZN4Dali8Internal7Adaptor12WindowSystem13GetScreenSizeERiS3_": {
+          "binding": "LOCAL",
+          "visibility": "HIDDEN"
+        }
+      },
+      "libfeedback.so.0": {
+        "feedback_deinitialize": {
+          "binding": "GLOBAL",
+          "visibility": "DEFAULT"
+        },
+        "feedback_play_type": {
+          "binding": "GLOBAL",
+          "visibility": "DEFAULT"
+        },
+        "feedback_initialize": {
+          "binding": "GLOBAL",
+          "visibility": "DEFAULT"
+        }
+      }
+    }
+  },
+  "feedback_source_names": [
+    "libfeedback",
+    "libfeedback-devel"
+  ],
+  "strong_totals": {
+    "baseline_strong": {
+      "required": 2955,
+      "resolved": 2950
+    },
+    "candidate_strong": {
+      "required": 2955,
+      "resolved": 2950
+    }
+  }
+}

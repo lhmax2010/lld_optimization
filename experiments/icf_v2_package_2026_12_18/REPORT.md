@@ -53,3 +53,34 @@ L0 逐字节等价重放、可选 L1 误合并审计、Candidate RPM 构建及 a
 ## I-1b 第 4 步 · L0、L1、L2 编译 PASS
 
 三个版本在原构建树依次生成，均为无 `PT_INTERP`、无 `DT_NEEDED` 的 x86-64 LLD 22.1.8。05 假定 04 的源码已有对第一个 `R_ARM_PREL31` 的 `d->value` 和隐式 addend 零值检查，公开的 04 缺这段历史前置条件。原补丁文件保持原样。补入 H1 已验证的前置检查后，L2 的 `ICF.cpp` 和相关测试文件与留存 H1 源码逐字节相同。宿主 Clang 对 `r_offset` 的 ELF64 模板实例化默认报窄化错误，H1 的 GCC 配置在此处发出警告。唯一一次宿主编译环境修复是在私有 CMake 构建中只为 `ICF.cpp` 追加 `-Wno-error=c++11-narrowing`，保留诊断与原来的 C++ 源码。[前置补丁](i1b-h1-exidx-prerequisite.patch) · [H1 源码核验](i1b-h1-source-match.tsv) · [宿主构建、版本与哈希](i1b-host-linkers.json)
+
+## I-1b 第 3 步 · 静态改进成立，组件加载仍未达门槛
+
+### 体积
+
+以下比较使用同一批输入的未 strip 输出。14 个链接包括 10 个运行时 DSO 和 4 个构建期 `linker-test`。四个测试程序在本轮的总差值为 0。ELF 包含调试节，`PT_LOAD` 栏是程序头文件字节总计。[逐 ELF 数据及运行时 DSO 小计](i1b-size-ab.csv)
+
+| 指标，14 个输出 | Baseline（B） | L2（B） | L2 − Baseline（B） | 变化 |
+|---|---:|---:|---:|---:|
+| ELF | 70,219,480 | 69,999,864 | −219,616 | −0.3128% |
+| `.text` | 1,774,644 | 1,659,412 | −115,232 | −6.4932% |
+| `.ARM.exidx` | 94,688 | 81,616 | −13,072 | −13.8053% |
+| `.ARM.extab` | 219,988 | 128,916 | −91,072 | −41.3986% |
+| `PT_LOAD` 文件字节 | 3,143,744 | 2,924,128 | −219,616 | −6.9858% |
+
+| ELF 节省前 3 | ELF 差值（B） | `.text` 差值（B） |
+|---|---:|---:|
+| `libdali3-adaptor.so.3.0.0` | −154,656 | −65,624 |
+| `libdali3-adaptor-gles.so` | −33,824 | −27,208 |
+| `libdali3-adaptor-vulkan.so` | −28,816 | −20,740 |
+
+运行时 RPM 体积为 `NOT_TESTED`。Baseline 主 RPM 使用 `cpio`、`xz 5T`，记录中主 DSO 经 `eu-strip --remove-comment` 生成独立 debuginfo。未建立可复现原 RPM 的完整 payload 及 header 重打包流程。RPM `Requires` / `Provides` 因而也为 `NOT_TESTED`。
+
+### 正确性和加载
+
+- **合并审计 PASS。** L2 2,311 对文本节合并全部为 `SAME`，其中 592 对涉及 extab。`DIFFERENT=0`，`UNPARSEABLE=0`，14/14 unwind 表可解析。L1 有 2,339 对，其中 36 对 `DIFFERENT`、0 对 `UNPARSEABLE`。O2 的 Dali3 输入集有 3,066 对 v2 文本节折叠，`.text` 减少 119,104 B。本次对象来自新的快照构建，合并数按各自输入解释。[L1 审计](i1b-l1-audit-summary.json) · [L2 审计](i1b-l2-audit-summary.json) · [unwind](i1b-unwind.csv)
+- **严格 ELF ABI 对比 PASS，强符号闭包 FAIL。** 14/14 的 SONAME、有序 `DT_NEEDED`、版本需求、动态导出及其版本、RUNPATH、RELRO、BIND_NOW、NX、TEXTREL 和 `PT_LOAD` 权限一致。两侧各有 2,950/2,955 个强导入在自身依赖闭包解析，未解析集合完全一致。反馈插件的 3 个 `feedback_*` 符号由冻结快照的 `libfeedback.so.0` 导出，但该库未进入插件的 `DT_NEEDED` 闭包。应用 normal 与 GL window addon 各有一个导入，其定义在主库中均为 `LOCAL HIDDEN`。[ABI 对比](i1b-elf-abi.json) · [符号与提供方证据](i1b-runtime-blockers.json)
+- **QEMU DSO 加载 FAIL，双方结果一致。** QEMU 8.2.2 私有环境按依赖顺序 `RTLD_NOW` 加载，Baseline 和 L2 各重复两次，每次均为 7/10。失败均是上述三个库的强导入无法解析，两边的诊断与输出哈希一致。GL 渲染为 `NOT_TESTED`。[各轮及实际载荷哈希](i1b-qemu-summary.json)
+- **H1 异常探针 PASS。** 固定原有 `probe.o`、`callback.o` 和 H1 的 loader、libc、libstdc++、libgcc_s，用本次 L2 重链。实测 `CATCH=11,22 SAME=33,33 CALLBACK=44`（退出 0）、`TERMINATE=86`（退出 86）、`CANCEL=1,1`（退出 0）。[异常测试证据](i1b-qemu-summary.json)
+
+**阶段结论 · PARTIAL。** 相同对象重链证明了 L2 在该样本上的静态减量，并通过输入级 EHABI 审计与 H1 异常行为验证。产品准入仍需关闭共有的强符号闭包与加载门槛，并核验实际运行时 RPM。

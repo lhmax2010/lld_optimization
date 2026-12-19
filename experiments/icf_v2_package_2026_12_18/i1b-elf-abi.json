@@ -1,0 +1,440 @@
+[
+  {
+    "elf": "libdali3-feedback-plugin.so",
+    "strict_elf_abi": true,
+    "checks": {
+      "soname": true,
+      "needed": true,
+      "version": true,
+      "runpath": true,
+      "exports": true,
+      "stack": true,
+      "relro": true,
+      "bind_now": true,
+      "textrel": true,
+      "load_permissions": true
+    },
+    "baseline_strong": {
+      "required": 15,
+      "resolved": 12,
+      "unresolved": [
+        [
+          "feedback_deinitialize",
+          ""
+        ],
+        [
+          "feedback_initialize",
+          ""
+        ],
+        [
+          "feedback_play_type",
+          ""
+        ]
+      ],
+      "missing_sonames": []
+    },
+    "candidate_strong": {
+      "required": 15,
+      "resolved": 12,
+      "unresolved": [
+        [
+          "feedback_deinitialize",
+          ""
+        ],
+        [
+          "feedback_initialize",
+          ""
+        ],
+        [
+          "feedback_play_type",
+          ""
+        ]
+      ],
+      "missing_sonames": []
+    }
+  },
+  {
+    "elf": "libdali3-adaptor.so.3.0.0",
+    "strict_elf_abi": true,
+    "checks": {
+      "soname": true,
+      "needed": true,
+      "version": true,
+      "runpath": true,
+      "exports": true,
+      "stack": true,
+      "relro": true,
+      "bind_now": true,
+      "textrel": true,
+      "load_permissions": true
+    },
+    "baseline_strong": {
+      "required": 1490,
+      "resolved": 1490,
+      "unresolved": [],
+      "missing_sonames": []
+    },
+    "candidate_strong": {
+      "required": 1490,
+      "resolved": 1490,
+      "unresolved": [],
+      "missing_sonames": []
+    }
+  },
+  {
+    "elf": "linker-test",
+    "strict_elf_abi": true,
+    "checks": {
+      "soname": true,
+      "needed": true,
+      "version": true,
+      "runpath": true,
+      "exports": true,
+      "stack": true,
+      "relro": true,
+      "bind_now": true,
+      "textrel": true,
+      "load_permissions": true
+    },
+    "baseline_strong": {
+      "required": 31,
+      "resolved": 31,
+      "unresolved": [],
+      "missing_sonames": []
+    },
+    "candidate_strong": {
+      "required": 31,
+      "resolved": 31,
+      "unresolved": [],
+      "missing_sonames": []
+    }
+  },
+  {
+    "elf": "libdali3-adaptor-application-component-based.so",
+    "strict_elf_abi": true,
+    "checks": {
+      "soname": true,
+      "needed": true,
+      "version": true,
+      "runpath": true,
+      "exports": true,
+      "stack": true,
+      "relro": true,
+      "bind_now": true,
+      "textrel": true,
+      "load_permissions": true
+    },
+    "baseline_strong": {
+      "required": 26,
+      "resolved": 26,
+      "unresolved": [],
+      "missing_sonames": []
+    },
+    "candidate_strong": {
+      "required": 26,
+      "resolved": 26,
+      "unresolved": [],
+      "missing_sonames": []
+    }
+  },
+  {
+    "elf": "libdali3-file-download-plugin-download-api.so",
+    "strict_elf_abi": true,
+    "checks": {
+      "soname": true,
+      "needed": true,
+      "version": true,
+      "runpath": true,
+      "exports": true,
+      "stack": true,
+      "relro": true,
+      "bind_now": true,
+      "textrel": true,
+      "load_permissions": true
+    },
+    "baseline_strong": {
+      "required": 62,
+      "resolved": 62,
+      "unresolved": [],
+      "missing_sonames": []
+    },
+    "candidate_strong": {
+      "required": 62,
+      "resolved": 62,
+      "unresolved": [],
+      "missing_sonames": []
+    }
+  },
+  {
+    "elf": "libdali3-adaptor-application-normal.so",
+    "strict_elf_abi": true,
+    "checks": {
+      "soname": true,
+      "needed": true,
+      "version": true,
+      "runpath": true,
+      "exports": true,
+      "stack": true,
+      "relro": true,
+      "bind_now": true,
+      "textrel": true,
+      "load_permissions": true
+    },
+    "baseline_strong": {
+      "required": 118,
+      "resolved": 117,
+      "unresolved": [
+        [
+          "_ZN4Dali13TizenPlatform7Network28DownloadRemoteFileIntoMemoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERNS_6VectorIhLb1EEERjj",
+          ""
+        ]
+      ],
+      "missing_sonames": []
+    },
+    "candidate_strong": {
+      "required": 118,
+      "resolved": 117,
+      "unresolved": [
+        [
+          "_ZN4Dali13TizenPlatform7Network28DownloadRemoteFileIntoMemoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERNS_6VectorIhLb1EEERjj",
+          ""
+        ]
+      ],
+      "missing_sonames": []
+    }
+  },
+  {
+    "elf": "libdali3-file-download-plugin-curl.so",
+    "strict_elf_abi": true,
+    "checks": {
+      "soname": true,
+      "needed": true,
+      "version": true,
+      "runpath": true,
+      "exports": true,
+      "stack": true,
+      "relro": true,
+      "bind_now": true,
+      "textrel": true,
+      "load_permissions": true
+    },
+    "baseline_strong": {
+      "required": 61,
+      "resolved": 61,
+      "unresolved": [],
+      "missing_sonames": []
+    },
+    "candidate_strong": {
+      "required": 61,
+      "resolved": 61,
+      "unresolved": [],
+      "missing_sonames": []
+    }
+  },
+  {
+    "elf": "linker-test-curl",
+    "strict_elf_abi": true,
+    "checks": {
+      "soname": true,
+      "needed": true,
+      "version": true,
+      "runpath": true,
+      "exports": true,
+      "stack": true,
+      "relro": true,
+      "bind_now": true,
+      "textrel": true,
+      "load_permissions": true
+    },
+    "baseline_strong": {
+      "required": 16,
+      "resolved": 16,
+      "unresolved": [],
+      "missing_sonames": []
+    },
+    "candidate_strong": {
+      "required": 16,
+      "resolved": 16,
+      "unresolved": [],
+      "missing_sonames": []
+    }
+  },
+  {
+    "elf": "libdali3-adaptor-application-widget.so",
+    "strict_elf_abi": true,
+    "checks": {
+      "soname": true,
+      "needed": true,
+      "version": true,
+      "runpath": true,
+      "exports": true,
+      "stack": true,
+      "relro": true,
+      "bind_now": true,
+      "textrel": true,
+      "load_permissions": true
+    },
+    "baseline_strong": {
+      "required": 82,
+      "resolved": 82,
+      "unresolved": [],
+      "missing_sonames": []
+    },
+    "candidate_strong": {
+      "required": 82,
+      "resolved": 82,
+      "unresolved": [],
+      "missing_sonames": []
+    }
+  },
+  {
+    "elf": "libdali3-adaptor-gles.so",
+    "strict_elf_abi": true,
+    "checks": {
+      "soname": true,
+      "needed": true,
+      "version": true,
+      "runpath": true,
+      "exports": true,
+      "stack": true,
+      "relro": true,
+      "bind_now": true,
+      "textrel": true,
+      "load_permissions": true
+    },
+    "baseline_strong": {
+      "required": 535,
+      "resolved": 535,
+      "unresolved": [],
+      "missing_sonames": []
+    },
+    "candidate_strong": {
+      "required": 535,
+      "resolved": 535,
+      "unresolved": [],
+      "missing_sonames": []
+    }
+  },
+  {
+    "elf": "linker-test-gles",
+    "strict_elf_abi": true,
+    "checks": {
+      "soname": true,
+      "needed": true,
+      "version": true,
+      "runpath": true,
+      "exports": true,
+      "stack": true,
+      "relro": true,
+      "bind_now": true,
+      "textrel": true,
+      "load_permissions": true
+    },
+    "baseline_strong": {
+      "required": 20,
+      "resolved": 20,
+      "unresolved": [],
+      "missing_sonames": []
+    },
+    "candidate_strong": {
+      "required": 20,
+      "resolved": 20,
+      "unresolved": [],
+      "missing_sonames": []
+    }
+  },
+  {
+    "elf": "libdali3-adaptor-gl-window-addon.so",
+    "strict_elf_abi": true,
+    "checks": {
+      "soname": true,
+      "needed": true,
+      "version": true,
+      "runpath": true,
+      "exports": true,
+      "stack": true,
+      "relro": true,
+      "bind_now": true,
+      "textrel": true,
+      "load_permissions": true
+    },
+    "baseline_strong": {
+      "required": 121,
+      "resolved": 120,
+      "unresolved": [
+        [
+          "_ZN4Dali8Internal7Adaptor12WindowSystem13GetScreenSizeERiS3_",
+          ""
+        ]
+      ],
+      "missing_sonames": []
+    },
+    "candidate_strong": {
+      "required": 121,
+      "resolved": 120,
+      "unresolved": [
+        [
+          "_ZN4Dali8Internal7Adaptor12WindowSystem13GetScreenSizeERiS3_",
+          ""
+        ]
+      ],
+      "missing_sonames": []
+    }
+  },
+  {
+    "elf": "libdali3-adaptor-vulkan.so",
+    "strict_elf_abi": true,
+    "checks": {
+      "soname": true,
+      "needed": true,
+      "version": true,
+      "runpath": true,
+      "exports": true,
+      "stack": true,
+      "relro": true,
+      "bind_now": true,
+      "textrel": true,
+      "load_permissions": true
+    },
+    "baseline_strong": {
+      "required": 358,
+      "resolved": 358,
+      "unresolved": [],
+      "missing_sonames": []
+    },
+    "candidate_strong": {
+      "required": 358,
+      "resolved": 358,
+      "unresolved": [],
+      "missing_sonames": []
+    }
+  },
+  {
+    "elf": "linker-test-vulkan",
+    "strict_elf_abi": true,
+    "checks": {
+      "soname": true,
+      "needed": true,
+      "version": true,
+      "runpath": true,
+      "exports": true,
+      "stack": true,
+      "relro": true,
+      "bind_now": true,
+      "textrel": true,
+      "load_permissions": true
+    },
+    "baseline_strong": {
+      "required": 20,
+      "resolved": 20,
+      "unresolved": [],
+      "missing_sonames": []
+    },
+    "candidate_strong": {
+      "required": 20,
+      "resolved": 20,
+      "unresolved": [],
+      "missing_sonames": []
+    }
+  }
+]

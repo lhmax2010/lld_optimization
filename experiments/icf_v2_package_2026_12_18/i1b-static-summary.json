@@ -1,0 +1,78 @@
+{
+  "top3_elf": [
+    {
+      "elf": "libdali3-adaptor.so.3.0.0",
+      "metric": "ELF",
+      "baseline_bytes": 44747860,
+      "candidate_bytes": 44593204,
+      "delta_bytes": -154656,
+      "change_percent": -0.3456
+    },
+    {
+      "elf": "libdali3-adaptor-gles.so",
+      "metric": "ELF",
+      "baseline_bytes": 9102988,
+      "candidate_bytes": 9069164,
+      "delta_bytes": -33824,
+      "change_percent": -0.3716
+    },
+    {
+      "elf": "libdali3-adaptor-vulkan.so",
+      "metric": "ELF",
+      "baseline_bytes": 14390264,
+      "candidate_bytes": 14361448,
+      "delta_bytes": -28816,
+      "change_percent": -0.2002
+    }
+  ],
+  "totals": {
+    "ELF": [
+      70219480,
+      69999864
+    ],
+    ".text": [
+      1774644,
+      1659412
+    ],
+    ".ARM.exidx": [
+      94688,
+      81616
+    ],
+    ".ARM.extab": [
+      219988,
+      128916
+    ],
+    "PT_LOAD_file": [
+      3143744,
+      2924128
+    ]
+  },
+  "runtime_totals": {
+    "ELF": [
+      69894948,
+      69675332
+    ],
+    ".text": [
+      1772304,
+      1657072
+    ],
+    ".ARM.exidx": [
+      94456,
+      81384
+    ],
+    ".ARM.extab": [
+      219632,
+      128560
+    ],
+    "PT_LOAD_file": [
+      3127652,
+      2908036
+    ]
+  },
+  "strict_elf_abi": 14,
+  "strong_resolved": 11,
+  "unwind_tables": 14,
+  "unwind_successes": 14,
+  "rpm_size": "NOT_TESTED",
+  "rpm_abi": "NOT_TESTED"
+}

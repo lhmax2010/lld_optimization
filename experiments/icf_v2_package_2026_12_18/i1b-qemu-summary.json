@@ -1,0 +1,180 @@
+{
+  "qemu_version": "qemu-arm version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+  "qemu_sha256": "3e9b54467ec0bce360fc7faa11ab8fc40fa99c2fc6be3e6a1cc6bf5502d4a636",
+  "l2_sha256": "09c2918f339e3ac7cebb55841cdba521ed4401d4339a1937e0e665543d4e6e34",
+  "loader_sha256": "b3965aa7c6075447c2456b0a28ed7e377239ed9686a5baac7c7cea3f2ad37f78",
+  "libc_sha256": "9f2ae4ee0d10374c7681a33b09b5a84dbfca82c3d1bc012edf81483f11202b96",
+  "dlopen": {
+    "compile_exit": 0,
+    "trials": [
+      {
+        "variant": "baseline",
+        "repeat": 1,
+        "exit": 1,
+        "passed": 7,
+        "pass_all": false,
+        "order": [
+          "libdali3-adaptor.so.3.0.0",
+          "libdali3-feedback-plugin.so",
+          "libdali3-file-download-plugin-download-api.so",
+          "libdali3-adaptor-application-component-based.so",
+          "libdali3-adaptor-application-normal.so",
+          "libdali3-adaptor-application-widget.so",
+          "libdali3-adaptor-gles.so",
+          "libdali3-adaptor-vulkan.so",
+          "libdali3-file-download-plugin-curl.so",
+          "libdali3-adaptor-gl-window-addon.so"
+        ],
+        "outputs": {
+          "libdali3-feedback-plugin.so": "09c3a82e860e247cefeb17242b977e4e1eb064a4369fc2d4d043821c03749ba7",
+          "libdali3-adaptor.so.3.0.0": "41f5d6d67e12ca54e225b87e08a4a9b391d373f1dfae3a985ea3a7aafcff7738",
+          "libdali3-adaptor-application-component-based.so": "a5a4f2b4fe8d0b88dda186a04b260cf597bcaf49b136fb47ef18418fc7a6774e",
+          "libdali3-file-download-plugin-download-api.so": "083357bd2f448d292b7e69940e9a993e04e402cc4b01c333118e6facc0ff0ba5",
+          "libdali3-adaptor-application-normal.so": "1ae48a0eeb21062fb2181e7e1b8048992de5f05207171c22b21d3a262154c204",
+          "libdali3-file-download-plugin-curl.so": "130d94826b9ab48eae36f72c076868d73b60475631186c93c3638801b6d186fb",
+          "libdali3-adaptor-application-widget.so": "a781a233f2753942e7fa2564abc5b1485df74e47df3052635d0b630e159d2b78",
+          "libdali3-adaptor-gles.so": "95d74b02b44350925f5acedb26281bc6bd82c58b543bfe06d1b975be183bf38a",
+          "libdali3-adaptor-gl-window-addon.so": "49d8c46c723a7060247f9ca17e963def23cd154d3507f4d1ef7d039ccebde9fe",
+          "libdali3-adaptor-vulkan.so": "378ba495593e9b6c37ef2547be4e5224d2c28bd3da684231cb539f2d67645620"
+        },
+        "stdout_sha256": "bdb1010d1855a327e9385dcdff3a54aff3d304c8be42543e811b993004803ea4",
+        "stderr_sha256": "cc8e43926d37a72dfd66181120e8990c20ee23f51c29ea113ff7003c3d203e63"
+      },
+      {
+        "variant": "baseline",
+        "repeat": 2,
+        "exit": 1,
+        "passed": 7,
+        "pass_all": false,
+        "order": [
+          "libdali3-adaptor.so.3.0.0",
+          "libdali3-feedback-plugin.so",
+          "libdali3-file-download-plugin-download-api.so",
+          "libdali3-adaptor-application-component-based.so",
+          "libdali3-adaptor-application-normal.so",
+          "libdali3-adaptor-application-widget.so",
+          "libdali3-adaptor-gles.so",
+          "libdali3-adaptor-vulkan.so",
+          "libdali3-file-download-plugin-curl.so",
+          "libdali3-adaptor-gl-window-addon.so"
+        ],
+        "outputs": {
+          "libdali3-feedback-plugin.so": "09c3a82e860e247cefeb17242b977e4e1eb064a4369fc2d4d043821c03749ba7",
+          "libdali3-adaptor.so.3.0.0": "41f5d6d67e12ca54e225b87e08a4a9b391d373f1dfae3a985ea3a7aafcff7738",
+          "libdali3-adaptor-application-component-based.so": "a5a4f2b4fe8d0b88dda186a04b260cf597bcaf49b136fb47ef18418fc7a6774e",
+          "libdali3-file-download-plugin-download-api.so": "083357bd2f448d292b7e69940e9a993e04e402cc4b01c333118e6facc0ff0ba5",
+          "libdali3-adaptor-application-normal.so": "1ae48a0eeb21062fb2181e7e1b8048992de5f05207171c22b21d3a262154c204",
+          "libdali3-file-download-plugin-curl.so": "130d94826b9ab48eae36f72c076868d73b60475631186c93c3638801b6d186fb",
+          "libdali3-adaptor-application-widget.so": "a781a233f2753942e7fa2564abc5b1485df74e47df3052635d0b630e159d2b78",
+          "libdali3-adaptor-gles.so": "95d74b02b44350925f5acedb26281bc6bd82c58b543bfe06d1b975be183bf38a",
+          "libdali3-adaptor-gl-window-addon.so": "49d8c46c723a7060247f9ca17e963def23cd154d3507f4d1ef7d039ccebde9fe",
+          "libdali3-adaptor-vulkan.so": "378ba495593e9b6c37ef2547be4e5224d2c28bd3da684231cb539f2d67645620"
+        },
+        "stdout_sha256": "bdb1010d1855a327e9385dcdff3a54aff3d304c8be42543e811b993004803ea4",
+        "stderr_sha256": "cc8e43926d37a72dfd66181120e8990c20ee23f51c29ea113ff7003c3d203e63"
+      },
+      {
+        "variant": "L2",
+        "repeat": 1,
+        "exit": 1,
+        "passed": 7,
+        "pass_all": false,
+        "order": [
+          "libdali3-adaptor.so.3.0.0",
+          "libdali3-feedback-plugin.so",
+          "libdali3-file-download-plugin-download-api.so",
+          "libdali3-adaptor-application-component-based.so",
+          "libdali3-adaptor-application-normal.so",
+          "libdali3-adaptor-application-widget.so",
+          "libdali3-adaptor-gles.so",
+          "libdali3-adaptor-vulkan.so",
+          "libdali3-file-download-plugin-curl.so",
+          "libdali3-adaptor-gl-window-addon.so"
+        ],
+        "outputs": {
+          "libdali3-feedback-plugin.so": "d64f56e2a5bb9fc121de8ecb7a5b71cfefdb709a26351ee376f6c331bb3c9b56",
+          "libdali3-adaptor.so.3.0.0": "1c161019038012b321a33be386e0461311d420ea3aa146cb86bf910e9ed48dc3",
+          "libdali3-adaptor-application-component-based.so": "a5a4f2b4fe8d0b88dda186a04b260cf597bcaf49b136fb47ef18418fc7a6774e",
+          "libdali3-file-download-plugin-download-api.so": "083357bd2f448d292b7e69940e9a993e04e402cc4b01c333118e6facc0ff0ba5",
+          "libdali3-adaptor-application-normal.so": "131642d9f86143690880e5df2b36073664d14e388353fa1067b033ff55a06740",
+          "libdali3-file-download-plugin-curl.so": "130d94826b9ab48eae36f72c076868d73b60475631186c93c3638801b6d186fb",
+          "libdali3-adaptor-application-widget.so": "497dc8860d124f0a79f5d5f72ba5d12fdd68bc1df346f2d6fa24832293cf3011",
+          "libdali3-adaptor-gles.so": "a177b679080152b3c358591e6b7684da1e66372e6ff5b5368b5488ee11cfd275",
+          "libdali3-adaptor-gl-window-addon.so": "b5a0d5173863b48ebc607901174fcae8c427358674b323c6f8a66156c373006b",
+          "libdali3-adaptor-vulkan.so": "049ebb85c25a1f3fce0c34c61f98888f7e342626a830b0423666303ac8a3d776"
+        },
+        "stdout_sha256": "bdb1010d1855a327e9385dcdff3a54aff3d304c8be42543e811b993004803ea4",
+        "stderr_sha256": "cc8e43926d37a72dfd66181120e8990c20ee23f51c29ea113ff7003c3d203e63"
+      },
+      {
+        "variant": "L2",
+        "repeat": 2,
+        "exit": 1,
+        "passed": 7,
+        "pass_all": false,
+        "order": [
+          "libdali3-adaptor.so.3.0.0",
+          "libdali3-feedback-plugin.so",
+          "libdali3-file-download-plugin-download-api.so",
+          "libdali3-adaptor-application-component-based.so",
+          "libdali3-adaptor-application-normal.so",
+          "libdali3-adaptor-application-widget.so",
+          "libdali3-adaptor-gles.so",
+          "libdali3-adaptor-vulkan.so",
+          "libdali3-file-download-plugin-curl.so",
+          "libdali3-adaptor-gl-window-addon.so"
+        ],
+        "outputs": {
+          "libdali3-feedback-plugin.so": "d64f56e2a5bb9fc121de8ecb7a5b71cfefdb709a26351ee376f6c331bb3c9b56",
+          "libdali3-adaptor.so.3.0.0": "1c161019038012b321a33be386e0461311d420ea3aa146cb86bf910e9ed48dc3",
+          "libdali3-adaptor-application-component-based.so": "a5a4f2b4fe8d0b88dda186a04b260cf597bcaf49b136fb47ef18418fc7a6774e",
+          "libdali3-file-download-plugin-download-api.so": "083357bd2f448d292b7e69940e9a993e04e402cc4b01c333118e6facc0ff0ba5",
+          "libdali3-adaptor-application-normal.so": "131642d9f86143690880e5df2b36073664d14e388353fa1067b033ff55a06740",
+          "libdali3-file-download-plugin-curl.so": "130d94826b9ab48eae36f72c076868d73b60475631186c93c3638801b6d186fb",
+          "libdali3-adaptor-application-widget.so": "497dc8860d124f0a79f5d5f72ba5d12fdd68bc1df346f2d6fa24832293cf3011",
+          "libdali3-adaptor-gles.so": "a177b679080152b3c358591e6b7684da1e66372e6ff5b5368b5488ee11cfd275",
+          "libdali3-adaptor-gl-window-addon.so": "b5a0d5173863b48ebc607901174fcae8c427358674b323c6f8a66156c373006b",
+          "libdali3-adaptor-vulkan.so": "049ebb85c25a1f3fce0c34c61f98888f7e342626a830b0423666303ac8a3d776"
+        },
+        "stdout_sha256": "bdb1010d1855a327e9385dcdff3a54aff3d304c8be42543e811b993004803ea4",
+        "stderr_sha256": "cc8e43926d37a72dfd66181120e8990c20ee23f51c29ea113ff7003c3d203e63"
+      }
+    ],
+    "probe_sha256": "f26a9becd1ac5375ca0050643664081e813c341b6a2f1ce5b048cdaf5a73a983"
+  },
+  "exception": {
+    "identities": {
+      "loader_sha256": "d7039e125c02fc92c2432474ff50c9f5eb487be08bda8013035677b8803bfe63",
+      "libc_sha256": "c81b7a9460550c3715e6ffdfd490b1afdb43fa7a4a12244fd1c9833c00d9fe97",
+      "libstdcxx_sha256": "62835d31fabe691427fc24b1cd3d19fcf8615192eeea038d0333542896ecd973",
+      "libgcc_s_sha256": "09b5d58eec3e8ebc9fe071f67b5e1570fbb4aaa08740e7ee9a3de11da3faa93c",
+      "probe_object_sha256": "2d999171549b3631f6f4f7d80928eef1463d18bda523ba9f45ebd4c2b3fa2ed6",
+      "callback_object_sha256": "f7a4dc32dbfdf4d4b60b7158f8a4190bc43591d5a8ac436a753b9717063c896a"
+    },
+    "link_exit": 0,
+    "tests": [
+      {
+        "case": "catch",
+        "exit": 0,
+        "status": "PASS",
+        "observed": "CATCH=11,22 SAME=33,33 CALLBACK=44",
+        "stdout_sha256": "81fd05ba3ea89e285a0b4778b0689c29e0eb016c1cc281b552f0ab474aece792"
+      },
+      {
+        "case": "terminate",
+        "exit": 86,
+        "status": "PASS",
+        "observed": "TERMINATE=86",
+        "stdout_sha256": "32b300cb76cdd98a7508bc7585b6379b62475bbe1f33ba983fef3bd9460bbb3f"
+      },
+      {
+        "case": "cancel",
+        "exit": 0,
+        "status": "PASS",
+        "observed": "CANCEL=1,1",
+        "stdout_sha256": "76783ad27bdf6eb61cbb877d5cbb2868c4443e4d22fe879b7a944a27a402d821"
+      }
+    ],
+    "elf_sha256": "ca00b9d592427267bce97baf0ab03b14729c7f2978f173226f50c307f1d5691e"
+  }
+}
