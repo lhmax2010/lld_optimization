@@ -1,0 +1,82 @@
+{
+  "arm": "b",
+  "changed_elfs": 5,
+  "downloaded_rpms": 0,
+  "dry_run": true,
+  "inputs": {
+    "pairs_sha256": "8961ea025e457158ccb757abdb1b39ef1f62a82c8b28d1e8f95479e30fce5b02"
+  },
+  "metadata_and_downloads": {
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/repodata/9572e6ada4cfb0beb042c17fab1797b535b6ebcff81af4a99aba695475181ab8-primary.xml.gz": "9572e6ada4cfb0beb042c17fab1797b535b6ebcff81af4a99aba695475181ab8",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/repodata/dff50adf17a1bf36523c84f470f214580a462149f1ae02fd29528dce6fc06ccb-filelists.xml.gz": "dff50adf17a1bf36523c84f470f214580a462149f1ae02fd29528dce6fc06ccb",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/repodata/repomd.xml": "b8758d667bb91a4f0dcf620582cd10812e9c65f9158f11b6ab62a0c57dbd091f"
+  },
+  "results": [
+    {
+      "matches": [
+        "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/gstreamer-debuginfo-1.24.11-42.armv7l.rpm"
+      ],
+      "package": "gstreamer.armv7l",
+      "path": "/usr/lib/libgstbase-1.0.so.0.2411.0",
+      "status": "SELECTED"
+    },
+    {
+      "matches": [
+        "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/gstreamer-debuginfo-1.24.11-42.armv7l.rpm"
+      ],
+      "package": "gstreamer.armv7l",
+      "path": "/usr/lib/libgstreamer-1.0.so.0.2411.0",
+      "status": "SELECTED"
+    },
+    {
+      "matches": [
+        "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/lightweight-web-engine-profile_common-debuginfo-1.6.0-1.armv7l.rpm"
+      ],
+      "package": "lightweight-web-engine-profile_common.armv7l",
+      "path": "/usr/lib/lwe/common/libclipper.so",
+      "status": "SELECTED"
+    },
+    {
+      "matches": [
+        "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/lightweight-web-engine-profile_common-debuginfo-1.6.0-1.armv7l.rpm"
+      ],
+      "package": "lightweight-web-engine-profile_common.armv7l",
+      "path": "/usr/lib/lwe/common/liblightweight-web-engine.common-impl.so",
+      "status": "SELECTED"
+    },
+    {
+      "matches": [
+        "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/lightweight-web-engine-profile_common-debuginfo-1.6.0-1.armv7l.rpm"
+      ],
+      "package": "lightweight-web-engine-profile_common.armv7l",
+      "path": "/usr/lib/lwe/common/liblightweight-web-engine.common.so",
+      "status": "SELECTED"
+    }
+  ],
+  "selected": [
+    {
+      "arch": "armv7l",
+      "bytes": 1562936,
+      "epoch": "0",
+      "href": "gstreamer-debuginfo-1.24.11-42.armv7l.rpm",
+      "name": "gstreamer-debuginfo",
+      "sha256": "cfc741a71488482410de998e078a230ffff0985ed214bfd4ec3dd16da942205b",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/gstreamer-debuginfo-1.24.11-42.armv7l.rpm",
+      "vcs": "platform/upstream/gstreamer#246a202e6f1d71395e39801862b2784c87965c5a",
+      "version": "1.24.11-42"
+    },
+    {
+      "arch": "armv7l",
+      "bytes": 30247116,
+      "epoch": "0",
+      "href": "lightweight-web-engine-profile_common-debuginfo-1.6.0-1.armv7l.rpm",
+      "name": "lightweight-web-engine-profile_common-debuginfo",
+      "sha256": "1b51671076e1f486a244cfb000c39eb09ab1546ca39ad98ffa69863673f8f3f5",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/lightweight-web-engine-profile_common-debuginfo-1.6.0-1.armv7l.rpm",
+      "vcs": "platform/upstream/lightweight-web-engine#d3b1e22a50d4d20af5f4f72ff6de1b9bff980dce",
+      "version": "1.6.0-1"
+    }
+  ],
+  "selected_rpms": 2,
+  "snapshot": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/"
+}

@@ -1,0 +1,94 @@
+{
+  "additional_debug_groups": 8,
+  "additional_debug_statuses": {
+    "SAME": 8
+  },
+  "debug_coverage": {
+    "compared": 8,
+    "missing_debuginfo": 847
+  },
+  "image_inputs": {
+    "a": {
+      "download_bytes": 576876279,
+      "files_sha256": "b6be99d33a0df550e98a4840362b47e4fe5614e724e66dce4dc565257516e98c",
+      "image_sha256": "3a47ea9c7ea05c3f9756ecd265694996a04cc52e23e269c1f0ff93f46c536207",
+      "packages_sha256": "9251e5253beffeef1d8124f420f2bc29a18b022bd6353dff6c5f915b8bee70d7",
+      "partitions": {
+        "rootfs.img": 1332543488,
+        "system-data.img": 69959680
+      },
+      "sums_sha256": "540ffaf0165e1ab52d63010e8cedebe9522b73b90a1db8b1100186dab5ace07e"
+    },
+    "b": {
+      "download_bytes": 577336146,
+      "files_sha256": "b6be99d33a0df550e98a4840362b47e4fe5614e724e66dce4dc565257516e98c",
+      "image_sha256": "643362c7a9939a2c9a32516f1223e22bf802b2feb638ea52c6871d682ddb8223",
+      "packages_sha256": "9251e5253beffeef1d8124f420f2bc29a18b022bd6353dff6c5f915b8bee70d7",
+      "partitions": {
+        "rootfs.img": 1327030272,
+        "system-data.img": 69939200
+      },
+      "sums_sha256": "e053701143029727c44fea8061625acdf4d231b60940364f879d6670eab28bab"
+    }
+  },
+  "image_pairing": {
+    "actual": {
+      "changed": 855,
+      "identical": 1983,
+      "paired": 2838,
+      "smaller_text": 561
+    },
+    "expected": {
+      "changed": 855,
+      "identical": 1983,
+      "paired": 2838,
+      "smaller_text": 561
+    },
+    "row_differences": 0
+  },
+  "linker_identity": {
+    "a": {
+      "artifacts": {},
+      "base_repository": "https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261203.022926/repos/standard/packages/",
+      "base_snapshot": "20261203.022926",
+      "reason": "HTTP Error 404: Not Found",
+      "status": "BLOCKED"
+    },
+    "b": {
+      "artifacts": {},
+      "base_repository": "https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261202.015614/repos/standard/packages/",
+      "base_snapshot": "20261202.015614",
+      "reason": "HTTP Error 404: Not Found",
+      "status": "BLOCKED"
+    }
+  },
+  "lwe": {
+    "actual": {
+      "DIFFERENT": 35,
+      "SAME": 959,
+      "UNPARSEABLE": 0,
+      "generic_different": 0,
+      "groups": 994,
+      "names": 6863
+    },
+    "audit_row_differences": 0,
+    "expected": {
+      "DIFFERENT": 35,
+      "SAME": 959,
+      "UNPARSEABLE": 0,
+      "generic_different": 0,
+      "groups": 994,
+      "names": 6863
+    },
+    "group_row_differences": 0
+  },
+  "pairing_and_lwe_status": "PASS",
+  "used_debug_rpm_sha256": {
+    "a": {
+      "lightweight-web-engine-profile_common-debuginfo-1.6.0-1.armv7l.rpm": "2826442c6881f3eba0a8d1fee9a5497acb79b84f6c70d22fdc29f0ad32d3e150"
+    },
+    "b": {
+      "lwe.rpm": "aebd818b81255235810d5108474d727701df40dbbb536bf841d3c687e2eda769"
+    }
+  }
+}

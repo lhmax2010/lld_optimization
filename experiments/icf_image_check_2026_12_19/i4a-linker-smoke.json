@@ -1,0 +1,55 @@
+{
+  "artifacts": {
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/armv7l/clang-accel-x86_64-armv7l-0.4-1.2.armv7l.rpm": "7b2c0cda2fd56b89cfaf00a55f67fb431a9549cac08e381bbbb8699df6a1591b",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/repodata/4a8b44410bd72c4a9b133a3e0f511911ba6be4c11527ebccb5b5d2ecbd4607bd-primary.xml.gz": "4a8b44410bd72c4a9b133a3e0f511911ba6be4c11527ebccb5b5d2ecbd4607bd",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/repodata/repomd.xml": "4505fb44b6de45977aaaf6c39db6d34b0e33bf291664443666592df7d61a0227",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/x86_64/llvm-22.1.8-1.8.x86_64.rpm": "1ae1d3ebc72e2e0b0d3b4b376df2b7b5a95f57662d8aeba2263edce721ebc730"
+  },
+  "base_repository": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/",
+  "base_snapshot": "20261214.053108",
+  "llvm_vcs": "platform/upstream/llvm#67192b4ef0f409fe1853cb4f503f40ac4acebda0",
+  "native": {
+    "linker": {
+      "build_id": "293b96617d03afc56e40b00201933aa6d0c17daa",
+      "interpreter": "/lib64/ld-linux-x86-64.so.2",
+      "member": "/usr/bin/lld",
+      "sha256": "e9b71fa6750df5b5281b971b7e38f044afdbec03d48f9f4a62b75bc8c315f5cb",
+      "text_sha256": "7b156f77902c282d7384d6d36731f165a560994871f4687fe719d6c30dca8620",
+      "vcs": "platform/upstream/llvm#67192b4ef0f409fe1853cb4f503f40ac4acebda0"
+    },
+    "rpm": {
+      "arch": "x86_64",
+      "bytes": 41830933,
+      "epoch": "0",
+      "href": "x86_64/llvm-22.1.8-1.8.x86_64.rpm",
+      "name": "llvm",
+      "sha256": "1ae1d3ebc72e2e0b0d3b4b376df2b7b5a95f57662d8aeba2263edce721ebc730",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/x86_64/llvm-22.1.8-1.8.x86_64.rpm",
+      "vcs": "platform/upstream/llvm#67192b4ef0f409fe1853cb4f503f40ac4acebda0",
+      "version": "22.1.8-1.8"
+    }
+  },
+  "packed": {
+    "linker": {
+      "build_id": "293b96617d03afc56e40b00201933aa6d0c17daa",
+      "interpreter": "/emul/usr/lib64/ld-linux-x86-64.so.2",
+      "member": "/emul/usr/bin/ld.lld",
+      "sha256": "95c7d1dad5a48978671416e329a63ba3140a40818f8cfa30394319c0667d2792",
+      "text_sha256": "7b156f77902c282d7384d6d36731f165a560994871f4687fe719d6c30dca8620",
+      "vcs": "platform/upstream/qemu-accel#d1efa2a638768b7083a1e6572bdfbba7340df7bf"
+    },
+    "rpm": {
+      "arch": "armv7l",
+      "bytes": 177910637,
+      "epoch": "0",
+      "href": "armv7l/clang-accel-x86_64-armv7l-0.4-1.2.armv7l.rpm",
+      "name": "clang-accel-x86_64-armv7l",
+      "sha256": "7b2c0cda2fd56b89cfaf00a55f67fb431a9549cac08e381bbbb8699df6a1591b",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/armv7l/clang-accel-x86_64-armv7l-0.4-1.2.armv7l.rpm",
+      "vcs": "platform/upstream/qemu-accel#d1efa2a638768b7083a1e6572bdfbba7340df7bf",
+      "version": "0.4-1.2"
+    }
+  },
+  "status": "PASS",
+  "text_match": true
+}
