@@ -41,3 +41,16 @@ Output: `tools/icf_image_check/`, `experiments/icf_image_check_2026_12_19/i4a-*`
 ## Report back
 
 November regression (pairing counts and LWE audit numbers vs expected); debuginfo dry-run result; tool line count; runbook disk estimate; commit SHA.
+
+## PM audit — I-4a accepted (`b42f0cb`)
+
+Verified `i4a-regression.json`, `i4a-linker-smoke.json` and `i4a-debuginfo-dry-run.json`.
+
+- Image pairing 2,838 / 1,983 / 855 / 561 (0 row differences), from the raw images. Image SHA-256 values match the official manifests.
+- LWE common-impl audit: 994 groups / 6,863 names, 959 SAME / 35 DIFFERENT / 0 UNPARSEABLE, generic-personality DIFFERENT 0. Matches the Nov audit.
+- A debuglink CRC check correctly rejected the wrong debug RPM (early P0 baseline).
+- Debug coverage on the Nov pair: 8/855 changed ELFs, all 8 extra groups SAME. Debug coverage is the tool's limiting factor; for I-4, plan the download from the dry-run (budget 30 GiB+).
+- Linker identity: the Nov Bases are offline (404), so that check is BLOCKED, as expected. The smoke check on Base `20261214.053108` (llvm `67192b4e`) matches the packaged linker `.text` with the x86_64 LLVM RPM.
+- Tool size 1,124 lines / 7 files. No private paths in tool or evidence.
+
+Accepted. I-4 waits for both QB images (arm A not built; arm B Unified blocked on the enlightenment `%check`, rebuild pending).

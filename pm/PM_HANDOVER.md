@@ -442,3 +442,10 @@ arms (pre-existing: feedback plugin missing libfeedback DT_NEEDED; 2 imports hid
 - Local GBS with the exact B-arm inputs (265/265 NVR, llvm `ad5c49d7`, default Safe ICF active via accel lld) passes 1,617/1,617. The QB failure does not reproduce.
 - PM: the 47 QB failures are 1 primary failure plus 46 cascade failures. The primary one is `CoalescesConsecutiveNoopSpansUntilActiveOrFreeze` (`tc-e_profile_capture.cpp:746`, count 4 vs 3). It exits before `capture_clear`, so every later `prepare()` returns false. The test clock is injected and deterministic, which points to a concurrency or state-leak issue on the QB worker, not to ICF.
 - Next: the user rebuilds only enlightenment in QB 1264870. If it passes, the failure is intermittent and does not block the arm B image. If it fails again → E-2 stress/attribution (not issued).
+
+### 2026-12-23 — I-4a accepted (`b42f0cb`)
+
+- The image ICF tool (`tools/icf_image_check/`, 1,124 lines) reproduces the Nov pair exactly: pairing 2,838/1,983/855/561 and LWE 994/6,863, 959 SAME / 35 DIFFERENT.
+- Debug coverage of the Nov pair is only 8/855 changed ELFs; I-4 needs a planned debuginfo download (30 GiB+).
+- Linker identity for the Nov Bases is BLOCKED (404). The smoke check on Base 20261214.053108 passes.
+- Blocker for I-4: both QB images. Arm A is not built. Arm B is waiting on the enlightenment rebuild (Partial, Base 20261219.095110 + Unified ref 20261214.135307, enlightenment@f0718da8).
