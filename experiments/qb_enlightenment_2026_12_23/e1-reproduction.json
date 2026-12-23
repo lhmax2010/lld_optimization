@@ -1,0 +1,92 @@
+{
+  "accel_clang_rpm_vcs": "platform/upstream/qemu-accel#d1efa2a638768b7083a1e6572bdfbba7340df7bf",
+  "accelerated_lld_sha256": "c141a36421489503d06546d499bf5831f948d2ca40421c3a9253885541bf029d",
+  "additional_failures": [],
+  "build_is_retained": true,
+  "declared_test_counts": [
+    1617
+  ],
+  "enlightenment_tests_links": [
+    {
+      "executable": "/usr/bin/ld.lld",
+      "explicit_icf": []
+    },
+    {
+      "executable": "/emul/usr/bin/lld",
+      "explicit_icf": []
+    }
+  ],
+  "execve_sha256": "29931ba7d39ac1133b47dd51b4cd46d72c2f51a681b5b6ce244f6912ca1e3c50",
+  "fail_count": 0,
+  "failed_suites": {},
+  "failed_tests": [],
+  "first_failure_location": null,
+  "first_failure_values": [],
+  "gate_pass": false,
+  "gbs_exit": 0,
+  "linker_execve_counts": {
+    "/emul/usr/bin/lld": 55,
+    "/usr/bin/ld.lld": 55
+  },
+  "llvm_rpm_vcs": "platform/upstream/llvm#ad5c49d75026de0e8d8276be05f6ce58b4f70700",
+  "logged_dependencies": 265,
+  "missing_failures": [
+    "EInfoClientJsonOutput.OfflineProfileAnalyzeForwardsGlobalJsonWithoutBus",
+    "EProfileCapture.CoalescesConsecutiveNoopSpansUntilActiveOrFreeze",
+    "EProfileCapture.CoalescesConsecutiveUnchangedStatesAndCountsRepeats",
+    "EProfileCapture.RetiresClearedSyncCyclesAndTracksOldestStoredNs",
+    "EProfileControl.DeadlineFreezesWithoutCancellingWorkload",
+    "EProfileControl.ExpiryTickRetriesARealDispatcherStopFailure",
+    "EProfileControl.LevelFollowsTheSessionAndResetsOnClear",
+    "EProfileControl.OwnerHandleGuardsLifecycle",
+    "EProfileControl.PreparedSessionExpiresWithoutStart",
+    "EProfileControl.ShutdownReleasesRunningAndDrainingOwners",
+    "EProfileDump.FormatIsHeaderRecordsThenMetadata",
+    "EProfileDump.FullRingOfCounterBatchesShowsMoreRecordsThanSlots",
+    "EProfileDump.NamesAreConfinedAndFilesAreNewAndPrivate",
+    "EProfileDump.NeedsTheRecordBackend",
+    "EProfileDump.RingIsWrittenOldestFirst",
+    "EProfileExport.FrozenStatusIsVersionedJsonWithExactIds",
+    "EProfileExport.MetadataOverflowIsReportedWithoutOverwriting",
+    "EProfileReport.NeedsTheRecordBackend",
+    "EProfileReport.RingOverwriteDoesNotLoseStatistics",
+    "EProfileReport.StatisticsOnlyBackendKeepsNoRecordsButReports",
+    "EProfileReport.SummarizesCompleteValidSpansPerKind",
+    "EProfileReport.TextTableNamesWaitsAndTheEstimateBound",
+    "EProfileSummary.AssignmentHeldBeforeTheWindowCountsOnceAndChangesCount",
+    "EProfileSummary.AssignmentsQueueAndPresentSyncAreCounted",
+    "EProfileSummary.BriefTextOmitsDetailAndQuietWarnings",
+    "EProfileSummary.ClientActivityCursorStatesAndInputEventsAreSummarized",
+    "EProfileSummary.CommitWithoutReleaseHasNoLatencyAndStillPrints",
+    "EProfileSummary.CommitsAreMatchedToTheirCallbacks",
+    "EProfileSummary.DirectPresentationSlowFrameRootCauseAndTraceExport",
+    "EProfileSummary.FrameCallbackWithTheWrongIdKindsIsIgnored",
+    "EProfileSummary.FramesAreNotShownAsZeroWhenLibdsWasNeverStarted",
+    "EProfileSummary.FramesSplitAndPhaseZeroIsNotAFrame",
+    "EProfileSummary.FullClientTableKeepsWindowStartStatesAndCountsTheRest",
+    "EProfileSummary.JsonSaysLibdsWasRecordedWhenItWas",
+    "EProfileSummary.LostRecordsNameTheLimitThatWasHit",
+    "EProfileSummary.ReadsADumpBackTheSameWay",
+    "EProfileSummary.RepeatRunWhoseChangeRecordWasLostStillCountsItsState",
+    "EProfileSummary.SceneOwnersAndSlowFramesResolveClientAndObjectsTable",
+    "EProfileSummary.SceneOwnersJoinCountersToValidFrames",
+    "EProfileSummary.SceneOwnersResolveClientViaCommitsWhenClientSurfaceWrapped",
+    "EProfileSummary.SetBufferFailureIsItsOwnDiscardReason",
+    "EProfileSummary.WindowKeepsOnlySpansInsideIt",
+    "ProfileAnalyze.BundleDirectoryResolvesToSessionE20p",
+    "ProfileAnalyze.PidFilterExtractsMatchingClientSections",
+    "ProfileAnalyze.PidFilterKeepsEveryClientOfThePidAndMatchesIdsExactly",
+    "ProfileAnalyze.PidFilterNameMatchStopsAtTheEndOfThePidNumber",
+    "ProfileAnalyze.PidFilterSaysHowManyClientsPastTheLimitItLeftOut"
+  ],
+  "observed_toolchain": [
+    "clang-22.1.8-2.1",
+    "clang-accel-x86_64-armv7l-0.4-1.3",
+    "libllvm-22.1.8-2.1",
+    "llvm-22.1.8-2.1"
+  ],
+  "pass_count": 1617,
+  "ran_package_check": true,
+  "sha256": "02371dfd464ca91d3569aef26b4e7eabb963e0b0cb87cb2c406bcbcbd7704797",
+  "signature_status": "DIFFERENT"
+}

@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "packages": 265,
+  "reused": 44,
+  "source": {
+    "repo": "unified",
+    "name": "enlightenment",
+    "arch": "src",
+    "version": "0.20.0",
+    "release": "tz11_5.1.1",
+    "vcs": "platform/upstream/enlightenment#f0718da8a08410cce772a9c2e034194c6896e69f",
+    "nvr": "enlightenment-0.20.0-tz11_5.1.1",
+    "href": "enlightenment-0.20.0-tz11_5.1.1.src.rpm",
+    "sha256": "d655b064673f08ddeee7c69b8b4fb40236db0c93686f1d963ed4574833ccffa0",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261222.074058/repos/standard/source/enlightenment-0.20.0-tz11_5.1.1.src.rpm"
+  },
+  "configuration": {
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261222.074058/repos/standard/packages/repodata/28ccdd649be1568f77e343e013672587a229d185b7bb24528937ec9c994b4f13-build.conf.gz",
+    "compressed_sha256": "28ccdd649be1568f77e343e013672587a229d185b7bb24528937ec9c994b4f13",
+    "sha256": "4f9f17e1e3aa7d97b4018c7925491502882c3c1b767735e7b8bb3df1b9d4d489"
+  },
+  "missing": []
+}
