@@ -436,3 +436,9 @@ arms (pre-existing: feedback plugin missing libfeedback DT_NEEDED; 2 imports hid
 - Arm B Base `tizen-base-toolchain_20261219.095110` (manifest llvm = `ad5c49d7`, llvm-22.1.8-2.1, accel 0.4-1.3); Unified `20261222.074058`. enlightenment-0.20.0-tz11_5.1.1 `%check`: 1,570/1,617 pass, 47 fail, all e_profile suites (first: tc-e_profile_capture.cpp:746 count 4≠3; then `*_prepare()` false).
 - Official 20261214.135307 (Base 20261214.053108, llvm 1.7): same package 1,617/1,617. Arm B differs by ICF v2 AND the older 2c661e1c base; arm A not published yet.
 - E-1 issued (`pm/CODEX_TASKS_2026-12-23_QB_ENLIGHTENMENT.md`): reproduce in GBS, relink matrix (own lld + --icf=none / L0 / L1 / L2), find the fold via --print-icf-sections + --keep-unique bisect, classify (LLD bug vs source relies on address identity), no fix applied.
+
+### 2026-12-23 — E-1 accepted as reproduction FAIL (`3c997ec`)
+
+- Local GBS with the exact B-arm inputs (265/265 NVR, llvm `ad5c49d7`, default Safe ICF active via accel lld) passes 1,617/1,617. The QB failure does not reproduce.
+- PM: the 47 QB failures are 1 primary failure plus 46 cascade failures. The primary one is `CoalescesConsecutiveNoopSpansUntilActiveOrFreeze` (`tc-e_profile_capture.cpp:746`, count 4 vs 3). It exits before `capture_clear`, so every later `prepare()` returns false. The test clock is injected and deterministic, which points to a concurrency or state-leak issue on the QB worker, not to ICF.
+- Next: the user rebuilds only enlightenment in QB 1264870. If it passes, the failure is intermittent and does not block the arm B image. If it fails again → E-2 stress/attribution (not issued).

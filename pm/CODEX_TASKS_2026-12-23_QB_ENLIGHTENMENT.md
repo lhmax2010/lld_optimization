@@ -55,3 +55,16 @@ Output: `experiments/qb_enlightenment_2026_12_23/e1-*`. One commit, push to rese
 ## Report back
 
 Reproduction (yes/no, failing count); the relink matrix (a)–(d) pass/fail counts; root cause in one sentence with file:line; classification; recommended fix; commit SHA.
+
+## PM audit — E-1 (`3c997ec`)
+
+Verified against `e1-reproduction.json`, `e1-log-baseline.json`, `e1-freeze-summary.json`, `e1-frozen-inputs.csv` (265 rows).
+
+- Gate FAIL is genuine. The local GBS build used the B-arm inputs: 265/265 dependency NVRs match the public log, the SRPM SHA is `d655b064…`, and llvm VCS is `ad5c49d7`. The accel `/emul/usr/bin/lld` linked `enlightenment-tests` (55 execs) without an explicit `--icf`, so the default Safe ICF from the v2 stack was active. Result: 1,617/1,617 pass.
+- PM finding from the logs: of the 47 QB failures, only **1** is primary. `EProfileCapture.CoalescesConsecutiveNoopSpansUntilActiveOrFreeze` fails at `tc-e_profile_capture.cpp:746` (count 4 vs 3). Its `ASSERT` returns before `e_profile_capture_clear()`, so the capture session stays open. Every later `e_profile_*_prepare()` in the same process then returns false, which accounts for the other 46 failures.
+- The test uses an injected deterministic clock (`TcProfileClock` → `e_profile_clock_set`, 1 ns auto-step), so wall time alone cannot change the count. An extra 4th record is consistent with a concurrent span producer or state left over from an earlier test. On the QB worker that test took 13 ms, against 7 ms for its neighbours. The two QB runs ran on different worker hosts (`ip-192-168-56-57` vs `-118`) with the same `-j8`.
+- Conclusion: there is no evidence that ICF v2 deterministically breaks enlightenment. The QB failure is a single, environment-dependent test failure plus its cascade. The root cause is not proven.
+
+Decision:
+1. The user re-runs only enlightenment in QB 1264870 (rebuild the failed package). If it passes, record it as an intermittent component test, not an LLD issue, and continue the arm B image.
+2. Only if it fails again: E-2 (stress-run the retained `enlightenment-tests` with `--gtest_filter=EProfile*` under CPU load, with the default link and with `--icf=none`, then find the 4th record's producer). Not issued now.
