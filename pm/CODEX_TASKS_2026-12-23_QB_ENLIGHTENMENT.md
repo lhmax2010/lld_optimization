@@ -68,3 +68,26 @@ Verified against `e1-reproduction.json`, `e1-log-baseline.json`, `e1-freeze-summ
 Decision:
 1. The user re-runs only enlightenment in QB 1264870 (rebuild the failed package). If it passes, record it as an intermittent component test, not an LLD issue, and continue the arm B image.
 2. Only if it fails again: E-2 (stress-run the retained `enlightenment-tests` with `--gtest_filter=EProfile*` under CPU load, with the default link and with `--icf=none`, then find the 4th record's producer). Not issued now.
+
+## E-1b — QB 1266117 Expansion Error (PM pre-check done)
+
+User QB 1266117: Partial, Ref. Snapshot, Unified ref `tizen-unified-toolchain_20261214.135307` (074058 not selectable), Base `tizen-base-toolchain_20261219.095110`, package `platform/upstream/enlightenment@f0718da8`. Published as `tizen-unified-toolchain_20261223.120505`.
+
+PM verified (public data):
+- `build.xml` base_id = Base 20261219.095110; manifest enlightenment = `f0718da8`.
+- `builddata/buildlogs/standard/{armv7l,aarch64,x86_64}/summary.xml` = `status="F" reason="Expansion Error"`. No per-package log is published.
+- The enlightenment RPM in 120505 has the same SHA as 1214 (`435e4d99…`), so it was copied from the reference and not built.
+- Repomd for both repos returns 200 under `/snapshots` and `/RBS`.
+- Base 1219 vs Base 1214 (armv7l+noarch): 620/620 names, 0 version differences, 257 release-only differences.
+- No Unified 1214 package has an `EQ` versioned require on a Base capability that Base 1219 fails to satisfy.
+- The QB page needs a login, so the real error text is not available.
+
+Steps:
+1. Reuse the E-1 GBS setup (same SRPM `d655b064…`, same build.conf method), but use the 1266117 repositories: Base 20261219.095110 + Unified 20261214.135307. Build `enlightenment` for armv7l with the normal `gbs build`.
+2. If dependency expansion fails, record the exact error lines and name each missing or ambiguous capability. For each one, show which packages provide it, with NVR, in Base 1219, Base 1214, Unified 1214 and Unified 1222. Explain why 1264870 (Full Unified on Base 1219) and official 1214 did not hit it.
+3. If expansion succeeds locally, let the build run through `%check`, record pass/fail counts, then do the same dependency-expansion-only step for aarch64 and x86_64. If those also succeed, state that the QB failure is not reproducible from public repos. List what differs in QB Partial mode that can be read from public data, e.g. `build.xml`, repo list, project config / build.conf in 120505 vs 1214 vs 1222.
+4. Write `e1b-REPORT.md` (≤ 1 page): error text, cause, and the concrete QB field values the user should use next. Choose one: (a) Partial with corrected inputs, or (b) a Full Unified rebuild on Base 1219, which also yields the arm B image and a second `%check` sample. Apply no fix and start no QB.
+
+Rules: as E-1. Output `experiments/qb_enlightenment_2026_12_23/e1b-*`. One commit, push to research main. Final report ≤ 6 lines.
+
+Report back: expansion reproduced yes/no (arches); error line(s); cause; local `%check` counts if built; recommended QB settings (a/b with field values); commit SHA.
