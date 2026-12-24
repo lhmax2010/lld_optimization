@@ -1,0 +1,11 @@
+rank,source_package,trial_gap,static_bytes,all_observed_gaps,possible_change,owner,evidence,published_rpm_rebuild_byte_identity
+1,dbus,LDFLAGS override,NOT_TESTED,p_align|no_direct_import|no_gc_sections|ldflags_override,Append package flags to distro LDFLAGS in spec,platform/upstream/dbus,explicit assignment or tested final argv linked to log assignment,NOT_TESTED
+2,libphonenumber,LDFLAGS override,NOT_TESTED,p_align|ldflags_override,Append package flags to distro LDFLAGS in spec,platform/upstream/libphonenumber,explicit assignment or tested final argv linked to log assignment,NOT_TESTED
+3,sqlcipher,LDFLAGS override,NOT_TESTED,p_align|no_direct_import|no_gc_sections|ldflags_override,Append package flags to distro LDFLAGS in spec,platform/upstream/sqlcipher,explicit assignment or tested final argv linked to log assignment,NOT_TESTED
+4,zlib,LDFLAGS override,NOT_TESTED,p_align|no_gc_sections|ldflags_override,Append package flags to distro LDFLAGS in spec,platform/upstream/zlib,explicit assignment or tested final argv linked to log assignment,NOT_TESTED
+5,libtdm,dual hash,6336,sysv_hash,"Set -Wl,--hash-style=gnu on only the affected final links",platform/core/uifw/libtdm,dual .hash/.gnu.hash sections,NOT_TESTED
+6,libmm-player,dual hash,5400,no_direct_import|sysv_hash,"Set -Wl,--hash-style=gnu on only the affected final links",platform/core/multimedia/libmm-player,dual .hash/.gnu.hash sections,NOT_TESTED
+7,tzsh,dual hash,4272,no_direct_import|sysv_hash,"Set -Wl,--hash-style=gnu on only the affected final links",platform/core/uifw/tizen-ws-shell,dual .hash/.gnu.hash sections,NOT_TESTED
+8,libtbm,dual hash,3432,sysv_hash,"Set -Wl,--hash-style=gnu on only the affected final links",platform/core/uifw/libtbm,dual .hash/.gnu.hash sections,NOT_TESTED
+9,libmedia-service,dual hash,3352,p_align|sysv_hash|no_gc_sections,"Set -Wl,--hash-style=gnu on only the affected final links",platform/core/multimedia/libmedia-service,dual .hash/.gnu.hash sections,NOT_TESTED
+10,libwayland-tbm,dual hash,3336,sysv_hash,"Set -Wl,--hash-style=gnu on only the affected final links",platform/core/uifw/wayland-tbm,dual .hash/.gnu.hash sections,NOT_TESTED

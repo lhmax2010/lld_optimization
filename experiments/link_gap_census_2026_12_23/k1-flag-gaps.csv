@@ -1,0 +1,9 @@
+gap,elfs,packages,affected_elf_bytes,static_bytes,static_qualifier,direct_edges
+p_align,316,96,75609708,0,zero-gap geometry,
+no_direct_import,646,183,89122716,,NOT_TESTED,920
+sysv_hash,49,20,3512080,48792,gross table bytes,
+no_relro,0,0,0,,NOT_TESTED,
+no_gc_sections,145,62,13712256,,NOT_TESTED,
+no_function_sections,142,14,14133244,,NOT_TESTED,
+no_data_sections,142,14,14133244,,NOT_TESTED,
+ldflags_override,22,5,10241748,,NOT_TESTED,

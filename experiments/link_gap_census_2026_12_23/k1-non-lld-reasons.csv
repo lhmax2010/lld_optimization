@@ -1,0 +1,6 @@
+reason,elfs,packages,elf_bytes,relative_bytes,eligible_relative_bytes,relr_encoded_bytes,relr_potential_bytes,icf_potential
+intentional-toolchain,286,2,14532936,51328,51328,7528,43800,NOT_TESTED
+pinned-other-linker,0,0,0,0,0,0,0,NOT_TESTED
+prebuilt,5,1,25169220,310472,310472,7368,303104,NOT_TESTED
+vendor-toolchain,15,1,157245508,7918848,7918848,201884,7716964,NOT_TESTED
+unknown,339,61,110372356,2984704,2984704,71200,2913504,NOT_TESTED

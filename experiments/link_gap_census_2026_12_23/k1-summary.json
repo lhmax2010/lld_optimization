@@ -1,0 +1,116 @@
+{
+  "compressed_modules": 0,
+  "dependency_edges": {
+    "AMBIGUOUS": 31,
+    "DIRECT_IMPORT": 15010,
+    "NOT_FOUND": 11,
+    "NO_DIRECT_IMPORT": 920
+  },
+  "elf_bytes": 634528708,
+  "elf_kinds": {
+    "DSO": 2059,
+    "debug-copy": 2,
+    "executable": 777
+  },
+  "elf_total": 2838,
+  "final_argv_elfs": 1003,
+  "gate": "PASS",
+  "gnu_hash_with_sysv_bytes": 48792,
+  "inputs": {
+    "historical_aliases_sha256": "21d6b11c60e717969dd0fd5e78a1e52cd10897e5ea1daee5537267bbd9437bcd",
+    "historical_targets_sha256": "e27f177289da18159495265727decf9d8c87f8cebd91fb17b8bea3f08a2e517e",
+    "images": {
+      "SHA256SUMS": {
+        "sha256": "82f7452d70eceabb5def06c81bb817af10a5fc6294c775aeca647ee429d28e48",
+        "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/images/standard/tizen-headed-armv7l/SHA256SUMS"
+      },
+      "rootfs.img": {
+        "bytes": 1330597888,
+        "sha256": "59cae3bd3a72bb00e5f76cc3d32631387186918ccc8290ebf938a4b9c13936a7"
+      },
+      "system-data.img": {
+        "bytes": 69967872,
+        "sha256": "9fe35f6055ad7e4d1c8abb304bc6e5b4d31d2ea6c0237a516ec8b4c19484243a"
+      },
+      "tizen-unified-toolchain_20261214.135307_tizen-headed-armv7l.files": {
+        "sha256": "3139f47dbe84adaa6c82e2fa33cad082fb31d694ed7e90c1f69c0e058b6166bf",
+        "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/images/standard/tizen-headed-armv7l/tizen-unified-toolchain_20261214.135307_tizen-headed-armv7l.files"
+      },
+      "tizen-unified-toolchain_20261214.135307_tizen-headed-armv7l.ks": {
+        "sha256": "79561d4c3b5f64c450c68a6e2333e2a9d7eb1ab3606927f98300a9a105616e6f",
+        "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/images/standard/tizen-headed-armv7l/tizen-unified-toolchain_20261214.135307_tizen-headed-armv7l.ks"
+      },
+      "tizen-unified-toolchain_20261214.135307_tizen-headed-armv7l.packages": {
+        "sha256": "85c9a19f97b6236cf54393a880ea74dba8688599acb6a9d0d4bbfb153248b4ca",
+        "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/images/standard/tizen-headed-armv7l/tizen-unified-toolchain_20261214.135307_tizen-headed-armv7l.packages"
+      },
+      "tizen-unified-toolchain_20261214.135307_tizen-headed-armv7l.tar.gz": {
+        "sha256": "7fbd235901946633417de0aa4e3f0eca3035a258ce26e61b8b2f331f3dec8382",
+        "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/images/standard/tizen-headed-armv7l/tizen-unified-toolchain_20261214.135307_tizen-headed-armv7l.tar.gz"
+      }
+    },
+    "log_manifest_sha256": "bc4a9a48333cd6f270a99882b282b9a5cf2bda2a2e9e94785858a43400a049c8",
+    "metadata": {
+      "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/builddata/buildlogs/standard/armv7l/succeeded/": "9596c92203c24da6d01919f5a344f38e1a48bae01f61fbadbb74d03c31ef6d51",
+      "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/repodata/0cb78d37e35a2efa3e4efc290826ffc66c44d778086b551819def082b2acf633-filelists.xml.gz": "0cb78d37e35a2efa3e4efc290826ffc66c44d778086b551819def082b2acf633",
+      "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/repodata/4a8b44410bd72c4a9b133a3e0f511911ba6be4c11527ebccb5b5d2ecbd4607bd-primary.xml.gz": "4a8b44410bd72c4a9b133a3e0f511911ba6be4c11527ebccb5b5d2ecbd4607bd",
+      "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/repodata/repomd.xml": "4505fb44b6de45977aaaf6c39db6d34b0e33bf291664443666592df7d61a0227",
+      "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/builddata/buildlogs/standard/armv7l/succeeded/": "6712bdbdab886abf80dfd278b8f35d01fd729199966ac85636145a00289db060",
+      "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/repodata/0fe3f078cdc7ab5226b209d73e103387a390810b5fd37f739d0dd8f5cc4ed11d-primary.xml.gz": "0fe3f078cdc7ab5226b209d73e103387a390810b5fd37f739d0dd8f5cc4ed11d",
+      "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/repodata/211c31aa824d0e622c8797f18681d2e081aebe07d4fa739fb5cf210cce8a6abb-filelists.xml.gz": "211c31aa824d0e622c8797f18681d2e081aebe07d4fa739fb5cf210cce8a6abb",
+      "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/repodata/repomd.xml": "dd8e9312313cc8fbdb943f767ec88a4e3189b6923854d01bd6365ada37c74f31"
+    },
+    "overlays": {
+      "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/armv7l/firmware-update-system-ui-common-1.2.15-0.armv7l.rpm": "02bb8d0b90c94a24ad041a72620c4a46e9ab934506df4783db4f4fde06abaa53",
+      "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/armv7l/org.tizen.homescreen-1.0.0-1.armv7l.rpm": "fbce2a76d2143d3e2b17c0928ccfe7023be82fdc012e1a63b3f5b9cc964dc776",
+      "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/armv7l/org.tizen.powerkey-syspopup.common-0.2.2-1.armv7l.rpm": "120be32a99ab6b42358bfd5622bcc81b2f291a5e8a19d38ce319765f75aac322",
+      "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/armv7l/org.tizen.system-syspopup.common-0.2.2-1.armv7l.rpm": "5a36341ec02acf4c7dfe61a6a6599085b87997abdd70f077ddfeb7850fee919a",
+      "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/armv7l/system-servant-profile_common-0.2.2-1.armv7l.rpm": "f748bdd023ee2bd7fcedb64c3a7873b102fa30e1f17d498518bab78317cd87cc",
+      "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/repodata/repomd.xml": "dd8e9312313cc8fbdb943f767ec88a4e3189b6923854d01bd6365ada37c74f31"
+    }
+  },
+  "linker_evidence_methods": {
+    "final-command+configure": 261,
+    "final-target": 4,
+    "published-TPK+build-log": 5,
+    "retained-exact-SHA": 2222,
+    "shipped-marker": 7,
+    "unresolved": 339
+  },
+  "no_direct_closure_edges": 913,
+  "no_direct_init_edges": 920,
+  "overrides_with_final_argv": 20,
+  "own_runtime_elfs": 2193,
+  "partition_counts": {
+    "rootfs": 2837,
+    "system-data": 1
+  },
+  "reference": {
+    "img1209_counts": {
+      "bfd": 304,
+      "lld_22_1_8": 2637,
+      "residual_other": 16,
+      "total": 3200,
+      "unknown": 243
+    },
+    "same_elf_sha_in_old_root_system": 2539,
+    "saved_partitions": {
+      "ramdisk": 71,
+      "ramdisk-recovery": 128,
+      "rootfs": 3000,
+      "system-data": 1
+    },
+    "saved_root_system_by_linker": {
+      "GNU_LD_BFD": 286,
+      "LLD_22.1.8_PROVENANCE_UNVERIFIED": 2480,
+      "LLD_OTHER": 16,
+      "UNKNOWN": 52
+    },
+    "saved_root_system_canonical": 2834
+  },
+  "source_logs": {
+    "PASS": 527,
+    "UNLISTED": 8
+  },
+  "unowned_elfs": 0
+}

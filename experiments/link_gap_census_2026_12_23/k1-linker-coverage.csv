@@ -1,0 +1,8 @@
+linker_class,elfs,elf_bytes,share_pct,versions
+LLD-22.1.8,2193,327208688,77.2727,22.1.8:2193
+LLD-other,15,157245508,0.5285,22.0.0:15
+GNU-ld,286,21665956,10.0775,UNKNOWN:1;2.43:285
+gold,0,0,0.0,
+other-writer,0,0,0.0,
+prebuilt,5,25169220,0.1762,UNKNOWN:5
+unknown,339,103239336,11.945,UNKNOWN:339

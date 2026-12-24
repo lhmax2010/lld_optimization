@@ -1,0 +1,293 @@
+source_package,affected_elfs,elf_bytes,gaps,non_our_lld,intentional_non_lld_count,vendor_non_lld_count,prebuilt_non_lld_count,pinned_non_lld_count,unknown_non_lld_count,alignment_bytes,sysv_hash_bytes,dual_hash_bytes,relr_potential_bytes,no_direct_import_edges,static_bytes,possible_change,owner,confidence
+chromium-efl,16,157437252,,16,0,15,0,0,1,0,0,0,7716988,0,7716988,producer toolchain or payload owner review,platform/framework/web/chromium-efl,static-upper-bound
+lightweight-web-engine,8,10984392,,8,0,0,0,0,8,0,0,0,1238688,0,1238688,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/lightweight-web-engine,static-upper-bound
+org.tizen.tts-engine-default,2,8780076,,2,0,0,0,0,2,0,0,0,842924,0,842924,"identify final linker, then review opt-in RELR for the affected package",platform/core/uifw/tts-engine-default,static-upper-bound
+org.tizen.homescreen,5,25169220,,5,0,0,5,0,0,0,0,0,303104,0,303104,producer toolchain or payload owner review,profile/iot/apps/dotnet/homescreen-app,static-upper-bound
+openssl3,7,3792064,,7,0,0,0,0,7,0,0,0,241620,0,241620,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/openssl3,static-upper-bound
+openssl1.1,4,1895136,no_direct_import,1,0,0,0,0,1,0,0,0,77200,3,77200,test targeted --as-needed after constructor and closure review,platform/upstream/openssl1.1,static-upper-bound
+util-linux,126,3091472,,126,0,0,0,0,126,0,0,0,61960,0,61960,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/util-linux,static-upper-bound
+dali3-toolkit,1,2650380,,1,0,0,0,0,1,0,0,0,55152,0,55152,"identify final linker, then review opt-in RELR for the affected package",platform/core/uifw/dali-toolkit,static-upper-bound
+dali3,1,1499488,,1,0,0,0,0,1,0,0,0,48144,0,48144,"identify final linker, then review opt-in RELR for the affected package",platform/core/uifw/dali-core,static-upper-bound
+org.tizen.stt-engine-default,17,9592360,,17,0,0,0,0,17,0,0,0,43644,0,43644,"identify final linker, then review opt-in RELR for the affected package",platform/core/uifw/stt-engine-default,static-upper-bound
+glibc,281,11788120,,281,281,0,0,0,0,0,0,0,33672,0,33672,toolchain owner review,platform/upstream/glibc,static-upper-bound
+dali3-adaptor,1,2205408,,1,0,0,0,0,1,0,0,0,31448,0,31448,"identify final linker, then review opt-in RELR for the affected package",platform/core/uifw/dali-adaptor,static-upper-bound
+sqlite,2,1808940,,2,0,0,0,0,2,0,0,0,30516,0,30516,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/sqlite,static-upper-bound
+coregl,4,1963796,,4,0,0,0,0,4,0,0,0,27148,0,27148,"identify final linker, then review opt-in RELR for the affected package",platform/core/uifw/coregl,static-upper-bound
+opencv,1,1569596,,1,0,0,0,0,1,0,0,0,21172,0,21172,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/opencv,static-upper-bound
+elfutils,2,444656,,2,0,0,0,0,2,0,0,0,19320,0,19320,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/elfutils,static-upper-bound
+e2fsprogs,21,1021568,,21,0,0,0,0,21,0,0,0,17460,0,17460,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/e2fsprogs,static-upper-bound
+toybox,1,739992,,1,0,0,0,0,1,0,0,0,17112,0,17112,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/toybox,static-upper-bound
+bash,1,446172,,1,0,0,0,0,1,0,0,0,16220,0,16220,"identify final linker, then review opt-in RELR for the affected package",product/upstream/bash,static-upper-bound
+ncurses,14,733244,,14,0,0,0,0,14,0,0,0,14176,0,14176,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/ncurses,static-upper-bound
+coreclr-diagnostics,3,771568,,3,0,0,0,0,3,0,0,0,12740,0,12740,"identify final linker, then review opt-in RELR for the affected package",platform/core/dotnet/diagnostics,static-upper-bound
+nntrainer,4,8194036,,4,0,0,0,0,4,0,0,0,12584,0,12584,"identify final linker, then review opt-in RELR for the affected package",platform/core/ml/nntrainer,static-upper-bound
+gcc,5,2744816,,5,5,0,0,0,0,0,0,0,10128,0,10128,toolchain owner review,platform/upstream/gcc,static-upper-bound
+nnfw,6,6540976,,6,0,0,0,0,6,0,0,0,8908,0,8908,"identify final linker, then review opt-in RELR for the affected package",platform/core/ml/nnfw,static-upper-bound
+paho-mqtt-c,4,399604,,4,0,0,0,0,4,0,0,0,6560,0,6560,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/paho-mqtt-c,static-upper-bound
+libtdm,5,398060,sysv_hash,0,0,0,0,0,0,0,6336,6336,0,0,6336,"select -Wl,--hash-style=gnu for the affected link in spec",platform/core/uifw/libtdm,static-upper-bound
+capi-network-wifi-manager,1,117776,,1,0,0,0,0,1,0,0,0,5452,0,5452,"identify final linker, then review opt-in RELR for the affected package",platform/core/api/wifi-manager,static-upper-bound
+libmm-player,1,333904,no_direct_import|sysv_hash,0,0,0,0,0,0,0,5400,5400,0,1,5400,"select -Wl,--hash-style=gnu for the affected link in spec",platform/core/multimedia/libmm-player,static-upper-bound
+org.tizen.vc-engine-default,5,10422220,,5,0,0,0,0,5,0,0,0,5152,0,5152,"identify final linker, then review opt-in RELR for the affected package",platform/core/uifw/vc-engine-default,static-upper-bound
+libjpeg-turbo,2,919444,,2,0,0,0,0,2,0,0,0,4628,0,4628,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/libjpeg-turbo,static-upper-bound
+capi-network-stc,2,211108,no_direct_import,1,0,0,0,0,1,0,0,0,4552,1,4552,test targeted --as-needed after constructor and closure review,platform/core/api/smart-traffic-control,static-upper-bound
+expat,1,91748,,1,0,0,0,0,1,0,0,0,4436,0,4436,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/expat,static-upper-bound
+openvpn,1,516740,,1,0,0,0,0,1,0,0,0,4408,0,4408,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/openvpn,static-upper-bound
+tzsh,17,125432,no_direct_import|sysv_hash,0,0,0,0,0,0,0,4272,4272,0,1,4272,"select -Wl,--hash-style=gnu for the affected link in spec",platform/core/uifw/tizen-ws-shell,static-upper-bound
+nspr,3,154016,,3,0,0,0,0,3,0,0,0,4104,0,4104,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/nspr,static-upper-bound
+ise-engine-glm,1,351020,,1,0,0,0,0,1,0,0,0,3644,0,3644,"identify final linker, then review opt-in RELR for the affected package",platform/core/uifw/ise-engine-glm,static-upper-bound
+libtbm,1,199500,sysv_hash,0,0,0,0,0,0,0,3432,3432,0,0,3432,"select -Wl,--hash-style=gnu for the affected link in spec",platform/core/uifw/libtbm,static-upper-bound
+libmedia-service,3,164164,p_align|sysv_hash|no_gc_sections,0,0,0,0,0,0,0,3352,3352,0,0,3352,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/multimedia/libmedia-service,static-upper-bound
+libwayland-tbm,3,110880,sysv_hash,0,0,0,0,0,0,0,3336,3336,0,0,3336,"select -Wl,--hash-style=gnu for the affected link in spec",platform/core/uifw/wayland-tbm,static-upper-bound
+lua,1,106064,,1,0,0,0,0,1,0,0,0,3164,0,3164,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/lua,static-upper-bound
+calendar-service,1,474108,p_align|no_direct_import|sysv_hash|no_gc_sections,0,0,0,0,0,0,0,3152,3152,0,8,3152,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/pim/calendar-service,static-upper-bound
+wakeup-engine-default,1,461188,,1,0,0,0,0,1,0,0,0,3080,0,3080,"identify final linker, then review opt-in RELR for the affected package",platform/core/uifw/wakeup-engine-default,static-upper-bound
+contacts-service,1,974276,p_align|no_direct_import|sysv_hash,0,0,0,0,0,0,0,3064,3064,0,4,3064,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/pim/contacts-service,static-upper-bound
+asp-manager,1,148700,,1,0,0,0,0,1,0,0,0,3040,0,3040,"identify final linker, then review opt-in RELR for the affected package",platform/core/connectivity/asp-manager,static-upper-bound
+libcap,6,87040,,6,0,0,0,0,6,0,0,0,2776,0,2776,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/libcap,static-upper-bound
+push,2,323692,,2,0,0,0,0,2,0,0,0,2460,0,2460,"identify final linker, then review opt-in RELR for the affected package",platform/core/appfw/sppc,static-upper-bound
+pam,47,399460,,47,0,0,0,0,47,0,0,0,2344,0,2344,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/pam,static-upper-bound
+bind,32,2966832,no_direct_import,1,0,0,0,0,1,0,0,0,2172,31,2172,test targeted --as-needed after constructor and closure review,platform/upstream/bind,static-upper-bound
+efl-modules,6,46044,sysv_hash,0,0,0,0,0,0,0,2112,2112,0,0,2112,"select -Wl,--hash-style=gnu for the affected link in spec",platform/core/uifw/efl-modules,static-upper-bound
+libmm-wfd,1,136896,no_direct_import|sysv_hash,0,0,0,0,0,0,0,2040,2040,0,1,2040,"select -Wl,--hash-style=gnu for the affected link in spec",platform/core/multimedia/libmm-wfd,static-upper-bound
+readline,2,168148,,2,0,0,0,0,2,0,0,0,2028,0,2028,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/readline,static-upper-bound
+pen-wave,1,820300,,1,0,0,0,0,1,0,0,0,2024,0,2024,"identify final linker, then review opt-in RELR for the affected package",platform/core/uifw/hand-drawing-engine,static-upper-bound
+e-mod-tizen-effect,1,44452,sysv_hash,0,0,0,0,0,0,0,1936,1936,0,0,1936,"select -Wl,--hash-style=gnu for the affected link in spec",platform/core/uifw/e-mod-tizen-effect,static-upper-bound
+file,1,95752,,1,0,0,0,0,1,0,0,0,1724,0,1724,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/file,static-upper-bound
+efl-extension,1,35564,sysv_hash,0,0,0,0,0,0,0,1648,1648,0,0,1648,"select -Wl,--hash-style=gnu for the affected link in spec",platform/core/uifw/efl-ext,static-upper-bound
+libmtp,1,188884,sysv_hash,0,0,0,0,0,0,0,1616,1616,0,0,1616,"select -Wl,--hash-style=gnu for the affected link in spec",platform/upstream/libmtp,static-upper-bound
+libtbb,3,142980,no_direct_import,2,0,0,0,0,2,0,0,0,1568,2,1568,test targeted --as-needed after constructor and closure review,platform/upstream/tbb,static-upper-bound
+mtp-initiator,1,79324,p_align|no_direct_import|sysv_hash|no_gc_sections,0,0,0,0,0,0,0,1536,1536,0,1,1536,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/connectivity/mtp-initiator,static-upper-bound
+e-mod-tizen-gesture,1,61764,sysv_hash,0,0,0,0,0,0,0,1528,1528,0,0,1528,"select -Wl,--hash-style=gnu for the affected link in spec",platform/core/uifw/e-mod-tizen-gesture,static-upper-bound
+phonenumber-utils,1,54728,p_align|no_direct_import|sysv_hash|no_gc_sections,0,0,0,0,0,0,0,1360,1360,0,6,1360,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/telephony/phonenumber-utils,static-upper-bound
+e-mod-tizen-screen-reader,1,48812,no_direct_import|sysv_hash,0,0,0,0,0,0,0,1320,1320,0,1,1320,"select -Wl,--hash-style=gnu for the affected link in spec",platform/core/uifw/e-mod-tizen-screen-reader,static-upper-bound
+pkg-config,1,116636,,1,0,0,0,0,1,0,0,0,1228,0,1228,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/pkg-config,static-upper-bound
+stc-iptables,2,94128,p_align|no_direct_import|no_gc_sections,1,0,0,0,0,1,0,0,0,1196,1,1196,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/connectivity/stc-iptables,static-upper-bound
+gzip,1,46420,,1,0,0,0,0,1,0,0,0,908,0,908,"identify final linker, then review opt-in RELR for the affected package",product/upstream/gzip,static-upper-bound
+xz,1,116292,,1,0,0,0,0,1,0,0,0,780,0,780,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/xz,static-upper-bound
+e-mod-tizen-processmgr,1,12304,no_direct_import|sysv_hash,0,0,0,0,0,0,0,584,584,0,1,584,"select -Wl,--hash-style=gnu for the affected link in spec",platform/core/uifw/e-mod-tizen-processmgr,static-upper-bound
+libmm-imgp-gstcs,1,15664,no_direct_import|sysv_hash,0,0,0,0,0,0,0,464,464,0,1,464,"select -Wl,--hash-style=gnu for the affected link in spec",platform/core/multimedia/libmm-imgp-gstcs,static-upper-bound
+acl,4,57384,,4,0,0,0,0,4,0,0,0,416,0,416,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/acl,static-upper-bound
+sed,1,45316,,1,0,0,0,0,1,0,0,0,408,0,408,"identify final linker, then review opt-in RELR for the affected package",product/upstream/sed,static-upper-bound
+smack,6,57972,,6,0,0,0,0,6,0,0,0,316,0,316,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/smack,static-upper-bound
+capi-media-controller,3,166280,p_align|no_direct_import|sysv_hash|no_gc_sections,0,0,0,0,0,0,0,304,304,0,3,304,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/api/media-controller,static-upper-bound
+libffi,1,36520,,1,0,0,0,0,1,0,0,0,184,0,184,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/libffi,static-upper-bound
+bzip2,1,51304,,1,0,0,0,0,1,0,0,0,140,0,140,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/bzip2,static-upper-bound
+popt,1,28700,,1,0,0,0,0,1,0,0,0,112,0,112,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/popt,static-upper-bound
+yaca,1,76364,,1,0,0,0,0,1,0,0,0,100,0,100,"identify final linker, then review opt-in RELR for the affected package",platform/core/security/yaca,static-upper-bound
+openblas,2,20661048,,2,0,0,0,0,2,0,0,0,40,0,40,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/openblas,static-upper-bound
+libtool,1,22252,,1,0,0,0,0,1,0,0,0,40,0,40,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/libtool,static-upper-bound
+libwebappenc,2,34576,,2,0,0,0,0,2,0,0,0,36,0,36,"identify final linker, then review opt-in RELR for the affected package",platform/core/security/libwebappenc,static-upper-bound
+stt,6,510688,p_align|no_direct_import,1,0,0,0,0,1,0,0,0,32,4,32,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/uifw/stt,static-upper-bound
+tts,4,333932,p_align|no_direct_import,1,0,0,0,0,1,0,0,0,32,2,32,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/uifw/tts,static-upper-bound
+voice-control,2,26792,p_align,1,0,0,0,0,1,0,0,0,32,0,32,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/uifw/voice-control,static-upper-bound
+mdnsresponder,3,479368,p_align|no_direct_import|no_gc_sections,1,0,0,0,0,1,0,0,0,16,2,16,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/upstream/mdnsresponder,static-upper-bound
+attr,1,11776,,1,0,0,0,0,1,0,0,0,12,0,12,"identify final linker, then review opt-in RELR for the affected package",platform/upstream/attr,static-upper-bound
+coreclr,19,23056788,p_align|no_direct_import,0,0,0,0,0,0,0,0,0,0,34,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/upstream/dotnet/runtime,observed-no-byte-estimate
+webapi-plugins,45,14357856,p_align,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/api/webapi-plugins,observed-no-byte-estimate
+gstreamer,153,13707236,no_direct_import,0,0,0,0,0,0,0,0,0,0,153,0,test targeted --as-needed after constructor and closure review,platform/upstream/gstreamer,observed-no-byte-estimate
+libphonenumber,2,7227884,p_align|ldflags_override,0,0,0,0,0,0,0,0,0,0,0,0,append package LDFLAGS to distro LDFLAGS in spec,platform/upstream/libphonenumber,observed-no-byte-estimate
+ffmpeg,6,6089452,p_align|no_direct_import,0,0,0,0,0,0,0,0,0,0,6,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/upstream/ffmpeg,observed-no-byte-estimate
+systemd,63,5200028,p_align|no_direct_import|no_gc_sections|no_function_sections|no_data_sections,0,0,0,0,0,0,0,0,0,0,13,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/upstream/systemd,observed-no-byte-estimate
+tizen-debug,2,4187576,,2,0,0,0,0,2,0,0,0,0,0,0,recover final-link evidence,platform/upstream/tizen-debug,unresolved-action
+pipewire,58,3508520,no_direct_import,0,0,0,0,0,0,0,0,0,0,58,0,test targeted --as-needed after constructor and closure review,platform/upstream/pipewire,observed-no-byte-estimate
+btrfs-progs,8,3487696,no_direct_import,0,0,0,0,0,0,0,0,0,0,8,0,test targeted --as-needed after constructor and closure review,platform/upstream/btrfs-progs,observed-no-byte-estimate
+rpm,14,3258612,no_function_sections|no_data_sections,0,0,0,0,0,0,0,0,0,0,0,0,restore -ffunction-sections/-fdata-sections on target C/C++ compilation,platform/upstream/rpm,observed-no-byte-estimate
+bluez,16,2814080,p_align,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/upstream/bluez,observed-no-byte-estimate
+nss,8,2379128,p_align,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/upstream/nss,observed-no-byte-estimate
+enlightenment,4,2094080,no_direct_import,0,0,0,0,0,0,0,0,0,0,4,0,test targeted --as-needed after constructor and closure review,platform/upstream/enlightenment,observed-no-byte-estimate
+iotivity,8,1923592,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,65,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/upstream/iotivity,observed-no-byte-estimate
+bluetooth-frwk,7,1732712,p_align|no_direct_import|no_gc_sections|ldflags_override,0,0,0,0,0,0,0,0,0,0,7,0,append package LDFLAGS to distro LDFLAGS in spec,platform/core/connectivity/bluetooth-frwk,observed-no-byte-estimate
+update-control,4,1463304,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,3,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/system/update-control,observed-no-byte-estimate
+glib2,1,932032,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/glib,observed-no-byte-estimate
+capi-network-bluetooth,8,861936,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,8,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/api/bluetooth,observed-no-byte-estimate
+brotli,3,841944,p_align|no_direct_import|no_gc_sections|no_function_sections|no_data_sections,0,0,0,0,0,0,0,0,0,0,2,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/upstream/brotli,observed-no-byte-estimate
+resource-monitor-plugins,1,805940,no_function_sections|no_data_sections,0,0,0,0,0,0,0,0,0,0,0,0,restore -ffunction-sections/-fdata-sections on target C/C++ compilation,platform/core/system/resource-monitor-plugins,observed-no-byte-estimate
+amd,2,779700,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,2,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/appfw/amd,observed-no-byte-estimate
+tizen-action,6,758516,p_align,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/appfw/tizen-action,observed-no-byte-estimate
+gst-plugins-tizen,14,747620,no_direct_import,0,0,0,0,0,0,0,0,0,0,14,0,test targeted --as-needed after constructor and closure review,platform/upstream/gst-plugins-tizen,observed-no-byte-estimate
+SDL2,1,747052,no_direct_import,0,0,0,0,0,0,0,0,0,0,18,0,test targeted --as-needed after constructor and closure review,platform/upstream/SDL,observed-no-byte-estimate
+hal-api-device,6,639788,no_direct_import|no_function_sections|no_data_sections,0,0,0,0,0,0,0,0,0,0,6,0,test targeted --as-needed after constructor and closure review,platform/hal/api/device,observed-no-byte-estimate
+pulseaudio,2,630336,no_direct_import,0,0,0,0,0,0,0,0,0,0,2,0,test targeted --as-needed after constructor and closure review,platform/upstream/pulseaudio,observed-no-byte-estimate
+dbus,10,600732,p_align|no_direct_import|no_gc_sections|ldflags_override,0,0,0,0,0,0,0,0,0,0,7,0,append package LDFLAGS to distro LDFLAGS in spec,platform/upstream/dbus,observed-no-byte-estimate
+sqlcipher,1,599224,p_align|no_direct_import|no_gc_sections|ldflags_override,0,0,0,0,0,0,0,0,0,0,1,0,append package LDFLAGS to distro LDFLAGS in spec,platform/upstream/sqlcipher,observed-no-byte-estimate
+dlog,12,594864,no_direct_import|no_function_sections|no_data_sections,0,0,0,0,0,0,0,0,0,0,2,0,test targeted --as-needed after constructor and closure review,platform/core/system/dlog,observed-no-byte-estimate
+libwebp,5,557988,no_direct_import,0,0,0,0,0,0,0,0,0,0,5,0,test targeted --as-needed after constructor and closure review,platform/upstream/libwebp,observed-no-byte-estimate
+deviced,23,554740,p_align|no_direct_import,0,0,0,0,0,0,0,0,0,0,39,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/system/deviced,observed-no-byte-estimate
+pipewire-modules-tizen,8,504864,no_direct_import|no_function_sections|no_data_sections,0,0,0,0,0,0,0,0,0,0,3,0,test targeted --as-needed after constructor and closure review,platform/core/multimedia/pipewire-modules-tizen,observed-no-byte-estimate
+pkgmgr,4,500868,p_align|no_gc_sections|no_function_sections|no_data_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/appfw/slp-pkgmgr,observed-no-byte-estimate
+cryptsetup,3,496728,no_direct_import,0,0,0,0,0,0,0,0,0,0,3,0,test targeted --as-needed after constructor and closure review,platform/upstream/cryptsetup,observed-no-byte-estimate
+pixman,1,477652,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/pixman,observed-no-byte-estimate
+resourced,10,474032,p_align|no_direct_import|no_function_sections|no_data_sections,0,0,0,0,0,0,0,0,0,0,10,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/system/resourced,observed-no-byte-estimate
+libmm-camcorder,1,463056,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/multimedia/libmm-camcorder,observed-no-byte-estimate
+orc,1,457956,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/orc,observed-no-byte-estimate
+net-config,1,439084,p_align|no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/connectivity/net-config,observed-no-byte-estimate
+unzip,3,430468,no_function_sections|no_data_sections,0,0,0,0,0,0,0,0,0,0,0,0,restore -ffunction-sections/-fdata-sections on target C/C++ compilation,platform/upstream/unzip,observed-no-byte-estimate
+pcre2,2,427080,no_direct_import,0,0,0,0,0,0,0,0,0,0,2,0,test targeted --as-needed after constructor and closure review,platform/upstream/pcre2,observed-no-byte-estimate
+freetype2,1,424420,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/freetype2,observed-no-byte-estimate
+boost,4,424164,p_align,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/upstream/boost,observed-no-byte-estimate
+pkgmgr-tool,8,423268,p_align,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/appfw/pkgmgr-tool,observed-no-byte-estimate
+nsjail,2,415980,no_function_sections|no_data_sections,0,0,0,0,0,0,0,0,0,0,0,0,restore -ffunction-sections/-fdata-sections on target C/C++ compilation,platform/upstream/nsjail,observed-no-byte-estimate
+launchpad,2,413032,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/appfw/launchpad,observed-no-byte-estimate
+capi-media-webrtc,1,388052,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/webrtc,observed-no-byte-estimate
+openal-soft,3,367716,no_direct_import,0,0,0,0,0,0,0,0,0,0,3,0,test targeted --as-needed after constructor and closure review,platform/upstream/openal-soft,observed-no-byte-estimate
+zip,4,345764,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/upstream/zip,observed-no-byte-estimate
+cert-svc,1,345120,p_align,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/security/cert-svc,observed-no-byte-estimate
+org.tizen.multi-assistant-service,1,332884,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/uifw/multi-assistant-service,observed-no-byte-estimate
+wifi-direct-manager,2,325768,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,2,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/connectivity/wifi-direct-manager,observed-no-byte-estimate
+efl,1,314420,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/efl,observed-no-byte-estimate
+sdbd,3,308680,no_direct_import,0,0,0,0,0,0,0,0,0,0,3,0,test targeted --as-needed after constructor and closure review,sdk/target/sdbd,observed-no-byte-estimate
+ua-manager,2,282916,p_align|no_direct_import,0,0,0,0,0,0,0,0,0,0,2,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/connectivity/ua-manager,observed-no-byte-estimate
+pass,3,278928,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,14,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/system/pass,observed-no-byte-estimate
+ise-default-dali,2,278660,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/uifw/ise-default-dali,observed-no-byte-estimate
+rscmgr-service,2,275416,p_align,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/multimedia/rscmgr-service,observed-no-byte-estimate
+libwebsockets,1,266972,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/libwebsockets,observed-no-byte-estimate
+aul,13,264748,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,19,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/appfw/aul-1,observed-no-byte-estimate
+dnsmasq,1,258344,p_align,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/upstream/dnsmasq,observed-no-byte-estimate
+tizen-watcher,2,255780,p_align,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/appfw/tizen-watcher,observed-no-byte-estimate
+hal-api-codec,2,255776,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,11,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/hal/api/codec,observed-no-byte-estimate
+crash-worker,10,255420,p_align|no_direct_import|no_gc_sections|no_function_sections|no_data_sections,0,0,0,0,0,0,0,0,0,0,6,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/system/crash-worker,observed-no-byte-estimate
+upgrade,1,254148,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/system/upgrade,observed-no-byte-estimate
+cordova-api,2,252896,p_align,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/api/cordova-plugins,observed-no-byte-estimate
+libsndfile,1,252448,p_align|no_direct_import,0,0,0,0,0,0,0,0,0,0,2,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/upstream/libsndfile,observed-no-byte-estimate
+gumd,5,244984,no_direct_import,0,0,0,0,0,0,0,0,0,0,5,0,test targeted --as-needed after constructor and closure review,platform/upstream/gumd,observed-no-byte-estimate
+libnice,1,238248,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/libnice,observed-no-byte-estimate
+inm-manager,1,229340,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,1,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/connectivity/inm-manager,observed-no-byte-estimate
+hal-api-drm,2,214432,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,13,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/hal/api/drm,observed-no-byte-estimate
+mobileap-agent,1,212408,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/connectivity/mobileap-agent,observed-no-byte-estimate
+mmsvc-camera,2,206652,no_direct_import,0,0,0,0,0,0,0,0,0,0,2,0,test targeted --as-needed after constructor and closure review,platform/core/multimedia/mmsvc-camera,observed-no-byte-estimate
+re2,1,199248,no_direct_import,0,0,0,0,0,0,0,0,0,0,58,0,test targeted --as-needed after constructor and closure review,platform/upstream/re2,observed-no-byte-estimate
+capi-machine-learning-inference,4,195564,no_direct_import,0,0,0,0,0,0,0,0,0,0,4,0,test targeted --as-needed after constructor and closure review,platform/core/api/machine-learning,observed-no-byte-estimate
+libtapi,1,192948,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/telephony/libtapi,observed-no-byte-estimate
+org.tizen.screen-reader,1,178940,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/accessibility/screen-reader,observed-no-byte-estimate
+capi-ui-autofill,4,177496,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/uifw/autofill,observed-no-byte-estimate
+hal-api-hdcp,2,175808,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,13,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/hal/api/hdcp,observed-no-byte-estimate
+sessiond,1,172828,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,5,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/system/sessiond,observed-no-byte-estimate
+app2sd,4,167456,no_direct_import|no_function_sections|no_data_sections,0,0,0,0,0,0,0,0,0,0,3,0,test targeted --as-needed after constructor and closure review,platform/core/appfw/app2sd,observed-no-byte-estimate
+nan-manager,1,166820,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/connectivity/nan-manager,observed-no-byte-estimate
+multi-assistant,3,152596,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,3,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/uifw/multi-assistant,observed-no-byte-estimate
+libwidget_service,3,151816,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,5,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/appfw/widget-service,observed-no-byte-estimate
+capi-ui-sticker,5,147328,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,5,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/uifw/capi-ui-sticker,observed-no-byte-estimate
+libsyscommon,5,146476,no_direct_import,0,0,0,0,0,0,0,0,0,0,5,0,test targeted --as-needed after constructor and closure review,platform/core/system/libsyscommon,observed-no-byte-estimate
+lbs-server,5,146392,p_align|no_direct_import,0,0,0,0,0,0,0,0,0,0,5,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/location/lbs-server,observed-no-byte-estimate
+at-spi2-atk,2,138652,no_direct_import,0,0,0,0,0,0,0,0,0,0,2,0,test targeted --as-needed after constructor and closure review,platform/upstream/at-spi2-atk,observed-no-byte-estimate
+fuse,1,136468,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/fuse,observed-no-byte-estimate
+capi-media-camera,1,135232,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/camera,observed-no-byte-estimate
+system-servant,5,134896,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,2,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/system/system-popup,observed-no-byte-estimate
+capi-media-player,5,131176,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/api/player,observed-no-byte-estimate
+libscreen_connector,4,130680,no_direct_import,0,0,0,0,0,0,0,0,0,0,4,0,test targeted --as-needed after constructor and closure review,platform/core/appfw/screen-connector,observed-no-byte-estimate
+org.tizen.autofilld,1,129808,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,1,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/uifw/autofill-daemon,observed-no-byte-estimate
+storaged,3,127308,no_direct_import,0,0,0,0,0,0,0,0,0,0,6,0,test targeted --as-needed after constructor and closure review,platform/core/system/storaged,observed-no-byte-estimate
+capi-network-inm,1,123740,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/intelligent-network-monitoring,observed-no-byte-estimate
+activationd,13,122908,no_direct_import,0,0,0,0,0,0,0,0,0,0,13,0,test targeted --as-needed after constructor and closure review,platform/core/system/activationd,observed-no-byte-estimate
+dotnet-launcher,7,122720,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/dotnet/launcher,observed-no-byte-estimate
+hal-api-common,4,121664,p_align|no_direct_import,0,0,0,0,0,0,0,0,0,0,4,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/hal/api/common,observed-no-byte-estimate
+capi-network-ua,1,117592,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/user-awareness,observed-no-byte-estimate
+c-ares,1,112776,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/c-ares,observed-no-byte-estimate
+liblbs-location,1,112212,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/location/lbs-location,observed-no-byte-estimate
+capi-media-codec,1,109392,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/mediacodec,observed-no-byte-estimate
+ise-engine-unikey,2,105284,no_direct_import,0,0,0,0,0,0,0,0,0,0,4,0,test targeted --as-needed after constructor and closure review,platform/core/uifw/ise-engine-unikey,observed-no-byte-estimate
+account-common,1,103652,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/account/account-common,observed-no-byte-estimate
+account-manager,1,103548,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/account/account-manager,observed-no-byte-estimate
+capi-media-screen-mirroring,3,102908,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,3,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/api/screen-mirroring,observed-no-byte-estimate
+capi-media-sound-manager,1,102364,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/sound-manager,observed-no-byte-estimate
+mused,2,100976,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,2,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/multimedia/mmsvc-core,observed-no-byte-estimate
+trust-anchor,2,95872,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/security/trust-anchor,observed-no-byte-estimate
+libmm-sound,1,94384,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/multimedia/libmm-sound,observed-no-byte-estimate
+wayland,2,92628,no_direct_import,0,0,0,0,0,0,0,0,0,0,2,0,test targeted --as-needed after constructor and closure review,platform/upstream/wayland,observed-no-byte-estimate
+mmsvc-recorder,2,90764,no_direct_import,0,0,0,0,0,0,0,0,0,0,2,0,test targeted --as-needed after constructor and closure review,platform/core/multimedia/mmsvc-recorder,observed-no-byte-estimate
+bluetooth-agent,1,86212,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/connectivity/bluetooth-agent,observed-no-byte-estimate
+capi-media-editor,1,85500,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/mediaeditor,observed-no-byte-estimate
+capi-network-connection,1,82712,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/connection,observed-no-byte-estimate
+zlib,2,81196,p_align|no_gc_sections|ldflags_override,0,0,0,0,0,0,0,0,0,0,0,0,append package LDFLAGS to distro LDFLAGS in spec,platform/upstream/zlib,observed-no-byte-estimate
+libnet-client,1,80548,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/connectivity/libnet-client,observed-no-byte-estimate
+capi-network-tethering,1,79240,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/tethering,observed-no-byte-estimate
+liblbs-dbus,3,79048,no_direct_import,0,0,0,0,0,0,0,0,0,0,3,0,test targeted --as-needed after constructor and closure review,platform/core/location/lbs-dbus,observed-no-byte-estimate
+glib-networking,1,77560,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/glib-networking,observed-no-byte-estimate
+media-server,3,76756,no_direct_import,0,0,0,0,0,0,0,0,0,0,3,0,test targeted --as-needed after constructor and closure review,platform/core/multimedia/media-server,observed-no-byte-estimate
+tzdata,2,75600,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/upstream/tzdata,observed-no-byte-estimate
+capi-network-mtp,1,73664,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/mtp,observed-no-byte-estimate
+libaccount-service,1,68940,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/libaccount-service,observed-no-byte-estimate
+minicoredumper,1,67888,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,3,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/upstream/minicoredumper,observed-no-byte-estimate
+capi-network-wifi-aware,1,67412,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/wifi-aware,observed-no-byte-estimate
+ttrace,2,65548,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,5,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",tools/ttrace,observed-no-byte-estimate
+org.tizen.inputdelegator,1,63836,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/uifw/inputdelegator,observed-no-byte-estimate
+mosquitto,1,62092,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/mosquitto,observed-no-byte-estimate
+capi-mediademuxer,1,59340,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/mediademuxer,observed-no-byte-estimate
+libpsl,1,58812,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/libpsl,observed-no-byte-estimate
+mmsvc-player,1,58040,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/multimedia/mmsvc-player,observed-no-byte-estimate
+isf,1,57664,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/uifw/isf,observed-no-byte-estimate
+wifi-tethering-manager,1,55260,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/connectivity/wifi-tethering-manager,observed-no-byte-estimate
+e-mod-tizen-wm-policy,1,52112,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/uifw/e-mod-tizen-wm-policy,observed-no-byte-estimate
+capi-media-recorder,1,50420,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/recorder,observed-no-byte-estimate
+capi-system-device,1,48892,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/device,observed-no-byte-estimate
+capi-mediamuxer,1,48624,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/mediamuxer,observed-no-byte-estimate
+libfeedback,1,47776,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/system/libsvi,observed-no-byte-estimate
+capi-location-manager,1,47160,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/location-manager,observed-no-byte-estimate
+tizen-theme-manager,2,45896,p_align,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/appfw/tizen-theme-manager,observed-no-byte-estimate
+oauth2,1,45008,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/account/liboauth2,observed-no-byte-estimate
+sync-service,1,44840,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/account/sync-manager,observed-no-byte-estimate
+capi-media-image-util,1,44148,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/image-util,observed-no-byte-estimate
+capi-network-http,1,43532,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/http,observed-no-byte-estimate
+giflib,2,42980,p_align|no_function_sections|no_data_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/upstream/giflib,observed-no-byte-estimate
+capi-ui-efl-util,1,42760,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/efl-util,observed-no-byte-estimate
+nnstreamer-edge,1,40664,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/nnstreamer-edge,observed-no-byte-estimate
+pims-ipc,1,39344,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/pim/pims-ipc,observed-no-byte-estimate
+capi-media-transporter,1,38688,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/api/mediatransporter,observed-no-byte-estimate
+capi-system-info,3,38116,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/api/system-info,observed-no-byte-estimate
+hal-api-sensor,1,37788,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/hal/api/sensor,observed-no-byte-estimate
+starter,1,37544,p_align|no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",apps/native/starter,observed-no-byte-estimate
+dumpsys,4,37436,no_direct_import,0,0,0,0,0,0,0,0,0,0,4,0,test targeted --as-needed after constructor and closure review,platform/core/system/dumpsys,observed-no-byte-estimate
+pkgmgr-info,3,37280,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/appfw/pkgmgr-info,observed-no-byte-estimate
+download-provider,1,37136,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/framework/web/download-provider,observed-no-byte-estimate
+librua,1,36940,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/appfw/librua,observed-no-byte-estimate
+syspopup,3,36292,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,3,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/base/syspopup,observed-no-byte-estimate
+vpnsvc-pkg,2,35744,p_align|no_direct_import,0,0,0,0,0,0,0,0,0,0,2,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/api/vpn-service,observed-no-byte-estimate
+gssdp,1,35048,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/gssdp,observed-no-byte-estimate
+libstorage,1,32972,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/system/libstorage,observed-no-byte-estimate
+connman,1,32224,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/connman,observed-no-byte-estimate
+ua-plugin-wifi-dummy,1,31652,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/connectivity/ua-plugin-wifi-dummy,observed-no-byte-estimate
+capi-network-vpn-setting,1,29196,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/vpn-setting,observed-no-byte-estimate
+feedbackd,1,26284,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,8,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/system/feedbackd,observed-no-byte-estimate
+fsck-msdos,1,26204,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/upstream/fsck-msdos,observed-no-byte-estimate
+capi-system-runtime-info,1,25384,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/runtime-info,observed-no-byte-estimate
+libmm-evas-renderer,1,25320,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/multimedia/libmm-evas-renderer,observed-no-byte-estimate
+capi-appfw-job-scheduler,1,24508,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/job-scheduler,observed-no-byte-estimate
+diagnostics,2,22592,no_direct_import,0,0,0,0,0,0,0,0,0,0,2,0,test targeted --as-needed after constructor and closure review,platform/core/api/diagnostics,observed-no-byte-estimate
+hal-api-camera,1,20932,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,1,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/hal/api/camera,observed-no-byte-estimate
+initrd-recovery,1,20572,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/system/initrd-recovery,observed-no-byte-estimate
+org.tizen.inputmethod-setting,2,20552,p_align,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/uifw/inputmethod-setting,observed-no-byte-estimate
+system-plugin-backend-deviced-headed,2,20540,no_direct_import,0,0,0,0,0,0,0,0,0,0,2,0,test targeted --as-needed after constructor and closure review,platform/core/system/plugin/deviced-headed,observed-no-byte-estimate
+cairo,1,20012,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/graphics/cairo,observed-no-byte-estimate
+ise-engine-thai,1,19960,no_direct_import,0,0,0,0,0,0,0,0,0,0,3,0,test targeted --as-needed after constructor and closure review,platform/core/uifw/ise-engine-thai,observed-no-byte-estimate
+shadow-utils,1,19768,no_direct_import,0,0,0,0,0,0,0,0,0,0,2,0,test targeted --as-needed after constructor and closure review,platform/upstream/shadow-utils,observed-no-byte-estimate
+capi-web-url-download,1,19660,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/url-download,observed-no-byte-estimate
+memps,1,19572,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/system/memps,observed-no-byte-estimate
+account-parser,1,19404,p_align,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/account/account-parser,observed-no-byte-estimate
+isu,1,18120,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/system/isu,observed-no-byte-estimate
+cbhm,1,18044,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,1,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/uifw/cbhm,observed-no-byte-estimate
+capi-appfw-preference,1,16012,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/api/preference,observed-no-byte-estimate
+system-plugin-backend-update-control-generic,1,15364,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/system/plugin/update-control-generic,observed-no-byte-estimate
+capi-network-softap,1,14988,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,1,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/api/softap,observed-no-byte-estimate
+libmm-display,1,14228,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/multimedia/libmm-display,observed-no-byte-estimate
+hal-api-security,1,13280,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/hal/api/security,observed-no-byte-estimate
+hal-api-audio,1,13100,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/hal/api/audio,observed-no-byte-estimate
+hal-api-nfc,1,13032,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/hal/api/nfc,observed-no-byte-estimate
+hal-api-power,1,12004,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/hal/api/power,observed-no-byte-estimate
+efl-config,1,11840,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/uifw/efl-config,observed-no-byte-estimate
+hal-api-radio,1,11076,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/hal/api/radio,observed-no-byte-estimate
+factory-reset,2,9812,p_align,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/system/factory-reset,observed-no-byte-estimate
+harfbuzz,2,8252,no_direct_import,0,0,0,0,0,0,0,0,0,0,4,0,test targeted --as-needed after constructor and closure review,platform/upstream/harfbuzz,observed-no-byte-estimate
+org.tizen.autofill-setting,1,7972,p_align|no_gc_sections,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",profile/mobile/apps/native/input/autofill-setting,observed-no-byte-estimate
+libdrm,1,7652,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/libdrm,observed-no-byte-estimate
+esd,2,7248,p_align|no_direct_import|no_gc_sections,0,0,0,0,0,0,0,0,0,0,2,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/appfw/event-system,observed-no-byte-estimate
+argos_watchdog,1,7184,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/system/argos_watchdog,observed-no-byte-estimate
+capi-system-resource-monitor,1,6820,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/resource-monitor,observed-no-byte-estimate
+alarm-manager,1,6112,p_align,0,0,0,0,0,0,0,0,0,0,0,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/core/appfw/alarm-manager,observed-no-byte-estimate
+system-plugin-backend-resourced-generic,1,5892,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/system/plugin/resourced-generic,observed-no-byte-estimate
+hal-api-wifi,1,4804,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/hal/api/wifi,observed-no-byte-estimate
+hal-api-location,1,4476,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/hal/api/location,observed-no-byte-estimate
+capi-media-tone-player,1,4068,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/tone-player,observed-no-byte-estimate
+wrtjs,1,4000,p_align|no_direct_import,0,0,0,0,0,0,0,0,0,0,3,0,"append -Wl,-z,max-page-size=4096 to the affected link in spec",platform/framework/web/wrtjs,observed-no-byte-estimate
+hal-api-bluetooth,1,3892,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/hal/api/bluetooth,observed-no-byte-estimate
+capi-network-vine,1,3576,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/core/api/vine,observed-no-byte-estimate
+libunwind,1,976,no_direct_import,0,0,0,0,0,0,0,0,0,0,1,0,test targeted --as-needed after constructor and closure review,platform/upstream/libunwind,observed-no-byte-estimate
