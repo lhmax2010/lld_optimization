@@ -1,0 +1,290 @@
+{
+  "libchromium-impl.so": {
+    "consumers": [],
+    "coverage": "lower bound; non-RTTI vtables with no inheriting DWARF remain unknown",
+    "dwarf_type_counts": {
+      "structure_type": 2
+    },
+    "dwarf_vtable_classes_seen": 0,
+    "export_types": {},
+    "identity": {
+      "actual_crc32": "b09d7bed",
+      "build_id": "95a8fc798be43a025096b165bea8c410b204e76e",
+      "debug_build_id": "95a8fc798be43a025096b165bea8c410b204e76e",
+      "debug_name": "libchromium-impl.so.debug",
+      "debug_sha256": "9b5ce0d0159cd8d9940826dbcea09797ff28e416a413c24d2ac416a02605700b",
+      "expected_crc32": "b09d7bed"
+    },
+    "import_groups": {
+      "ICU": 2,
+      "libstdc++/CXXABI": 13
+    },
+    "import_types": {
+      "ICU": {
+        "_ZTV": 2
+      },
+      "libstdc++/CXXABI": {
+        "_ZTI": 1,
+        "_ZTV": 12
+      },
+      "other": {}
+    },
+    "imported_base_classes_proven": 1,
+    "imported_base_evidence": [
+      {
+        "base_types": [
+          [
+            "std::basic_streambuf<char,std::char_traits<char>>",
+            "RTTI"
+          ]
+        ],
+        "derived": "tflite::support::utils::(anonymousnamespace)::membuf[clone.e2530f782794f9629db9327a55bbd2c9]",
+        "vtable_pages": 1
+      }
+    ],
+    "imported_base_vtable_pages": 1,
+    "imports": [
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTISt15basic_streambufIcSt11char_traitsIcEE",
+        "version": "GLIBCXX_3.4"
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVN10__cxxabiv117__class_type_infoE",
+        "version": "CXXABI_1.3"
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVN10__cxxabiv120__si_class_type_infoE",
+        "version": "CXXABI_1.3"
+      },
+      {
+        "group": "ICU",
+        "provider": "libicui18n.so.78.1",
+        "provider_match": "unique",
+        "symbol": "_ZTVN3icu13FieldPositionE",
+        "version": ""
+      },
+      {
+        "group": "ICU",
+        "provider": "libicuuc.so.78.1",
+        "provider_match": "unique",
+        "symbol": "_ZTVN3icu13UnicodeStringE",
+        "version": ""
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVNSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEEE",
+        "version": "GLIBCXX_3.4.21"
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEEE",
+        "version": "GLIBCXX_3.4.21"
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVNSt7__cxx1119basic_istringstreamIcSt11char_traitsIcESaIcEEE",
+        "version": "GLIBCXX_3.4.21"
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEE",
+        "version": "GLIBCXX_3.4.21"
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVSo",
+        "version": "GLIBCXX_3.4"
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVSt12future_error",
+        "version": "GLIBCXX_3.4.14"
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVSt13basic_filebufIcSt11char_traitsIcEE",
+        "version": "GLIBCXX_3.4"
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVSt14basic_ofstreamIcSt11char_traitsIcEE",
+        "version": "GLIBCXX_3.4"
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVSt15basic_streambufIcSt11char_traitsIcEE",
+        "version": "GLIBCXX_3.4"
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVSt9basic_iosIcSt11char_traitsIcEE",
+        "version": "GLIBCXX_3.4"
+      }
+    ],
+    "local_vtable_symbol_names": 37358,
+    "rtti_types_parsed": 56
+  },
+  "libnode.so": {
+    "consumers": [],
+    "coverage": "lower bound; non-RTTI vtables with no inheriting DWARF remain unknown",
+    "dwarf_type_counts": {},
+    "dwarf_vtable_classes_seen": 0,
+    "export_types": {},
+    "identity": {
+      "actual_crc32": "6969b01b",
+      "build_id": "5709bbad106f06419463ded810085d3cc9854f09",
+      "debug_build_id": "5709bbad106f06419463ded810085d3cc9854f09",
+      "debug_name": "libnode.so.debug",
+      "debug_sha256": "a9282b7f2b08dec3187d3dc4b99335b61fb9336c3f9fe79183ec178a84977a4a",
+      "expected_crc32": "6969b01b"
+    },
+    "import_groups": {},
+    "import_types": {
+      "ICU": {},
+      "libstdc++/CXXABI": {},
+      "other": {}
+    },
+    "imported_base_classes_proven": 0,
+    "imported_base_evidence": [],
+    "imported_base_vtable_pages": 0,
+    "imports": [],
+    "local_vtable_symbol_names": 548,
+    "rtti_types_parsed": 0
+  },
+  "libv8.so": {
+    "consumers": [],
+    "coverage": "lower bound; non-RTTI vtables with no inheriting DWARF remain unknown",
+    "dwarf_type_counts": {},
+    "dwarf_vtable_classes_seen": 0,
+    "export_types": {
+      "_ZTV": 191
+    },
+    "identity": {
+      "actual_crc32": "ded65cc3",
+      "build_id": "ecb44e69d1806d2283ebd2a40dcd0f99b93a413f",
+      "debug_build_id": "ecb44e69d1806d2283ebd2a40dcd0f99b93a413f",
+      "debug_name": "libv8.so.debug",
+      "debug_sha256": "d343e4d8cc73045451ae36e905a1633727ce021110dc27ecb920d9a7aee98bdc",
+      "expected_crc32": "ded65cc3"
+    },
+    "import_groups": {
+      "ICU": 4,
+      "libstdc++/CXXABI": 6
+    },
+    "import_types": {
+      "ICU": {
+        "_ZTV": 4
+      },
+      "libstdc++/CXXABI": {
+        "_ZTV": 6
+      },
+      "other": {}
+    },
+    "imported_base_classes_proven": 0,
+    "imported_base_evidence": [],
+    "imported_base_vtable_pages": 0,
+    "imports": [
+      {
+        "group": "ICU",
+        "provider": "libicui18n.so.78.1",
+        "provider_match": "unique",
+        "symbol": "_ZTVN3icu13FieldPositionE",
+        "version": ""
+      },
+      {
+        "group": "ICU",
+        "provider": "libicuuc.so.78.1",
+        "provider_match": "unique",
+        "symbol": "_ZTVN3icu13UnicodeStringE",
+        "version": ""
+      },
+      {
+        "group": "ICU",
+        "provider": "libicui18n.so.78.1",
+        "provider_match": "unique",
+        "symbol": "_ZTVN3icu6number15FormattedNumberE",
+        "version": ""
+      },
+      {
+        "group": "ICU",
+        "provider": "libicui18n.so.78.1",
+        "provider_match": "unique",
+        "symbol": "_ZTVN3icu6number20FormattedNumberRangeE",
+        "version": ""
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVNSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEEE",
+        "version": "GLIBCXX_3.4.21"
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVNSt7__cxx1119basic_istringstreamIcSt11char_traitsIcESaIcEEE",
+        "version": "GLIBCXX_3.4.21"
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEE",
+        "version": "GLIBCXX_3.4.21"
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVSt13basic_filebufIcSt11char_traitsIcEE",
+        "version": "GLIBCXX_3.4"
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVSt15basic_streambufIcSt11char_traitsIcEE",
+        "version": "GLIBCXX_3.4"
+      },
+      {
+        "group": "libstdc++/CXXABI",
+        "provider": "libstdc++.so.6.0.33",
+        "provider_match": "unique",
+        "symbol": "_ZTVSt9basic_iosIcSt11char_traitsIcEE",
+        "version": "GLIBCXX_3.4"
+      }
+    ],
+    "local_vtable_symbol_names": 2789,
+    "rtti_types_parsed": 0
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "downloads": {
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/armv7l/glibc-devel-2.40-1.8.armv7l.rpm": "3e61cac0e2ed2fca004c52d1d5d4f86f88157e1be29c4cfbcc74c8ce91ff31ea",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/armv7l/libstdc++-devel-14.2.0-1.7.armv7l.rpm": "79cfe7be40a743133824d7f1be8a22ce06843072759bda6d03a3916900ab1ccb",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/armv7l/linux-glibc-devel-6.6-1.9.armv7l.rpm": "0dde39c943a714a8111eaed3f2f5aeb7f0e983bc38de8e54d889ceb7998f98e7",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/repodata/4a8b44410bd72c4a9b133a3e0f511911ba6be4c11527ebccb5b5d2ecbd4607bd-primary.xml.gz": "4a8b44410bd72c4a9b133a3e0f511911ba6be4c11527ebccb5b5d2ecbd4607bd",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/repodata/repomd.xml": "4505fb44b6de45977aaaf6c39db6d34b0e33bf291664443666592df7d61a0227"
+  },
+  "packages": [
+    {
+      "arch": "armv7l",
+      "bytes": 570235,
+      "epoch": "0",
+      "href": "armv7l/glibc-devel-2.40-1.8.armv7l.rpm",
+      "name": "glibc-devel",
+      "sha256": "3e61cac0e2ed2fca004c52d1d5d4f86f88157e1be29c4cfbcc74c8ce91ff31ea",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/armv7l/glibc-devel-2.40-1.8.armv7l.rpm",
+      "vcs": "platform/upstream/glibc#d319f41bce39dbfc2e2c874c55216344dd337b2d",
+      "version": "2.40-1.8"
+    },
+    {
+      "arch": "armv7l",
+      "bytes": 11315911,
+      "epoch": "0",
+      "href": "armv7l/libstdc++-devel-14.2.0-1.7.armv7l.rpm",
+      "name": "libstdc++-devel",
+      "sha256": "79cfe7be40a743133824d7f1be8a22ce06843072759bda6d03a3916900ab1ccb",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/armv7l/libstdc++-devel-14.2.0-1.7.armv7l.rpm",
+      "vcs": "platform/upstream/gcc#49c5060508ce8a6ed6beca375233688a6bdd9140",
+      "version": "14.2.0-1.7"
+    },
+    {
+      "arch": "armv7l",
+      "bytes": 1382225,
+      "epoch": "0",
+      "href": "armv7l/linux-glibc-devel-6.6-1.9.armv7l.rpm",
+      "name": "linux-glibc-devel",
+      "sha256": "0dde39c943a714a8111eaed3f2f5aeb7f0e983bc38de8e54d889ceb7998f98e7",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/packages/armv7l/linux-glibc-devel-6.6-1.9.armv7l.rpm",
+      "vcs": "platform/upstream/linux-glibc-devel#975c5d4c2173c941f5bc57307a5c9dd13c571287",
+      "version": "6.6-1.9"
+    }
+  ],
+  "runtime_from_k1_image": {
+    "ld-linux.so.3": "b3965aa7c6075447c2456b0a28ed7e377239ed9686a5baac7c7cea3f2ad37f78",
+    "libc.so.6": "9f2ae4ee0d10374c7681a33b09b5a84dbfca82c3d1bc012edf81483f11202b96",
+    "libgcc_s.so.1": "904b67964d3e751b9d9213fdb0b7643bf18d5e15294a0fb50782c580610cdb25",
+    "libm.so.6": "3ed8dbce48a46dd38779d7aba07acf90404ae9a6a8ba5e6104577f357136adf1",
+    "libstdc++.so.6": "871c24ae874b77d767cffff6933886566985326e20fd787bdd9892816284ae53",
+    "libstdc++.so.6.0.33": "871c24ae874b77d767cffff6933886566985326e20fd787bdd9892816284ae53"
+  },
+  "vendor": {
+    "clang": "b8af43dd56616b3eddc5c218833cabf4281c3ebfca63c8cb3a31ad694436dca5",
+    "ld.lld": "79eae016afd1e3771b7618c9c38b347652f7c6ec6e3d46e3114b390aa3ec8754"
+  }
+}

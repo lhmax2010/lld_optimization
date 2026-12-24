@@ -1,0 +1,106 @@
+{
+  "absolute": {
+    "results": {
+      "app": {
+        "dynamic_relocations": {
+          "R_ARM_ABS32": 1,
+          "R_ARM_JUMP_SLOT": 1,
+          "R_ARM_RELATIVE": 2
+        },
+        "section": ".data.rel.ro",
+        "vtable": "_ZTV7Derived",
+        "vtable_bytes": 16,
+        "vtable_relocations": {
+          "R_ARM_ABS32": 1,
+          "R_ARM_RELATIVE": 1
+        }
+      },
+      "libbase.so": {
+        "dynamic_relocations": {
+          "R_ARM_ABS32": 2
+        },
+        "section": ".data.rel.ro",
+        "vtable": "_ZTV4Base",
+        "vtable_bytes": 16,
+        "vtable_relocations": {
+          "R_ARM_ABS32": 2
+        }
+      },
+      "libstreambuf.so": {
+        "dynamic_relocations": {
+          "R_ARM_ABS32": 18,
+          "R_ARM_GLOB_DAT": 3,
+          "R_ARM_JUMP_SLOT": 6
+        },
+        "section": ".data.rel.ro",
+        "vtable": "_ZTV6Buffer",
+        "vtable_bytes": 64,
+        "vtable_relocations": {
+          "R_ARM_ABS32": 15
+        }
+      }
+    },
+    "stages": {
+      "a-compile-base": "0",
+      "a-compile-dispatch": "0",
+      "a-compile-main": "0",
+      "a-dso": "0",
+      "a-exe": "0",
+      "a-run": "0",
+      "b-compile": "0",
+      "b-link": "0"
+    }
+  },
+  "qemu": "qemu-arm version 5.2.0",
+  "relative": {
+    "results": {
+      "app": {
+        "dynamic_relocations": {
+          "R_ARM_JUMP_SLOT": 2
+        },
+        "section": ".rodata",
+        "vtable": "_ZTV7Derived",
+        "vtable_bytes": 16,
+        "vtable_relocations": {}
+      },
+      "libbase.so": {
+        "dynamic_relocations": {
+          "R_ARM_JUMP_SLOT": 2
+        },
+        "section": ".rodata",
+        "vtable": "_ZTV4Base",
+        "vtable_bytes": 16,
+        "vtable_relocations": {}
+      },
+      "libstreambuf.so": {
+        "dynamic_relocations": {
+          "R_ARM_ABS32": 3,
+          "R_ARM_GLOB_DAT": 3,
+          "R_ARM_JUMP_SLOT": 20
+        },
+        "section": ".rodata",
+        "vtable": "_ZTV6Buffer",
+        "vtable_bytes": 64,
+        "vtable_relocations": {}
+      }
+    },
+    "stages": {
+      "a-compile-base": "0",
+      "a-compile-dispatch": "0",
+      "a-compile-main": "0",
+      "a-dso": "0",
+      "a-exe": "0",
+      "a-run": "0",
+      "b-compile": "0",
+      "b-link": "0"
+    }
+  },
+  "system_libstdcxx_boundary": {
+    "candidate_ir": "%12 = tail call ptr @llvm.load.relative.i32(ptr %11, i32 36)",
+    "candidate_rtti_ir": "@_ZTI6Buffer = constant { ptr, ptr, ptr } { ptr getelementptr inbounds (i8, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i32 8), ptr @_ZTS6Buffer, ptr @_ZTISt15basic_streambufIcSt11char_traitsIcEE }, align 4",
+    "mixed_abi_run": "NOT_TESTED",
+    "relocation": "R_ARM_ABS32",
+    "system_slot": "0x198520",
+    "target": "_ZNSt15basic_streambufIcSt11char_traitsIcEE9underflowEv@@GLIBCXX_3.4"
+  }
+}

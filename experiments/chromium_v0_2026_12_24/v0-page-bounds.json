@@ -1,0 +1,8 @@
+{
+  "A_upper_bytes": 2981888,
+  "A_upper_pages": 728,
+  "B": "INCOMPATIBLE_GLOBAL_SWITCH",
+  "total_static_pages": 1452,
+  "w1_eligible_pages": 728,
+  "with_RTTI_object_writes": 0
+}
