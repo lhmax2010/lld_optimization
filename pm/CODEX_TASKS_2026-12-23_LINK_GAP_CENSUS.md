@@ -84,3 +84,40 @@ Follow `pm/CODEX_TOKEN_RULES.md`.
 - For each default-flag gap: ELFs / packages / static recoverable bytes.
 - Top 10 candidates (package, gap, bytes).
 - Commit SHA.
+
+## PM audit — K-1 (`f8d1be7`), accepted
+
+Checked `k1-*.csv` and `k1-summary.json`, and the per-ELF `elf-evidence.csv` (2,838 rows) in LLD_Image_Check.
+
+**Gate and counts**
+- The gate passes: class counts sum to 2,838 ELFs / 634,528,708 B.
+- Coverage by count is 77.27%. By bytes, our LLD links only 327.2 MB / 634.5 MB, i.e. **51.6%**.
+- The reason table and the coverage table differ by 7,133,020 B because the groupings cross:
+  - 4 GNU-ld ELFs (8,194,036 B) have reason `unknown`;
+  - 4 `unknown`-linker ELFs (1,061,016 B) are intentional-toolchain.
+  - This is consistent, not an error.
+
+**PM finding: RELR is the dominant remaining lever**
+- No ELF in the official image has RELR: `has_relr` is False for all 2,838. Plain relative-relocation tables total **18,429,984 B**:
+  - our-LLD ELFs 7,164,632 B. Guarded RELR targets these; the matched image gave −6.78 MB.
+  - non-our-LLD ELFs 11,265,352 B, which would encode to 287,980 B as RELR.
+- Of the non-our-LLD potential, **Chromium (vendor LLD 22.0.0, 15 ELFs) alone is 7,716,964 B**. Unknown ELFs add 2,913,504 B, mainly:
+  - lightweight-web-engine 1,238,688 B;
+  - tts-engine 842,924 B;
+  - openssl3 241,620 B.
+- 296/339 unknown ELFs have an LLD-like layout without a marker. Examples are dali3-adaptor and dali3-toolkit, which I-1b showed are LLD-linked. Many "unknown" ELFs are therefore probably ours, without a marker string.
+
+**Default-flag gaps are low-yield**
+- 64 KiB alignment recovers 0 B: LLD does not pad file offsets.
+- SysV `.hash` is 48,792 B in total (≤ 6.3 KB per package).
+- The 920 no-direct-import DT_NEEDED edges are almost all transitively satisfied (913) and touch init code. They are runtime-only and their removal safety is unknown.
+- GC, sections and LDFLAGS gaps are in small libraries (dbus, zlib, sqlcipher, libphonenumber); their bytes are NOT_TESTED.
+- Do not spend A/B builds on `.hash`. One cheap A/B (dbus or zlib LDFLAGS) is optional.
+
+**Next.** Fold Chromium RELR into Chromium step 1 (offline):
+- GN args (`chromium-efl.buildlog.txt:1763`);
+- whether vendor LLD 22.0 + Tizen glibc 2.40 support DT_RELR;
+- exact per-ELF RELR bytes;
+- the dirty-page classification.
+
+A rebuild needs the intranet machine.

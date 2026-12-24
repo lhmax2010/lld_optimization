@@ -465,3 +465,13 @@ arms (pre-existing: feedback plugin missing libfeedback DT_NEEDED; 2 imports hid
 - The 1266117 Expansion Error does not reproduce locally on any of the 3 arches, and the `build.conf` is identical, so the cause is QB-side and UNKNOWN.
 - The local B-toolchain build passes `%check` 1,617/0, the second local pass.
 - Resume option, when the user wants image validation: Unified Full on Base 20261219.095110 / Ref 20261214.135307.
+
+### 2026-12-23 — K-1 accepted (`f8d1be7`)
+
+- **Coverage.** Official headed armv7l 20261214.135307 has 2,838 ELFs. Our LLD links 77.3% of them by count but only **51.6% by bytes**. Chromium alone (vendor LLD 22.0.0) is 157 MB; "unknown" ELFs are 110 MB, mostly LLD-like layouts without a marker.
+- **RELR.** No ELF in the official image uses RELR. Relative-relocation tables total 18.43 MB:
+  - 7.16 MB in our-LLD ELFs, covered by Guarded RELR;
+  - **7.72 MB recoverable in Chromium alone**;
+  - 2.91 MB in unknown ELFs (LWE 1.24 MB, tts 0.84 MB).
+- **Default-flag gaps.** These are small: 64 KiB alignment 0 B, `.hash` 48.8 KB. GC and LDFLAGS gaps are confined to small libraries and were not measured.
+- **Recommended next.** Chromium step 1 offline, now including RELR feasibility and exact bytes.
