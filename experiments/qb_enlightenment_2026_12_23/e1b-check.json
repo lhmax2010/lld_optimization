@@ -1,0 +1,26 @@
+{
+  "declared_test_counts": [
+    1617
+  ],
+  "execve_sha256": "53da7c84002a2980773f1311f2727dfc5b4b8c706746f50ef4fdfcf1a8f3fe92",
+  "fail_count": 0,
+  "failed_suites": {},
+  "failed_tests": [],
+  "first_failure_location": null,
+  "first_failure_values": [],
+  "gbs_exit": 0,
+  "install_log_extra_nvrs": [],
+  "install_log_matches_frozen_nvrs": true,
+  "install_log_missing_nvrs": [],
+  "install_log_nvr_count": 265,
+  "observed_toolchain": [
+    "clang-22.1.8-2.1",
+    "clang-accel-x86_64-armv7l-0.4-1.3",
+    "libllvm-22.1.8-2.1",
+    "llvm-22.1.8-2.1"
+  ],
+  "pass_count": 1617,
+  "ran_check": true,
+  "sha256": "b52db6870af640f87339e2bb49ebc0ec308f39598d4adf797ef831fc701da155",
+  "test_count_complete": true
+}

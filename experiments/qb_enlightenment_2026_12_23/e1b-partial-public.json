@@ -1,0 +1,73 @@
+{
+  "downloads": {
+    "b-unified": [
+      {
+        "http": "200",
+        "sha256": "28ccdd649be1568f77e343e013672587a229d185b7bb24528937ec9c994b4f13",
+        "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261222.074058/repos/standard/packages/repodata/28ccdd649be1568f77e343e013672587a229d185b7bb24528937ec9c994b4f13-build.conf.gz"
+      }
+    ],
+    "official-unified": [
+      {
+        "http": "200",
+        "sha256": "28ccdd649be1568f77e343e013672587a229d185b7bb24528937ec9c994b4f13",
+        "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/repodata/28ccdd649be1568f77e343e013672587a229d185b7bb24528937ec9c994b4f13-build.conf.gz"
+      }
+    ],
+    "partial-120505": [
+      {
+        "http": "200",
+        "sha256": "9ea8d32a2a56cc4d7c56c71a825d98f4e3e56f9da69e526dc3e523f89dff6ed1",
+        "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261223.120505/build.xml"
+      },
+      {
+        "http": "200",
+        "sha256": "6674463c4c80b1acf9321a9b8cfc4b59c647e761cdb789144ada21e44b6f2134",
+        "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261223.120505/repos/standard/packages/repodata/repomd.xml"
+      },
+      {
+        "http": "200",
+        "sha256": "28ccdd649be1568f77e343e013672587a229d185b7bb24528937ec9c994b4f13",
+        "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261223.120505/repos/standard/packages/repodata/28ccdd649be1568f77e343e013672587a229d185b7bb24528937ec9c994b4f13-build.conf.gz"
+      }
+    ]
+  },
+  "snapshots": {
+    "b-unified": {
+      "base": "tizen-base-toolchain_20261219.095110",
+      "build_xml_sha256": "dccbb4fd88811954fc0d90d668c639d2bd873738052c1591dd335251df5fda31",
+      "config_sha256": "4f9f17e1e3aa7d97b4018c7925491502882c3c1b767735e7b8bb3df1b9d4d489",
+      "config_url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261222.074058/repos/standard/packages/repodata/28ccdd649be1568f77e343e013672587a229d185b7bb24528937ec9c994b4f13-build.conf.gz",
+      "repos": {
+        "binary": "repos/standard/packages",
+        "debug": "repos/standard/debug",
+        "source": "repos/standard/source"
+      },
+      "unified": "tizen-unified-toolchain_20261222.074058"
+    },
+    "official-unified": {
+      "base": "tizen-base-toolchain_20261214.053108",
+      "build_xml_sha256": "0c29872bbc0dfc69af82947aa5958e5a94217fb050e9982a33402a864e8b6ea5",
+      "config_sha256": "4f9f17e1e3aa7d97b4018c7925491502882c3c1b767735e7b8bb3df1b9d4d489",
+      "config_url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/packages/repodata/28ccdd649be1568f77e343e013672587a229d185b7bb24528937ec9c994b4f13-build.conf.gz",
+      "repos": {
+        "binary": "repos/standard/packages",
+        "debug": "repos/standard/debug",
+        "source": "repos/standard/source"
+      },
+      "unified": "tizen-unified-toolchain_20261214.135307"
+    },
+    "partial-120505": {
+      "base": "tizen-base-toolchain_20261219.095110",
+      "build_xml_sha256": "9ea8d32a2a56cc4d7c56c71a825d98f4e3e56f9da69e526dc3e523f89dff6ed1",
+      "config_sha256": "4f9f17e1e3aa7d97b4018c7925491502882c3c1b767735e7b8bb3df1b9d4d489",
+      "config_url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261223.120505/repos/standard/packages/repodata/28ccdd649be1568f77e343e013672587a229d185b7bb24528937ec9c994b4f13-build.conf.gz",
+      "repos": {
+        "binary": "repos/standard/packages",
+        "debug": "repos/standard/debug",
+        "source": "repos/standard/source"
+      },
+      "unified": "tizen-unified-toolchain_20261223.120505"
+    }
+  }
+}

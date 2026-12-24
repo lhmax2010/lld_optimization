@@ -1,0 +1,28 @@
+[
+  {
+    "arch": "aarch64",
+    "dependencies": 265,
+    "errors": [],
+    "exit": 0,
+    "notices": [
+      "Warning: spec file parser line 132: can't expand %(...)"
+    ],
+    "repositories": [
+      "b-base",
+      "official-unified"
+    ]
+  },
+  {
+    "arch": "x86_64",
+    "dependencies": 266,
+    "errors": [],
+    "exit": 0,
+    "notices": [
+      "Warning: spec file parser line 132: can't expand %(...)"
+    ],
+    "repositories": [
+      "b-base",
+      "official-unified"
+    ]
+  }
+]
