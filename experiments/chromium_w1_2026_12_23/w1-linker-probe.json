@@ -1,0 +1,20 @@
+{
+  "archive_directory": "third_party/llvm-build/Release+Asserts",
+  "archive_stamp": "llvmorg-22-init-14273-gea10026b-2",
+  "arm_probe_executed": false,
+  "clang_version": "clang version 22.0.0git (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)",
+  "lld_version": "LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b) (compatible with GNU linkers)",
+  "ordinary_R_ARM_RELATIVE": 1,
+  "packed_RELRENT": 4,
+  "packed_RELR_bytes": 4,
+  "probe_has_glibc": false,
+  "produced_comment_matches_published_linker_marker": true,
+  "sha256": {
+    "clang": "b8af43dd56616b3eddc5c218833cabf4281c3ebfca63c8cb3a31ad694436dca5",
+    "ld.lld": "79eae016afd1e3771b7618c9c38b347652f7c6ec6e3d46e3114b390aa3ec8754",
+    "ordinary.so": "be899782065c46471faabd38a47af3b90ace8e007f5a75c849e6dc86d7c5a8cd",
+    "packed.so": "91f163090da5b9d1786049baab1206d3e9ff6a3cd1306f8c33fae968996f5ca4",
+    "pointer.o": "63bad0fd3e6f99c95954a4de9ef3be01068dea851253787a52bfc1ab686df433"
+  },
+  "status": "PASS"
+}

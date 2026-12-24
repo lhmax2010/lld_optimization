@@ -1,0 +1,308 @@
+[
+  {
+    "actual_crc32": "780d9e47",
+    "build_id": "e37c948501b7d6b90bf454374ff394e94cb8042a",
+    "comments": [
+      "GCC: (Tizen GCC 14.2.0 20240801 1.1) 14.2.0",
+      "Linker: LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)"
+    ],
+    "debug_build_id": "e37c948501b7d6b90bf454374ff394e94cb8042a",
+    "debug_name": "efl_webprocess.debug",
+    "debug_sha256": "717d83a626b601476f5191cc43762e76b3798aa2e24f9df76bbf2c8d97cdcd1f",
+    "dwarf_producer_counts": {
+      "gnu": 5,
+      "unidentified": 2
+    },
+    "elf": "efl_webprocess",
+    "elf_sha256": "0fb1eceff9deadcd38edc5be099ff751c3f250693fd49abd67d6143b970c4ced",
+    "expected_crc32": "780d9e47"
+  },
+  {
+    "actual_crc32": "79d93710",
+    "build_id": "1b6d74d86fcd441133e681f35802ffa9215e028e",
+    "comments": [
+      "GCC: (Tizen GCC 14.2.0 20240801 1.1) 14.2.0",
+      "Linker: LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)"
+    ],
+    "debug_build_id": "1b6d74d86fcd441133e681f35802ffa9215e028e",
+    "debug_name": "efl_webview_app.debug",
+    "debug_sha256": "13cc9624b2e0022c6b53720464603439deed7fb9a1871c052da8bda81c810bba",
+    "dwarf_producer_counts": {
+      "gnu": 5,
+      "unidentified": 3
+    },
+    "elf": "efl_webview_app",
+    "elf_sha256": "b4639a2e510791e9c8b0fb377972380245685ac397d485fb65dc18f6993a1698",
+    "expected_crc32": "79d93710"
+  },
+  {
+    "actual_crc32": "8a7b1fbe",
+    "build_id": "19f2668454818ac027496cd098e8fd2efebc5ba0",
+    "comments": [
+      "GCC: (Tizen GCC 14.2.0 20240801 1.1) 14.2.0",
+      "Linker: LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)"
+    ],
+    "debug_build_id": "19f2668454818ac027496cd098e8fd2efebc5ba0",
+    "debug_name": "libchromium-ewk.so.debug",
+    "debug_sha256": "55ce70926750dc9d8eb08aa3c133f1f94273b1b9a66aa8535f1d93e76badb0bc",
+    "dwarf_producer_counts": {
+      "gnu": 2,
+      "unidentified": 4
+    },
+    "elf": "libchromium-ewk.so",
+    "elf_sha256": "069ac6f3c97312afedb8273642f8b2b63564faa1ed356d6c58770d04499e017a",
+    "expected_crc32": "8a7b1fbe"
+  },
+  {
+    "actual_crc32": "b09d7bed",
+    "build_id": "95a8fc798be43a025096b165bea8c410b204e76e",
+    "comments": [
+      "rustc version 1.90.0 (1159e78c4 2025-09-14)",
+      "",
+      "GCC: (crosstool-NG UNKNOWN) 8.5.0",
+      "GCC: (Tizen GCC 14.2.0 20240801 1.1) 14.2.0",
+      "Linker: LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)"
+    ],
+    "debug_build_id": "95a8fc798be43a025096b165bea8c410b204e76e",
+    "debug_name": "libchromium-impl.so.debug",
+    "debug_sha256": "9b5ce0d0159cd8d9940826dbcea09797ff28e416a413c24d2ac416a02605700b",
+    "dwarf_producer_counts": {
+      "gnu": 11,
+      "rust": 172,
+      "unidentified": 33077,
+      "vendor_clang_22.0.0git": 49
+    },
+    "elf": "libchromium-impl.so",
+    "elf_sha256": "a9bfe6fd60e1fa695904a22fef8fa02f9e79983424f08a715098926f3563b1ad",
+    "expected_crc32": "b09d7bed"
+  },
+  {
+    "actual_crc32": "333080e9",
+    "build_id": "f2aff0d5cdee16019fcef0e618936e57bfa46761",
+    "comments": [
+      "rustc version 1.90.0 (1159e78c4 2025-09-14)",
+      "",
+      "GCC: (Tizen GCC 14.2.0 20240801 1.1) 14.2.0",
+      "Linker: LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)"
+    ],
+    "debug_build_id": "f2aff0d5cdee16019fcef0e618936e57bfa46761",
+    "debug_name": "libnode-runtime.so.debug",
+    "debug_sha256": "008ab77cfeff3c6d64263d560fcb68f800212147f7ef121a07dfb7e5472980e3",
+    "dwarf_producer_counts": {
+      "gnu": 3,
+      "rust": 6,
+      "unidentified": 152,
+      "vendor_clang_22.0.0git": 12
+    },
+    "elf": "libnode-runtime.so",
+    "elf_sha256": "d4bad36100e8095ab8dad21eaf2e86f987937dea6ea10fe9a90759a56f4f7326",
+    "expected_crc32": "333080e9"
+  },
+  {
+    "actual_crc32": "6969b01b",
+    "build_id": "5709bbad106f06419463ded810085d3cc9854f09",
+    "comments": [
+      "rustc version 1.90.0 (1159e78c4 2025-09-14)",
+      "",
+      "GCC: (crosstool-NG UNKNOWN) 8.5.0",
+      "GCC: (Tizen GCC 14.2.0 20240801 1.1) 14.2.0",
+      "Linker: LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)"
+    ],
+    "debug_build_id": "5709bbad106f06419463ded810085d3cc9854f09",
+    "debug_name": "libnode.so.debug",
+    "debug_sha256": "a9282b7f2b08dec3187d3dc4b99335b61fb9336c3f9fe79183ec178a84977a4a",
+    "dwarf_producer_counts": {
+      "gnu": 8,
+      "rust": 98,
+      "unidentified": 699,
+      "vendor_clang_22.0.0git": 12
+    },
+    "elf": "libnode.so",
+    "elf_sha256": "335b9da28dae0c3c098ea7f0a8e9d1fb2d04290522e08cb1109a49492a05673d",
+    "expected_crc32": "6969b01b"
+  },
+  {
+    "actual_crc32": "a33a7ca3",
+    "build_id": "f4a998052d06d761c9301695ae8fae45e7d4e511",
+    "comments": [
+      "GCC: (Tizen GCC 14.2.0 20240801 1.1) 14.2.0",
+      "Linker: LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)"
+    ],
+    "debug_build_id": "f4a998052d06d761c9301695ae8fae45e7d4e511",
+    "debug_name": "libsplash_screen_plugin.so.debug",
+    "debug_sha256": "9f2983a0f00d14027d24ce0a852f949315ead8615ed9bc20b7c2c89c64b729f3",
+    "dwarf_producer_counts": {
+      "gnu": 2,
+      "unidentified": 2
+    },
+    "elf": "libsplash_screen_plugin.so",
+    "elf_sha256": "553d4ee70bde2a2e6a9462772e171e7cc6fc492f0d3d41db61a28681dfe28e13",
+    "expected_crc32": "a33a7ca3"
+  },
+  {
+    "actual_crc32": "ded65cc3",
+    "build_id": "ecb44e69d1806d2283ebd2a40dcd0f99b93a413f",
+    "comments": [
+      "rustc version 1.90.0 (1159e78c4 2025-09-14)",
+      "",
+      "GCC: (crosstool-NG UNKNOWN) 8.5.0",
+      "GCC: (Tizen GCC 14.2.0 20240801 1.1) 14.2.0",
+      "Linker: LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)"
+    ],
+    "debug_build_id": "ecb44e69d1806d2283ebd2a40dcd0f99b93a413f",
+    "debug_name": "libv8.so.debug",
+    "debug_sha256": "d343e4d8cc73045451ae36e905a1633727ce021110dc27ecb920d9a7aee98bdc",
+    "dwarf_producer_counts": {
+      "gnu": 7,
+      "rust": 117,
+      "unidentified": 1039
+    },
+    "elf": "libv8.so",
+    "elf_sha256": "fd40731beda6df0a259a447bea4ec5f0136a3006deab2ab436856c400be566cc",
+    "expected_crc32": "ded65cc3"
+  },
+  {
+    "actual_crc32": "f0f3bee5",
+    "build_id": "8e686307e5b246b13f40f93199052c56c4aa5816",
+    "comments": [
+      "GCC: (Tizen GCC 14.2.0 20240801 1.1) 14.2.0",
+      "Linker: LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)"
+    ],
+    "debug_build_id": "8e686307e5b246b13f40f93199052c56c4aa5816",
+    "debug_name": "libwidget_plugin.so.debug",
+    "debug_sha256": "04bb73c2023cbe57e4df33baa96b10d8a56c4478757b4244025189ba4e2bd1ed",
+    "dwarf_producer_counts": {
+      "gnu": 2,
+      "unidentified": 2
+    },
+    "elf": "libwidget_plugin.so",
+    "elf_sha256": "cd8774386c938740bf6729c7beff7b2eef3bb13b4cc25a0da2bf81ed93896985",
+    "expected_crc32": "f0f3bee5"
+  },
+  {
+    "actual_crc32": "1fa3da5e",
+    "build_id": "82e509e57adc1474ec0100fbdab7916a1e065807",
+    "comments": [
+      "GCC: (Tizen GCC 14.2.0 20240801 1.1) 14.2.0",
+      "Linker: LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)"
+    ],
+    "debug_build_id": "82e509e57adc1474ec0100fbdab7916a1e065807",
+    "debug_name": "libwrt-service-override.so.debug",
+    "debug_sha256": "7c1855768127d5633a8f359603e2306f77fb42932579400eaf90f3357a214f44",
+    "dwarf_producer_counts": {
+      "gnu": 2,
+      "unidentified": 2
+    },
+    "elf": "libwrt-service-override.so",
+    "elf_sha256": "2ee7cdb3a85aa05e68c5358335fe05f43c3c5bcf5941b3fca8c221753a6686d3",
+    "expected_crc32": "1fa3da5e"
+  },
+  {
+    "actual_crc32": "e890ebb5",
+    "build_id": "d3e77de096b5bc6e4c112c69d903a5b218750655",
+    "comments": [
+      "GCC: (Tizen GCC 14.2.0 20240801 1.1) 14.2.0",
+      "Linker: LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)"
+    ],
+    "debug_build_id": "d3e77de096b5bc6e4c112c69d903a5b218750655",
+    "debug_name": "mini_browser.debug",
+    "debug_sha256": "14bb87084e2107d634b4924ea56445953353142eff7543643e1ff33ade67b343",
+    "dwarf_producer_counts": {
+      "gnu": 5,
+      "unidentified": 3
+    },
+    "elf": "mini_browser",
+    "elf_sha256": "bb2ba5f7d1b8fa33d848d60bef5417a8d226e7dcbd5a25fe669c68dd31c4df59",
+    "expected_crc32": "e890ebb5"
+  },
+  {
+    "actual_crc32": "86398e09",
+    "build_id": "40df18a8e6fb805757d642d1baa2ceab7066b73d",
+    "comments": [
+      "GCC: (Tizen GCC 14.2.0 20240801 1.1) 14.2.0",
+      "Linker: LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)"
+    ],
+    "debug_build_id": "40df18a8e6fb805757d642d1baa2ceab7066b73d",
+    "debug_name": "ubrowser.debug",
+    "debug_sha256": "c5ebea2cc2661783fcb572e9266ce65f1018126ffe9f357821f7e2316a9b1e98",
+    "dwarf_producer_counts": {
+      "gnu": 5,
+      "unidentified": 7
+    },
+    "elf": "ubrowser",
+    "elf_sha256": "21e643d0bac04b2fd42294d39103e5a5606c29ddfa89c595f894e7ac2f7eb472",
+    "expected_crc32": "86398e09"
+  },
+  {
+    "actual_crc32": "391e2bfe",
+    "build_id": "3b87338ccdf941a5b06766512fb4f51680947188",
+    "comments": [
+      "GCC: (Tizen GCC 14.2.0 20240801 1.1) 14.2.0",
+      "Linker: LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)"
+    ],
+    "debug_build_id": "3b87338ccdf941a5b06766512fb4f51680947188",
+    "debug_name": "wrt.debug",
+    "debug_sha256": "0b121a3d2bc74bc2ad12537802d3a69af2c601142aa68bd075e267d4c874d0a0",
+    "dwarf_producer_counts": {
+      "gnu": 5,
+      "unidentified": 2
+    },
+    "elf": "wrt",
+    "elf_sha256": "ead9b8317cb885302dc0c1e462defd6433bfab07bcb91792fc2ca9f64b24a33c",
+    "expected_crc32": "391e2bfe"
+  },
+  {
+    "actual_crc32": "94f5a60f",
+    "build_id": "ff6d778f2ac65c8bae6daf067ec5fafaf2ed94a2",
+    "comments": [
+      "GCC: (Tizen GCC 14.2.0 20240801 1.1) 14.2.0",
+      "Linker: LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)"
+    ],
+    "debug_build_id": "ff6d778f2ac65c8bae6daf067ec5fafaf2ed94a2",
+    "debug_name": "wrt-service.debug",
+    "debug_sha256": "460eba8499f15743f65db938cb718a0c1c5f20b76b6a34f536441394be061666",
+    "dwarf_producer_counts": {
+      "gnu": 5,
+      "unidentified": 3
+    },
+    "elf": "wrt-service",
+    "elf_sha256": "6b2af3616af9e7f093c612fbacf9f1e387af345f723acc8b2491e3ec6eb5535e",
+    "expected_crc32": "94f5a60f"
+  },
+  {
+    "actual_crc32": "dcece4ce",
+    "build_id": "1fc1e6efb2b597ec37a063c7a4238536556d7b2e",
+    "comments": [
+      "GCC: (Tizen GCC 14.2.0 20240801 1.1) 14.2.0",
+      "Linker: LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)"
+    ],
+    "debug_build_id": "1fc1e6efb2b597ec37a063c7a4238536556d7b2e",
+    "debug_name": "wrt-service-launcher.debug",
+    "debug_sha256": "13a7743524c379a1355f4e00bdfff2be0ded6a37fcca10df0c9ce7797568e470",
+    "dwarf_producer_counts": {
+      "gnu": 5,
+      "unidentified": 4
+    },
+    "elf": "wrt-service-launcher",
+    "elf_sha256": "f15a7a2e35cb7af36f70e068bbb7c3fd3243012b605dabac90ff2a3a1a4cfc17",
+    "expected_crc32": "dcece4ce"
+  },
+  {
+    "actual_crc32": "3810130d",
+    "build_id": "5bec65e8d7efb820a93e101118be63d73e17e7eb",
+    "comments": [
+      "GCC: (Tizen GCC 14.2.0 20240801 1.1) 14.2.0",
+      "Linker: LLD 22.0.0 (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project efe9a8c95451c9dadb5dd522802b05afd8b52d1b)"
+    ],
+    "debug_build_id": "5bec65e8d7efb820a93e101118be63d73e17e7eb",
+    "debug_name": "wv_shell_tcore.debug",
+    "debug_sha256": "a363c9828f8c3efe7b3fc283f1770f6ca73c9bb16c348fa9b83c621487fabd19",
+    "dwarf_producer_counts": {
+      "gnu": 5,
+      "unidentified": 2
+    },
+    "elf": "wv_shell_tcore",
+    "elf_sha256": "ac4a7e5171e15189f7d7546f6ca69345330a167dc18dbf1bf0e2146e7d000faa",
+    "expected_crc32": "3810130d"
+  }
+]

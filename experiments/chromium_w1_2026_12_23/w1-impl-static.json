@@ -1,0 +1,26 @@
+{
+  "bind_now": true,
+  "defined_visible_dynamic_export_record_bytes": 29360,
+  "defined_visible_dynamic_exports": 1835,
+  "dt_relr": false,
+  "dt_symbolic": false,
+  "dynsym_entries": 5263,
+  "relocation_types": {
+    "17:no_symbol": 121,
+    "17:symbol": 7,
+    "18:symbol": 7,
+    "21:symbol": 364,
+    "22:symbol": 3831,
+    "23:no_symbol": 933184,
+    "2:symbol": 12413
+  },
+  "sections": {
+    ".ARM.exidx": 5334760,
+    ".ARM.extab": 103348,
+    ".data.rel.ro": 5043664,
+    ".dynstr": 206401,
+    ".dynsym": 84208,
+    ".gnu.hash": 13284,
+    ".text": 86578112
+  }
+}

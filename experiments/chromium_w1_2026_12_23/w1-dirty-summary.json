@@ -1,0 +1,39 @@
+{
+  "dominant_pages": {
+    "function_pointer_table": 24,
+    "no_symbol": 128,
+    "other_data": 387,
+    "string_pointer_array": 169,
+    "vtable": 744
+  },
+  "outside_scope": {},
+  "pages": 1452,
+  "pages_with_relro": 1262,
+  "relocations_by_lane": {
+    "other_dynamic": {
+      "function_pointer_table": 0,
+      "no_symbol": 121,
+      "other_data": 0,
+      "string_pointer_array": 0,
+      "typeinfo": 0,
+      "vtable": 0
+    },
+    "relative": {
+      "function_pointer_table": 15977,
+      "no_symbol": 63567,
+      "other_data": 123123,
+      "string_pointer_array": 72876,
+      "typeinfo": 89,
+      "vtable": 657552
+    },
+    "symbolic": {
+      "function_pointer_table": 161,
+      "no_symbol": 4209,
+      "other_data": 24,
+      "string_pointer_array": 0,
+      "typeinfo": 57,
+      "vtable": 12171
+    }
+  },
+  "vtable_typeinfo_only": 728
+}

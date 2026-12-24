@@ -1,0 +1,61 @@
+{
+  "build_log": {
+    "sha256": "a50c9845a75afc94cab23d3b09298d88af72117e667d197754b893f3d83a0a9d",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/builddata/buildlogs/standard/armv7l/succeeded/chromium-efl.buildlog.txt"
+  },
+  "cited_source_files_sha256": {
+    "build/config/BUILDCONFIG.gn": "2bf37b2e63fa57764acca681651362a56b0f125e2a708106e434b2eec2de5138",
+    "build/config/android/BUILD.gn": "81211b86f1ef973289397b9ec4489e2f0fbb783c960ee36cb9a28cb40b730623",
+    "build/config/c++/c++.gni": "9a980073cdbb52222ce98aa07bfb7ee2dae7e9f598dd19029dbc0e72a3ac1ab4",
+    "build/config/compiler/BUILD.gn": "df6c203ef96ee1ab49ac36786bc39177e8f3ae8535fdf84cb6d2d00c1469334f",
+    "build/config/compiler/compiler.gni": "b2f736b2a46124d68a3354b6db47d82e0cf097f62be1282a7698bea90bc97666",
+    "build/config/sanitizers/sanitizers.gni": "07a7bbc2b7e304e909be3570b76c39c75c62f075aaf022288b57750b6102ca2c",
+    "build/toolchain/gcc_toolchain.gni": "8be0e1184bf69614527da30c3c9bc52a5a77f6ddc594b8ec31ea2728e93bb76b",
+    "packaging/chromium-efl.spec": "be242a306f353cba798593c575b143f064e2741c4de9e43222f09cceb15d9c75",
+    "tizen_src/build/config/tizen_features.gni": "202747b21804768083da564ce153fa3449ea2bb61fc6e24399396b88ae858ec0",
+    "tizen_src/build/gn_chromiumefl.sh": "e40fd6a82f43531db5b080801b290d2d761f80af3403213de3e040cb30066de6",
+    "tizen_src/build/toolchain/tizen/BUILD.gn": "fc3837106477fcace902c35df95b8b252d1948e9a634e278152cab4d998ffe15",
+    "tizen_src/ewk/efl_integration/BUILD.gn": "1760a6e5b9e84394ea9ed0d77ad22067e3f3120e6c7ec41fe2375ef0357bc391"
+  },
+  "debuginfo": {
+    "arch": "armv7l",
+    "bytes": 171245383,
+    "epoch": "0",
+    "href": "chromium-efl-debuginfo-1.1.144-1.armv7l.rpm",
+    "name": "chromium-efl-debuginfo",
+    "sha256": "27a8a90ab92f0b0b91363e2d0ba9074fa9844d4cf34039ca3a4eb7a8857d1242",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/chromium-efl-debuginfo-1.1.144-1.armv7l.rpm",
+    "vcs": "platform/framework/web/chromium-efl#ddd1009452ea79f932dc850582fdaa3e9980effb",
+    "version": "1.1.144-1"
+  },
+  "extracted_selected_members": 11099,
+  "image": {
+    "sha256": "7fbd235901946633417de0aa4e3f0eca3035a258ce26e61b8b2f331f3dec8382",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/images/standard/tizen-headed-armv7l/tizen-unified-toolchain_20261214.135307_tizen-headed-armv7l.tar.gz"
+  },
+  "repository_metadata": {
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/chromium-efl-debuginfo-1.1.144-1.armv7l.rpm": "27a8a90ab92f0b0b91363e2d0ba9074fa9844d4cf34039ca3a4eb7a8857d1242",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/repodata/9572e6ada4cfb0beb042c17fab1797b535b6ebcff81af4a99aba695475181ab8-primary.xml.gz": "9572e6ada4cfb0beb042c17fab1797b535b6ebcff81af4a99aba695475181ab8",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/repodata/repomd.xml": "b8758d667bb91a4f0dcf620582cd10812e9c65f9158f11b6ab62a0c57dbd091f",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/repodata/afe2facf86923e9b7ba9954d4c97147075605c41924d53e38679e4ca69131f9e-primary.xml.gz": "afe2facf86923e9b7ba9954d4c97147075605c41924d53e38679e4ca69131f9e",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/repodata/repomd.xml": "7fb0516d287bb5591aceef6acddf65b775ebbf895e4b517baf0cd9f8995b2527"
+  },
+  "source_bundles": {
+    "gn_arm": "tizen_src/buildtools/llvm-22/bin",
+    "gn_arm_binary_sha256": "NOT_TESTED",
+    "probed_x86_64": "third_party/llvm-build/Release+Asserts/bin"
+  },
+  "srpm": {
+    "arch": "src",
+    "bytes": 7369374596,
+    "epoch": "0",
+    "href": "chromium-efl-1.1.144-1.src.rpm",
+    "name": "chromium-efl",
+    "sha256": "6d838554dbc3b3f97e2b2e6f238055d331068a712ccbf64802bb9d80e20cc39a",
+    "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/chromium-efl-1.1.144-1.src.rpm",
+    "vcs": "platform/framework/web/chromium-efl#ddd1009452ea79f932dc850582fdaa3e9980effb",
+    "version": "1.1.144-1"
+  },
+  "srpm_saved_to_disk": false,
+  "srpm_stream_sha256": "6d838554dbc3b3f97e2b2e6f238055d331068a712ccbf64802bb9d80e20cc39a"
+}
