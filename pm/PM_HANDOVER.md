@@ -449,3 +449,13 @@ arms (pre-existing: feedback plugin missing libfeedback DT_NEEDED; 2 imports hid
 - Debug coverage of the Nov pair is only 8/855 changed ELFs; I-4 needs a planned debuginfo download (30 GiB+).
 - Linker identity for the Nov Bases is BLOCKED (404). The smoke check on Base 20261214.053108 passes.
 - Blocker for I-4: both QB images. Arm A is not built. Arm B is waiting on the enlightenment rebuild (Partial, Base 20261219.095110 + Unified ref 20261214.135307, enlightenment@f0718da8).
+
+### 2026-12-23 — User: stop spending time on ICF QB; return to LLVM/LLD optimization
+
+- ICF QB image validation is **parked**. E-1b (`9c05714`) is not to be sent. The ICF v2 stack stays in sandbox `lld-qb-icf` = `ad5c49d7`. Package-level evidence (dali3 −219,616 B, 0 wrong merges) and the image tool (I-4a) are kept for later.
+- PM presented the full results summary and the remaining directions to the user. Recommended next (offline first):
+  1. Link-flag gap census: ELFs not linked by our LLD, packages that override the default LDFLAGS, 64 KiB `p_align` padding.
+  2. Chromium/WebEngine step 1 (GN args + dirty-page classification).
+  3. ARM-mode → Thumb-2 census (asm vs compiled).
+
+  Device window and Kernel DCE stay on the list, pending a board or an intranet machine. Awaiting the user's choice.
