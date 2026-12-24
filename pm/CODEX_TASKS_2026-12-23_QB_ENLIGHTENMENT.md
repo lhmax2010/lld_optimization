@@ -91,3 +91,12 @@ Steps:
 Rules: as E-1. Output `experiments/qb_enlightenment_2026_12_23/e1b-*`. One commit, push to research main. Final report ≤ 6 lines.
 
 Report back: expansion reproduced yes/no (arches); error line(s); cause; local `%check` counts if built; recommended QB settings (a/b with field values); commit SHA.
+
+## PM audit — E-1b (`cc203da`), accepted; line parked
+
+Verified the `e1b-check.json`, `e1b-other-arches.json`, `e1b-partial-public.json` and `e1b-preflight.json` files.
+
+- **Expansion.** Local expansion of the 1266117 combination succeeds: armv7l 265, aarch64 265, x86_64 266 dependencies, with 0 errors. The `build.conf` is byte-identical across 120505, 1214 and 1222 (`28ccdd64…`). The QB Partial expansion error is not reproducible from public repos, and its cause is UNKNOWN (QB-side).
+- **armv7l build.** It built with the B toolchain (llvm/clang `22.1.8-2.1`, accel `0.4-1.3`) on official Unified deps. The installed set matches the frozen 265 NVRs. `%check` 1,617 pass / 0 fail.
+- **Tally.** Local builds with the arm B toolchain pass 2/2 (E-1 with B deps, E-1b with official deps). The single QB failure (1 primary failure + 46 cascade) stays unexplained, with no evidence that ICF is involved.
+- **Status.** Parked per user (12-23). When image validation resumes, use (b): Unified Full on Base `20261219.095110`, Ref `20261214.135307`, keeping enlightenment `f0718da8`.

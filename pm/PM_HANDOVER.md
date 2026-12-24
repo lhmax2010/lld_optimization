@@ -459,3 +459,9 @@ arms (pre-existing: feedback plugin missing libfeedback DT_NEEDED; 2 imports hid
   3. ARM-mode → Thumb-2 census (asm vs compiled).
 
   Device window and Kernel DCE stay on the list, pending a board or an intranet machine. Awaiting the user's choice.
+
+### 2026-12-23 — E-1b accepted (`cc203da`); ICF QB line parked
+
+- The 1266117 Expansion Error does not reproduce locally on any of the 3 arches, and the `build.conf` is identical, so the cause is QB-side and UNKNOWN.
+- The local B-toolchain build passes `%check` 1,617/0, the second local pass.
+- Resume option, when the user wants image validation: Unified Full on Base 20261219.095110 / Ref 20261214.135307.
