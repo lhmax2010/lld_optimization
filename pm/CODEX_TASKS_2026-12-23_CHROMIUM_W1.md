@@ -82,3 +82,33 @@ Follow `pm/CODEX_TOKEN_RULES.md`.
 - Relocated pages vs G0 1,452, with the share per class and the vtable-only page bound.
 - The 3 most promising off-levers, with bytes.
 - Commit SHA.
+
+---
+
+## PM audit — W-1 (`d72ecce`), 2026-12-24: ACCEPTED
+
+**Checks against raw data**
+- `w1-relr.csv`: the potential bytes over 15 ELFs sum to **7,716,964 B**, the same as K-1. The SHA of libchromium-impl is `a9bfe6fd…`, the same as the frozen 12-04/12-14 ELF.
+- `w1-impl-static.json` relocation counts: `R_ARM_RELATIVE` (23) has 933,184 entries, matching the RELATIVE lane total in `w1-dirty-summary.json`. The symbolic types 2/17/18/21/22 total 16,622 entries, matching the symbolic lane. Adding 121 TLS entries gives 949,927 writes, matching the report.
+- `w1-pages.csv` has 1,452 rows. The dominant classes sum to 744+24+169+387+128 = 1,452, and 728 pages have `vtable_typeinfo_only=True`.
+- `w1-linker-probe.json` is PASS. The x86-64 host copy at `llvmorg-22-init-14273` reports `efe9a8c954`, and a minimal ARM link with `-z pack-relative-relocs` gives `DT_RELR`/`RELRENT=4`.
+- Source check: `build/config/compiler/BUILD.gn:1230-1237` (`thinlto_optimize_default`) sets `--lto-O0` for every target. `tizen_src` never switches to `thinlto_optimize_max`, so the ThinLTO link step does **no IR optimization**. The opt level used at compile time is separate.
+
+**PM interpretation (important for planning)**
+- **RELR does not reduce Private Dirty.** The writable LOADs of libchromium-impl have 1,266 RELRO pages plus 191 file-backed RW pages, 1,457 in total. 1,452 of them receive relocation writes. G0's 1,452 dirty pages are therefore "every relocated page", almost by construction. RELR keeps the same writes. Its gains are:
+  - a smaller file (−7.28 MB `.rel.dyn`);
+  - fewer clean pages of `.rel.dyn` read at load, which saves clean PSS shared by all Chromium processes;
+  - less relocation work at load.
+- **The real Private Dirty lever is fewer relocated pointers.**
+  - Relative vtables have an upper bound of 728 pages = 2.98 MB per process. They need full C++ ABI closure and the vendor clang.
+  - "Other data" (387 pages) and string-pointer arrays (169 pages) are only reachable by source changes or by `-fPIC` data layout. That is not a linker lever.
+- Residuals, not blocking:
+  - the SHA of the ARM-side `tizen_src/buildtools/llvm-22` binaries was not checked;
+  - WPD and `--lto-O0` size effects are NOT_TESTED.
+
+**Next.** Everything left needs an intranet Chromium rebuild (the user decides):
+- (R) a single-variable RELR build: one ldflag at `tizen_src/ewk/efl_integration/BUILD.gn:222-226`;
+- (V) relative vtables, a full rebuild with ABI closure;
+- then a device PSS/Private Dirty check of both against G0.
+
+No further offline Chromium work is planned.

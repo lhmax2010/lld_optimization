@@ -475,3 +475,11 @@ arms (pre-existing: feedback plugin missing libfeedback DT_NEEDED; 2 imports hid
   - 2.91 MB in unknown ELFs (LWE 1.24 MB, tts 0.84 MB).
 - **Default-flag gaps.** These are small: 64 KiB alignment 0 B, `.hash` 48.8 KB. GC and LDFLAGS gaps are confined to small libraries and were not measured.
 - **Recommended next.** Chromium step 1 offline, now including RELR feasibility and exact bytes.
+
+### 2026-12-24 — W-1 accepted (`d72ecce`)
+
+- **Linker origin.** Chromium is linked by a prebuilt vendor Clang/LLD 22.0.0 `efe9a8c954` shipped inside the SRPM: `tizen_src/buildtools/llvm-22/bin`, selected by `tizen_features.gni:44-49`. The system llvm 22.1.8 does not take part. This is why our LLD patches never reach Chromium.
+- **RELR.** It is off because the GN enables it only for ChromeOS/Android. The vendor LLD supports `-z pack-relative-relocs`. Savings: libchromium-impl −7,277,208 B, v8 −225,332 B, node −199,756 B; the 15-ELF total is 7.72 MB. The fix is one ldflag, which needs an intranet rebuild.
+- **Dirty pages.** All 1,452 relocated pages = G0's 1,452 measured Private Dirty pages. RELR does not cut dirty pages, only file size, clean PSS and load work. vtables dominate 744 pages (51%). The relative-vtable upper bound is 728 pages = 2.98 MB per process.
+- **Other levers.** ThinLTO link step is `--lto-O0` (Chromium default); ICF, gc-sections and hidden visibility are already on; unwind tables are 5.33 MB exidx, kept on purpose.
+- **Next.** Rebuilding Chromium on the intranet machine is the user's call: RELR first (single variable), then relative vtables, then a device check against G0.
