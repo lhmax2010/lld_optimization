@@ -86,3 +86,37 @@ K-1 left 339 of 2,838 ELFs in the official headed armv7l image 20261214.135307 w
   - the HQ report, weekly report, matrix or research summaries.
 - Report a FAIL as FAIL.
 - One commit, then push.
+
+---
+
+## PM audit — U-1 (`1cbfeec`), 2026-12-24: ACCEPTED (PARTIAL is honest: 14 still-unknown)
+
+**Checks against raw data** (local `LLD_Image_Check/results/2026-12-24-unknown-linker/elf-evidence.csv`)
+- The CSV has 339 rows. The class sums match the report exactly:
+  - ours 289 / 44,122,756 / 1,969,456;
+  - GNU-ld 6 / 5,248,592 / 2,084;
+  - prebuilt 29 / 30,750,856 / 902,928;
+  - other-LLD 1 / 191,744 / 24 (`libchromium-ewk.so`, the vendor LLD);
+  - unknown 14 / 22,925,388 / 28,512.
+  - Totals: 103,239,336 B ELF and 2,903,004 B RELR.
+- The `guarded_relr` column has three values:
+  - `STATIC_CANDIDATE`: 128 ELFs, 1,807,444 B;
+  - `EXCLUDED_NOT_ARM32LE_SHARED`: 161 ELFs, 162,012 B. These are our-LLD executables, mostly util-linux; the guard is DSO-only.
+  - `OUTSIDE_CONFIRMED_LLD`: 50 ELFs, 933,548 B.
+  - They sum to 2,903,004 B.
+- Coverage: (2,193+289)/2,838 = 87.46% by count. By bytes, 327.2+44.1 MB out of 634.5 MB = 58.52%.
+- Match method: 14 by build-id and 275 by `.gnu_debuglink` name+CRC32 against the same version/VCS. The CRC covers the whole `.debug` file, so this is a strong match. 281 of 289 have an explicit linker marker; the other 8 have log proof (PAM meson, nnfw G-4 trace).
+- Reconciliation: the correct number is 2,903,004 B. K-1's 2,913,504 B came from the `reason=unknown` grouping: +12,584 B nntrainer, −2,084 B GCC. K-1 files are not edited; the K-1 audit text stays as a historical note.
+
+**PM interpretation**
+- **The coverage of our LLD is higher than K-1 said: 87.5% of ELFs.** By bytes it is 58.5%, because Chromium alone (157 MB, vendor LLD) holds most of the rest.
+- **The 1.81 MB of Guarded RELR candidates in this set is an accounting correction, not a new saving.** LWE is 1.24 MB of it. These ELFs are linked by our LLD, so a Guarded-RELR image built with our toolchain already included them; the earlier −6.78 MB matched image result most likely contains them. Confirm only if that image's per-ELF table is needed.
+- **What stays out of our reach:**
+  - the TTS prebuilt vendor blob, 842,924 B (owner relink with RELR);
+  - Chromium, 7.72 MB (one-ldflag rebuild, intranet);
+  - our-LLD executables, 162,012 B. The guard is DSO-only and PIE RELR would be a small extension; not worth a task now.
+
+**Next.** No more offline census needed for RELR. The remaining RELR items are an owner/intranet action list:
+- Chromium ldflag;
+- TTS blob;
+- optional PIE extension.

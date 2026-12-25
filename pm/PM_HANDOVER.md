@@ -491,3 +491,18 @@ arms (pre-existing: feedback plugin missing libfeedback DT_NEEDED; 2 imports hid
 - **Bound and costs.** The bound stays at 728 pages, 2.98 MB per process. The costs (libc++, bundled ICU and `icudtl.dat`, plus PLT/GOT at DSO edges) are NOT_TESTED.
 - **PM decision.** This is an owner proposal, not LLVM/LLD project work. The Chromium item in our scope is the RELR one-ldflag rebuild (intranet, user decides).
 - **Next.** Codex runs U-1: attribute the unknown-linker ELFs.
+
+### 2026-12-24 — U-1 accepted (`1cbfeec`)
+
+- **Coverage.** Of K-1's 339 unknown-linker ELFs, 289 are ours (debuginfo marker or log proof). Our LLD now covers **87.46% of ELFs** (was 77.3%) and **58.52% of bytes** (was 51.6%).
+- **The rest of the 339:**
+  - 29 prebuilt blobs: tts/stt/vc engines, 0.90 MB RELR;
+  - 6 GNU-ld;
+  - 1 vendor LLD (`libchromium-ewk.so`);
+  - 14 still unknown, 28.5 KB RELR.
+- **RELR split.**
+  - 1.81 MB is Guarded-RELR candidates (LWE 1.24 MB). This is most likely already inside the earlier −6.78 MB image result, so it is an accounting correction.
+  - 0.16 MB is our-LLD executables (the guard is DSO-only).
+  - 0.91 MB needs other owners, TTS 0.84 MB.
+- **Reconciliation.** 2,903,004 B is the right total; K-1's 2,913,504 B came from a different grouping.
+- **Next.** RELR census work is done. Remaining actions are owner/intranet: Chromium ldflag (7.72 MB), TTS blob relink (0.84 MB).
