@@ -90,3 +90,33 @@ Before anyone spends an intranet Chromium rebuild, find out three things for Tiz
   - the HQ report, weekly report, matrix or research summaries.
 - Report a FAIL as FAIL.
 - One commit, then push.
+
+---
+
+## PM audit — V-0 (`339210b`), 2026-12-24: ACCEPTED, with cost residuals
+
+**Checks against raw data**
+- `v0-page-bounds.json`: A gives 728 pages / 2,981,888 B, the same as W-1 (`w1-pages.csv` has 728 pages with `vtable_typeinfo_only=True` and 0 typeinfo-dominant pages). B is `INCOMPATIBLE_GLOBAL_SWITCH`.
+- `v0-probe-summary.json`: every stage returns 0 and qemu-arm 5.2 ran.
+  - (a) The vtables move from `.data.rel.ro` to `.rodata` and their relocations go to 0 in app and libbase.
+  - (b) The `libstreambuf.so` vtable relocations go 15→0, but `R_ARM_JUMP_SLOT` goes **6→20**. A relative slot that points at a function in another DSO needs a PLT stub, and that adds a writable GOT entry.
+  - This matters little inside libchromium-impl (hidden visibility, most virtuals local), but it means the bound is not free.
+- The main ABI break is shown concretely, not just inferred: `sgetc()` reads `underflow` as `load.relative(vptr, 36)`, while the system libstdc++ slot `0x198520` holds an `R_ARM_ABS32` absolute address.
+
+**Residuals (not blocking)**
+- The added bytes for libc++ (static), bundled ICU code and `icudtl.dat` are NOT_TESTED. W-1 did not extract `third_party/icu/common/icudtl.dat`.
+- The external-derived class count (1 class, `membuf`, 1 page) is a lower bound: `symbol_level=1` debuginfo has almost no type DIEs.
+
+**PM verdict**
+- Relative vtables are **not a linker lever**. They are a C++ runtime ABI switch for the whole Chromium package:
+  - custom libc++ (static);
+  - bundled ICU plus a data file instead of the system ICU;
+  - Node/V8 split disabled or moved to the same ABI.
+- Net value is unknown. The gain is at most 2.98 MB Private Dirty per process. Against it:
+  - the bundled ICU stops sharing pages with the system ICU that other Tizen processes have mapped;
+  - the libc++ copy adds code;
+  - PLT/GOT writes appear at DSO edges.
+- **Recommendation:** hand it to the Chromium owner as a proposal, with the V-0 evidence and the GN arg set. Do not plan it as LLVM/LLD project work.
+- The project's Chromium item stays the single-variable RELR rebuild: one ldflag, −7.28 MB file size, a clean-page and load gain, no ABI change.
+
+**Next for Codex (LLVM/LLD line):** U-1. Attribute the K-1 "unknown linker" ELFs (339 ELFs; 2.91 MB of RELR potential, LWE/tts/openssl3) to fix the true Guarded RELR coverage. Offline.

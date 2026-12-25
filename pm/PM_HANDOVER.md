@@ -483,3 +483,11 @@ arms (pre-existing: feedback plugin missing libfeedback DT_NEEDED; 2 imports hid
 - **Dirty pages.** All 1,452 relocated pages = G0's 1,452 measured Private Dirty pages. RELR does not cut dirty pages, only file size, clean PSS and load work. vtables dominate 744 pages (51%). The relative-vtable upper bound is 728 pages = 2.98 MB per process.
 - **Other levers.** ThinLTO link step is `--lto-O0` (Chromium default); ICF, gc-sections and hidden visibility are already on; unwind tables are 5.33 MB exidx, kept on purpose.
 - **Next.** Rebuilding Chromium on the intranet machine is the user's call: RELR first (single variable), then relative vtables, then a device check against G0.
+
+### 2026-12-24 — V-0 accepted (`339210b`)
+
+- **Relative vtables on Tizen ARM32 are possible only as a whole-package C++ ABI switch.** The GN set is `use_relative_vtables_abi=true use_custom_libcxx=true use_system_icu=false icu_use_data_file=true`, with no component build and no CFI. Node/V8 must also move to the same ABI.
+- **Keeping the system libstdc++ and ICU is incompatible.** The ARM32 probe showed relative slots read as offsets where libstdc++ stores absolute pointers.
+- **Bound and costs.** The bound stays at 728 pages, 2.98 MB per process. The costs (libc++, bundled ICU and `icudtl.dat`, plus PLT/GOT at DSO edges) are NOT_TESTED.
+- **PM decision.** This is an owner proposal, not LLVM/LLD project work. The Chromium item in our scope is the RELR one-ldflag rebuild (intranet, user decides).
+- **Next.** Codex runs U-1: attribute the unknown-linker ELFs.
