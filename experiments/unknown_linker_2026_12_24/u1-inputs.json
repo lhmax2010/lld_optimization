@@ -1,0 +1,657 @@
+{
+  "debuginfo": [
+    {
+      "bytes": 45073,
+      "matched": 3,
+      "sha256": "0ee3b0caf41a26e8b4624e9951c2ceee7527d7f92cb4389f31612eadaef0442d",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/acl-debuginfo-2.3.2-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 1414493,
+      "matched": 1,
+      "sha256": "0f00f22a43d2973da2e697ecd5cccae0b8a043063d0b43a6f01349692e39d1fe",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/sqlite-debuginfo-3.51.0-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 144841,
+      "matched": 2,
+      "sha256": "177ab6134c46b7989eef96e869b0d967446761e9ed19ad32903efcc334a34242",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libreadline-debuginfo-5.2-1.8.armv7l.rpm"
+    },
+    {
+      "bytes": 7253388,
+      "matched": 1,
+      "sha256": "1a024d04c04e631bb3f59531e3b490e8ed96b2134814e4dd943037ce16b47e82",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/dali3-toolkit-debuginfo-3.0.0-1.armv7l.rpm"
+    },
+    {
+      "bytes": 47497,
+      "matched": 1,
+      "sha256": "1a82358baf72ad445cdb5ae59aebbcf51f2fc76f37485fe0d8d3cc8d067ac735",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libpopt-debuginfo-1.16-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 195581,
+      "matched": 1,
+      "sha256": "1b13b6c68ba0472da7c882bfd66d37e353f19027d2ca117bcf362c972fe74059",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libblkid-debuginfo-2.41.2-1.6.armv7l.rpm"
+    },
+    {
+      "bytes": 30247116,
+      "matched": 8,
+      "sha256": "1b51671076e1f486a244cfb000c39eb09ab1546ca39ad98ffa69863673f8f3f5",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/lightweight-web-engine-profile_common-debuginfo-1.6.0-1.armv7l.rpm"
+    },
+    {
+      "bytes": 541556,
+      "matched": 1,
+      "sha256": "1e6ddbe77c81544aecf7f8feaf36e3bee3208449fff38460fdae1fa5410a743b",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/coreclr-dbgshim-debuginfo-10.0.10-0.armv7l.rpm"
+    },
+    {
+      "bytes": 27105,
+      "matched": 5,
+      "sha256": "1f67a801ac93c7758043a9297d60fb7625fa8ec040a5c1e6320b8c0cd257e650",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/smack-debuginfo-1.3.1-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 20193,
+      "matched": 1,
+      "sha256": "227dc0fb6c0819e03ce5119399b716f31842c1e553a10bd01356ff0c20d7d5f8",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libattr-debuginfo-2.5.1-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 359535,
+      "matched": 1,
+      "sha256": "27275f8dc25923be4f55239415f7c655fdd59269d5ff026078e5af59ba441649",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libgomp-debuginfo-14.2.0-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 207361,
+      "matched": 1,
+      "sha256": "27648de701d80aa7c7015bce276795b044d459a33172da17dfb7008ddb9d6cd4",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libfdisk-debuginfo-2.41.2-1.6.armv7l.rpm"
+    },
+    {
+      "bytes": 171245383,
+      "matched": 1,
+      "sha256": "27a8a90ab92f0b0b91363e2d0ba9074fa9844d4cf34039ca3a4eb7a8857d1242",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/chromium-efl-debuginfo-1.1.144-1.armv7l.rpm"
+    },
+    {
+      "bytes": 34701,
+      "matched": 1,
+      "sha256": "29cd3cc14dfecaa2093cc4c6c32b96811fcd658f41e2cbf65ac23cd0391ad366",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libltdl-debuginfo-2.5.4-1.8.armv7l.rpm"
+    },
+    {
+      "bytes": 4076346,
+      "matched": 1,
+      "sha256": "2bf743540c3bcac3647c6d1e40e0704cbbc4276a5f493458b81f2e8f87136f28",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/libopenblas_pthreads0-debuginfo-0.3.21-1.armv7l.rpm"
+    },
+    {
+      "bytes": 1611648,
+      "matched": 2,
+      "sha256": "2ca5257aaa90495d296eadc36d407e1d214af9d27fee2b24cf6397571ea4ec25",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/coreclr-diagnostics-debuginfo-10.0.10-0.armv7l.rpm"
+    },
+    {
+      "bytes": 3163009,
+      "matched": 6,
+      "sha256": "31f8026759c79e4307a99c5260a400bcedaeab7dd8d84057a4eba4a9f18e75f2",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libopenssl3-debuginfo-3.5.9-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 444369,
+      "matched": 1,
+      "sha256": "38f499efc7e3073930271d8c2bbaa5718031a81493a7554ac2ba36a502d53173",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/openssl3-debuginfo-3.5.9-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 145085,
+      "matched": 1,
+      "sha256": "3b033056a16bfedc03bd52d1a7e78320741960d0709483b93b5b22b5a5fed75b",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libelf-debuginfo-0.189-1.8.armv7l.rpm"
+    },
+    {
+      "bytes": 1217289,
+      "matched": 1,
+      "sha256": "3e8124d43ab8635d187949fc83d3184c3a855fb2d81353cd09a47af328bea6d4",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libsqlite-debuginfo-3.51.0-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 28956740,
+      "matched": 1,
+      "sha256": "3f66db8e52d469901a52ea57bda6984f8a06304a3dfe7b184c8a6eb7855f728b",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/opencv-debuginfo-4.7.0-8.armv7l.rpm"
+    },
+    {
+      "bytes": 13224,
+      "matched": 1,
+      "sha256": "401fd1166b730082c3a9c42c35ce7d8fccea0ab1d208fb7b5e3067f0f9e2c42e",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/mdnsresponder-debuginfo-1556.80.2-0.armv7l.rpm"
+    },
+    {
+      "bytes": 227869,
+      "matched": 3,
+      "sha256": "45a25fee3404309ec288888cb76f5eaa115eb978a4aef687cb0c7a0b87e81efe",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/nspr-debuginfo-4.36-1.1.armv7l.rpm"
+    },
+    {
+      "bytes": 156395,
+      "matched": 1,
+      "sha256": "4718ab323f55797f4e903f8401410045440c9ba75b442d4b49f7a1cbfd464e6f",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libgcc-debuginfo-14.2.0-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 21505,
+      "matched": 2,
+      "sha256": "48ad3f9df865f73337a0d182dd2bfec51bcf15b4ef946bb5b4226ae7b4cf66fe",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/liblastlog2-debuginfo-2.41.2-1.6.armv7l.rpm"
+    },
+    {
+      "bytes": 745077,
+      "matched": 14,
+      "sha256": "49f9c661586d949aacf65d155d9a79b2c3cc49929189f86b74930767015a83fe",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libncurses6-debuginfo-6.6-1.8.armv7l.rpm"
+    },
+    {
+      "bytes": 70181,
+      "matched": 1,
+      "sha256": "4b7112ec909cc9beb6c5a379092e5a93cc6dd174fbd7a4857542d8156b4ef55e",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/sed-debuginfo-4.1c-6.8.armv7l.rpm"
+    },
+    {
+      "bytes": 213577,
+      "matched": 1,
+      "sha256": "4f361a2aad3f05d161e42226ae8cb0ccf04ac69610c47604242673563d1d62c7",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libmount-debuginfo-2.41.2-1.6.armv7l.rpm"
+    },
+    {
+      "bytes": 94841,
+      "matched": 1,
+      "sha256": "520052936e2deb8e8692fcaecf5982eb88669e9915c6ed41d8a252f41f4d5afe",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libexpat-debuginfo-2.7.3-1.8.armv7l.rpm"
+    },
+    {
+      "bytes": 31409,
+      "matched": 1,
+      "sha256": "62a01c47e3464dee84583c06e9693b5d0859fbf7d639e010af910d6f8d45b8a2",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libuuid-debuginfo-2.41.2-1.6.armv7l.rpm"
+    },
+    {
+      "bytes": 703124,
+      "matched": 1,
+      "sha256": "6fc6fdacbab8053cf7691aa078ebbd860121a9b7a688aa2925ecaff4caba2d5c",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/openvpn-debuginfo-2.5.11-0.armv7l.rpm"
+    },
+    {
+      "bytes": 1773853,
+      "matched": 119,
+      "sha256": "74aec2e3d065c52711927cda600b586ef2f9f49c367b1eb24c96ac8c10cbb8af",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/util-linux-debuginfo-2.41.2-1.6.armv7l.rpm"
+    },
+    {
+      "bytes": 32621,
+      "matched": 1,
+      "sha256": "7537fedf8a5e213f773d73d1a4a72d85fbc632b975b0ec87ddc6c32d2a66a3d1",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libsmack-debuginfo-1.3.1-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 36437,
+      "matched": 4,
+      "sha256": "78db669bd6ab21e42eeeb267ceae8a3a9edd17834e14de2ee067265d01f0b9d4",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libcap-tools-debuginfo-2.78-1.8.armv7l.rpm"
+    },
+    {
+      "bytes": 263913,
+      "matched": 0,
+      "sha256": "7a130d3d069c6cfcf1245478ec37ac4441e3274262adc44e17209db6134824d0",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/pkg-config-debuginfo-0.29.2-1.8.armv7l.rpm"
+    },
+    {
+      "bytes": 565796,
+      "matched": 4,
+      "sha256": "7d277b6ceec0c1c94d3fb9df9c819ceea7b8306448fc58ec8a12670869b5c738",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/coregl-debuginfo-0.4.0-0.armv7l.rpm"
+    },
+    {
+      "bytes": 118104,
+      "matched": 1,
+      "sha256": "7dfa0999abc29a0e58965cb357a97c9c23045c05b3bcc9ca59d308fd5d71adce",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/asp-manager-debuginfo-0.0.36-1.armv7l.rpm"
+    },
+    {
+      "bytes": 54341,
+      "matched": 1,
+      "sha256": "7ffa8aa1d267ebe3529761fff411e5c0d1accdc58a023018f40acbbac6c59964",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/gzip-debuginfo-1.3.12-3.7.armv7l.rpm"
+    },
+    {
+      "bytes": 858315,
+      "matched": 1,
+      "sha256": "89aa2a7f5abd290866fa7a70ff71e72765061c1b3719331428d65799efca7601",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libgfortran-debuginfo-14.2.0-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 2096676,
+      "matched": 1,
+      "sha256": "8f2c7d7b780872d349ca12ea4293c4368318cdfce62ff832f2bb1c069d9f2406",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/ise-engine-glm-debuginfo-1.0.18-1.armv7l.rpm"
+    },
+    {
+      "bytes": 127461,
+      "matched": 1,
+      "sha256": "937b685720374be2fcd3c149f0e715e2dfbe090e9c9e2889648130d97b0af428",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libmagic-debuginfo-5.46-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 35584,
+      "matched": 2,
+      "sha256": "962a4161d0054a54c2e3bc6a616be44e3a81a88f93ad4c7b7c30d9a53935cefe",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/libwebappenc-debuginfo-0.1.1-1.armv7l.rpm"
+    },
+    {
+      "bytes": 94576,
+      "matched": 1,
+      "sha256": "968c8dd991834f83cfae78c0447a6dce4c5c9e0f45ea4e99363ef4eb6c3ca509",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/stc-iptables-debuginfo-0.0.26-0.armv7l.rpm"
+    },
+    {
+      "bytes": 33179,
+      "matched": 1,
+      "sha256": "96eb2f0f44d2d8b63a38d35648ec158d0b0815c08471043cd770b2199aff01e4",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libatomic-debuginfo-14.2.0-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 8491924,
+      "matched": 1,
+      "sha256": "9bbfec32bfe3de40d7b4f5dfac9ccc4f254b3a65425f1d5fbc90f05cb6635980",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/dali3-adaptor-debuginfo-3.0.0-1.armv7l.rpm"
+    },
+    {
+      "bytes": 116168,
+      "matched": 1,
+      "sha256": "9d266593b1b8c3629c98736f69943be6019f6f75aefaa8446d2837941ee36294",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/capi-network-stc-debuginfo-0.0.43-1.armv7l.rpm"
+    },
+    {
+      "bytes": 143041,
+      "matched": 1,
+      "sha256": "a4e0181d3c8fa62e3c77adf4dc55a654753231578ca03bf67a274ed808a84b6a",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/liblua-debuginfo-5.1.5-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 135333,
+      "matched": 24,
+      "sha256": "a64eca9cfaec0efa89990f9d528f07e228108cb81600a69d8c07d131dfee9e57",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/pam-modules-extra-debuginfo-1.7.2-1.6.armv7l.rpm"
+    },
+    {
+      "bytes": 666181,
+      "matched": 13,
+      "sha256": "a8fa9d9bc28b1b4a76431a96ce68ea3c80a66a9ef915cbbbfbf217578d0b7fb7",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/e2fsprogs-debuginfo-1.46.0-1.8.armv7l.rpm"
+    },
+    {
+      "bytes": 103186,
+      "matched": 1,
+      "sha256": "a9cd2918f295c850c7567c74636d60f637a2ad2a8aadf80922ab576fce4d45a0",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/yaca-debuginfo-0.0.6-0.armv7l.rpm"
+    },
+    {
+      "bytes": 38453,
+      "matched": 1,
+      "sha256": "aa04ffe38a9cd02e9715b518b533432edbe99603e5d7fe36bdd691b9fc670e5e",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libacl-debuginfo-2.3.2-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 42953,
+      "matched": 1,
+      "sha256": "ad13e058461710accc6d890308993fe40b1cf09acb8e034ada0fdbb26d76e116",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libffi-debuginfo-3.4.7-1.8.armv7l.rpm"
+    },
+    {
+      "bytes": 318529,
+      "matched": 2,
+      "sha256": "b03293843191682a21fc6cf002c562df902ba81d03aece79c3704aaeb2d89a84",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libext2fs-debuginfo-1.46.0-1.8.armv7l.rpm"
+    },
+    {
+      "bytes": 448320,
+      "matched": 2,
+      "sha256": "be8e6ef4a674802da3a3d16ae60ffc3d99a16208416e8a79e31f7128e5690f88",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/libtbb-debuginfo-2019U3-0.armv7l.rpm"
+    },
+    {
+      "bytes": 174693,
+      "matched": 20,
+      "sha256": "bf263a00da9da57167cd94e44301c2251dfd92dc2f9c02e22e1fefc2114e45e6",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/pam-debuginfo-1.7.2-1.6.armv7l.rpm"
+    },
+    {
+      "bytes": 48529,
+      "matched": 1,
+      "sha256": "c0167e9f302faa2482deeeb224bf35f18ef11e237ec770902a730c7ac1691eac",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libbz2-debuginfo-1.0.8-1.8.armv7l.rpm"
+    },
+    {
+      "bytes": 221325,
+      "matched": 1,
+      "sha256": "c05a9fbadf6ba452084755fcabe7ca7fa143b3ae76dd03bd89fef3eb97109e21",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/liblzma-debuginfo-5.8.1-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 44397,
+      "matched": 2,
+      "sha256": "c84caa8620f88b5fb9067ce7b1446ee58c36041f612b99a8bf47d00fb75408f4",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libcap-debuginfo-2.78-1.8.armv7l.rpm"
+    },
+    {
+      "bytes": 101316,
+      "matched": 1,
+      "sha256": "ce663f5885fd43400748b90c07df0120202811281f4ece856682bac41a13e29c",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/capi-network-wifi-manager-tool-debuginfo-1.3.25-0.armv7l.rpm"
+    },
+    {
+      "bytes": 499477,
+      "matched": 1,
+      "sha256": "d7498a64a16b5a35e1f44bcfa25202d4983bc5d5d6ffd707c9709c41945392b1",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/bash-debuginfo-3.2.57-1.7.armv7l.rpm"
+    },
+    {
+      "bytes": 282664,
+      "matched": 4,
+      "sha256": "db3df288f970acdde7c8adc28a92d142e88f1fb4705109611cefef2e73defbfe",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/libpaho-mqtt-c-debuginfo-1.3.15-0.armv7l.rpm"
+    },
+    {
+      "bytes": 630849,
+      "matched": 1,
+      "sha256": "db8871a6f554325a9c9dd7b4933c4e34352cd91775ba5b851efd0ebf209473e3",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libdw-debuginfo-0.189-1.8.armv7l.rpm"
+    },
+    {
+      "bytes": 31013,
+      "matched": 2,
+      "sha256": "dc8fff3c0717bab0c91f42c6083968dc07a36c3030ae6ecb4eabe8122a3ee442",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libcom_err-debuginfo-1.46.0-1.8.armv7l.rpm"
+    },
+    {
+      "bytes": 4069742,
+      "matched": 1,
+      "sha256": "ecb29fc2ca8d251919988511000b3ba4e0bb05e0eb9fade3513539bc94919f71",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/libopenblas_openmp0-debuginfo-0.3.21-1.armv7l.rpm"
+    },
+    {
+      "bytes": 5367008,
+      "matched": 1,
+      "sha256": "f0f1a6998dbd919f8c67e487a3e3cba60605c02a4093ac0efdb60ceec3147d0d",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/dali3-debuginfo-3.0.0-1.armv7l.rpm"
+    },
+    {
+      "bytes": 2374572,
+      "matched": 1,
+      "sha256": "f4a83dcc0f7c2f686afd42f306c092c8ba29c6b08f35cacd6e211449d4e8051a",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/bind-debuginfo-9.14.12-1.armv7l.rpm"
+    },
+    {
+      "bytes": 1774077,
+      "matched": 1,
+      "sha256": "f9037042977f634df82697d6d4d917d74cfbaeab5c6cddf0e86624254054926f",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libopenssl11-debuginfo-1.1.1w-1.9.armv7l.rpm"
+    },
+    {
+      "bytes": 117081,
+      "matched": 1,
+      "sha256": "fe5770432423ad73bf54552c26a7e36730e11907253289437d5fec573a00061d",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/libsmartcols-debuginfo-2.41.2-1.6.armv7l.rpm"
+    }
+  ],
+  "k1_elf_evidence_sha256": "abb8ea2cb6fe7fc41d9d67de1c5540ddf6238990a2a6d643f052ab006929ef7e",
+  "metadata": {
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/repodata/cab48485c87324ff4a929974dec5bce7c73ca7b0149bdce79f92b688cd8d6b42-filelists.xml.gz": "cab48485c87324ff4a929974dec5bce7c73ca7b0149bdce79f92b688cd8d6b42",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/repodata/d89430e95ba6ef28d8fc446a5cb8f0978c43c7d283e06e56c95916ed7bab1e77-primary.xml.gz": "d89430e95ba6ef28d8fc446a5cb8f0978c43c7d283e06e56c95916ed7bab1e77",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/repos/standard/debug/repodata/repomd.xml": "f49a3a28ff41dd1f9dcacb13d0cf5ccbe8858379a629540df842e557c4e6a189",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/repodata/9572e6ada4cfb0beb042c17fab1797b535b6ebcff81af4a99aba695475181ab8-primary.xml.gz": "9572e6ada4cfb0beb042c17fab1797b535b6ebcff81af4a99aba695475181ab8",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/repodata/dff50adf17a1bf36523c84f470f214580a462149f1ae02fd29528dce6fc06ccb-filelists.xml.gz": "dff50adf17a1bf36523c84f470f214580a462149f1ae02fd29528dce6fc06ccb",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/debug/repodata/repomd.xml": "b8758d667bb91a4f0dcf620582cd10812e9c65f9158f11b6ab62a0c57dbd091f",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/repodata/afe2facf86923e9b7ba9954d4c97147075605c41924d53e38679e4ca69131f9e-primary.xml.gz": "afe2facf86923e9b7ba9954d4c97147075605c41924d53e38679e4ca69131f9e",
+    "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/repodata/repomd.xml": "7fb0516d287bb5591aceef6acddf65b775ebbf895e4b517baf0cd9f8995b2527"
+  },
+  "source_logs": [
+    {
+      "repository": "base",
+      "sha256": "d9ea5435620ec3e96f301149572484c7b21e1a582103c8c57540d823d345dca0",
+      "source_package": "e2fsprogs",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/builddata/buildlogs/standard/armv7l/succeeded/e2fsprogs.buildlog.txt"
+    },
+    {
+      "repository": "base",
+      "sha256": "e2e2134d51da3473146b2eaf2d8e7b3c1c487aa58aaa172438b31c65a8242035",
+      "source_package": "gcc",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/builddata/buildlogs/standard/armv7l/succeeded/gcc.buildlog.txt"
+    },
+    {
+      "repository": "base",
+      "sha256": "e515226ccc917faa2fd1213b45d639dd33a5f1332167a243d46707ed624e7e0e",
+      "source_package": "libjpeg-turbo",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/builddata/buildlogs/standard/armv7l/succeeded/libjpeg-turbo.buildlog.txt"
+    },
+    {
+      "repository": "base",
+      "sha256": "01f41894481782604af64f2651c81a0f3dd426e59bd95733fa23d047885b70f4",
+      "source_package": "pam",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/builddata/buildlogs/standard/armv7l/succeeded/pam.buildlog.txt"
+    },
+    {
+      "repository": "base",
+      "sha256": "daa6181955ab6b81822433787b24eac07a05d990825ada9b08dd279dd034d710",
+      "source_package": "pkg-config",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/builddata/buildlogs/standard/armv7l/succeeded/pkg-config.buildlog.txt"
+    },
+    {
+      "repository": "base",
+      "sha256": "0e7de154142c1fb8ed1bf7753e00342f0466d80d6ba5e8cb9bcb960882920bcb",
+      "source_package": "toybox",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Base-Toolchain/tizen-base-toolchain_20261214.053108/builddata/buildlogs/standard/armv7l/succeeded/toybox.buildlog.txt"
+    },
+    {
+      "repository": "unified",
+      "sha256": "a31b9c1687d60561ec684689cd1c3af5da44824926a706e9086ca2af61572dc8",
+      "source_package": "ise-engine-glm",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/builddata/buildlogs/standard/armv7l/succeeded/ise-engine-glm.buildlog.txt"
+    },
+    {
+      "repository": "unified",
+      "sha256": "11bcaf61693a19dfcdb3da7bc3fca7113b01a41057637d0720cacf8add0b6503",
+      "source_package": "nnfw",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/builddata/buildlogs/standard/armv7l/succeeded/nnfw.buildlog.txt"
+    },
+    {
+      "repository": "unified",
+      "sha256": "3fff599b4be0e8b5378edbb256701b0b782a69ccee93091b0e4f624381ddfefd",
+      "source_package": "openblas",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/builddata/buildlogs/standard/armv7l/succeeded/openblas.buildlog.txt"
+    },
+    {
+      "repository": "unified",
+      "sha256": "b2c6e5307b8c6317f286d387da9945ff7aa86ee176c855907d7d93d19954b078",
+      "source_package": "org.tizen.stt-engine-default",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/builddata/buildlogs/standard/armv7l/succeeded/org.tizen.stt-engine-default.buildlog.txt"
+    },
+    {
+      "repository": "unified",
+      "sha256": "b4632b30e2d78b7761e16bc8f2108d090b6443d42d6e3f7b212c633c5328710b",
+      "source_package": "org.tizen.tts-engine-default",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/builddata/buildlogs/standard/armv7l/succeeded/org.tizen.tts-engine-default.buildlog.txt"
+    },
+    {
+      "repository": "unified",
+      "sha256": "f04d4cc4fc0af53090267e3e98ac90da7f9584bc93632a7ec2ce7ec7d00b14c1",
+      "source_package": "org.tizen.vc-engine-default",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/builddata/buildlogs/standard/armv7l/succeeded/org.tizen.vc-engine-default.buildlog.txt"
+    },
+    {
+      "repository": "unified",
+      "sha256": "3f4eee045927331288104db7dcbec359de0aae26f5536d0281a033d38d97cd5a",
+      "source_package": "pen-wave",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/builddata/buildlogs/standard/armv7l/succeeded/pen-wave.buildlog.txt"
+    },
+    {
+      "repository": "unified",
+      "sha256": "c995c1efb9d2e847b60bb827f2f0fd4cd898de956c07c2cc7d68a8f7d39c8fb9",
+      "source_package": "push",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/builddata/buildlogs/standard/armv7l/succeeded/push.buildlog.txt"
+    },
+    {
+      "repository": "unified",
+      "sha256": "03d7cd8c85f625af86bf5a5eec345c3c1b33036e36984230abb966e05f835019",
+      "source_package": "stt",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/builddata/buildlogs/standard/armv7l/succeeded/stt.buildlog.txt"
+    },
+    {
+      "repository": "unified",
+      "sha256": "5e8dc4507311ff998902b459ed5dcfe6fe4f6c3e5f12c94f9e7e6aa146068bb6",
+      "source_package": "tizen-debug",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/builddata/buildlogs/standard/armv7l/succeeded/tizen-debug.buildlog.txt"
+    },
+    {
+      "repository": "unified",
+      "sha256": "04ac8f2d57364985a17cc667b39087e5e631b8d5337ec28372637211f00f6a1d",
+      "source_package": "tts",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/builddata/buildlogs/standard/armv7l/succeeded/tts.buildlog.txt"
+    },
+    {
+      "repository": "unified",
+      "sha256": "962378a4d690030115d97a9813220edffa7830f70b72357471fd2d97dc7e40d5",
+      "source_package": "voice-control",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/builddata/buildlogs/standard/armv7l/succeeded/voice-control.buildlog.txt"
+    },
+    {
+      "repository": "unified",
+      "sha256": "70b97ad4ca88a683431a77863aaf853b52529cbce466a3eb1d06324f8b1ebea7",
+      "source_package": "wakeup-engine-default",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/builddata/buildlogs/standard/armv7l/succeeded/wakeup-engine-default.buildlog.txt"
+    },
+    {
+      "repository": "unified",
+      "sha256": "804b6d2c2c0171d0caf3297d96aaf9286b1307b8c23329d6f68be89f661dc15e",
+      "source_package": "yaca",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/builddata/buildlogs/standard/armv7l/succeeded/yaca.buildlog.txt"
+    }
+  ],
+  "source_rpms": [
+    {
+      "bytes": 22660069,
+      "name": "org.tizen.stt-engine-default",
+      "sha256": "86de8559371bb3c76a5b8565210d19eb9d78b0c29fbae5eedd79f9decffb00c4",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/org.tizen.stt-engine-default-1.100.3-1.src.rpm"
+    },
+    {
+      "bytes": 21500338,
+      "name": "org.tizen.tts-engine-default",
+      "sha256": "64d8f468719b0dc0680330d8371429283943eb9498131c04c10b77f6ce9cfadd",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/org.tizen.tts-engine-default-1.100.1-1.src.rpm"
+    },
+    {
+      "bytes": 81049789,
+      "name": "org.tizen.vc-engine-default",
+      "sha256": "7ea59c37efcb474f0948af43672fdce52d662cf32a407ab4d1b4fdbf99992a0e",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/org.tizen.vc-engine-default-1.90.1-1.src.rpm"
+    },
+    {
+      "bytes": 339940,
+      "name": "stt",
+      "sha256": "28a8796f3fc03aecf2bb97f4aea53adb210222fc40e58ab6898f0fb80137470b",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/stt-1.110.1-1.src.rpm"
+    },
+    {
+      "bytes": 305770,
+      "name": "tts",
+      "sha256": "e1ccf026d81088823df11df7397f742d82dc920cff55041d55f72da4b6e824ce",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/tts-1.100.10-1.src.rpm"
+    },
+    {
+      "bytes": 503677,
+      "name": "voice-control",
+      "sha256": "254fddb678d426aa69f5f411951466b039e3227e809e08ffe5f36da50ffe134f",
+      "status": "CHECKED",
+      "url": "https://download.tizen.org/RBS/TIZEN/Tizen/Tizen-Unified-Toolchain/tizen-unified-toolchain_20261214.135307/repos/standard/source/voice-control-1.101.6-1.src.rpm"
+    }
+  ]
+}

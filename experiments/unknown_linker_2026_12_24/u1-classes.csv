@@ -1,0 +1,6 @@
+linker_class,elfs,elf_bytes,relr_bytes
+ours-LLD-22.1.8,289,44122756,1969456
+GNU-ld,6,5248592,2084
+prebuilt-blob,29,30750856,902928
+other-LLD,1,191744,24
+still-unknown,14,22925388,28512

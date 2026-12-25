@@ -1,0 +1,1125 @@
+{
+  "classification": [
+    {
+      "elf_bytes": 44122756,
+      "elfs": 289,
+      "linker_class": "ours-LLD-22.1.8",
+      "relr_bytes": 1969456
+    },
+    {
+      "elf_bytes": 5248592,
+      "elfs": 6,
+      "linker_class": "GNU-ld",
+      "relr_bytes": 2084
+    },
+    {
+      "elf_bytes": 30750856,
+      "elfs": 29,
+      "linker_class": "prebuilt-blob",
+      "relr_bytes": 902928
+    },
+    {
+      "elf_bytes": 191744,
+      "elfs": 1,
+      "linker_class": "other-LLD",
+      "relr_bytes": 24
+    },
+    {
+      "elf_bytes": 22925388,
+      "elfs": 14,
+      "linker_class": "still-unknown",
+      "relr_bytes": 28512
+    }
+  ],
+  "coverage": {
+    "k1": {
+      "byte_pct": 51.567200013903864,
+      "count_pct": 77.27272727272727,
+      "elf_bytes": 327208688,
+      "elfs": 2193
+    },
+    "u1": {
+      "byte_pct": 58.52082645250465,
+      "count_pct": 87.45595489781536,
+      "elf_bytes": 371331444,
+      "elfs": 2482
+    }
+  },
+  "debug_match_methods": {
+    "UNMATCHED": 50,
+    "build-id": 14,
+    "debuglink-name+CRC32": 275
+  },
+  "debug_status": {
+    "MATCH": 289,
+    "NO_BUILD_ID_MATCH": 5,
+    "NO_IMAGE_BUILD_ID": 12,
+    "NO_LISTED_DEBUG_MEMBER": 33
+  },
+  "guards": {
+    "EXCLUDED_NOT_ARM32LE_SHARED": 161,
+    "OUTSIDE_CONFIRMED_LLD": 50,
+    "STATIC_CANDIDATE": 128
+  },
+  "methods": {
+    "debuginfo-build-id": 6,
+    "debuginfo-debuglink-name+CRC32": 275,
+    "glibc-build-id+debug-repack-log": 2,
+    "public-target-log+exact-SHA-G4-execve": 6,
+    "source-archive+install-only-build": 27,
+    "source-tree-copy": 2,
+    "still-unknown": 14,
+    "target-link+toolchain-selection": 7
+  },
+  "reconciliation": {
+    "linker_only": [
+      {
+        "elf_bytes": 1061016,
+        "elfs": 4,
+        "relr_bytes": 2084,
+        "source_package": "gcc"
+      }
+    ],
+    "linker_unknown": {
+      "elf_bytes": 103239336,
+      "elfs": 339,
+      "relr_bytes": 2903004
+    },
+    "reason_only": [
+      {
+        "elf_bytes": 8194036,
+        "elfs": 4,
+        "relr_bytes": 12584,
+        "source_package": "nntrainer"
+      }
+    ],
+    "reason_unknown": {
+      "elf_bytes": 110372356,
+      "elfs": 339,
+      "relr_bytes": 2913504
+    }
+  },
+  "relr": {
+    "guard_static_candidate": {
+      "elf_bytes": 37789664,
+      "elfs": 128,
+      "packages": [
+        {
+          "elf_bytes": 10984392,
+          "elfs": 8,
+          "relr_bytes": 1238688,
+          "source_package": "lightweight-web-engine"
+        },
+        {
+          "elf_bytes": 3107284,
+          "elfs": 6,
+          "relr_bytes": 196188,
+          "source_package": "openssl3"
+        },
+        {
+          "elf_bytes": 1572364,
+          "elfs": 1,
+          "relr_bytes": 77200,
+          "source_package": "openssl1.1"
+        },
+        {
+          "elf_bytes": 2650380,
+          "elfs": 1,
+          "relr_bytes": 55152,
+          "source_package": "dali3-toolkit"
+        },
+        {
+          "elf_bytes": 1499488,
+          "elfs": 1,
+          "relr_bytes": 48144,
+          "source_package": "dali3"
+        },
+        {
+          "elf_bytes": 2205408,
+          "elfs": 1,
+          "relr_bytes": 31448,
+          "source_package": "dali3-adaptor"
+        },
+        {
+          "elf_bytes": 1963796,
+          "elfs": 4,
+          "relr_bytes": 27148,
+          "source_package": "coregl"
+        },
+        {
+          "elf_bytes": 1569596,
+          "elfs": 1,
+          "relr_bytes": 21172,
+          "source_package": "opencv"
+        },
+        {
+          "elf_bytes": 444656,
+          "elfs": 2,
+          "relr_bytes": 19320,
+          "source_package": "elfutils"
+        },
+        {
+          "elf_bytes": 733244,
+          "elfs": 14,
+          "relr_bytes": 14176,
+          "source_package": "ncurses"
+        },
+        {
+          "elf_bytes": 704464,
+          "elfs": 7,
+          "relr_bytes": 12936,
+          "source_package": "util-linux"
+        },
+        {
+          "elf_bytes": 771568,
+          "elfs": 3,
+          "relr_bytes": 12740,
+          "source_package": "coreclr-diagnostics"
+        },
+        {
+          "elf_bytes": 814688,
+          "elfs": 1,
+          "relr_bytes": 12372,
+          "source_package": "sqlite"
+        },
+        {
+          "elf_bytes": 6540976,
+          "elfs": 6,
+          "relr_bytes": 8908,
+          "source_package": "nnfw"
+        },
+        {
+          "elf_bytes": 399604,
+          "elfs": 4,
+          "relr_bytes": 6560,
+          "source_package": "paho-mqtt-c"
+        },
+        {
+          "elf_bytes": 91748,
+          "elfs": 1,
+          "relr_bytes": 4436,
+          "source_package": "expat"
+        },
+        {
+          "elf_bytes": 341600,
+          "elfs": 4,
+          "relr_bytes": 4144,
+          "source_package": "e2fsprogs"
+        },
+        {
+          "elf_bytes": 154016,
+          "elfs": 3,
+          "relr_bytes": 4104,
+          "source_package": "nspr"
+        },
+        {
+          "elf_bytes": 106064,
+          "elfs": 1,
+          "relr_bytes": 3164,
+          "source_package": "lua"
+        },
+        {
+          "elf_bytes": 368232,
+          "elfs": 43,
+          "relr_bytes": 2276,
+          "source_package": "pam"
+        },
+        {
+          "elf_bytes": 168148,
+          "elfs": 2,
+          "relr_bytes": 2028,
+          "source_package": "readline"
+        },
+        {
+          "elf_bytes": 95752,
+          "elfs": 1,
+          "relr_bytes": 1724,
+          "source_package": "file"
+        },
+        {
+          "elf_bytes": 135268,
+          "elfs": 2,
+          "relr_bytes": 1568,
+          "source_package": "libtbb"
+        },
+        {
+          "elf_bytes": 116292,
+          "elfs": 1,
+          "relr_bytes": 780,
+          "source_package": "xz"
+        },
+        {
+          "elf_bytes": 33080,
+          "elfs": 2,
+          "relr_bytes": 440,
+          "source_package": "libcap"
+        },
+        {
+          "elf_bytes": 36520,
+          "elfs": 1,
+          "relr_bytes": 184,
+          "source_package": "libffi"
+        },
+        {
+          "elf_bytes": 51304,
+          "elfs": 1,
+          "relr_bytes": 140,
+          "source_package": "bzip2"
+        },
+        {
+          "elf_bytes": 28700,
+          "elfs": 1,
+          "relr_bytes": 112,
+          "source_package": "popt"
+        },
+        {
+          "elf_bytes": 19860,
+          "elfs": 1,
+          "relr_bytes": 76,
+          "source_package": "smack"
+        },
+        {
+          "elf_bytes": 16248,
+          "elfs": 1,
+          "relr_bytes": 44,
+          "source_package": "acl"
+        },
+        {
+          "elf_bytes": 22252,
+          "elfs": 1,
+          "relr_bytes": 40,
+          "source_package": "libtool"
+        },
+        {
+          "elf_bytes": 30896,
+          "elfs": 1,
+          "relr_bytes": 20,
+          "source_package": "libwebappenc"
+        },
+        {
+          "elf_bytes": 11776,
+          "elfs": 1,
+          "relr_bytes": 12,
+          "source_package": "attr"
+        }
+      ],
+      "relr_bytes": 1807444
+    },
+    "outside_guard_upper_bound": {
+      "elf_bytes": 65449672,
+      "elfs": 211,
+      "packages": [
+        {
+          "elf_bytes": 8780076,
+          "elfs": 2,
+          "relr_bytes": 842924,
+          "source_package": "org.tizen.tts-engine-default"
+        },
+        {
+          "elf_bytes": 2387008,
+          "elfs": 119,
+          "relr_bytes": 49024,
+          "source_package": "util-linux"
+        },
+        {
+          "elf_bytes": 684780,
+          "elfs": 1,
+          "relr_bytes": 45432,
+          "source_package": "openssl3"
+        },
+        {
+          "elf_bytes": 9592360,
+          "elfs": 17,
+          "relr_bytes": 43644,
+          "source_package": "org.tizen.stt-engine-default"
+        },
+        {
+          "elf_bytes": 994252,
+          "elfs": 1,
+          "relr_bytes": 18144,
+          "source_package": "sqlite"
+        },
+        {
+          "elf_bytes": 739992,
+          "elfs": 1,
+          "relr_bytes": 17112,
+          "source_package": "toybox"
+        },
+        {
+          "elf_bytes": 446172,
+          "elfs": 1,
+          "relr_bytes": 16220,
+          "source_package": "bash"
+        },
+        {
+          "elf_bytes": 679968,
+          "elfs": 17,
+          "relr_bytes": 13316,
+          "source_package": "e2fsprogs"
+        },
+        {
+          "elf_bytes": 117776,
+          "elfs": 1,
+          "relr_bytes": 5452,
+          "source_package": "capi-network-wifi-manager"
+        },
+        {
+          "elf_bytes": 10422220,
+          "elfs": 5,
+          "relr_bytes": 5152,
+          "source_package": "org.tizen.vc-engine-default"
+        },
+        {
+          "elf_bytes": 919444,
+          "elfs": 2,
+          "relr_bytes": 4628,
+          "source_package": "libjpeg-turbo"
+        },
+        {
+          "elf_bytes": 87936,
+          "elfs": 1,
+          "relr_bytes": 4552,
+          "source_package": "capi-network-stc"
+        },
+        {
+          "elf_bytes": 516740,
+          "elfs": 1,
+          "relr_bytes": 4408,
+          "source_package": "openvpn"
+        },
+        {
+          "elf_bytes": 351020,
+          "elfs": 1,
+          "relr_bytes": 3644,
+          "source_package": "ise-engine-glm"
+        },
+        {
+          "elf_bytes": 461188,
+          "elfs": 1,
+          "relr_bytes": 3080,
+          "source_package": "wakeup-engine-default"
+        },
+        {
+          "elf_bytes": 148700,
+          "elfs": 1,
+          "relr_bytes": 3040,
+          "source_package": "asp-manager"
+        },
+        {
+          "elf_bytes": 323692,
+          "elfs": 2,
+          "relr_bytes": 2460,
+          "source_package": "push"
+        },
+        {
+          "elf_bytes": 53960,
+          "elfs": 4,
+          "relr_bytes": 2336,
+          "source_package": "libcap"
+        },
+        {
+          "elf_bytes": 313632,
+          "elfs": 1,
+          "relr_bytes": 2172,
+          "source_package": "bind"
+        },
+        {
+          "elf_bytes": 1061016,
+          "elfs": 4,
+          "relr_bytes": 2084,
+          "source_package": "gcc"
+        },
+        {
+          "elf_bytes": 820300,
+          "elfs": 1,
+          "relr_bytes": 2024,
+          "source_package": "pen-wave"
+        },
+        {
+          "elf_bytes": 116636,
+          "elfs": 1,
+          "relr_bytes": 1228,
+          "source_package": "pkg-config"
+        },
+        {
+          "elf_bytes": 32156,
+          "elfs": 1,
+          "relr_bytes": 1196,
+          "source_package": "stc-iptables"
+        },
+        {
+          "elf_bytes": 46420,
+          "elfs": 1,
+          "relr_bytes": 908,
+          "source_package": "gzip"
+        },
+        {
+          "elf_bytes": 45316,
+          "elfs": 1,
+          "relr_bytes": 408,
+          "source_package": "sed"
+        },
+        {
+          "elf_bytes": 41136,
+          "elfs": 3,
+          "relr_bytes": 372,
+          "source_package": "acl"
+        },
+        {
+          "elf_bytes": 38112,
+          "elfs": 5,
+          "relr_bytes": 240,
+          "source_package": "smack"
+        },
+        {
+          "elf_bytes": 76364,
+          "elfs": 1,
+          "relr_bytes": 100,
+          "source_package": "yaca"
+        },
+        {
+          "elf_bytes": 31228,
+          "elfs": 4,
+          "relr_bytes": 68,
+          "source_package": "pam"
+        },
+        {
+          "elf_bytes": 20661048,
+          "elfs": 2,
+          "relr_bytes": 40,
+          "source_package": "openblas"
+        },
+        {
+          "elf_bytes": 9884,
+          "elfs": 1,
+          "relr_bytes": 32,
+          "source_package": "stt"
+        },
+        {
+          "elf_bytes": 9884,
+          "elfs": 1,
+          "relr_bytes": 32,
+          "source_package": "tts"
+        },
+        {
+          "elf_bytes": 9884,
+          "elfs": 1,
+          "relr_bytes": 32,
+          "source_package": "voice-control"
+        },
+        {
+          "elf_bytes": 191744,
+          "elfs": 1,
+          "relr_bytes": 24,
+          "source_package": "chromium-efl"
+        },
+        {
+          "elf_bytes": 3680,
+          "elfs": 1,
+          "relr_bytes": 16,
+          "source_package": "libwebappenc"
+        },
+        {
+          "elf_bytes": 46372,
+          "elfs": 1,
+          "relr_bytes": 16,
+          "source_package": "mdnsresponder"
+        },
+        {
+          "elf_bytes": 4187576,
+          "elfs": 2,
+          "relr_bytes": 0,
+          "source_package": "tizen-debug"
+        }
+      ],
+      "relr_bytes": 1095560
+    },
+    "own_linker": {
+      "elf_bytes": 44122756,
+      "elfs": 289,
+      "packages": [
+        {
+          "elf_bytes": 10984392,
+          "elfs": 8,
+          "relr_bytes": 1238688,
+          "source_package": "lightweight-web-engine"
+        },
+        {
+          "elf_bytes": 3792064,
+          "elfs": 7,
+          "relr_bytes": 241620,
+          "source_package": "openssl3"
+        },
+        {
+          "elf_bytes": 1572364,
+          "elfs": 1,
+          "relr_bytes": 77200,
+          "source_package": "openssl1.1"
+        },
+        {
+          "elf_bytes": 3091472,
+          "elfs": 126,
+          "relr_bytes": 61960,
+          "source_package": "util-linux"
+        },
+        {
+          "elf_bytes": 2650380,
+          "elfs": 1,
+          "relr_bytes": 55152,
+          "source_package": "dali3-toolkit"
+        },
+        {
+          "elf_bytes": 1499488,
+          "elfs": 1,
+          "relr_bytes": 48144,
+          "source_package": "dali3"
+        },
+        {
+          "elf_bytes": 2205408,
+          "elfs": 1,
+          "relr_bytes": 31448,
+          "source_package": "dali3-adaptor"
+        },
+        {
+          "elf_bytes": 1808940,
+          "elfs": 2,
+          "relr_bytes": 30516,
+          "source_package": "sqlite"
+        },
+        {
+          "elf_bytes": 1963796,
+          "elfs": 4,
+          "relr_bytes": 27148,
+          "source_package": "coregl"
+        },
+        {
+          "elf_bytes": 1569596,
+          "elfs": 1,
+          "relr_bytes": 21172,
+          "source_package": "opencv"
+        },
+        {
+          "elf_bytes": 444656,
+          "elfs": 2,
+          "relr_bytes": 19320,
+          "source_package": "elfutils"
+        },
+        {
+          "elf_bytes": 446172,
+          "elfs": 1,
+          "relr_bytes": 16220,
+          "source_package": "bash"
+        },
+        {
+          "elf_bytes": 733244,
+          "elfs": 14,
+          "relr_bytes": 14176,
+          "source_package": "ncurses"
+        },
+        {
+          "elf_bytes": 771568,
+          "elfs": 3,
+          "relr_bytes": 12740,
+          "source_package": "coreclr-diagnostics"
+        },
+        {
+          "elf_bytes": 639316,
+          "elfs": 17,
+          "relr_bytes": 12152,
+          "source_package": "e2fsprogs"
+        },
+        {
+          "elf_bytes": 6540976,
+          "elfs": 6,
+          "relr_bytes": 8908,
+          "source_package": "nnfw"
+        },
+        {
+          "elf_bytes": 399604,
+          "elfs": 4,
+          "relr_bytes": 6560,
+          "source_package": "paho-mqtt-c"
+        },
+        {
+          "elf_bytes": 117776,
+          "elfs": 1,
+          "relr_bytes": 5452,
+          "source_package": "capi-network-wifi-manager"
+        },
+        {
+          "elf_bytes": 87936,
+          "elfs": 1,
+          "relr_bytes": 4552,
+          "source_package": "capi-network-stc"
+        },
+        {
+          "elf_bytes": 91748,
+          "elfs": 1,
+          "relr_bytes": 4436,
+          "source_package": "expat"
+        },
+        {
+          "elf_bytes": 516740,
+          "elfs": 1,
+          "relr_bytes": 4408,
+          "source_package": "openvpn"
+        },
+        {
+          "elf_bytes": 154016,
+          "elfs": 3,
+          "relr_bytes": 4104,
+          "source_package": "nspr"
+        },
+        {
+          "elf_bytes": 106064,
+          "elfs": 1,
+          "relr_bytes": 3164,
+          "source_package": "lua"
+        },
+        {
+          "elf_bytes": 148700,
+          "elfs": 1,
+          "relr_bytes": 3040,
+          "source_package": "asp-manager"
+        },
+        {
+          "elf_bytes": 87040,
+          "elfs": 6,
+          "relr_bytes": 2776,
+          "source_package": "libcap"
+        },
+        {
+          "elf_bytes": 399460,
+          "elfs": 47,
+          "relr_bytes": 2344,
+          "source_package": "pam"
+        },
+        {
+          "elf_bytes": 313632,
+          "elfs": 1,
+          "relr_bytes": 2172,
+          "source_package": "bind"
+        },
+        {
+          "elf_bytes": 168148,
+          "elfs": 2,
+          "relr_bytes": 2028,
+          "source_package": "readline"
+        },
+        {
+          "elf_bytes": 95752,
+          "elfs": 1,
+          "relr_bytes": 1724,
+          "source_package": "file"
+        },
+        {
+          "elf_bytes": 135268,
+          "elfs": 2,
+          "relr_bytes": 1568,
+          "source_package": "libtbb"
+        },
+        {
+          "elf_bytes": 32156,
+          "elfs": 1,
+          "relr_bytes": 1196,
+          "source_package": "stc-iptables"
+        },
+        {
+          "elf_bytes": 46420,
+          "elfs": 1,
+          "relr_bytes": 908,
+          "source_package": "gzip"
+        },
+        {
+          "elf_bytes": 116292,
+          "elfs": 1,
+          "relr_bytes": 780,
+          "source_package": "xz"
+        },
+        {
+          "elf_bytes": 57384,
+          "elfs": 4,
+          "relr_bytes": 416,
+          "source_package": "acl"
+        },
+        {
+          "elf_bytes": 45316,
+          "elfs": 1,
+          "relr_bytes": 408,
+          "source_package": "sed"
+        },
+        {
+          "elf_bytes": 57972,
+          "elfs": 6,
+          "relr_bytes": 316,
+          "source_package": "smack"
+        },
+        {
+          "elf_bytes": 36520,
+          "elfs": 1,
+          "relr_bytes": 184,
+          "source_package": "libffi"
+        },
+        {
+          "elf_bytes": 51304,
+          "elfs": 1,
+          "relr_bytes": 140,
+          "source_package": "bzip2"
+        },
+        {
+          "elf_bytes": 28700,
+          "elfs": 1,
+          "relr_bytes": 112,
+          "source_package": "popt"
+        },
+        {
+          "elf_bytes": 22252,
+          "elfs": 1,
+          "relr_bytes": 40,
+          "source_package": "libtool"
+        },
+        {
+          "elf_bytes": 34576,
+          "elfs": 2,
+          "relr_bytes": 36,
+          "source_package": "libwebappenc"
+        },
+        {
+          "elf_bytes": 46372,
+          "elfs": 1,
+          "relr_bytes": 16,
+          "source_package": "mdnsresponder"
+        },
+        {
+          "elf_bytes": 11776,
+          "elfs": 1,
+          "relr_bytes": 12,
+          "source_package": "attr"
+        }
+      ],
+      "relr_bytes": 1969456
+    },
+    "own_linker_guard_excluded": {
+      "elf_bytes": 6333092,
+      "elfs": 161,
+      "packages": [
+        {
+          "elf_bytes": 2387008,
+          "elfs": 119,
+          "relr_bytes": 49024,
+          "source_package": "util-linux"
+        },
+        {
+          "elf_bytes": 684780,
+          "elfs": 1,
+          "relr_bytes": 45432,
+          "source_package": "openssl3"
+        },
+        {
+          "elf_bytes": 994252,
+          "elfs": 1,
+          "relr_bytes": 18144,
+          "source_package": "sqlite"
+        },
+        {
+          "elf_bytes": 446172,
+          "elfs": 1,
+          "relr_bytes": 16220,
+          "source_package": "bash"
+        },
+        {
+          "elf_bytes": 297716,
+          "elfs": 13,
+          "relr_bytes": 8008,
+          "source_package": "e2fsprogs"
+        },
+        {
+          "elf_bytes": 117776,
+          "elfs": 1,
+          "relr_bytes": 5452,
+          "source_package": "capi-network-wifi-manager"
+        },
+        {
+          "elf_bytes": 87936,
+          "elfs": 1,
+          "relr_bytes": 4552,
+          "source_package": "capi-network-stc"
+        },
+        {
+          "elf_bytes": 516740,
+          "elfs": 1,
+          "relr_bytes": 4408,
+          "source_package": "openvpn"
+        },
+        {
+          "elf_bytes": 148700,
+          "elfs": 1,
+          "relr_bytes": 3040,
+          "source_package": "asp-manager"
+        },
+        {
+          "elf_bytes": 53960,
+          "elfs": 4,
+          "relr_bytes": 2336,
+          "source_package": "libcap"
+        },
+        {
+          "elf_bytes": 313632,
+          "elfs": 1,
+          "relr_bytes": 2172,
+          "source_package": "bind"
+        },
+        {
+          "elf_bytes": 32156,
+          "elfs": 1,
+          "relr_bytes": 1196,
+          "source_package": "stc-iptables"
+        },
+        {
+          "elf_bytes": 46420,
+          "elfs": 1,
+          "relr_bytes": 908,
+          "source_package": "gzip"
+        },
+        {
+          "elf_bytes": 45316,
+          "elfs": 1,
+          "relr_bytes": 408,
+          "source_package": "sed"
+        },
+        {
+          "elf_bytes": 41136,
+          "elfs": 3,
+          "relr_bytes": 372,
+          "source_package": "acl"
+        },
+        {
+          "elf_bytes": 38112,
+          "elfs": 5,
+          "relr_bytes": 240,
+          "source_package": "smack"
+        },
+        {
+          "elf_bytes": 31228,
+          "elfs": 4,
+          "relr_bytes": 68,
+          "source_package": "pam"
+        },
+        {
+          "elf_bytes": 3680,
+          "elfs": 1,
+          "relr_bytes": 16,
+          "source_package": "libwebappenc"
+        },
+        {
+          "elf_bytes": 46372,
+          "elfs": 1,
+          "relr_bytes": 16,
+          "source_package": "mdnsresponder"
+        }
+      ],
+      "relr_bytes": 162012
+    },
+    "proven_other_owner": {
+      "elf_bytes": 36191192,
+      "elfs": 36,
+      "packages": [
+        {
+          "elf_bytes": 8780076,
+          "elfs": 2,
+          "relr_bytes": 842924,
+          "source_package": "org.tizen.tts-engine-default"
+        },
+        {
+          "elf_bytes": 9592360,
+          "elfs": 17,
+          "relr_bytes": 43644,
+          "source_package": "org.tizen.stt-engine-default"
+        },
+        {
+          "elf_bytes": 10422220,
+          "elfs": 5,
+          "relr_bytes": 5152,
+          "source_package": "org.tizen.vc-engine-default"
+        },
+        {
+          "elf_bytes": 351020,
+          "elfs": 1,
+          "relr_bytes": 3644,
+          "source_package": "ise-engine-glm"
+        },
+        {
+          "elf_bytes": 461188,
+          "elfs": 1,
+          "relr_bytes": 3080,
+          "source_package": "wakeup-engine-default"
+        },
+        {
+          "elf_bytes": 323692,
+          "elfs": 2,
+          "relr_bytes": 2460,
+          "source_package": "push"
+        },
+        {
+          "elf_bytes": 1061016,
+          "elfs": 4,
+          "relr_bytes": 2084,
+          "source_package": "gcc"
+        },
+        {
+          "elf_bytes": 820300,
+          "elfs": 1,
+          "relr_bytes": 2024,
+          "source_package": "pen-wave"
+        },
+        {
+          "elf_bytes": 191744,
+          "elfs": 1,
+          "relr_bytes": 24,
+          "source_package": "chromium-efl"
+        },
+        {
+          "elf_bytes": 4187576,
+          "elfs": 2,
+          "relr_bytes": 0,
+          "source_package": "tizen-debug"
+        }
+      ],
+      "relr_bytes": 905036
+    },
+    "still_unknown": {
+      "elf_bytes": 22925388,
+      "elfs": 14,
+      "packages": [
+        {
+          "elf_bytes": 739992,
+          "elfs": 1,
+          "relr_bytes": 17112,
+          "source_package": "toybox"
+        },
+        {
+          "elf_bytes": 382252,
+          "elfs": 4,
+          "relr_bytes": 5308,
+          "source_package": "e2fsprogs"
+        },
+        {
+          "elf_bytes": 919444,
+          "elfs": 2,
+          "relr_bytes": 4628,
+          "source_package": "libjpeg-turbo"
+        },
+        {
+          "elf_bytes": 116636,
+          "elfs": 1,
+          "relr_bytes": 1228,
+          "source_package": "pkg-config"
+        },
+        {
+          "elf_bytes": 76364,
+          "elfs": 1,
+          "relr_bytes": 100,
+          "source_package": "yaca"
+        },
+        {
+          "elf_bytes": 20661048,
+          "elfs": 2,
+          "relr_bytes": 40,
+          "source_package": "openblas"
+        },
+        {
+          "elf_bytes": 9884,
+          "elfs": 1,
+          "relr_bytes": 32,
+          "source_package": "stt"
+        },
+        {
+          "elf_bytes": 9884,
+          "elfs": 1,
+          "relr_bytes": 32,
+          "source_package": "tts"
+        },
+        {
+          "elf_bytes": 9884,
+          "elfs": 1,
+          "relr_bytes": 32,
+          "source_package": "voice-control"
+        }
+      ],
+      "relr_bytes": 28512
+    }
+  },
+  "status": "PARTIAL",
+  "total": {
+    "elf_bytes": 634528708,
+    "elfs": 2838
+  },
+  "unknown_packages": [
+    {
+      "elf_bytes": 739992,
+      "elfs": 1,
+      "relr_bytes": 17112,
+      "source_package": "toybox"
+    },
+    {
+      "elf_bytes": 382252,
+      "elfs": 4,
+      "relr_bytes": 5308,
+      "source_package": "e2fsprogs"
+    },
+    {
+      "elf_bytes": 919444,
+      "elfs": 2,
+      "relr_bytes": 4628,
+      "source_package": "libjpeg-turbo"
+    },
+    {
+      "elf_bytes": 116636,
+      "elfs": 1,
+      "relr_bytes": 1228,
+      "source_package": "pkg-config"
+    },
+    {
+      "elf_bytes": 76364,
+      "elfs": 1,
+      "relr_bytes": 100,
+      "source_package": "yaca"
+    },
+    {
+      "elf_bytes": 20661048,
+      "elfs": 2,
+      "relr_bytes": 40,
+      "source_package": "openblas"
+    },
+    {
+      "elf_bytes": 9884,
+      "elfs": 1,
+      "relr_bytes": 32,
+      "source_package": "stt"
+    },
+    {
+      "elf_bytes": 9884,
+      "elfs": 1,
+      "relr_bytes": 32,
+      "source_package": "tts"
+    },
+    {
+      "elf_bytes": 9884,
+      "elfs": 1,
+      "relr_bytes": 32,
+      "source_package": "voice-control"
+    }
+  ],
+  "unknown_reasons": {
+    "Build or target line visible, no proven final linker": 4,
+    "GCC final driver visible, no target-specific linker identity": 3,
+    "Install line and spec file list only, source member and final linker unproven": 3,
+    "No matching debug identity; configure probes /usr/bin/ld but Clang final driver does not prove backend": 4
+  },
+  "unknown_scope": {
+    "elf_bytes": 103239336,
+    "elfs": 339,
+    "relr_bytes": 2903004,
+    "source_packages": 61
+  }
+}

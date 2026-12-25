@@ -1,0 +1,22 @@
+{
+  "install_only": {
+    "ise-engine-glm": ["ise-engine-glm-1.0.18.tar.gz", [166, 247, 252]],
+    "org.tizen.stt-engine-default": ["org.tizen.stt-engine-default-1.100.3.tar.gz", [186, 266, 267]],
+    "org.tizen.tts-engine-default": ["org.tizen.tts-engine-default-1.100.1.tar.gz", [172, 252, 253]],
+    "org.tizen.vc-engine-default": ["org.tizen.vc-engine-default-1.90.1.tar.gz", [171, 247, 248]],
+    "pen-wave": ["pen-wave.tar.gz", [168, 253, 254, 300]],
+    "wakeup-engine-default": ["wakeup-engine-default-0.2.5.tar.gz", [176, 252, 253]]
+  },
+  "targets": {
+    "/usr/bin/faillock": ["ours-LLD-22.1.8", "22.1.8", [394, 801], "Meson host linker and final Clang command"],
+    "/usr/sbin/faillock": ["ours-LLD-22.1.8", "22.1.8", [394, 801], "Meson host linker and final Clang command"],
+    "/usr/sbin/mkhomedir_helper": ["ours-LLD-22.1.8", "22.1.8", [394, 824], "Meson host linker and final Clang command"],
+    "/usr/sbin/pwhistory_helper": ["ours-LLD-22.1.8", "22.1.8", [394, 834], "Meson host linker and final Clang command"],
+    "/usr/lib/libatomic.so.1.2.0": ["GNU-ld", "", [7855, 7858, 15449, 16320], "Configured GCC collect-ld and exact shared link"],
+    "/usr/lib/libgcc_s.so.1": ["GNU-ld", "", [7855, 7858, 15297], "Configured GCC collect-ld and exact shared link"],
+    "/usr/lib/libgfortran.so.5.0.0": ["GNU-ld", "", [7855, 7858, 15449, 20704], "Configured GCC collect-ld and exact shared link"],
+    "/usr/lib/libgomp.so.1.0.0": ["GNU-ld", "", [7855, 7858, 15449, 16759], "Configured GCC collect-ld and exact shared link"],
+    "/usr/lib/libpush.so.0.2.12": ["prebuilt-blob", "", [221, 227], "push-0.7.6.tar.gz:armv7l/lib/libpush.so.0.2.12"],
+    "/usr/bin/pushd": ["prebuilt-blob", "", [230, 234], "push-0.7.6.tar.gz:armv7l/bin/pushd"]
+  }
+}
